@@ -103,6 +103,8 @@
     {{{block "moHead"}}}
     <script src="{{asset "js/page/faith-site-theme.js"}}&amp;frv=908938b20b808b3c"></script>
     <link rel="stylesheet" href="{{asset "css/faith-site-theme.css"}}&amp;frv=0f20fdb4cbab780f">
+    {{!-- Mobile page treatments shared by every tab (dark photo header). Each page links its own app-<page>.css. --}}
+    <link rel="stylesheet" href="{{asset "css/app-pages.css"}}">
     <meta name="theme-color" content="#1d1b18">
     {{!-- Home Screen install: manifest for Android and desktop, Apple tags for iOS. --}}
     <link rel="manifest" href="{{asset "manifest.json"}}">
