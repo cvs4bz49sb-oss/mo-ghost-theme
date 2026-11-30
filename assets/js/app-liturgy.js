@@ -1,0 +1,200 @@
+/*
+ * Daily Liturgy reader, phone header (custom-daily-liturgy-reader.hbs, 840px
+ * and below; app-liturgy.css).
+ *
+ * Members: daily-liturgy-reader.js renders the day into the desktop header
+ * and drives the podcast card's <audio>. This copies the title and season up
+ * into the dark header and gives that same <audio> a second set of controls,
+ * so there is still one player, one lock-screen session and one engagement
+ * ping. The card's own button is clicked rather than calling audio.play(),
+ * because the card's handler is what records the listen.
+ *
+ * Signed-out visitors: the header names the day from the calendar.
+ */
+(function () {
+  const hero = document.querySelector("[data-dlm-hero], [data-dlm-gate]");
+  if (!hero) return;
+
+  const $title = hero.querySelector("[data-dlm-hero-title]");
+  const $season = hero.querySelector("[data-dlm-hero-season]");
+  const DATE_FMT = { weekday: "long", month: "long", day: "numeric", year: "numeric" };
+
+  function ymd(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  function addDays(dateStr, n) {
+    const d = new Date(`${dateStr}T12:00:00`);
+    d.setDate(d.getDate() + n);
+    return ymd(d);
+  }
+  function longDate(dateStr) {
+    return new Date(`${dateStr}T12:00:00`).toLocaleDateString("en-US", DATE_FMT);
+  }
+
+  // Same URL the reader fetches, so for members this is a cache hit.
+  let calendar = null;
+  const calendarReady = fetch(window.moDataUrl("/assets/data/daily-liturgy/calendar.json"))
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`calendar HTTP ${r.status}`))))
+    .then((c) => { calendar = c; });
+
+  // The reader's findTodayOrLatest: today, or the last day within a week.
+  function todayOrLatest() {
+    let d = ymd(new Date());
+    for (let i = 0; i < 8; i++) {
+      if (calendar[d]) return d;
+      d = addDays(d, -1);
+    }
+    return null;
+  }
+
+  function warn(err) {
+    if (window.console) window.console.warn("Daily Liturgy header:", err);
+  }
+
+  if (hero.hasAttribute("data-dlm-gate")) {
+    calendarReady.then(() => {
+      const d = todayOrLatest();
+      if (!d) return;
+      $title.textContent = d === ymd(new Date()) ? "Today’s devotional" : "The latest devotional";
+      $season.textContent = `${calendar[d].season} · ${longDate(d)}`;
+      $title.hidden = false;
+      $season.hidden = false;
+    }).catch(warn);
+    return;
+  }
+
+  const page = document.querySelector("[data-dlr-page]");
+  if (!page) return;
+
+  // ── Title and season line ─────────────────────────────────────
+  const $srcTitle = page.querySelector("[data-dlr-title]");
+  const $srcSeason = page.querySelector("[data-dlr-season]");
+
+  // The reader keeps the day it shows to itself. Its prev and next buttons
+  // carry the day they lead to (._date), so read that on the way down,
+  // before the reader's own click handler renders it. null means the day
+  // the reader opens on, which Today also returns to.
+  let viewDate = null;
+  page.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-dlr-prev], [data-dlr-next], [data-dlr-today]");
+    if (!btn) return;
+    if (btn.hasAttribute("data-dlr-today")) viewDate = null;
+    else if (btn._date) viewDate = btn._date;
+  }, true);
+
+  function paintDay() {
+    $title.textContent = $srcTitle.textContent;
+    const season = $srcSeason.textContent.trim();
+    const d = viewDate || (calendar && todayOrLatest());
+    $season.textContent = d ? `${season} · ${longDate(d)}` : season;
+  }
+  const dayObserver = new MutationObserver(paintDay);
+  dayObserver.observe($srcTitle, { childList: true, characterData: true, subtree: true });
+  dayObserver.observe($srcSeason, { childList: true, characterData: true, subtree: true });
+  paintDay();
+  calendarReady.then(paintDay).catch(warn);
+
+  // ── Player ────────────────────────────────────────────────────
+  const $card = page.querySelector("[data-dlr-podcast]");
+  const $audio = page.querySelector("[data-dlr-audio]");
+  const $cardPlay = page.querySelector("[data-dlr-play]");
+  const $cardTime = page.querySelector("[data-dlr-time]");
+  const $note = page.querySelector("[data-dlr-player-note]");
+  const $catchup = page.querySelector("[data-dlr-catchup]");
+  const $player = hero.querySelector("[data-dlm-hero-player]");
+  const $play = hero.querySelector("[data-dlm-hero-play]");
+  const $k = hero.querySelector("[data-dlm-hero-k]");
+  const $scrub = hero.querySelector("[data-dlm-hero-scrub]");
+  const $bar = hero.querySelector("[data-dlm-hero-bar]");
+  const $elapsed = hero.querySelector("[data-dlm-hero-elapsed]");
+  const $time = hero.querySelector("[data-dlm-hero-time]");
+  if (!$card || !$audio || !$cardPlay) return;
+
+  function fmt(s) {
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return `${m}:${sec < 10 ? "0" : ""}${sec}`;
+  }
+  function knownDuration() {
+    const dur = $audio.duration;
+    return dur && isFinite(dur) ? dur : 0;
+  }
+
+  function paint() {
+    const dur = knownDuration();
+    const pct = dur ? ($audio.currentTime / dur) * 100 : 0;
+    $bar.style.width = `${pct}%`;
+    $elapsed.textContent = fmt($audio.currentTime || 0);
+    $time.textContent = dur ? fmt(dur) : $cardTime.textContent;
+    $scrub.setAttribute("aria-valuenow", String(Math.round(pct)));
+    $scrub.setAttribute("aria-valuetext", `${fmt($audio.currentTime || 0)}${dur ? ` of ${fmt(dur)}` : ""}`);
+  }
+
+  function paintPlaying() {
+    const playing = !$audio.paused;
+    $play.classList.toggle("is-playing", playing);
+    $play.setAttribute("aria-label", playing ? "Pause episode" : "Play episode");
+  }
+
+  // The card's note says when the episode is a stand-in or still playing
+  // from another day; otherwise the label names whose episode it is.
+  function paintLabel() {
+    const note = $note ? $note.textContent.trim() : "";
+    if (/^(Latest episode|Still playing)/.test(note)) $k.textContent = note;
+    else $k.textContent = $catchup && !$catchup.hidden ? "This day’s episode" : "Today’s episode";
+  }
+
+  function syncCard() {
+    $player.hidden = $card.hidden;
+    paintLabel();
+    paint();
+  }
+  const cardObserver = new MutationObserver(syncCard);
+  cardObserver.observe($card, { attributes: true, attributeFilter: ["hidden"] });
+  if ($note) cardObserver.observe($note, { childList: true, characterData: true, subtree: true });
+  if ($catchup) cardObserver.observe($catchup, { attributes: true, attributeFilter: ["hidden"] });
+  syncCard();
+
+  $play.addEventListener("click", () => { $cardPlay.click(); });
+
+  ["loadstart", "loadedmetadata", "durationchange", "timeupdate", "seeked", "emptied"].forEach((evt) => {
+    $audio.addEventListener(evt, paint);
+  });
+  ["play", "pause", "ended"].forEach((evt) => {
+    $audio.addEventListener(evt, paintPlaying);
+  });
+
+  // ── Scrubbing ─────────────────────────────────────────────────
+  function seekTo(clientX) {
+    const dur = knownDuration();
+    if (!dur) return;
+    const rect = $scrub.getBoundingClientRect();
+    const pct = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+    $audio.currentTime = pct * dur;
+    paint();
+  }
+  let scrubbing = false;
+  $scrub.addEventListener("pointerdown", (e) => {
+    if (!knownDuration()) return;
+    scrubbing = true;
+    $scrub.setPointerCapture(e.pointerId);
+    seekTo(e.clientX);
+  });
+  $scrub.addEventListener("pointermove", (e) => {
+    if (scrubbing) seekTo(e.clientX);
+  });
+  ["pointerup", "pointercancel"].forEach((evt) => {
+    $scrub.addEventListener(evt, () => { scrubbing = false; });
+  });
+  $scrub.addEventListener("keydown", (e) => {
+    const dur = knownDuration();
+    if (!dur) return;
+    const steps = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, PageDown: -30, PageUp: 30 };
+    if (e.key in steps) $audio.currentTime = Math.min(dur, Math.max(0, $audio.currentTime + steps[e.key]));
+    else if (e.key === "Home") $audio.currentTime = 0;
+    else if (e.key === "End") $audio.currentTime = dur;
+    else return;
+    e.preventDefault();
+    paint();
+  });
+})();

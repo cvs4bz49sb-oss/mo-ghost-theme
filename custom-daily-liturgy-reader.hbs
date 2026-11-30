@@ -6,6 +6,7 @@
 <meta property="og:description" content="Read today's Daily Liturgy: a Scripture meditation with opening prayer, confession, and reading, plus the full archive of past days." />
 <meta name="twitter:title" content="The Daily Liturgy Reader" />
 <meta name="twitter:description" content="Read today's Daily Liturgy: a Scripture meditation with opening prayer, confession, and reading, plus the full archive of past days." />
+<link rel="stylesheet" href="{{asset "css/app-liturgy.css"}}">
 {{/contentFor}}
 {{!-- /daily-liturgy/read/ — routed via routes.yaml with
      `data: page.daily-liturgy-reader`. Displays one devotional per
@@ -16,8 +17,33 @@
 <main class="dlr-page" data-dlr-page>
   <meta name="mo-bible-base" content="{{@custom.bible_worker_url}}" />
 
+  {{!-- Phone header (840px and below): the candle photo, the day, and the
+       day's episode. app-liturgy.js copies the title and season from the
+       header below and drives the same <audio> as the podcast card. --}}
+  <header class="app-hero dlm-hero app-only" data-dlm-hero>
+    <div class="app-hero-in">
+      <img class="dlm-hero-logo" src="{{asset "images/daily-liturgy-logo-light.png"}}" alt="The Daily Liturgy" width="150" height="46" />
+      <p class="app-t" role="heading" aria-level="1" data-dlm-hero-title>Loading&hellip;</p>
+      <p class="app-s" data-dlm-hero-season></p>
+      <div class="dlm-hero-player" data-dlm-hero-player hidden>
+        <button class="dlm-hero-play" type="button" data-dlm-hero-play aria-label="Play episode">
+          <svg class="dlm-hero-play-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          <svg class="dlm-hero-pause-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.5" height="13" rx=".5" fill="currentColor"/><rect x="13.5" y="5.5" width="3.5" height="13" rx=".5" fill="currentColor"/></svg>
+        </button>
+        <div class="dlm-hero-pl">
+          <p class="dlm-hero-k" data-dlm-hero-k>Today&rsquo;s episode</p>
+          <div class="dlm-hero-scrub" data-dlm-hero-scrub role="slider" tabindex="0"
+               aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 seconds">
+            <span data-dlm-hero-bar></span>
+          </div>
+          <div class="dlm-hero-times"><span data-dlm-hero-elapsed>0:00</span><span data-dlm-hero-time></span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
   {{!-- Header --}}
-  <header class="dlr-header">
+  <header class="dlr-header app-desk-only">
     <img src="{{asset "images/daily-liturgy-logo.png"}}" alt="The Daily Liturgy" class="dlr-header-logo" />
     <h1 class="dlr-title" data-dlr-title>Loading&hellip;</h1>
     <p class="dlr-season" data-dlr-season></p>
@@ -30,9 +56,9 @@
 
   {{!-- Navigation --}}
   <nav class="dlr-nav" data-dlr-nav>
-    <button class="dlr-nav-btn" data-dlr-prev aria-label="Previous day">&larr;</button>
+    <button class="dlr-nav-btn" data-dlr-prev aria-label="Previous day"><span class="app-desk-only">&larr;</span><svg class="app-only" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
     <button class="dlr-nav-today" data-dlr-today>Today</button>
-    <button class="dlr-nav-btn" data-dlr-next aria-label="Next day" disabled>&rarr;</button>
+    <button class="dlr-nav-btn" data-dlr-next aria-label="Next day" disabled><span class="app-desk-only">&rarr;</span><svg class="app-only" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   </nav>
 
   {{!-- Catch-up notice --}}
@@ -42,7 +68,7 @@
   {{!-- .dlr-podcast carries the glow; .dlr-podcast-glass is the frosted
         pane over it. backdrop-filter only samples what is painted behind
         the element, so the glow has to live on an ancestor. --}}
-  <div class="dlr-podcast" data-dlr-podcast hidden>
+  <div class="dlr-podcast app-desk-only" data-dlr-podcast hidden>
     <div class="dlr-podcast-glass">
     <div class="dlr-podcast-head">
       <p class="dlr-label">Listen</p>
@@ -271,11 +297,24 @@
 
 <script src="{{asset "js/lib/dl-scripture.js"}}&amp;frv=1a4b4027e5db272e"></script>
 <script src="{{asset "js/daily-liturgy-reader.js"}}&amp;frv=3afd789eb601c6a2"></script>
+<script src="{{asset "js/app-liturgy.js"}}" defer></script>
 
 {{else}}
 {{!-- Not signed in: show gate --}}
 <main class="dlr-gate">
-  <div class="dlr-gate-inner">
+  {{!-- Phone header (840px and below). app-liturgy.js fills in the day from the calendar. --}}
+  <header class="app-hero dlm-hero app-only" data-dlm-gate>
+    <div class="app-hero-in">
+      <img class="dlm-hero-logo" src="{{asset "images/daily-liturgy-logo-light.png"}}" alt="The Daily Liturgy" width="150" height="46" />
+      <p class="app-t" data-dlm-hero-title hidden></p>
+      <p class="app-s" data-dlm-hero-season hidden></p>
+      <p class="dlm-gate-t" role="heading" aria-level="1">Subscribe to read online.</p>
+      <p class="app-s">The online Daily Liturgy reader is available to Subscribers. Subscribe free to read today's devotional, Scripture readings, and the full archive.</p>
+      <a href="/daily-liturgy/#subscribe" class="dlm-gate-cta">Subscribe free</a>
+      <p class="dlm-gate-sign"><a href="#/portal/signin">Sign in</a></p>
+    </div>
+  </header>
+  <div class="dlr-gate-inner app-desk-only">
     <img src="{{asset "images/daily-liturgy-logo.png"}}" alt="The Daily Liturgy" class="dlr-gate-logo" width="320" height="97" />
     <h1 class="dlr-gate-title">Subscribe to read online.</h1>
     <p class="dlr-gate-desc">The online Daily Liturgy reader is available to Subscribers. Subscribe free to read today's devotional, Scripture readings, and the full archive.</p>
@@ -285,4 +324,5 @@
     </div>
   </div>
 </main>
+<script src="{{asset "js/app-liturgy.js"}}" defer></script>
 {{/if}}
