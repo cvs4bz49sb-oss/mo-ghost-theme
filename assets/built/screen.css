@@ -3418,7 +3418,7 @@ body {
 .mo-optin-bar {
   position: fixed;
   left: 50%;
-  bottom: 20px;
+  bottom: calc(20px + var(--app-tabbar-h));
   transform: translateX(-50%);
   z-index: 9000;
   display: flex;
@@ -10571,7 +10571,7 @@ html[data-theme="dark"] .feature-gate-modal-body {
 .gift-toast {
   position: fixed;
   left: 50%;
-  bottom: 32px;
+  bottom: calc(32px + var(--app-tabbar-h));
   transform: translateX(-50%) translateY(16px);
   background: var(--color-dark);
   color: var(--color-white);
@@ -15939,7 +15939,7 @@ a.sp-match-title:hover { color: var(--color-primary-text); }
   .slide-in.has-image {
     left: 0;
     right: 0;
-    bottom: 0;
+    bottom: var(--app-tabbar-h);
     width: 100%;
     display: grid;
     column-gap: 14px;
@@ -28225,7 +28225,7 @@ body:has(.welcome-page) .site-header { position: static; flex: 0 0 auto; }
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: var(--app-tabbar-h);
   z-index: 1100;
   pointer-events: none;
 }
@@ -28334,10 +28334,10 @@ body:has(.journal-address.is-open) .mo-version-banner { display: none; }
 /* Bar plus tab, so the last line of a page clears it. */
 body.has-journal-address { padding-bottom: 34px; }
 /* A paid-audience slide-in would otherwise land on the tab. */
-body.has-journal-address .slide-in { bottom: 58px; }
+body.has-journal-address .slide-in { bottom: calc(58px + var(--app-tabbar-h)); }
 @media (max-width: 640px) {
   body.has-journal-address .slide-in,
-  body.has-journal-address .slide-in.has-image { bottom: 34px; }
+  body.has-journal-address .slide-in.has-image { bottom: calc(34px + var(--app-tabbar-h)); }
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -28356,7 +28356,7 @@ body.has-journal-address .slide-in { bottom: 58px; }
 
 .mo-version-banner {
   position: fixed;
-  bottom: 56px;
+  bottom: calc(56px + var(--app-tabbar-h));
   right: clamp(12px, 4vw, 24px);
   max-width: min(92vw, 380px);
   z-index: 1150;
@@ -28416,7 +28416,7 @@ body.has-journal-address .slide-in { bottom: 58px; }
   opacity: 0.75;
 }
 @media (max-width: 640px) {
-  .mo-version-banner { left: 12px; right: 12px; max-width: none; bottom: 34px; }
+  .mo-version-banner { left: 12px; right: 12px; max-width: none; bottom: calc(34px + var(--app-tabbar-h)); }
 }
 
 /* ── HEADER MENU (partials/nav-mega.hbs, assets/js/nav-mega.js) ─────────
@@ -29319,7 +29319,7 @@ a.mm-trigger:hover { text-decoration: none; }
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: var(--app-tabbar-h);
   z-index: 1090; /* under .feature-gate-modal (1100) */
   background: var(--mo-ground);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
@@ -29393,13 +29393,13 @@ html.has-mo-player body.has-journal-address { padding-bottom: calc(var(--mo-play
 /* Other fixed bottom UI moves up to sit above the bar while it is open. */
 /* The journal address tab rises from the player's top edge instead of
    its own 8px strip, which would sit on the bar as a second band. */
-html.has-mo-player .journal-address { bottom: var(--mo-player-h, 96px); }
+html.has-mo-player .journal-address { bottom: calc(var(--mo-player-h, 96px) + var(--app-tabbar-h)); }
 html.has-mo-player .journal-address-bar { height: 0; }
 html.has-mo-player .journal-address-panel { bottom: 0; }
 html.has-mo-player .slide-in,
 html.has-mo-player .mo-version-banner,
-html.has-mo-player .gift-toast { bottom: calc(var(--mo-player-h, 96px) + 16px); }
-html.has-mo-player body.has-journal-address .slide-in { bottom: calc(var(--mo-player-h, 96px) + 50px); }
+html.has-mo-player .gift-toast { bottom: calc(var(--mo-player-h, 96px) + 16px + var(--app-tabbar-h)); }
+html.has-mo-player body.has-journal-address .slide-in { bottom: calc(var(--mo-player-h, 96px) + 50px + var(--app-tabbar-h)); }
 
 .mo-player-inner {
   display: grid;
@@ -30088,7 +30088,7 @@ html[data-theme="dark"] .article-content.is-following-along [data-mo-follow]::af
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: var(--app-tabbar-h);
   z-index: 900;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) minmax(180px, 240px) auto;
@@ -30185,3 +30185,184 @@ html.has-eoy-bar:not(.has-mo-player) body:not(.has-journal-address) { padding-bo
   .eoy-bar-figures { margin-top: 4px; font-size: 12.5px; }
   html.has-eoy-bar:not(.has-mo-player) body:not(.has-journal-address) { padding-bottom: var(--eoy-bar-h, 200px); }
 }
+
+/* =============================================================
+   MOBILE APP SHELL: tab bar, Add to Home Screen strip and sheet
+   partials/app-tabbar.hbs, partials/app-install.hbs,
+   assets/js/boot/app-shell.js. --app-tabbar-h is 0 wherever the
+   tab bar does not show, and every bottom-fixed element above
+   (player, year-end bar, journal address, slide-in, banners,
+   toasts) adds it to its own bottom so it stacks on the bar.
+   ============================================================= */
+:root { --app-tabbar-h: 0px; }
+.app-tabbar,
+.app-tabbar-space { display: none; }
+@media (max-width: 840px) {
+  html:not(.no-app-tabbar) { --app-tabbar-h: calc(57px + env(safe-area-inset-bottom, 0px)); }
+  /* From the Home Screen iOS reports no inset without viewport-fit=cover,
+     so leave room for the home indicator. */
+  html.is-app:not(.no-app-tabbar) { --app-tabbar-h: calc(57px + max(env(safe-area-inset-bottom, 0px), 18px)); }
+  html:not(.no-app-tabbar) .app-tabbar { display: grid; }
+  html:not(.no-app-tabbar) .app-tabbar-space { display: block; height: var(--app-tabbar-h); }
+  /* The open site menu needs the whole screen, sign-in buttons included. */
+  html:has(.mobile-nav:not([hidden])) .app-tabbar { display: none; }
+}
+.app-tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* Above the article audio player (1090) so the tucked player slides under it. */
+  z-index: 1095;
+  grid-template-columns: repeat(5, 1fr);
+  padding-bottom: calc(var(--app-tabbar-h) - 57px);
+  background: var(--color-page);
+  border-top: 1px solid var(--color-rule);
+}
+.app-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 56px;
+  padding: 6px 0 4px;
+  color: var(--color-muted);
+  font: 400 11px/1.1 var(--font-body);
+  text-decoration: none;
+}
+.app-tab svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.app-tab:hover { color: var(--color-dark); text-decoration: none; }
+.app-tab[aria-current="page"] { color: var(--color-primary-text); font-weight: 600; }
+.app-tab[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-primary);
+}
+.app-tab:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -3px; }
+html[data-theme="dark"] .app-tabbar { background: #33302d; border-top-color: rgba(233, 222, 200, 0.18); }
+html[data-theme="dark"] .app-tab { color: #b8ab98; }
+html[data-theme="dark"] .app-tab[aria-current="page"] { color: #ee7d51; }
+/* faith-received.css places the survey at bottom: 0; it loads on TFR pages that keep the tab bar. */
+html .fr-survey { bottom: var(--app-tabbar-h); }
+
+.app-install[hidden] { display: none; }
+.app-install {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 20px 10px;
+  background: var(--color-page);
+  border-bottom: 1px solid var(--color-rule);
+}
+.app-install-line { margin: 0; font-size: 16px; line-height: 1.4; color: var(--color-dark); }
+.app-install-orn { color: var(--color-primary); }
+.app-install-actions { display: flex; align-items: center; gap: 18px; }
+.app-install-open { min-height: 44px; }
+.app-install-later {
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  font: 400 15px var(--font-body);
+  color: var(--color-dark);
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.app-install-later:hover { text-decoration-color: var(--color-primary); }
+@media (min-width: 641px) {
+  .app-install { flex-direction: row; align-items: center; justify-content: space-between; padding: 8px 40px; }
+}
+
+.app-install-sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100% - 24px);
+  margin: auto auto 0;
+  padding: 16px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+  border: 0;
+  border-top: 1px solid var(--color-rule);
+  border-radius: 3px 3px 0 0;
+  background: var(--color-page);
+  color: var(--color-dark);
+  font-family: var(--font-body);
+}
+.app-install-sheet::backdrop { background: rgba(45, 41, 39, 0.45); }
+.app-install-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 10px; }
+.app-install-title { margin: 0; font: 600 20px/1.25 var(--font-body); color: var(--color-dark); }
+.app-install-sub { margin: 4px 0 0; font-size: 15px; color: var(--color-muted); }
+.app-install-close {
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  font: 400 15px var(--font-body);
+  color: var(--color-dark);
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.app-install-steps { margin: 0; padding: 0; list-style: none; counter-reset: app-step; }
+.app-install-steps[hidden],
+.app-install-steps-wrap[hidden] { display: none; }
+.app-install-steps li {
+  counter-increment: app-step;
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 8px 10px;
+  padding: 12px 0;
+  border-top: 1px solid var(--color-rule);
+  font-size: 17px;
+  line-height: 1.45;
+}
+.app-install-steps li::before { content: counter(app-step); font-weight: 600; color: var(--color-primary-text); }
+.app-install-ctl {
+  grid-column: 2;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  background: #fff;
+  border: 1px solid var(--color-rule);
+  border-radius: 3px;
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.app-install-ctl svg { width: 20px; height: 20px; fill: none; stroke: var(--color-dark); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.app-install-note,
+.app-install-fallback-label,
+.app-install-fallback { margin: 0; padding: 12px 0; border-top: 1px solid var(--color-rule); font-size: 15px; }
+.app-install-fallback-label {
+  padding-bottom: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.app-install-fallback { border-top: 0; padding-top: 4px; font-size: 17px; }
+.app-install-native { width: 100%; min-height: 48px; margin: 4px 0 12px; }
+.app-install-native[hidden] { display: none; }
+.app-install-end { display: flex; gap: 16px; align-items: center; padding-top: 14px; border-top: 1px solid var(--color-rule); }
+.app-install-end p { margin: 0; font-size: 16px; line-height: 1.45; }
+.app-install-icon { display: flex; flex-direction: column; align-items: center; gap: 5px; flex: none; font-size: 12px; }
+.app-install-icon img { width: 60px; height: 60px; border-radius: 14px; border: 1px solid var(--color-rule); }

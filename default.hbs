@@ -104,6 +104,12 @@
     <script src="{{asset "js/page/faith-site-theme.js"}}&amp;frv=908938b20b808b3c"></script>
     <link rel="stylesheet" href="{{asset "css/faith-site-theme.css"}}&amp;frv=0f20fdb4cbab780f">
     <meta name="theme-color" content="#1d1b18">
+    {{!-- Home Screen install: manifest for Android and desktop, Apple tags for iOS. --}}
+    <link rel="manifest" href="{{asset "manifest.json"}}">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Mere O">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -306,7 +312,7 @@
 
     <link rel="icon" type="image/jpeg" href="{{asset "images/mere-o-fav-icon.jpg"}}" />
     <link rel="shortcut icon" type="image/jpeg" href="{{asset "images/mere-o-fav-icon.jpg"}}" />
-    <link rel="apple-touch-icon" href="{{asset "images/mere-o-fav-icon.jpg"}}" />
+    <link rel="apple-touch-icon" href="{{asset "images/app/icon-180.png"}}" />
 </head>
 <body class="{{body_class}}"
       {{#if @custom.podcast_feed_url}}data-podcast-feed-url="{{@custom.podcast_feed_url}}"{{/if}}
@@ -447,6 +453,8 @@
          back down" pop-in. --}}
     <script src="{{asset "js/boot/header-behaviors.js"}}&amp;frv=a9404138cecf90d3"></script>
 
+    {{> "app-install"}}
+
     {{{body}}}
 
     <footer class="site-footer" data-hm-section="footer">
@@ -539,6 +547,7 @@
          dark-mode, feature-gate, search, header-behaviors, commonplace,
          liturgical-calendar, slide-in, heatmap-collect, topic-filter,
          podcast-feed, title-cleanup, viewport-fix. --}}
+    {{> "app-tabbar"}}
     {{> "year-end-bar"}}
     <script src="{{asset "built/site.min.js"}}"></script>
     <script src="{{asset "js/page/eoy-track-v2.js"}}"></script>

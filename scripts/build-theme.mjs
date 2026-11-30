@@ -67,6 +67,9 @@ const BUNDLES = [
       // bundle, and faith-work-bookmarks.js is loaded by pages ahead of
       // it. See assets/js/boot/tfr-tier.js.
       "assets/js/boot/tfr-tier.js",
+      // Tab bar and Add to Home Screen. In boot so the skip class lands before
+      // the tab bar paints and beforeinstallprompt has a listener in time.
+      "assets/js/boot/app-shell.js",
       "assets/js/vendor/purify.min.js",
     ],
   },
