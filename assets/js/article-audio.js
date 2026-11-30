@@ -831,7 +831,9 @@
 
     function band() {
       const h = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--mo-player-h")) || 0;
-      return { top: 72, bottom: window.innerHeight - h - 24 };
+      // The player sits on the mobile tab bar; --app-tabbar-h is a calc() that does not parse, so measure the bar.
+      const tabbar = document.querySelector("[data-app-tabbar]");
+      return { top: 72, bottom: window.innerHeight - h - (tabbar ? tabbar.offsetHeight : 0) - 24 };
     }
 
     function inView(elm) {

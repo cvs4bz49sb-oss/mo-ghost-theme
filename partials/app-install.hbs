@@ -1,0 +1,74 @@
+{{!-- Add to Home Screen: a strip under the header on phones and tablets, and a
+     sheet with the steps for the reader's browser. The strip shows only under
+     html.show-app-install, which assets/js/boot/app-shell.js sets before this
+     is parsed, so it never appears late and pushes the page down. --}}
+<aside class="app-install" data-app-install aria-label="Add to Home Screen">
+    <p class="app-install-line"><span class="app-install-orn" aria-hidden="true">&#10087;</span> Keep Mere Orthodoxy on your Home Screen</p>
+    <div class="app-install-actions">
+        <button type="button" class="btn btn-solid app-install-open" data-app-install-open data-hm-goal="app-install-open">Show me how</button>
+        <button type="button" class="app-install-later" data-app-install-dismiss data-hm-goal="app-install-not-now">Not now</button>
+    </div>
+</aside>
+
+<dialog class="app-install-sheet" data-app-install-sheet aria-labelledby="app-install-title">
+    <div class="app-install-head">
+        <div>
+            <p class="app-install-title" id="app-install-title">Add Mere Orthodoxy to your Home Screen</p>
+            <p class="app-install-sub" data-app-install-sub></p>
+        </div>
+        <button type="button" class="app-install-close" data-app-install-close>Close</button>
+    </div>
+
+    <ul class="app-install-why">
+        <li>One tap to the day&rsquo;s Daily Liturgy.</li>
+        <li>Essays, The Faith Received and the podcasts in one place.</li>
+        <li>It opens full screen without the browser&rsquo;s address bar and toolbars.</li>
+    </ul>
+
+    <ol class="app-install-steps" data-device="ios-safari" data-sub="Steps for Safari on iPhone." hidden>
+        <li><span>Tap the <strong>Share</strong> button (square with an arrow) in the bottom toolbar.</span>
+            <span class="app-install-ctl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 9.5h-2v11h11v-11h-2"/><path d="M12 3.5v11"/><path d="M8.7 6.8 12 3.5l3.3 3.3"/></svg></span></li>
+        <li><span>Scroll down and tap <strong>Add to Home Screen</strong>.</span>
+            <span class="app-install-ctl app-install-ctl--row" aria-hidden="true">Add to Home Screen <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg></span></li>
+        <li><span>Leave <strong>Open as Web App</strong> on, then tap <strong>Add</strong>.</span></li>
+    </ol>
+
+    <div class="app-install-steps-wrap" data-device="ios-chrome" data-sub="Steps for Chrome on iPhone." hidden>
+        <ol class="app-install-steps">
+            <li><span>Tap the <strong>Share</strong> button in the address bar.</span>
+                <span class="app-install-ctl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 9.5h-2v11h11v-11h-2"/><path d="M12 3.5v11"/><path d="M8.7 6.8 12 3.5l3.3 3.3"/></svg></span></li>
+            <li><span>Tap <strong>Add to Home Screen</strong>.</span></li>
+            <li><span>Tap <strong>Add</strong>.</span></li>
+        </ol>
+        <p class="app-install-note">Safari is the most reliable browser for this on iPhone.</p>
+    </div>
+
+    <ol class="app-install-steps" data-device="ipad-safari" data-sub="Steps for Safari on iPad." hidden>
+        <li><span>Tap the <strong>Share</strong> button at the top right of the toolbar.</span>
+            <span class="app-install-ctl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 9.5h-2v11h11v-11h-2"/><path d="M12 3.5v11"/><path d="M8.7 6.8 12 3.5l3.3 3.3"/></svg></span></li>
+        <li><span>Tap <strong>Add to Home Screen</strong>.</span></li>
+        <li><span>Tap <strong>Add</strong>.</span></li>
+    </ol>
+
+    <div class="app-install-steps-wrap" data-device="android-chrome" data-sub="For Chrome on Android." hidden>
+        <button type="button" class="btn btn-solid app-install-native" data-app-install-native data-hm-goal="app-install-native" hidden>Install</button>
+        <p class="app-install-fallback-label">If there is no Install button</p>
+        <p class="app-install-fallback">Tap the three-dot menu, then <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+    </div>
+
+    <ol class="app-install-steps" data-device="samsung" data-sub="Steps for Samsung Internet." hidden>
+        <li><span>Tap the <strong>menu</strong> (three lines) at the bottom.</span>
+            <span class="app-install-ctl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></li>
+        <li><span>Tap <strong>Add page to</strong>.</span></li>
+        <li><span>Tap <strong>Home screen</strong>.</span></li>
+        <li><span>Tap <strong>Add</strong>.</span></li>
+    </ol>
+
+    <div class="app-install-end">
+        <span class="app-install-icon">
+            <img src="{{asset "images/app/icon-180.png"}}" alt="" width="60" height="60" loading="lazy" />
+            <span>Mere O</span>
+        </span>
+        <p>Once it is on your Home Screen, open Mere Orthodoxy from there.</p>
+    </div>
+</dialog>

@@ -1,0 +1,174 @@
+/*
+ * Mobile app shell: hides the tab bar where a page has its own bottom
+ * controls, marks the current tab, runs the Add to Home Screen strip
+ * (partials/app-tabbar.hbs, partials/app-install.hbs) and reports how the
+ * app is used: anonymous Plausible events for counts, member events
+ * through mo-kit for who.
+ *
+ * The page decisions are made here, before the strip and tab bar are
+ * parsed, so neither one appears late and shifts the page.
+ */
+(function () {
+  const root = document.documentElement;
+  const path = `${window.location.pathname.toLowerCase().replace(/\/+$/, "")}/`;
+  const under = (prefix) => path.indexOf(prefix) === 0;
+
+  // Pages with their own bottom dock or a full-screen workspace. A path
+  // covers itself and everything under it.
+  const TFR_TOOLS = [
+    "read", "readen", "review", "reader", "search", "compare", "pins", "desk", "ask",
+    "ask-workspace", "scripture", "connections", "constellations", "web", "dictionary",
+    "dtc", "commentary-decks", "fathers", "authors", "author",
+  ];
+  const NO_TABBAR = ["/admin/", "/digest-gen/", "/welcome/", "/complete-membership/"]
+    .concat(TFR_TOOLS.map((name) => `/the-faith-received/${name}/`));
+  // Checkout and sign-up pages carry their own ask; the strip would compete.
+  const NO_STRIP = ["/membership/", "/give/", "/year-end/", "/donate/", "/join/", "/manage/", "/success/", "/offer/", "/student/"];
+  const DISMISS_KEY = "mo_app_install_dismissed";
+  const DISMISS_DAYS = 30;
+  const OPENED_KEY = "mo_app_opened";
+
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const mode = standalone ? "Home Screen" : "Browser";
+
+  function detectDevice() {
+    const ua = window.navigator.userAgent;
+    if (/SamsungBrowser/.test(ua)) return "samsung";
+    if (/iPhone|iPod/.test(ua)) return /CriOS|FxiOS|EdgiOS/.test(ua) ? "ios-chrome" : "ios-safari";
+    // iPadOS reports a Mac user agent; touch points tell them apart.
+    if (/iPad/.test(ua) || (/Macintosh/.test(ua) && window.navigator.maxTouchPoints > 1)) return "ipad-safari";
+    if (/Android/.test(ua) && /Chrome\//.test(ua)) return "android-chrome";
+    return null;
+  }
+  const device = detectDevice();
+
+  function dismissedRecently() {
+    try {
+      const at = Number(window.localStorage.getItem(DISMISS_KEY));
+      return at > 0 && Date.now() - at < DISMISS_DAYS * 864e5;
+    } catch (e) {
+      return false; // storage blocked: show the strip
+    }
+  }
+
+  // Counts in Plausible (anonymous). The proxy script defines
+  // window.plausible; when an ad blocker removed it there is nothing to report to.
+  function track(name, props) {
+    if (typeof window.plausible !== "function") return;
+    window.plausible(name, {props: {mode, device: device || "other", ...props}});
+  }
+
+  const noTabbar = NO_TABBAR.some(under);
+  if (noTabbar) root.classList.add("no-app-tabbar");
+  if (standalone) root.classList.add("is-app");
+  // An essay reached from a link came to be read: the strip waits for the
+  // homepage, the liturgy, the library or the dashboard.
+  const onEssay = document.body.classList.contains("post-template");
+  if (device && !standalone && !noTabbar && !onEssay && !NO_STRIP.some(under) && !dismissedRecently()) {
+    root.classList.add("show-app-install");
+  }
+
+  let installPrompt = null;
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    installPrompt = event;
+    document.querySelectorAll("[data-app-install-native]").forEach((button) => { button.hidden = false; });
+  });
+  window.addEventListener("appinstalled", () => {
+    root.classList.remove("show-app-install");
+    track("App Installed");
+    if (window.__kitEmit) window.__kitEmit("app_installed", {device});
+  });
+
+  function markTab() {
+    const tabs = Array.prototype.slice.call(document.querySelectorAll("[data-app-tab]"));
+    tabs.forEach((tab) => tab.removeAttribute("aria-current"));
+    let current = window.location.hash === "#listen"
+      ? document.querySelector("[data-app-tab-listen]")
+      : tabs.find((tab) => tab.getAttribute("data-app-tab").split(" ").some(under));
+    if (!current && (path === "/" || document.body.matches(".home-template, .post-template, .tag-template, .author-template"))) {
+      current = document.querySelector("[data-app-tab-home]");
+    }
+    if (current) current.setAttribute("aria-current", "page");
+  }
+
+  function setupTabs() {
+    markTab();
+    window.addEventListener("hashchange", markTab);
+    document.querySelectorAll("[data-app-tab]").forEach((tab) => {
+      tab.addEventListener("click", () => track("App Tab", {tab: tab.textContent.trim()}));
+    });
+  }
+
+  function setupInstall() {
+    const strip = document.querySelector("[data-app-install]");
+    const sheet = document.querySelector("[data-app-install-sheet]");
+    if (!strip || !sheet || !root.classList.contains("show-app-install")) return;
+
+    let steps = null;
+    sheet.querySelectorAll("[data-device]").forEach((el) => {
+      const match = el.getAttribute("data-device") === device;
+      el.hidden = !match;
+      if (match) steps = el;
+    });
+    sheet.querySelector("[data-app-install-sub]").textContent = steps.getAttribute("data-sub");
+
+    strip.querySelector("[data-app-install-open]").addEventListener("click", () => {
+      track("App Install Sheet");
+      // <dialog> arrived in iOS 15.4; older phones get the steps inline instead.
+      if (typeof sheet.showModal === "function") sheet.showModal();
+      else sheet.setAttribute("open", "");
+    });
+    strip.querySelector("[data-app-install-dismiss]").addEventListener("click", () => {
+      root.classList.remove("show-app-install");
+      track("App Install Not Now");
+      try {
+        window.localStorage.setItem(DISMISS_KEY, String(Date.now()));
+      } catch (e) {
+        // storage blocked: the strip stays hidden for this page only
+      }
+    });
+    sheet.querySelector("[data-app-install-close]").addEventListener("click", () => sheet.close());
+    // The dialog itself is the target for taps on its padding as well as on
+    // the backdrop, so close only when the tap lands outside its box.
+    sheet.addEventListener("click", (event) => {
+      if (event.target !== sheet) return;
+      const box = sheet.getBoundingClientRect();
+      const outside = event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+      if (outside) sheet.close();
+    });
+
+    const native = sheet.querySelector("[data-app-install-native]");
+    // Chrome may have offered the prompt before this button was parsed.
+    native.hidden = !installPrompt;
+    native.addEventListener("click", async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      installPrompt = null;
+      native.hidden = true;
+      if (choice.outcome === "accepted") sheet.close();
+    });
+  }
+
+  // One "opened" a day from the Home Screen: Plausible counts it for everyone,
+  // mo-kit records it against a signed-in member.
+  function reportOpen() {
+    if (!standalone) return;
+    const today = new Date().toISOString().slice(0, 10);
+    try {
+      if (window.localStorage.getItem(OPENED_KEY) === today) return;
+      window.localStorage.setItem(OPENED_KEY, today);
+    } catch (e) {
+      // storage blocked: report this open; the day's dedup also runs in mo-kit
+    }
+    track("App Opened");
+    if (window.__kitEmit) window.__kitEmit("app_opened", {device});
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    setupTabs();
+    setupInstall();
+    reportOpen();
+  });
+})();

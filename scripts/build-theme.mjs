@@ -67,6 +67,7 @@ const BUNDLES = [
       // bundle, and faith-work-bookmarks.js is loaded by pages ahead of
       // it. See assets/js/boot/tfr-tier.js.
       "assets/js/boot/tfr-tier.js",
+      "assets/js/boot/app-shell.js",
       "assets/js/vendor/purify.min.js",
     ],
   },
