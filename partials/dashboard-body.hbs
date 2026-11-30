@@ -2,7 +2,36 @@
      preview). Editorial two-column layout: <details> modules on
      the left, identity rail on the right. --}}
 
-<section class="hero dashboard-hero">
+{{!-- Phones and tablets (app-pages.css, app-dashboard.css): the dark photo
+     header from the approved mockup. assets/js/app-dashboard.js fills the
+     greeting, the church-year week with its Collect, and the two tiles.
+     Desktop keeps the hero below. --}}
+<header class="app-hero app-only app-dash-hero" style="--app-photo:url({{asset "images/year-end/hero.jpg"}});--app-photo-pos:center 0px">
+  <div class="app-hero-in">
+    <p class="app-k">Member Dashboard</p>
+    <h1 class="app-t"><span data-app-greeting>Good morning</span>, {{#if @member.firstname}}{{@member.firstname}}{{else}}friend{{/if}}.</h1>
+    <details class="app-dash-season" data-app-week hidden>
+      <summary><span data-app-week-label></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 6l6 6-6 6"/></svg></summary>
+      <div class="app-dash-collect">
+        <p class="app-k">The Collect</p>
+        <p class="app-dash-collect-text" data-app-collect></p>
+        <p class="app-dash-collect-src">The Book of Common Prayer (1979)</p>
+      </div>
+    </details>
+    <div class="app-dash-tiles">
+      <a class="app-dash-tile" href="/daily-liturgy/read/">
+        <span class="app-dash-tile-k">Today&rsquo;s Devotional</span>
+        <span class="app-dash-tile-t" data-app-devotional>The Daily Liturgy</span>
+      </a>
+      <a class="app-dash-tile" href="/the-faith-received/" data-app-continue>
+        <span class="app-dash-tile-k" data-app-continue-k>The Faith Received</span>
+        <span class="app-dash-tile-t" data-app-continue-t>Open the library</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="hero dashboard-hero app-desk-only">
   <div class="container">
     <p class="hero-kicker"><span class="dot"></span> Member Dashboard</p>
     <h1 class="hero-headline">
@@ -75,24 +104,25 @@
              same server-stored data via the same dashboard.js — so this is a
              navigation change only; nothing about the data changes. Counts are
              filled read-only by dashboard.js (hydrateCardCounts). --}}
+        <h2 class="app-dash-label app-only">Your library</h2>
         <div class="dash-cards">
           <a class="dash-card" href="/dashboard/bookmarks/">
             <span class="dash-card-kind">Saved</span>
             <h2 class="dash-card-title"><em>Bookmarks</em></h2>
             <p class="dash-card-meta">Articles you've saved to read later.</p>
-            <span class="dash-card-foot"><span class="dash-card-count" data-card-count="bookmarks"></span><span class="dash-card-open">Open &rarr;</span></span>
+            <span class="dash-card-foot"><span class="dash-card-count" data-card-count="bookmarks"></span><span class="dash-card-open">Open<span class="app-desk-only"> &rarr;</span></span></span>
           </a>
           <a class="dash-card" href="/dashboard/commonplace/">
             <span class="dash-card-kind">Collected</span>
             <h2 class="dash-card-title"><em>Commonplace Book</em></h2>
             <p class="dash-card-meta">Passages and quotations you've kept.</p>
-            <span class="dash-card-foot"><span class="dash-card-count" data-card-count="commonplace"></span><span class="dash-card-open">Open &rarr;</span></span>
+            <span class="dash-card-foot"><span class="dash-card-count" data-card-count="commonplace"></span><span class="dash-card-open">Open<span class="app-desk-only"> &rarr;</span></span></span>
           </a>
           <a class="dash-card" href="/dashboard/history/">
             <span class="dash-card-kind">Read</span>
             <h2 class="dash-card-title"><em>Reading History</em></h2>
             <p class="dash-card-meta">Everything you've read, most recent first.</p>
-            <span class="dash-card-foot"><span class="dash-card-count" data-card-count="history"></span><span class="dash-card-open">Open &rarr;</span></span>
+            <span class="dash-card-foot"><span class="dash-card-count" data-card-count="history"></span><span class="dash-card-open">Open<span class="app-desk-only"> &rarr;</span></span></span>
           </a>
           {{!-- Works saved from the library, and the passages kept from
                it. The works are in the same mo-kit bookmark store as
@@ -105,7 +135,7 @@
             <span class="dash-card-kind">Saved</span>
             <h2 class="dash-card-title"><em>The Faith Received</em></h2>
             <p class="dash-card-meta">Works you've saved and passages you've kept.</p>
-            <span class="dash-card-foot"><span class="dash-card-count" data-card-count="faith-received"></span><span class="dash-card-open">Open &rarr;</span></span>
+            <span class="dash-card-foot"><span class="dash-card-count" data-card-count="faith-received"></span><span class="dash-card-open">Open<span class="app-desk-only"> &rarr;</span></span></span>
           </a>
 
           {{!-- Institution card — revealed by dashboard.js (hydrateInstitutions)
@@ -119,7 +149,7 @@
                  fails. --}}
             <h2 class="dash-card-title"><em data-institution-card-name>Your organization</em></h2>
             <p class="dash-card-meta">Essays and episodes picked for you.</p>
-            <span class="dash-card-foot"><span class="dash-card-count" data-institution-card-count></span><span class="dash-card-open">Open &rarr;</span></span>
+            <span class="dash-card-foot"><span class="dash-card-count" data-institution-card-count></span><span class="dash-card-open">Open<span class="app-desk-only"> &rarr;</span></span></span>
           </a>
 
           {{!-- Refer a Friend — an action card (no standalone page; it carries
@@ -150,7 +180,7 @@
           <p class="eyebrow">Institution Admin</p>
           <p class="dashboard-rail-tier"><em data-institution-admin-name>Your Institution</em></p>
           <p class="dashboard-rail-meta">Manage members, view signups, and curate content for your institution.</p>
-          <a href="/institution-manage/" class="dashboard-rail-link">Open Institution Dashboard &rarr;</a>
+          <a href="/institution-manage/" class="dashboard-rail-link">Open Institution Dashboard<span class="app-desk-only"> &rarr;</span></a>
         </div>
         <div class="dashboard-rail-sep" data-institution-admin-sep aria-hidden="true" hidden></div>
 
@@ -196,7 +226,7 @@
           <p class="eyebrow">Online Community</p>
           <p class="dashboard-rail-tier"><em>Society of St. Anne's</em></p>
           <p class="dashboard-rail-meta">Chat with fellow Mere Orthodoxy readers and contributors on the Society of St. Anne's Discord Server.</p>
-          <a href="https://discord.gg/ANU4jmAyjB" class="dashboard-rail-link" target="_blank" rel="noopener">Join the Conversation &rarr;</a>
+          <a href="https://discord.gg/ANU4jmAyjB" class="dashboard-rail-link" target="_blank" rel="noopener">Join the Conversation<span class="app-desk-only"> &rarr;</span></a>
         </div>
 
         <div class="dashboard-rail-sep" aria-hidden="true"></div>
@@ -205,7 +235,7 @@
           <p class="eyebrow">Journal Archive</p>
           <p class="dashboard-rail-tier"><em>Digital Editions</em></p>
           <p class="dashboard-rail-meta">Read every past issue of the print journal online.</p>
-          <a href="/dashboard/journals/" class="dashboard-rail-link">Open journal archive &rarr;</a>
+          <a href="/dashboard/journals/" class="dashboard-rail-link">Open journal archive<span class="app-desk-only"> &rarr;</span></a>
         </div>
 
         <div class="dashboard-rail-sep" aria-hidden="true"></div>
@@ -214,7 +244,7 @@
           <p class="eyebrow">Ebooks</p>
           <p class="dashboard-rail-tier"><em>Reading Library</em></p>
           <p class="dashboard-rail-meta">Every Mere Orthodoxy ebook, online or PDF.</p>
-          <a href="/dashboard/ebooks/" class="dashboard-rail-link">Open ebook library &rarr;</a>
+          <a href="/dashboard/ebooks/" class="dashboard-rail-link">Open ebook library<span class="app-desk-only"> &rarr;</span></a>
         </div>
 
         <div class="dashboard-rail-sep" aria-hidden="true"></div>
@@ -223,7 +253,7 @@
           <p class="eyebrow">Events</p>
           <p class="dashboard-rail-tier"><em>Event Library</em></p>
           <p class="dashboard-rail-meta">Watch every past online event on demand.</p>
-          <a href="/dashboard/replays/" class="dashboard-rail-link">Open event library &rarr;</a>
+          <a href="/dashboard/replays/" class="dashboard-rail-link">Open event library<span class="app-desk-only"> &rarr;</span></a>
         </div>
 
         <div class="dashboard-rail-sep" aria-hidden="true"></div>
@@ -232,7 +262,7 @@
           <p class="eyebrow">Daily Office</p>
           <p class="dashboard-rail-tier"><em>Morning &amp; Evening Prayer</em></p>
           <p class="dashboard-rail-meta">Pray the Daily Office from the 1928 Book of Common Prayer.</p>
-          <a href="/dashboard/prayer/" class="dashboard-rail-link">Open Daily Office &rarr;</a>
+          <a href="/dashboard/prayer/" class="dashboard-rail-link">Open Daily Office<span class="app-desk-only"> &rarr;</span></a>
         </div>
 
         <div class="dashboard-rail-sep" aria-hidden="true"></div>
@@ -243,7 +273,7 @@
           <label class="dashboard-rail-select">
             <select data-liturgical-select>
               <option value="off">Standard</option>
-              <option value="auto">Liturgical Calendar (auto)</option>
+              <option value="auto">Liturgical Calendar (follows the church year)</option>
               <option value="advent">Advent</option>
               <option value="christmas">Christmas</option>
               <option value="epiphany">Epiphany</option>
@@ -317,7 +347,7 @@
                for most of the base is their HubSpot billing start. --}}
           <p class="dashboard-rail-since" data-member-since hidden>Member since <span data-member-since-date></span></p>
           <p class="dashboard-rail-meta">Change your membership or your shipping address.</p>
-          <a href="/manage/" class="dashboard-rail-link">Manage Membership &rarr;</a>
+          <a href="/manage/" class="dashboard-rail-link">Manage Membership<span class="app-desk-only"> &rarr;</span></a>
         </div>
 
       </aside>

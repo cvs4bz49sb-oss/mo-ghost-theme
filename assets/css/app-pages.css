@@ -33,14 +33,10 @@
     background-position: center top, var(--app-photo-pos);
     background-size: 100% 100%, var(--app-photo-size);
   }
-  /* Text-first headers (Essays, Listen): the photo is a faint texture behind. */
+  /* Text-first headers (Essays, Listen): solid season colour, no photo. */
   .app-hero--flat {
     padding-top: 26px;
-    background-image:
-      linear-gradient(to bottom, rgb(var(--app-rgb) / 0.88), rgb(var(--app-rgb) / 0.94)),
-      var(--app-photo, none);
-    background-size: 100% 100%, cover;
-    background-position: center, center;
+    background-image: none;
   }
   .app-hero::before {
     content: "";

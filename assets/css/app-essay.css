@@ -1,0 +1,411 @@
+/*
+ * Essay page on phones and tablets (post.hbs), from the approved mockup
+ * (website/previews/pwa-install-mockup.html, essayPage()).
+ *
+ * Restyles the existing markup only. Every control keeps its own script:
+ * article-audio.js, article-bookmark.js, article-pdf.js, article-gift.js,
+ * dark-mode.js, post-gate.js, feature-gate.js, inline-signup.js, toc.js.
+ * post.hbs links it after screen.min.css. Equal specificity wins here.
+ * Desktop (841px and up) never sees any of it.
+ */
+@media (max-width: 840px) {
+
+  /* ---------- Header: kicker, title, dek ---------- */
+  body.post-template .article-header { padding: 30px 0 100px; }
+  body.post-template .article-header-inner { padding: 0 20px; }
+  body.post-template .article-topic { margin: 0 0 18px; }
+  body.post-template .article-title {
+    font-size: 36px;
+    line-height: 1.08;
+    margin: 0 0 12px;
+  }
+  body.post-template .article-dek {
+    font-size: 19px;
+    line-height: 1.4;
+    margin: 0 auto;
+  }
+
+  /* ---------- Byline: avatar over name over role, then date and read time ---------- */
+  body.post-template .article-meta {
+    margin-top: 22px;
+    padding-top: 20px;
+    gap: 8px 6px;
+  }
+  body.post-template .meta-authors[data-byline] .meta-author--candidate[data-tag-slug^="author-"],
+  body.post-template .meta-authors-fallback .meta-author {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    text-align: center;
+  }
+  body.post-template .meta-authors,
+  body.post-template .meta-authors-fallback { width: 100%; justify-content: center; }
+  body.post-template .meta-author .meta-avatar { margin-bottom: 10px; }
+  body.post-template .meta-author-name { line-height: 1.3; }
+  body.post-template .meta-item { letter-spacing: 0; }
+  body.post-template .meta-dot:not(.meta-dot--date) { display: none; }
+
+  /* ---------- Tools: Listen, Bookmark, PDF, Gift, Dark ----------
+     Each button stays the 40px circle screen.css draws. Its hover,
+     pressed and loading states are untouched. The hover tooltip becomes
+     a short caption under the circle. ::before widens the tap area to
+     56 by 66 so every target clears 44px. */
+  body.post-template .article-actions {
+    margin-top: 22px;
+    padding-bottom: 18px;
+    gap: 24px;
+  }
+  body.post-template .article-actions-icons { gap: 24px; }
+  body.post-template .article-actions .article-audio-trigger::before,
+  body.post-template .article-actions .article-bookmark::before,
+  body.post-template .article-actions .article-pdf::before,
+  body.post-template .article-actions .article-gift::before,
+  body.post-template .article-actions .article-theme::before {
+    content: "";
+    position: absolute;
+    inset: -4px -8px -22px;
+  }
+  body.post-template .article-actions .article-audio-label,
+  body.post-template .article-actions .article-bookmark-label,
+  body.post-template .article-actions .article-pdf-label,
+  body.post-template .article-actions .article-gift-label,
+  body.post-template .article-actions .article-theme-label {
+    display: block;
+    top: calc(100% + 5px);
+    transform: translateX(-50%);
+    opacity: 1;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    transition: none;
+  }
+  body.post-template .article-actions .article-audio-label::after,
+  body.post-template .article-actions .article-bookmark-label::after,
+  body.post-template .article-actions .article-pdf-label::after,
+  body.post-template .article-actions .article-gift-label::after,
+  body.post-template .article-actions .article-theme-label::after {
+    font-size: 10px;
+    line-height: 1.2;
+  }
+  body.post-template .article-audio-label::after { content: "Listen"; }
+  body.post-template .article-bookmark-label::after { content: "Bookmark"; }
+  body.post-template .article-bookmark.is-bookmarked .article-bookmark-label::after { content: "Saved"; }
+  body.post-template .article-pdf-label::after { content: "PDF"; }
+  body.post-template .article-gift-label::after { content: "Gift"; }
+  body.post-template .article-theme-label::after { content: "Dark"; }
+  body.post-template .article-theme[aria-pressed="true"] .article-theme-label::after { content: "Light"; }
+  /* Pressed while the essay is playing, like Saved and Light. */
+  body.post-template .article-audio.is-playing .article-audio-trigger {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  /* ---------- Feature image: framed plate over the header's foot ---------- */
+  body.post-template .article-feature-img {
+    margin-top: -72px;
+    padding: 0 20px;
+  }
+  body.post-template .article-feature-img-inner { box-shadow: 0 18px 40px rgba(45, 41, 39, 0.25); }
+  body.post-template .article-feature-caption {
+    margin-top: 10px;
+    padding: 0 20px;
+  }
+
+  /* ---------- Body: 17px on 1.75 (screen.css), 20px margins ---------- */
+  body.post-template .article-body { padding: 26px 0 0; }
+  body.post-template .article-body-inner { padding: 0 20px; }
+
+  /* ---------- Gate card for visitors (post-gate.js) ----------
+     A ruled section in the column instead of a tan panel. Dark mode keeps
+     the panel. screen.css pins its text dark with !important there. */
+  /* No rule underneath: The Author's top rule follows it. */
+  body.post-template .post-gate-card:not(.gift-banner) {
+    margin: 6px 0 0;
+    padding: 20px 0 6px;
+    border: 0;
+    border-top: 1px solid var(--color-dark);
+    border-radius: 0;
+    background: transparent;
+    text-align: left;
+  }
+  html[data-theme="dark"] body.post-template .post-gate-card:not(.gift-banner) {
+    padding: 20px 16px;
+    border: 1px solid var(--color-card-border);
+    border-radius: 3px;
+    background: var(--color-background);
+  }
+  body.post-template .post-gate-card .eyebrow {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.35;
+    letter-spacing: 0.22em;
+    color: var(--color-muted);
+  }
+  body.post-template .post-gate-card h3 {
+    margin: 6px 0 0;
+    font: 600 22px/1.3 var(--font-body);
+  }
+  body.post-template .post-gate-card h3 em { font-style: normal; }
+  body.post-template .post-gate-card p {
+    max-width: none;
+    margin: 8px 0 0;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--color-dark);
+  }
+  body.post-template .post-gate-form {
+    max-width: none;
+    margin: 14px 0 0;
+    gap: 8px;
+  }
+  body.post-template .post-gate-field label { margin-bottom: 4px; }
+  body.post-template .post-gate-field input {
+    min-height: 44px;
+    padding: 0 12px;
+    border-color: var(--color-dark);
+    border-radius: 3px;
+    font-size: 16px;
+  }
+  body.post-template .post-gate-card .post-gate-submit,
+  body.post-template .post-gate-actions .btn {
+    min-height: 44px;
+    margin-top: 4px;
+    border-radius: 3px;
+  }
+  body.post-template .post-gate-card .post-gate-submit {
+    background: var(--color-secondary);
+    border-color: var(--color-secondary);
+    color: var(--color-white);
+  }
+  body.post-template .post-gate-card p.post-gate-status { margin: 0; }
+  body.post-template .post-gate-card p.post-gate-status:empty { display: none; }
+  body.post-template .post-gate-card p.post-gate-signin {
+    margin: 2px 0 0;
+    font-size: 15px;
+    text-align: center;
+  }
+  body.post-template .post-gate-signin-link { min-height: 44px; }
+
+  /* ---------- End card: Weekly Digest (visitors) or Become a Member (free) ---------- */
+  body.post-template .inline-support {
+    margin: 26px 0 0;
+    padding: 20px 0;
+    border-top: 1px solid var(--color-rule);
+    border-bottom: 0;
+  }
+  body.post-template .article-content .inline-support .eyebrow {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.35;
+    letter-spacing: 0.22em;
+    color: var(--color-muted);
+  }
+  body.post-template .inline-support h3 {
+    margin: 4px 0 0;
+    font: 600 20px/1.3 var(--font-body);
+  }
+  body.post-template .article-content .inline-support p {
+    margin: 6px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+  body.post-template .inline-support-ctas { margin-top: 14px; }
+  body.post-template .inline-support .digest-form {
+    margin-top: 10px;
+    gap: 8px;
+  }
+  body.post-template .inline-support .digest-field label { margin-bottom: 4px; }
+  body.post-template .inline-support .digest-field input {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--color-dark);
+    border-radius: 3px;
+    background: var(--color-white);
+    color: var(--color-dark);
+    font-size: 16px;
+  }
+  body.post-template .inline-support .digest-submit {
+    justify-self: stretch;
+    min-height: 44px;
+    margin-top: 4px;
+    padding: 0 18px;
+    border: 1px solid var(--color-secondary);
+    border-radius: 3px;
+    background: var(--color-secondary);
+    color: var(--color-white);
+    font: 400 15px/1.2 var(--font-body);
+    font-variant: normal;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  body.post-template .inline-support .digest-submit::after { content: none; }
+  body.post-template .inline-support .digest-submit:hover { background: var(--color-dark); border-color: var(--color-dark); }
+  body.post-template .article-content .inline-support p.digest-fineprint {
+    display: block;
+    margin: 0;
+  }
+
+  /* ---------- The Author: centered, ornament, portrait, bio ---------- */
+  body.post-template .container-narrow[data-hm-section="author-bio"] { padding: 0 20px; }
+  body.post-template .author-bio {
+    margin-top: 0;
+    padding: 28px 0;
+    border-top: 1px solid var(--color-rule);
+    text-align: center;
+  }
+  body.post-template .author-bio .flourish {
+    justify-content: center;
+    max-width: none;
+    margin: 0 0 14px;
+  }
+  body.post-template .author-bio .flourish::before {
+    content: "\2766";
+    flex: none;
+    height: auto;
+    background: none;
+    color: var(--color-primary);
+    font-size: 22px;
+    line-height: 1;
+  }
+  body.post-template .author-bio .flourish::after { content: none; }
+  body.post-template .author-bio-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  body.post-template .author-bio-portrait { margin-bottom: 12px; }
+  body.post-template .author-bio-text-col { width: 100%; }
+  body.post-template .author-bio .eyebrow {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.35;
+    letter-spacing: 0.22em;
+    color: var(--color-muted);
+  }
+  body.post-template .author-bio-name { margin: 4px 0 0; line-height: 1.3; }
+  body.post-template .author-bio-text {
+    margin: 8px 0 0;
+    font-size: 16px;
+    line-height: 1.6;
+    text-align: left;
+  }
+  body.post-template .author-bio-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 20px;
+    margin: 6px 0 0;
+  }
+  body.post-template .author-bio-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    font-size: 15px;
+    letter-spacing: 0;
+    color: var(--color-secondary);
+    text-decoration: underline;
+    text-decoration-color: rgba(193, 89, 60, 0.4);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  /* ---------- Read Next: rows with a small plate ---------- */
+  body.post-template .related { padding: 0 0 40px; }
+  body.post-template .related .section-intro {
+    margin: 0;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-dark);
+    text-align: left;
+  }
+  body.post-template .related .section-intro .eyebrow {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.35;
+    letter-spacing: 0.22em;
+    color: var(--color-muted);
+  }
+  body.post-template .related .related-sub-heading {
+    margin: 4px 0 4px;
+    font: 600 22px/1.25 var(--font-body);
+    text-align: left;
+  }
+  body.post-template .related .related-sub-heading--more { margin-top: 30px; }
+  body.post-template .related .week-grid { display: block; }
+  body.post-template .related .entry {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 0 14px;
+    align-items: start;
+    padding: 14px 0;
+    border-top: 1px solid var(--color-rule);
+  }
+  body.post-template .related .entry:first-child { border-top: 0; }
+  body.post-template .related .entry-plate {
+    width: 96px;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    padding: 6px;
+  }
+  body.post-template .related .entry-plate-inner { height: 100%; }
+  body.post-template .related .entry-topic {
+    margin: 4px 0 0;
+    font-size: 12px;
+    line-height: 1.35;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-variant: normal;
+  }
+  body.post-template .related .entry-title {
+    margin: 4px 0 0;
+    font: 600 18px/1.3 var(--font-body);
+  }
+  body.post-template .related .entry-excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    margin: 6px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  body.post-template .related .entry-meta {
+    margin: 8px 0 0;
+    padding: 0;
+    border-top: 0;
+    gap: 2px;
+  }
+  body.post-template .related .entry-byline { font-size: 14px; }
+  body.post-template .related .entry-date {
+    font: 600 12px/1.35 var(--font-body);
+    letter-spacing: 0.12em;
+    white-space: normal;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  /* ---------- Dark mode (dark-mode.js): the ruled sections in the post palette ---------- */
+  html[data-theme="dark"] body.post-template .article-content .inline-support .eyebrow,
+  html[data-theme="dark"] body.post-template .author-bio .eyebrow,
+  html[data-theme="dark"] body.post-template .related .section-intro .eyebrow,
+  html[data-theme="dark"] body.post-template .related .entry-date { color: #b8ab98; }
+  html[data-theme="dark"] body.post-template .related .section-intro { border-top-color: rgba(233, 222, 200, 0.6); }
+  html[data-theme="dark"] body.post-template .inline-support,
+  html[data-theme="dark"] body.post-template .author-bio,
+  html[data-theme="dark"] body.post-template .related .entry { border-top-color: rgba(233, 222, 200, 0.18); }
+  html[data-theme="dark"] body.post-template .author-bio-links a { color: var(--color-primary); }
+
+  /* ---------- Members Only popup (feature-gate.js) on essays ---------- */
+  body.post-template .feature-gate-modal-title {
+    font: 600 21px/1.3 var(--font-body);
+  }
+}
