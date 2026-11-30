@@ -1,0 +1,200 @@
+/*
+ * The Faith Received landing on phones and tablets: the Library screen of the
+ * approved app mockup (website/previews/pwa-install-mockup.html, library()).
+ * The dark header itself is the shared .app-hero (app-pages.css); this file
+ * holds the search box, the Continue reading card and the rows under it.
+ * Linked from custom-the-faith-received.hbs only. Desktop is untouched: every
+ * rule sits inside the 840px query, and .app-only markup is hidden above it.
+ */
+@media (max-width: 840px) {
+  /* The TFR rail is the desktop's navigation; the tab bar does its job here. */
+  .tfr-rail { display: none; }
+
+  .faith-landing .tfr-app-hero .app-s strong { font-weight: 600; color: #fff; }
+
+  .tfr-app-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Search: a hairline field on the dark ground. */
+  .tfr-app-search {
+    display: flex;
+    margin: 16px 0 0;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .tfr-app-search:focus-within { border-color: rgba(255, 255, 255, 0.75); }
+  .faith-landing .tfr-app-search input {
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    margin: 0;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #fff;
+    font: 400 16px/1.2 var(--font-body);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .faith-landing .tfr-app-search input::placeholder { color: rgba(255, 255, 255, 0.62); opacity: 1; }
+  .faith-landing .tfr-app-search input:focus { outline: none; }
+  .tfr-app-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
+  .faith-landing .tfr-app-search-b {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    min-height: 46px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+  }
+  .tfr-app-search-b svg { width: 20px; height: 20px; }
+  .tfr-app-search-b:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+
+  /* The header's one action: Begin reading, or the reader's last work. */
+  .faith-landing a.btn.tfr-app-begin {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 12px;
+    font: 400 16px/1.2 var(--font-body);
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  .tfr-app-cont[hidden], .tfr-app-begin[hidden] { display: none !important; }
+  .faith-landing a.tfr-app-cont {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px solid rgba(238, 125, 81, 0.7);
+    border-radius: 3px;
+    color: #fff;
+    text-decoration: none;
+    box-sizing: border-box;
+  }
+  .faith-landing a.tfr-app-cont:hover,
+  .faith-landing a.tfr-app-cont:focus-visible { border-color: #ee7d51; color: #fff; text-decoration: none; }
+  .tfr-app-cont-plate {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 58px;
+    padding: 3px;
+    box-sizing: border-box;
+    border-radius: 2px;
+    background: #fff;
+    color: var(--color-dark, #2d2927);
+    font: 600 20px/1 var(--font-body);
+  }
+  .tfr-app-cont-plate img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .tfr-app-cont-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .tfr-app-cont-k {
+    font: 600 12px/1.3 var(--font-body);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .tfr-app-cont-t {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    font: 600 17px/1.3 var(--font-body);
+    color: #fff;
+  }
+  .tfr-app-cont-m { font: 400 13px/1.35 var(--font-body); color: rgba(255, 255, 255, 0.72); }
+  .tfr-app-cont-m:empty { display: none; }
+
+  /* Under the header: the lede and the four ways in. */
+  .tfr-app-body {
+    padding: 24px 20px 40px;
+    color: var(--color-dark, #2d2927);
+    font-family: var(--font-body);
+  }
+  .faith-landing .tfr-app-lede {
+    margin: 10px 0 0;
+    font: 400 17px/1.55 var(--font-body);
+    color: var(--color-dark, #2d2927);
+  }
+  .faith-landing .tfr-app-label {
+    margin: 24px 0 0;
+    font: 600 12px/1.35 var(--font-body);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-muted, #6b6660);
+  }
+  .tfr-app-entries {
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--color-rule, #d9c6a7);
+  }
+  .tfr-app-entries li { margin: 0; padding: 0; }
+  .tfr-app-entries li::before { content: none; }
+  .faith-landing a.tfr-app-entry {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    min-height: 44px;
+    padding: 14px 0;
+    border-top: 1px solid var(--color-rule, #d9c6a7);
+    color: var(--color-dark, #2d2927);
+    text-decoration: none;
+  }
+  .faith-landing a.tfr-app-entry:hover .tfr-app-entry-t,
+  .faith-landing a.tfr-app-entry:focus-visible .tfr-app-entry-t {
+    text-decoration: underline;
+    text-decoration-color: var(--color-primary, #ee7d51);
+    text-underline-offset: 3px;
+  }
+  .tfr-app-entry-t { font: 600 17px/1.4 var(--font-body); }
+  .tfr-app-entry-d {
+    grid-column: 1;
+    font: 400 15px/1.45 var(--font-body);
+    color: var(--color-muted, #6b6660);
+  }
+  .tfr-app-entry > svg {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    align-self: center;
+    width: 18px;
+    height: 18px;
+    color: var(--color-muted, #6b6660);
+  }
+  .tfr-app-tag {
+    margin-left: 8px;
+    font: 600 12px/1 var(--font-body);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-secondary, #c1593c);
+  }
+
+  @media (min-width: 600px) {
+    .tfr-app-body { max-width: 560px; margin: 0 auto; }
+  }
+}
