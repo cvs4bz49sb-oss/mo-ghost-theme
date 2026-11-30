@@ -181,6 +181,9 @@ function body(D, i) {
     ]));
 
   const seqTotal = d.paid.sequences.reduce((a, s) => a + s[1], 0);
+  // Gift memberships (Ian, Nov 30): sold that day by length, and recipients who started one. Net paid keeps the
+  // morning-numbers definition (paid starts plus new Lifetime, less cancellations), so gifts are not in it.
+  const gift = d.gifts;
   const paid = card("s6", "Members",
     rows([
       ["New paid members", fmt(d.paid.new ?? 0), false, W.paid],
@@ -191,6 +194,12 @@ function body(D, i) {
       ["Brand-new", fmt(d.lifetime.new), true, W.lifeNew],
       ["Upgrades", fmt(d.lifetime.upgrades), true, W.lifeUp],
       ["Lifetime revenue", dollars(d.lifetime.revenue), true, lifeAll],
+      ...(gift ? [
+        ["Gift memberships sold", fmt(gift.bought), false, W.giftBuy],
+        ...gift.lengths.map(([len, n]) => [len, fmt(n), true, W["g:" + len]]),
+        ["Gift revenue", dollars(gift.revenue), true, W.giftBuy],
+        ["Gifts redeemed", fmt(gift.redeemed), true, W.giftRedeem],
+      ] : []),
       ["Migrated paid members", fmt(d.migratedPaid ?? 0), false, W.migratedPaid],
       ["Cancellations", fmt(d.cancels ?? 0), false, W.cancels],
       ["Net paid members", signedEl(d.netPaid)],
