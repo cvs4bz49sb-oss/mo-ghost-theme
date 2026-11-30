@@ -96,7 +96,7 @@
       }
 
       window.__moPerms = perms;
-      // moos-switch.js shows "Try MOOS" to staff only.
+      // moos-switch.js shows "Try MOOS" to staff and to the MOOS tool's grantees.
       document.dispatchEvent(new CustomEvent("mo:admin-perms", { detail: perms }));
 
       if (perms.isStaff || perms.tools === null) return;

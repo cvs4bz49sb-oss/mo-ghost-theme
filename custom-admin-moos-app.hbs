@@ -22,10 +22,11 @@
      Both moos-app-* partials and everything in assets/moos/ are GENERATED
      by scripts/build-moos.mjs from the MOCA. Re-run it when MOOS changes.
 
-     Staff only, the way the other admin pages gate: the template shows MOOS
-     to a signed-in member, and mo-admin's /moos/web/* routes answer Ghost
-     staff and nobody else. A signed-out visitor gets the admin pages'
-     "Staff only" panel.
+     Gated the way the other admin pages are: the template shows MOOS to a
+     signed-in member, and mo-admin's /moos/web/* routes answer Ghost staff
+     and delegated admin users granted the MOOS tool, nobody else. What each
+     of them then sees is set in MOOS Access. A signed-out visitor gets the
+     admin pages' "Staff only" panel.
 
      CSP: the site's policy narrowed to what MOOS uses. Scripts from this
      site and three pinned jsDelivr packages (d3, topojson, and xlsx when a

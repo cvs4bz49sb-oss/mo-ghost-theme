@@ -12,12 +12,12 @@
  * for a while the switch can reach a /admin/moos/app/ that 404s. Without the
  * second key, one click then would send every later /admin/ to that 404.
  *
- * On admin pages it shows for Ghost staff only, because MOOS's web API answers
- * staff and nobody else; a delegated admin user would get an empty app. The
- * staff flag is the /my-permissions answer admin-sidebar.js already fetches
- * (the "mo:admin-perms" event), kept for the tab in sessionStorage so a page
- * that does not load admin-sidebar.js (Migration) still shows it. In MOOS it
- * always shows: it is the way back, and it must work even if MOOS does not.
+ * On admin pages it shows for Ghost staff and for delegated admin users granted
+ * the MOOS tool, the only people MOOS's web API answers; anyone else would get
+ * an empty app. It reads the /my-permissions answer admin-sidebar.js already
+ * fetches (the "mo:admin-perms" event), kept for the tab in sessionStorage so a
+ * page that does not load admin-sidebar.js (Migration) still shows it. In MOOS
+ * it always shows: it is the way back, and it must work even if MOOS does not.
  */
 (function () {
   "use strict";
@@ -26,7 +26,7 @@
   if (!btn) return;
 
   const PREF = "mo-moos";
-  const STAFF = "mo-moos-staff";
+  const ALLOWED = "mo-moos-allowed";
   const APP = "/admin/moos/app/";
   const HOME = "/admin/";
   const inApp = btn.getAttribute("aria-checked") === "true";
@@ -69,12 +69,12 @@
   }
 
   function fromPerms(perms) {
-    const staff = !!perms && perms.isStaff === true;
-    tabSet(STAFF, staff && email ? email : "");
-    btn.hidden = !staff;
+    const allowed = !!perms && (perms.isStaff === true || perms.tools?.moos === true);
+    tabSet(ALLOWED, allowed && email ? email : "");
+    btn.hidden = !allowed;
   }
 
-  if (email && tabGet(STAFF) === email) btn.hidden = false;
+  if (email && tabGet(ALLOWED) === email) btn.hidden = false;
   if (window.__moPerms) fromPerms(window.__moPerms);
   else document.addEventListener("mo:admin-perms", (event) => fromPerms(event.detail));
 })();

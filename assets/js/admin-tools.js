@@ -58,6 +58,10 @@ const ADMIN_TOOLS = [
   { id: "agenda", label: "Meeting Agenda", group: "Executive", pages: ["agenda"], routes: { admin: ["/calendar"] } },
   { id: "settings", label: "Settings", group: "Executive", note: "Site settings only. Adding and removing admin users stays staff-only.", pages: ["settings"], routes: { admin: ["/settings"] } },
   { id: "contact", label: "Contact Inbox", group: "Executive", pages: ["contact"], routes: { admin: ["/contact"] } },
+  // MOOS on the web. No sidebar page: the "Try MOOS" switch opens it. Only
+  // its document store: the desktop pairing and token routes and the
+  // pipeline's /moos/sync stay staff or secret only.
+  { id: "moos", label: "MOOS", group: "Executive", note: "Opens MOOS on the web. What they see there is set in MOOS Access.", pages: [], routes: { admin: ["/moos/web/"] } },
 
   // Editorial
   { id: "coverage", label: "Coverage Scan", group: "Editorial", pages: ["coverage"], routes: { admin: ["/coverage"] } },
