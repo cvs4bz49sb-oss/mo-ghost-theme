@@ -1,0 +1,129 @@
+{{!-- /membership/ on phones and tablets (840px and below), from the approved
+     mockup (website/previews/pwa-install-mockup.html, join()). Used only by
+     custom-membership.hbs. Desktop never sees it (.app-only) and keeps
+     partials/membership-body.hbs, which assets/css/app-join.css hides here.
+
+     The plan cards and the button do not check anyone out themselves.
+     assets/js/app-join.js clicks the desktop pricing card's own controls,
+     still in the page: #member-cta (Ghost Portal signup) for Member and the
+     Lifetime card's [data-lifetime-checkout] (lifetime-checkout.js) for
+     Lifetime. Without the script the button is a plain Portal signup link. --}}
+{{#match @member.status "paid"}}{{> "app-join-member"}}{{else}}{{#match @member.status "comped"}}{{> "app-join-member"}}{{else}}{{#match @member.status "gift"}}{{> "app-join-member"}}{{else}}
+<div class="app-only app-join" data-app-join>
+  <header class="app-hero join-hero" style="--app-photo:url({{asset "images/app/join-journal.jpg"}})">
+    <div class="app-hero-in">
+      {{#if @member}}
+      <p class="app-k">You&rsquo;re a free subscriber</p>
+      <h1 class="app-t">Become a member and get the journal.</h1>
+      <p class="app-s">Members support the work and get the quarterly print journal at their door. They also get the full archive and the members&rsquo; forum.</p>
+      {{else}}
+      <p class="app-k">Join Mere Orthodoxy</p>
+      <h1 class="app-t">A reader-supported publication.</h1>
+      <p class="app-s">The quarterly print journal, audio of every essay and the full archive.</p>
+      {{/if}}
+      <div class="jp" role="radiogroup" aria-label="Membership">
+        <button type="button" class="jp-opt" role="radio" aria-checked="true" data-app-join-plan="member" data-hm-goal="app-join-plan-member">
+          <span class="jp-n">Member</span>
+          <span class="jp-p">$100/yr</span>
+          <span class="jp-s">Just 27&cent;/day</span>
+        </button>
+        <button type="button" class="jp-opt" role="radio" aria-checked="false" tabindex="-1" data-app-join-plan="lifetime" data-hm-goal="app-join-plan-lifetime">
+          <span class="jp-n">Lifetime</span>
+          <span class="jp-p">$995</span>
+          <span class="jp-s">One-time. No renewal.</span>
+        </button>
+      </div>
+      <a class="btn btn-solid jh-cta" href="#/portal/signup" data-app-join-go data-app-join-hero-cta data-hm-goal="app-join-cta"><span data-app-join-label>Become a member</span></a>
+      <p class="jh-err" data-app-join-error role="alert"></p>
+      <p class="jh-sign">
+        {{#if @member}}
+        <button type="button" data-portal="signout" data-hm-goal="app-join-signout">Sign out</button>
+        {{else}}
+        <a href="#/portal/signin" data-portal="signin" data-hm-goal="app-join-signin">Already a member? Sign in</a>
+        {{/if}}
+      </p>
+    </div>
+  </header>
+
+  <div class="join-body">
+    <p class="jl">Mere&nbsp;Orthodoxy is able to produce top-notch essays and podcasts on faith, church, and culture because of readers just like you. If you believe in quality Christian media for the sake of renewal, join us.</p>
+
+    <section class="jb" aria-labelledby="jb-includes">
+      <h2 class="jb-label" id="jb-includes">What membership includes</h2>
+      <div class="jb-g">
+        <h3 class="jb-h">In print</h3>
+        <ul>
+          <li>The quarterly print journal, mailed to your door</li>
+          <li>Digital archive of every past journal issue</li>
+        </ul>
+      </div>
+      <div class="jb-g">
+        <h3 class="jb-h">To read and hear</h3>
+        <ul>
+          <li>The full archive, including 20+ years of essays</li>
+          <li>Audio versions of every essay</li>
+          <li>Ebook and online event library</li>
+          <li>Monthly Mailbag from Jake Meador</li>
+          <li>Ad-free experience</li>
+        </ul>
+      </div>
+      <div class="jb-g">
+        <h3 class="jb-h">Kept for you</h3>
+        <ul>
+          <li>Save essays to Bookmarks</li>
+          <li>Save quotes to Commonplace Book</li>
+          <li>Member Dashboard</li>
+          <li>Church calendar site themes</li>
+        </ul>
+      </div>
+      <div class="jb-g">
+        <h3 class="jb-h">Among readers</h3>
+        <ul>
+          <li>Private Discord community of serious readers</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="jb" aria-labelledby="jb-life">
+      <p class="jb-label">Lifetime</p>
+      <h2 class="jb-t" id="jb-life">For readers who want to help sustain Mere&nbsp;Orthodoxy permanently.</h2>
+      <p class="jb-m">$995, one-time. Everything in Member, plus:</p>
+      <ul class="jb-list">
+        <li>A copy of Trevin Wax&rsquo;s The Lord Is My Light: A Liturgy for Daily Prayer</li>
+        <li>Two annual memberships to give away</li>
+      </ul>
+    </section>
+
+    <figure class="jq">
+      <p class="jq-orn" aria-hidden="true">&#10086;</p>
+      <blockquote>Mere&nbsp;Orthodoxy is (for me) a counterpoint to social media, a place of depth and critical thought.</blockquote>
+      <figcaption>From our readers</figcaption>
+    </figure>
+
+    <section class="jb" aria-labelledby="jb-other">
+      <h2 class="jb-label" id="jb-other">Other memberships</h2>
+      <a class="jb-entry" href="/give/" data-hm-goal="app-join-gift">
+        <span class="jb-entry-t">Give a membership</span>
+        <span class="jb-entry-d">One month, three, six, or a full year for a friend, a pastor, or a seminary student. From $10.</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+      <a class="jb-entry" href="/groups/" data-hm-goal="app-join-groups">
+        <span class="jb-entry-t">For a small team</span>
+        <span class="jb-entry-d">A church staff, a session, or a reading group. $80 per seat, five to ten seats.</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+      <a class="jb-entry" href="/student/" data-hm-goal="app-join-student">
+        <span class="jb-entry-t">For students</span>
+        <span class="jb-entry-d">A discounted membership for students with a school email.</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+    </section>
+  </div>
+
+  {{!-- Appears once the header's button scrolls out of view (app-join.js). --}}
+  <div class="join-bar" data-app-join-bar hidden>
+    <p class="join-bar-plan"><strong data-app-join-bar-name>Member</strong><span data-app-join-bar-price>$100/yr &middot; Just 27&cent;/day</span></p>
+    <a class="btn btn-solid" href="#/portal/signup" data-app-join-go data-hm-goal="app-join-bar-cta"><span data-app-join-label>Become a member</span></a>
+  </div>
+</div>
+{{/match}}{{/match}}{{/match}}

@@ -6,11 +6,18 @@
 <meta property="og:description" content="Mere Orthodoxy is a reader-supported publication. Membership brings the print journal, the ebook library, audio essays, and the full archive." />
 <meta name="twitter:title" content="Become a Member" />
 <meta name="twitter:description" content="Mere Orthodoxy is a reader-supported publication. Membership brings the print journal, the ebook library, audio essays, and the full archive." />
+<link rel="stylesheet" href="{{asset "css/app-join.css"}}">
 {{/contentFor}}
 {{!-- custom-membership: Mere Orthodoxy membership landing page. Body
      content lives in partials/membership-body.hbs so the homepage
-     bottom CTA can include the same block. --}}
+     bottom CTA can include the same block. On phones (840px and below)
+     partials/app-join.hbs takes its place, per the approved mobile
+     mockup; app-join.css hides the shared sections there without
+     touching the shared partial. is-app-member keeps the "already a
+     member" section showing for paid, comped and gift members. --}}
 
-<main class="membership">
+<main class="membership membership--app{{#match @member.status "paid"}} is-app-member{{else}}{{#match @member.status "comped"}} is-app-member{{else}}{{#match @member.status "gift"}} is-app-member{{/match}}{{/match}}{{/match}}">
+  {{> "app-join"}}
   {{> "membership-body"}}
 </main>
+<script src="{{asset "js/app-join.js"}}" defer></script>
