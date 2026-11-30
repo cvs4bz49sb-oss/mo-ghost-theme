@@ -23360,6 +23360,82 @@ html[data-theme="dark"] .dlr-podcast:not(.dl-landing-player) .dlr-play-btn {
   padding: 8px 24px 0;
 }
 
+/* Advent reading from The Faith Received: collapsed card under the Benediction */
+.dlr-advent {
+  margin-top: 32px;
+  border: 1px solid var(--dlr-rule);
+  border-radius: 4px;
+}
+.dlr-advent-summary {
+  display: block;
+  position: relative;
+  padding: 18px 48px 18px 22px;
+  cursor: pointer;
+  list-style: none;
+}
+.dlr-advent-summary::-webkit-details-marker { display: none; }
+.dlr-advent-summary::after {
+  content: "";
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid var(--dlr-text-secondary);
+  border-bottom: 1.5px solid var(--dlr-text-secondary);
+  transform: translateY(-75%) rotate(45deg);
+  transition: transform 0.2s;
+}
+.dlr-advent[open] .dlr-advent-summary::after { transform: translateY(-25%) rotate(-135deg); }
+.dlr-advent-summary:focus-visible { outline: 2px solid var(--dlr-accent); outline-offset: 2px; }
+.dlr-advent-summary .dlr-label { display: block; margin-bottom: 8px; }
+.dlr-advent-title {
+  display: block;
+  font-size: 19px;
+  line-height: 1.3;
+  color: var(--dlr-text);
+  text-wrap: balance;
+}
+.dlr-advent-author {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--dlr-text-secondary);
+}
+.dlr-advent-body {
+  padding: 4px 22px 22px;
+  border-top: 1px solid var(--dlr-rule);
+}
+.dlr-advent-scripture {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--dlr-accent);
+  margin: 16px 0 12px;
+}
+.dlr-advent-text {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--dlr-text);
+}
+.dlr-advent-text p { margin: 0 0 1em; }
+.dlr-advent-source {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--dlr-text-secondary);
+  margin: 8px 0 0;
+}
+.dlr-advent-source a { color: var(--dlr-accent); text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .dlr-advent { margin-top: 24px; }
+  .dlr-advent-summary { padding: 16px 44px 16px 16px; }
+  .dlr-advent-summary::after { right: 18px; }
+  .dlr-advent-title { font-size: 18px; }
+  .dlr-advent-body { padding: 2px 16px 18px; }
+  .dlr-advent-text { font-size: 15px; }
+}
+
 /* Footer */
 .dlr-footer {
   text-align: center;
