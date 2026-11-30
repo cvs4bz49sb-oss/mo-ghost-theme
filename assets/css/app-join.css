@@ -14,6 +14,14 @@
   .membership--app > .included,
   .membership--app:not(.is-app-member) > .pricing { display: none; }
 
+  /* The mockup's body text: 17px/1.55 (Source Serif 4 comes from app-pages.css). */
+  .app-join {
+    font: 400 17px/1.55 var(--font-body);
+    /* The mockup's text weight on macOS; iOS ignores both. */
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
+  }
+
   /* The header: the mockup's join-hero sits a little higher than the shared one.
      Two classes, since app-pages.css loads after this file. */
   .app-hero.join-hero { --app-photo-pos: center -56px; padding-top: 156px; }
@@ -38,7 +46,7 @@
     border-radius: 3px;
     background: transparent;
     color: #fff;
-    font-family: var(--font-body);
+    font: inherit;
     text-align: left;
     cursor: pointer;
   }
@@ -46,7 +54,7 @@
     border-color: var(--color-primary);
     box-shadow: inset 0 0 0 1px var(--color-primary);
   }
-  .jp-opt:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .jp-opt:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
   .jp-n {
     font: 600 12px/1.3 var(--font-body);
     letter-spacing: 0.18em;
@@ -55,17 +63,46 @@
   }
   .jp-opt[aria-checked="true"] .jp-n { color: var(--color-primary); }
   .jp-p { font: 600 21px/1.2 var(--font-body); }
-  .jp-s { font-size: 13px; line-height: 1.35; color: rgba(255, 255, 255, 0.72); }
+  .jp-s { font-size: 13px; color: rgba(255, 255, 255, 0.72); }
+
+  /* The mockup's button: deep orange at rest, and on hover a 3px terracotta
+     line sweeps in along the bottom instead of the fill darkening. */
+  .app-join .btn-solid {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 0 18px;
+    font: 400 15px/1.2 var(--font-body);
+  }
+  .app-join .btn-solid::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    z-index: -1;
+    background: var(--color-primary);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.32s ease;
+  }
+  .app-join .btn-solid:hover,
+  .app-join .btn-solid:focus-visible {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+  }
+  .app-join .btn-solid:hover::before { transform: scaleX(1); }
+  @media (prefers-reduced-motion: reduce) {
+    .app-join .btn-solid::before { transition: none; }
+  }
 
   .join-hero .jh-cta {
     display: flex;
     width: 100%;
     min-height: 48px;
     margin-top: 12px;
-    padding-top: 0;
-    padding-bottom: 0;
     font-size: 16px;
-    font-weight: 400;
   }
   .jh-cta[aria-disabled="true"] { opacity: 0.6; pointer-events: none; }
   .jh-err:empty { display: none; }
@@ -84,7 +121,7 @@
     padding: 0;
     border: 0;
     background: none;
-    font: 400 15px var(--font-body);
+    font: 400 15px/1.55 var(--font-body);
     color: #fff;
     text-decoration: underline;
     text-decoration-color: rgba(255, 255, 255, 0.4);
@@ -93,7 +130,7 @@
   }
 
   /* The page under the header. */
-  .join-body { padding: 22px 20px 40px; color: var(--color-dark); }
+  .join-body { padding: 22px 20px 90px; color: var(--color-dark); }
   .jl { margin: 10px 0 0; font-size: 17px; line-height: 1.55; }
 
   .jb { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--color-dark); }
@@ -111,17 +148,17 @@
     padding: 12px 0;
     border-bottom: 1px solid var(--color-rule);
   }
-  .jb-h { margin: 0; font: 600 15px/1.4 var(--font-body); color: var(--color-primary-text); }
+  .jb-h { margin: 0; font: 600 15px/1.4 var(--font-body); color: var(--color-secondary); }
   .jb-g ul,
   .jb-list { margin: 0; padding: 0; list-style: none; }
   .jb-g li,
   .jb-list li { padding: 2px 0; font-size: 15px; line-height: 1.45; }
   .jb-t { margin: 4px 0 0; font: 600 22px/1.25 var(--font-body); color: var(--color-dark); }
-  .jb-m { margin: 6px 0 0; font-size: 15px; color: var(--color-muted); }
+  .jb-m { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--color-muted); }
   .jb-list { margin-top: 8px; }
   .jb-list li::before { content: "\2766"; margin-right: 8px; font-size: 13px; color: var(--color-primary); }
 
-  /* A reader's line. Body serif: IM Fell stays with the header title. */
+  /* A reader's line, in IM Fell as the mockup sets it. */
   .jq {
     margin: 30px 0 0;
     padding: 22px 0;
@@ -134,7 +171,7 @@
     margin: 10px 0 0;
     padding: 0;
     border: 0;
-    font: italic 400 21px/1.4 var(--font-body);
+    font: 400 21px/1.4 var(--font-display);
     color: var(--color-dark);
   }
   .jq figcaption {
@@ -154,29 +191,27 @@
     color: var(--color-dark);
     text-decoration: none;
   }
-  .jb-label + .jb-entry { margin-top: 10px; }
   .jb-entry:hover { text-decoration: none; }
   .jb-entry-t { font-size: 17px; font-weight: 600; }
-  .jb-entry-d { grid-column: 1; font-size: 15px; line-height: 1.45; color: var(--color-muted); }
+  .jb-entry-d { grid-column: 1; font-size: 15px; color: var(--color-muted); }
   .jb-entry svg {
     grid-row: 1 / 3;
     grid-column: 2;
     align-self: center;
     width: 18px;
     height: 18px;
+    color: var(--color-muted);
     fill: none;
-    stroke: var(--color-muted);
+    stroke: currentColor;
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 
-  /* Bottom bar once the header's button is out of view, sitting on the tab bar. */
+  /* Bottom bar once the header has scrolled away. app-join.js pins it on the
+     tab bar until the end of the section, as the mockup's sticky bar does. */
   .join-bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: var(--app-tabbar-h);
+    position: relative;
     z-index: 1090;
     display: flex;
     align-items: center;
@@ -187,13 +222,14 @@
     border-top: 1px solid var(--color-rule);
   }
   .join-bar[hidden] { display: none; }
-  .join-bar-plan { display: flex; flex-direction: column; margin: 0; min-width: 0; }
-  .join-bar-plan strong { font-size: 17px; color: var(--color-dark); }
+  .join-bar-plan { margin: 0; min-width: 0; }
+  .join-bar-plan strong { display: block; font-weight: 600; color: var(--color-dark); }
   .join-bar-plan span { font-size: 13px; color: var(--color-muted); }
-  .join-bar .btn { min-height: 44px; font-size: 16px; font-weight: 400; }
+  .join-bar .btn { min-height: 44px; }
 
+  /* iPad: the mockup's taller photo and a centred 560px column. */
   @media (min-width: 600px) {
-    .app-hero.join-hero { padding-top: 340px; --app-photo-pos: center -60px; }
-    .join-body { max-width: 560px; margin: 0 auto; }
+    .app-hero.join-hero { padding-top: 360px; --app-photo-pos: center -56px; }
+    .join-body { max-width: 560px; margin: 0 auto; padding-left: 40px; padding-right: 40px; }
   }
 }

@@ -21,7 +21,6 @@
   const bar = root.querySelector("[data-app-join-bar]");
   const barName = root.querySelector("[data-app-join-bar-name]");
   const barPrice = root.querySelector("[data-app-join-bar-price]");
-  const heroCta = root.querySelector("[data-app-join-hero-cta]");
 
   const PLANS = {
     member: { cta: "Become a member", name: "Member", price: "$100/yr · Just 27¢/day" },
@@ -92,25 +91,43 @@
   if (lifetimeError && errorEl) {
     new MutationObserver(() => {
       errorEl.textContent = lifetimeError.textContent;
+      // Started from the bottom bar, the header is out of view: bring the
+      // message to the reader.
+      const r = errorEl.getBoundingClientRect();
+      if (errorEl.textContent && (r.top < 0 || r.bottom > window.innerHeight)) {
+        errorEl.scrollIntoView({ block: "center" });
+      }
     }).observe(lifetimeError, { childList: true, characterData: true, subtree: true });
   }
 
-  // The bottom bar shows once the header button has scrolled up out of view,
-  // and steps aside for the footer so it never covers the last links.
-  if (bar && heroCta && "IntersectionObserver" in window) {
-    let ctaAbove = false;
-    let footerIn = false;
-    const update = () => { bar.hidden = !ctaAbove || footerIn; };
-    new IntersectionObserver(([entry]) => {
-      ctaAbove = !entry.isIntersecting && entry.boundingClientRect.top < 0;
-      update();
-    }).observe(heroCta);
-    const footer = document.querySelector(".site-footer");
-    if (footer) {
-      new IntersectionObserver(([entry]) => {
-        footerIn = entry.isIntersecting;
-        update();
-      }).observe(footer);
-    }
+  // The bottom bar, as in the mockup: it appears once the dark header has
+  // scrolled up to within 40px of the top of the page area (below the site
+  // header while that shows). It is the join section's last child and rides on
+  // the tab bar until the section's end comes up, then stays there. The
+  // mockup does this with position: sticky, which the site's scrolling body
+  // (html and body both overflow-x: hidden) does not allow, so the pinning is
+  // done here with a transform.
+  const hero = root.querySelector(".join-hero");
+  const siteHeader = document.querySelector(".site-header");
+  const tabbar = document.querySelector(".app-tabbar");
+  if (bar && hero) {
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const top = siteHeader ? Math.max(0, siteHeader.getBoundingClientRect().bottom) : 0;
+      bar.hidden = hero.getBoundingClientRect().bottom >= top + 40;
+      if (bar.hidden) return;
+      const floor = tabbar && getComputedStyle(tabbar).display !== "none" ? tabbar.getBoundingClientRect().top : window.innerHeight;
+      const lift = Math.min(0, floor - root.getBoundingClientRect().bottom);
+      bar.style.transform = lift ? `translateY(${lift}px)` : "";
+    };
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    update();
   }
 })();
