@@ -30,6 +30,48 @@
 
   const tierId = form.getAttribute("data-gift-tier");
 
+  // Paid-ad tracking (2026-11-30). An ad links here with ?utm_campaign= and
+  // ?utm_content=. The tag is kept for this tab, counted at mo-admin
+  // POST /ads/track (land once per tab, start on submit), and carried into
+  // Stripe in cancelUrl, which mo-membership's webhook reads. The workers'
+  // _shared/ad-campaign.js lists the tags that count; any other is ignored
+  // there, so this only checks the shape.
+  const AD_KEY = "mo_ad_tag";
+  const AD_SLUG = /^[a-z0-9-]{1,40}$/;
+  function readAdTag() {
+    const q = new URLSearchParams(window.location.search);
+    const c = String(q.get("utm_campaign") || "").toLowerCase();
+    const a = String(q.get("utm_content") || "").toLowerCase();
+    if (AD_SLUG.test(c) && AD_SLUG.test(a)) return { c, a, fromUrl: true };
+    try {
+      const kept = JSON.parse(sessionStorage.getItem(AD_KEY) || "null");
+      if (kept && AD_SLUG.test(kept.c) && AD_SLUG.test(kept.a)) return { c: kept.c, a: kept.a, fromUrl: false, landed: !!kept.landed };
+    } catch (_) { /* storage blocked: the URL is all there is */ }
+    return null;
+  }
+  function sendAd(e, tag) {
+    const base = ((document.body && document.body.getAttribute("data-admin-worker-url")) || "").replace(/\/+$/, "");
+    if (!base || !tag) return;
+    const url = `${base}/ads/track`;
+    const body = JSON.stringify({ e, c: tag.c, a: tag.a });
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: "text/plain;charset=UTF-8" }))) return;
+    } catch (_) { /* fall through to fetch */ }
+    try {
+      fetch(url, { method: "POST", body, keepalive: true, mode: "cors", credentials: "omit", headers: { "Content-Type": "text/plain;charset=UTF-8" } }).catch(() => {});
+    } catch (_) { /* telemetry only */ }
+  }
+  const adTag = readAdTag();
+  if (adTag && adTag.fromUrl) {
+    let landed = false;
+    try {
+      const kept = JSON.parse(sessionStorage.getItem(AD_KEY) || "null");
+      landed = !!(kept && kept.c === adTag.c && kept.a === adTag.a && kept.landed);
+      sessionStorage.setItem(AD_KEY, JSON.stringify({ c: adTag.c, a: adTag.a, landed: true }));
+    } catch (_) { /* counted every load when storage is blocked */ }
+    if (!landed) sendAd("land", adTag);
+  }
+
   const emailFields = form.querySelector("[data-gift-email-fields]");
   const buyerEmailField = form.querySelector("[data-gift-buyer-email]");
   const errorEl = form.querySelector("[data-gift-error]");
@@ -130,8 +172,16 @@
       tierId,
       duration,
       deliveryMethod: delivery,
-      cancelUrl: `${window.location.origin}/give/${eoySource ? `?eoy=${eoySource}` : ""}#gift-form`,
+      cancelUrl: "",
     };
+    const back = new URLSearchParams();
+    if (eoySource) back.set("eoy", eoySource);
+    if (adTag) {
+      back.set("utm_campaign", adTag.c);
+      back.set("utm_content", adTag.a);
+    }
+    const backQuery = back.toString();
+    body.cancelUrl = `${window.location.origin}/give/${backQuery ? `?${backQuery}` : ""}#gift-form`;
 
     const problems = [];
     if (delivery === "email") {
@@ -166,6 +216,7 @@
 
     submit.disabled = true;
     submit.textContent = "Opening checkout…";
+    if (adTag && !adTag.started) { adTag.started = true; sendAd("start", adTag); }
 
     body.identity = await identity();
     if (!body.identity && signedInEmail) body.customerEmail = signedInEmail;
