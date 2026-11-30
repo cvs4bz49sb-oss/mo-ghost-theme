@@ -16,6 +16,12 @@
 @media (max-width: 840px) {
   .app-desk-only { display: none !important; }
 
+  /* Body text in Source Serif 4 (loaded for these widths in default.hbs), the mockup's face. */
+  :root {
+    --font-body: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+    --gh-font-body: "Source Serif 4";
+  }
+
   .app-hero {
     --app-rgb: var(--lc-rgb, 45 41 39);
     --app-glow: var(--lc-accent-hero, rgba(238, 125, 81, 0.24));
