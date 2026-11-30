@@ -1,81 +1,18 @@
-{{!-- /dashboard/ on phones and tablets for anyone who is not a member:
-     a signed-in free subscriber (free=true) or a visitor. Used only by
-     custom-dashboard.hbs. Desktop never sees it (.app-only) and keeps the
-     .dashboard-hero sections beside it there.
+{{!-- /dashboard/ on phones and tablets for a free subscriber or a visitor.
+     Used only by custom-dashboard.hbs. In the approved mockup the Dashboard
+     tab is the join screen for anyone who is not a member, so this is the
+     /membership/ page's own phone layout (partials/app-join.hbs, styled by
+     app-join.css, run by app-join.js), which already carries Ian's copy for
+     a free subscriber.
 
-     The plan choice only relabels the button (assets/js/app-dashboard.js).
-     Both plans check out on /membership/, the dashboard's existing upgrade
-     link, so the button always goes there. --}}
-<header class="app-hero app-only app-dash-hero app-dash-join" style="--app-photo:url({{asset "images/app/dashboard-join-journal.jpg"}});--app-photo-pos:center -56px">
-  <div class="app-hero-in">
-    {{#if free}}
-    <p class="app-k">You&rsquo;re a free subscriber</p>
-    <h1 class="app-t">Become a member and get the journal.</h1>
-    <p class="app-s">Members support the work and get the quarterly print journal at their door. They also get the full archive and the members&rsquo; forum.</p>
-    {{else}}
-    <p class="app-k">Join Mere Orthodoxy</p>
-    <h1 class="app-t">A reader-supported publication.</h1>
-    <p class="app-s">The quarterly print journal, audio of every essay and the full archive.</p>
-    {{/if}}
-    <fieldset class="app-dash-tiles app-dash-plans">
-      <legend class="app-dash-sr">Membership</legend>
-      <label class="app-dash-tile app-dash-plan">
-        <input type="radio" name="app-dash-plan" value="member" data-app-plan-label="Become a member" checked>
-        <span class="app-dash-tile-k">Member</span>
-        <span class="app-dash-plan-p">$100/yr</span>
-        <span class="app-dash-plan-s">Just 27&cent;/day</span>
-      </label>
-      <label class="app-dash-tile app-dash-plan">
-        <input type="radio" name="app-dash-plan" value="lifetime" data-app-plan-label="Become a Lifetime Member">
-        <span class="app-dash-tile-k">Lifetime</span>
-        <span class="app-dash-plan-p">$995</span>
-        <span class="app-dash-plan-s">One-time. No renewal.</span>
-      </label>
-    </fieldset>
-    <a class="btn btn-solid btn-primary app-dash-cta" href="/membership/" data-app-plan-cta data-hm-goal="dashboard-app-join">Become a member</a>
-    <p class="app-dash-sign">
-      {{#if free}}
-      <button type="button" data-portal="signout">Sign out</button>
-      {{else}}
-      <a href="#/portal/signin" data-portal="signin">Already a member? Sign in</a>
-      {{/if}}
-    </p>
-  </div>
-</header>
-
-<section class="app-only app-dash-join-body" aria-labelledby="app-dash-includes">
-  <p class="app-dash-lede">Mere&nbsp;Orthodoxy is able to produce top-notch essays and podcasts on faith, church, and culture because of readers just like you. If you believe in quality Christian media for the sake of renewal, join us.</p>
-  <h2 class="app-dash-label" id="app-dash-includes">What membership includes</h2>
-  <div class="app-dash-inc">
-    <h3>In print</h3>
-    <ul>
-      <li>The quarterly print journal, mailed to your door</li>
-      <li>Digital archive of every past journal issue</li>
-    </ul>
-  </div>
-  <div class="app-dash-inc">
-    <h3>To read and hear</h3>
-    <ul>
-      <li>The full archive, including 20+ years of essays</li>
-      <li>Audio versions of every essay</li>
-      <li>Ebook and online event library</li>
-      <li>Monthly Mailbag from Jake Meador</li>
-      <li>Ad-free experience</li>
-    </ul>
-  </div>
-  <div class="app-dash-inc">
-    <h3>Kept for you</h3>
-    <ul>
-      <li>Save essays to Bookmarks</li>
-      <li>Save quotes to Commonplace Book</li>
-      <li>Member Dashboard</li>
-      <li>Church calendar site themes</li>
-    </ul>
-  </div>
-  <div class="app-dash-inc">
-    <h3>Among readers</h3>
-    <ul>
-      <li>Private Discord community of serious readers</li>
-    </ul>
-  </div>
-</section>
+     app-join.js runs its button by clicking the page's checkout controls.
+     /membership/ has them in its desktop pricing cards; this page has none,
+     so here are two hidden ones: Member goes to /membership/, the
+     dashboard's upgrade link, and Lifetime starts Stripe Checkout through
+     lifetime-checkout.js, as the Lifetime card does. --}}
+{{> "app-join"}}
+<div class="app-only" hidden>
+  <a id="member-cta" href="/membership/" tabindex="-1">Become a member</a>
+  <button type="button" tabindex="-1" data-lifetime-checkout data-member-email="{{#if @member}}{{@member.email}}{{/if}}" data-member-name="{{#if @member}}{{@member.name}}{{/if}}"><span class="btn-label">Become a Lifetime Member</span></button>
+  <p data-lifetime-error role="alert"></p>
+</div>

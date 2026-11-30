@@ -1,37 +1,51 @@
 /*
  * /dashboard/ (custom-dashboard.hbs) on phones and tablets, from the approved
- * mockup (website/previews/pwa-install-mockup.html, dash() and join()).
+ * mockup (website/previews/pwa-install-mockup.html, dash()). Values are the
+ * mockup's own; its class names are noted where they differ from ours.
  *
  * The header is the shared .app-hero (app-pages.css). Below it this file
  * restyles the existing dashboard body into the mockup's single column of
  * labelled sections, so every container dashboard.js, dashboard-whats-new.js,
  * referral.js and liturgical-calendar.js fill is the same element as on
- * desktop. Desktop (841px and up) is untouched.
+ * desktop. Anyone who is not a member gets the join screen instead
+ * (partials/app-dashboard-join.hbs, styled by app-join.css).
+ * Desktop (841px and up) is untouched.
  */
 @media (max-width: 840px) {
+  /* The mockup's type: Source Serif 4 (--font-body, app-pages.css) at
+     17px/1.55. main.dashboard also maps the display face onto this one. */
   .app-dash {
-    --ad-ink: var(--color-dark, #2d2927);
-    --ad-muted: var(--color-muted, #6b6660);
-    --ad-hair: var(--color-card-border, #d9c6a7);
-    --ad-deep: var(--color-secondary, #c1593c);
-    background: var(--color-page, #f6f3f2);
+    --ad-ink: #2d2927;
+    --ad-muted: #6b6660;
+    --ad-hair: #d9c6a7;
+    --ad-deep: #c1593c;
+    --ad-accent: #ee7d51;
+    background: #f6f3f2;
+    color: var(--ad-ink);
+    font: 400 17px/1.55 var(--font-body);
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
   }
 
-  /* ---- Header ------------------------------------------------------ */
-  /* main.dashboard swaps the display face for the body face (screen.css,
-     "Member Dashboard skin"); the mockup keeps IM Fell for this one title. */
+  /* The join screen's title and quote are IM Fell, as on /membership/. */
+  main.dashboard .app-join { --font-display: "IM Fell Great Primer", Georgia, serif; }
+
+  /* ---- Header (.dhero) ------------------------------------------- */
+  .app-dash-hero { --app-photo-pos: center 0px; }
   .app-dash-hero .app-t {
-    font-family: "IM Fell Great Primer", "Source Serif Pro", Georgia, serif;
+    font-family: "IM Fell Great Primer", Georgia, serif;
     overflow-wrap: break-word;
   }
 
+  /* .season.dh-season */
   .app-dash-season { margin-top: 2px; }
   .app-dash-season > summary {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     min-height: 44px;
-    font: 400 15px/1.3 var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
     color: #fff;
     cursor: pointer;
     list-style: none;
@@ -45,34 +59,29 @@
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
-    transition: transform 0.15s ease;
   }
   .app-dash-season[open] svg { transform: rotate(90deg); }
+  /* .collect.dh-collect: every paragraph in it is 16px/1.6, the label too. */
   .app-dash-collect {
     margin-bottom: 4px;
     padding: 4px 0 14px 14px;
     border-left: 1px solid rgba(255, 255, 255, 0.3);
     color: rgba(255, 255, 255, 0.88);
   }
-  .app-dash-collect-text {
-    margin: 4px 0 0;
-    font: 400 16px/1.6 var(--font-body);
-  }
-  .app-dash-collect-src {
-    margin: 8px 0 0;
-    font: 400 13px/1.45 var(--font-body);
+  .app-dash-collect p { margin: 0; font-size: 16px; line-height: 1.6; }
+  .app-dash-collect .app-k { font-size: 16px; line-height: 1.6; }
+  .app-dash-collect .app-dash-collect-src {
+    margin-top: 8px;
+    font-size: 13px;
     color: rgba(255, 255, 255, 0.82);
   }
 
-  /* Two tiles under the greeting; the same boxes are the plan choice. */
+  /* .jp.dh-tiles and .jp-opt */
   .app-dash-tiles {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    margin: 14px 0 0;
-    padding: 0;
-    border: 0;
-    min-width: 0;
+    margin-top: 16px;
   }
   .app-dash-tile {
     display: flex;
@@ -88,7 +97,7 @@
     text-align: left;
     text-decoration: none;
   }
-  .app-hero a.app-dash-tile:hover { text-decoration: none; border-color: rgba(255, 255, 255, 0.6); }
+  .app-hero a.app-dash-tile:hover { text-decoration: none; }
   .app-dash-tile-k {
     font: 600 12px/1.3 var(--font-body);
     letter-spacing: 0.18em;
@@ -100,106 +109,18 @@
     color: #fff;
   }
 
-  /* Plan choice (join header): native radios, drawn as the tiles. */
-  .app-dash-sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-  .app-dash-plans { margin-top: 16px; }
-  .app-dash-plan { position: relative; cursor: pointer; }
-  .app-dash-plan input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-  .app-dash-plan:has(input:checked) {
-    border-color: var(--color-primary, #ee7d51);
-    box-shadow: inset 0 0 0 1px var(--color-primary, #ee7d51);
-  }
-  .app-dash-plan:has(input:checked) .app-dash-tile-k { color: var(--color-primary, #ee7d51); }
-  .app-dash-plan:has(input:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; }
-  .app-dash-plan-p { font: 600 21px/1.2 var(--font-body); }
-  .app-dash-plan-s { font: 400 13px/1.35 var(--font-body); color: rgba(255, 255, 255, 0.72); }
-
-  .app-hero .app-dash-cta {
-    display: flex;
-    width: 100%;
-    margin-top: 12px;
-    font-size: 16px;
-    background: var(--ad-deep);
-    border-color: var(--ad-deep);
-    color: #fff;
-  }
-  .app-dash-sign {
-    margin: 2px 0 0;
-    text-align: center;
-  }
-  .app-dash-sign button,
-  .app-dash-sign a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 4px;
-    border: 0;
-    background: none;
-    font: 400 15px/1.2 var(--font-body);
-    color: #fff;
-    text-decoration: underline;
-    text-decoration-color: rgba(255, 255, 255, 0.4);
-    text-underline-offset: 4px;
-    cursor: pointer;
-  }
-
-  /* ---- Join body (free subscriber, visitor) ------------------------ */
-  .app-dash-join-body {
-    padding: 24px 20px 48px;
-    color: var(--ad-ink);
-  }
-  .app-dash-lede {
-    margin: 0 0 24px;
-    font: 400 18px/1.6 var(--font-body);
-  }
-  .app-dash-join-body .app-dash-label { border-top: 1px solid var(--ad-ink); padding-top: 14px; }
-  .app-dash-inc {
-    display: grid;
-    grid-template-columns: 7.5em 1fr;
-    gap: 0 14px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--ad-hair);
-  }
-  .app-dash-inc h3 {
-    margin: 0;
-    font: 600 16px/1.35 var(--font-body);
-    color: var(--ad-deep);
-  }
-  .app-dash-inc ul { margin: 0; padding: 0; list-style: none; }
-  .app-dash-inc li { margin: 0 0 6px; font: 400 16px/1.45 var(--font-body); }
-  .app-dash-inc li:last-child { margin-bottom: 0; }
-
-  /* ---- Member body -------------------------------------------------- */
+  /* ---- Page (.page.dash) ------------------------------------------ */
   .app-dash .dashboard-body {
-    background: var(--color-page, #f6f3f2);
     padding: 0 0 40px;
-    color: var(--ad-ink);
+    background: none;
   }
-  .app-dash .dashboard-body > .container { padding: 0 20px; }
+  .app-dash .dashboard-body > .container { max-width: none; padding: 0 20px; }
   .app-dash .dashboard-grid { display: block; }
   .app-dash .dashboard-main { min-height: 0; }
-  .app-dash .dashboard-rail { display: block; }
+  .app-dash .dashboard-rail { display: block; position: static; }
   .app-dash .dashboard-rail-sep { display: none; }
 
-  /* Section label, the mockup's .label: small caps over a hairline. */
+  /* .block > .label */
   .app-dash-label,
   .app-dash .dash-new-title,
   .app-dash .dashboard-rail .eyebrow {
@@ -212,11 +133,80 @@
     color: var(--ad-muted);
   }
   .app-dash .dash-new-title em { font-style: normal; }
-  .app-dash .dash-cards,
-  .app-dash .dashboard-rail > * { margin-top: 0; }
   .app-dash-label { margin-top: 28px; }
+  .app-dash .dash-cards { margin-top: 0; }
 
-  /* Year-end card: text and two actions, no photo, as the mockup. */
+  /* .btn and .btn--solid. The strip's "Show me how" is the one solid button
+     while it shows (html.show-app-install, app-shell.js); then this one is. */
+  .app-dash .dash-eoy-actions .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 18px;
+    border: 1px solid var(--ad-deep);
+    border-radius: 3px;
+    background: var(--ad-deep);
+    box-shadow: none;
+    font: 400 15px/1.2 var(--font-body);
+    letter-spacing: 0;
+    text-transform: none;
+    color: #fff;
+    transition: color 0.32s ease, border-color 0.32s ease;
+  }
+  .app-dash .dash-eoy-actions .btn::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 3px;
+    z-index: -1;
+    background: var(--ad-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.32s ease;
+  }
+  html.show-app-install .app-dash .dash-eoy-actions .btn {
+    border-color: var(--ad-ink);
+    background: transparent;
+    color: var(--ad-ink);
+  }
+  html.show-app-install .app-dash .dash-eoy-actions .btn::before {
+    inset: 0;
+    height: auto;
+    background: var(--ad-deep);
+  }
+  html.show-app-install .app-dash .dash-eoy-actions .btn:hover { border-color: var(--ad-deep); color: #fff; }
+  .app-dash .dash-eoy-actions .btn:hover::before { transform: scaleX(1); }
+  @media (prefers-reduced-motion: reduce) {
+    .app-dash .dash-eoy-actions .btn,
+    .app-dash .dash-eoy-actions .btn::before { transition: none; }
+  }
+
+  /* .tlink */
+  .app-dash .dash-eoy-more,
+  .app-dash .dashboard-rail-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 2px;
+    border: 0;
+    font: 400 15px/1.55 var(--font-body);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ad-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--ad-hair);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .app-dash .dash-eoy-more:hover,
+  .app-dash .dashboard-rail-link:hover { color: var(--ad-ink); text-decoration-color: var(--ad-accent); }
+
+  /* .yearend: no photo or meter in the mockup. */
   .app-dash .dash-eoy {
     display: block;
     margin: 22px 0 0;
@@ -229,28 +219,21 @@
   .app-dash .dash-eoy-photo,
   .app-dash .dash-eoy .eoy-bar-meter { display: none; }
   .app-dash .dash-eoy-text { padding: 0; }
-  .app-dash .dash-eoy-title { margin: 0; font: 600 22px/1.25 var(--font-body); }
+  .app-dash .dash-eoy-title { margin: 0; font: 600 22px/1.25 var(--font-body); color: var(--ad-ink); }
   .app-dash .dash-eoy-title .highlight { background: none; padding: 0; }
-  .app-dash .dash-eoy-body { margin: 6px 0 0; font-size: 16px; }
-  .app-dash .dash-eoy-actions { gap: 0 18px; margin-top: 14px; }
-  .app-dash .dash-eoy-actions .btn { min-height: 44px; background: var(--ad-deep); border-color: var(--ad-deep); color: #fff; }
-  .app-dash .dash-eoy-more {
-    display: inline-flex;
+  .app-dash .dash-eoy-body { margin: 6px 0 0; font-size: 16px; line-height: 1.55; color: var(--ad-ink); }
+  .app-dash .dash-eoy-actions {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    min-height: 44px;
-    padding: 0 2px;
-    border: 0;
-    font: 400 15px/1.2 var(--font-body);
-    color: var(--ad-ink);
-    text-decoration: underline;
-    text-decoration-color: var(--ad-hair);
-    text-underline-offset: 4px;
+    gap: 18px;
+    margin-top: 14px;
   }
 
   .app-dash .engagement-module,
   .app-dash [data-dashboard-institutions][data-has-content] { margin-top: 28px; }
 
-  /* New on Mere Orthodoxy: a list of rows, not the swipe rail. */
+  /* New on Mere Orthodoxy (.newrow): rows, not the swipe rail. */
   .app-dash .dash-new { margin: 28px 0 0; }
   .app-dash .dash-new-summary {
     display: block;
@@ -261,6 +244,7 @@
   .app-dash .dash-new-chev { display: none; }
   .app-dash .dash-new-rail {
     display: block;
+    margin: 0;
     padding: 0;
     overflow: visible;
     scroll-snap-type: none;
@@ -269,7 +253,8 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr) 44px;
     align-items: center;
-    gap: 0 4px;
+    gap: 0 12px;
+    min-width: 0;
     padding: 12px 0;
     border-bottom: 1px solid var(--ad-hair);
     filter: none;
@@ -281,8 +266,10 @@
     grid-template-columns: 56px minmax(0, 1fr);
     grid-template-rows: auto auto;
     align-content: center;
+    align-items: center;
     gap: 0 12px;
-    min-height: 56px;
+    color: var(--ad-ink);
+    text-decoration: none;
   }
   .app-dash .dash-new-plate {
     grid-row: 1 / 3;
@@ -290,16 +277,15 @@
     height: 56px;
     aspect-ratio: auto;
     border-radius: 0;
-    align-self: center;
+    background-color: #fff;
   }
-  .app-dash .dash-new-plate--empty { background: #fff; }
   .app-dash .dash-new-kind {
     align-self: end;
     margin: 0;
-    font-size: 12px;
-    line-height: 1.3;
+    font: 600 12px/1.3 var(--font-body);
     letter-spacing: 0.22em;
     color: var(--ad-muted);
+    white-space: normal;
   }
   .app-dash .dash-new-item-title {
     align-self: start;
@@ -308,22 +294,26 @@
     color: var(--ad-ink);
   }
   .app-dash .dash-new-item-title em { font-style: normal; }
+  .app-dash .dash-new-link:hover .dash-new-item-title { color: var(--ad-ink); }
   .app-dash .dash-new-bookmark {
     position: static;
     grid-column: 2;
+    display: inline-flex;
     width: 44px;
     height: 44px;
     margin-right: -8px;
+    padding: 0;
     background: none;
     border: 0;
     border-radius: 0;
     color: var(--ad-muted);
   }
+  .app-dash .dash-new-bookmark[hidden] { display: none; }
   .app-dash .dash-new-bookmark .dash-new-bookmark-icon { width: 20px; height: 20px; }
-  .app-dash .dash-new-bookmark:hover { background: none; color: var(--ad-deep); }
-  .app-dash .dash-new-bookmark.is-bookmarked { background: none; color: var(--ad-deep); }
+  .app-dash .dash-new-bookmark:hover,
+  .app-dash .dash-new-bookmark.is-bookmarked { background: none; border: 0; color: var(--ad-deep); }
 
-  /* Your library: rows with the count and Open on the right. */
+  /* Your library (.card) */
   .app-dash .dash-cards { display: block; }
   .app-dash .dash-card,
   .app-dash .dash-card:hover {
@@ -339,87 +329,72 @@
     box-shadow: none;
     transform: none;
     color: var(--ad-ink);
+    text-decoration: none;
   }
-  .app-dash .dash-card:hover { text-decoration: none; }
   .app-dash .dash-card[hidden] { display: none; }
   .app-dash .dash-card-kind {
     grid-column: 1 / 3;
-    font-size: 12px;
+    font: 600 12px/1.3 var(--font-body);
     letter-spacing: 0.22em;
     color: var(--ad-muted);
   }
   .app-dash .dash-card-title {
     grid-column: 1;
     margin: 0;
-    font: 600 17px/1.3 var(--font-body);
+    font: 600 17px/1.55 var(--font-body);
     color: var(--ad-ink);
   }
   .app-dash .dash-card-title em { font-style: normal; }
   .app-dash .dash-card-meta {
     grid-column: 1;
+    margin: 0;
     font-size: 15px;
-    line-height: 1.45;
+    line-height: 1.55;
     color: var(--ad-muted);
   }
   .app-dash .dash-card-foot {
     grid-column: 2;
     grid-row: 2 / 4;
     align-self: center;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
+    display: block;
     margin: 0;
     padding: 0;
+    font-size: 14px;
+    line-height: 1.55;
     text-align: right;
   }
-  .app-dash .dash-card-count { font-size: 14px; font-weight: 400; color: var(--ad-ink); }
-  .app-dash .dash-card-open { font-size: 14px; color: var(--ad-deep); }
+  .app-dash .dash-card-count { display: inline; font: inherit; color: var(--ad-ink); }
+  .app-dash .dash-card-open { display: block; font: 600 14px/1.55 var(--font-body); color: var(--ad-deep); }
   /* The referral card holds a form, so it stays a plain block. */
   .app-dash .dash-card--action,
   .app-dash .dash-card--action:hover { display: block; }
-  .app-dash .dash-card--action .dash-card-title { margin-top: 2px; }
   .app-dash .dash-card--action .dash-card-meta { margin: 2px 0 12px; }
 
-  /* Rail sections, one under another. */
+  /* Rail sections, as .block: label, .card-t, .muted, .tlink. */
+  .app-dash .dashboard-rail > * { margin-top: 0; }
   .app-dash .dashboard-rail-item,
   .app-dash .reading-tracker { margin-top: 28px; }
-  .app-dash .dashboard-rail .eyebrow { margin-bottom: 0; }
   .app-dash .dashboard-rail-tier {
     margin: 10px 0 0;
-    font: 600 17px/1.3 var(--font-body);
+    font: 600 17px/1.55 var(--font-body);
     color: var(--ad-ink);
   }
   .app-dash .dashboard-rail-tier em { font-style: normal; }
   .app-dash .dashboard-rail-meta {
-    margin: 2px 0 0;
+    margin: 0;
     font-size: 15px;
-    line-height: 1.5;
+    line-height: 1.55;
     color: var(--ad-muted);
   }
-  .app-dash .dashboard-rail-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 2px;
-    border: 0;
-    font: 400 15px/1.2 var(--font-body);
-    letter-spacing: 0;
-    color: var(--ad-ink);
-    text-decoration: underline;
-    text-decoration-color: var(--ad-hair);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
-  }
-  .app-dash .dashboard-rail-link:hover { color: var(--ad-deep); text-decoration-color: var(--ad-deep); }
 
-  /* Reading Habit */
+  /* Reading Habit (.habit, .dots) */
   .app-dash .reading-tracker > summary {
     display: block;
     padding: 0;
     pointer-events: none;
   }
   .app-dash .reading-tracker .dashboard-module-chev { display: none; }
-  .app-dash .reading-tracker-body { padding: 0; gap: 0; }
+  .app-dash .reading-tracker-body { display: block; padding: 0; }
   .app-dash .reading-tracker-row {
     display: flex;
     align-items: center;
@@ -427,9 +402,11 @@
     margin: 0;
     padding: 12px 0;
     border-bottom: 1px solid var(--ad-hair);
+    font-size: 15px;
+    line-height: 1.55;
   }
   .app-dash .reading-tracker-label {
-    font: 400 15px/1.3 var(--font-body);
+    font: inherit;
     letter-spacing: 0;
     text-transform: none;
     color: var(--ad-ink);
@@ -438,28 +415,30 @@
   .app-dash .reading-tracker-dots .dot {
     width: 10px;
     height: 10px;
+    border-radius: 50%;
     background: none;
     border: 1px solid var(--ad-deep);
   }
   .app-dash .reading-tracker-dots .dot.is-filled { background: var(--ad-deep); }
-  .app-dash .reading-tracker-count {
-    font: 600 15px/1.3 var(--font-body);
-    color: var(--ad-ink);
-  }
+  .app-dash .reading-tracker-count { font: 600 15px/1.55 var(--font-body); color: var(--ad-ink); }
 
-  /* Site Theme */
-  .app-dash .dashboard-rail-select { margin-top: 12px; }
+  /* Site Theme: not in the mockup (Ian asked for it on the dashboard), so it
+     is drawn as one of its blocks, with a 48px select. */
+  .app-dash .dashboard-rail-select { margin-top: 10px; }
   .app-dash .dashboard-rail-select select {
     min-height: 48px;
     padding: 0 36px 0 12px;
-    border-color: var(--ad-hair);
-    font-size: 16px;
+    border: 1px solid var(--ad-hair);
+    border-radius: 3px;
+    background-color: #fff;
     background-position: right 14px center;
+    font: 400 16px/1.2 var(--font-body);
+    color: var(--ad-ink);
   }
   .app-dash .dashboard-rail .liturgical-preview { margin-top: 10px; }
   .app-dash .dashboard-rail .liturgical-preview[hidden] { display: none; }
 
-  /* Your Membership: the mockup's two key/value rows. */
+  /* Your Membership (.kv, .note) */
   .app-dash .dashboard-rail-item:last-child .dashboard-rail-tier,
   .app-dash .dashboard-rail-since {
     display: flex;
@@ -468,20 +447,24 @@
     margin: 0;
     padding: 12px 0;
     border-bottom: 1px solid var(--ad-hair);
-    font: 400 15px/1.3 var(--font-body);
+    font: 400 15px/1.55 var(--font-body);
     color: var(--ad-ink);
   }
-  .app-dash .dashboard-rail-since { color: var(--ad-muted); }
-  .app-dash .dashboard-rail-since span { color: var(--ad-ink); }
-  .app-dash .dashboard-rail-since[hidden] { display: none; }
+  .app-dash .dashboard-rail-item:last-child .eyebrow + .dashboard-rail-tier { margin-top: 0; }
   .app-dash .dashboard-rail-item:last-child .dashboard-rail-tier::before {
     content: "Membership";
     color: var(--ad-muted);
   }
+  .app-dash .dashboard-rail-since { color: var(--ad-muted); }
+  .app-dash .dashboard-rail-since span { color: var(--ad-ink); text-align: right; }
+  .app-dash .dashboard-rail-since[hidden] { display: none; }
   .app-dash .dashboard-rail-item:last-child .dashboard-rail-meta { margin-top: 12px; color: var(--ad-ink); }
-}
 
-@media (max-width: 840px) and (min-width: 600px) {
-  .app-dash .dashboard-body > .container,
-  .app-dash-join-body { max-width: 680px; margin: 0 auto; padding-left: 40px; padding-right: 40px; }
+  /* iPad (.hw-ipad): the taller photo, a 560px header column and the
+     680px page with 40px sides. */
+  @media (min-width: 600px) {
+    .app-dash-hero.app-hero { padding-top: 380px; }
+    .app-dash-hero .app-hero-in { padding-bottom: 22px; }
+    .app-dash .dashboard-body > .container { max-width: 680px; margin: 0 auto; padding: 0 40px; }
+  }
 }
