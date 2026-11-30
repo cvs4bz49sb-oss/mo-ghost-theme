@@ -1,0 +1,236 @@
+/*
+ * /listen/ (custom-listen.hbs). The header is the shared text-first
+ * .app-hero--flat (app-pages.css) on phones and tablets; this file adds the
+ * show covers inside it, the same header at desktop width, and the show
+ * sections below. Mockup: website/previews/pwa-install-mockup.html, listen().
+ */
+.listen-page {
+  background: var(--color-page);
+  color: var(--color-dark);
+  line-height: 1.55;
+}
+.listen-hero { --app-photo: url("../images/mo-header-bg.jpg"); }
+
+/* Show covers in the header: each jumps to its section below. */
+.listen-covers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+.listen-cover {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: #fff;
+  text-decoration: none;
+}
+.listen-cover:hover { text-decoration: none; }
+.listen-cover:hover .listen-cover-n { text-decoration: underline; text-underline-offset: 3px; }
+.listen-cover-plate {
+  aspect-ratio: 1;
+  padding: 5px;
+}
+.listen-cover-n {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
+  font: 600 13px/1.3 var(--font-body);
+}
+
+/* Desktop: the same dark header in a centered column. */
+@media (min-width: 841px) {
+  .listen-hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: 56px;
+    color: #fff;
+    background-color: rgb(var(--lc-rgb, 45 41 39));
+    background-image:
+      linear-gradient(to bottom, rgb(var(--lc-rgb, 45 41 39) / 0.88), rgb(var(--lc-rgb, 45 41 39) / 0.94)),
+      var(--app-photo);
+    background-size: 100% 100%, cover;
+    background-position: center, center;
+  }
+  .listen-hero::before {
+    content: "";
+    position: absolute;
+    top: -160px;
+    right: -160px;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, var(--lc-accent-hero, rgba(238, 125, 81, 0.24)), transparent 65%);
+    pointer-events: none;
+  }
+  .listen-hero .app-hero-in {
+    position: relative;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px 44px;
+  }
+  .listen-hero .app-k {
+    margin: 0;
+    font: 600 12px/1.35 var(--font-body);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .listen-hero .app-t {
+    margin: 10px 0 0;
+    font: 400 48px/1.08 var(--font-display);
+    color: #fff;
+  }
+  .listen-hero .app-s {
+    margin: 12px 0 0;
+    font: 400 18px/1.5 var(--font-body);
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .listen-covers { gap: 20px; margin-top: 28px; }
+  .listen-cover-n { font-size: 15px; }
+  .listen-cover-plate {
+    display: block;
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .listen-cover-plate img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+}
+
+/* Show sections */
+.listen-body {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+@media (min-width: 841px) {
+  .listen-body { padding-top: 32px; padding-bottom: 80px; }
+}
+.listen-show {
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-dark);
+  scroll-margin-top: 8px;
+}
+.listen-show-head {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 0 14px;
+  align-items: center;
+}
+.listen-show-plate {
+  display: block;
+  width: 84px;
+  aspect-ratio: 1;
+  padding: 5px;
+  background: var(--color-white);
+  border: 1px solid var(--color-rule);
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(45, 41, 39, 0.06);
+}
+.listen-show-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.listen-show-t {
+  margin: 0;
+  font: 600 20px/1.25 var(--font-body);
+}
+.listen-show-t a { color: inherit; }
+.listen-show-d {
+  margin: 2px 0 0;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.listen-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 4px 0 8px;
+}
+.listen-links a,
+.listen-fallback a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 15px;
+  color: var(--color-dark);
+  text-decoration: underline;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.listen-fallback {
+  margin: 0;
+  padding-top: 4px;
+  border-top: 1px solid var(--color-rule);
+}
+
+/* Episode rows: a play button that becomes the Buzzsprout player. */
+.listen-ep {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 0 14px;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  border-top: 1px solid var(--color-rule);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.listen-ep.is-live { display: block; }
+.listen-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--color-dark);
+  color: var(--color-dark);
+}
+.listen-play svg { width: 16px; height: 16px; margin-left: 2px; }
+.listen-ep:hover .listen-play,
+.listen-ep:focus-visible .listen-play {
+  background: var(--color-dark);
+  color: var(--color-page);
+}
+.listen-ep-t {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.listen-ep-m {
+  display: block;
+  margin-top: 4px;
+  font: 600 12px/1.35 var(--font-body);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+.listen-player {
+  display: block;
+  width: 100%;
+  height: 200px;
+  border: 0;
+}
