@@ -16,8 +16,9 @@
 @media (max-width: 840px) {
   .app-desk-only { display: none !important; }
 
-  /* Body text in Source Serif 4 (loaded for these widths in default.hbs), the mockup's face. */
-  :root {
+  /* Body text in Source Serif 4 (loaded for these widths in default.hbs), the mockup's face.
+     :root:root because this file loads before screen.min.css, whose :root sets --font-body. */
+  :root:root {
     --font-body: "Source Serif 4", "Source Serif Pro", Georgia, serif;
     --gh-font-body: "Source Serif 4";
   }
