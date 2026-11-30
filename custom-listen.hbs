@@ -1,0 +1,102 @@
+{{!< default}}
+{{#contentFor "moHead"}}
+<title>Listen | Mere Orthodoxy</title>
+<meta name="description" content="Mere Fidelity, Christians Reading Classics and The Daily Liturgy Podcast. Play the latest episodes here or follow the shows in your podcast app." />
+<meta property="og:title" content="Listen" />
+<meta property="og:description" content="Mere Fidelity, Christians Reading Classics and The Daily Liturgy Podcast. Play the latest episodes here or follow the shows in your podcast app." />
+<meta name="twitter:title" content="Listen" />
+<meta name="twitter:description" content="Mere Fidelity, Christians Reading Classics and The Daily Liturgy Podcast. Play the latest episodes here or follow the shows in your podcast app." />
+{{/contentFor}}
+{{!-- /listen/ : a Ghost page (slug listen) on this template. The Listen tab
+     of the Home Screen app opens here (mockup: website/previews/pwa-install-mockup.html, listen()).
+     Header: the three shows. Body: one section per show with its follow links
+     and its three latest episodes, which assets/js/app-listen.js fetches from
+     the podcast feed worker (body[data-podcast-feed-url]) and plays in place
+     in the Buzzsprout player. Without the worker each section links to its
+     show page instead. --}}
+<link rel="stylesheet" href="{{asset "css/app-listen.css"}}" />
+
+<main class="listen-page" data-hm-section="listen">
+
+  <header class="app-hero app-hero--flat listen-hero">
+    <div class="app-hero-in">
+      <p class="app-k">Listen</p>
+      <h1 class="app-t">Patient conversations.</h1>
+      <p class="app-s">Play any episode here, or follow the show in the podcast app you already use.</p>
+      <nav class="listen-covers" aria-label="Shows">
+        <a class="listen-cover" href="#mere-fidelity">
+          <span class="app-plate listen-cover-plate"><img src="{{asset "images/mere-fidelity.jpg"}}" alt="" width="1080" height="1080" /></span>
+          <span class="listen-cover-n">Mere Fidelity</span>
+        </a>
+        <a class="listen-cover" href="#christians-reading-classics">
+          <span class="app-plate listen-cover-plate"><img src="{{asset "images/christians-reading-classics.jpg"}}" alt="" width="1080" height="1080" /></span>
+          <span class="listen-cover-n">Christians Reading Classics</span>
+        </a>
+        <a class="listen-cover" href="#daily-liturgy">
+          <span class="app-plate listen-cover-plate"><img src="{{asset "images/daily-liturgy.jpg"}}" alt="" width="1080" height="1080" /></span>
+          <span class="listen-cover-n">The Daily Liturgy Podcast</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="listen-body">
+
+    <section class="listen-show" id="mere-fidelity" data-listen-show="mere-fidelity" aria-labelledby="listen-mf-t">
+      <div class="listen-show-head">
+        <span class="listen-show-plate"><img src="{{asset "images/mere-fidelity.jpg"}}" alt="" width="1080" height="1080" loading="lazy" /></span>
+        <div>
+          <h2 class="listen-show-t" id="listen-mf-t"><a href="/podcasts/mere-fidelity/">Mere Fidelity</a></h2>
+          <p class="listen-show-d">The podcast reflecting on God’s Word and our world.</p>
+        </div>
+      </div>
+      <p class="listen-links">
+        <a href="https://podcasts.apple.com/us/podcast/mere-fidelity/id885758537" target="_blank" rel="noopener">Apple</a>
+        <a href="https://open.spotify.com/show/2MO8K1HMGp9Y0PTZ7c07Tz" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://feeds.buzzsprout.com/2612792.rss" target="_blank" rel="noopener">RSS</a>
+      </p>
+      <div class="listen-eps" data-listen-eps>
+        <p class="listen-fallback"><a href="/podcasts/mere-fidelity/">See the episodes</a></p>
+      </div>
+    </section>
+
+    <section class="listen-show" id="christians-reading-classics" data-listen-show="christians-reading-classics" aria-labelledby="listen-crc-t">
+      <div class="listen-show-head">
+        <span class="listen-show-plate"><img src="{{asset "images/christians-reading-classics.jpg"}}" alt="" width="1080" height="1080" loading="lazy" /></span>
+        <div>
+          <h2 class="listen-show-t" id="listen-crc-t"><a href="/podcasts/christians-reading-classics/">Christians Reading Classics</a></h2>
+          <p class="listen-show-d">A Mere Orthodoxy podcast reading old books for the new world.</p>
+        </div>
+      </div>
+      <p class="listen-links">
+        <a href="https://podcasts.apple.com/us/podcast/christians-reading-classics/id1832749498" target="_blank" rel="noopener">Apple</a>
+        <a href="https://open.spotify.com/show/3h8zciESjSYUajDB9XJ9ni" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://feeds.buzzsprout.com/2612793.rss" target="_blank" rel="noopener">RSS</a>
+      </p>
+      <div class="listen-eps" data-listen-eps>
+        <p class="listen-fallback"><a href="/podcasts/christians-reading-classics/">See the episodes</a></p>
+      </div>
+    </section>
+
+    <section class="listen-show" id="daily-liturgy" data-listen-show="daily-liturgy" aria-labelledby="listen-dl-t">
+      <div class="listen-show-head">
+        <span class="listen-show-plate"><img src="{{asset "images/daily-liturgy.jpg"}}" alt="" width="1080" height="1080" loading="lazy" /></span>
+        <div>
+          <h2 class="listen-show-t" id="listen-dl-t"><a href="/daily-liturgy/">The Daily Liturgy Podcast</a></h2>
+          <p class="listen-show-d">A historically informed, biblically rich daily devotional in audio format.</p>
+        </div>
+      </div>
+      <p class="listen-links">
+        <a href="https://podcasts.apple.com/us/podcast/the-daily-liturgy-podcast/id1177180357" target="_blank" rel="noopener">Apple</a>
+        <a href="https://open.spotify.com/show/5QgbJ8qxN4W7ftSn7dyK6u" target="_blank" rel="noopener">Spotify</a>
+        <a href="https://feeds.buzzsprout.com/2624965.rss" target="_blank" rel="noopener">RSS</a>
+      </p>
+      <div class="listen-eps" data-listen-eps>
+        <p class="listen-fallback"><a href="/daily-liturgy/">See the episodes</a></p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script src="{{asset "js/app-listen.js"}}" defer></script>

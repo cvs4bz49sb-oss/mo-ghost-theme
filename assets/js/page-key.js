@@ -92,7 +92,7 @@
     [/^\/give\/lifetime\/$/, "give-lifetime"],
     [/^\/give\/$/, "give"],
     [/^\/year-end\/$/, "year-end"],
-    [/^\/podcasts\//, "podcast"],
+    [/^\/(podcasts|listen)\//, "podcast"],
     [/^\/transcripts\//, "transcript"],
     [/^\/journal(-archive)?\//, "journal"],
     [/^\/contributors\//, "contributors"],
