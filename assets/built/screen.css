@@ -30243,8 +30243,8 @@ html.has-eoy-bar:not(.has-mo-player) body:not(.has-journal-address) { padding-bo
 }
 .app-tab:hover { color: var(--color-dark); text-decoration: none; }
 .app-tab[aria-current="page"] { color: var(--color-primary-text); font-weight: 600; }
-/* The label carries the state in weight; dark ink keeps 12px text above 4.5:1. */
-.app-tab[aria-current="page"] span { color: var(--color-dark); }
+/* Active label in the tab's colour, as the approved mockup has it; the Daily Liturgy one is dark ink (mockup .theme-dl). */
+body:has(.dlr-page, .dlr-gate, .daily-liturgy-page) .app-tab[aria-current="page"] span { color: var(--color-dark); }
 /* The Daily Liturgy keeps its copper (Design §6.25). */
 body:has(.dlr-page, .dlr-gate, .daily-liturgy-page) .app-tab[aria-current="page"] { color: #96694C; }
 body:has(.dlr-page, .dlr-gate, .daily-liturgy-page) .app-tab[aria-current="page"]::before,
