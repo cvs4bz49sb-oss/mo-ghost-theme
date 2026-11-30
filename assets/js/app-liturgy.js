@@ -9,7 +9,12 @@
  * ping. The card's own button is clicked rather than calling audio.play(),
  * because the card's handler is what records the listen.
  *
- * Signed-out visitors: the header names the day from the calendar.
+ * Phones open with the Scripture readings collapsed to their reference bars,
+ * unless the reader has chosen Expand in Options (the reader saves that).
+ *
+ * Signed-out visitors: the header names the day from day-titles.json, a small
+ * date-to-title map built by scripts/build-liturgy-day-titles.mjs, so the
+ * 1.6MB devotionals file never loads for them.
  */
 (function () {
   const hero = document.querySelector("[data-dlm-hero], [data-dlm-gate]");
@@ -31,17 +36,16 @@
     return new Date(`${dateStr}T12:00:00`).toLocaleDateString("en-US", DATE_FMT);
   }
 
-  // Same URL the reader fetches, so for members this is a cache hit.
-  let calendar = null;
-  const calendarReady = fetch(window.moDataUrl("/assets/data/daily-liturgy/calendar.json"))
-    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`calendar HTTP ${r.status}`))))
-    .then((c) => { calendar = c; });
+  let days = null;
+  const daysReady = fetch(window.moDataUrl("/assets/data/daily-liturgy/day-titles.json"))
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`day-titles HTTP ${r.status}`))))
+    .then((d) => { days = d; });
 
   // The reader's findTodayOrLatest: today, or the last day within a week.
   function todayOrLatest() {
     let d = ymd(new Date());
     for (let i = 0; i < 8; i++) {
-      if (calendar[d]) return d;
+      if (days[d]) return d;
       d = addDays(d, -1);
     }
     return null;
@@ -52,11 +56,11 @@
   }
 
   if (hero.hasAttribute("data-dlm-gate")) {
-    calendarReady.then(() => {
+    daysReady.then(() => {
       const d = todayOrLatest();
       if (!d) return;
-      $title.textContent = d === ymd(new Date()) ? "Today’s devotional" : "The latest devotional";
-      $season.textContent = `${calendar[d].season} · ${longDate(d)}`;
+      $title.textContent = days[d].title;
+      $season.textContent = `${days[d].season} \u00b7 ${longDate(d)}`;
       $title.hidden = false;
       $season.hidden = false;
     }).catch(warn);
@@ -85,14 +89,30 @@
   function paintDay() {
     $title.textContent = $srcTitle.textContent;
     const season = $srcSeason.textContent.trim();
-    const d = viewDate || (calendar && todayOrLatest());
+    const d = viewDate || (days && todayOrLatest());
     $season.textContent = d ? `${season} · ${longDate(d)}` : season;
   }
   const dayObserver = new MutationObserver(paintDay);
   dayObserver.observe($srcTitle, { childList: true, characterData: true, subtree: true });
   dayObserver.observe($srcSeason, { childList: true, characterData: true, subtree: true });
   paintDay();
-  calendarReady.then(paintDay).catch(warn);
+  daysReady.then(paintDay).catch(warn);
+
+  // ── Scripture collapsed on phones ─────────────────────────────
+  // The reader saves "expand" or "collapse" only when someone presses one,
+  // so an empty value means no choice yet. Collapse without saving it.
+  let scriptureChoice = null;
+  try { scriptureChoice = localStorage.getItem("mo-liturgy-scripture"); } catch (e) { /* private mode */ }
+  if (!scriptureChoice && window.matchMedia("(max-width: 840px)").matches) {
+    page.querySelectorAll(".dlr-scripture").forEach((block) => {
+      block.classList.add("is-collapsed");
+      const ref = block.querySelector(".dlr-scripture-ref");
+      if (ref) ref.setAttribute("aria-expanded", "false");
+    });
+    page.querySelectorAll("[data-dlr-expand]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-dlr-expand") === "collapse");
+    });
+  }
 
   // ── Player ────────────────────────────────────────────────────
   const $card = page.querySelector("[data-dlr-podcast]");

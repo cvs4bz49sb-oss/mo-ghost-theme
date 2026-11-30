@@ -2,14 +2,13 @@
  * /listen/ (custom-listen.hbs). The header is the shared text-first
  * .app-hero--flat (app-pages.css) on phones and tablets; this file adds the
  * show covers inside it, the same header at desktop width, and the show
- * sections below. Mockup: website/previews/pwa-install-mockup.html, listen().
+ * sections below. The header is solid (no photo) at every width. Mockup: website/previews/pwa-install-mockup.html, listen().
  */
 .listen-page {
   background: var(--color-page);
   color: var(--color-dark);
   line-height: 1.55;
 }
-.listen-hero { --app-photo: url("../images/mo-header-bg.jpg"); }
 
 /* Show covers in the header: each jumps to its section below. */
 .listen-covers {
@@ -22,6 +21,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  align-items: flex-start;
   min-width: 0;
   color: #fff;
   text-decoration: none;
@@ -29,8 +29,14 @@
 .listen-cover:hover { text-decoration: none; }
 .listen-cover:hover .listen-cover-n { text-decoration: underline; text-underline-offset: 3px; }
 .listen-cover-plate {
+  width: 100%;
   aspect-ratio: 1;
   padding: 5px;
+}
+@media (max-width: 840px) {
+  /* The mockup's covers stop growing at 156px (iPad); phones fill the column. */
+  .listen-cover-plate { max-width: 156px; }
+  .listen-hero .app-hero-in { padding-bottom: 22px; }
 }
 .listen-cover-n {
   display: -webkit-box;
@@ -49,11 +55,6 @@
     padding-top: 56px;
     color: #fff;
     background-color: rgb(var(--lc-rgb, 45 41 39));
-    background-image:
-      linear-gradient(to bottom, rgb(var(--lc-rgb, 45 41 39) / 0.88), rgb(var(--lc-rgb, 45 41 39) / 0.94)),
-      var(--app-photo);
-    background-size: 100% 100%, cover;
-    background-position: center, center;
   }
   .listen-hero::before {
     content: "";
@@ -112,6 +113,9 @@
   margin: 0 auto;
   padding: 24px 20px 40px;
 }
+@media (min-width: 600px) and (max-width: 840px) {
+  .listen-body { padding-left: 40px; padding-right: 40px; }
+}
 @media (min-width: 841px) {
   .listen-body { padding-top: 32px; padding-bottom: 80px; }
 }
@@ -163,16 +167,26 @@
 }
 .listen-links a,
 .listen-fallback a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  min-width: 44px;
   font-size: 15px;
   color: var(--color-dark);
   text-decoration: underline;
   text-decoration-color: var(--color-primary);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
+}
+/* Short labels (RSS) keep a 44px tap area without changing the spacing. */
+.listen-links a::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: max(100%, 44px);
+  transform: translateX(-50%);
 }
 .listen-fallback {
   margin: 0;

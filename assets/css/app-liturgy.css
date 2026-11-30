@@ -15,11 +15,14 @@
     --app-rgb: 28 25 23;
     --app-glow: rgba(184, 134, 106, 0.3);
     --app-photo: url("../images/daily-liturgy-advent-hero-m-900.jpg");
+    --app-photo-pos: center -40px;
+    padding-top: 150px;
     background-image:
       linear-gradient(to bottom, rgb(var(--app-rgb) / 0) 0%, rgb(var(--app-rgb) / 0.6) 30%, rgb(var(--app-rgb)) 54%),
       var(--app-photo);
   }
   .app-hero.dlm-hero { text-align: left; }
+  .dlm-hero .app-hero-in { padding-bottom: 22px; }
   .dlr-page .dlm-hero { margin: 0 -20px; }
   .dlm-hero .dlm-hero-logo {
     display: block;
@@ -105,7 +108,7 @@
   }
 
   /* Signed-out visitors: the subscribe gate sits in the header. */
-  .dlr-gate.dlr-gate { min-height: 0; padding: 0; }
+  .dlr-gate.dlr-gate { display: block; min-height: 0; padding: 0; }
   .dlm-hero .dlm-gate-t {
     margin: 18px 0 0;
     padding-top: 14px;
@@ -203,17 +206,57 @@
     color: var(--dlr-text-secondary);
   }
   .dlr-page .dlr-options-toggle::after { display: none; }
-  .dlr-page .dlr-options-body { padding: 0 0 12px; }
+  /* Open, the choices run as a line of text, each pair kept together; the chosen
+     ones are underlined in copper. */
+  .dlr-page .dlr-options-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 20px;
+    padding: 0 0 12px;
+  }
+  .dlr-page .dlr-settings-bar { display: contents; }
   .dlr-page .dlr-mode-row,
-  .dlr-page .dlr-settings-bar { justify-content: flex-start; }
+  .dlr-page .dlr-scripture-toggle {
+    display: flex;
+    gap: 0 20px;
+    max-width: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
   .dlr-page .dlr-mode-btn,
-  .dlr-page .dlr-scripture-toggle-btn { min-height: 44px; font-size: 14px; }
-  .dlr-page .dlr-setting-select { height: 44px; font-size: 15px; }
-  .dlr-page .dlr-mode-row,
-  .dlr-page .dlr-mode-btn,
-  .dlr-page .dlr-scripture-toggle,
   .dlr-page .dlr-scripture-toggle-btn,
-  .dlr-page .dlr-setting-select { border-radius: 3px; }
+  .dlr-page .dlr-mode-btn.is-active,
+  .dlr-page .dlr-scripture-toggle-btn.is-active {
+    flex: none;
+    min-height: 44px;
+    padding: 0;
+    background: none;
+    font: 400 15px/1.55 var(--font-body);
+    letter-spacing: 0;
+    color: var(--dlr-text);
+  }
+  .dlr-page .dlr-mode-btn.is-active,
+  .dlr-page .dlr-scripture-toggle-btn.is-active {
+    text-decoration: underline;
+    text-decoration-color: var(--dlr-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .dlr-page .dlr-mode-btn:not(.is-active):hover,
+  .dlr-page .dlr-scripture-toggle-btn:not(.is-active):hover { background: none; color: var(--dlr-accent); }
+  .dlr-page .dlr-setting-select {
+    height: 44px;
+    padding: 0 20px 0 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    background-position: right 4px center;
+    font: 400 15px/1.55 var(--font-body);
+    color: var(--dlr-text);
+  }
 
   /* The office: each part is a section with a hairline under it. */
   .dlr-page .dlr-rule { display: none; }
@@ -225,10 +268,11 @@
     margin: 0 0 4px;
     font-size: 15px;
     font-style: normal;
+    line-height: 1.55;
   }
   .dlr-page .dlr-label {
     margin: 0 0 12px;
-    font: 700 11px/1.55 var(--font-body);
+    font: 700 11px/1.35 var(--font-body);
     letter-spacing: 0.15em;
     text-align: center;
   }
@@ -315,13 +359,8 @@
   }
 }
 
-/* Tablets: the office sits in the header's 560px column; the header stays full bleed. */
+/* Tablets: a 600px column with 40px gutters; the header stays full bleed. */
 @media (min-width: 600px) and (max-width: 840px) {
-  main.dlr-page { max-width: 560px; margin: 0 auto; }
+  main.dlr-page { max-width: 680px; margin: 0 auto; padding: 0 40px 40px; }
   .dlr-page .dlm-hero { margin: 0 calc(50% - 50vw); }
-}
-
-/* Small phones: the mockup's shorter photo band. Tablets keep app-pages.css's taller one. */
-@media (max-width: 599px) {
-  .app-hero.dlm-hero { padding-top: 150px; }
 }
