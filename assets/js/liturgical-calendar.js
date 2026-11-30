@@ -69,7 +69,7 @@
     if (today >= e && today < pent) return "easter";
     if (today.getTime() === stripTime(pent).getTime()) return "pentecost";
     if (today > pent && today < adv) return "ordinary";
-    if (today >= adv && m === 11 && d <= 24) return "advent";
+    if (today >= adv && today < new Date(y, 11, 25)) return "advent";
     if (m === 11 && d >= 25) return "christmas";
     return "ordinary";
   }
