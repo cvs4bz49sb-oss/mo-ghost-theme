@@ -77,7 +77,7 @@
     else if (t >= ea && t < pn) s = "easter";
     else if (t.getTime() === ymd(pn).getTime()) s = "pentecost";
     else if (t > pn && t < av) s = "ordinary";
-    else if (t >= av && M === 11 && D <= 24) s = "advent";
+    else if (t >= av && t < new Date(Y, 11, 25)) s = "advent";
     else if (M === 11 && D >= 25) s = "christmas";
     else s = "ordinary";
   }
