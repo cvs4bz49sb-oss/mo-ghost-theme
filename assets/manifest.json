@@ -2,7 +2,7 @@
   "name": "Mere Orthodoxy",
   "short_name": "Mere O",
   "description": "Christian renewal for the common good.",
-  "start_url": "/",
+  "start_url": "/?utm_source=homescreen",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f6f3f2",
