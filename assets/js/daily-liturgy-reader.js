@@ -20,7 +20,7 @@
   const DEVOTIONALS_URL = window.moDataUrl("/assets/data/daily-liturgy/devotionals.json");
   const BI2Y_URL = window.moDataUrl("/assets/data/daily-liturgy/bible-in-2-years.json");
   const ADVENT_URL = window.moDataUrl("/assets/data/daily-liturgy/advent-readings-2026.json");
-  const ADVENT_FIRST = "2026-11-29";
+  const ADVENT_FIRST = "2026-11-30";
   const ADVENT_LAST = "2026-12-24";
   const BI2Y_START = "2026-01-01";
   const BI2Y_TOTAL_DAYS = 736;
