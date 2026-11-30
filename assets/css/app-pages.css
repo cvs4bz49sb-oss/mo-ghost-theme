@@ -60,7 +60,7 @@
     padding: 0 20px 22px;
   }
   @media (min-width: 600px) {
-    .app-hero { padding-top: 340px; --app-photo-pos: center -60px; }
+    .app-hero { padding-top: 380px; --app-photo-pos: center -60px; }
     .app-hero--flat { padding-top: 40px; }
     .app-hero-in { max-width: 560px; margin: 0 auto; padding-bottom: 32px; }
   }

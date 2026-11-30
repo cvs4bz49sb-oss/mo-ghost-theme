@@ -1,0 +1,436 @@
+/*
+ * The Faith Received reader on phones and tablets (840px and below): the
+ * chrome of the approved app mockup (website/previews/pwa-install-mockup.html,
+ * tfrReader, tfrPanel, tfrScan). Styles: assets/css/app-reader.css.
+ *
+ * NOTHING HERE READS OR WRITES THE TEXT. The reader engine
+ * (assets/js/port/reader-core.js) still does every job. This file builds the
+ * mockup's header, its four-button dock and its three sheets (Contents, Text,
+ * Tools), and every button in them presses the engine's own control: the
+ * phone toolbar's buttons (nav.frthumb [data-t]), the page buttons (#pPrev,
+ * #pNext), the reading settings (#szDn, #readerFlowView, #fSerif ...). So
+ * gates, bookmarks, themes and saved places behave exactly as they did; the
+ * engine's own toolbar is only hidden (app-reader.css), never removed.
+ *
+ * About (AI Transparency) is the engine's own modal, restyled as a sheet, and
+ * Scan is the engine's own scan pane, restyled as the mockup's dark viewer.
+ */
+(function () {
+  "use strict";
+
+  var app = document.getElementById("app");
+  var scroll = document.getElementById("scroll");
+  if (!app || !scroll || !window.matchMedia) return;
+  var mq = window.matchMedia("(max-width: 840px)");
+
+  var byId = function (id) { return document.getElementById(id); };
+  var tool = function (key) { return document.querySelector('nav.frthumb [data-t="' + key + '"]'); };
+  var press = function (el) { if (el) el.click(); };
+  var pressed = function (el) { return !!el && el.getAttribute("aria-pressed") === "true"; };
+  var text = function (el) { return el ? (el.textContent || "").replace(/\s+/g, " ").trim() : ""; };
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+
+  var sv = function (p, w) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.5) +
+      '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + p + "</svg>";
+  };
+  var I = {
+    list: sv('<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".8"/><circle cx="4" cy="12" r=".8"/><circle cx="4" cy="18" r=".8"/>'),
+    chevL: sv('<path d="M14.5 6l-6 6 6 6"/>'),
+    chev: sv('<path d="M9.5 6l6 6-6 6"/>'),
+    search: sv('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/>', 1.6),
+    aa: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><text x="2" y="18" font-size="15" font-family="Georgia,serif">A</text><text x="12.5" y="18" font-size="10" font-family="Georgia,serif">a</text></svg>',
+    tools: sv('<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>'),
+    both: sv('<rect x="3.5" y="4.5" width="7" height="15" rx="1"/><rect x="13.5" y="4.5" width="7" height="15" rx="1"/>'),
+    scan: sv('<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 10h8M8 13h5"/>'),
+    info: sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.4"/>'),
+    pages: sv('<path d="M5 4h9l5 5v11H5z"/><path d="M8 12h8M8 15h8"/>'),
+    sun: sv('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'),
+    moon: sv('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),
+    link: sv('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
+    mark: sv('<path d="M7 3.5h10v17l-5-4-5 4z"/>'),
+    markF: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+    flag: sv('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
+  };
+
+  var work = "";
+  try { work = new URLSearchParams(window.location.search).get("w") || ""; } catch (e) { work = ""; }
+
+  /* ── The header ───────────────────────────────────────────────── */
+  var home = byId("mhHome");
+  var head = document.createElement("header");
+  head.className = "frm-head";
+  head.innerHTML =
+    '<div class="frm-head-in">' +
+      '<div class="frm-row">' +
+        '<button type="button" class="frm-btn" data-frm-open="contents">' + I.list + "Contents</button>" +
+        '<a class="frm-btn" href="' + esc(home ? home.getAttribute("href") : "/the-faith-received/all-works/?collection=all") + '">' + I.chevL + "Library</a>" +
+      "</div>" +
+      '<p class="frm-h1" role="heading" aria-level="1" data-frm-title></p>' +
+      '<p class="frm-meta"><a data-frm-author href="#"></a><span data-frm-orig></span>' +
+        '<button type="button" class="frm-loc" data-frm-open="contents" data-frm-loc aria-label="Go to a place in this work"></button></p>' +
+      '<div class="frm-row">' +
+        '<button type="button" class="frm-ai" data-frm-ai hidden></button>' +
+        '<div class="frm-pager" role="group" aria-label="Page">' +
+          '<button type="button" aria-label="Previous page" data-frm-prev>' + I.chevL + "</button>" +
+          '<span class="frm-page" data-frm-page></span>' +
+          '<button type="button" aria-label="Next page" data-frm-next>' + I.chev + "</button>" +
+        "</div>" +
+      "</div>" +
+      '<div class="frm-dock" role="group" aria-label="Reading controls">' +
+        '<button type="button" data-frm-open="contents" aria-pressed="false">' + I.list + "Contents</button>" +
+        '<button type="button" data-frm-search>' + I.search + "Search</button>" +
+        '<button type="button" data-frm-open="text" aria-pressed="false">' + I.aa + "Text</button>" +
+        '<button type="button" data-frm-open="tools" aria-pressed="false">' + I.tools + "Tools</button>" +
+      "</div>" +
+    "</div>";
+  /* Inside the engine's own toolbar, whose other children app-reader.css
+     hides: the engine already measures that toolbar for the text's top
+     offset (--phh, reader-core.js setPhh) and slides it away while the
+     reader reads down and back on the way up, so the mockup's header gets
+     the same offset and the same behaviour without a second system. */
+  var bar = document.querySelector("header.ph.fr-reader-head");
+  if (!bar) return;
+  bar.appendChild(head);
+  new MutationObserver(function () { if (!head.isConnected || head.parentNode !== bar) bar.appendChild(head); })
+    .observe(bar, { childList: true });
+  document.documentElement.classList.add("frm-on");
+
+  var q = function (sel) { return head.querySelector(sel); };
+
+  function paintHead() {
+    var t = text(byId("h1"));
+    if (t) q("[data-frm-title]").textContent = t;
+    var au = byId("reader-author");
+    var a = q("[data-frm-author]");
+    if (au && text(au)) { a.textContent = text(au); a.href = au.getAttribute("href") || "#"; a.hidden = false; }
+    else a.hidden = true;
+    var loc = text(byId("reader-location"));
+    var locBtn = q("[data-frm-loc]");
+    locBtn.textContent = loc;
+    locBtn.hidden = !loc;
+    var pg = byId("pgJump");
+    var total = text(byId("pgTotal")).replace(/^\/\s*/, "");
+    var shown = shownFolio();
+    var n = shown ? shown.getAttribute("data-page") : pg ? String(pg.value || "").trim() : "";
+    if (shown) { locBtn.textContent = "p. " + n; locBtn.hidden = false; }
+    q("[data-frm-page]").textContent = n && total ? n + " / " + total : n || total;
+    q("[data-frm-prev]").disabled = n === "1";
+    q("[data-frm-next]").disabled = !!n && n === total;
+  }
+
+  /* THE PAGE IN VIEW. The engine's own count looks at a line measured from
+     its toolbar, and blank leaves of the scan (no text, no height) sit on
+     the same line as the page after them, so it can name a blank page while
+     its text is on screen. The header names the first page with text whose
+     body reaches below the header, which is the page the reader sees. */
+  var folios = function () { return document.querySelectorAll("#reading section.folio"); };
+  var hasText = function (f) { return !!f.querySelector(".row"); };
+  function headBottom() { return Math.max(0, head.getBoundingClientRect().bottom); }
+  function shownFolio() {
+    var list = folios();
+    if (!list.length) return null;
+    var line = headBottom() + 20;
+    var lo = 0, hi = list.length - 1, at = list.length;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (list[mid].getBoundingClientRect().bottom > line) { at = mid; hi = mid - 1; } else lo = mid + 1;
+    }
+    for (var i = at; i < list.length; i++) if (hasText(list[i])) return list[i];
+    return null;
+  }
+  function textFolio(from, step) {
+    var list = Array.prototype.slice.call(folios());
+    for (var i = list.indexOf(from) + step; i >= 0 && i < list.length; i += step) if (hasText(list[i])) return list[i];
+    return null;
+  }
+  /* A page turned from the header keeps the header up: the engine hides its
+     toolbar on any scroll down, and this one was asked for from the toolbar. */
+  var keepUntil = 0;
+  function bringUp(f) {
+    keepUntil = Date.now() + 1200;
+    showBar();
+    scroll.scrollTop += f.getBoundingClientRect().top - headBottom() - 14;
+  }
+  function showBar() { document.documentElement.classList.remove("mh-hide", "mh-mini", "fr-bar-hidden"); }
+  function turn(step) {
+    touched = true;
+    var cur = shownFolio();
+    var to = cur && textFolio(cur, step);
+    if (to) bringUp(to); else press(byId(step > 0 ? "pNext" : "pPrev"));
+  }
+
+  /* The original title and the printing's year: the citation record the
+     reader's own Cite tool loads (read-tools.js), the same address, so the
+     browser answers it from cache. Missing, the line keeps the author only. */
+  if (work) {
+    fetch("https://mo-tfr-ask-dev.mo-podcast-feed.workers.dev/v1/cite?w=" + encodeURIComponent(work) + "&record=1")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var rec = d && d.record;
+        if (!rec) return;
+        var bits = [rec.title_orig, rec.year].filter(Boolean).join(", ");
+        if (bits) q("[data-frm-orig]").textContent = " · " + bits;
+      })
+      .catch(function () {});
+  }
+
+  /* "AI translated from Latin": the first fact of the reader's own AI
+     Transparency panel. Shown only once the panel has said it. */
+  function paintAi() {
+    var facts = Array.prototype.map.call(document.querySelectorAll("[data-tt-facts] .fr-tt-fact"), text);
+    var btn = q("[data-frm-ai]");
+    var label = facts.filter(function (f) { return /translated from/i.test(f); })[0] || facts[0] || "";
+    if (label && /translat/i.test(label)) { btn.textContent = label; btn.hidden = false; }
+    return !!label;
+  }
+
+  q("[data-frm-prev]").addEventListener("click", function () { turn(-1); });
+  q("[data-frm-next]").addEventListener("click", function () { turn(1); });
+  q("[data-frm-search]").addEventListener("click", function () { press(tool("find")); });
+  q("[data-frm-ai]").addEventListener("click", function () { sheetTop(); press(tool("x-tt")); });
+
+  /* ── The sheets ───────────────────────────────────────────────── */
+  var wrap = document.createElement("div");
+  wrap.className = "frm-sheet";
+  wrap.hidden = true;
+  wrap.innerHTML = '<button type="button" class="frm-scrim" aria-label="Close" tabindex="-1"></button>' +
+    '<div class="frm-panel" role="dialog" aria-modal="true" aria-labelledby="frmPanelH"></div>';
+  document.body.appendChild(wrap);
+  var panel = wrap.querySelector(".frm-panel");
+  var openKey = null;
+  var opener = null;
+
+  /* Sheets sit between the site masthead (when it is showing) and the tab
+     bar, as in the mockup; the engine's AI Transparency sheet reads the
+     same value. */
+  function sheetTop() {
+    var mast = document.querySelector("header.site-header");
+    var top = mast ? Math.max(0, Math.round(mast.getBoundingClientRect().bottom)) : 0;
+    document.documentElement.style.setProperty("--frm-top", top + "px");
+  }
+
+  var panelHead = function (h) {
+    return '<div class="frm-panel-h"><h3 id="frmPanelH">' + h + '</h3><button type="button" class="frm-close" data-frm-close>Close</button></div>';
+  };
+
+  function lanes() {
+    var en = pressed(byId("m-en")), src = pressed(byId("m-par"));
+    var name = text(byId("source-size-name")) || "Latin";
+    if (en && src) return "Both";
+    if (src) return name + " only";
+    return "English only";
+  }
+  function themeNow() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t === "sepia" || t === "dark" || t === "light") return t;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function gateSuffix(name) {
+    var g = window.MOFeatureGate;
+    if (!g || g.allowed(name)) return "";
+    var beta = window.MO_TFR_BETA_OPEN_TO_ALL_MEMBERS !== false;
+    return name === "ask" || beta ? " · Subscribers" : " · Members";
+  }
+
+  function contentsHtml() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll("#nav .nav-node"));
+    if (!nodes.length) return null;
+    return panelHead("Contents") + '<div class="frm-toc">' + nodes.map(function (n, i) {
+      var link = n.querySelector("a.nn-t");
+      var title = n.getAttribute("data-fr-title-full") || text(link);
+      var m = /--nav-depth:\s*(\d+)/.exec(n.getAttribute("style") || "");
+      var depth = m ? +m[1] : 0;
+      var page = n.getAttribute("data-page");
+      return '<button type="button" data-frm-node="' + i + '" class="' + (depth >= 2 ? "d3" : "") + (n.classList.contains("on") ? " on" : "") + '"' +
+        (n.classList.contains("on") ? ' aria-current="location"' : "") + ">" + esc(title) +
+        (page ? "<span>p. " + esc(page) + "</span>" : "") + "</button>";
+    }).join("") + "</div>";
+  }
+
+  function textHtml() {
+    var size = byId("tzs") ? byId("tzs").value : "";
+    var layout = pressed(byId("readerPageView")) ? "Pages" : "Flow";
+    var notes = pressed(byId("readerNotesAll")) ? "Show all" : "On demand";
+    var font = pressed(byId("fSans")) ? "Sans" : pressed(byId("fEasy")) ? "Legible" : "Serif";
+    return panelHead("Text") +
+      '<div class="frm-set"><span>Text size</span><span class="frm-stp">' +
+        '<button type="button" data-frm-size="-1" aria-label="Smaller">A−</button><span class="frm-stp-n">' + esc(size) + "</span>" +
+        '<button type="button" data-frm-size="1" aria-label="Larger">A+</button></span></div>' +
+      '<div class="frm-set"><span>Layout</span><button type="button" class="frm-val" data-frm-cycle="layout" aria-label="Layout: ' + layout + '. Change">' + layout + "</button></div>" +
+      '<div class="frm-set"><span>Footnotes</span><button type="button" class="frm-val" data-frm-cycle="notes" aria-label="Footnotes: ' + notes + '. Change">' + notes + "</button></div>" +
+      '<div class="frm-set"><span>Font</span><button type="button" class="frm-val" data-frm-cycle="font" aria-label="Font: ' + font + '. Change">' + font + "</button></div>";
+  }
+
+  function toolsHtml() {
+    var theme = themeNow();
+    var keep = tool("x-keep");
+    var kept = pressed(keep) || pressed(byId("rdKeep"));
+    var flow = tool("x-flow");
+    var b = function (act, icon, label, isPressed) {
+      return '<button type="button" data-frm-tool="' + act + '"' + (isPressed !== undefined ? ' aria-pressed="' + isPressed + '"' : "") + ">" + icon + esc(label) + "</button>";
+    };
+    return panelHead("Tools") + '<div class="frm-tools">' +
+      b("lang", I.both, lanes()) +
+      b("study", I.scan, "Scan") +
+      b("nb", I.search, "Research" + gateSuffix("tfr-research")) +
+      b("x-ask", I.info, "Ask" + gateSuffix("ask")) +
+      b("x-flow", I.pages, text(flow && flow.querySelector(".lb")) || "Pages") +
+      b("x-theme", theme === "dark" ? I.moon : I.sun, { light: "Light", sepia: "Sepia", dark: "Dark" }[theme]) +
+      b("x-tt", I.info, "AI Transparency") +
+      b("x-link", I.link, "Copy link") +
+      b("x-keep", kept ? I.markF : I.mark, kept ? "Bookmarked" : "Bookmark", kept) +
+      b("x-report", I.flag, "Report") +
+      "</div>";
+  }
+
+  function render() {
+    var html = openKey === "contents" ? contentsHtml() : openKey === "text" ? textHtml() : toolsHtml();
+    panel.innerHTML = html;
+  }
+
+  function open(key, from) {
+    touched = true;
+    if (key === "contents" && !document.querySelector("#nav .nav-node")) { press(tool("toc")); return; }
+    openKey = key;
+    opener = from || document.activeElement;
+    render();
+    sheetTop();
+    wrap.hidden = false;
+    document.documentElement.classList.add("frm-sheet-open");
+    head.querySelectorAll(".frm-dock [data-frm-open]").forEach(function (d) {
+      d.setAttribute("aria-pressed", String(d.getAttribute("data-frm-open") === key));
+    });
+    var cur = panel.querySelector(".frm-toc .on");
+    if (cur) cur.scrollIntoView({ block: "center" });
+    var close = panel.querySelector("[data-frm-close]");
+    if (close) close.focus({ preventScroll: true });
+  }
+  function shut() {
+    if (wrap.hidden) return;
+    wrap.hidden = true;
+    openKey = null;
+    document.documentElement.classList.remove("frm-sheet-open");
+    head.querySelectorAll(".frm-dock [data-frm-open]").forEach(function (d) { d.setAttribute("aria-pressed", "false"); });
+    if (opener && opener.focus) opener.focus({ preventScroll: true });
+    opener = null;
+  }
+
+  head.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-frm-open]");
+    if (!t) return;
+    var key = t.getAttribute("data-frm-open");
+    if (openKey === key) shut(); else open(key, t);
+  });
+
+  wrap.addEventListener("click", function (e) {
+    if (e.target.closest(".frm-scrim") || e.target.closest("[data-frm-close]")) { shut(); return; }
+    var node = e.target.closest("[data-frm-node]");
+    if (node) {
+      var n = document.querySelectorAll("#nav .nav-node")[+node.getAttribute("data-frm-node")];
+      shut();
+      press(n && n.querySelector("a.nn-t"));
+      return;
+    }
+    var size = e.target.closest("[data-frm-size]");
+    if (size) { press(byId(size.getAttribute("data-frm-size") === "1" ? "szUp" : "szDn")); render(); return; }
+    var cyc = e.target.closest("[data-frm-cycle]");
+    if (cyc) {
+      var k = cyc.getAttribute("data-frm-cycle");
+      if (k === "layout") press(byId(pressed(byId("readerPageView")) ? "readerFlowView" : "readerPageView"));
+      else if (k === "notes") press(byId(pressed(byId("readerNotesAll")) ? "readerNotesDemand" : "readerNotesAll"));
+      else if (k === "font") press(byId(pressed(byId("fSerif")) ? "fSans" : pressed(byId("fSans")) ? "fEasy" : "fSerif"));
+      render();
+      wrap.querySelector('[data-frm-cycle="' + k + '"]').focus();
+      return;
+    }
+    var tb = e.target.closest("[data-frm-tool]");
+    if (!tb) return;
+    var act = tb.getAttribute("data-frm-tool");
+    if (act === "lang") { press(tool("x-lang")); render(); panel.querySelector('[data-frm-tool="lang"]').focus(); return; }
+    if (act === "x-theme" || act === "x-keep") {
+      press(tool(act));
+      /* Bookmarking can open the sign-up box instead; then the sheet makes way. */
+      setTimeout(function () {
+        if (document.querySelector(".feature-gate-modal")) shut();
+        else if (openKey === "tools") { render(); var again = panel.querySelector('[data-frm-tool="' + act + '"]'); if (again) again.focus(); }
+      }, 60);
+      return;
+    }
+    shut();
+    if (act === "x-tt" || act === "study") sheetTop();
+    press(tool(act));
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !wrap.hidden) { e.stopPropagation(); shut(); }
+  }, true);
+
+  /* ── Keeping the header current ───────────────────────────────── */
+  var queued = false;
+  var refresh = function () {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(function () { queued = false; paintHead(); });
+  };
+  scroll.addEventListener("scroll", refresh, { passive: true });
+  ["h1", "reader-location", "reader-author", "pgTotal"].forEach(function (id) {
+    var el = byId(id);
+    if (el) new MutationObserver(refresh).observe(el, { childList: true, characterData: true, subtree: true, attributes: true });
+  });
+  document.addEventListener("click", function () { setTimeout(refresh, 120); }, true);
+  paintHead();
+
+  if (!paintAi()) {
+    var tries = 0;
+    var watch = new MutationObserver(function () {
+      if (paintAi() || ++tries > 400) watch.disconnect();
+    });
+    watch.observe(document.body, { childList: true, subtree: true });
+  }
+
+  /* The mockup opens on its header. The engine lands on the page asked for
+     and counts that landing as reading down, so its toolbar (and this header
+     in it) starts hidden. Once the landing has settled, and only if the
+     reader has not touched the page yet, the header comes back, exactly as
+     it would on a first scroll up. */
+  var touched = false;
+  ["touchstart", "pointerdown", "wheel", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, function () { touched = true; }, { once: true, passive: true });
+  });
+  var started = Date.now();
+  var reveal = function () {
+    if (Date.now() < keepUntil) { showBar(); return; }
+    if (touched || !mq.matches || Date.now() - started > 15000) return;
+    var root = document.documentElement;
+    if (root.classList.contains("mh-hide") || root.classList.contains("mh-mini") || root.classList.contains("fr-bar-hidden")) {
+      root.classList.remove("mh-hide", "mh-mini", "fr-bar-hidden");
+    }
+    if (window.scrollY) window.scrollTo(0, 0);
+    land();
+  };
+  /* A plain landing on a page (?p=, or the engine's own #bN-0) opens with
+     that page's top just under the header, as the mockup opens. An address
+     naming a passage keeps the passage the engine scrolled to. */
+  var landed = 0;
+  function land() {
+    var m = /^#b(\d+)-0$/.exec(window.location.hash);
+    if (window.location.hash && !m) return;
+    var want = m ? +m[1] : +(new URLSearchParams(window.location.search).get("p") || 0);
+    if (!want || landed > 8) return;
+    var list = folios(), f = null;
+    for (var i = 0; i < list.length; i++) if (+list[i].getAttribute("data-page") >= want && hasText(list[i])) { f = list[i]; break; }
+    if (!f) return;
+    var d = f.getBoundingClientRect().top - headBottom() - 14;
+    if (Math.abs(d) > 2 && Math.abs(d) < 2000) { landed++; scroll.scrollTop += d; refresh(); }
+  }
+  new MutationObserver(reveal).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  reveal();
+  [800, 2000, 4000, 7000].forEach(function (ms) { setTimeout(reveal, ms); });
+
+  mq.addEventListener && mq.addEventListener("change", function () { if (!mq.matches) shut(); });
+})();

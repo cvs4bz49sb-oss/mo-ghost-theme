@@ -1,0 +1,455 @@
+/*
+ * The Faith Received reader on phones and tablets (840px and below): the
+ * reader screen of the approved app mockup (website/previews/
+ * pwa-install-mockup.html, tfrReader, tfrPanel, tfrScan).
+ * assets/js/app-reader.js builds the header, dock and sheets; this file
+ * styles them, sets the text in the mockup's columns, and hides the engine's
+ * own toolbar (still on the page, still pressed by app-reader.js).
+ * Linked from custom-faith-port-read.hbs only. Desktop never sees any of it.
+ */
+.frm-head, .frm-sheet { display: none; }
+
+@media (max-width: 840px) {
+  html.frm-on {
+    --fbg: var(--bg, #f6f3f2);
+    --fcard: var(--card, #fffdfa);
+    --fside: var(--sidebar, #f5efe1);
+    --ffg: var(--fg, #2d2927);
+    --fmut: var(--muted, #6b6660);
+    --fbor: var(--border, #d9c6a7);
+    --fhot: #b0563a;
+    --fserif: var(--font-body, "Source Serif 4", "Source Serif Pro", Georgia, serif);
+  }
+  html.frm-on[data-theme="sepia"] { --fhot: #a85236; }
+  html.frm-on[data-theme="dark"] { --fhot: #dc9b8a; }
+
+  /* The engine's own chrome: hidden, still on the page for app-reader.js to press. */
+  html.frm-on .tfr-rail,
+  html.frm-on header.ph.fr-reader-head > :not(.frm-head),
+  html.frm-on nav.frthumb,
+  html.frm-on .scroll > .prog,
+  html.frm-on .fr-showbar,
+  html.frm-on .fr-sec-toggle,
+  html.frm-on #reading .hanchor { display: none !important; }
+
+  /* ── Header (mockup .fr-head), inside the engine's toolbar ── */
+  /* The toolbar box starts at the top of the screen and carries the site
+     masthead's height as transparent padding, so the engine's measure of it
+     (--phh: where a page lands, which page is current) counts both bars. */
+  html.frm-on #app .ph.fr-reader-head {
+    display: block;
+    top: 0;
+    padding: var(--mo-head, 61px) 0 0;
+    pointer-events: none;
+    gap: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  html.frm-on .frm-head {
+    display: block;
+    pointer-events: auto;
+    padding: 8px 20px 0;
+    background: var(--fside);
+    border-bottom: 1px solid var(--fbor);
+    color: var(--ffg);
+    font-family: var(--fserif);
+  }
+  .frm-head button, .frm-sheet button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: normal;
+    text-transform: none;
+    text-align: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .frm-head svg, .frm-sheet svg { flex: none; }
+  .frm-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .frm-head .frm-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    font: 400 14px/1.3 var(--fserif);
+    color: var(--ffg);
+    text-decoration: none;
+  }
+  .frm-btn svg { width: 18px; height: 18px; }
+  .frm-head .frm-h1 { margin: 4px 0; font: 600 24px/1.2 var(--fserif); color: var(--ffg); }
+  .frm-head .frm-meta { margin: 0; font: 400 14px/1.55 var(--fserif); color: var(--fmut); }
+  .frm-head .frm-meta a { color: var(--ffg); text-decoration: underline; text-underline-offset: 2px; }
+  .frm-head .frm-loc {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border: 1px solid var(--fbor);
+    border-radius: 3px;
+    font-size: 13px;
+    color: var(--ffg);
+  }
+  .frm-head .frm-loc[hidden], .frm-head .frm-ai[hidden] { display: none; }
+  .frm-head .frm-ai {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    font-size: 13px;
+    color: var(--fmut);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .frm-pager { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+  .frm-head .frm-pager button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36px;
+    min-height: 40px;
+    color: var(--ffg);
+  }
+  .frm-head .frm-pager button:disabled { color: var(--fbor); cursor: default; }
+  .frm-pager svg { width: 18px; height: 18px; }
+  .frm-page {
+    padding: 3px 8px;
+    border: 1px solid var(--fbor);
+    border-radius: 3px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .frm-dock {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 4px -20px 0;
+    border-top: 1px solid var(--fbor);
+  }
+  .frm-head .frm-dock button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 50px;
+    font-size: 12px;
+    color: var(--ffg);
+    text-align: center;
+  }
+  .frm-dock svg { width: 20px; height: 20px; }
+  .frm-head .frm-dock button[aria-pressed="true"] { color: var(--fhot); font-weight: 600; }
+  .frm-head :focus-visible, .frm-sheet :focus-visible { outline: 2px solid var(--fhot); outline-offset: 2px; }
+
+  /* ── The text (mockup .fr-text, .fr-pair, .fr-hd, .fr-chip) ── */
+  /* fr-reading-system.css and the reader skin pin the phone gutters with !important. */
+  html.frm-on #app #scroll #reading { padding: 14px 20px 40px; padding-inline: 20px !important; line-height: 1.65; }
+  html.frm-on:not([data-lh]) #app #reading { --reading-lh: 1.65; }
+  html.frm-on #app #reading section.folio { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+  /* The engine reads its body font from --fr-read-font; Sans and Legible set html[data-font] and keep theirs. */
+  html.frm-on:not([data-font]) #app { --fr-read-font: var(--fserif); }
+  html.frm-on:not(.no-app-tabbar) #app #scroll #reading { padding-bottom: calc(40px + var(--app-tabbar-h, 0px)); }
+  html.frm-on #reading section.folio::before {
+    content: "p. " attr(data-page);
+    display: inline-block;
+    margin: 6px 0 10px;
+    padding: 1px 7px;
+    border: 1px solid var(--fbor);
+    border-radius: 3px;
+    font: 400 12px/1.55 var(--fserif);
+    color: var(--fmut);
+    font-variant-numeric: tabular-nums;
+  }
+  /* A blank leaf of the scan has no text and gets no chip of its own. */
+  html.frm-on #reading section.folio:not(:has(.row))::before { display: none; }
+
+  /* Both lanes: the source on the left in grey, the English on the right. */
+  html.frm-on #app:not(.only-en):not(.only-la):not(.only-src) #reading .row.prow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  html.frm-on #app:not(.only-en):not(.only-la):not(.only-src) #reading .row.prow > .la { grid-column: 1; grid-row: 1; }
+  html.frm-on #app:not(.only-en):not(.only-la):not(.only-src) #reading .row.prow > .en { grid-column: 2; grid-row: 1; }
+  html.frm-on #app #reading .row.prow > .la { color: var(--fmut); font-size: .97em; border-left: 0; padding-left: 0 !important; }
+  html.frm-on #reading .row.prow > .la::before,
+  html.frm-on #reading .row.prow > .en::before { display: none !important; content: none !important; }
+  html.frm-on #app #reading .row.prow p { margin: 0; }
+  html.frm-on #app #reading .row.prow p + p { margin-top: .75em; }
+  html.frm-on #app #reading .row.prow { margin-bottom: 14px; }
+  /* Headings: the source line above the English, no card. */
+  html.frm-on #app #reading .row.rhead { display: block; margin: 4px 0 12px; }
+  html.frm-on #app #reading .row.rhead > :is(.la, .en) { display: block; margin: 0; padding: 0; border: 0; font-size: 1em; color: var(--ffg); }
+  html.frm-on #app #reading .row.rhead .fr-hd,
+  html.frm-on #app #reading .row.rhead .fr-hd.fr-hd-card,
+  html.frm-on #app #reading .row.rhead .csub {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font: 600 1.5em/1.4 var(--fr-read-font, var(--fserif));
+    color: var(--ffg);
+    letter-spacing: normal;
+    text-transform: none;
+    text-wrap: wrap;
+  }
+  html.frm-on #app #reading .row.rhead > .la .fr-hd { margin-bottom: 2px; font-weight: 400; font-size: 1.425em; color: var(--fmut); }
+  html.frm-on #app #reading .row.rhead .fr-hd .fr-hd-eye,
+  html.frm-on #app #reading .row.rhead .fr-hd-sublabel {
+    display: inline;
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: none;
+    color: inherit;
+  }
+  html.frm-on #app #reading .row.rhead .fr-hd,
+  html.frm-on #app #reading .row.rhead .fr-hd * {
+    font-variant: normal;
+    font-feature-settings: normal;
+    font-weight: inherit;
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  html.frm-on #app #reading .row.rhead .fr-hd span { display: inline; margin: 0; font-size: inherit; font-family: inherit; color: inherit; }
+  html.frm-on #app #reading .xref { margin: 0; padding: 0; color: inherit; text-decoration: underline; text-decoration-color: var(--fmut); text-underline-offset: 3px; }
+
+  /* ── Sheets (mockup .fr-panel) ── */
+  html.frm-on .frm-sheet:not([hidden]) {
+    display: block;
+    position: fixed;
+    inset: var(--frm-top, 0px) 0 var(--app-tabbar-h, 0px) 0;
+    z-index: 990;
+  }
+  .frm-sheet .frm-scrim { position: absolute; inset: 0; width: 100%; height: 100%; background: rgba(34, 35, 32, 0.45); cursor: default; }
+  .frm-panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-height: 82%;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 14px 20px 22px;
+    background: var(--fcard);
+    color: var(--ffg);
+    border-top: 1px solid var(--fbor);
+    border-radius: 3px 3px 0 0;
+    font: 400 17px/1.55 var(--fserif);
+    box-sizing: border-box;
+  }
+  .frm-panel::-webkit-scrollbar { display: none; }
+  .frm-panel-h { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--fbor); }
+  .frm-panel-h h3 { margin: 0; font: 600 18px/1.3 var(--fserif); color: var(--ffg); }
+  .frm-sheet .frm-close {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 2px;
+    font-size: 15px;
+    color: var(--ffg);
+    text-decoration: underline;
+    text-decoration-color: var(--fbor);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .frm-toc button {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--fbor);
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .frm-sheet .frm-toc button { border-bottom: 1px solid var(--fbor); }
+  .frm-toc button span { float: right; margin-left: 8px; color: var(--fmut); font-size: 13px; }
+  .frm-toc .d3 { padding-left: 16px; }
+  .frm-tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 10px; }
+  .frm-sheet .frm-tools button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 64px;
+    padding: 6px 2px;
+    border: 1px solid var(--fbor);
+    border-radius: 3px;
+    font-size: 13px;
+    line-height: 1.3;
+    text-align: center;
+    color: var(--ffg);
+  }
+  .frm-tools svg { width: 20px; height: 20px; }
+  .frm-sheet .frm-tools button[aria-pressed="true"] { border-color: var(--fhot); color: var(--fhot); font-weight: 600; }
+  .frm-set { display: flex; justify-content: space-between; align-items: center; min-height: 52px; border-bottom: 1px solid var(--fbor); font-size: 15px; }
+  .frm-stp { display: flex; align-items: center; gap: 4px; }
+  .frm-sheet .frm-stp button { min-width: 44px; min-height: 40px; border: 1px solid var(--fbor); border-radius: 3px; font-size: 15px; text-align: left; }
+  .frm-stp-n { min-width: 40px; text-align: center; }
+  .frm-sheet .frm-val { min-height: 44px; font-size: 15px; }
+
+  /* ── AI Transparency: the engine's modal as the mockup's sheet ── */
+  html.frm-on .fr-tt-modal .fr-tt-scrim { position: fixed; inset: var(--frm-top, 0px) 0 var(--app-tabbar-h, 0px) 0; background: rgba(34, 35, 32, 0.45); }
+  html.frm-on .fr-tt-modal .fr-tt-box .fr-tt-body { margin: 0; padding: 0; border: 0; }
+  html.frm-on .fr-tt-modal .fr-tt-box .fr-ai-note .fr-ai-note-head { margin: 12px 0 0; font: 600 16px/1.5 var(--fserif); color: var(--ffg); }
+  html.frm-on .fr-tt-modal .fr-tt-box .fr-ai-note .fr-ai-note-body { margin: 6px 0 0; font: 400 15px/1.55 var(--fserif); color: var(--ffg); }
+  html.frm-on .fr-tt-modal .fr-tt-box .fr-tt-rows { margin: 10px 0 0; padding: 0; font: 400 14px/1.55 var(--fserif); }
+  html.frm-on .fr-tt-modal .fr-tt-box .fr-tt-row .fr-tt-value { font: inherit; }
+  html.frm-on .fr-tt-modal .fr-tt-box {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: var(--app-tabbar-h, 0px);
+    width: auto;
+    max-width: none;
+    max-height: calc((100dvh - var(--frm-top, 0px) - var(--app-tabbar-h, 0px)) * 0.82);
+    margin: 0;
+    transform: none;
+    overflow-y: auto;
+    padding: 14px 20px 22px;
+    background: var(--fcard);
+    color: var(--ffg);
+    border: 0;
+    border-top: 1px solid var(--fbor);
+    border-radius: 3px 3px 0 0;
+    box-shadow: none;
+    font: 400 15px/1.55 var(--fserif);
+  }
+  html.frm-on .fr-tt-modal .fr-tt-x {
+    position: absolute;
+    top: 14px;
+    right: 20px;
+    width: auto;
+    height: auto;
+    min-height: 44px;
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    font-size: 0;
+    color: var(--ffg);
+    text-decoration: underline;
+    text-decoration-color: var(--fbor);
+    text-underline-offset: 4px;
+  }
+  html.frm-on .fr-tt-modal .fr-tt-x::after { content: "Close"; font: 400 15px/44px var(--fserif); }
+  html.frm-on .fr-tt-modal .fr-tt { margin: 0; padding: 0; border: 0; background: none; }
+  html.frm-on .fr-tt-modal .fr-tt-head {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--fbor);
+    list-style: none;
+    pointer-events: none;
+  }
+  html.frm-on .fr-tt-modal .fr-tt-head::-webkit-details-marker { display: none; }
+  html.frm-on .fr-tt-modal .fr-tt-title { font: 600 18px/1.3 var(--fserif); color: var(--ffg); letter-spacing: normal; text-transform: none; }
+  html.frm-on .fr-tt-modal .fr-tt-facts, html.frm-on .fr-tt-modal .fr-tt-caret { display: none; }
+  html.frm-on .fr-tt-modal .fr-ai-note { margin: 0; padding: 0; border: 0; background: none; }
+  html.frm-on .fr-tt-modal .fr-ai-note-head { margin: 12px 0 0; font: 600 16px/1.5 var(--fserif); color: var(--ffg); }
+  html.frm-on .fr-tt-modal .fr-ai-note-body { margin: 6px 0 0; font-size: 15px; color: var(--ffg); }
+  html.frm-on .fr-tt-modal .fr-tt-rows { margin-top: 10px; font-size: 14px; }
+  html.frm-on .fr-tt-modal .fr-tt-row {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 8px;
+    padding: 8px 0;
+    border: 0;
+    border-bottom: 1px solid var(--fbor);
+  }
+  html.frm-on .fr-tt-modal .fr-tt-label { color: var(--fmut); font: inherit; letter-spacing: normal; text-transform: none; }
+
+  /* ── Scan: the engine's scan pane as the mockup's dark viewer ── */
+  html.frm-on #app:not(.no-facs) #facs {
+    position: fixed;
+    inset: var(--frm-top, 0px) 0 var(--app-tabbar-h, 0px) 0;
+    z-index: 995;
+    display: grid;
+    grid-template-columns: 56px 1fr 56px;
+    grid-template-rows: 52px minmax(0, 1fr) 62px;
+    grid-template-areas: "fol fol close" "stage stage stage" "prev ct next";
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #222320;
+    color: #e9e9e5;
+    transform: none;
+  }
+  html.frm-on #app:not(.no-facs) #facs .fh { display: contents; }
+  html.frm-on #app:not(.no-facs) #facs .fh > :not(#ffol):not(#fPrev):not(#fNext):not(#fhct),
+  html.frm-on #app:not(.no-facs) #facs #fscrub,
+  html.frm-on #app:not(.no-facs) .divider,
+  html.frm-on #app:not(.no-facs) .grip { display: none !important; }
+  html.frm-on #app:not(.no-facs) #facs #ffol { grid-area: fol; align-self: center; padding: 0 0 0 20px; border: 0; background: none; font: 400 15px/1.3 var(--fserif); color: #e9e9e5; }
+  html.frm-on #app:not(.no-facs) #facs #facsX {
+    grid-area: close;
+    position: static;
+    align-self: center;
+    justify-self: end;
+    width: auto;
+    min-height: 44px;
+    margin-right: 12px;
+    padding: 0 8px;
+    border: 0;
+    background: none;
+    font-size: 0;
+    color: #e9e9e5;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  html.frm-on #app:not(.no-facs) #facs #facsX::after { content: "Close"; font: 400 15px/44px var(--fserif); }
+  html.frm-on #app:not(.no-facs) #facs .fstage {
+    grid-area: stage;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 0 12px;
+    overflow: auto;
+    background: none;
+  }
+  html.frm-on #app:not(.no-facs) #facs #fimg { max-width: 100%; max-height: 100%; width: auto; height: auto; margin: 0; border: 0; border-radius: 0; box-shadow: none; object-fit: contain; background: #fff; }
+  html.frm-on #app:not(.no-facs) #facs #fPrev,
+  html.frm-on #app:not(.no-facs) #facs #fNext {
+    align-self: start;
+    justify-self: center;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    margin-top: 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none center / 24px 24px no-repeat;
+    color: transparent;
+    font-size: 0;
+  }
+  html.frm-on #app:not(.no-facs) #facs #fPrev { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9e9e5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 6l-6 6 6 6'/%3E%3C/svg%3E"); }
+  html.frm-on #app:not(.no-facs) #facs #fNext { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e9e9e5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 6l6 6-6 6'/%3E%3C/svg%3E"); }
+  html.frm-on #app:not(.no-facs) #facs #fPrev { grid-area: prev; }
+  html.frm-on #app:not(.no-facs) #facs #fNext { grid-area: next; }
+  html.frm-on #app:not(.no-facs) #facs #fPrev:disabled,
+  html.frm-on #app:not(.no-facs) #facs #fNext:disabled { opacity: .35; }
+  html.frm-on #app:not(.no-facs) #facs #fhct { grid-area: ct; align-self: start; justify-self: center; margin: 18px 0 0; padding: 0; border: 0; background: none; text-align: center; font: 400 13px/1.3 var(--fserif); color: #e9e9e5; }
+
+  /* ── Tablet (mockup hw-ipad) ── */
+  @media (min-width: 600px) {
+    .frm-head-in, html.frm-on #reading { max-width: 700px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+    .frm-head-in .frm-dock { margin-left: -20px; margin-right: -20px; }
+    .frm-panel, html.frm-on .fr-tt-modal .fr-tt-box { left: 50%; right: auto; width: 560px; margin-left: -280px; border: 1px solid var(--fbor); border-bottom: 0; }
+  }
+}
