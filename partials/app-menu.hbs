@@ -1,0 +1,149 @@
+{{!-- Phone and tablet site menu (840px and below): menu() in the app mockup
+     (website/previews/pwa-install-mockup.html). It lives inside #mobile-nav,
+     so header-behaviors.js opens and closes it with the hamburger, and
+     app-chrome.css fills the space between the header and the tab bar with it.
+     One <details> per group, all named alike, so opening one closes the
+     others without any script. The links are the ones in partials/nav-mega.hbs;
+     change both together. Desktop never shows it (.app-only). --}}
+<nav class="app-menu app-only" aria-label="Site navigation">
+    <details class="app-mg" name="app-menu">
+        <summary class="app-mg-btn">Read</summary>
+        <div class="app-mg-list">
+            <a class="app-mi" href="/archive/"><span class="app-mi-t">Latest</span></a>
+            <a class="app-mi" href="/archive/"><span class="app-mi-t">Must reads of the month</span></a>
+            <a class="app-mi" href="/tag/theology/"><span class="app-mi-t">Theology</span></a>
+            <a class="app-mi" href="/tag/church/"><span class="app-mi-t">Church</span></a>
+            <a class="app-mi" href="/tag/culture/"><span class="app-mi-t">Culture</span></a>
+            <a class="app-mi" href="/tag/formation/"><span class="app-mi-t">Formation</span></a>
+            <a class="app-mi" href="/tag/family/"><span class="app-mi-t">Family</span></a>
+            <a class="app-mi" href="/tag/technology/"><span class="app-mi-t">Technology</span></a>
+            <a class="app-mi" href="/tag/book-reviews/"><span class="app-mi-t">Book Reviews</span></a>
+            <p class="app-mg-sub">Ebooks</p>
+            <a class="app-mi" href="/ebook/ai-and-the-church/"><span class="app-mi-t">Christians and Artificial Intelligence</span><span class="app-mi-d">14 essays</span></a>
+            <a class="app-mi" href="/ebook/formation/"><span class="app-mi-t">Christian Formation in the Modern World</span><span class="app-mi-d">11 essays</span></a>
+            <a class="app-mi" href="/ebook/spiritual-formation-for-the-family/"><span class="app-mi-t">Spiritual Formation for the Family</span><span class="app-mi-d">9 essays</span></a>
+            <a class="app-mi" href="/ebook/navigating-the-fracture/"><span class="app-mi-t">Navigating the Evangelical Fracture</span><span class="app-mi-d">6 essays</span></a>
+            <a class="app-mi" href="/ebooks/"><span class="app-mi-t">All ebooks</span></a>
+            <p class="app-mg-sub">The Weekly Digest</p>
+            <a class="app-mi" href="{{#if @member}}/email-preferences/{{else}}#/portal/signup{{/if}}"><span class="app-mi-t">Premier thought every Thursday.</span><span class="app-mi-d">All of our recent essays and podcasts, delivered to you. Free.</span></a>
+        </div>
+    </details>
+    <details class="app-mg" name="app-menu">
+        <summary class="app-mg-btn">Listen</summary>
+        <div class="app-mg-list">
+            <p class="app-mg-sub">Podcasts</p>
+            <a class="app-mi" href="/podcasts/mere-fidelity/"><span class="app-mi-t">Mere Fidelity</span><span class="app-mi-d">Conversations on theology and the church</span></a>
+            <a class="app-mi" href="/podcasts/christians-reading-classics/"><span class="app-mi-t">Christians Reading Classics</span><span class="app-mi-d">Reading the great books</span></a>
+            <a class="app-mi" href="/podcasts/passages-nicaea/"><span class="app-mi-t">Passages: Nicaea</span><span class="app-mi-d">The council and the creed</span></a>
+            <a class="app-mi" href="/daily-liturgy/"><span class="app-mi-t">The Daily Liturgy</span><span class="app-mi-d">Morning prayer read aloud each day</span></a>
+            <p class="app-mg-sub">The Daily Liturgy</p>
+            <a class="app-mi" href="/daily-liturgy/read/"><span class="app-mi-t">Today&rsquo;s liturgy</span><span class="app-mi-d">A short service of morning prayer read aloud. Listen or read along.</span></a>
+        </div>
+    </details>
+    <details class="app-mg" name="app-menu">
+        <summary class="app-mg-btn">Journal</summary>
+        <div class="app-mg-list">
+            <a class="app-mi" href="/journal/"><span class="app-mi-t">See the journal</span><span class="app-mi-d">Long-form essays on theology, culture and politics. Members receive it in print.</span></a>
+            <p class="app-mg-sub">Get the journal</p>
+            <a class="app-mi" href="/membership/"><span class="app-mi-t">Subscribe with membership</span></a>
+            <a class="app-mi" href="/institutions/"><span class="app-mi-t">For churches and schools</span></a>
+            <a class="app-mi" href="/student/"><span class="app-mi-t">Student rate</span></a>
+            <p class="app-mg-sub">Recent issues</p>
+            <a class="app-mi" href="/journal-archive/issue-11/"><span class="app-mi-t">Issue 011</span></a>
+            <a class="app-mi" href="/journal-archive/issue-10/"><span class="app-mi-t">Issue 010</span></a>
+            <a class="app-mi" href="/journal-archive/issue-09/"><span class="app-mi-t">Issue 009</span></a>
+            <a class="app-mi" href="/journal-archive/issue-08/"><span class="app-mi-t">Issue 008</span></a>
+        </div>
+    </details>
+    <details class="app-mg" name="app-menu">
+        <summary class="app-mg-btn">The Faith Received</summary>
+        <div class="app-mg-list">
+            <a class="app-mi" href="/the-faith-received/"><span class="app-mi-t">Open the library</span><span class="app-mi-d">19,318 works in Latin, Greek and English.</span></a>
+            <p class="app-mg-sub">Creeds and confessions</p>
+            <a class="app-mi" href="/the-faith-received/read/?w=apostles-creed"><span class="app-mi-t">The Apostles&rsquo; Creed</span></a>
+            <a class="app-mi" href="/the-faith-received/read/?w=nicene-creed"><span class="app-mi-t">The Nicene Creed</span></a>
+            <a class="app-mi" href="/the-faith-received/read/?w=lc-002-augsburg-confession-1530"><span class="app-mi-t">The Augsburg Confession</span></a>
+            <a class="app-mi" href="/the-faith-received/read/?w=rc-057-belgic-confession-1561"><span class="app-mi-t">The Belgic Confession</span></a>
+            <a class="app-mi" href="/the-faith-received/read/?w=rc-060-thirty-nine-articles-1562"><span class="app-mi-t">The Thirty-nine Articles</span></a>
+            <a class="app-mi" href="/the-faith-received/read/?w=rc-061-heidelberg-catechism-1563"><span class="app-mi-t">The Heidelberg Catechism</span></a>
+            <a class="app-mi" href="/the-faith-received/read/?w=rc-105-canons-of-dort-1618"><span class="app-mi-t">The Canons of Dort</span></a>
+            <a class="app-mi" href="/the-faith-received/read/?w=rc-111-westminster-confession-of-faith-1646"><span class="app-mi-t">Westminster Confession of Faith</span></a>
+            <a class="app-mi" href="/the-faith-received/read/?w=rc-115-westminster-shorter-catechism-1647"><span class="app-mi-t">Westminster Shorter Catechism</span></a>
+            <p class="app-mg-sub">Classic works</p>
+            <a class="app-mi" href="/the-faith-received/read/?w=didache"><span class="app-mi-t">The Didache</span><span class="app-mi-d">The early church</span></a>
+            <a class="app-mi" href="/the-faith-received/read/?w=pg-30"><span class="app-mi-t">The Letter to Diognetus</span><span class="app-mi-d">The early church</span></a>
+            <a class="app-mi" href="/the-faith-received/read/?w=pg-2847"><span class="app-mi-t">Against Heresies</span><span class="app-mi-d">Irenaeus of Lyon</span></a>
+            <a class="app-mi" href="/the-faith-received/read/?w=pg-2880&amp;p=95#b95-5"><span class="app-mi-t">On the Incarnation</span><span class="app-mi-d">Athanasius</span></a>
+            <a class="app-mi" href="/the-faith-received/read/?w=pld-2722"><span class="app-mi-t">Confessions</span><span class="app-mi-d">Augustine of Hippo</span></a>
+            <a class="app-mi" href="/the-faith-received/read/?w=pld-3278"><span class="app-mi-t">The Consolation of Philosophy</span><span class="app-mi-d">Boethius</span></a>
+            <a class="app-mi" href="/the-faith-received/read/?w=aq-st-i-15"><span class="app-mi-t">Summa theologiae</span><span class="app-mi-d">Thomas Aquinas</span></a>
+            <a class="app-mi" href="/the-faith-received/read/?w=imitation-of-christ"><span class="app-mi-t">The Imitation of Christ</span><span class="app-mi-d">Thomas &agrave; Kempis</span></a>
+            <a class="app-mi" href="/the-faith-received/read/?w=calvin-institutes-of-the-christian-religion"><span class="app-mi-t">Institutes of the Christian Religion</span><span class="app-mi-d">John Calvin</span></a>
+            <a class="app-mi" href="/the-faith-received/read/?w=polanus-amandus-polanus-syntagma-theologiae-christianae-liber-i-de-the"><span class="app-mi-t">Syntagma Theologiae Christianae</span><span class="app-mi-d">Amandus Polanus</span></a>
+            <a class="app-mi" href="/the-faith-received/read/?w=edwards-resolutions"><span class="app-mi-t">Resolutions</span><span class="app-mi-d">Jonathan Edwards</span></a>
+        </div>
+    </details>
+    <details class="app-mg" name="app-menu">
+        <summary class="app-mg-btn">Resources</summary>
+        <div class="app-mg-list">
+            <p class="app-mg-sub">Read and download</p>
+            <a class="app-mi" href="/books/"><span class="app-mi-t">Bookshelf</span><span class="app-mi-d">Books we recommend and books by our writers</span></a>
+            <a class="app-mi" href="/ebooks/"><span class="app-mi-t">Ebooks</span><span class="app-mi-d">Essays collected into short books</span></a>
+            <a class="app-mi" href="https://mereorthodoxy.substack.com"><span class="app-mi-t">Mere Orthodoxy on Substack</span></a>
+            <p class="app-mg-sub">Gather</p>
+            <a class="app-mi" href="/events/"><span class="app-mi-t">Online Forums</span><span class="app-mi-d">Live conversations with our writers</span></a>
+            <a class="app-mi" href="/writers-meetings/"><span class="app-mi-t">Writers Meetings</span><span class="app-mi-d">For writers who want to pitch us</span></a>
+            <a class="app-mi" href="/rss/"><span class="app-mi-t">Get RSS feed</span></a>
+        </div>
+    </details>
+    <details class="app-mg" name="app-menu">
+        <summary class="app-mg-btn">Support</summary>
+        <div class="app-mg-list">
+            <a class="app-mi" href="/year-end/?eoy=menu" data-hm-goal="eoy-menu"><span class="app-mi-t">Ideas shape the world.</span><span class="app-mi-d">Shape the conversation</span></a>
+            <a class="app-mi" href="/year-end/?eoy=menu#eoy-year-title" data-hm-goal="eoy-menu-why"><span class="app-mi-t">Why it matters</span></a>
+            <p class="app-mg-sub">Ways to give</p>
+            <a class="app-mi" href="https://secure.anedot.com/institute-for-christianity-and-common-life/donate?source_code=eoy-menu" data-hm-goal="eoy-menu-give"><span class="app-mi-t">Give online</span><span class="app-mi-d">Once or every month</span></a>
+            {{#match @member.status "free"}}
+            <a class="app-mi" href="/membership/?eoy=menu" data-hm-goal="eoy-menu-lifetime"><span class="app-mi-t">Lifetime membership</span><span class="app-mi-d">$995 once with two gift memberships to pass along</span></a>
+            {{else}}{{#if @member}}
+            <a class="app-mi" href="/membership/?eoy=menu#lifetime-upgrade" data-hm-goal="eoy-menu-lifetime"><span class="app-mi-t">Upgrade to Lifetime</span><span class="app-mi-d">$995 once with two gift memberships to pass along</span></a>
+            {{else}}
+            <a class="app-mi" href="/membership/?eoy=menu" data-hm-goal="eoy-menu-lifetime"><span class="app-mi-t">Lifetime membership</span><span class="app-mi-d">$995 once with two gift memberships to pass along</span></a>
+            {{/if}}{{/match}}
+            <a class="app-mi" href="/give/?eoy=menu" data-hm-goal="eoy-menu-gift"><span class="app-mi-t">Gift a membership</span><span class="app-mi-d">Starts at $8/month and includes the print journal</span></a>
+            {{#match @member.status "free"}}
+            <a class="app-mi" href="#/portal/offers/6af76821a28c1600017e7e36" data-hm-goal="eoy-menu-member"><span class="app-mi-t">Become a member</span><span class="app-mi-d">20% off your first three months</span></a>
+            {{else}}{{#unless @member}}
+            <a class="app-mi" href="#/portal/offers/6af76821a28c1600017e7e36" data-hm-goal="eoy-menu-member"><span class="app-mi-t">Become a member</span><span class="app-mi-d">20% off your first three months</span></a>
+            {{/unless}}{{/match}}
+            <a class="app-mi" href="/year-end/?eoy=menu#ways" data-hm-goal="eoy-menu-other"><span class="app-mi-t">Stock, donor-advised fund or check</span><span class="app-mi-d">Write to us and we&rsquo;ll send what you need</span></a>
+            <a class="app-mi" href="/year-end/?eoy=menu#ways" data-hm-goal="eoy-menu-ways"><span class="app-mi-t">See every way to give</span></a>
+        </div>
+    </details>
+    <details class="app-mg" name="app-menu">
+        <summary class="app-mg-btn">About</summary>
+        <div class="app-mg-list">
+            <p class="app-mg-sub">Mere Orthodoxy</p>
+            <a class="app-mi" href="/about/"><span class="app-mi-t">About us</span></a>
+            <a class="app-mi" href="/contributors/"><span class="app-mi-t">Contributors</span></a>
+            <p class="app-mg-sub">Get in touch</p>
+            <a class="app-mi" href="/contact/"><span class="app-mi-t">Contact</span></a>
+            <a class="app-mi" href="/writers-meetings/"><span class="app-mi-t">Write for us</span></a>
+        </div>
+    </details>
+    <div class="app-menu-foot">
+        <a class="app-menu-link" href="/search/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg>Search</a>
+        {{#if @member}}
+            {{#match @member.status "free"}}
+            <a class="btn app-menu-btn" href="/email-preferences/" data-hm-label="Account">Your Emails</a>
+            <a class="btn btn-solid app-menu-btn" href="/membership/" data-hm-goal="member-cta">Become a member</a>
+            {{else}}
+            <a class="btn app-menu-btn" href="/dashboard/" data-hm-label="Account">{{#if @member.name}}{{@member.name}}{{else}}Dashboard{{/if}}</a>
+            {{/match}}
+            <button type="button" class="app-menu-link" data-portal="signout">Sign out</button>
+        {{else}}
+            <button type="button" class="app-menu-link" data-portal="signin">Sign in</button>
+            <a class="btn btn-solid app-menu-btn" href="/membership/" data-hm-goal="member-cta">Become a member</a>
+        {{/if}}
+    </div>
+</nav>

@@ -30198,10 +30198,10 @@ html.has-eoy-bar:not(.has-mo-player) body:not(.has-journal-address) { padding-bo
 .app-tabbar,
 .app-tabbar-space { display: none; }
 @media (max-width: 840px) {
-  html:not(.no-app-tabbar) { --app-tabbar-h: calc(57px + env(safe-area-inset-bottom, 0px)); }
+  html:not(.no-app-tabbar) { --app-tabbar-h: calc(53px + env(safe-area-inset-bottom, 0px)); }
   /* From the Home Screen iOS reports no inset without viewport-fit=cover,
      so leave room for the home indicator. */
-  html.is-app:not(.no-app-tabbar) { --app-tabbar-h: calc(57px + max(env(safe-area-inset-bottom, 0px), 18px)); }
+  html.is-app:not(.no-app-tabbar) { --app-tabbar-h: calc(53px + max(env(safe-area-inset-bottom, 0px), 18px)); }
   html:not(.no-app-tabbar) .app-tabbar { display: grid; }
   html:not(.no-app-tabbar) .app-tabbar-space { display: block; height: var(--app-tabbar-h); }
   /* The open site menu needs the whole screen, sign-in buttons included. */
@@ -30215,7 +30215,7 @@ html.has-eoy-bar:not(.has-mo-player) body:not(.has-journal-address) { padding-bo
   /* Above the article audio player (1090) so the tucked player slides under it. */
   z-index: 1095;
   grid-template-columns: repeat(5, 1fr);
-  padding-bottom: calc(var(--app-tabbar-h) - 57px);
+  padding-bottom: calc(var(--app-tabbar-h) - 53px);
   background: var(--color-page);
   border-top: 1px solid var(--color-rule);
 }
@@ -30226,11 +30226,15 @@ html.has-eoy-bar:not(.has-mo-player) body:not(.has-journal-address) { padding-bo
   align-items: center;
   justify-content: center;
   gap: 3px;
-  min-height: 56px;
-  padding: 6px 0 4px;
+  min-height: 52px;
+  padding: 7px 0 5px;
   color: var(--color-muted);
-  font: 400 12px/1.1 var(--font-body);
+  font: 400 11px/1.1 var(--font-body);
   text-decoration: none;
+}
+/* Tablets: the five tabs sit in a centred 600px row, as in the mockup. */
+@media (min-width: 600px) {
+  .app-tabbar { grid-template-columns: repeat(5, minmax(0, 120px)); justify-content: center; }
 }
 .app-tab svg {
   width: 24px;
