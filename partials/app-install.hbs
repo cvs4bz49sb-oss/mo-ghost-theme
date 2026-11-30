@@ -1,20 +1,19 @@
 {{!-- Add to Home Screen: a strip under the header on phones and tablets, and a
-     sheet with the steps for the reader's browser. Both start hidden;
-     assets/js/boot/app-shell.js picks the browser's steps and shows the strip
-     unless the site is already open from the Home Screen or the reader said
-     "Not now". --}}
-<aside class="app-install" data-app-install aria-label="Add to Home Screen" hidden>
+     sheet with the steps for the reader's browser. The strip shows only under
+     html.show-app-install, which assets/js/boot/app-shell.js sets before this
+     is parsed, so it never appears late and pushes the page down. --}}
+<aside class="app-install" data-app-install aria-label="Add to Home Screen">
     <p class="app-install-line"><span class="app-install-orn" aria-hidden="true">&#10087;</span> Keep Mere Orthodoxy on your Home Screen</p>
     <div class="app-install-actions">
-        <button type="button" class="btn btn-solid app-install-open" data-app-install-open>Show me how</button>
-        <button type="button" class="app-install-later" data-app-install-dismiss>Not now</button>
+        <button type="button" class="btn btn-solid app-install-open" data-app-install-open data-hm-goal="app-install-open">Show me how</button>
+        <button type="button" class="app-install-later" data-app-install-dismiss data-hm-goal="app-install-not-now">Not now</button>
     </div>
 </aside>
 
 <dialog class="app-install-sheet" data-app-install-sheet aria-labelledby="app-install-title">
     <div class="app-install-head">
         <div>
-            <h2 class="app-install-title" id="app-install-title">Add Mere Orthodoxy to your Home Screen</h2>
+            <p class="app-install-title" id="app-install-title">Add Mere Orthodoxy to your Home Screen</p>
             <p class="app-install-sub" data-app-install-sub></p>
         </div>
         <button type="button" class="app-install-close" data-app-install-close>Close</button>
@@ -26,7 +25,6 @@
         <li><span>Scroll down and tap <strong>Add to Home Screen</strong>.</span>
             <span class="app-install-ctl app-install-ctl--row" aria-hidden="true">Add to Home Screen <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg></span></li>
         <li><span>Leave <strong>Open as Web App</strong> on, then tap <strong>Add</strong>.</span></li>
-        <li><span>Open Mere Orthodoxy from your Home Screen.</span></li>
     </ol>
 
     <div class="app-install-steps-wrap" data-device="ios-chrome" data-sub="Steps for Chrome on iPhone." hidden>
@@ -35,7 +33,6 @@
                 <span class="app-install-ctl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 9.5h-2v11h11v-11h-2"/><path d="M12 3.5v11"/><path d="M8.7 6.8 12 3.5l3.3 3.3"/></svg></span></li>
             <li><span>Tap <strong>Add to Home Screen</strong>.</span></li>
             <li><span>Tap <strong>Add</strong>.</span></li>
-            <li><span>Open it from your Home Screen.</span></li>
         </ol>
         <p class="app-install-note">Safari is the most reliable browser for this on iPhone.</p>
     </div>
@@ -48,7 +45,7 @@
     </ol>
 
     <div class="app-install-steps-wrap" data-device="android-chrome" data-sub="For Chrome on Android." hidden>
-        <button type="button" class="btn btn-solid app-install-native" data-app-install-native hidden>Install</button>
+        <button type="button" class="btn btn-solid app-install-native" data-app-install-native data-hm-goal="app-install-native" hidden>Install</button>
         <p class="app-install-fallback-label">If there is no Install button</p>
         <p class="app-install-fallback">Tap the three-dot menu, then <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
     </div>

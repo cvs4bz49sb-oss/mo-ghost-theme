@@ -15807,7 +15807,7 @@ a.sp-match-title:hover { color: var(--color-primary-text); }
    the admin preview add btn-solid. */
 .slide-in {
   position: fixed;
-  bottom: 24px;
+  bottom: calc(24px + var(--app-tabbar-h));
   right: 24px;
   width: 320px;
   background: var(--color-background);
@@ -15930,7 +15930,7 @@ a.sp-match-title:hover { color: var(--color-primary-text); }
 @media (max-width: 640px) {
   .slide-in,
   .slide-in.has-image {
-    transform: translateY(calc(100% + 24px));
+    transform: translateY(calc(100% + 24px + var(--app-tabbar-h)));
   }
   .slide-in.is-visible {
     transform: translateY(0);
@@ -30205,7 +30205,7 @@ html.has-eoy-bar:not(.has-mo-player) body:not(.has-journal-address) { padding-bo
   html:not(.no-app-tabbar) .app-tabbar { display: grid; }
   html:not(.no-app-tabbar) .app-tabbar-space { display: block; height: var(--app-tabbar-h); }
   /* The open site menu needs the whole screen, sign-in buttons included. */
-  html:has(.mobile-nav:not([hidden])) .app-tabbar { display: none; }
+  html:has(.mobile-nav:not([hidden]), body.faith-toc-open) .app-tabbar { display: none; }
 }
 .app-tabbar {
   position: fixed;
@@ -30229,7 +30229,7 @@ html.has-eoy-bar:not(.has-mo-player) body:not(.has-journal-address) { padding-bo
   min-height: 56px;
   padding: 6px 0 4px;
   color: var(--color-muted);
-  font: 400 11px/1.1 var(--font-body);
+  font: 400 12px/1.1 var(--font-body);
   text-decoration: none;
 }
 .app-tab svg {
@@ -30243,6 +30243,13 @@ html.has-eoy-bar:not(.has-mo-player) body:not(.has-journal-address) { padding-bo
 }
 .app-tab:hover { color: var(--color-dark); text-decoration: none; }
 .app-tab[aria-current="page"] { color: var(--color-primary-text); font-weight: 600; }
+/* The label carries the state in weight; dark ink keeps 12px text above 4.5:1. */
+.app-tab[aria-current="page"] span { color: var(--color-dark); }
+/* The Daily Liturgy keeps its copper (Design §6.25). */
+body:has(.dlr-page, .dlr-gate, .daily-liturgy-page) .app-tab[aria-current="page"] { color: #96694C; }
+body:has(.dlr-page, .dlr-gate, .daily-liturgy-page) .app-tab[aria-current="page"]::before,
+body:has(.dlr-page, .dlr-gate, .daily-liturgy-page) .app-install .btn-solid { background: #96694C; border-color: #96694C; }
+body:has(.dlr-page, .dlr-gate, .daily-liturgy-page) .app-install-orn { color: #96694C; }
 .app-tab[aria-current="page"]::before {
   content: "";
   position: absolute;
@@ -30253,14 +30260,16 @@ html.has-eoy-bar:not(.has-mo-player) body:not(.has-journal-address) { padding-bo
   background: var(--color-primary);
 }
 .app-tab:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -3px; }
-html[data-theme="dark"] .app-tabbar { background: #33302d; border-top-color: rgba(233, 222, 200, 0.18); }
-html[data-theme="dark"] .app-tab { color: #b8ab98; }
-html[data-theme="dark"] .app-tab[aria-current="page"] { color: #ee7d51; }
+/* dark-mode.js sets data-theme on every page, but only essays go dark. */
+html[data-theme="dark"] body.post-template .app-tabbar { background: #33302d; border-top-color: rgba(233, 222, 200, 0.18); }
+html[data-theme="dark"] body.post-template .app-tab { color: #b8ab98; }
+html[data-theme="dark"] body.post-template .app-tab[aria-current="page"],
+html[data-theme="dark"] body.post-template .app-tab[aria-current="page"] span { color: var(--color-primary); }
 /* faith-received.css places the survey at bottom: 0; it loads on TFR pages that keep the tab bar. */
 html .fr-survey { bottom: var(--app-tabbar-h); }
 
-.app-install[hidden] { display: none; }
-.app-install {
+.app-install { display: none; }
+html.show-app-install .app-install {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -30272,8 +30281,10 @@ html .fr-survey { bottom: var(--app-tabbar-h); }
 .app-install-orn { color: var(--color-primary); }
 .app-install-actions { display: flex; align-items: center; gap: 18px; }
 .app-install-open { min-height: 44px; }
-.app-install-later {
+.app-install-later,
+.app-install-close {
   min-height: 44px;
+  min-width: 44px;
   padding: 0 2px;
   border: 0;
   background: none;
@@ -30284,9 +30295,10 @@ html .fr-survey { bottom: var(--app-tabbar-h); }
   text-underline-offset: 4px;
   cursor: pointer;
 }
-.app-install-later:hover { text-decoration-color: var(--color-primary); }
+.app-install-later:hover,
+.app-install-close:hover { text-decoration-color: var(--color-primary); }
 @media (min-width: 641px) {
-  .app-install { flex-direction: row; align-items: center; justify-content: space-between; padding: 8px 40px; }
+  html.show-app-install .app-install { flex-direction: row; align-items: center; justify-content: space-between; padding: 8px 40px; }
 }
 
 .app-install-sheet {
@@ -30306,18 +30318,6 @@ html .fr-survey { bottom: var(--app-tabbar-h); }
 .app-install-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 10px; }
 .app-install-title { margin: 0; font: 600 20px/1.25 var(--font-body); color: var(--color-dark); }
 .app-install-sub { margin: 4px 0 0; font-size: 15px; color: var(--color-muted); }
-.app-install-close {
-  min-height: 44px;
-  padding: 0 2px;
-  border: 0;
-  background: none;
-  font: 400 15px var(--font-body);
-  color: var(--color-dark);
-  text-decoration: underline;
-  text-decoration-color: var(--color-rule);
-  text-underline-offset: 4px;
-  cursor: pointer;
-}
 .app-install-steps { margin: 0; padding: 0; list-style: none; counter-reset: app-step; }
 .app-install-steps[hidden],
 .app-install-steps-wrap[hidden] { display: none; }
@@ -30339,7 +30339,7 @@ html .fr-survey { bottom: var(--app-tabbar-h); }
   align-items: center;
   gap: 12px;
   padding: 6px 10px;
-  background: #fff;
+  background: var(--color-white);
   border: 1px solid var(--color-rule);
   border-radius: 3px;
   outline: 2px solid var(--color-primary);
