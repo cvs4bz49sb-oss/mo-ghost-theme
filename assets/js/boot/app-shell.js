@@ -33,11 +33,16 @@
 
   function detectDevice() {
     const ua = window.navigator.userAgent;
+    // Brave copies Safari's and Chrome's user agents; navigator.brave is how it says so.
+    const brave = Boolean(window.navigator.brave);
     if (/SamsungBrowser/.test(ua)) return "samsung";
-    if (/iPhone|iPod/.test(ua)) return /CriOS|FxiOS|EdgiOS/.test(ua) ? "ios-chrome" : "ios-safari";
+    if (/iPhone|iPod/.test(ua)) {
+      if (brave) return "ios-brave";
+      return /CriOS|FxiOS|EdgiOS/.test(ua) ? "ios-chrome" : "ios-safari";
+    }
     // iPadOS reports a Mac user agent; touch points tell them apart.
     if (/iPad/.test(ua) || (/Macintosh/.test(ua) && window.navigator.maxTouchPoints > 1)) return "ipad-safari";
-    if (/Android/.test(ua) && /Chrome\//.test(ua)) return "android-chrome";
+    if (/Android/.test(ua) && /Chrome\//.test(ua)) return brave ? "android-brave" : "android-chrome";
     return null;
   }
   const device = detectDevice();
@@ -138,16 +143,19 @@
       if (outside) sheet.close();
     });
 
-    const native = sheet.querySelector("[data-app-install-native]");
-    // Chrome may have offered the prompt before this button was parsed.
-    native.hidden = !installPrompt;
-    native.addEventListener("click", async () => {
-      if (!installPrompt) return;
-      installPrompt.prompt();
-      const choice = await installPrompt.userChoice;
-      installPrompt = null;
-      native.hidden = true;
-      if (choice.outcome === "accepted") sheet.close();
+    // One Install button per Chromium browser (Chrome, Brave); only the
+    // reader's step list is visible.
+    sheet.querySelectorAll("[data-app-install-native]").forEach((native) => {
+      // Chrome may have offered the prompt before this button was parsed.
+      native.hidden = !installPrompt;
+      native.addEventListener("click", async () => {
+        if (!installPrompt) return;
+        installPrompt.prompt();
+        const choice = await installPrompt.userChoice;
+        installPrompt = null;
+        native.hidden = true;
+        if (choice.outcome === "accepted") sheet.close();
+      });
     });
   }
 
