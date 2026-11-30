@@ -8,6 +8,8 @@
 {{#contentFor "moHead"}}
 <title>The Faith Received</title>
 <link rel="stylesheet" href="{{asset "css/tfr-account.css"}}" />
+{{!-- Phones and tablets: the Library screen of the approved app mockup. --}}
+<link rel="stylesheet" href="{{asset "css/app-library.css"}}" />
 <meta name="description" content="The creeds, confessions, catechisms, and classic works of the Christian tradition, free to read in a reader built for study." />
 <meta property="og:title" content="The Faith Received" />
 <meta property="og:description" content="The creeds, confessions, catechisms, and classic works of the Christian tradition, free to read in a reader built for study." />
@@ -17,8 +19,56 @@
 
 
 <main class="faith-received faith-landing">
+{{!-- PHONES AND TABLETS (840px and below): the Library screen of the
+     approved app mockup (website/previews/pwa-install-mockup.html,
+     library()). A dark photo header with the library's search and the
+     reader's last work, then the four ways in. Everything the mockup
+     does not show is marked app-desk-only below, so the desktop page is
+     unchanged. assets/js/app-library.js wires the search and the
+     Continue reading card. --}}
+<header class="app-hero app-only tfr-app-hero" style="--app-photo:url({{asset "images/tfr/vermeer-martha-mary.jpg"}});--app-photo-pos:center -30px">
+  <div class="app-hero-in">
+    <p class="app-k">The Faith Received &middot; Beta</p>
+    <p class="app-t" role="heading" aria-level="1">The Christian tradition is the Christian&rsquo;s inheritance.</p>
+    <p class="app-s"><strong data-landing-total>19,763</strong> works available to read.</p>
+    {{!-- Works and authors go to All Works' own search box
+         (/all-works/?collection=all&q=, faith-room.js: authors first, then
+         titles; free to everyone). A Scripture or Migne reference goes
+         where the site's citation resolver (faith-resolve.js) sends it.
+         Without JS the form still submits to All Works. --}}
+    <form class="tfr-app-search" action="/the-faith-received/all-works/" method="get" role="search" data-tfr-app-search>
+      <input type="hidden" name="collection" value="all" />
+      <label class="tfr-app-sr" for="tfrAppQ">Search the library</label>
+      <input id="tfrAppQ" name="q" type="search" placeholder="Search a work, an author or a verse" autocomplete="off" spellcheck="false" enterkeyhint="search" required />
+      <button class="tfr-app-search-b" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></svg></button>
+    </form>
+    <a class="btn btn-solid tfr-app-begin" href="/the-faith-received/curated/" data-tfr-app-begin>Begin reading</a>
+    <a class="tfr-app-cont" href="/the-faith-received/curated/" data-tfr-app-cont hidden>
+      <span class="tfr-app-cont-plate" data-tfr-app-cover aria-hidden="true"></span>
+      <span class="tfr-app-cont-text">
+        <span class="tfr-app-cont-k">Continue reading</span>
+        <span class="tfr-app-cont-t" data-tfr-app-cont-t></span>
+        <span class="tfr-app-cont-m" data-tfr-app-cont-m></span>
+      </span>
+    </a>
+  </div>
+</header>
+<section class="app-only tfr-app-body" aria-labelledby="tfrAppStart">
+  <p class="tfr-app-lede">Read Christian theology from the early church to the early modern period. Search the works, compare translations with the original texts, and follow their sources, publicly available, practically usable, and beautifully readable.</p>
+  <h2 class="tfr-app-label" id="tfrAppStart">Where to start</h2>
+  <ul class="tfr-app-entries">
+    <li><a class="tfr-app-entry" href="/the-faith-received/curated/"><span class="tfr-app-entry-t">Read</span><span class="tfr-app-entry-d">Find any work in the library by name.</span>{{> "faith-received/_app-chev"}}</a></li>
+    <li><a class="tfr-app-entry" href="/the-faith-received/scripture/"><span class="tfr-app-entry-t">Scripture</span><span class="tfr-app-entry-d">Read any chapter of the Bible and see where the church&rsquo;s teachers cite each verse.</span>{{> "faith-received/_app-chev"}}</a></li>
+    <li><a class="tfr-app-entry" href="/the-faith-received/topics/"><span class="tfr-app-entry-t">Topics</span><span class="tfr-app-entry-d">Christian doctrine in order, from the creeds, confessions and the church&rsquo;s teachers.</span>{{> "faith-received/_app-chev"}}</a></li>
+    {{!-- Both doors are gated by address in feature-gate.js (/research/
+         and /research/#bookmarks), so a reader without an account gets
+         the sign-up modal rather than the page. --}}
+    <li><a class="tfr-app-entry" href="/the-faith-received/research/"><span class="tfr-app-entry-t">Research{{#if @member.paid}}{{else}}<span class="tfr-app-tag">Members</span>{{/if}}</span><span class="tfr-app-entry-d">Search everything and keep what you find.</span>{{> "faith-received/_app-chev"}}</a></li>
+    <li><a class="tfr-app-entry" href="/the-faith-received/research/#bookmarks"><span class="tfr-app-entry-t">Saved books{{#if @member}}{{else}}<span class="tfr-app-tag">Members</span>{{/if}}</span><span class="tfr-app-entry-d">{{#if @member}}The works you have saved, and where you stopped in each.{{else}}Save works and pick up where you stopped. For members.{{/if}}</span>{{> "faith-received/_app-chev"}}</a></li>
+  </ul>
+</section>
 <!-- ── Hero ─────────────────────────────────────────────────────── -->
-<section class="lp-hero">
+<section class="lp-hero app-desk-only">
   <div class="container">
     <p class="hero-kicker"><span class="dot"></span> The Faith Received <span class="faith-beta">Beta</span></p>
     
@@ -49,7 +99,7 @@
 
 
 <!-- ── I. Three doors ────────────────────────────────────────────── -->
-<section class="lp-band">
+<section class="lp-band app-desk-only">
   <div class="container">
     <p class="lp-num">Where to start</p>
     <div class="lp-doors">
@@ -79,10 +129,10 @@
 
 
 
-{{> "faith-received/_account-options"}}
+<div class="app-desk-only">{{> "faith-received/_account-options"}}</div>
 
 <!-- ── II. Devotional ────────────────────────────────────────────── -->
-<section class="lp-band lp-band--cream">
+<section class="lp-band lp-band--cream app-desk-only">
   <div class="container">
     <div class="lp-split">
       <div class="lp-plate lp-plate--art">
@@ -99,7 +149,7 @@
 </section>
 
 <!-- ── III. The corpus in numbers ────────────────────────────────── -->
-<section class="lp-band lp-stats-band">
+<section class="lp-band lp-stats-band app-desk-only">
   <div class="container">
     
     <div class="lp-stats">
@@ -135,7 +185,7 @@
 
 <!-- ── Start here: the accessible shelf, and the page's main
      click-through. Named works before any count. ────────────── -->
-<section class="lp-band lp-band--rule" id="collection">
+<section class="lp-band lp-band--rule app-desk-only" id="collection">
   <div class="container">
     <p class="lp-num">In the collection</p>
     <div class="faith-card-grid">
@@ -217,7 +267,7 @@
 </section>
 
 <!-- ── IV. Academic ──────────────────────────────────────────────── -->
-<section class="lp-band lp-band--dark">
+<section class="lp-band lp-band--dark app-desk-only">
   <div class="container">
     <div class="lp-split lp-split--flip">
       <div class="lp-plates">
@@ -235,7 +285,7 @@
 </section>
 
 <!-- ── V. The shelf ──────────────────────────────────────────────── -->
-<section class="lp-band">
+<section class="lp-band app-desk-only">
   <div class="container">
     <p class="lp-num">The shelves</p>
     <div class="lp-shelf">
@@ -338,7 +388,7 @@
 </section>
 
 <!-- ── VI. Everything ────────────────────────────────────────────── -->
-<section class="lp-band lp-band--rule">
+<section class="lp-band lp-band--rule app-desk-only">
   <div class="container">
     <p class="lp-num">Explore the library</p>
     {{!-- Every line here is checked against the page it points at, not
@@ -378,7 +428,7 @@
      and the header's Support button too (faith-support-scroll.js).
      Readers who aren't members see membership first; everyone sees the
      one-time gift under it. --}}
-<div id="support" class="tfr-support">
+<div id="support" class="tfr-support app-desk-only">
 {{#match @member.status "paid"}}{{else}}
 {{#match @member.status "comped"}}{{else}}{{#match @member.status "gift"}}{{else}}
 <section class="faith-join" id="become-a-member">
@@ -424,7 +474,7 @@
 </div>
 
 <!-- ── VII. Beta ─────────────────────────────────────────────────── -->
-{{> "faith-received/_beta-band"}}
+<div class="app-desk-only">{{> "faith-received/_beta-band"}}</div>
 
 <!-- ── VIII. Transparency ────────────────────────────────────────
      Its own block rather than a line under Beta. Beta is a list of
@@ -459,3 +509,4 @@
 <script src="{{asset "js/page/faith-landing-counts.js"}}&amp;frv=ab4e4d33da1f92a7"></script>
 
 <script src="{{asset "js/faith-beta-gate.js"}}" defer></script>
+<script src="{{asset "js/app-library.js"}}" defer></script>
