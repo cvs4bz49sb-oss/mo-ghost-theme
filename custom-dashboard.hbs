@@ -7,6 +7,7 @@
 <meta property="og:description" content="Your Mere Orthodoxy members hub." />
 <meta name="twitter:title" content="Member Dashboard" />
 <meta name="twitter:description" content="Your Mere Orthodoxy members hub." />
+<link rel="stylesheet" href="{{asset "css/app-join.css"}}">
 <link rel="stylesheet" href="{{asset "css/app-dashboard.css"}}">
 {{/contentFor}}
 {{!-- custom-dashboard: Paying Members hub.
@@ -23,8 +24,9 @@
      uses native <details>/<summary> for expandable modules.
 
      Phones and tablets (840px and below) follow the approved mobile
-     mockup instead: app-dashboard.css restyles the member body, and the
-     .app-only headers here and in partials/dashboard-body.hbs replace the
+     mockup instead: app-dashboard.css restyles the member body under the
+     .app-only header in partials/dashboard-body.hbs, and anyone else gets
+     the join screen (partials/app-dashboard-join.hbs). Both replace the
      .app-desk-only heroes. --}}
 
 <main class="dashboard app-dash">
@@ -48,7 +50,7 @@
 
     {{#match @member.status "paid"}}{{> "dashboard-body"}}{{else}}
     {{#match @member.status "comped"}}{{> "dashboard-body"}}{{else}}{{#match @member.status "gift"}}{{> "dashboard-body"}}{{else}}
-      {{> "app-dashboard-join" free=true}}
+      {{> "app-dashboard-join"}}
       <section class="hero dashboard-hero app-desk-only">
         <div class="container">
           <p class="hero-kicker"><span class="dot"></span> Member Dashboard</p>
@@ -73,3 +75,5 @@
 <script src="{{asset "js/dashboard-address.js"}}"></script>
 <script src="{{asset "js/dashboard-whats-new.js"}}"></script>
 <script src="{{asset "js/app-dashboard.js"}}" defer></script>
+<script src="{{asset "js/app-join.js"}}" defer></script>
+<script src="{{asset "js/lifetime-checkout.js"}}" defer></script>
