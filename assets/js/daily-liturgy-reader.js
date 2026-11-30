@@ -19,6 +19,9 @@
   const CALENDAR_URL = window.moDataUrl("/assets/data/daily-liturgy/calendar.json");
   const DEVOTIONALS_URL = window.moDataUrl("/assets/data/daily-liturgy/devotionals.json");
   const BI2Y_URL = window.moDataUrl("/assets/data/daily-liturgy/bible-in-2-years.json");
+  const ADVENT_URL = window.moDataUrl("/assets/data/daily-liturgy/advent-readings-2026.json");
+  const ADVENT_FIRST = "2026-11-29";
+  const ADVENT_LAST = "2026-12-24";
   const BI2Y_START = "2026-01-01";
   const BI2Y_TOTAL_DAYS = 736;
   // Every other feed consumer (podcast-feed.js, dlp-band.js) reads the
@@ -55,6 +58,7 @@
   const $nav = $("[data-dlr-nav]");
   const $translationSelect = $("[data-dlr-translation-select]");
   const $modeToggle = $("[data-dlr-mode-toggle]");
+  const $advent = $("[data-dlr-advent]");
 
   // Section labels we swap between modes
   const $psalmSection = page.querySelector("[data-dlr-psalm-reading]");
@@ -135,6 +139,7 @@
     $empty.hidden = state !== "empty";
     $nav.hidden = state === "loading" || state === "error";
     $body.hidden = !isContent;
+    if ($advent && !isContent) $advent.hidden = true;
     const $options = $(".dlr-options");
     if ($options) $options.hidden = !isContent;
   }
@@ -218,6 +223,7 @@
     $("[data-dlr-psalm-ref]").textContent = `${psalmRef} (${translation})`;
 
     showState("content");
+    renderAdvent(dateStr);
 
     if (updatePodcastForDate) updatePodcastForDate(dateStr);
 
@@ -234,6 +240,37 @@
     }
 
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // ── Advent reading ────────────────────────────────────────────
+  // One reading from The Faith Received per Advent day, collapsed under
+  // the Benediction. Fetched only for a date inside Advent.
+  let adventReadings = null;
+  let adventDate = null;
+  function renderAdvent(dateStr) {
+    if (!$advent) return;
+    $advent.hidden = true;
+    if (dateStr !== adventDate) { $advent.open = false; adventDate = dateStr; }
+    if (dateStr < ADVENT_FIRST || dateStr > ADVENT_LAST) return;
+    if (!adventReadings) {
+      adventReadings = fetch(ADVENT_URL)
+        .then((r) => { return r.ok ? r.json() : Promise.reject(new Error(`advent readings ${r.status}`)); })
+        .catch((err) => { console.error("dlr advent", err); adventReadings = null; return {}; });
+    }
+    adventReadings.then((all) => {
+      const r = all[dateStr];
+      if (!r || dateStr !== currentDate) return;
+      $advent.querySelector("[data-dlr-advent-title]").textContent = r.heading;
+      $advent.querySelector("[data-dlr-advent-author]").textContent = `${r.author}, ${r.author_dates}`;
+      $advent.querySelector("[data-dlr-advent-scripture]").textContent = r.scripture;
+      $advent.querySelector("[data-dlr-advent-text]").innerHTML = r.quote
+        .split(/\n\n+/)
+        .map((para) => { return `<p>${escapeHtml(para)}</p>`; })
+        .join("");
+      $advent.querySelector("[data-dlr-advent-work]").textContent = `${r.work_title}.`;
+      window.MOSafeHref.set($advent.querySelector("[data-dlr-advent-link]"), r.link, "/the-faith-received/");
+      $advent.hidden = false;
+    });
   }
 
   function renderPrayer(selector, text, asLines) {
