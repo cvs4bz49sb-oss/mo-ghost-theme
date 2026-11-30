@@ -103,3 +103,90 @@
       img.src = src;
     });
 })();
+
+/*
+ * SAVED BOOKS, opened in place (the mockup's Saved books row). Signed in, the
+ * list is the member's own: the works kept with Bookmark, from
+ * MOFaithBookmarks (lib/faith-work-bookmarks.js, the mo-kit list that follows
+ * the reader between devices), each with where the reader stopped in it on
+ * this device (fr_lastread). Titles, authors and covers come from the library
+ * catalogue the page already loads. Signed out, the row only opens its note.
+ */
+(function () {
+  "use strict";
+
+  var toggle = document.querySelector("[data-tfr-app-saved-toggle]");
+  var box = document.getElementById("tfrAppSaved");
+  if (!toggle || !box) return;
+  var esc = function (s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  };
+  var loaded = false;
+
+  toggle.addEventListener("click", function () {
+    var open = toggle.getAttribute("aria-expanded") !== "true";
+    toggle.setAttribute("aria-expanded", String(open));
+    box.hidden = !open;
+    if (open && !loaded && box.hasAttribute("data-tfr-app-saved")) { loaded = true; load(); }
+  });
+
+  function load() {
+    var count = box.querySelector("[data-tfr-app-saved-n]");
+    var list = box.querySelector("[data-tfr-app-saved-list]");
+    var BM = window.MOFaithBookmarks;
+    var cat = window.MOFaithCatalogue;
+    var failed = function () {
+      count.innerHTML = 'Your saved works could not load. <a href="/the-faith-received/research/#bookmarks">Open Bookmarks</a>';
+    };
+    if (!BM || !BM.available()) {
+      count.textContent = "Saving works comes with a free account during the beta.";
+      return;
+    }
+    var lr = {};
+    try { lr = JSON.parse(window.localStorage.getItem("fr_lastread") || "{}") || {}; } catch (e) { lr = {}; }
+    var stopped = function (slug) {
+      var hit = null;
+      Object.keys(lr).forEach(function (k) {
+        var e = lr[k];
+        if (e && (e.slug === slug || k === slug) && (!hit || (e.ts || 0) > (hit.ts || 0))) hit = e;
+      });
+      return hit;
+    };
+    BM.ready().then(function (ids) {
+      var works = Array.from(ids || []).map(function (id) { return BM.parseId(id); }).filter(Boolean);
+      if (!works.length) {
+        count.textContent = "No saved works yet. Bookmark a work from Tools in the reader and it appears here.";
+        return;
+      }
+      count.textContent = works.length === 1 ? "1 work saved" : works.length + " works saved";
+      var slugOf = function (p) {
+        return ["pg", "pld", "po", "eebo"].indexOf(p.corpus) >= 0 && p.work.indexOf(p.corpus + "-") !== 0 ? p.corpus + "-" + p.work : p.work;
+      };
+      var corpora = works.map(function (p) { return p.corpus; }).filter(function (c, i, a) { return a.indexOf(c) === i; });
+      var loads = cat && cat.load ? corpora.map(function (c) { return cat.load(c).catch(function () { return []; }); }) : [];
+      return Promise.all(loads).then(function (sets) {
+        var bySlug = {};
+        sets.forEach(function (ws) { (ws || []).forEach(function (w) { bySlug[cat.workSlug(w)] = w; }); });
+        var label = window.MOFaithLabel && window.MOFaithLabel.shelf ? window.MOFaithLabel.shelf : function (t) { return t; };
+        list.innerHTML = works.map(function (p) {
+          var slug = slugOf(p);
+          var w = bySlug[slug] || {};
+          var here = stopped(slug);
+          var title = w.title || (here && here.title) || slug;
+          var meta = [w.author || (here && here.author), w.tradition ? label(w.tradition) : ""].filter(Boolean).join(" · ");
+          var href = "/the-faith-received/read/?w=" + encodeURIComponent(slug) + (here && !here.top && here.page ? "#b" + encodeURIComponent(here.page) + "-0" : "");
+          var cover = typeof w.cover === "string" && /^https:\/\//.test(w.cover)
+            ? '<img src="' + esc(w.cover) + '" alt="" width="52" height="68" loading="lazy">'
+            : '<span class="tfr-app-sb-plate" aria-hidden="true">' + esc(String(title).replace(/^(the|a|an)\s+/i, "").charAt(0).toUpperCase()) + "</span>";
+          return '<a class="tfr-app-sb-row" href="' + esc(href) + '">' + cover +
+            '<span><span class="tfr-app-sb-t">' + esc(title) + "</span>" +
+            (meta ? '<span class="tfr-app-sb-m">' + esc(meta) + "</span>" : "") +
+            (here && !here.top && here.page ? '<span class="tfr-app-sb-s">Where you stopped, page ' + esc(here.page) + "</span>" : "") +
+            "</span></a>";
+        }).join("");
+      });
+    }).catch(failed);
+  }
+})();

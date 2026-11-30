@@ -15,8 +15,9 @@
 
   // Pages with their own bottom dock or a full-screen workspace. A path
   // covers itself and everything under it.
+  // The reader (read, readen, reader) keeps the tab bar, as the approved mockup shows it.
   const TFR_TOOLS = [
-    "read", "readen", "review", "reader", "search", "compare", "pins", "desk", "ask",
+    "review", "search", "compare", "pins", "desk", "ask",
     "ask-workspace", "scripture", "connections", "constellations", "web", "dictionary",
     "dtc", "commentary-decks", "fathers", "authors", "author",
   ];

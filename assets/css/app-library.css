@@ -194,7 +194,68 @@
     color: var(--color-secondary, #c1593c);
   }
 
+  /* Saved books, opened in place (mockup .savedbooks, .sb-row). */
+  .faith-landing button.tfr-app-entry {
+    width: 100%;
+    margin: 0;
+    padding: 14px 0;
+    border: 0;
+    border-top: 1px solid var(--color-rule, #d9c6a7);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--color-dark, #2d2927);
+    font: inherit;
+    letter-spacing: normal;
+    text-transform: none;
+    text-align: left;
+    cursor: pointer;
+  }
+  .faith-landing button.tfr-app-entry {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+    min-height: 44px;
+  }
+  .faith-landing button.tfr-app-entry > svg { transition: transform .2s ease; }
+  .faith-landing button.tfr-app-entry[aria-expanded="true"] > svg { transform: rotate(90deg); }
+  .tfr-app-saved {
+    margin: 0 0 14px;
+    padding: 0 0 12px 14px;
+    border-left: 1px solid var(--color-rule, #d9c6a7);
+  }
+  .tfr-app-saved[hidden] { display: none; }
+  .faith-landing .tfr-app-saved-n { margin: 0; padding-top: 2px; font: 400 15px/1.55 var(--font-body); color: var(--color-muted, #6b6660); }
+  .faith-landing .tfr-app-saved-n a { color: var(--color-dark, #2d2927); text-decoration: underline; text-decoration-color: var(--color-primary, #ee7d51); text-underline-offset: 3px; }
+  .faith-landing .tfr-app-saved-note { margin: 12px 0 0; font: 400 15px/1.55 var(--font-body); color: var(--color-dark, #2d2927); }
+  .faith-landing a.tfr-app-sb-row {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 0 12px;
+    align-items: start;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-rule, #d9c6a7);
+    color: var(--color-dark, #2d2927);
+    text-decoration: none;
+  }
+  .tfr-app-sb-row img, .tfr-app-sb-plate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 68px;
+    object-fit: cover;
+    background: #fff;
+    font: 600 20px/1 var(--font-body);
+    color: var(--color-dark, #2d2927);
+  }
+  .tfr-app-sb-row > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+  .tfr-app-sb-t { font: 600 16px/1.4 var(--font-body); }
+  .tfr-app-sb-m { font: 400 14px/1.45 var(--font-body); color: var(--color-muted, #6b6660); }
+  .tfr-app-sb-s { font: 400 14px/1.45 var(--font-body); text-decoration: underline; text-decoration-color: var(--color-primary, #ee7d51); text-underline-offset: 3px; }
+
   @media (min-width: 600px) {
-    .tfr-app-body { max-width: 560px; margin: 0 auto; }
+    /* The mockup's iPad page: 680px wide with 40px gutters. */
+    .tfr-app-body { max-width: 680px; margin: 0 auto; padding-left: 40px; padding-right: 40px; box-sizing: border-box; }
   }
 }

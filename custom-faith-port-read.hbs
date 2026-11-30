@@ -76,6 +76,8 @@
 <link rel="stylesheet" href="{{asset "css/port/research-rail.css"}}&amp;frv=2c8bae22f8382bec">
 <link rel="stylesheet" href="{{asset "css/faith-port-reader-skin.css"}}&amp;frv=bc6ffcfdfaaa0366">
 <link rel="stylesheet" href="{{asset "css/faith-port-reader-notes-skin.css"}}&amp;frv=cc0aa0a05124af59">  {{!-- MereO skin over the notes toggle, margin folio and folded notes (deslop 2026-11-18): last, after the reader skin --}}
+{{!-- Phones and tablets: the reader screen of the approved app mockup (assets/js/app-reader.js builds it). Last, so it follows the reader's own sheets. --}}
+<link rel="stylesheet" href="{{asset "css/app-reader.css"}}">
 {{/contentFor}}
 
 {{!-- /the-faith-received/read/ — the ported page-native reader.
@@ -298,6 +300,7 @@
 {{!-- The work's title card in the English lane: prints the library's title where the machine rendering of the work's own running head is a poorer one ("Why God man" for "Why God Became Man"). Loads BEFORE the heading layer so its observer runs first on the same batch. --}}
 <script src="{{asset "js/page/faith-port-read-title-head.js"}}&amp;frv=08f0f5af907183f2"></script>
 <script src="{{asset "js/page/faith-port-read-headings.js"}}&amp;frv=0b400e22d0748c3e"></script>
+<script src="{{asset "js/app-reader-early.js"}}"></script>{{!-- phones start at the mockup's 16px; must precede reader-core.js --}}
 <script src="{{asset "js/port/reader-core.js"}}&amp;frv=c4796bf7320f2fb6"></script>
 {{!-- reader-volumes.js: a work held in several volumes (Poole's Synopsis, Gerhard's Loci) steps from volume to volume, and to its
      other forms (facsimile, born-digital text), from a row under the title and the ends of the text; v1/volume-sets.json. After
@@ -387,4 +390,6 @@
      arguments set as arguments, Latin labels shown in English. Display
      only; the text is never changed. --}}
 <script src="{{asset "js/page/faith-port-read-verse.js"}}&amp;frv=06c0cca563ab04f9"></script>
+{{!-- Phones and tablets: the mockup's header, dock and sheets over the engine's own controls. --}}
+<script src="{{asset "js/app-reader.js"}}" defer></script>
 {{ghost_foot}}

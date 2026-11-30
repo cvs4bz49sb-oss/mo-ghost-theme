@@ -64,7 +64,25 @@
          and /research/#bookmarks), so a reader without an account gets
          the sign-up modal rather than the page. --}}
     <li><a class="tfr-app-entry" href="/the-faith-received/research/"><span class="tfr-app-entry-t">Research{{#if @member.paid}}{{else}}<span class="tfr-app-tag">Members</span>{{/if}}</span><span class="tfr-app-entry-d">Search everything and keep what you find.</span>{{> "faith-received/_app-chev"}}</a></li>
-    <li><a class="tfr-app-entry" href="/the-faith-received/research/#bookmarks"><span class="tfr-app-entry-t">Saved books{{#if @member}}{{else}}<span class="tfr-app-tag">Members</span>{{/if}}</span><span class="tfr-app-entry-d">{{#if @member}}The works you have saved, and where you stopped in each.{{else}}Save works and pick up where you stopped. For members.{{/if}}</span>{{> "faith-received/_app-chev"}}</a></li>
+    {{!-- Saved books opens in place, as in the mockup. Signed in, app-library.js
+         lists the works kept with Bookmark (lib/faith-work-bookmarks.js, the
+         member's own list) and where the reader stopped in each (fr_lastread).
+         Signed out, it says what saving is for. --}}
+    <li class="tfr-app-saved-li">
+      <button type="button" class="tfr-app-entry" aria-expanded="false" aria-controls="tfrAppSaved" data-tfr-app-saved-toggle>
+        <span class="tfr-app-entry-t">Saved books{{#if @member}}{{else}}<span class="tfr-app-tag">Members</span>{{/if}}</span>
+        <span class="tfr-app-entry-d">{{#if @member}}The works you have saved, and where you stopped in each.{{else}}Save works and pick up where you stopped. For members.{{/if}}</span>
+        {{> "faith-received/_app-chev"}}
+      </button>
+      <div class="tfr-app-saved" id="tfrAppSaved" hidden{{#if @member}} data-tfr-app-saved{{/if}}>
+        {{#if @member}}
+        <p class="tfr-app-saved-n" data-tfr-app-saved-n role="status">Loading your saved works.</p>
+        <div data-tfr-app-saved-list></div>
+        {{else}}
+        <p class="tfr-app-saved-note">Members can save any work and pick up where they stopped.</p>
+        {{/if}}
+      </div>
+    </li>
   </ul>
 </section>
 <!-- ── Hero ─────────────────────────────────────────────────────── -->
@@ -481,7 +499,7 @@
      what is unfinished; this is a standing commitment about how the
      text was made, and burying it in a footnote would be the wrong
      shape for the thing it is. -->
-<section class="lp-band lp-band--rule lp-transparency">
+<section class="lp-band lp-band--rule lp-transparency app-desk-only">
   <div class="container container-narrow">
     
     <h2 class="lp-head">Our Commitment to Transparency</h2>
@@ -509,4 +527,5 @@
 <script src="{{asset "js/page/faith-landing-counts.js"}}&amp;frv=ab4e4d33da1f92a7"></script>
 
 <script src="{{asset "js/faith-beta-gate.js"}}" defer></script>
+<script src="{{asset "js/lib/faith-work-bookmarks.js"}}"></script>
 <script src="{{asset "js/app-library.js"}}" defer></script>
