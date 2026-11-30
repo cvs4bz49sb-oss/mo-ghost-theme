@@ -91,6 +91,8 @@
                         <button class="article-audio-trigger" type="button" data-hm-goal="listen" data-audio-trigger data-feature-gate="audio" aria-label="Listen to this essay">
                             <svg class="article-audio-icon article-audio-icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7V5z"/></svg>
                             <svg class="article-audio-icon article-audio-icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+                            <svg class="app-only app-ico app-ico--play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>
+                            <svg class="app-only app-ico app-ico--pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="7" y="5.5" width="3.5" height="13" rx=".5"/><rect x="13.5" y="5.5" width="3.5" height="13" rx=".5"/></svg>
                             <span class="article-audio-label">Listen to this essay</span>
                         </button>
                     </div>
@@ -110,6 +112,8 @@
                                 <path class="article-bookmark-outline" d="M6 3h12v18l-6-4-6 4V3z" fill="none" stroke="currentColor" stroke-width="2"/>
                                 <path class="article-bookmark-fill" d="M6 3h12v18l-6-4-6 4V3z" fill="currentColor"/>
                             </svg>
+                            <svg class="app-only app-ico app-ico--mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3.5h10v17l-5-4-5 4z"/></svg>
+                            <svg class="app-only app-ico app-ico--markf" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
                             <span class="article-bookmark-label">Bookmark</span>
                         </button>
                     {{/if}}
@@ -129,6 +133,7 @@
                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="2"/>
                             <path d="M14 2v6h6" fill="none" stroke="currentColor" stroke-width="2"/>
                         </svg>
+                        <svg class="app-only app-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14.5 3v4.5H19"/><path d="M12 10.5v6M9.5 14l2.5 2.5 2.5-2.5"/></svg>
                         <span class="article-pdf-label">Download PDF</span>
                     </a>
                     {{#if @custom.gift_worker_url}}
@@ -146,6 +151,7 @@
                             <path d="M12 9v12" fill="none" stroke="currentColor" stroke-width="2"/>
                             <path d="M12 9c-2-3-6-3-6-1s2 3 6 1zM12 9c2-3 6-3 6-1s-2 3-6 1z" fill="none" stroke="currentColor" stroke-width="2"/>
                         </svg>
+                        <svg class="app-only app-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M3 9h18M12 9v11"/><path d="M12 9c-1.5-3-5-3.5-5-1.2C7 9 12 9 12 9zM12 9c1.5-3 5-3.5 5-1.2C17 9 12 9 12 9z"/></svg>
                         <span class="article-gift-label">Gift this essay</span>
                     </button>
                     {{/if}}
@@ -156,6 +162,8 @@
                         <svg class="article-theme-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
                         </svg>
+                        <svg class="app-only app-ico app-ico--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+                        <svg class="app-only app-ico app-ico--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
                         <span class="article-theme-label">Toggle dark mode</span>
                     </button>
                 </div>
@@ -236,7 +244,7 @@
                 {{#match @member.status "comped"}}{{else}}{{#match @member.status "gift"}}{{else}}
                 {{#if @member}}
                     {{!-- Free subscriber — already on the list; upgrade nudge. --}}
-                    <div class="inline-support" data-hm-section="inline-cta">
+                    <div class="inline-support app-desk-only" data-hm-section="inline-cta">
                         <p class="eyebrow">A Reader-Supported Publication</p>
                         <h3><em>You're reading the kind of essay we exist to publish.</em></h3>
                         <p>
@@ -248,7 +256,7 @@
                     </div>
                 {{else}}
                     {{!-- Anonymous visitor — convert to digest subscriber first. --}}
-                    <div class="inline-support" data-hm-section="inline-cta">
+                    <div class="inline-support app-desk-only" data-hm-section="inline-cta">
                         <p class="eyebrow">The Weekly Digest</p>
                         <h3>Every Thursday morning.</h3>
                         <p>All of our recent essays and podcasts, delivered to you. Free.</p>
@@ -270,6 +278,20 @@
                             <p class="digest-status" data-signup-status></p>
                         </div>
                     </div>
+                    {{!-- Phones and tablets: the mockup's Weekly Digest end card. --}}
+                    <section class="app-endcard app-only" aria-labelledby="app-endcard-t">
+                        <p class="app-label">The Weekly Digest</p>
+                        <h3 id="app-endcard-t">Every Thursday morning.</h3>
+                        <p class="app-muted">All of our recent essays and podcasts, delivered to you. Free.</p>
+                        <div data-inline-signup data-source="article">
+                            <label><span class="visually-hidden">First name</span><input class="app-field" type="text" autocomplete="given-name" placeholder="First Name" data-signup-first required /></label>
+                            <label><span class="visually-hidden">Last name</span><input class="app-field" type="text" autocomplete="family-name" placeholder="Last Name" data-signup-last required /></label>
+                            <label><span class="visually-hidden">Email</span><input class="app-field" type="email" autocomplete="email" placeholder="Email" data-signup-email required /></label>
+                            <div class="app-actions"><button type="button" class="app-btn" data-hm-goal="digest-cta" data-signup-submit>Subscribe</button></div>
+                            <p class="app-muted app-endcard-fine">Free. Delivered Thursday mornings.</p>
+                            <p class="app-status" data-signup-status></p>
+                        </div>
+                    </section>
                 {{/if}}
                 {{/match}}{{/match}}
                 {{/match}}
@@ -347,6 +369,25 @@
     </div>
 </article>
 
+{{!-- Phones and tablets: the mockup's Read Next, the three newest essays as rows.
+     The desktop Read Next and the membership form below are .app-desk-only. --}}
+<section class="app-next app-only" aria-labelledby="app-next-t">
+    <p class="app-label">Read Next</p>
+    <h2 class="app-sec" id="app-next-t">Recent Essays</h2>
+    {{#get "posts" filter="id:-{{id}}+tag:-hash-event+tag:-hash-podcast-transcript" limit="3"}}
+        {{#foreach posts}}
+        <a class="app-row" href="{{url}}" data-hm-goal="read-next">
+            <span class="app-plate">{{#if feature_image}}<img src="{{img_url feature_image size="s"}}" alt="" width="96" height="120" loading="lazy" decoding="async">{{/if}}</span>
+            <span class="app-row-text">
+                <span class="app-row-t">{{title}}</span>
+                {{#if custom_excerpt}}<span class="app-row-dek">{{custom_excerpt}}</span>{{else}}{{#if excerpt}}<span class="app-row-dek">{{excerpt words="30"}}</span>{{/if}}{{/if}}
+                <span class="app-row-meta">{{date format="MMM D"}} &middot; {{reading_time minute="1 min read" minutes="% min read"}}</span>
+            </span>
+        </a>
+        {{/foreach}}
+    {{/get}}
+</section>
+
 {{!-- READ NEXT — two sub-sections.
      Convention (Ian): "Previous" = more recent (Ghost next_post),
      "Next" = older (Ghost prev_post).
@@ -354,7 +395,7 @@
      inside {{#post}} because next_post/prev_post are root-level template
      variables, not properties of the post object. Use the block helpers
      {{#next_post}} and {{#prev_post}} directly as renderers instead. --}}
-<section class="related"
+<section class="related app-desk-only"
          data-hm-section="read-next"
          data-related
          data-post-id="{{id}}"
@@ -417,7 +458,7 @@
      used on the homepage #join anchor and /membership/. Wrapped in a
      .membership.homepage-membership div so it picks up the same
      containing styles the homepage uses. --}}
-<div class="membership homepage-membership" id="join" data-hm-section="join">
+<div class="membership homepage-membership app-desk-only" id="join" data-hm-section="join">
   {{> "membership-body"}}
 </div>
 
@@ -425,6 +466,7 @@
      article-bookmark, article-pdf, article-gift, article-share --}}
 <script src="{{asset "built/post.min.js"}}"></script>
 <script src="{{asset "js/page/legacy-donation-strip.js"}}"></script>
+<script src="{{asset "js/app-essay.js"}}" defer></script>
 
 {{!-- Plausible custom event — "Article Read" — fires once per
      article page load with title, primary_tag, and author as
