@@ -1,0 +1,15 @@
+{{!-- /membership/ header on phones for readers who already hold a membership
+     (paid, comped or gift). Used only by partials/app-join.hbs. The
+     "already a member" section from membership-body.hbs stays visible
+     under it (app-join.css). --}}
+<div class="app-only app-join app-join--member">
+  <header class="app-hero join-hero" style="--app-photo:url({{asset "images/app/join-journal.jpg"}})">
+    <div class="app-hero-in">
+      <p class="app-k">You&rsquo;re a member</p>
+      <h1 class="app-t">A reader-supported publication.</h1>
+      <p class="app-s">Thank you for reading and supporting the work. You can give a membership to a friend, a pastor or a student.</p>
+      <a class="btn btn-solid jh-cta" href="/give/" data-hm-goal="app-join-member-gift">Give a membership</a>
+      <p class="jh-sign"><a href="/manage/" data-hm-goal="app-join-member-manage">Manage your membership</a></p>
+    </div>
+  </header>
+</div>
