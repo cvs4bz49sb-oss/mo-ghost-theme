@@ -26,6 +26,8 @@ jobs:
         # prayers to every Daily Liturgy subscriber. A bad data commit now
         # stops here instead of reaching the reader page and mo-kit's email.
         run: node scripts/check-liturgy-data.mjs
+      - name: Daily Liturgy day titles are current
+        run: node scripts/build-liturgy-day-titles.mjs --check
 
       - name: Use the podcast wiki index from the data branch
         # Podcast Wiki publishes assets/data/podcast-wiki.json to the
