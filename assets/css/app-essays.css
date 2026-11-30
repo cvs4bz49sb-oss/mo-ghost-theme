@@ -1,0 +1,301 @@
+/*
+ * Essays tab: the homepage on phones and tablets (840px and below).
+ * Matches essays() and digest() in website/previews/pwa-install-mockup.html.
+ * The dark box is the shared .app-hero--flat from app-pages.css, so it takes
+ * the church-season colour. Markup: the .ae block at the top of index.hbs.
+ * Desktop never sees any of this: every rule sits in the media query below,
+ * and .ae is .app-only.
+ *
+ * This file loads in moHead, before screen.css, so a rule that has to beat a
+ * screen.css rule of equal weight carries one extra class.
+ */
+@media (max-width: 840px) {
+  .home-template .topics { display: none; }
+
+  .ae {
+    padding: 0 20px 40px;
+    color: var(--color-dark);
+    font: 400 17px/1.55 var(--font-body);
+  }
+  .ae a { text-decoration: none; }
+
+  /* ---------- What's new ---------- */
+  .ae .ae-hero {
+    margin: 0 -20px;
+    padding-top: 22px;
+  }
+  .ae .ae-hero .app-hero-in { padding-bottom: 26px; }
+
+  .ae-eyebrow {
+    position: relative;
+    display: inline-block;
+    margin: 0;
+    padding: 6px 14px;
+    font: 600 12px/1 var(--font-body);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .ae-eyebrow svg {
+    position: absolute;
+    inset: -4px -6px;
+    width: calc(100% + 12px);
+    height: calc(100% + 8px);
+    overflow: visible;
+    color: var(--color-primary);
+  }
+
+  .ae .ae-open {
+    display: block;
+    color: #fff;
+  }
+  .ae-open--2 {
+    margin-top: 20px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .ae-hplate {
+    display: block;
+    aspect-ratio: 16 / 10;
+    margin: 14px 0;
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 4px;
+  }
+  .ae-hplate img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 2px;
+    filter: sepia(0.1) saturate(0.9);
+  }
+  .ae .ae-hk {
+    display: block;
+    margin-bottom: 6px;
+    font: 600 12px/1.35 var(--font-body);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+  .ae .ae-ht {
+    margin: 0;
+    font: 400 30px/1.12 var(--font-display);
+    letter-spacing: 0;
+    color: #fff;
+  }
+  .ae .ae-open--2 .ae-ht { font: 600 21px/1.28 var(--font-body); }
+  .ae-hby {
+    display: block;
+    margin-top: 8px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.8);
+  }
+  .ae-hx {
+    display: block;
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .ae-read {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25em;
+    min-height: 44px;
+    margin-top: 8px;
+    padding-top: 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    font: 600 12px/1 var(--font-body);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+  }
+
+  /* ---------- section heads ---------- */
+  .ae .ae-label {
+    margin: 0;
+    font: 600 12px/1.35 var(--font-body);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .ae .ae-sec {
+    margin: 4px 0 0;
+    font: 600 22px/1.25 var(--font-body);
+    letter-spacing: 0;
+    color: var(--color-dark);
+  }
+
+  /* ---------- Weekly Digest (signed-out visitors) ---------- */
+  .ae-digest {
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-dark);
+  }
+  .ae .ae-dek {
+    margin: 6px 0 0;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .ae-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .ae-form label { display: block; margin: 0; }
+  .ae-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .ae .ae-field {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid var(--color-dark);
+    border-radius: 3px;
+    background: var(--color-white);
+    color: var(--color-dark);
+    font: 400 16px var(--font-body);
+  }
+  .ae .ae-submit {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 4px;
+    font-weight: 400;
+  }
+  .ae .ae-fine {
+    margin: 8px 0 0;
+    text-align: center;
+    font-size: 14px;
+    color: var(--color-muted);
+  }
+  .ae .ae-status { margin: 0; font-size: 15px; color: var(--color-muted); }
+  .ae .ae-status:empty { display: none; }
+  .ae .ae-status.is-error { color: var(--color-alert-text); }
+  .ae-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* ---------- Must reads, This week ---------- */
+  .ae-set {
+    margin-top: 30px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-dark);
+  }
+  .ae .ae-row {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--color-rule);
+    color: var(--color-dark);
+  }
+  .ae .ae-sec + .ae-row { border-top: 0; }
+  .ae-row-text { min-width: 0; }
+
+  .ae-plate {
+    display: block;
+    background: var(--color-white);
+    border: 1px solid var(--color-card-border);
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(45, 41, 39, 0.06);
+  }
+  .ae-plate img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    filter: sepia(0.12) saturate(0.85) contrast(1.02);
+  }
+  .ae-plate--read { width: 76px; aspect-ratio: 4 / 5; padding: 4px; }
+  .ae-plate--entry { width: 96px; aspect-ratio: 4 / 5; padding: 6px; }
+
+  .ae .ae-k {
+    display: block;
+    font: 600 12px/1.35 var(--font-body);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-primary-text);
+  }
+  /* The " · " between topics: same colour as the topics, as in the mockup.
+     The space after the dot is a thin space, which survives and still lets a
+     long kicker wrap after the dot. */
+  .ae .card-topic--candidates .card-topic-tag:not([data-tag-slug^="author-"]) ~ .card-topic-tag:not([data-tag-slug^="author-"])::before {
+    content: "\00A0\00B7\2009";
+    margin: 0;
+    color: inherit;
+  }
+  .ae-rt {
+    display: block;
+    margin-top: 4px;
+    font: 600 18px/1.3 var(--font-body);
+  }
+  .ae-dk {
+    display: block;
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .ae-by {
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+  .ae-meta {
+    display: block;
+    margin-top: 10px;
+    font: 600 12px/1.35 var(--font-body);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  /* Bylines: show the contributor (author- tags); a post with none falls
+     back to its Ghost author. screen.css hides the fallback whenever the
+     contributor span holds any tag at all, author- or not. */
+  .ae .byline-author--candidate { font-style: normal; }
+  .ae .ae-hby .byline-inline--contributors:not(:has([data-tag-slug^="author-"])),
+  .ae .ae-by .byline-inline--contributors:not(:has([data-tag-slug^="author-"])) { display: none; }
+  .ae .ae-hby .byline-inline--contributors:not(:has([data-tag-slug^="author-"])) + .byline-inline--fallback,
+  .ae .ae-by .byline-inline--contributors:not(:has([data-tag-slug^="author-"])) + .byline-inline--fallback { display: inline; }
+
+  .ae-more { margin: 8px 0 0; }
+  .ae .ae-more-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 2px;
+    font-size: 15px;
+    color: var(--color-dark);
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .ae .ae-more-link:hover { text-decoration-color: var(--color-primary); }
+
+  .ae a:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+
+  @media (min-width: 600px) {
+    .ae { max-width: 680px; margin: 0 auto; padding-left: 40px; padding-right: 40px; }
+    .ae .ae-hero { margin: 0 -40px; padding-top: 28px; }
+    .ae .ae-hero .app-hero-in { max-width: none; padding: 0 40px 32px; }
+  }
+}

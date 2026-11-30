@@ -1,8 +1,90 @@
 {{!< default}}
-{{#contentFor "moHead"}}<title>{{meta_title}}</title>{{/contentFor}}
+{{#contentFor "moHead"}}<title>{{meta_title}}</title>
+<link rel="stylesheet" href="{{asset "css/app-essays.css"}}">{{/contentFor}}
+
+{{!-- PHONE AND TABLET HOMEPAGE (840px and below): the Essays tab of the app
+     mockup (website/previews/pwa-install-mockup.html, essays() and digest()).
+     A dark What's New box in the church-season colour with the two newest
+     essays, the Weekly Digest signup for signed-out visitors, then Must Reads
+     and This Week as rows with small framed photos. Everything else on this
+     page is .app-desk-only. Styles: assets/css/app-essays.css. --}}
+<div class="ae app-only" data-hm-section="app-essays">
+    <h1 class="visually-hidden">Mere Orthodoxy: Christian renewal for the common good</h1>
+    {{#get "posts" filter="tag:-hash-event+tag:-hash-podcast-transcript" limit="10" include="authors,tags"}}
+    <section class="ae-hero app-hero app-hero--flat" style="--app-photo: url({{asset "images/mo-header-bg.jpg"}});" aria-labelledby="ae-new">
+        <div class="app-hero-in">
+            <p class="ae-eyebrow" id="ae-new"><span>What&rsquo;s new</span><svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path d="M10 24C8 9 100 2 113 17c8 11-48 21-92 15C4 29 3 16 24 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></p>
+            {{#foreach posts limit="2"}}
+            <a class="ae-open{{#unless @first}} ae-open--2{{/unless}}" href="{{url}}">
+                <span class="ae-hplate">{{#if feature_image}}<img src="{{img_url feature_image size="m"}}" alt="" width="350" height="219"{{#unless @first}} loading="lazy"{{/unless}} decoding="async">{{/if}}</span>
+                {{#unless @first}}<span class="ae-hk card-topic--candidates" data-topic>{{#foreach tags visibility="public"}}<span class="card-topic-tag" data-tag-slug="{{slug}}">{{name}}</span>{{/foreach}}</span>{{/unless}}
+                <h2 class="ae-ht">{{title}}</h2>
+                <span class="ae-hby">By <span class="byline-inline byline-inline--contributors" data-byline>{{#foreach tags}}<span class="byline-author byline-author--candidate" data-tag-slug="{{slug}}">{{name}}</span>{{/foreach}}</span><span class="byline-inline byline-inline--fallback">{{#primary_author}}{{name}}{{/primary_author}}</span></span>
+                <span class="ae-hx">{{#if custom_excerpt}}{{custom_excerpt}}{{else}}{{excerpt words="28"}}{{/if}}</span>
+                <span class="ae-read">Read the essay <span aria-hidden="true">&rarr;</span></span>
+            </a>
+            {{/foreach}}
+        </div>
+    </section>
+
+    {{#unless @member}}
+    <section class="ae-digest" aria-labelledby="ae-digest-t">
+        <p class="ae-label">The Weekly Digest</p>
+        <h2 class="ae-sec" id="ae-digest-t">Premier thought every Thursday.</h2>
+        <p class="ae-dek">One email with all of our recent essays and podcasts.</p>
+        <div class="ae-form" data-inline-signup data-newsletter="weekly-digest" data-source="home-app">
+            <div class="ae-form-row">
+                <label><span class="ae-sr">First Name</span><input class="ae-field" type="text" autocomplete="given-name" placeholder="First" data-signup-first required></label>
+                <label><span class="ae-sr">Last Name</span><input class="ae-field" type="text" autocomplete="family-name" placeholder="Last" data-signup-last required></label>
+            </div>
+            <label><span class="ae-sr">Email</span><input class="ae-field" type="email" autocomplete="email" placeholder="you@example.com" data-signup-email required></label>
+            <button type="button" class="btn btn-solid ae-submit" data-signup-submit data-hm-goal="digest-signup">Subscribe</button>
+            <p class="ae-fine">Free. Delivered Thursday mornings.</p>
+            <p class="ae-status" data-signup-status></p>
+        </div>
+    </section>
+    {{/unless}}
+
+    {{!-- Same list as the desktop Must Reads: posts marked featured in Ghost. --}}
+    <section class="ae-set" aria-labelledby="ae-must">
+        <p class="ae-label">Must reads</p>
+        <h2 class="ae-sec" id="ae-must">This month</h2>
+        {{#get "posts" filter="featured:true+tag:-hash-event+tag:-hash-podcast-transcript" limit="6" include="authors,tags"}}
+            {{#foreach posts}}
+            <a class="ae-row" href="{{url}}">
+                <span class="ae-plate ae-plate--read">{{#if feature_image}}<img src="{{img_url feature_image size="s"}}" alt="" width="76" height="95" loading="lazy" decoding="async">{{/if}}</span>
+                <span class="ae-row-text">
+                    <span class="ae-k card-topic--candidates" data-topic>{{#foreach tags visibility="public"}}<span class="card-topic-tag" data-tag-slug="{{slug}}">{{name}}</span>{{/foreach}}</span>
+                    <span class="ae-rt">{{title}}</span>
+                    <span class="ae-by">By <span class="byline-inline byline-inline--contributors" data-byline>{{#foreach tags}}<span class="byline-author byline-author--candidate" data-tag-slug="{{slug}}">{{name}}</span>{{/foreach}}</span><span class="byline-inline byline-inline--fallback">{{#primary_author}}{{name}}{{/primary_author}}</span></span>
+                </span>
+            </a>
+            {{/foreach}}
+        {{/get}}
+    </section>
+
+    <section class="ae-set" aria-labelledby="ae-week">
+        <p class="ae-label">This week</p>
+        <h2 class="ae-sec" id="ae-week">The wider conversation.</h2>
+        {{#foreach posts from="3" limit="8"}}
+        <a class="ae-row" href="{{url}}">
+            <span class="ae-plate ae-plate--entry">{{#if feature_image}}<img src="{{img_url feature_image size="s"}}" alt="" width="96" height="120" loading="lazy" decoding="async">{{/if}}</span>
+            <span class="ae-row-text">
+                <span class="ae-k card-topic--candidates" data-topic>{{#foreach tags visibility="public"}}<span class="card-topic-tag" data-tag-slug="{{slug}}">{{name}}</span>{{/foreach}}</span>
+                <span class="ae-rt">{{title}}</span>
+                {{#if custom_excerpt}}<span class="ae-dk">{{custom_excerpt}}</span>{{else}}{{#if excerpt}}<span class="ae-dk">{{excerpt words="30"}}</span>{{/if}}{{/if}}
+                <span class="ae-by">By <span class="byline-inline byline-inline--contributors" data-byline>{{#foreach tags}}<span class="byline-author byline-author--candidate" data-tag-slug="{{slug}}">{{name}}</span>{{/foreach}}</span><span class="byline-inline byline-inline--fallback">{{#primary_author}}{{name}}{{/primary_author}}</span></span>
+                <span class="ae-meta">{{date format="MMM D"}} &middot; {{reading_time minute="1 min read" minutes="% min read"}}</span>
+            </span>
+        </a>
+        {{/foreach}}
+        <p class="ae-more"><a class="ae-more-link" href="/archive/" data-hm-goal="archive">Read more essays</a></p>
+    </section>
+    {{/get}}
+</div>
 
 {{!-- HERO: most recent post as the featured card --}}
-<section class="hero" data-hm-section="hero">
+<section class="hero app-desk-only" data-hm-section="hero">
     <div class="container">
         <div class="hero-grid">
             <div class="hero-content">
@@ -68,7 +150,7 @@
 {{> "topic-rail"}}
 
 {{!-- TODAY: feature + most-read sidebar --}}
-<section class="today" data-hm-section="today">
+<section class="today app-desk-only" data-hm-section="today">
     <div class="container">
         <div class="today-default">
             <div class="today-grid">
@@ -202,7 +284,7 @@
     {{!-- Free Subscriber upgrade pitch — styled inline in the
          same light container the digest CTA uses, so this block
          sits in rhythm with the rest of the homepage. --}}
-    <section class="digest-section home-upgrade-section" id="digest" aria-label="Become a Member" data-hm-section="digest">
+    <section class="digest-section home-upgrade-section app-desk-only" id="digest" aria-label="Become a Member" data-hm-section="digest">
         <div class="container">
             <div class="digest-cta home-upgrade-cta">
                 <div class="digest-copy">
@@ -249,7 +331,7 @@
      built by scripts/build-tfr-spotlight.mjs: two from the authors the
      library cites 10,000 times or more, one from below that. The bands
      are the rule for choosing, never a label on screen. --}}
-<section class="mo-tfr-band" data-tfr-band{{#if @custom.tfr_home_band}} data-tfr-live{{else}} hidden{{/if}} data-tfr-src="{{asset "data/tfr-spotlight.json"}}" aria-labelledby="mo-tfr-head">
+<section class="mo-tfr-band app-desk-only" data-tfr-band{{#if @custom.tfr_home_band}} data-tfr-live{{else}} hidden{{/if}} data-tfr-src="{{asset "data/tfr-spotlight.json"}}" aria-labelledby="mo-tfr-head">
     <div class="container mo-tfr-inner">
       <div class="mo-tfr-copy">
         <h2 class="mo-tfr-head" id="mo-tfr-head">The Faith Received</h2>
@@ -274,7 +356,7 @@
      resolves the latest episode from the mo-podcast-feed worker, so the
      band degrades cleanly to cover + copy + CTA when the feed is unset
      or down. --}}
-<section class="dlp-band" aria-labelledby="dlp-band-heading" data-hm-section="dlp-band">
+<section class="dlp-band app-desk-only" aria-labelledby="dlp-band-heading" data-hm-section="dlp-band">
     <div class="container">
         <div class="dlp-band-inner">
             <img src="https://storage.ghost.io/c/7b/0b/7b0bd699-d78f-4472-8d29-233bd333f048/content/images/2026/07/Mere-Orthodoxy-Podcast-Covers--2-.jpg" alt="The Daily Liturgy Podcast" class="dlp-band-art" width="144" height="144" loading="lazy" />
@@ -316,7 +398,7 @@
 </section>
 
 {{!-- THIS WEEK: posts 3-8 --}}
-<section class="this-week" data-hm-section="this-week">
+<section class="this-week app-desk-only" data-hm-section="this-week">
     <div class="container">
         <div class="section-intro">
             <p class="eyebrow">This Week</p>
@@ -341,7 +423,7 @@
 
 {{!-- PODCASTS: only rendered if a feed worker URL is configured --}}
 {{#if @custom.podcast_feed_url}}
-<section class="listen" id="listen" data-hm-section="listen">
+<section class="listen app-desk-only" id="listen" data-hm-section="listen">
     <div class="container">
         <div class="section-intro">
             <p class="eyebrow">Listen</p>
@@ -370,7 +452,7 @@
 {{/if}}
 
 {{!-- JOURNAL BAND --}}
-<section class="journal-band" id="journal" data-hm-section="journal">
+<section class="journal-band app-desk-only" id="journal" data-hm-section="journal">
     <div class="container">
         <div class="journal-grid">
             <div class="journal-art" aria-hidden="true">
@@ -455,7 +537,7 @@
     these could be pulled from posts tagged `#testimonial` (internal tag) via
     a {{#get "posts" filter="tag:hash-testimonial"}} call and rendered here.
 --}}
-<section class="readers" data-hm-section="readers">
+<section class="readers app-desk-only" data-hm-section="readers">
     <div class="container">
         <div class="section-intro">
             <p class="eyebrow">Readers</p>
@@ -482,7 +564,7 @@
      shares partials/membership-body.hbs with /membership/. Wrapped in
      a div instead of <main> so it doesn't conflict with any main
      element used elsewhere on the page. --}}
-<div class="membership homepage-membership" id="join" data-hm-section="join">
+<div class="membership homepage-membership app-desk-only" id="join" data-hm-section="join">
   {{> "membership-body"}}
 </div>
 
