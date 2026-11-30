@@ -386,17 +386,20 @@ function email(P, range) {
 }
 
 // ---------------------------------------------------------------- Podcasts
+// Downloads by day are Buzzsprout's own counts (moos_part_analytics.py), from each show's first download there (Pd.since). A show's
+// days before it are null: it was hosted elsewhere, and its downloads there are not known, so a period that begins earlier says so.
+const longDay = d => asDate(d).toLocaleDateString("en-US", { month: "long", day: "numeric" });
+const blank = label => h("div", {}, h("span", { class: "big md" }, "–"), h("span", { class: "lbl" }, label));
+function countedFrom(Pd, range, shows) {
+  const late = shows.filter(s => Pd?.since?.[s] && Pd.since[s] > range[0]);
+  if (!late.length) return null;
+  return h("div", { class: "lbl", style: "margin-top: 14px" }, shows.length === 1 ? `Counted from its first download on Buzzsprout, ${longDay(Pd.since[late[0]])}`
+    : `Counted from each show's first download on Buzzsprout (${late.map(s => `${s} ${longDay(Pd.since[s])}`).join(", ")})`);
+}
 function podcasts(P, range) {
   const Pd = doc("analytics-podcasts", "episodes");
   if (!Pd) return null;
   const daily = Pd.daily.filter(r => r[0] >= range[0] && r[0] <= range[1]);
-  const weekly = daily.length > 45;
-  const buckets = new Map();
-  for (const r of daily) {
-    const d = asDate(r[0]); if (weekly) d.setDate(d.getDate() - d.getDay());
-    const k = M.localDay(d); const b = buckets.get(k) || [0, 0, 0]; r.slice(1).forEach((v, i) => b[i] += v); buckets.set(k, b);
-  }
-  const keys = [...buckets.keys()].sort();
   let show = store("pod-show") || "all", sortBy = "date", limit = 20, q = "";
   const box = h("div"), search = h("input", { type: "search", placeholder: "Search episodes", "aria-label": "Search episodes", oninput: e => { q = e.target.value.toLowerCase(); limit = 20; paint(); } });
   function paint() {
@@ -410,16 +413,18 @@ function podcasts(P, range) {
   }
   paint();
   const life = Object.values(Pd.totals).reduce((a, b) => a + (b || 0), 0);
-  const was = prevRows(Pd.daily, range);  // the days whose downloads were read (the running totals skip some)
+  // the period before, per show, when its days reach back over all of it (from the show's first day on Buzzsprout)
+  const was = SHOWS.map((_, i) => prevSum(Pd.daily, range, i + 1)), wasAll = was.every(v => v != null) ? was.reduce((a, b) => a + b, 0) : null;
+  const since = SHOWS.filter(([s]) => Pd.since?.[s]).map(([s]) => `${s} since ${longDay(Pd.since[s])}`);
   return [
-    card("s12", null, h("div", { class: "figures" }, SHOWS.map(([s], i) => figure(sum(daily, i + 1), `${s}, this period`, fmt, was && sum(was, i + 1))),
-      figure(sum(daily, 1) + sum(daily, 2) + sum(daily, 3), "All shows, this period", fmt, was && sum(was, 1) + sum(was, 2) + sum(was, 3)))),
-    card("s12", weekly ? "Downloads by week" : "Downloads by day",
-      columns(keys.map(k => buckets.get(k).map((v, i) => [v, SHOWS[i][1]])), keys.map(k => asDate(k).toLocaleDateString("en-US", { month: "short", day: "numeric" })), "Podcast downloads", short, { every: Math.ceil(keys.length / 10) }),
-      legend(SHOWS)),
-    card("s5", "All-time downloads", h("div", { class: "ring-wrap" }, ring(SHOWS.map(([s, c]) => [Pd.totals[s] || 0, c]), short(life)),
-      h("div", { class: "legend" }, SHOWS.map(([s, c]) => h("button", { type: "button", tabindex: -1 }, h("span", { class: "sw", style: `--sw: ${c}` }), s, h("b", {}, short(Pd.totals[s] || 0))))))),
-    card("s7", "Top episodes of all time", ranked([...Pd.episodes].sort((a, b) => b[3] - a[3]).slice(0, 8).map(e => [e[1], e[3], e[0]]), { sub: x => x, total: life })),
+    card("s12", null, h("div", { class: "figures" }, SHOWS.map(([s], i) => daily.some(r => r[i + 1] != null) ? figure(sum(daily, i + 1), `${s}, this period`, fmt, was[i]) : blank(`${s}, this period`)),
+      figure(sum(daily, 1) + sum(daily, 2) + sum(daily, 3), "All shows, this period", fmt, wasAll))),
+    card("s12", daily.length > 45 ? "Downloads by week" : "Downloads by day", bars(daily, SHOWS.map(([s, c], i) => [s, r => r[i + 1], c]), "Podcast downloads"),
+      countedFrom(Pd, range, SHOWS.map(([s]) => s))),
+    card("s5", Pd.since ? "Downloads on Buzzsprout" : "All-time downloads", h("div", { class: "ring-wrap" }, ring(SHOWS.map(([s, c]) => [Pd.totals[s] || 0, c]), short(life)),
+      h("div", { class: "legend" }, SHOWS.map(([s, c]) => h("button", { type: "button", tabindex: -1 }, h("span", { class: "sw", style: `--sw: ${c}` }), s, h("b", {}, short(Pd.totals[s] || 0)))))),
+      since.length ? h("div", { class: "lbl", style: "margin-top: 14px" }, since.join(", ")) : null),
+    card("s7", Pd.since ? "Top episodes on Buzzsprout" : "Top episodes of all time", ranked([...Pd.episodes].sort((a, b) => b[3] - a[3]).slice(0, 8).map(e => [e[1], e[3], e[0]]), { sub: x => x, total: life })),
     card("s12", "Episodes", box),
   ];
 }
@@ -994,7 +999,8 @@ function liturgy(P, range) {
   const E = doc("analytics-email", "sends"), sends = sendsIn(E, range, "Daily Liturgy"), was = prevSends(E, range, "Daily Liturgy");
   const mail = sendStats(sends), wasMail = was ? sendStats(was) : {};
   const subs = inRange(E?.liturgyDaily || [], range);
-  const Pd = doc("analytics-podcasts", "episodes"), pod = inRange(Pd?.daily || [], range), wasPod = prevRows(Pd?.daily || [], range);
+  // the podcast's days from its first day on Buzzsprout, and the period before when they reach back over all of it
+  const Pd = doc("analytics-podcasts", "episodes"), pod = inRange((Pd?.daily || []).filter(r => r[3] != null), range), wasPod = prevSum(Pd?.daily || [], range, 3);
   const eps = (Pd?.episodes || []).filter(e => e[0] === "The Daily Liturgy");
   const lu = kit.liturgy || {}, la = kit.liturgy_audio || {};
   // the period before: the reader and home pages as built ([path, visitors, pageviews, time on page]), and the daily signups
@@ -1016,8 +1022,9 @@ function liturgy(P, range) {
       lineChart(subs.map(r => r[0]), subs.map(r => r[1]), fmt, { fit: true }) || none("Not enough days yet")),
     scard("s12", "Pages", table(["Page", "Visitors", "Pageviews", "Time on page", "Share"], p.pages.map(([name, path, v, pv, tp]) => [h("a", { href: "https://mereorthodoxy.com" + path, target: "_blank", rel: "noopener" }, h("span", { class: "t" }, name)), fmt(v), fmt(pv), tp ? minutes(tp) : "", pctOf(v, p.visitors)]),
       { widths: ["minmax(0, 1fr)", "88px", "96px", "110px", "64px"], phone: [0, 1, 4] })),
-    scard("s6", "Podcast", h("div", { class: "figures" }, figure(tot(pod, 3), "Downloads this period", fmt, wasPod && tot(wasPod, 3)), figure(Pd?.totals?.["The Daily Liturgy"], "All time"), figure(eps.length, "Episodes")),
-      bars(pod, [["Downloads", r => r[3], "var(--accent)"]], "The Daily Liturgy downloads by day")),
+    scard("s6", "Podcast", h("div", { class: "figures" }, pod.length ? figure(tot(pod, 3), "Downloads this period", fmt, wasPod) : blank("Downloads this period"),
+        figure(Pd?.totals?.["The Daily Liturgy"], Pd?.since?.["The Daily Liturgy"] ? `Since ${longDay(Pd.since["The Daily Liturgy"])}` : "All time"), figure(eps.length, "Episodes")),
+      bars(pod, [["Downloads", r => r[3], "var(--accent)"]], "The Daily Liturgy downloads by day"), countedFrom(Pd, range, ["The Daily Liturgy"])),
     ...whereFrom(p),
   ];
 }

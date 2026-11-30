@@ -48,6 +48,7 @@ const STYLE = `
 .yd-who { position: fixed; z-index: 60; width: 280px; padding: 14px 0 10px; background: var(--card); border: 1px solid var(--rule-strong); border-radius: 10px; box-shadow: 0 14px 40px rgba(0, 0, 0, .16); animation: drop .16s ease-out both }
 .yd-who h3 { margin: 0 16px 8px; font-size: 15px }
 .yd-who a { display: flex; align-items: center; gap: 10px; padding: 6px 16px; color: var(--ink) }
+.yd-who a > span:last-child { min-width: 0; overflow-wrap: anywhere }
 .yd-who a:hover, .yd-who a:focus-visible { background: color-mix(in srgb, var(--tint) 55%, transparent); color: var(--accent) }
 .yd-who .more { display: block; padding: 6px 16px 2px; font-size: 13px; color: var(--muted) }
 @media (max-width: 760px) {
@@ -176,8 +177,12 @@ function body(D, i) {
       ...d.free.other.map(([name, n]) => [name, fmt(n), true]),
       ["Migrated free subscribers", d.free.migrated == null ? "–" : fmt(d.free.migrated), false, W.migratedFree],
       ...d.free.migratedBy.map(([name, n]) => [name, fmt(n), true]),
-      ["Unsubscribes", fmt(d.unsubs ?? 0), false, W.unsubs],
-      ["Net free subscribers", signedEl(d.netFree)],
+      // People who chose to leave, apart from the re-engagement prune's list cleanup (Ian, Nov 30). Net free counts only
+      // the first; a day the pipeline couldn't split shows the two together.
+      d.unsubs == null && d.unsubsAll != null ? ["Unsubscribes and list cleanup", fmt(d.unsubsAll)]
+        : ["Unsubscribes", d.unsubs == null ? "–" : fmt(d.unsubs), false, W.unsubs],
+      ["Net free subscribers", d.netFree == null ? "–" : signedEl(d.netFree)],
+      d.cleanup == null ? null : ["List cleanup", fmt(d.cleanup), false, W.cleanup],
     ]));
 
   const seqTotal = d.paid.sequences.reduce((a, s) => a + s[1], 0);
