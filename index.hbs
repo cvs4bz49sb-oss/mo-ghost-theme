@@ -21,7 +21,7 @@
                 <h2 class="ae-ht">{{title}}</h2>
                 <span class="ae-hby">By <span class="byline-inline byline-inline--contributors" data-byline>{{#foreach tags}}<span class="byline-author byline-author--candidate" data-tag-slug="{{slug}}">{{name}}</span>{{/foreach}}</span><span class="byline-inline byline-inline--fallback">{{#primary_author}}{{name}}{{/primary_author}}</span></span>
                 <span class="ae-hx">{{#if custom_excerpt}}{{custom_excerpt}}{{else}}{{excerpt words="28"}}{{/if}}</span>
-                <span class="ae-read">Read the essay <span aria-hidden="true">&rarr;</span></span>
+                <span class="ae-read">Read the essay<span aria-hidden="true">&nbsp;&rarr;</span></span>
             </a>
             {{/foreach}}
         </div>
@@ -31,7 +31,7 @@
     <section class="ae-digest" aria-labelledby="ae-digest-t">
         <p class="ae-label">The Weekly Digest</p>
         <h2 class="ae-sec" id="ae-digest-t">Premier thought every Thursday.</h2>
-        <p class="ae-dek">One email with all of our recent essays and podcasts.</p>
+        <p class="ae-dek">All of our recent essays and podcasts, delivered to you. Free.</p>
         <div class="ae-form" data-inline-signup data-newsletter="weekly-digest" data-source="home-app">
             <div class="ae-form-row">
                 <label><span class="ae-sr">First Name</span><input class="ae-field" type="text" autocomplete="given-name" placeholder="First" data-signup-first required></label>

@@ -1,0 +1,322 @@
+/*
+ * Phone and tablet chrome from the app mockup (website/previews/pwa-install-mockup.html):
+ * appHead() the header bar, menu() the site menu, strip() the Home Screen strip
+ * and sheet() the install sheet.
+ *
+ * Header and menu rules sit inside max-width: 840px (the tab bar's breakpoint),
+ * so desktop never sees them. The strip and sheet rules are keyed to
+ * html.show-app-install instead of a width: app-shell.js sets that class only on
+ * phones and tablets, and only then can the strip or the sheet appear.
+ *
+ * Markup: the header and #mobile-nav in default.hbs, partials/app-menu.hbs
+ * (inside #mobile-nav) and partials/app-install.hbs. Every rule outweighs the
+ * screen.css rule it changes, so the file works wherever it is linked.
+ */
+
+/* ---------- header: logo left, menu button right, on the page colour ---------- */
+@media (max-width: 840px) {
+  html .site-header {
+    background-color: var(--color-page);
+    border-bottom: 1px solid var(--color-rule);
+    box-shadow: none;
+  }
+  html .site-header::before { display: none; }
+  .site-header > .header-inner {
+    min-height: 59px;
+    padding: 6px 8px 6px 16px;
+    gap: 4px;
+  }
+  .site-header .brand-logo {
+    height: 42px;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+  }
+  /* The menu button draws the mockup's 24px menu and close icons (1.6px
+     strokes) in place of its three bars, centred in a 44px button. */
+  .site-header .nav-toggle {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    align-self: center;
+    color: var(--color-dark);
+  }
+  .site-header .nav-toggle .nav-toggle-bar { display: none; }
+  .site-header .nav-toggle::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E") center / 24px 24px no-repeat;
+  }
+  .site-header .nav-toggle[aria-expanded="true"]::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E");
+  }
+  .site-header .nav-toggle:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+}
+@media (min-width: 600px) and (max-width: 840px) {
+  .site-header > .header-inner { padding-left: 28px; padding-right: 20px; }
+}
+
+/* ---------- menu: fills the space between the header and the tab bar ---------- */
+@media (max-width: 840px) {
+  html .mobile-nav {
+    top: var(--mo-mast, 60px);
+    bottom: var(--app-tabbar-h, 0px);
+  }
+  .mobile-nav .mobile-nav-backdrop,
+  .mobile-nav .mobile-nav-head,
+  .mobile-nav .mobile-nav-links,
+  .mobile-nav .mobile-nav-actions { display: none; }
+  .mobile-nav .mobile-nav-panel {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: auto;
+    max-width: none;
+    height: auto;
+    padding: 0 20px 30px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-page);
+    box-shadow: none;
+    transform: none;
+    transition: none;
+  }
+  /* The header stays put while the menu is open, and so does the tab bar. */
+  html:has(.mobile-nav:not([hidden])) .site-header { transform: none; }
+  html:not(.no-app-tabbar):has(.mobile-nav:not([hidden])):not(:has(body.faith-toc-open)) .app-tabbar { display: grid; }
+
+  .app-menu { color: var(--color-dark); font: 400 17px/1.55 var(--font-body); }
+  .app-mg { border-bottom: 1px solid var(--color-rule); }
+  .app-mg-btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 54px;
+    font: 600 18px/1.2 var(--font-body);
+    color: var(--color-dark);
+    list-style: none;
+    cursor: pointer;
+  }
+  .app-mg-btn::-webkit-details-marker { display: none; }
+  .app-mg-btn::after {
+    content: "+";
+    width: 20px;
+    font: 400 22px/1 var(--font-body);
+    text-align: center;
+    color: var(--color-muted);
+  }
+  .app-mg[open] > .app-mg-btn::after { content: "\2212"; }
+  .app-mg-btn:focus-visible,
+  .app-mi:focus-visible,
+  .app-menu-link:focus-visible,
+  .app-menu-btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  .app-mg-list { padding: 0 0 14px; }
+  .app-menu .app-mg-sub {
+    margin: 12px 0 2px;
+    font: 600 12px/1.35 var(--font-body);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .app-menu .app-mi {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 44px;
+    padding: 9px 0;
+    color: var(--color-dark);
+    text-decoration: none;
+  }
+  .app-mi-t { display: block; font-size: 16px; line-height: 1.55; }
+  .app-mi-d { display: block; font-size: 14px; line-height: 1.55; color: var(--color-muted); }
+
+  .app-menu-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 18px;
+  }
+  .app-menu .app-menu-link {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 2px;
+    border: 0;
+    background: none;
+    font: 400 15px/1.55 var(--font-body);
+    color: var(--color-dark);
+    text-decoration: underline;
+    text-decoration-color: var(--color-rule);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  .app-menu .app-menu-link:hover { text-decoration-color: var(--color-primary); }
+  .app-menu-link svg { width: 18px; height: 18px; margin-right: 8px; }
+  .app-menu .app-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--color-dark);
+    border-radius: 3px;
+    background: transparent;
+    font: 400 15px/1.2 var(--font-body);
+    color: var(--color-dark);
+    text-decoration: none;
+  }
+  .app-menu .app-menu-btn.btn-solid {
+    background: var(--color-secondary);
+    border-color: var(--color-secondary);
+    color: #fff;
+  }
+}
+@media (min-width: 600px) and (max-width: 840px) {
+  .mobile-nav .mobile-nav-panel { padding-left: 40px; padding-right: 40px; }
+}
+
+/* ---------- Home Screen strip ---------- */
+html.show-app-install .app-install[data-app-install] {
+  gap: 6px;
+  padding: 12px 20px 6px;
+}
+html.show-app-install .app-install-line { font-size: 16px; line-height: 1.4; }
+html.show-app-install .app-install-actions { gap: 18px; }
+html.show-app-install .app-install .app-install-open {
+  min-height: 44px;
+  padding: 0 18px;
+  font: 400 15px/1.2 var(--font-body);
+}
+html.show-app-install .app-install-later,
+html.show-app-install .app-install-close { font: 400 15px/1.55 var(--font-body); }
+@media (min-width: 641px) {
+  html.show-app-install .app-install[data-app-install] { padding: 8px 40px; }
+}
+
+/* ---------- install sheet: rises from the tab bar under the header ---------- */
+html.show-app-install .app-install-sheet {
+  max-width: none;
+  max-height: calc(100dvh - var(--mo-mast, 60px) - var(--app-tabbar-h, 0px) - 12px);
+  margin: auto auto var(--app-tabbar-h, 0px);
+  padding: 16px 20px 22px;
+  overscroll-behavior: contain;
+}
+html.show-app-install .app-install-sheet::backdrop {
+  top: var(--mo-mast, 60px);
+  bottom: var(--app-tabbar-h, 0px);
+}
+@media (min-width: 600px) {
+  html.show-app-install .app-install-sheet {
+    width: 560px;
+    border: 1px solid var(--color-rule);
+    border-bottom: 0;
+  }
+}
+html.show-app-install .app-install-title { margin: 0; font: 600 20px/1.25 var(--font-body); letter-spacing: 0; }
+html.show-app-install .app-install-sub { line-height: 1.55; }
+/* Keeps the 44px tap target while the word sits where the mockup's 32px link puts it. */
+html.show-app-install .app-install-close { min-width: 42.2px; margin-top: -6px; text-align: left; }
+html.show-app-install .app-install-steps li {
+  gap: 0 10px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+html.show-app-install .app-install-steps li::before {
+  font: 600 17px/1.45 var(--font-body);
+  color: var(--color-secondary);
+}
+html.show-app-install .app-install-t { margin: 0; }
+html.show-app-install .app-install-ill { margin-top: 8px; line-height: 1.55; }
+
+/* The small drawings of each browser control */
+.aim {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 12px;
+  background: var(--color-white);
+  border: 1px solid var(--color-card-border);
+  border-radius: 3px;
+  color: var(--color-dark);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.aim svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.aim svg.aim-fill { fill: currentColor; stroke: none; }
+.aim-ring {
+  display: inline-flex;
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.aim-wide { min-width: 236px; }
+.aim-list {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  min-width: 236px;
+}
+.aim-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--color-card-border);
+}
+.aim-row:first-child { border-top: 0; }
+.aim-row.aim-ring { display: flex; outline-offset: -2px; }
+.aim-dim { color: var(--color-muted); }
+.aim-strong { font-weight: 600; }
+.aim-url { flex: 1; min-width: 120px; font-size: 13px; }
+.aim-switch {
+  position: relative;
+  width: 30px;
+  height: 18px;
+  border-radius: 3px;
+  background: var(--color-secondary);
+}
+.aim-switch::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--color-white);
+}
+.aim-home { gap: 14px; padding: 10px 14px; align-items: flex-start; }
+.aim-ghost { width: 36px; height: 36px; border: 1px solid var(--color-card-border); border-radius: 9px; }
+.aim-app { flex-direction: column; align-items: center; gap: 3px; outline-offset: 3px; font-size: 10px; line-height: 1.55; }
+.aim-app img { display: block; width: 36px; height: 36px; border-radius: 9px; object-fit: cover; }
+
+html.show-app-install .app-install-native-wrap { padding: 14px 0 12px; border-top: 1px solid var(--color-rule); }
+html.show-app-install .app-install-native-wrap:has(> [hidden]) { display: none; }
+html.show-app-install .app-install-native { width: 100%; min-height: 44px; margin: 0; font-weight: 400; }
+html.show-app-install .app-install-fallback-box { padding: 12px 0; border-top: 1px solid var(--color-rule); }
+html.show-app-install .app-install-fallback-box .app-install-fallback-label { padding: 0; border: 0; line-height: 1.35; }
+html.show-app-install .app-install-fallback-box .app-install-fallback { margin-top: 6px; padding: 0; font-size: 17px; line-height: 1.45; }
+html.show-app-install .app-install-note { line-height: 1.55; }
+html.show-app-install .app-install-end p { font-size: 16px; line-height: 1.45; }
+html.show-app-install .app-install-icon { line-height: 1.55; color: var(--color-dark); }
+html.show-app-install .app-install-icon img { border: 0; border-radius: 14px; object-fit: cover; }

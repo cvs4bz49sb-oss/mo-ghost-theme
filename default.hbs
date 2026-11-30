@@ -105,6 +105,8 @@
     <link rel="stylesheet" href="{{asset "css/faith-site-theme.css"}}&amp;frv=0f20fdb4cbab780f">
     {{!-- Mobile page treatments shared by every tab (dark photo header). Each page links its own app-<page>.css. --}}
     <link rel="stylesheet" href="{{asset "css/app-pages.css"}}">
+    {{!-- Mobile header, menu, Home Screen strip and install sheet from the approved mockup (840px and below). --}}
+    <link rel="stylesheet" href="{{asset "css/app-chrome.css"}}">
     <meta name="theme-color" content="#1d1b18">
     {{!-- Home Screen install: manifest for Android and desktop, Apple tags for iOS. --}}
     <link rel="manifest" href="{{asset "manifest.json"}}">
@@ -414,6 +416,8 @@
                     <a href="{{this.url}}" data-nav-label="{{label}}">{{label}}</a>
                 {{/foreach}}
             </nav>
+            {{!-- The mockup's grouped menu on phones (.app-only); inside the panel so header-behaviors.js wires its links and sign-in buttons. --}}
+            {{> "app-menu"}}
             <div class="mobile-nav-actions">
                 <a class="mobile-nav-search" href="/search/">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

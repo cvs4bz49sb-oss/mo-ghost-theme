@@ -102,7 +102,6 @@
   .ae-read {
     display: inline-flex;
     align-items: center;
-    gap: 0.25em;
     min-height: 44px;
     margin-top: 8px;
     padding-top: 4px;
@@ -167,10 +166,11 @@
     width: 100%;
     min-height: 44px;
     margin-top: 4px;
-    font-weight: 400;
+    padding: 0 18px;
+    font: 400 15px/1.2 var(--font-body);
   }
   .ae .ae-fine {
-    margin: 8px 0 0;
+    margin: 0;
     text-align: center;
     font-size: 14px;
     color: var(--color-muted);
@@ -222,8 +222,9 @@
   .ae-plate--read { width: 76px; aspect-ratio: 4 / 5; padding: 4px; }
   .ae-plate--entry { width: 96px; aspect-ratio: 4 / 5; padding: 6px; }
 
+  /* Inline, as in the mockup: the kicker sits on the row's first 17px line. */
   .ae .ae-k {
-    display: block;
+    display: inline;
     font: 600 12px/1.35 var(--font-body);
     letter-spacing: 0.22em;
     text-transform: uppercase;

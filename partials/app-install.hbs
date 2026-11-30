@@ -1,7 +1,11 @@
 {{!-- Add to Home Screen: a strip under the header on phones and tablets, and a
      sheet with the steps for the reader's browser. The strip shows only under
      html.show-app-install, which assets/js/boot/app-shell.js sets before this
-     is parsed, so it never appears late and pushes the page down. --}}
+     is parsed, so it never appears late and pushes the page down.
+     Layout and the small drawings under each step follow strip() and sheet()
+     in the app mockup (website/previews/pwa-install-mockup.html); styles in
+     assets/css/app-chrome.css. The drawings are aria-hidden: the step text
+     says everything they show. --}}
 <aside class="app-install" data-app-install aria-label="Add to Home Screen">
     <p class="app-install-line"><span class="app-install-orn" aria-hidden="true">&#10087;</span> Keep Mere Orthodoxy on your Home Screen</p>
     <div class="app-install-actions">
@@ -13,7 +17,7 @@
 <dialog class="app-install-sheet" data-app-install-sheet aria-labelledby="app-install-title">
     <div class="app-install-head">
         <div>
-            <p class="app-install-title" id="app-install-title">Add Mere Orthodoxy to your Home Screen</p>
+            <h2 class="app-install-title" id="app-install-title">Add Mere Orthodoxy to your Home Screen</h2>
             <p class="app-install-sub" data-app-install-sub></p>
         </div>
         <button type="button" class="app-install-close" data-app-install-close>Close</button>
@@ -26,57 +30,76 @@
     </ul>
 
     <ol class="app-install-steps" data-device="ios-safari" data-sub="Steps for Safari on iPhone." hidden>
-        <li><span>Tap the <strong>Share</strong> button (square with an arrow). If you don&rsquo;t see it, tap <strong>&middot;&middot;&middot;</strong> first.</span>
-            <span class="app-install-ctl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 9.5h-2v11h11v-11h-2"/><path d="M12 3.5v11"/><path d="M8.7 6.8 12 3.5l3.3 3.3"/></svg></span></li>
-        <li><span>Scroll down and tap <strong>Add to Home Screen</strong>.</span>
-            <span class="app-install-ctl app-install-ctl--row" aria-hidden="true">Add to Home Screen <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg></span></li>
-        <li><span>Leave <strong>Open as Web App</strong> on, then tap <strong>Add</strong>.</span></li>
+        <li><div><p class="app-install-t">Tap the <strong>Share</strong> button (square with an arrow) in the bottom toolbar. If you don&rsquo;t see it, tap <strong>&middot;&middot;&middot;</strong> first.</p>
+            <div class="app-install-ill" aria-hidden="true"><span class="aim"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M14.5 5 7.5 12l7 7"/></svg><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M9.5 5l7 7-7 7"/></svg><span class="aim-ring"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M8.5 9.5h-2v11h11v-11h-2"/><path d="M12 3.5v11"/><path d="M8.7 6.8 12 3.5l3.3 3.3"/></svg></span><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M3.5 5.5c3-1.2 5.9-1 8.5 1 2.6-2 5.5-2.2 8.5-1v13c-3-1.2-5.9-1-8.5 1-2.6-2-5.5-2.2-8.5-1z"/><path d="M12 6.5v13"/></svg><svg viewBox="0 0 24 24" stroke-width="1.6"><rect x="7.5" y="3.5" width="13" height="13" rx="2.5"/><path d="M16.5 20.5h-10a3 3 0 0 1-3-3v-10"/></svg></span></div></div></li>
+        <li><div><p class="app-install-t">Scroll down and tap <strong>Add to Home Screen</strong>.</p>
+            <div class="app-install-ill" aria-hidden="true"><span class="aim aim-list"><span class="aim-row aim-dim"><span>Add Bookmark</span><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M3.5 5.5c3-1.2 5.9-1 8.5 1 2.6-2 5.5-2.2 8.5-1v13c-3-1.2-5.9-1-8.5 1-2.6-2-5.5-2.2-8.5-1z"/><path d="M12 6.5v13"/></svg></span><span class="aim-row aim-ring aim-strong"><span>Add to Home Screen</span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg></span></span></div></div></li>
+        <li><div><p class="app-install-t">Leave <strong>Open as Web App</strong> on, then tap <strong>Add</strong>.</p>
+            <div class="app-install-ill" aria-hidden="true"><span class="aim aim-list"><span class="aim-row"><span class="aim-dim">Cancel</span><span class="aim-strong">Add to Home Screen</span><span class="aim-ring aim-strong">Add</span></span><span class="aim-row"><span>Open as Web App</span><span class="aim-switch"></span></span></span></div></div></li>
+        <li><div><p class="app-install-t">Open Mere Orthodoxy from your Home Screen.</p>
+            <div class="app-install-ill" aria-hidden="true"><span class="aim aim-home"><span class="aim-ghost"></span><span class="aim-ghost"></span><span class="aim-ring aim-app"><img src="{{asset "images/app/icon-180.png"}}" alt="" width="36" height="36" loading="lazy"><span>Mere O</span></span><span class="aim-ghost"></span></span></div></div></li>
     </ol>
 
     <div class="app-install-steps-wrap" data-device="ios-chrome" data-sub="Steps for Chrome on iPhone." hidden>
         <ol class="app-install-steps">
-            <li><span>Tap the <strong>Share</strong> button in the address bar.</span>
-                <span class="app-install-ctl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 9.5h-2v11h11v-11h-2"/><path d="M12 3.5v11"/><path d="M8.7 6.8 12 3.5l3.3 3.3"/></svg></span></li>
-            <li><span>Tap <strong>Add to Home Screen</strong>.</span></li>
-            <li><span>Tap <strong>Add</strong>.</span></li>
+            <li><div><p class="app-install-t">Tap the <strong>Share</strong> button in the address bar.</p>
+                <div class="app-install-ill" aria-hidden="true"><span class="aim aim-wide"><span class="aim-url">mereorthodoxy.com</span><span class="aim-ring"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M8.5 9.5h-2v11h11v-11h-2"/><path d="M12 3.5v11"/><path d="M8.7 6.8 12 3.5l3.3 3.3"/></svg></span></span></div></div></li>
+            <li><div><p class="app-install-t">Tap <strong>Add to Home Screen</strong>.</p>
+                <div class="app-install-ill" aria-hidden="true"><span class="aim aim-list"><span class="aim-row aim-dim"><span>Add to Reading List</span><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M3.5 5.5c3-1.2 5.9-1 8.5 1 2.6-2 5.5-2.2 8.5-1v13c-3-1.2-5.9-1-8.5 1-2.6-2-5.5-2.2-8.5-1z"/><path d="M12 6.5v13"/></svg></span><span class="aim-row aim-ring aim-strong"><span>Add to Home Screen</span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg></span></span></div></div></li>
+            <li><div><p class="app-install-t">Tap <strong>Add</strong>.</p>
+                <div class="app-install-ill" aria-hidden="true"><span class="aim aim-list"><span class="aim-row"><span class="aim-dim">Cancel</span><span class="aim-strong">Add to Home Screen</span><span class="aim-ring aim-strong">Add</span></span></span></div></div></li>
+            <li><div><p class="app-install-t">Open it from your Home Screen.</p>
+                <div class="app-install-ill" aria-hidden="true"><span class="aim aim-home"><span class="aim-ghost"></span><span class="aim-ghost"></span><span class="aim-ring aim-app"><img src="{{asset "images/app/icon-180.png"}}" alt="" width="36" height="36" loading="lazy"><span>Mere O</span></span><span class="aim-ghost"></span></span></div></div></li>
         </ol>
         <p class="app-install-note">Safari is the most reliable browser for this on iPhone.</p>
     </div>
 
     <div class="app-install-steps-wrap" data-device="ios-brave" data-sub="Brave on iPhone can&rsquo;t add sites to the Home Screen. Safari can." hidden>
         <ol class="app-install-steps">
-            <li><span>Open <strong>mereorthodoxy.com</strong> in <strong>Safari</strong>.</span></li>
-            <li><span>Tap the <strong>Share</strong> button (square with an arrow). If you don&rsquo;t see it, tap <strong>&middot;&middot;&middot;</strong> first.</span>
-                <span class="app-install-ctl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 9.5h-2v11h11v-11h-2"/><path d="M12 3.5v11"/><path d="M8.7 6.8 12 3.5l3.3 3.3"/></svg></span></li>
-            <li><span>Tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</span></li>
+            <li><div><p class="app-install-t">Open <strong>mereorthodoxy.com</strong> in <strong>Safari</strong>.</p></div></li>
+            <li><div><p class="app-install-t">Tap the <strong>Share</strong> button (square with an arrow). If you don&rsquo;t see it, tap <strong>&middot;&middot;&middot;</strong> first.</p>
+                <div class="app-install-ill" aria-hidden="true"><span class="aim"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M14.5 5 7.5 12l7 7"/></svg><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M9.5 5l7 7-7 7"/></svg><span class="aim-ring"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M8.5 9.5h-2v11h11v-11h-2"/><path d="M12 3.5v11"/><path d="M8.7 6.8 12 3.5l3.3 3.3"/></svg></span><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M3.5 5.5c3-1.2 5.9-1 8.5 1 2.6-2 5.5-2.2 8.5-1v13c-3-1.2-5.9-1-8.5 1-2.6-2-5.5-2.2-8.5-1z"/><path d="M12 6.5v13"/></svg><svg viewBox="0 0 24 24" stroke-width="1.6"><rect x="7.5" y="3.5" width="13" height="13" rx="2.5"/><path d="M16.5 20.5h-10a3 3 0 0 1-3-3v-10"/></svg></span></div></div></li>
+            <li><div><p class="app-install-t">Tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</p>
+                <div class="app-install-ill" aria-hidden="true"><span class="aim aim-list"><span class="aim-row aim-dim"><span>Add Bookmark</span><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M3.5 5.5c3-1.2 5.9-1 8.5 1 2.6-2 5.5-2.2 8.5-1v13c-3-1.2-5.9-1-8.5 1-2.6-2-5.5-2.2-8.5-1z"/><path d="M12 6.5v13"/></svg></span><span class="aim-row aim-ring aim-strong"><span>Add to Home Screen</span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg></span></span></div></div></li>
         </ol>
     </div>
 
     <ol class="app-install-steps" data-device="ipad-safari" data-sub="Steps for Safari on iPad." hidden>
-        <li><span>Tap the <strong>Share</strong> button at the top right of the toolbar.</span>
-            <span class="app-install-ctl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 9.5h-2v11h11v-11h-2"/><path d="M12 3.5v11"/><path d="M8.7 6.8 12 3.5l3.3 3.3"/></svg></span></li>
-        <li><span>Tap <strong>Add to Home Screen</strong>.</span></li>
-        <li><span>Tap <strong>Add</strong>.</span></li>
+        <li><div><p class="app-install-t">Tap the <strong>Share</strong> button at the top right of the toolbar.</p>
+            <div class="app-install-ill" aria-hidden="true"><span class="aim"><span class="aim-url">mereorthodoxy.com</span><span class="aim-ring"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M8.5 9.5h-2v11h11v-11h-2"/><path d="M12 3.5v11"/><path d="M8.7 6.8 12 3.5l3.3 3.3"/></svg></span><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg><svg viewBox="0 0 24 24" stroke-width="1.6"><rect x="7.5" y="3.5" width="13" height="13" rx="2.5"/><path d="M16.5 20.5h-10a3 3 0 0 1-3-3v-10"/></svg></span></div></div></li>
+        <li><div><p class="app-install-t">Tap <strong>Add to Home Screen</strong>.</p>
+            <div class="app-install-ill" aria-hidden="true"><span class="aim aim-list"><span class="aim-row aim-dim"><span>Add Bookmark</span><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M3.5 5.5c3-1.2 5.9-1 8.5 1 2.6-2 5.5-2.2 8.5-1v13c-3-1.2-5.9-1-8.5 1-2.6-2-5.5-2.2-8.5-1z"/><path d="M12 6.5v13"/></svg></span><span class="aim-row aim-ring aim-strong"><span>Add to Home Screen</span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg></span></span></div></div></li>
+        <li><div><p class="app-install-t">Tap <strong>Add</strong>.</p>
+            <div class="app-install-ill" aria-hidden="true"><span class="aim aim-list"><span class="aim-row"><span class="aim-dim">Cancel</span><span class="aim-strong">Add to Home Screen</span><span class="aim-ring aim-strong">Add</span></span></span></div></div></li>
     </ol>
 
     <div class="app-install-steps-wrap" data-device="android-chrome" data-sub="For Chrome on Android." hidden>
-        <button type="button" class="btn btn-solid app-install-native" data-app-install-native data-hm-goal="app-install-native" hidden>Install</button>
-        <p class="app-install-fallback-label">If there is no Install button</p>
-        <p class="app-install-fallback">Tap the three-dot menu, then <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+        <div class="app-install-native-wrap"><button type="button" class="btn btn-solid app-install-native" data-app-install-native data-hm-goal="app-install-native" hidden>Install</button></div>
+        <div class="app-install-fallback-box">
+            <p class="app-install-fallback-label">If there is no Install button</p>
+            <p class="app-install-fallback">Tap the three-dot menu, then <strong>Install app</strong> or <strong>Add to Home screen</strong>.</p>
+            <div class="app-install-ill" aria-hidden="true"><span class="aim aim-list"><span class="aim-row aim-dim"><span>&nbsp;</span><span class="aim-ring"><svg viewBox="0 0 24 24" class="aim-fill"><circle cx="12" cy="6" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18" r="1.7"/></svg></span></span><span class="aim-row aim-dim"><span>New tab</span></span><span class="aim-row aim-ring aim-strong"><span>Install app</span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg></span></span></div>
+        </div>
     </div>
 
     <div class="app-install-steps-wrap" data-device="android-brave" data-sub="For Brave on Android." hidden>
-        <button type="button" class="btn btn-solid app-install-native" data-app-install-native data-hm-goal="app-install-native" hidden>Install</button>
-        <p class="app-install-fallback-label">If there is no Install button</p>
-        <p class="app-install-fallback">Tap the three-dot menu, then <strong>Add to Home screen</strong> or <strong>Install app</strong>.</p>
+        <div class="app-install-native-wrap"><button type="button" class="btn btn-solid app-install-native" data-app-install-native data-hm-goal="app-install-native" hidden>Install</button></div>
+        <div class="app-install-fallback-box">
+            <p class="app-install-fallback-label">If there is no Install button</p>
+            <p class="app-install-fallback">Tap the three-dot menu, then <strong>Add to Home screen</strong> or <strong>Install app</strong>.</p>
+            <div class="app-install-ill" aria-hidden="true"><span class="aim aim-list"><span class="aim-row aim-dim"><span>&nbsp;</span><span class="aim-ring"><svg viewBox="0 0 24 24" class="aim-fill"><circle cx="12" cy="6" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18" r="1.7"/></svg></span></span><span class="aim-row aim-dim"><span>New tab</span></span><span class="aim-row aim-ring aim-strong"><span>Add to Home screen</span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg></span></span></div>
+        </div>
     </div>
 
     <ol class="app-install-steps" data-device="samsung" data-sub="Steps for Samsung Internet." hidden>
-        <li><span>Tap the <strong>menu</strong> (three lines) at the bottom.</span>
-            <span class="app-install-ctl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></li>
-        <li><span>Tap <strong>Add page to</strong>.</span></li>
-        <li><span>Tap <strong>Home screen</strong>.</span></li>
-        <li><span>Tap <strong>Add</strong>.</span></li>
+        <li><div><p class="app-install-t">Tap the <strong>menu</strong> (three lines) at the bottom.</p>
+            <div class="app-install-ill" aria-hidden="true"><span class="aim"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M14.5 5 7.5 12l7 7"/></svg><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M9.5 5l7 7-7 7"/></svg><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-6h-5v6H4z"/></svg><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="m12 3.8 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/></svg><svg viewBox="0 0 24 24" stroke-width="1.6"><rect x="7.5" y="3.5" width="13" height="13" rx="2.5"/><path d="M16.5 20.5h-10a3 3 0 0 1-3-3v-10"/></svg><span class="aim-ring"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></span></div></div></li>
+        <li><div><p class="app-install-t">Tap <strong>Add page to</strong>.</p>
+            <div class="app-install-ill" aria-hidden="true"><span class="aim aim-list"><span class="aim-row aim-dim"><span>Bookmarks</span><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="m12 3.8 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/></svg></span><span class="aim-row aim-ring aim-strong"><span>Add page to</span><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg></span></span></div></div></li>
+        <li><div><p class="app-install-t">Tap <strong>Home screen</strong>.</p>
+            <div class="app-install-ill" aria-hidden="true"><span class="aim aim-list"><span class="aim-row aim-dim"><span>Bookmarks</span></span><span class="aim-row aim-dim"><span>Quick access</span></span><span class="aim-row aim-ring aim-strong"><span>Home screen</span></span></span></div></div></li>
+        <li><div><p class="app-install-t">Tap <strong>Add</strong>.</p>
+            <div class="app-install-ill" aria-hidden="true"><span class="aim aim-list"><span class="aim-row aim-strong"><span>Add to Home screen</span></span><span class="aim-row"><span class="aim-dim">Cancel</span><span class="aim-ring aim-strong">Add</span></span></span></div></div></li>
     </ol>
 
     <div class="app-install-end">
