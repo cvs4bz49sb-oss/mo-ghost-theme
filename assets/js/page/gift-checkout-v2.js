@@ -216,7 +216,7 @@
 
     submit.disabled = true;
     submit.textContent = "Opening checkout…";
-    sendAd("start", adTag);
+    if (adTag && !adTag.started) { adTag.started = true; sendAd("start", adTag); }
 
     body.identity = await identity();
     if (!body.identity && signedInEmail) body.customerEmail = signedInEmail;
