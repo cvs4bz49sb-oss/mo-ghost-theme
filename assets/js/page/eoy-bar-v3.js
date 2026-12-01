@@ -34,12 +34,13 @@
   if (!isFinite(ends) || Date.now() >= ends) return;
 
   // Pages where the bar would compete with the page's own ask or with a
-  // checkout, plus the admin. A path covers itself and everything under it.
+  // checkout, plus the admin and the Daily Liturgy (Ian, Dec 1: the reader
+  // has its own bottom player). A path covers itself and everything under it.
   const SKIP = [
     "/year-end/", "/give/", "/donate/", "/membership/", "/offer/", "/kirk-offer/",
     "/student/", "/groups/", "/group-manage/", "/institutions/", "/institution-manage/",
     "/join/", "/manage/", "/migrate/", "/success/", "/welcome/", "/complete-membership/",
-    "/admin/", "/daily-liturgy/advent/",
+    "/admin/", "/daily-liturgy/",
   ];
   const path = `${String(window.location.pathname || "/").toLowerCase().replace(/\/+$/, "")}/`;
   if (SKIP.some((p) => path === p || path.indexOf(p) === 0)) return;
