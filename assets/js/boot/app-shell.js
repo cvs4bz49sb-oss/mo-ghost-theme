@@ -112,6 +112,46 @@
     });
   }
 
+  // Home Screen icon, Light or Dark, chosen in the sheet on iPhone and iPad
+  // (partials/app-install.hbs). iOS saves the apple-touch-icon the page
+  // offers when Add to Home Screen is tapped, so the link is swapped to the
+  // choice, here on every page and again when the reader picks.
+  const ICON_KEY = "mo-app-icon";
+  const ICON_DEVICES = ["ios-safari", "ios-chrome", "ipad-safari"];
+  function iconChoice() {
+    try { return window.localStorage.getItem(ICON_KEY) === "dark" ? "dark" : "light"; } catch (e) { return "light"; }
+  }
+  function applyIcon(choice) {
+    const link = document.querySelector('link[rel="apple-touch-icon"]');
+    if (!link) return;
+    const light = link.getAttribute("data-light") || link.getAttribute("href");
+    const href = choice === "dark" ? light.replace("icon-180.png", "icon-180-dark.png") : light;
+    if (link.getAttribute("href") !== href) {
+      // A new element, not only a new href, so Safari reads the icon again.
+      const fresh = link.cloneNode();
+      fresh.setAttribute("data-light", light);
+      fresh.setAttribute("href", href);
+      link.replaceWith(fresh);
+    }
+    document.querySelectorAll("[data-app-icon-img]").forEach((img) => { img.src = href; });
+  }
+  function setupIconPick(sheet) {
+    const pick = sheet.querySelector("[data-app-icon-pick]");
+    if (!pick || ICON_DEVICES.indexOf(device) < 0) return;
+    pick.hidden = false;
+    const current = iconChoice();
+    pick.querySelectorAll('input[name="app-icon"]').forEach((input) => {
+      input.checked = input.value === current;
+      input.addEventListener("change", () => {
+        if (!input.checked) return;
+        try { window.localStorage.setItem(ICON_KEY, input.value); } catch (e) { /* this page only */ }
+        applyIcon(input.value);
+        track("App Icon", {icon: input.value});
+      });
+    });
+  }
+  applyIcon(iconChoice());
+
   // The sheet opens from the strip and from the dashboard's Notifications
   // section, so it is set up for every known device, strip or not.
   function setupInstall() {
@@ -125,6 +165,7 @@
       if (match) steps = el;
     });
     sheet.querySelector("[data-app-install-sub]").textContent = steps.getAttribute("data-sub");
+    setupIconPick(sheet);
 
     document.querySelectorAll("[data-app-install-open]").forEach((open) => {
       open.addEventListener("click", () => {
@@ -272,6 +313,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    applyIcon(iconChoice());
     refreshPushWorker();
     setupTabs();
     setupInstall();
