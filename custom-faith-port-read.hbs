@@ -391,5 +391,7 @@
      only; the text is never changed. --}}
 <script src="{{asset "js/page/faith-port-read-verse.js"}}&amp;frv=06c0cca563ab04f9"></script>
 {{!-- Phones and tablets: the mockup's header, dock and sheets over the engine's own controls. --}}
+{{!-- Music while you read (Tools > Music, app-reader.js): the four licensed ambient tracks, versioned by Ghost. --}}
+<div hidden data-frm-music data-song1="{{asset "audio/dl-ambient-like-a-midnight-song.mp3"}}" data-song2="{{asset "audio/dl-ambient-on-a-knee.mp3"}}" data-song3="{{asset "audio/dl-ambient-beyond-dreams.mp3"}}" data-song4="{{asset "audio/dl-ambient-velvet-uniform.mp3"}}"></div>
 <script src="{{asset "js/app-reader.js"}}" defer></script>
 {{ghost_foot}}

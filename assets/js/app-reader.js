@@ -55,24 +55,137 @@
     mark: sv('<path d="M7 3.5h10v17l-5-4-5 4z"/>'),
     markF: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
     flag: sv('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
+    x: sv('<path d="M6 6l12 12M18 6 6 18"/>', 1.6),
+    tick: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 1.8),
+    music: sv('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'),
   };
 
   var work = "";
   try { work = new URLSearchParams(window.location.search).get("w") || ""; } catch (e) { work = ""; }
 
+  /* ── Music while you read ────────────────────────────────────────
+     Ian, 2026-11-30: a Music tile in Tools opens a player shaped like the
+     essays' audio player (.mo-player), with four songs and play/pause. The
+     songs are theme assets; custom-faith-port-read.hbs passes their
+     versioned addresses on [data-frm-music]. One <audio>, nothing loaded
+     until a song is played, looping, kept across page turns (the reader
+     never reloads to turn a page). Any other audio on the page pauses it. */
+  var music = (function () {
+    var src = document.querySelector("[data-frm-music]");
+    var songs = src ? [1, 2, 3, 4].map(function (n) { return src.getAttribute("data-song" + n); }).filter(Boolean) : [];
+    var api = { ok: songs.length === 4, open: function () {}, stop: function () {} };
+    if (!api.ok) return api;
+    var KEY = "fr_music_song";
+    var cur = 0;
+    try { cur = Math.min(3, Math.max(0, +(window.localStorage.getItem(KEY) || 0) || 0)); } catch (e) { cur = 0; }
+    var audio = null, bar = null;
+    var playIco = '<svg class="frm-music-ico frm-music-ico--play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg>';
+    var pauseIco = '<svg class="frm-music-ico frm-music-ico--pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="7" y="5.5" width="3.5" height="13" rx=".5"/><rect x="13.5" y="5.5" width="3.5" height="13" rx=".5"/></svg>';
+    var closeIco = '<svg class="frm-music-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+
+    function sync() {
+      var on = !!audio && !audio.paused;
+      bar.classList.toggle("is-playing", on);
+      var play = bar.querySelector(".frm-music-play");
+      play.setAttribute("aria-label", on ? "Pause" : "Play");
+      bar.querySelectorAll("[data-frm-song]").forEach(function (b) {
+        b.setAttribute("aria-checked", String(+b.getAttribute("data-frm-song") === cur));
+      });
+      if ("mediaSession" in navigator) navigator.mediaSession.playbackState = on ? "playing" : "paused";
+    }
+    function measure() {
+      document.documentElement.style.setProperty("--frm-music-h", bar.hidden ? "0px" : bar.offsetHeight + "px");
+    }
+    function play(n) {
+      if (n !== undefined && n !== cur) {
+        cur = n;
+        try { window.localStorage.setItem(KEY, String(n)); } catch (e) { /* storage blocked: the choice lasts this visit */ }
+        audio.src = songs[n];
+      }
+      if (!audio.getAttribute("src")) audio.src = songs[cur];
+      if ("mediaSession" in navigator && window.MediaMetadata) {
+        navigator.mediaSession.metadata = new window.MediaMetadata({ title: "Music while you read", artist: "Song " + (cur + 1), album: "The Faith Received" });
+      }
+      var p = audio.play();
+      if (p && p.catch) p.catch(function () { sync(); });
+    }
+    function build() {
+      audio = new Audio();
+      audio.preload = "none";
+      audio.loop = true;
+      audio.volume = 0.6;
+      ["play", "pause", "ended"].forEach(function (ev) { audio.addEventListener(ev, function () { if (bar) sync(); }); });
+      /* Something else on the page starts sounding (an audio note, a clip): the music stops for it. */
+      document.addEventListener("play", function (e) { if (e.target !== audio && audio && !audio.paused) audio.pause(); }, true);
+      if ("mediaSession" in navigator) {
+        try {
+          navigator.mediaSession.setActionHandler("play", function () { play(); });
+          navigator.mediaSession.setActionHandler("pause", function () { audio.pause(); });
+        } catch (e) { /* an older browser without these actions */ }
+      }
+      bar = document.createElement("div");
+      bar.className = "frm-music";
+      bar.setAttribute("role", "region");
+      bar.setAttribute("aria-label", "Music while you read");
+      bar.hidden = true;
+      bar.innerHTML =
+        '<button type="button" class="frm-music-handle" aria-expanded="true" aria-label="Tuck the player away"><span class="frm-music-grip"></span></button>' +
+        '<div class="frm-music-inner">' +
+          '<div class="frm-music-songs" role="radiogroup" aria-label="Song">' +
+            [0, 1, 2, 3].map(function (n) { return '<button type="button" role="radio" data-frm-song="' + n + '" aria-checked="false">Song ' + (n + 1) + "</button>"; }).join("") +
+          "</div>" +
+          '<button type="button" class="frm-music-close" aria-label="Close the music">' + closeIco + "</button>" +
+          '<button type="button" class="frm-music-play" aria-label="Play">' + playIco + pauseIco + "</button>" +
+        "</div>";
+      document.body.appendChild(bar);
+      bar.addEventListener("click", function (e) {
+        var s = e.target.closest("[data-frm-song]");
+        if (s) { play(+s.getAttribute("data-frm-song")); sync(); return; }
+        if (e.target.closest(".frm-music-play")) { if (audio.paused) play(); else audio.pause(); return; }
+        if (e.target.closest(".frm-music-close")) { api.stop(); return; }
+        var h = e.target.closest(".frm-music-handle");
+        if (h) {
+          var tucked = bar.classList.toggle("is-collapsed");
+          h.setAttribute("aria-expanded", String(!tucked));
+          h.setAttribute("aria-label", tucked ? "Open the player" : "Tuck the player away");
+          measure();
+        }
+      });
+    }
+    api.open = function () {
+      if (!bar) build();
+      bar.hidden = false;
+      bar.classList.remove("is-collapsed");
+      document.documentElement.classList.add("frm-music-on");
+      sync();
+      measure();
+      bar.querySelector('[data-frm-song="' + cur + '"]').focus({ preventScroll: true });
+    };
+    api.stop = function () {
+      if (!bar) return;
+      audio.pause();
+      bar.hidden = true;
+      document.documentElement.classList.remove("frm-music-on");
+      measure();
+    };
+    return api;
+  })();
+
   /* ── The header ───────────────────────────────────────────────── */
-  var home = byId("mhHome");
   var head = document.createElement("header");
   head.className = "frm-head";
   head.innerHTML =
     '<div class="frm-head-in">' +
       '<div class="frm-row">' +
-        '<button type="button" class="frm-btn" data-frm-open="contents">' + I.list + "Contents</button>" +
-        '<a class="frm-btn" href="' + esc(home ? home.getAttribute("href") : "/the-faith-received/all-works/?collection=all") + '">' + I.chevL + "Library</a>" +
+        /* The phone header's Library is the TFR home, the landing the Library tab opens (Ian, 2026-11-30).
+           The engine's own #mhHome, used on desktop, still goes to All Works. */
+        /* data-keep-href: faith-port-links.js otherwise rewrites the TFR home to All Works. */
+        '<a class="frm-btn" href="/the-faith-received/" data-keep-href>' + I.chevL + "Library</a>" +
       "</div>" +
       '<p class="frm-h1" role="heading" aria-level="1" data-frm-title></p>' +
       '<p class="frm-meta"><a data-frm-author href="#"></a><span data-frm-orig></span>' +
-        '<button type="button" class="frm-loc" data-frm-open="contents" data-frm-loc aria-label="Go to a place in this work"></button></p>' +
+        '<button type="button" class="frm-loc" data-frm-open="contents" data-frm-loc aria-label="Go to a place in this work"></button>' +
+        '<span class="frm-saved" data-frm-saved hidden title="Your place in this work is kept on this device">' + I.tick + '<span class="frm-sr">Your place is saved</span></span></p>' +
       '<div class="frm-row">' +
         '<button type="button" class="frm-ai" data-frm-ai hidden></button>' +
         '<div class="frm-pager" role="group" aria-label="Page">' +
@@ -86,6 +199,10 @@
         '<button type="button" data-frm-search>' + I.search + "Search</button>" +
         '<button type="button" data-frm-open="text" aria-pressed="false">' + I.aa + "Text</button>" +
         '<button type="button" data-frm-open="tools" aria-pressed="false">' + I.tools + "Tools</button>" +
+      "</div>" +
+      '<div class="frm-resume" data-frm-resume hidden role="status">' +
+        '<p><span data-frm-resume-t></span> <button type="button" class="frm-resume-go" data-frm-resume-go>Start at the beginning</button></p>' +
+        '<button type="button" class="frm-resume-x" data-frm-resume-x aria-label="Dismiss">' + I.x + "</button>" +
       "</div>" +
     "</div>";
   /* Inside the engine's own toolbar, whose other children app-reader.css
@@ -121,6 +238,8 @@
     q("[data-frm-page]").textContent = n && total ? n + " / " + total : n || total;
     q("[data-frm-prev]").disabled = n === "1";
     q("[data-frm-next]").disabled = !!n && n === total;
+    if (n !== shownPage) { shownPage = n; q("[data-frm-saved]").hidden = true; }
+    paintSaved();
   }
 
   /* THE PAGE IN VIEW. The engine's own count looks at a line measured from
@@ -152,7 +271,7 @@
      toolbar on any scroll down, and this one was asked for from the toolbar. */
   var keepUntil = 0;
   function bringUp(f) {
-    keepUntil = Date.now() + 1200;
+    keepUntil = Date.now() + 3000;
     showBar();
     scroll.scrollTop += f.getBoundingClientRect().top - headBottom() - 14;
   }
@@ -163,6 +282,68 @@
     var to = cur && textFolio(cur, step);
     if (to) bringUp(to); else press(byId(step > 0 ? "pNext" : "pPrev"));
   }
+
+  /* ── Your place ─────────────────────────────────────────────────
+     The engine records where the reader stopped on every page turn
+     (fr_lastread, reader-core.js) and, when the address names no page,
+     opens the work there (frResumePage). Neither was visible. So the page
+     chip carries a quiet "Saved" once the page in view is the one on
+     record, and a reader the engine brought back to their place is told
+     so, with a way back to the start. The place is kept on this device:
+     a work Bookmark (MOFaithBookmarks, mo-kit) stores the work and has
+     no field for a page. */
+  var workKey = (function () {
+    try {
+      var qs = new URLSearchParams(window.location.search);
+      var is = window.frIS || function (x) { return x; };
+      return is(qs.get("ws")) || is(qs.get("w")) || "";
+    } catch (e) { return ""; }
+  })();
+  function lastRead() {
+    try { return (JSON.parse(window.localStorage.getItem("fr_lastread") || "{}") || {})[workKey] || null; } catch (e) { return null; }
+  }
+  /* The engine records the page a moment after the turn settles, so the
+     check repeats a few times before it gives up on this position. */
+  var savedTimer = 0;
+  var shownPage = "";
+  function paintSaved(tries) {
+    clearTimeout(savedTimer);
+    tries = tries || 0;
+    savedTimer = setTimeout(function () {
+      var e = lastRead();
+      var on = !!(e && shownPage && String(e.page) === shownPage);
+      q("[data-frm-saved]").hidden = !on;
+      if (!on && tries < 5) paintSaved(tries + 1);
+    }, 700);
+  }
+
+  var arrival = window.__frmArrival;
+  var resumed = (function () {
+    if (!arrival || arrival.p || arrival.hash) return null;
+    var e = lastRead();
+    if (!e || e.top || e.page == null) return null;
+    var pg = String(e.page);
+    return !/^\d+$/.test(pg) || Number(pg) > 3 ? pg : null;
+  })();
+  var resumeBox = q("[data-frm-resume]");
+  var resumeAt = 0;
+  function hideResume() { if (!resumeBox.hidden) { resumeBox.hidden = true; } }
+  if (resumed) {
+    q("[data-frm-resume-t]").textContent = "Back where you stopped, p. " + resumed + ".";
+    resumeBox.hidden = false;
+    setTimeout(function () { resumeAt = scroll.scrollTop; }, 2500);
+    scroll.addEventListener("scroll", function () {
+      if (resumeAt && Math.abs(scroll.scrollTop - resumeAt) > 600) hideResume();
+    }, { passive: true });
+  }
+  q("[data-frm-resume-x]").addEventListener("click", hideResume);
+  q("[data-frm-resume-go]").addEventListener("click", function () {
+    hideResume();
+    touched = true;
+    var first = document.querySelector("#nav .nav-node a.nn-t");
+    if (first) press(first);
+    else scroll.scrollTop = 0;
+  });
 
   /* The original title and the printing's year: the citation record the
      reader's own Cite tool loads (read-tools.js), the same address, so the
@@ -285,6 +466,7 @@
       b("x-link", I.link, "Copy link") +
       b("x-keep", kept ? I.markF : I.mark, kept ? "Bookmarked" : "Bookmark", kept) +
       b("x-report", I.flag, "Report") +
+      (music.ok ? b("music", I.music, "Music") : "") +
       "</div>";
   }
 
@@ -351,6 +533,7 @@
     var tb = e.target.closest("[data-frm-tool]");
     if (!tb) return;
     var act = tb.getAttribute("data-frm-tool");
+    if (act === "music") { shut(); music.open(); return; }
     if (act === "lang") { press(tool("x-lang")); render(); panel.querySelector('[data-frm-tool="lang"]').focus(); return; }
     if (act === "x-theme" || act === "x-keep") {
       press(tool(act));
@@ -429,8 +612,10 @@
     if (Math.abs(d) > 2 && Math.abs(d) < 2000) { landed++; scroll.scrollTop += d; refresh(); }
   }
   new MutationObserver(reveal).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  if (window.ResizeObserver) new ResizeObserver(function () { reveal(); }).observe(head);
   reveal();
   [800, 2000, 4000, 7000].forEach(function (ms) { setTimeout(reveal, ms); });
 
   mq.addEventListener && mq.addEventListener("change", function () { if (!mq.matches) shut(); });
+  mq.addEventListener && mq.addEventListener("change", function () { if (!mq.matches) music.stop(); });
 })();
