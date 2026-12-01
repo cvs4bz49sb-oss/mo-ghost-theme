@@ -61,19 +61,20 @@
     stroke-linejoin: round;
   }
   .app-dash-season[open] svg { transform: rotate(90deg); }
-  /* .collect.dh-collect: every paragraph in it is 16px/1.6, the label too. */
+  /* The week's Collect, opened under the season line: room above and below,
+     a small label, the prayer at reading size, the source set apart (Ian, Nov 30). */
   .app-dash-collect {
-    margin-bottom: 4px;
-    padding: 4px 0 14px 14px;
+    margin: 14px 0 26px;
+    padding: 2px 0 2px 18px;
     border-left: 1px solid rgba(255, 255, 255, 0.3);
     color: rgba(255, 255, 255, 0.88);
   }
-  .app-dash-collect p { margin: 0; font-size: 16px; line-height: 1.6; }
-  .app-dash-collect .app-k { font-size: 16px; line-height: 1.6; }
+  .app-dash-collect p { margin: 0; font-size: 16px; line-height: 1.65; }
+  .app-dash-collect .app-k { margin-bottom: 8px; font-size: 12px; line-height: 1.35; }
   .app-dash-collect .app-dash-collect-src {
-    margin-top: 8px;
+    margin-top: 12px;
     font-size: 13px;
-    color: rgba(255, 255, 255, 0.82);
+    color: rgba(255, 255, 255, 0.7);
   }
 
   /* .jp.dh-tiles and .jp-opt */
