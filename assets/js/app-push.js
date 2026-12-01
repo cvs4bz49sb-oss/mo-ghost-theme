@@ -46,7 +46,7 @@
   let subscription = null;
 
   function readPrefs() {
-    const defaults = {essays: true, liturgy: true, liturgy_time: "07:00", podcasts: false};
+    const defaults = {essays: true, liturgy: true, liturgy_time: "07:00", podcasts: false, announcements: false};
     try {
       return {...defaults, ...JSON.parse(localStorage.getItem(PREFS_KEY) || "{}")};
     } catch (err) {
@@ -69,7 +69,7 @@
     });
     time.value = prefs.liturgy_time;
     time.disabled = !prefs.liturgy;
-    turnOn.disabled = !(prefs.essays || prefs.liturgy || prefs.podcasts);
+    turnOn.disabled = !(prefs.essays || prefs.liturgy || prefs.podcasts || prefs.announcements);
   }
 
   // One state at a time. "browser" and "off" can carry the Turn on button.
@@ -216,7 +216,8 @@
   async function sync() {
     try {
       const res = await call("GET", `/v1/subscription?endpoint=${encodeURIComponent(subscription.endpoint)}`);
-      prefs = {...prefs, ...res.prefs};
+      // Off unless the server has it on: a server without the field never sends announcements.
+      prefs = {...prefs, ...res.prefs, announcements: res.prefs.announcements === true};
       storeLocal(PREFS_KEY, JSON.stringify(prefs));
     } catch (err) {
       if (err.status === 404) return save();
