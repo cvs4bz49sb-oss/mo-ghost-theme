@@ -5,6 +5,11 @@
 //   GET /push/opens?nid=   who opened one notification: { opened: [{ email, at, device }], delivered_count, opened_count }
 // Stats carry delivered and opened per send (blank for sends from before tracking began) and the automatic sends in
 // auto[]. Who opened is people's emails: fetched when a send is opened and kept in this page's memory only.
+//   GET /push/scheduled, POST /push/scheduled/cancel { id }, PUT /push/scheduled { id, title, body, url, send_at }:
+//   POST /push/count { emails } -> { devices, people }: a segment's reach. A segment is people MOOS picks (a ready one,
+//   a survey answer or any list this person may see, so gated data stays gated); it is sent as audience "segment" with
+//   their lower-cased emails and its label. A scheduled segment keeps the emails it was scheduled with.
+//   a send to everyone can carry send_at (2 minutes to 60 days ahead), picked in this computer's time zone.
 // confirm is the device count Ian was shown. If it no longer matches, mo-admin answers count_changed with the new
 // count and nothing is sent, so a send never reaches more devices than the confirmation said.
 const M = window.MOOS;
@@ -21,11 +26,13 @@ const FIELD_ERRORS = {
   invalid_title: ["title", `The title needs 1 to ${TITLE_MAX} characters.`],
   invalid_body: ["body", `The message needs 1 to ${BODY_MAX} characters.`],
   invalid_url: ["link", "The site didn't accept that link. Use a page on mereorthodoxy.com."],
+  invalid_send_at: ["when", "Pick a time from 2 minutes to 60 days from now."],
 };
 const RATE_LIMITED = "Too many sends in a short time. Wait a few minutes and try again.";
 
 // Kept while MOOS is open, so a draft survives a trip to another view. Memory only.
-const S = { phase: "loading", error: "", stats: null, title: "", body: "", link: "", fieldErr: {}, note: null, busy: "" };
+const S = { phase: "loading", error: "", stats: null, title: "", body: "", link: "", fieldErr: {}, note: null, busy: "",
+  later: false, date: "", time: "07:00", editing: null, sched: null, schedError: "", seg: "all", segQ: "", segA: "", segCount: null };
 
 const count = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
 const errText = e => String(e?.message || "Something went wrong");
@@ -43,8 +50,106 @@ function linkError(v) {
   try { u = new URL(v); } catch { return bad; }
   return u.protocol === "https:" && u.hostname === "mereorthodoxy.com" && !u.username && !u.password ? "" : bad;
 }
-const ready = () => S.title.trim() && S.body.trim() && !linkError(S.link);
+// ---------------------------------------------------------------- scheduling, in this computer's time zone
+const pad = n => String(n).padStart(2, "0");
+const dayOf = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const tomorrow = () => dayOf(new Date(Date.now() + 864e5));
+const ZONE = (new Intl.DateTimeFormat("en-US", { timeZoneName: "longGeneric" }).formatToParts(new Date()).find(p => p.type === "timeZoneName")?.value || "").replace(/ Time$/, " time");
+const atLabel = iso => { const d = new Date(iso); return `${d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })} at ${d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}`; };
+// The picked day and time as ISO with this computer's UTC offset on that day
+function sendAt() {
+  const d = new Date(`${S.date}T${S.time}:00`);
+  if (!S.date || !/^\d\d:\d\d$/.test(S.time) || isNaN(d)) return "";
+  const o = -d.getTimezoneOffset(), a = Math.abs(o);
+  return `${S.date}T${S.time}:00${o < 0 ? "-" : "+"}${pad(Math.floor(a / 60))}:${pad(a % 60)}`;
+}
+function whenError() {
+  if (!S.later) return "";
+  const at = sendAt();
+  if (!at) return "Pick a day and a time.";
+  const ms = new Date(at) - Date.now();
+  return ms < 120e3 ? "Pick a time at least 2 minutes from now." : ms > 60 * 864e5 ? "Pick a time within 60 days." : "";
+}
+const ready = () => S.title.trim() && S.body.trim() && !linkError(S.link) && !whenError();
 const payload = audience => ({ title: S.title.trim(), body: S.body.trim(), url: S.link.trim() || "/", audience });
+const clearDraft = () => { S.title = S.body = S.link = ""; S.fieldErr = {}; S.editing = null; S.later = false; S.date = tomorrow(); S.time = "07:00"; S.seg = "all"; S.segQ = S.segA = ""; S.segCount = null; };
+
+// ---------------------------------------------------------------- segments
+const SURVEY = [["role", "Role"], ["denomination", "Church"], ["age", "Age"], ["gender", "Gender"], ["interests", "Interests"], ["heard_about", "Heard about Mere O"], ["join_reasons", "Joined for"]];
+// Several answers to one question arrive as a JSON list
+const answersOf = v => { if (typeof v === "string" && v.startsWith("[")) { try { return JSON.parse(v); } catch { return [v]; } } return v ? [String(v)] : []; };
+const surveyOf = p => M.actOf(p)?.survey;
+// Lapsing: set to end, or renewing within 30 days (the Renews filter's data, which only Finances access receives)
+const lapsing = p => { const r = M.renewOf(p); return !!r && (r[3] === "ending" || r[0] <= dayOf(new Date(Date.now() + 30 * 864e5))); };
+const READY = [["members", "Paid members"], ["subscribers", "Free subscribers"], ["lapsing", "Lapsing"], ["engaged", "Power users"],
+  ["liturgy-users", "Daily Liturgy readers"], ["tfr-users", "The Faith Received readers"], ["podcast-listeners", "Podcast listeners"]];
+// What this person may pick: ready segments, survey questions and lists, each with its test
+function choices() {
+  const groups = M.listGroups(), byId = new Map(groups.flatMap(([, ls]) => ls).map(l => [l.id, l]));
+  const ready = READY.map(([id, label]) => id === "lapsing" ? M.S.renew && ["r:lapsing", label, lapsing] : byId.has(id) && [`r:${id}`, label, byId.get(id).test]).filter(Boolean);
+  return { ready, survey: !!M.S.activity, groups: groups.map(([title, ls]) => [title, ls.map(l => [`l:${l.id}`, l.name, l.test])]) };
+}
+function segment() {
+  if (S.seg === "all") return null;
+  if (S.seg === "s") {
+    const q = SURVEY.find(([k]) => k === S.segQ);
+    return q && S.segA && M.S.activity ? { label: `${q[1]}: ${S.segA} (survey)`, test: p => answersOf(surveyOf(p)?.[S.segQ]).includes(S.segA) } : null;
+  }
+  const c = choices(), hit = [...c.ready, ...c.groups.flatMap(([, ls]) => ls)].find(([k]) => k === S.seg);
+  return hit ? { label: hit[1], test: hit[2] } : null;
+}
+const segKey = () => [S.seg, S.segQ, S.segA, M.S.version].join("|");
+async function countSegment() {
+  const seg = segment();
+  if (!seg) { S.segCount = null; ui?.audience(); ui?.actions(); return; }
+  const key = segKey(), people = M.S.people.filter(seg.test);
+  const emails = [...new Set(people.flatMap(p => p.e).map(e => String(e).toLowerCase()))];
+  S.segCount = { key, label: seg.label, size: people.length, emails, phase: "loading" };
+  ui?.audience(); ui?.actions();
+  try {
+    const r = await T().api("/push/count", { method: "POST", body: { emails } });
+    if (S.segCount?.key === key) Object.assign(S.segCount, { phase: "ready", devices: r.devices, people: r.people });
+  } catch (e) { if (S.segCount?.key === key) Object.assign(S.segCount, { phase: "error", error: errText(e) }); }
+  ui?.audience(); ui?.actions();
+}
+// Who a send to everyone, or to the picked segment, reaches now (null while a segment is being counted)
+function target() {
+  if (S.seg === "all") return S.stats && { devices: S.stats.devices_announcements, people: S.stats.people_announcements, label: "" };
+  const c = S.segCount;
+  return c?.phase === "ready" ? { devices: c.devices, people: c.people, label: c.label } : null;
+}
+
+async function loadScheduled() {
+  try { S.sched = (await T().api("/push/scheduled")).scheduled; S.schedError = ""; }
+  catch (e) { S.schedError = errText(e); }
+  ui?.scheduled();
+}
+function editScheduled(r) {
+  const d = new Date(r.send_at);
+  Object.assign(S, { editing: r, title: r.title, body: r.body, link: r.url === "/" ? "" : r.url, later: true, date: dayOf(d), time: `${pad(d.getHours())}:${pad(d.getMinutes())}`, fieldErr: {}, note: null });
+  ui?.fields(); ui?.actions();
+  document.getElementById("pu-title")?.focus();
+}
+async function saveScheduled() {
+  S.busy = "save"; S.note = null; S.fieldErr = {}; ui?.actions();
+  try {
+    await T().api("/push/scheduled", { method: "PUT", body: { id: S.editing.id, title: S.title.trim(), body: S.body.trim(), url: S.link.trim() || "/", send_at: sendAt() } });
+    const at = sendAt();
+    clearDraft();
+    S.note = ["ok", `Changes saved. It sends on ${atLabel(at)}.`];
+    loadScheduled();
+  } catch (e) { failed(e, "Not saved."); }
+  S.busy = ""; ui?.fields(); ui?.actions();
+}
+async function cancelScheduled(r) {
+  if (!(await M.emailKit.ask(`"${r.title}" won't go out on ${atLabel(r.send_at)}.`, { ok: "Cancel it", cancel: "Keep it", danger: true, title: "Cancel this notification?" }))) return;
+  try {
+    await T().api("/push/scheduled/cancel", { method: "POST", body: { id: r.id } });
+    if (S.editing?.id === r.id) { clearDraft(); ui?.fields(); ui?.actions(); }
+    toast("Canceled");
+    loadScheduled();
+  } catch (e) { toast(`Not canceled. ${errText(e)}`); }
+}
 
 // The page can't load a picture from the web itself; the bridge hands the icon over as a data: URL.
 let iconSrc = "";
@@ -79,32 +184,88 @@ function person(email) {
   return h("button", { type: "button", class: "plain pu-pname", title: "Search MOOS for this email", onclick: () => M.showPeople({ q: email }) }, name);
 }
 const csvCell = v => { v = String(v ?? ""); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\n\r]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
-async function download(d, opened) {
+async function download(name, rows) {
   if (!M.can("export")) return toast("Downloads aren't part of your access");
   const dl = await M.use("downloads");
   if (!dl) return toast("Downloads aren't available here");
-  const rows = [["Name", "Email", "Opened", "Device"], ...opened.map(o => [personOf(o.email)?.n || "", o.email, o.at, DEVICE[o.device] || o.device || ""])];
-  try { await dl.save({ filename: `${d.title.replace(/[^\w ,.-]+/g, "").trim().slice(0, 80) || "Push"} opens ${M.localDay()}.csv`, data: rows.map(r => r.map(csvCell).join(",")).join("\r\n") }); }
+  try { await dl.save({ filename: `${name.replace(/[^\w ,.-]+/g, "").trim().slice(0, 80) || "Push"} ${M.localDay()}.csv`, data: rows.map(r => r.map(csvCell).join(",")).join("\r\n") }); }
   catch (e) { if (e?.code !== "declined") toast("Couldn't save the file"); }
 }
-async function copyEmails(opened) {
+async function copyEmails(list) {
   if (!M.can("export")) return toast("Copying emails isn't part of your access");
-  const emails = [...new Set(opened.map(o => o.email))];
+  const emails = [...new Set(list.map(o => o.email))];
   try { await navigator.clipboard.writeText(emails.join(", ")); toast(`Copied ${count(emails.length, "email", "emails")}`); }
   catch { toast("Couldn't copy. Download the CSV instead."); }
 }
 
+// One right-hand panel at a time. Opening a contact (a hash change) closes it.
 let closeDetail = () => {};
-// d: { nid, label, title, body, at, by, sent, delivered, opened, opened_people }
-function openDetail(d) {
+function openDrawer(label) {
   closeDetail();
-  const st = { phase: "loading", opened: [], error: "" };
   const body = h("div", { class: "pu-dbody" });
-  const panel = h("aside", { class: "pu-drawer", role: "dialog", "aria-modal": "true", "aria-label": d.title, tabindex: "-1" },
+  const panel = h("aside", { class: "pu-drawer", role: "dialog", "aria-modal": "true", "aria-label": label, tabindex: "-1" },
     h("button", { type: "button", class: "x pu-dclose", "aria-label": "Close", onclick: () => closeDetail() }, icon("x")), body);
   const scrim = h("div", { class: "pu-dscrim", onclick: () => closeDetail() });
-  const key = e => { if (e.key === "Escape") closeDetail(); };
+  const key = e => { if (e.key === "Escape" && !document.querySelector(".eb-ask")) closeDetail(); };
   closeDetail = () => { removeEventListener("keydown", key); removeEventListener("hashchange", closeDetail); panel.remove(); scrim.remove(); closeDetail = () => {}; };
+  document.body.append(scrim, panel);
+  addEventListener("keydown", key); addEventListener("hashchange", closeDetail);
+  panel.focus();
+  return { body, panel };
+}
+// list() is what is on screen when the button is pressed (a search narrows it)
+const exportButtons = (list, name, rows) => list().length ? h("div", { class: "actions" },
+  h("button", { type: "button", class: "btn quiet", onclick: () => copyEmails(list()) }, icon("copy"), "Copy emails"),
+  h("button", { type: "button", class: "btn quiet", onclick: () => download(name, rows()) }, "Download CSV")) : null;
+
+// Who has a kind of notification on (pref null: anything at all)
+const clock = t => { const m = /^(\d\d):(\d\d)/.exec(t || ""); return m ? `${+m[1] % 12 || 12}:${m[2]} ${+m[1] < 12 ? "AM" : "PM"}` : ""; };
+const city = tz => String(tz || "").split("/").pop().replace(/_/g, " ");
+function openSubscribers(pref, label) {
+  const { body, panel } = openDrawer(label);
+  const st = { phase: "loading", people: [], error: "", q: "" };
+  const search = h("input", { type: "search", placeholder: "Search names and emails", "aria-label": "Search" });
+  const list = h("div");
+  search.addEventListener("input", () => { st.q = search.value.trim().toLowerCase(); paintList(); });
+  const prefsOf = r => PREFS.filter(([k]) => r.devices.some(d => d[k]));
+  const since = r => r.devices.map(d => d.created_at).sort()[0];
+  const liturgy = r => { const d = r.devices.find(x => x.liturgy && x.liturgy_time); return d ? `${clock(d.liturgy_time)}${d.tz ? `, ${city(d.tz)} time` : ""}` : ""; };
+  const shown = () => st.people.filter(r => !st.q || r.email.toLowerCase().includes(st.q) || (personOf(r.email)?.n || "").toLowerCase().includes(st.q));
+  const rows = () => [["Name", "Email", "Notifications", "Daily Liturgy time", "Devices", "Turned on"],
+    ...shown().map(r => [personOf(r.email)?.n || "", r.email, prefsOf(r).map(([, l]) => l).join("; "), liturgy(r), r.devices.map(d => DEVICE[d.device] || d.device).join("; "), since(r) || ""])];
+  function paintList() {
+    const ppl = shown();
+    put(list, st.phase === "loading" ? h("div", { class: "skel", style: "height: 200px" })
+      : st.phase === "error" ? [h("p", { class: "pu-note err", role: "alert" }, `Couldn't load the list. ${st.error}`), h("div", { class: "actions" }, h("button", { type: "button", class: "btn quiet", onclick: load }, "Try again"))]
+      : !ppl.length ? h("p", { class: "lbl" }, st.q ? "No one matches." : "No one yet.")
+      : h("div", { class: "pu-opens" }, ppl.map(r => h("div", { class: "pu-sub" },
+        h("div", { class: "pu-pwho" }, person(r.email), personOf(r.email) ? h("span", { class: "lbl" }, r.email) : null,
+          h("span", { class: "pu-tags" }, prefsOf(r).map(([, l]) => h("span", { class: "pu-tag" }, l)))),
+        h("div", { class: "pu-subfacts lbl" },
+          liturgy(r) ? h("span", {}, `Daily Liturgy at ${liturgy(r)}`) : null,
+          h("span", {}, r.devices.map(d => DEVICE[d.device] || d.device).join(", ")),
+          since(r) ? h("span", {}, `On since ${new Date(since(r)).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}`) : null)))));
+  }
+  function paint() {
+    const devices = st.people.reduce((n, r) => n + r.devices.length, 0);
+    put(body, h("h2", {}, label),
+      st.phase === "ready" ? h("p", { class: "lbl pu-dmeta" }, `${count(st.people.length, "person", "people")} · ${count(devices, "device", "devices")}`) : null,
+      h("div", { class: "pu-dhead" }, search, exportButtons(() => st.phase === "ready" ? shown() : [], `${label} notifications`, rows)), list);
+    paintList();
+  }
+  async function load() {
+    st.phase = "loading"; paint();
+    try { st.people = (await T().api(`/push/subscribers${pref ? `?pref=${pref}` : ""}`)).people; st.phase = "ready"; }
+    catch (e) { st.phase = "error"; st.error = errText(e); }
+    if (panel.isConnected) paint();
+  }
+  load();
+}
+
+// d: { nid, label, title, body, at, by, sent, delivered, opened, opened_people }
+function openDetail(d) {
+  const { body, panel } = openDrawer(d.title);
+  const st = { phase: "loading", opened: [], error: "" };
   const stat = (label, value) => h("div", { class: "pu-stat" }, h("span", { class: "lbl" }, label), h("b", {}, value === "" ? "Not tracked" : value));
   function paint() {
     const list = st.phase === "loading" ? h("div", { class: "skel", style: "height: 160px" })
@@ -120,9 +281,7 @@ function openDetail(d) {
       h("div", { class: "pu-stats" }, stat("Sent", num(d.sent)), stat("Delivered", num(d.delivered)), stat("Opened", num(d.opened)),
         stat("People who opened", num(d.opened_people)), stat("Open rate", rate(d))),
       h("div", { class: "pu-dhead" }, h("h3", {}, "Who opened it"),
-        st.opened.length ? h("div", { class: "actions" },
-          h("button", { type: "button", class: "btn quiet", onclick: () => copyEmails(st.opened) }, icon("copy"), "Copy emails"),
-          h("button", { type: "button", class: "btn quiet", onclick: () => download(d, st.opened) }, "Download CSV")) : null),
+        exportButtons(() => st.opened, `${d.title} opens`, () => [["Name", "Email", "Opened", "Device"], ...st.opened.map(o => [personOf(o.email)?.n || "", o.email, o.at, DEVICE[o.device] || o.device || ""])])),
       list);
   }
   async function load() {
@@ -131,9 +290,6 @@ function openDetail(d) {
     catch (e) { st.phase = "error"; st.error = errText(e); }
     if (panel.isConnected) paint();
   }
-  document.body.append(scrim, panel);
-  addEventListener("keydown", key); addEventListener("hashchange", closeDetail);
-  panel.focus();
   load();
 }
 
@@ -153,16 +309,17 @@ async function sendTest() {
   } catch (e) { failed(e); }
   S.busy = ""; ui?.actions(); ui?.fields();
 }
-function failed(e) {
+function failed(e, lead = "Not sent.") {
   const code = errCode(e);
   if (FIELD_ERRORS[code]) { const [f, text] = FIELD_ERRORS[code]; S.fieldErr = { [f]: text }; return; }
-  S.note = ["err", code === "rate_limited" ? RATE_LIMITED : `Not sent. ${errText(e)}`];
+  S.note = ["err", code === "rate_limited" ? RATE_LIMITED : `${lead} ${errText(e)}`];
 }
 
 // ---------------------------------------------------------------- confirm and send to everyone
 function confirmSend() {
-  const st = S.stats;
-  const d = { devices: st.devices_announcements, people: st.people_announcements, busy: false, note: null };
+  const t = target(), seg = S.segCount && S.seg !== "all" ? S.segCount : null;
+  const d = { devices: t.devices, people: t.people, busy: false, note: null, at: S.later ? sendAt() : "" };
+  const whom = t.label ? `${t.label} with News and announcements on` : "everyone with News and announcements on";
   const cancel = h("button", { type: "button", class: "btn quiet", onclick: () => close() }, "Cancel");
   const box = h("div", { class: "pu-askbox", role: "alertdialog", "aria-modal": "true", "aria-labelledby": "pu-ask-title" });
   const root = h("div", { class: "pu-scrim", onclick: e => { if (e.target === root) close(); } }, box);
@@ -170,29 +327,31 @@ function confirmSend() {
   function close() { if (d.busy) return; removeEventListener("keydown", key); root.remove(); }
   function paint() {
     put(box,
-      h("h2", { id: "pu-ask-title" }, `Send to ${count(d.devices, "device", "devices")}?`),
+      h("h2", { id: "pu-ask-title" }, d.at ? "Schedule this notification?" : `Send to ${count(d.devices, "device", "devices")}?`),
       h("div", { class: "pu-askshow" }, notice()),
-      h("p", {}, `It goes now to ${count(d.devices, "device", "devices")} (${count(d.people, "person", "people")}) with News and announcements on. A sent notification can't be taken back.`),
+      d.at ? h("p", {}, `Send on ${atLabel(d.at)} to ${whom} (now ${count(d.devices, "device", "devices")}). You can edit or cancel it until then.`)
+        : h("p", {}, `It goes now to ${count(d.devices, "device", "devices")} (${count(d.people, "person", "people")})${t.label ? ` in ${t.label}` : ""} with News and announcements on. A sent notification can't be taken back.`),
       d.note ? h("p", { class: "pu-note " + d.note[0], role: "alert" }, d.note[1]) : null,
       h("div", { class: "pu-askrow" }, cancel,
-        h("button", { type: "button", class: "btn solid", disabled: d.busy || !d.devices, onclick: send }, d.busy ? "Sending" : `Send to ${count(d.devices, "device", "devices")}`)));
+        h("button", { type: "button", class: "btn solid", disabled: d.busy || !d.devices, onclick: send }, d.at ? (d.busy ? "Scheduling" : "Schedule") : d.busy ? "Sending" : `Send to ${count(d.devices, "device", "devices")}`)));
   }
   async function send() {
     d.busy = true; d.note = null; paint();
     try {
-      const { queued } = await T().api("/push/send", { method: "POST", body: { ...payload("announcements"), confirm: d.devices } });
+      const r = await T().api("/push/send", { method: "POST", body: { ...payload(seg ? "segment" : "announcements"), ...(seg ? { emails: seg.emails, segment: seg.label } : {}), confirm: d.devices, ...(d.at ? { send_at: d.at } : {}) } });
       d.busy = false; close();
-      S.title = S.body = S.link = ""; S.fieldErr = {};
-      S.note = ["ok", `Sent. Queued for ${count(queued, "device", "devices")}.`];
+      clearDraft();
+      S.note = ["ok", d.at ? `Scheduled for ${atLabel(r.scheduled.send_at)}.` : `Sent. Queued for ${count(r.queued, "device", "devices")}.`];
       ui?.fields(); ui?.actions();
-      loadStats();
+      if (d.at) loadScheduled(); else loadStats();
       return;
     } catch (e) {
       d.busy = false;
       const code = errCode(e);
       if (code === "count_changed") {
-        await loadStats();
-        d.devices = S.stats.devices_announcements; d.people = S.stats.people_announcements;
+        if (seg) await countSegment(); else await loadStats();
+        const now = target() || { devices: 0, people: 0 };
+        d.devices = now.devices; d.people = now.people;
         d.note = ["warn", d.devices ? `The count changed while you were writing. It's now ${count(d.devices, "device", "devices")}. Send again to confirm.` : "No devices have News and announcements on now. Nothing was sent."];
       } else if (code === "rate_limited") d.note = ["err", RATE_LIMITED];
       else if (FIELD_ERRORS[code]) { close(); failed(e); ui?.fields(); ui?.actions(); return; }
@@ -216,10 +375,20 @@ function mount(root) {
   const titleN = h("span", { class: "pu-count" }), bodyN = h("span", { class: "pu-count" });
   const titleErr = h("p", { class: "pu-ferr", id: "pu-title-err" }), bodyErr = h("p", { class: "pu-ferr", id: "pu-body-err" }), linkErr = h("p", { class: "pu-ferr", id: "pu-link-err" });
   const phone = h("div", { class: "pu-screen" });
+  if (!S.date) S.date = tomorrow();
+  const dateIn = h("input", { type: "date", id: "pu-date", "aria-label": "Day" }), timeIn = h("input", { type: "time", id: "pu-time", "aria-label": "Time", step: 300 });
+  const onWhen = () => { S.date = dateIn.value; S.time = timeIn.value; S.fieldErr = {}; paintWhen(); paintActions(); };
+  dateIn.addEventListener("input", onWhen); timeIn.addEventListener("input", onWhen);
+  const whenBox = h("div", { class: "pu-field" }), editBar = h("div"), segBox = h("div", { class: "pu-field" });
+  const segIn = h("select", { id: "pu-seg" }), qIn = h("select", { "aria-label": "Survey question" }), aIn = h("select", { "aria-label": "Answer" });
+  segIn.addEventListener("change", () => { S.seg = segIn.value; S.segQ = S.segA = ""; paintSeg(); countSegment(); });
+  qIn.addEventListener("change", () => { S.segQ = qIn.value; S.segA = ""; paintSeg(); countSegment(); });
+  aIn.addEventListener("change", () => { S.segA = aIn.value; countSegment(); });
   const actions = h("div", { class: "pu-acts" }), noteEl = h("div", { "aria-live": "polite" });
   const audience = h("section", { class: "card pu-aud", "aria-label": "Who it reaches" });
   const history = h("section", { class: "card pu-hist", "aria-labelledby": "pu-hist-title" });
   const auto = h("section", { class: "card pu-hist", "aria-labelledby": "pu-auto-title" });
+  const sched = h("section", { class: "card pu-hist", "aria-labelledby": "pu-sched-title" });
   const prefs = h("section", { class: "card pu-aud", "aria-labelledby": "pu-prefs-title" });
   const field = (label, forId, input, extra, err) => h("div", { class: "pu-field" },
     h("div", { class: "pu-flabel" }, h("label", { for: forId }, label), extra), input, err);
@@ -241,19 +410,66 @@ function mount(root) {
       input.toggleAttribute("aria-invalid", !!text);
       if (text) input.setAttribute("aria-describedby", el.id); else input.removeAttribute("aria-describedby");
     }
+    paintWhen(); paintSeg();
     paintPreview();
+  }
+  // Who it goes to. An edit keeps the audience it was scheduled with.
+  function paintSeg() {
+    const sig = [S.editing?.id, S.seg, S.segQ, M.S.version, M.S.lists.map(l => l.id).join(), !!M.S.activity, !!M.S.renew].join("|");
+    if (segBox.dataset.sig === sig) return;
+    segBox.dataset.sig = sig;
+    if (S.editing) return put(segBox);
+    const c = choices(), opt = (v, l) => h("option", { value: v }, l);
+    put(segIn, opt("all", "Everyone with News and announcements on"),
+      c.ready.length ? h("optgroup", { label: "Segments" }, c.ready.map(([k, l]) => opt(k, l))) : null,
+      c.survey ? h("optgroup", { label: "Survey" }, opt("s", "A survey answer")) : null,
+      c.groups.map(([title, ls]) => h("optgroup", { label: `Lists: ${title}` }, ls.map(([k, l]) => opt(k, l)))));
+    if (![...segIn.options].some(o => o.value === S.seg)) { S.seg = "all"; S.segCount = null; }
+    segIn.value = S.seg;
+    let survey = null;
+    if (S.seg === "s") {
+      put(qIn, opt("", "Pick a question"), SURVEY.map(([k, l]) => opt(k, l)));
+      qIn.value = S.segQ;
+      if (S.segQ) {
+        const tally = new Map();
+        for (const p of M.S.people) for (const a of answersOf(surveyOf(p)?.[S.segQ])) tally.set(a, (tally.get(a) || 0) + 1);
+        put(aIn, opt("", "Pick an answer"), [...tally].sort((a, b) => b[1] - a[1]).map(([a, n]) => opt(a, `${a} (${fmt(n)})`)));
+        aIn.value = S.segA;
+      }
+      survey = h("div", { class: "pu-whenrow" }, qIn, S.segQ ? aIn : null);
+    }
+    put(segBox, h("div", { class: "pu-flabel" }, h("label", { for: "pu-seg" }, "Audience")), segIn, survey,
+      S.seg === "r:lapsing" ? h("p", { class: "lbl pu-hint" }, "Members whose membership is set to end, or renews in the next 30 days.") : null);
+  }
+  // Send now or at a set time. An edit is always a scheduled one.
+  function paintWhen() {
+    dateIn.value = S.date; timeIn.value = S.time;
+    dateIn.min = dayOf(new Date()); dateIn.max = dayOf(new Date(Date.now() + 60 * 864e5));
+    const err = S.fieldErr.when || whenError();
+    put(editBar, S.editing ? h("p", { class: "pu-note warn" }, `Editing the notification scheduled for ${atLabel(S.editing.send_at)}${S.editing.segment ? ` to ${S.editing.segment}` : ""}.`) : null);
+    put(whenBox,
+      h("div", { class: "pu-flabel" }, h("span", {}, "When")),
+      S.editing ? null : h("div", { class: "chips", role: "group", "aria-label": "When" },
+        [[false, "Send now"], [true, "Schedule"]].map(([v, l]) => h("button", { type: "button", class: "chip", "aria-pressed": String(S.later === v), onclick: () => { S.later = v; S.fieldErr = {}; paintWhen(); paintActions(); } }, l))),
+      S.later ? h("div", { class: "pu-whenrow" }, dateIn, timeIn, h("span", { class: "lbl" }, ZONE)) : null,
+      S.later && err ? h("p", { class: "pu-ferr", role: "alert" }, err) : null);
   }
   function paintPreview() {
     put(phone, h("div", { class: "pu-clock", "aria-hidden": "true" },
       h("span", {}, new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })), h("b", {}, "9:41")), notice());
   }
   function paintActions() {
-    const st = S.stats, n = st?.devices_announcements || 0, can = ready() && !S.busy;
+    const st = S.stats, t = target(), n = t?.devices || 0, can = ready() && !S.busy;
     const hint = !S.title.trim() || !S.body.trim() ? "Add a title and a message to send."
-      : st && !n ? "No one has News and announcements on yet." : "";
+      : S.seg === "s" && !S.segA ? "Pick a survey question and an answer."
+      : S.seg !== "all" && S.segCount?.phase === "loading" ? "Counting the segment."
+      : t && !n ? (S.seg === "all" ? "No one has News and announcements on yet." : "No one in this segment has News and announcements on.") : "";
+    const main = S.editing ? h("button", { type: "button", class: "btn solid", disabled: !can, onclick: saveScheduled }, S.busy === "save" ? "Saving" : "Save changes")
+      : h("button", { type: "button", class: "btn solid", disabled: !can || !n, onclick: confirmSend }, S.later ? "Schedule" : t ? `Send to ${count(n, "device", "devices")}` : "Send to everyone");
     put(actions,
       h("button", { type: "button", class: "btn quiet", disabled: !can, onclick: sendTest }, S.busy === "test" ? "Sending" : "Send a test to my phone"),
-      h("button", { type: "button", class: "btn solid", disabled: !can || !n, onclick: confirmSend }, st ? `Send to ${count(n, "device", "devices")}` : "Send to everyone"),
+      main,
+      S.editing ? h("button", { type: "button", class: "btn quiet", onclick: () => { clearDraft(); paintFields(); paintActions(); } }, "Stop editing") : null,
       hint ? h("span", { class: "lbl pu-hint" }, hint) : null);
     put(noteEl, S.note ? h("p", { class: "pu-note " + S.note[0], role: S.note[0] === "err" ? "alert" : "status" }, S.note[1]) : null);
   }
@@ -269,9 +485,14 @@ function mount(root) {
       st.kit_used_app == null ? null : `${count(st.kit_used_app, "member has", "members have")} used the app`,
       `${count(st.devices_total, "device has", "devices have")} notifications on for anything`,
     ].filter(Boolean);
-    put(audience,
-      h("p", { class: "pu-reach" }, "Will reach ", h("b", {}, fmt(st.devices_announcements)), ` ${st.devices_announcements === 1 ? "device" : "devices"} (${count(st.people_announcements, "person", "people")})`),
-      h("p", { class: "lbl" }, "Only people who turned on News and announcements receive these."),
+    const sc = S.seg !== "all" ? S.segCount : null;
+    const reach = !sc ? [h("p", { class: "pu-reach" }, "Will reach ", h("b", {}, fmt(st.devices_announcements)), ` ${st.devices_announcements === 1 ? "device" : "devices"} (${count(st.people_announcements, "person", "people")})`),
+        h("p", { class: "lbl" }, "Only people who turned on News and announcements receive these.")]
+      : sc.phase === "loading" ? [h("div", { class: "skel", style: "height: 96px" })]
+      : sc.phase === "error" ? [h("p", { class: "pu-note err", role: "alert" }, `Couldn't count ${sc.label}. ${sc.error}`), h("div", { class: "actions" }, h("button", { type: "button", class: "btn quiet", onclick: countSegment }, "Try again"))]
+      : [h("p", { class: "pu-reach" }, "Will reach ", h("b", {}, fmt(sc.devices)), ` ${sc.devices === 1 ? "device" : "devices"} (${count(sc.people, "person", "people")}) in ${sc.label}`),
+        h("p", { class: "lbl" }, `Of ${count(sc.size, "person", "people")} in this segment, only those who turned on News and announcements receive it.`)];
+    put(audience, reach,
       S.error ? h("p", { class: "pu-note err", role: "alert" }, `Couldn't refresh the count. ${S.error}`) : null,
       h("ul", { class: "pu-lines" }, lines.map(l => h("li", {}, l))),
       devices.length ? h("div", { class: "pu-devs", role: "list", "aria-label": "Devices with notifications on, by type" }, devices.map(([k, v]) =>
@@ -290,12 +511,29 @@ function mount(root) {
   function paintPrefs() {
     if (S.phase !== "ready") return put(prefs, S.phase === "loading" ? h("div", { class: "skel", style: "height: 160px" }) : null);
     const st = S.stats, people = st.prefs_people;
+    const row = (k, label, text) => h("button", { type: "button", class: "pu-pref", onclick: () => openSubscribers(k, label), title: "See who" }, h("span", { class: "lbl" }, label), h("b", {}, text));
     put(prefs, h("h2", { id: "pu-prefs-title" }, "Who has notifications on"),
-      h("div", { class: "pu-prefs" }, PREFS.map(([k, label]) => h("div", { class: "pu-pref" }, h("span", { class: "lbl" }, label),
-        h("b", {}, [people ? count(people[k], "person", "people") : null, count(st.prefs[k], "device", "devices")].filter(Boolean).join(" · "))))));
+      h("div", { class: "pu-prefs" }, PREFS.map(([k, label]) => row(k, label, [people ? count(people[k], "person", "people") : null, count(st.prefs[k], "device", "devices")].filter(Boolean).join(" · "))),
+        row(null, "Everyone with notifications", count(st.devices_total, "device", "devices"))));
+  }
+  function paintScheduled() {
+    const rows = (S.sched || []).filter(r => r.status === "scheduled" || r.status === "failed").sort((a, b) => new Date(a.send_at) - new Date(b.send_at));
+    put(sched, h("h2", { id: "pu-sched-title" }, "Scheduled"),
+      S.schedError ? h("p", { class: "pu-note err", role: "alert" }, `Couldn't load the schedule. ${S.schedError}`) : null,
+      !S.sched ? (S.schedError ? null : h("div", { class: "skel", style: "height: 60px" }))
+        : !rows.length ? h("p", { class: "lbl" }, "Nothing scheduled.")
+        : h("div", { class: "pu-table" },
+          h("div", { class: "pu-row pu-srow pu-th", "aria-hidden": "true" }, h("span", {}, "When"), h("span", {}, "Title"), h("span", { class: "pu-n" }, "Devices now"), h("span", {})),
+          rows.map(r => h("div", { class: "pu-row pu-srow" + (S.editing?.id === r.id ? " on" : "") },
+            h("span", { class: "pu-when" }, atLabel(r.send_at)),
+            h("span", { class: "pu-ttl" }, h("span", {}, r.title), h("span", { class: "lbl" }, r.status === "failed" ? "Didn't send" : `${r.segment || "Everyone"} · by ${who(r.created_by)}`)),
+            h("span", { class: "pu-n", "data-l": "Devices now" }, num(r.devices_now)),
+            h("span", { class: "pu-sacts" }, r.status === "scheduled" ? [
+              h("button", { type: "button", class: "btn quiet", onclick: () => editScheduled(r) }, "Edit"),
+              h("button", { type: "button", class: "btn quiet", onclick: () => cancelScheduled(r) }, "Cancel")] : null)))));
   }
   function paintHistory() {
-    const sent = (S.stats?.recent || []).slice(0, 20).map(r => ({ nid: `announce-${r.id}`, label: AUDIENCE[r.audience] || r.audience, test: r.audience === "test_self",
+    const sent = (S.stats?.recent || []).slice(0, 20).map(r => ({ nid: `announce-${r.id}`, label: r.segment || AUDIENCE[r.audience] || r.audience, test: r.audience === "test_self",
       title: r.title, body: r.body, at: r.at, by: r.by, sent: r.queued, delivered: r.delivered, opened: r.opened, opened_people: r.opened_people }));
     const autos = (S.stats?.auto || []).filter(a => KIND[a.kind]).map(a => ({ nid: a.nid, kind: a.kind, label: KIND[a.kind], title: a.title, at: a.created_at,
       sent: a.sent, delivered: a.delivered, opened: a.opened, opened_people: a.opened_people }));
@@ -313,12 +551,13 @@ function mount(root) {
       h("section", { class: "card pu-compose", "aria-label": "Compose" },
         field("Title", "pu-title", titleIn, titleN, titleErr),
         field("Message", "pu-body", bodyIn, bodyN, bodyErr),
+        editBar,
         field("Link", "pu-link", linkIn, h("span", { class: "pu-count" }, "Optional. Leave it empty to open the home page."), linkErr),
-        actions, noteEl),
+        segBox, whenBox, actions, noteEl),
       h("div", { class: "pu-side" }, h("div", { class: "pu-phone", "aria-label": "Preview on an iPhone lock screen", role: "img" }, phone), audience, prefs)),
-    history, auto);
-  ui = { fields: paintFields, actions: paintActions, audience: paintAudience, history: () => { paintHistory(); paintPrefs(); } };
-  paintFields(); paintActions(); paintAudience(); paintHistory(); paintPrefs();
+    sched, history, auto);
+  ui = { fields: paintFields, actions: paintActions, audience: paintAudience, history: () => { paintHistory(); paintPrefs(); }, scheduled: paintScheduled, seg: paintSeg };
+  paintFields(); paintActions(); paintAudience(); paintHistory(); paintPrefs(); paintScheduled();
 }
 
 function view() {
@@ -329,11 +568,11 @@ function view() {
     if (st === shown) return; shown = st;
     if (T().gate(el)) { ui = null; return; }
     mount(el);
-    loadStats();
+    loadStats(); loadScheduled();
   };
   const off = T().onChange(paint);
   paint();
-  return { el, update() {}, leave() { off(); ui = null; closeDetail(); } };
+  return { el, update() { if (ui && !S.editing) { ui.seg(); if (S.seg !== "all" && S.segCount?.key !== segKey()) countSegment(); } }, leave() { off(); ui = null; closeDetail(); } };
 }
 
 document.head.append(h("style", { id: "pu-style" }, `
@@ -351,6 +590,12 @@ document.head.append(h("style", { id: "pu-style" }, `
 .pu-ferr { margin: 0; color: var(--alert); font-size: 14px }
 .pu-ferr:empty { display: none }
 .pu-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px }
+.pu-whenrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px }
+#pu-seg, .pu-whenrow select { max-width: 100% }
+.pu-whenrow input[type="time"] { min-height: 46px; padding: 11px 14px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--field); color: var(--ink); font: inherit; font-size: 15px }
+.pu-auto .pu-row.pu-srow, .pu-row.pu-srow { grid-template-columns: 168px minmax(0, 1fr) 112px auto; align-items: center }
+.pu-row.pu-srow.on { background: var(--tint) }
+.pu-sacts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px }
 .pu-hint { font-size: 14px }
 .pu-note { margin: 0; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--tint); border-radius: 2px; font-size: 15px }
 .pu-note.warn { border-left-color: var(--c-lifetime); background: color-mix(in srgb, var(--c-lifetime) 12%, transparent) }
@@ -381,7 +626,14 @@ document.head.append(h("style", { id: "pu-style" }, `
 .pu-n { text-align: right; color: var(--muted) }
 .pu-hist h2 { margin-bottom: 16px }
 .pu-prefs { display: grid; gap: 12px }
-.pu-pref { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding-top: 12px; border-top: 1px solid var(--rule) }
+.pu-pref { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; width: calc(100% + 16px); padding: 12px 8px 4px; margin: 0 -8px; border: 0; border-top: 1px solid var(--rule); background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer }
+.pu-pref:hover, .pu-pref:focus-visible { background: var(--tint) }
+.pu-sub { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); font-size: 15px }
+.pu-subfacts { display: grid; gap: 2px; font-size: 14px; text-align: right }
+.pu-tags { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px; margin-top: 4px }
+.pu-sub .pu-pwho { align-content: start }
+.pu-tag { padding: 0 8px; border: 1px solid var(--rule-strong); border-radius: 3px; color: var(--muted); font-size: 13px }
+.pu-dhead input[type="search"] { flex: 1 1 200px }
 .pu-pref b { font-weight: 600 }
 .pu-group { display: grid; gap: 8px } .pu-group + .pu-group { margin-top: 24px }
 .pu-group h3 { margin: 0; font-size: 16px; font-weight: 600 }
@@ -426,6 +678,7 @@ button.pu-row:hover, button.pu-row:focus-visible { background: var(--tint) }
   .pu-when { grid-column: span 2; color: var(--muted); font-size: 14px }
   .pu-row .pu-n { display: grid; text-align: left; font-size: 14px } .pu-row .pu-n::before { content: attr(data-l); font-size: 13px }
   .pu-dbody { padding: 24px 20px }
+  .pu-row.pu-srow { grid-template-columns: minmax(0, 1fr) auto } .pu-srow .pu-when { grid-column: 1 / -1 }
   .pu-open { grid-template-columns: minmax(0, 1fr) auto }
   .pu-open > :last-child { grid-column: 2 }
   .pu-dev { grid-template-columns: 96px minmax(0, 1fr) 48px }

@@ -397,6 +397,16 @@ const LIST_GROUPS = [
   ["Engagement by type", ["tfr-users", "liturgy-users", "mf-listeners", "crc-listeners", "podcast-listeners"]],
 ];
 for (const l of LISTS) l.needs = [l.act && "activity", l.gated && "giving"].filter(Boolean);
+// Every list this person may see, as the Lists page groups them: [[title, lists]]. Push notifications reads it too.
+function listGroups() {
+  const byId = Object.fromEntries(LISTS.filter(allowed).map(l => [l.id, l]));
+  const groups = LIST_GROUPS.map(([title, ids]) => [title, ids === "issues" ? issueLists() : ids.map(id => byId[id]).filter(Boolean)]).filter(([, ls]) => ls.length);
+  const fromHubSpot = HS_LISTS().filter(allowed);
+  if (fromHubSpot.length) groups.push(["From HubSpot", fromHubSpot]);
+  const saved = S.lists.map(l => savedList(l)).filter(allowed).sort((a, b) => a.name.localeCompare(b.name));
+  if (saved.length) groups.push(["Saved", saved]);
+  return groups;
+}
 
 // ---------------------------------------------------------------- filters past categories and plan
 // Each reads data that may be locked: Activity (engagement, HubSpot's fields), Giving (gifts) or Finances (renewals). A
@@ -1385,12 +1395,7 @@ function lists() {
         h("span", { class: "lcount" }, num(n)), meter(n / (max || 1), true),
         h("button", { type: "button", class: "btn quiet lcsv", "aria-label": `Download ${l.name} as CSV`, onclick: () => exportCSV(l.name, people) }, "CSV"));
     };
-    const byId = Object.fromEntries(LISTS.filter(allowed).map(l => [l.id, l]));
-    const groups = LIST_GROUPS.map(([title, ids]) => [title, ids === "issues" ? issueLists() : ids.map(id => byId[id]).filter(Boolean)]).filter(([, ls]) => ls.length);
-    const fromHubSpot = HS_LISTS().filter(allowed);
-    if (fromHubSpot.length) groups.push(["From HubSpot", fromHubSpot]);
-    const saved = S.lists.map(l => savedList(l)).filter(allowed).sort((a, b) => a.name.localeCompare(b.name));
-    if (saved.length) groups.push(["Saved", saved]);
+    const groups = listGroups();
     let i = 0;
     put(el, h("div", { class: "head rise" }, h("h1", {}, "Lists")),
       h("div", { class: "lgroups" }, groups.map(([title, ls]) => {
@@ -2039,7 +2044,7 @@ window.MOOS = {
   S, F, $, h, svg, icon, ICONS, put, fmt, money, pad, localDay, asDate, dateLabel, ago, DAY, fold, foldSame, marked, calm, fresh, later,
   num, fill, meter, toast, copy, ROLES, ROLE, RANK, has, planOf, avatar, teamAvatar, badge, badges, chipset, facts, section, ring, bars,
   columns, niceTop, lineChart, peakGrid, peakCard, mapCard, DAYS, hourShort, hourLong, giftOf, actOf, exportCSV, saveWorkbook, save, listen,
-  names, nameOf, teamIds, showPeople, go, refresh, remount, skeleton, use, addView, addGroup, hooks, can, ISSUES,
+  names, nameOf, teamIds, showPeople, go, refresh, remount, skeleton, use, addView, addGroup, hooks, can, ISSUES, listGroups, renewOf,
   get db() { return db; }, get user() { return user; }, get desktop() { return desktop; },
 };
 addEventListener("hashchange", route);
