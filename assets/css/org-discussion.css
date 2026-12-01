@@ -220,12 +220,12 @@ html.org-thread-open .app-install { display: none; }
   border-left: 3px solid var(--color-secondary, #c1593c);
   background: none;
   color: var(--color-muted, #6b6660);
-  font: italic 400 15px/1.45 var(--font-body);
+  font: 400 15px/1.45 var(--font-body);
   text-align: left;
   cursor: pointer;
 }
 .org-quote:hover { color: var(--color-dark, #2d2927); }
-.org-quote small { display: block; margin-top: 2px; font-style: normal; font-size: 12px; letter-spacing: 0.04em; color: var(--color-primary-text, #b45f3d); }
+.org-quote small { display: block; margin-top: 2px; font-size: 12px; letter-spacing: 0.04em; color: var(--color-primary-text, #b45f3d); }
 .org-msg-actions { margin-top: 2px; display: flex; gap: 20px; justify-content: flex-start; }
 .org-msg-actions .is-quiet { color: var(--color-dark, #2d2927); font-weight: 400; }
 .org-bubble.can-delete:focus-visible { outline: 2px solid var(--color-primary, #ee7d51); outline-offset: 2px; }
@@ -247,7 +247,7 @@ html.org-thread-open .app-install { display: none; }
   background: #f4e6da;
 }
 .org-chip[hidden] { display: none; }
-.org-chip p { margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; font-style: italic; line-height: 1.4; }
+.org-chip p { margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; line-height: 1.4; color: var(--color-muted, #6b6660); }
 .org-chip button { width: 44px; height: 44px; margin: -6px -4px -6px 0; border: 0; background: none; color: var(--color-muted, #6b6660); font-size: 20px; line-height: 1; cursor: pointer; }
 .org-send-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
 .org-send-row textarea {
