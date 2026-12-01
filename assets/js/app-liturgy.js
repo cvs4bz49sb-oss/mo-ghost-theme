@@ -250,3 +250,31 @@
     if (e.target !== audio && e.target instanceof HTMLMediaElement) audio.pause();
   }, true);
 })();
+
+/*
+ * Options: Light / Dark. Same setting as the essay page's toggle
+ * (localStorage "mo-article-theme", applied as html[data-theme] by
+ * dark-mode.js on every page load); these buttons set it directly.
+ */
+(function () {
+  const row = document.querySelector("[data-dlr-theme-row]");
+  if (!row) return;
+  const KEY = "mo-article-theme";
+  const buttons = row.querySelectorAll("[data-dlr-theme]");
+  function paint() {
+    const now = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    buttons.forEach((b) => {
+      const on = b.getAttribute("data-dlr-theme") === now;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+  }
+  buttons.forEach((b) => b.addEventListener("click", () => {
+    const theme = b.getAttribute("data-dlr-theme");
+    if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+    else document.documentElement.removeAttribute("data-theme");
+    try { localStorage.setItem(KEY, theme); } catch (e) { /* storage blocked: applies to this page only */ }
+    paint();
+  }));
+  paint();
+})();
