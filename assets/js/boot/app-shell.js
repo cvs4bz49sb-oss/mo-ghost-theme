@@ -222,7 +222,28 @@
   followPushTap();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) followPushTap(); });
 
+  // A phone keeps the push worker at the version it registered, and only the
+  // Dashboard (app-push.js) registers it again. So any page re-registers it
+  // at this deploy's version, keeping its api and device settings, when the
+  // registered copy is older. Nothing happens without a registration.
+  function refreshPushWorker() {
+    if (!navigator.serviceWorker || !navigator.serviceWorker.getRegistration) return;
+    const meta = document.querySelector('meta[name="mo-asset-version"]');
+    let v = "";
+    try { v = new URL(meta.getAttribute("content"), window.location.href).searchParams.get("v") || ""; } catch (e) { return; }
+    if (!v) return;
+    navigator.serviceWorker.getRegistration("/assets/").then((reg) => {
+      const w = reg && (reg.active || reg.waiting || reg.installing);
+      if (!w) return null;
+      const u = new URL(w.scriptURL);
+      if (u.origin !== window.location.origin || u.pathname !== "/assets/sw.js" || u.searchParams.get("v") === v) return null;
+      u.searchParams.set("v", v);
+      return navigator.serviceWorker.register(u.href, {scope: "/assets/"});
+    }).catch((err) => { console.error("push worker refresh", err); });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    refreshPushWorker();
     setupTabs();
     setupInstall();
     reportOpen();
