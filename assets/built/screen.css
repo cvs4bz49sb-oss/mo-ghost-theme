@@ -7423,6 +7423,8 @@ html[data-theme="dark"] .article-content .inline-signup-success p {
 /* Inline stacked-form variant for membership-support admin sections */
 .membership-support .stacked-form--inline {
   display: flex;
+  /* .stacked-form is a column; without this the 240px basis below is a height */
+  flex-direction: row;
   gap: 10px;
   align-items: stretch;
   flex-wrap: wrap;
@@ -7437,6 +7439,7 @@ html[data-theme="dark"] .article-content .inline-signup-success p {
   flex: 1 1 240px;
 }
 .membership-support .stacked-form--inline .form-field--grow { flex-grow: 1; }
+.membership-support .stacked-form--inline input[type="text"],
 .membership-support .stacked-form--inline input[type="email"] {
   width: 100%;
   padding: 12px 14px;
@@ -7446,6 +7449,7 @@ html[data-theme="dark"] .article-content .inline-signup-success p {
   font: inherit;
   color: var(--color-dark);
 }
+.membership-support .stacked-form--inline input[type="text"]:focus,
 .membership-support .stacked-form--inline input[type="email"]:focus {
   outline: 2px solid var(--color-primary);
   outline-offset: 1px;
