@@ -46,9 +46,11 @@
   let subscription = null;
 
   function readPrefs() {
-    const defaults = {essays: true, liturgy: true, liturgy_time: "07:00", podcasts: false, announcements: false};
+    const defaults = {essays: true, liturgy: true, liturgy_time: "07:00", podcasts: false, announcements: true};
     try {
-      return {...defaults, ...JSON.parse(localStorage.getItem(PREFS_KEY) || "{}")};
+      const stored = JSON.parse(localStorage.getItem(PREFS_KEY) || "null");
+      // On for a device's first subscribe; prefs saved before the toggle existed keep it off.
+      return stored ? {...defaults, announcements: false, ...stored} : defaults;
     } catch (err) {
       console.warn("mo_push_prefs unreadable", err && err.message);
       return defaults;
