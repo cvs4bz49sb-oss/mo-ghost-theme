@@ -149,7 +149,7 @@ function markdownToHtml(md) {
   return out.join("\n");
 }
 const LISTEN = [["Apple Podcasts", "https://podcasts.apple.com/us/podcast/the-daily-liturgy-podcast/id1177180357"], ["Spotify", "https://open.spotify.com/show/5QgbJ8qxN4W7ftSn7dyK6u"], ["Online", "https://mereorthodoxy.com/daily-liturgy/read/"]];
-const ART = "https://storage.ghost.io/c/7b/0b/7b0bd699-d78f-4472-8d29-233bd333f048/content/images/2026/07/Mere-Orthodoxy-Podcast-Covers--2-.jpg";
+const ART = "https://storage.ghost.io/c/7b/0b/7b0bd699-d78f-4472-8d29-233bd333f048/content/images/2026/12/daily-liturgy-podcast-cover.jpg";
 function renderEmail(date, markdown) {
   const md = String(markdown || "").replace(/\s*(?:\n\s*([-*_])(?:\s*\1){2,}\s*)?\n+\s*\[Read online with full formatting\]\([^)]*\)\s*$/i, "");
   const label = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "long", year: "numeric", month: "long", day: "numeric" }).format(new Date(`${date}T12:00:00Z`));

@@ -26,7 +26,7 @@
   if (!$audio || !$playBtn) return;
 
   const FEED_URL = "https://mo-podcast-feed.mo-podcast-feed.workers.dev";
-  const ARTWORK_URL = "https://storage.ghost.io/c/7b/0b/7b0bd699-d78f-4472-8d29-233bd333f048/content/images/2026/07/Mere-Orthodoxy-Podcast-Covers--2-.jpg";
+  const ARTWORK_URL = "https://storage.ghost.io/c/7b/0b/7b0bd699-d78f-4472-8d29-233bd333f048/content/images/2026/12/daily-liturgy-podcast-cover.jpg";
   const SKIP_SECONDS = 15;
   let episode = null;
   let scrubbing = false;

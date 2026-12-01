@@ -273,7 +273,7 @@
   // A scroll we didn't start, that leaves the part being read out of
   // view, means the reader went elsewhere: stop following.
   window.addEventListener("scroll", () => {
-    if (!started || !timed.length || currentIdx < 0) return;
+    if (!started || !timed.length || currentIdx < 0 || source !== audio) return;
     if (ownScroll || document.hidden || performance.now() < settleUntil) return;
     const y = readingPoint(audio.currentTime);
     const { top, bottom } = band();
@@ -446,13 +446,32 @@
     e.stopPropagation();
   }, true);
 
+  // What the bar plays: the day's episode, or the Advent reading's "Music
+  // while you read" once that is started (app-liturgy.js), which takes the
+  // bar over until the episode plays again. The two never play together.
+  const music = page.querySelector("[data-dlr-ambient-audio]");
+  let source = audio;
+  let epTitle = "The Daily Liturgy";
+  function setSource(el) {
+    source = el;
+    if (el === music) returnBtn.hidden = true;
+    titleEl.textContent = el === music ? "Music while you read" : epTitle;
+    paintPlaying();
+    showTime();
+  }
+  function paintPlaying() {
+    const on = !source.paused;
+    bar.classList.toggle("is-playing", on);
+    playBtn.setAttribute("aria-label", on ? "Pause" : "Play");
+  }
+
   // Shown once the player at the top (the phone header's or the desktop
   // card, whichever is on screen) has scrolled up out of view, and only
-  // while there is an episode. It comes up tucked away every time.
+  // while there is something to play. It comes up tucked away every time.
   let dismissed = false; // closed with ×; back on the next play
   let past = false;
   function showBar(on) {
-    on = on && !dismissed && !!audio.currentSrc;
+    on = on && !dismissed && !!(source.currentSrc || source.src);
     if (on === !bar.hidden) return;
     if (on) {
       setCollapsed(true);
@@ -481,13 +500,22 @@
   window.addEventListener("resize", checkPast);
 
   closeBtn.addEventListener("click", () => {
-    audio.pause();
+    source.pause();
     dismissed = true;
     showBar(false);
   });
-  playBtn.addEventListener("click", () => { if (audio.paused) P.play(); else audio.pause(); });
-  backBtn.addEventListener("click", () => P.nudge(-SKIP));
-  fwdBtn.addEventListener("click", () => P.nudge(SKIP));
+  playBtn.addEventListener("click", () => {
+    if (!source.paused) source.pause();
+    else if (source === audio) P.play();
+    else source.play().catch(() => {});
+  });
+  function skip(delta) {
+    if (source === audio) { P.nudge(delta); return; }
+    const d = source.duration;
+    if (d && isFinite(d)) source.currentTime = Math.min(d, Math.max(0, source.currentTime + delta));
+  }
+  backBtn.addEventListener("click", () => skip(-SKIP));
+  fwdBtn.addEventListener("click", () => skip(SKIP));
 
   function fmt(s) {
     if (!isFinite(s)) return "--:--";
@@ -496,29 +524,34 @@
     const sec = s % 60;
     return `${m}:${sec < 10 ? "0" : ""}${sec}`;
   }
+  // The right-hand time, and the tucked-away line, count down (Ian, Dec 1).
+  const left = (s) => (isFinite(s) ? `\u2212${fmt(s)}` : "--:--");
+  durEl.setAttribute("data-pb-mini-time", "");
   let scrubbing = false;
   function showTime() {
-    const d = audio.duration;
-    curEl.textContent = fmt(audio.currentTime || 0);
-    durEl.textContent = fmt(d);
+    const d = source.duration;
+    const now = source.currentTime || 0;
+    curEl.textContent = fmt(now);
+    durEl.textContent = left(d - now);
     if (!scrubbing) {
-      const pct = d && isFinite(d) ? audio.currentTime / d : 0;
+      const pct = d && isFinite(d) ? now / d : 0;
       scrub.value = String(Math.round(pct * 1000));
       bar.style.setProperty("--mo-pct", `${pct * 100}%`);
     }
-    scrub.setAttribute("aria-valuetext", `${fmt(audio.currentTime || 0)} of ${fmt(d)}`);
+    scrub.setAttribute("aria-valuetext", `${fmt(now)} of ${fmt(d)}`);
   }
   scrub.addEventListener("input", () => {
     scrubbing = true;
-    const d = audio.duration;
-    if (d && isFinite(d)) audio.currentTime = (Number(scrub.value) / 1000) * d;
-    curEl.textContent = fmt(audio.currentTime);
+    const d = source.duration;
+    if (d && isFinite(d)) source.currentTime = (Number(scrub.value) / 1000) * d;
+    curEl.textContent = fmt(source.currentTime);
+    durEl.textContent = left(d - source.currentTime);
   });
   scrub.addEventListener("change", () => { scrubbing = false; showTime(); });
 
   audio.addEventListener("play", () => {
-    bar.classList.add("is-playing");
-    playBtn.setAttribute("aria-label", "Pause");
+    if (music && !music.paused) music.pause();
+    setSource(audio);
     dismissed = false;
     if (!started) {
       started = true;
@@ -528,18 +561,30 @@
     checkPast();
     tick();
   });
-  audio.addEventListener("pause", () => {
-    bar.classList.remove("is-playing");
-    playBtn.setAttribute("aria-label", "Play");
-  });
-  audio.addEventListener("timeupdate", () => { showTime(); tick(); });
+  audio.addEventListener("pause", () => { if (source === audio) paintPlaying(); });
+  audio.addEventListener("timeupdate", () => { if (source === audio) showTime(); tick(); });
   audio.addEventListener("seeked", tick);
-  audio.addEventListener("loadedmetadata", showTime);
+  audio.addEventListener("loadedmetadata", () => { if (source === audio) showTime(); });
+
+  if (music) {
+    music.addEventListener("play", () => {
+      if (!audio.paused) audio.pause();
+      setSource(music);
+      dismissed = false;
+      checkPast();
+    });
+    music.addEventListener("pause", () => { if (source === music) paintPlaying(); });
+    music.addEventListener("timeupdate", () => { if (source === music) showTime(); });
+    music.addEventListener("loadedmetadata", () => { if (source === music) showTime(); });
+  }
 
   function onEpisode(ep) {
     if (!ep) return;
-    titleEl.textContent = ep.title || "The Daily Liturgy";
-    durEl.textContent = ep.duration ? fmt(Number(ep.duration)) : "--:--";
+    epTitle = ep.title || "The Daily Liturgy";
+    if (source === audio) {
+      titleEl.textContent = epTitle;
+      durEl.textContent = ep.duration ? left(Number(ep.duration)) : "--:--";
+    }
     loadTranscript(ep);
     checkPast();
   }

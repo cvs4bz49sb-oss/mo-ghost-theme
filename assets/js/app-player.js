@@ -54,7 +54,9 @@
     if (close) close.appendChild(svg("app-pb-ico", ICONS.close));
 
     const title = bar.querySelector(".mo-player-title");
-    const cur = bar.querySelector(".mo-player-time:not(.mo-player-time--dur)");
+    // The time the tucked line shows: elapsed, unless the bar marks another
+    // (the Daily Liturgy bar counts down).
+    const cur = bar.querySelector("[data-pb-mini-time]") || bar.querySelector(".mo-player-time:not(.mo-player-time--dur)");
     const mini = document.createElement("div");
     mini.className = "app-pb-mini";
     mini.setAttribute("aria-hidden", "true");
