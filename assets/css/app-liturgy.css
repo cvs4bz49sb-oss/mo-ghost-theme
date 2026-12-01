@@ -389,3 +389,7 @@
 .dlr-ambient-k { font: 600 11px/1.3 var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; color: #96694c; }
 .dlr-ambient-t { font: 400 15px/1.35 var(--font-body); color: inherit; opacity: 0.85; }
 html[data-theme="dark"] .dlr-ambient-k { color: #d9b49a; }
+
+/* Options: Light / Dark sits on its own line, apart from Devotional / Bible in 2 Years. */
+.dlr-page .dlr-theme-row { flex-basis: 100%; }
+@media (max-width: 840px) { .dlr-page .dlr-theme-row { justify-content: flex-start; } }
