@@ -1206,9 +1206,12 @@ a.btn-solid:focus-visible {
   background: var(--color-page);
 }
 
+/* minmax(0, ...): a plain fr track has an auto minimum, so wide content
+   (the feature plate's aspect-ratio box) can widen the left column on
+   re-layout and squeeze Must Reads. */
 .today-grid {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 48px;
   align-items: stretch;
 }
@@ -1407,6 +1410,7 @@ a.btn-solid:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 0;
+  min-width: 0;
 }
 
 /* Weekly Digest card under the homepage feature (signed-out only). It
