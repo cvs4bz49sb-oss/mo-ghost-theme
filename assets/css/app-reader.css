@@ -24,6 +24,9 @@
   html.frm-on[data-theme="dark"] { --fhot: #dc9b8a; }
 
   /* The engine's own chrome: hidden, still on the page for app-reader.js to press. */
+  /* The mockup's reader has no Home Screen strip (tfrOpen hides it). In the
+     flow above #app it pushed the text a strip's height under the fixed header. */
+  html.frm-on .app-install { display: none !important; }
   html.frm-on .tfr-rail,
   html.frm-on header.ph.fr-reader-head > :not(.frm-head),
   html.frm-on nav.frthumb,
@@ -48,6 +51,16 @@
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
+  /* The skin pads the text by the masthead plus the toolbar (--mo-head + --phh).
+     The toolbar box above already includes the masthead, so that counted it
+     twice and left a gap of a masthead and more under the dock (Ian, 2026-11-30,
+     On Loving God). The text starts one toolbar down, and the mockup's 20px
+     (the reading padding and the chip's own margin) does the rest. */
+  html.frm-on #app.faith-port-read-page #scroll { padding-top: var(--phh, 0px); scroll-padding-top: var(--phh, 0px); }
+  html.frm-on #app.faith-port-read-page #scroll > .main { padding-top: 0; }
+  /* A work that starts mid-volume opens on its "Previous in PL 182" link: first, 20px under the dock. */
+  html.frm-on #app #reading > #volprev { margin-top: 0; padding-top: 6px; }
+
   html.frm-on .frm-head {
     display: block;
     pointer-events: auto;
@@ -106,6 +119,38 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+  /* Your place: a quiet tick after the page chip, and the "back where you stopped" line. */
+  .frm-head .frm-saved {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 4px;
+    font-size: 12px;
+    color: var(--fmut);
+    vertical-align: 1px;
+  }
+  .frm-head .frm-saved[hidden], .frm-head .frm-resume[hidden] { display: none; }
+  .frm-saved svg { width: 14px; height: 14px; }
+  .frm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .frm-head .frm-resume {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 -20px;
+    padding: 4px 8px 4px 20px;
+    border-top: 1px solid var(--fbor);
+    font-size: 14px;
+    color: var(--ffg);
+  }
+  .frm-head .frm-resume p { flex: 1; margin: 0; line-height: 1.4; }
+  .frm-head .frm-resume-go {
+    min-height: 36px;
+    color: var(--ffg);
+    text-decoration: underline;
+    text-decoration-color: var(--fhot);
+    text-underline-offset: 3px;
+  }
+  .frm-head .frm-resume-x { display: grid; place-items: center; flex: none; width: 44px; height: 44px; color: var(--fmut); }
+  .frm-resume-x svg { width: 18px; height: 18px; }
   .frm-pager { display: flex; align-items: center; gap: 2px; margin-left: auto; }
   .frm-head .frm-pager button {
     display: inline-flex;
@@ -452,4 +497,91 @@
     .frm-head-in .frm-dock { margin-left: -20px; margin-right: -20px; }
     .frm-panel, html.frm-on .fr-tt-modal .fr-tt-box { left: 50%; right: auto; width: 560px; margin-left: -280px; border: 1px solid var(--fbor); border-bottom: 0; }
   }
+  /* ── Music while you read: the essays' audio player (.mo-player in
+     screen.css and app-essay.css), four songs and play/pause ── */
+  .frm-music {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--app-tabbar-h, 0px);
+    z-index: 980;
+    padding: 26px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    border-radius: 14px 14px 0 0;
+    background: rgb(170, 78, 53);
+    color: #fff;
+    font: 400 17px/1.55 var(--fserif);
+    box-shadow: 0 -10px 30px -14px rgba(45, 41, 39, 0.5);
+    box-sizing: border-box;
+  }
+  .frm-music[hidden] { display: none; }
+  .frm-music button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: normal;
+    text-transform: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .frm-music .frm-music-handle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 30px;
+    display: grid;
+    place-items: center;
+  }
+  .frm-music-grip { width: 36px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.55); }
+  .frm-music-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    grid-template-areas: "songs close" "play play";
+    align-items: center;
+    gap: 4px 10px;
+  }
+  .frm-music-songs { grid-area: songs; display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+  .frm-music .frm-music-songs button {
+    position: relative;
+    min-height: 36px;
+    padding: 0 8px;
+    font-size: 13px;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  .frm-music .frm-music-songs button::after { content: ""; position: absolute; inset: -4px 0; }
+  .frm-music .frm-music-songs button[aria-checked="true"] {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .frm-music .frm-music-close { grid-area: close; display: grid; place-items: center; width: 44px; height: 44px; }
+  .frm-music .frm-music-play {
+    grid-area: play;
+    justify-self: center;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    margin-top: 4px;
+    border-radius: 50%;
+    background: #fff;
+    color: #b4502f;
+  }
+  .frm-music-ico { display: block; width: 18px; height: 18px; }
+  .frm-music-play .frm-music-ico { width: 20px; height: 20px; }
+  .frm-music.is-playing .frm-music-ico--play, .frm-music:not(.is-playing) .frm-music-ico--pause { display: none; }
+  .frm-music :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  /* Tucked: only the grip strip shows, as the essay player's sliver. */
+  .frm-music.is-collapsed { padding: 30px 16px 0; background: rgb(170, 78, 53); }
+  .frm-music.is-collapsed .frm-music-inner { display: none; }
+  /* The last lines of a page never sit under the player. */
+  html.frm-on.frm-music-on #app #scroll #reading { padding-bottom: calc(40px + var(--app-tabbar-h, 0px) + var(--frm-music-h, 0px)); }
+
 }
