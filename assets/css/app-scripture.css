@@ -1,0 +1,69 @@
+/*
+ * The Scripture reader on phones and tablets (custom-scripture-dev.hbs, Ian 2026-11-30: "really bad" on mobile; it opened on the
+ * commentary instead of the text). Under 900px the commentary pane is a sheet over the text (commentary-pane.css). Here it starts shut:
+ * the page opens on the chapter, a verse tapped slides the sheet up on that verse, and Close, the same verse again, Escape, Back or a
+ * drag down from its lowest stop put it away with the text where the reader left it. app-scripture.js opens and shuts it by
+ * html.sd-sheet-open. The first screen also carries the text now: the hero is one line and the passage bar loses its eyebrows. The
+ * app's tab bar shows here (assets/js/boot/app-shell.js) while the sheet is shut; open, the sheet has the foot of the screen.
+ *
+ * Every rule sits inside the 899px query, where the sheet exists, so desktop is untouched. This file loads in the head, ahead of
+ * commentary-pane.css and scripture-dev.css, which is why the selectors carry html.cp-site-mo or main.sd: a single class would lose.
+ */
+@media (max-width: 899px) {
+
+  /* ---- The sheet, shut until a verse is tapped ---- */
+  html.cp-site-mo:not(.sd-sheet-open) .cp-pane { visibility: hidden; transform: translateY(calc(100% + 24px)); box-shadow: none; }
+  html.cp-site-mo:not(.sd-sheet-open) body.cp-on,
+  html.cp-site-mo:not(.sd-sheet-open) body.cp-on.cp-peek { padding-bottom: 0; }
+  /* open, the sheet takes the foot of the screen from the tab bar (the bar sits at 1095, over everything else) */
+  html.cp-site-mo.sd-sheet-open .app-tabbar { display: none; }
+  /* the verse the shut pane follows is not marked: only a verse the reader chose is */
+  html.cp-site-mo:not(.sd-sheet-open) body.cp-on .bible-verse.cp-focus:not(.is-active) { background: none; }
+  /* the pane's own Close row is replaced by the Close in the grip's row (app-scripture.js) */
+  html.cp-site-mo body .cp-pane > .cp-top:has(> .cp-close:not([hidden])) { display: none; }
+  html.cp-site-mo .cp-pane > .sd-sheet-close {
+    grid-area: grip; justify-self: end; align-self: center; position: sticky; top: 0; z-index: 4;
+    display: inline-grid; place-items: center; width: 32px; height: 32px; margin: 0 -6px 0 0; padding: 0;
+    color: var(--cp-muted); background: var(--cp-paper); border: 1px solid var(--cp-rule); border-radius: 50%; cursor: pointer;
+  }
+  html.cp-site-mo .cp-pane > .sd-sheet-close::after { content: ""; position: absolute; inset: -6px; }
+  html.cp-site-mo .cp-pane > .sd-sheet-close svg { width: 16px; height: 16px; }
+  html.cp-site-mo .cp-pane > .sd-sheet-close:hover { color: var(--cp-ink); border-color: var(--cp-ink); }
+  html.cp-site-mo .cp-pane > .sd-sheet-close:focus-visible { outline: 2px solid var(--cp-accent, var(--sd-accent)); outline-offset: 2px; }
+
+  /* ---- The first screen: the hero is the title alone ---- */
+  main.sd-reader > .bhero.bhero--tool { padding: 22px 0 18px; }
+  main.sd-reader > .bhero .bhero-kicker { margin-bottom: 6px; }
+  main.sd-reader > .bhero h1 { margin: 0; font-size: 34px; line-height: 1.1; }
+  main.sd-reader > .bhero .bhero-sub { display: none; }
+
+  /* ---- The passage bar: the selects name themselves (John, 1, ESV); the eyebrows stay for screen readers ---- */
+  main.sd .sd-bar-inner .bible-control-label {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  main.sd .sd-bar-inner { align-items: center; }
+
+  /* ---- Dark mode: in the chapter heading's row, not a row of its own ---- */
+  main.sd > .sd-viewbar { position: relative; z-index: 2; height: 0; padding: 0; }
+  main.sd > .sd-viewbar .sd-viewbar-row { position: absolute; top: 14px; right: 16px; }
+
+  /* ---- The end of the chapter: the way on, without going back up to the bar ---- */
+  .sd-endnav { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; padding-top: 18px; padding-bottom: 8px; border-top: 1px solid var(--color-rule, #ddd5c8); }
+  .sd-endnav[hidden] { display: none; }
+  .sd-endnav button {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; max-width: 48%; padding: 8px 2px;
+    font: 400 16px/1.3 var(--font-body); color: var(--color-dark); background: none; border: 0; cursor: pointer; text-align: left;
+  }
+  .sd-endnav button[data-dir="1"] { margin-left: auto; text-align: right; }
+  .sd-endnav button[hidden] { display: none; }
+  .sd-endnav button:hover { color: var(--sd-accent, var(--color-primary)); }
+  .sd-endnav button:focus-visible { outline: 2px solid var(--sd-accent, var(--color-primary)); outline-offset: 2px; }
+}
+
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  /* shutting, the sheet slides down before it is hidden; opening, it is shown at once and slides up (commentary-pane.css) */
+  html.cp-site-mo:not(.sd-sheet-open) .cp-pane { transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.24s; }
+}
+
+/* the end-of-chapter row belongs to the phone's reading: a wide screen has the bar beside the text */
+@media (min-width: 900px) { .sd-endnav { display: none; } }
