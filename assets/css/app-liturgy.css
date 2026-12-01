@@ -375,7 +375,7 @@
 }
 
 /* Music while you read (all widths): a round copper button and a two-line label. */
-.dlr-ambient { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; }
+.dlr-ambient { display: flex; align-items: center; gap: 14px; margin: 22px 0 24px; }
 .dlr-ambient-btn {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
   width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
