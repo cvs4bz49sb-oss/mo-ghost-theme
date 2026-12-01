@@ -1,0 +1,61 @@
+{{!-- The dashboard's Notifications section on phones and tablets (mockup
+     notifBlock()), for any signed-in reader: partials/dashboard-body.hbs for
+     members, partials/app-join.hbs for free subscribers. assets/js/app-push.js
+     shows one state and talks to the mo-push worker; the base URL here is the
+     one in default.hbs's connect-src and mo-trusted-hosts. Lines marked
+     data-app-push-os show only on that kind of device. --}}
+<section class="app-push app-only" data-app-push data-push-api="https://mo-push.mo-podcast-feed.workers.dev" data-push-sw="{{asset "sw.js"}}" aria-labelledby="app-push-title" hidden>
+  <h2 class="app-dash-label" id="app-push-title">Notifications</h2>
+
+  <div data-app-push-state="browser" hidden>
+    <p class="app-push-note" data-app-push-os="ios">On iPhone and iPad, notifications come through the Home Screen app.</p>
+    <p class="app-push-note" data-app-push-os="other">Notifications come through the Home Screen app.</p>
+    <button type="button" class="app-push-link" data-app-install-open data-hm-goal="app-push-show-me-how">Show me how</button>
+  </div>
+
+  <div data-app-push-state="off" hidden>
+    <p class="app-push-note">Nothing is turned on for this device.</p>
+  </div>
+
+  <div class="app-push-actions" data-app-push-turn-on hidden>
+    <button type="button" class="app-push-btn" data-app-push-ask-open data-hm-goal="app-push-ask-again">Turn on notifications</button>
+  </div>
+
+  <div data-app-push-state="on" hidden>
+    <ul class="app-push-toggles" data-app-push-toggles>
+      <li class="app-push-tg">
+        <div class="app-push-tg-main">
+          <div><p class="app-push-tg-t" id="app-push-tg-essays">New essays</p><p class="app-push-tg-d">A notice when a new essay is published.</p></div>
+          <button type="button" class="app-push-switch" role="switch" aria-checked="true" aria-labelledby="app-push-tg-essays" data-app-push-pref="essays"><span></span></button>
+        </div>
+      </li>
+      <li class="app-push-tg">
+        <div class="app-push-tg-main">
+          <div><p class="app-push-tg-t" id="app-push-tg-liturgy">Daily Liturgy each morning</p><p class="app-push-tg-d">The day&rsquo;s devotional at the time you choose.</p></div>
+          <button type="button" class="app-push-switch" role="switch" aria-checked="true" aria-labelledby="app-push-tg-liturgy" data-app-push-pref="liturgy"><span></span></button>
+        </div>
+        <label class="app-push-time"><span>Send at</span><input type="time" value="07:00" data-app-push-time></label>
+      </li>
+      <li class="app-push-tg">
+        <div class="app-push-tg-main">
+          <div><p class="app-push-tg-t" id="app-push-tg-podcasts">New podcast episodes</p><p class="app-push-tg-d">Mere Fidelity, Christians Reading Classics and The Daily Liturgy Podcast.</p></div>
+          <button type="button" class="app-push-switch" role="switch" aria-checked="false" aria-labelledby="app-push-tg-podcasts" data-app-push-pref="podcasts"><span></span></button>
+        </div>
+      </li>
+    </ul>
+    <p class="app-push-note">Notifications are on for this device.</p>
+    <button type="button" class="app-push-link" data-app-push-off data-hm-goal="app-push-off">Turn off on this device</button>
+  </div>
+
+  <div data-app-push-state="denied" hidden>
+    <p class="app-push-note" data-app-push-os="ios">Notifications are blocked for Mere O. To allow them, open Settings, then Notifications, then Mere O.</p>
+    <p class="app-push-note" data-app-push-os="other">Notifications are blocked for Mere O. To allow them, open Settings, then Apps, then Mere O, then Notifications.</p>
+  </div>
+
+  <div data-app-push-state="unsupported" hidden>
+    <p class="app-push-note" data-app-push-os="ios">Notifications need iOS 16.4 or later on this device.</p>
+    <p class="app-push-note" data-app-push-os="other">This browser cannot receive notifications.</p>
+  </div>
+
+  <p class="app-push-note" data-app-push-error role="alert" hidden></p>
+</section>
