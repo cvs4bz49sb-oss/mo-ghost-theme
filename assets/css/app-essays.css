@@ -18,6 +18,15 @@
     font: 400 17px/1.55 var(--font-body);
   }
   .ae a { text-decoration: none; }
+  /* A tapped card keeps its type clean: iOS leaves :hover on after a tap and the
+     site's link underline then ran under every line (Ian, Nov 30). A press dims
+     the card instead. */
+  .ae .ae-open, .ae .ae-open:hover, .ae .ae-open:focus, .ae .ae-open:active,
+  .ae .ae-open *, .ae .ae-open:hover *, .ae .ae-open:active *,
+  .ae .ae-row, .ae .ae-row:hover, .ae .ae-row:focus, .ae .ae-row:active,
+  .ae .ae-row *, .ae .ae-row:hover *, .ae .ae-row:active * { text-decoration: none; }
+  .ae .ae-open, .ae .ae-row { -webkit-tap-highlight-color: transparent; transition: opacity 0.15s ease; }
+  .ae .ae-open:active, .ae .ae-row:active { opacity: 0.75; }
 
   /* ---------- What's new ---------- */
   .ae .ae-hero {
