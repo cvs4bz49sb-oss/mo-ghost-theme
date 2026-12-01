@@ -23,26 +23,51 @@ self.addEventListener("push", (event) => {
     console.error("push payload is not JSON", err && err.message);
   }
   const title = (note && note.title) || "Mere Orthodoxy";
-  event.waitUntil(self.registration.showNotification(title, {
-    body: (note && note.body) || "",
-    tag: (note && note.tag) || undefined,
-    icon: (note && note.icon) || ICON,
-    badge: (note && note.icon) || ICON,
-    data: {url: (note && note.url) || "/"},
-  }));
+  const nid = note && typeof note.nid === "string" ? note.nid : undefined;
+  event.waitUntil(Promise.all([
+    self.registration.showNotification(title, {
+      body: (note && note.body) || "",
+      tag: (note && note.tag) || undefined,
+      icon: (note && note.icon) || ICON,
+      badge: (note && note.icon) || ICON,
+      data: {url: (note && note.url) || "/", nid},
+    }),
+    report(nid, "delivered"),
+  ]));
 });
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const raw = (event.notification.data && event.notification.data.url) || "/";
+  const data = event.notification.data || {};
+  const raw = data.url || "/";
   const target = new URL(raw, self.location.origin);
   // A payload may only open this site.
   const url = target.origin === self.location.origin ? target.href : `${self.location.origin}/`;
-  event.waitUntil(self.clients.matchAll({type: "window", includeUncontrolled: true}).then((windows) => {
-    const open = windows.find((w) => w.url === url);
-    return open ? open.focus() : self.clients.openWindow(url);
-  }));
+  event.waitUntil(Promise.all([
+    self.clients.matchAll({type: "window", includeUncontrolled: true}).then((windows) => {
+      const open = windows.find((w) => w.url === url);
+      return open ? open.focus() : self.clients.openWindow(url);
+    }),
+    report(data.nid, "opened"),
+  ]));
 });
+
+// Delivered and opened counts for a send that carries an nid. A failure here
+// must never hold up or fail the notification, so it resolves either way.
+function report(nid, kind) {
+  if (typeof nid !== "string" || !trustedApi()) return Promise.resolve();
+  return self.registration.pushManager.getSubscription()
+    .then((sub) => sub && fetch(`${API}/v1/event`, {
+      method: "POST",
+      keepalive: true,
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({endpoint: sub.endpoint, nid, kind}),
+    }))
+    .then((res) => {
+      if (res && !res.ok) console.warn(`push ${kind} event not recorded: mo-push ${res.status}`);
+    })
+    .catch((err) => console.warn(`push ${kind} event not recorded`, err && err.message));
+}
 
 // The member's JWT goes only to an https worker on Mere Orthodoxy's own
 // workers.dev account, whatever the registration URL says.
