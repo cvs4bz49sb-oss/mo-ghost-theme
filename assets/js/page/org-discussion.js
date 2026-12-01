@@ -95,7 +95,11 @@
   function open() {
     document.querySelectorAll(".dashboard-page > .dashboard-hero, .dashboard-page > .dashboard-body").forEach((s) => { s.hidden = true; });
     root.hidden = false;
-    document.documentElement.classList.add("org-thread-open");
+    // no-app-tabbar is the app shell's own switch (boot/app-shell.js): it hides
+    // the tab bar and zeroes its reserved height, which a page stylesheet
+    // cannot reliably override because screen.min.css loads after it.
+    document.documentElement.classList.add("org-thread-open", "no-app-tabbar");
+    document.documentElement.classList.remove("show-app-install");
     window.scrollTo(0, 0);
     const fit = () => document.documentElement.style.setProperty("--org-thread-top", `${Math.max(0, root.getBoundingClientRect().top)}px`);
     fit();
