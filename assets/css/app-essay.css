@@ -138,9 +138,9 @@
   /* Institution admins also get a Push button (institution-push.js appends it to the
      icons bar). The five reader tools stay on one line and Push takes its own line
      under them: the icons bar's children join the outer row, and Push wraps. */
-  body.post-template .article-actions:has(.institution-push:not([hidden])) { flex-wrap: wrap; justify-content: center; row-gap: 14px; }
+  body.post-template .article-actions:has(.institution-push:not([hidden])) { flex-wrap: wrap; justify-content: center; row-gap: 36px; }
   body.post-template .article-actions:has(.institution-push:not([hidden])) .article-actions-icons { display: contents; }
-  body.post-template .article-actions .institution-push { order: 1; flex-basis: 100%; justify-content: center; font-family: var(--font-body); }
+  body.post-template .article-actions .institution-push { order: 1; flex-basis: 100%; justify-content: center; font-family: var(--font-body); margin-top: 6px; }
   body.post-template .article-actions .article-audio-trigger,
   body.post-template .article-actions .article-bookmark,
   body.post-template .article-actions .article-pdf,
