@@ -19,17 +19,8 @@
   html.cp-site-mo.sd-sheet-open .app-tabbar { display: none; }
   /* the verse the shut pane follows is not marked: only a verse the reader chose is */
   html.cp-site-mo:not(.sd-sheet-open) body.cp-on .bible-verse.cp-focus:not(.is-active) { background: none; }
-  /* the pane's own Close row is replaced by the Close in the grip's row (app-scripture.js) */
+  /* the pane's own Close row is replaced by the Close in the sheet's head (app-scripture.js) */
   html.cp-site-mo body .cp-pane > .cp-top:has(> .cp-close:not([hidden])) { display: none; }
-  html.cp-site-mo .cp-pane > .sd-sheet-close {
-    grid-area: grip; justify-self: end; align-self: center; position: sticky; top: 0; z-index: 4;
-    display: inline-grid; place-items: center; width: 32px; height: 32px; margin: 0 -6px 0 0; padding: 0;
-    color: var(--cp-muted); background: var(--cp-paper); border: 1px solid var(--cp-rule); border-radius: 50%; cursor: pointer;
-  }
-  html.cp-site-mo .cp-pane > .sd-sheet-close::after { content: ""; position: absolute; inset: -6px; }
-  html.cp-site-mo .cp-pane > .sd-sheet-close svg { width: 16px; height: 16px; }
-  html.cp-site-mo .cp-pane > .sd-sheet-close:hover { color: var(--cp-ink); border-color: var(--cp-ink); }
-  html.cp-site-mo .cp-pane > .sd-sheet-close:focus-visible { outline: 2px solid var(--cp-accent, var(--sd-accent)); outline-offset: 2px; }
 
   /* ---- The first screen: the hero is the title alone ---- */
   main.sd-reader > .bhero.bhero--tool { padding: 22px 0 18px; }
@@ -67,3 +58,138 @@
 
 /* the end-of-chapter row belongs to the phone's reading: a wide screen has the bar beside the text */
 @media (min-width: 900px) { .sd-endnav { display: none; } }
+
+/* ═══════════════════════════════════════════════════════════════
+   THE SHEET AS A READING SHEET (Ian, 2026-11-30: "this whole TFR scripture drawer could be built so much better. It's such a mess")
+   The pane's own parts, placed and dressed for a phone; app-scripture.js marks the pane .sd-sheet and adds the parts it lacks: the
+   head (the verse and its words, Close), the commentary's one row (‹ the one being read ▾ ›, its list behind ▾), "Open in the
+   reader" after the note, the verse's Citations panel moved into the sheet, and the Verse Desk as a link at the foot. The rows of key
+   commentaries are hidden; ‹ › step through them and ▾ opens the full list, searchable, the one being read marked.
+   Pinned at the top while the sheet scrolls: the grip, the head and the four views, which fit the width.
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 899px) {
+  /* open, the sheet takes 70% of the screen; the site's header and The Faith Received's bar are put away, so nothing shows cut off
+     above it, and the full sheet runs to the top */
+  html.cp-site-mo:root body.cp-on { --cp-half: 70dvh; }
+  html.cp-site-mo.sd-sheet-open body.cp-on,
+  html.cp-site-mo.sd-sheet-open body.cp-on.cp-peek { padding-bottom: 70dvh; }
+  html.cp-site-mo.sd-sheet-open .site-header,
+  html.cp-site-mo.sd-sheet-open .tfr-rail { visibility: hidden; }
+  html.cp-site-mo.sd-sheet-open body.cp-on .bible-verse { scroll-margin-top: 16px; }
+  html.cp-site-mo body .cp-pane.sd-sheet { --sd-top: env(safe-area-inset-top, 0px); --sd-pin: 152px; }
+
+  html.cp-site-mo body .cp-pane.sd-sheet {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "grip grip" "head head" "tabs tabs" "list list" "where lang" "body body" "read read" "creeds creeds" "rec rec" "cites cites" "foot foot" "desk desk" "tell tell";
+    padding-left: 16px; padding-right: 16px;
+    scroll-padding-top: calc(var(--sd-pin) + 8px);
+  }
+  html.cp-site-mo body .cp-pane.sd-sheet > .cp-top,
+  html.cp-site-mo body .cp-pane.sd-sheet :is(.cp-cur, .cp-keys) { display: none; }
+
+  /* ---- pinned: the grip, the head, the views ---- */
+  html.cp-site-mo body .cp-pane.sd-sheet > .cp-grip { grid-area: grip; height: 20px; margin: 0 -16px; position: sticky; top: 0; }
+  html.cp-site-mo body .cp-pane.sd-sheet > .sd-sh-head {
+    grid-area: head; position: sticky; top: 20px; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px;
+    height: 48px; margin: 0 -16px; padding: 0 16px; background: var(--cp-paper);
+  }
+  .sd-sh-ref { margin: 0; font: 600 16px/1.3 var(--font-body); color: var(--cp-ink); }
+  .sd-sh-words { margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 13.5px; line-height: 1.35; color: var(--cp-muted); }
+  .sd-sh-close {
+    grid-column: 2; grid-row: 1 / span 2; position: relative; display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0;
+    color: var(--cp-muted); background: var(--cp-paper); border: 1px solid var(--cp-rule); border-radius: 50%; cursor: pointer;
+  }
+  .sd-sh-close::after { content: ""; position: absolute; inset: -6px; }
+  .sd-sh-close svg { width: 16px; height: 16px; }
+  .sd-sh-close:hover { color: var(--cp-ink); border-color: var(--cp-ink); }
+  .sd-sh-close:focus-visible { outline: 2px solid var(--cp-accent); outline-offset: 2px; }
+
+  /* the views: one segmented control the width of the sheet */
+  html.cp-site-mo body .cp-pane.sd-sheet > .cp-tabs {
+    grid-area: tabs; position: sticky; top: 68px; z-index: 2; display: grid; grid-template-columns: repeat(var(--sd-views, 4), minmax(0, 1fr)); gap: 0;
+    overflow: visible; margin: 0 -16px 10px; padding: 2px 16px 4px; background: var(--cp-paper); border-bottom: 1px solid var(--cp-rule); box-shadow: none;
+    -webkit-mask-image: none; mask-image: none;
+  }
+  html.cp-site-mo body .cp-pane.sd-sheet > .cp-tabs > button {
+    min-width: 0; min-height: 34px; margin: 0; padding: 0; border: 1px solid var(--cp-rule); border-left-width: 0; border-radius: 0;
+    background: none; color: var(--cp-muted); font: 400 13px/1.2 var(--font-body); letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: none;
+  }
+  html.cp-site-mo body .cp-pane.sd-sheet > .cp-tabs > button:first-child { border-left-width: 1px; border-radius: 3px 0 0 3px; }
+  html.cp-site-mo body .cp-pane.sd-sheet > .cp-tabs > button:nth-last-child(1 of button:not([hidden])) { border-radius: 0 3px 3px 0; }
+  html.cp-site-mo body .cp-pane.sd-sheet > .cp-tabs > button[hidden] { display: none; }
+  html.cp-site-mo body .cp-pane.sd-sheet > .cp-tabs > button[aria-pressed="true"] { background: var(--cp-ink); color: var(--cp-paper); border-color: var(--cp-ink); }
+  html.cp-site-mo body .cp-pane.sd-sheet > .cp-tabs > button::after { content: none; }
+  html.cp-site-mo body .cp-pane.sd-sheet > .cp-tabs > button:focus-visible { outline: 2px solid var(--cp-accent); outline-offset: 2px; position: relative; z-index: 1; }
+  html.cp-site-mo body .cp-pane.sd-sheet > .cp-tabs > .cp-desk { display: none; }
+
+  /* ---- Commentary: the one being read, one row ---- */
+  html.cp-site-mo body .cp-pane.sd-sheet .cp-tabs > .sd-sh-sel { grid-column: 1 / -1; display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; height: 40px; margin: 2px -8px 0; }
+  html.cp-site-mo body .cp-pane.sd-sheet:not([data-tab="c"]) > .sd-sh-read,
+  html.cp-site-mo body .cp-pane.sd-sheet:not([data-tab="c"]) .cp-tabs > .sd-sh-sel { display: none; }
+  .sd-sh-step { position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; background: none; color: var(--cp-ink); font-size: 22px; line-height: 1; cursor: pointer; }
+  .sd-sh-step::after { content: ""; position: absolute; inset: -2px; }
+  .sd-sh-step[disabled] { color: var(--cp-rule); cursor: default; }
+  .sd-sh-pick { display: flex; align-items: baseline; justify-content: center; gap: 6px; min-width: 0; min-height: 40px; align-self: stretch; align-items: center; padding: 0 4px; border: 0; background: none; font: inherit; color: var(--cp-ink); cursor: pointer; }
+  .sd-sh-who { flex: none; font-weight: 600; font-size: 15px; }
+  .sd-sh-what { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 15px; color: var(--cp-muted); }
+  .sd-sh-caret { flex: none; font-size: 12px; color: var(--cp-muted); transition: transform 0.18s ease-out; }
+  .sd-sh-pick[aria-expanded="true"] .sd-sh-caret { transform: rotate(180deg); }
+  .sd-sh-step:focus-visible, .sd-sh-pick:focus-visible { outline: 2px solid var(--cp-accent); outline-offset: -2px; }
+
+  /* the note's line: where it is, small; English or Latin as two words; "Open in the reader" after the note */
+  html.cp-site-mo body .cp-pane.sd-sheet > .cp-where { grid-area: where; align-self: center; margin: 0 0 8px; font-size: 13px; line-height: 1.4; color: var(--cp-muted); }
+  html.cp-site-mo body .cp-pane.sd-sheet > .cp-where :is(.cp-where-who, .cp-go) { display: none; }
+  html.cp-site-mo body .cp-pane.sd-sheet .cp-lang { grid-area: lang; align-self: center; display: flex; gap: 0; margin: 0 0 8px 12px; border: 0; }
+  html.cp-site-mo body .cp-pane.sd-sheet .cp-lang button {
+    min-height: 32px; min-width: 0; padding: 0 6px; border: 0; border-radius: 0; background: none; color: var(--cp-muted); font-size: 13px; text-decoration: none;
+  }
+  html.cp-site-mo body .cp-pane.sd-sheet .cp-lang button + button { border-left: 1px solid var(--cp-rule); }
+  html.cp-site-mo body .cp-pane.sd-sheet .cp-lang button[aria-pressed="true"] { background: none; color: var(--cp-ink); font-weight: 600; }
+  html.cp-site-mo body .cp-pane.sd-sheet > .cp-body { grid-area: body; font-size: 17px; line-height: 1.6; }
+  html.cp-site-mo body .cp-pane.sd-sheet > .sd-sh-read { grid-area: read; margin: 12px 0 4px; font-size: 15px; }
+  .sd-sh-read a, .sd-sh-desk a { color: var(--cp-accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .sd-sh-read[hidden], .sd-sh-desk[hidden] { display: none; }
+  html.cp-site-mo body .cp-pane.sd-sheet > .cp-foot .cp-follow { font-size: 14px; }
+
+  /* the list behind ▾: the sheet is the list while it is open (the pane raises it to the full screen) */
+  html.cp-site-mo body .cp-pane.sd-sheet:has(.cp-list:not([hidden])) > :is(.cp-where, .cp-body, .sd-sh-read, .cp-creeds, .cp-foot, .sd-sh-desk, .cp-tell),
+  html.cp-site-mo body .cp-pane.sd-sheet:has(.cp-list:not([hidden])) .cp-lang { display: none; }
+  html.cp-site-mo body .cp-pane.sd-sheet .cp-list { grid-area: list; margin: 0; padding: 0; border: 0; }
+  html.cp-site-mo body .cp-pane.sd-sheet .cp-list .vr-dir-find { position: sticky; top: var(--sd-pin); z-index: 1; padding: 0 0 8px; background: var(--cp-paper); }
+  html.cp-site-mo body .cp-pane.sd-sheet .cp-list .vr-dir-find input { width: 100%; min-height: 44px; font-size: 16px; }
+  html.cp-site-mo body .cp-pane.sd-sheet .cp-list .vr-e-go,
+  html.cp-site-mo body .cp-pane.sd-sheet .cp-list .vr-e-pv { display: none; }
+  html.cp-site-mo body .cp-pane.sd-sheet .cp-list .vr-e-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 12px; border-bottom: 1px solid var(--cp-rule); }
+  html.cp-site-mo body .cp-pane.sd-sheet .cp-list .vr-e-read { grid-template-columns: minmax(0, 1fr); padding: 10px 0; }
+  html.cp-site-mo body .cp-pane.sd-sheet .cp-list .vr-e-pg { font-size: 13px; color: var(--cp-muted); }
+  html.cp-site-mo body .cp-pane.sd-sheet .cp-list .vr-e.is-cur .vr-e-t { font-weight: 600; }
+  html.cp-site-mo body .cp-pane.sd-sheet .cp-list .vr-e.is-cur .vr-e-t::before { content: "\2713\00a0"; color: var(--cp-accent); }
+
+  /* ---- Citations: the verse's panel, in the sheet ---- */
+  html.cp-site-mo body .cp-pane.sd-sheet > .sd-sh-cites { grid-area: cites; }
+  .cp-pane:not([data-tab="s"]) > .sd-sh-cites { display: none; }
+  /* the pane shrank to its views for Citations, the panel set in the text; here the panel is in the sheet, which keeps its height */
+  html.cp-site-mo.sd-sheet-open body .cp-pane.sd-sheet[data-tab="s"] {
+    height: var(--cp-full); transform: translateY(calc(var(--cp-below) + var(--cp-drag, 0px)));
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px) + var(--cp-below));
+  }
+  html.cp-site-mo body .cp-pane.sd-sheet[data-tab="s"] > :is(.cp-grip, .sd-sh-head, .sd-sh-cites, .sd-sh-desk) { display: revert; }
+  html.cp-site-mo body .cp-pane.sd-sheet[data-tab="s"] > .cp-grip { display: flex; }
+  html.cp-site-mo body .cp-pane.sd-sheet[data-tab="s"] > .sd-sh-head { display: grid; }
+  html.cp-site-mo body .sd-sh-cites .sd-panel { display: block; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+  /* the sheet's head names the verse and has Close */
+  html.cp-site-mo body .sd-sh-cites .sd-panel > .sd-panel-head { display: block; margin: 0 0 8px; padding: 0; border: 0; }
+  html.cp-site-mo body .sd-sh-cites .sd-panel > .sd-panel-head > :is(.sd-eyebrow, .sd-panel-ref, .sd-close, .sd-desk-link) { display: none; }
+
+  /* ---- Reception and Hymns: rows, not buttons in boxes ---- */
+  html.cp-site-mo body .cp-pane.sd-sheet .cp-rec-most { display: block; }
+  html.cp-site-mo body .cp-pane.sd-sheet .cp-rec-most button { display: inline; min-height: 0; margin: 0 10px 0 0; padding: 6px 0; border: 0; background: none; color: var(--cp-accent); text-decoration: underline; text-underline-offset: 3px; }
+  html.cp-site-mo body .cp-pane.sd-sheet .cp-rec-most button[aria-current="true"] { color: var(--cp-ink); text-decoration: none; font-weight: 600; }
+
+  html.cp-site-mo body .cp-pane.sd-sheet .vr-rec-head h3 { margin: 0 0 2px; font: 600 15px/1.3 var(--font-body); }
+
+  /* ---- the foot: the Verse Desk ---- */
+  html.cp-site-mo body .cp-pane.sd-sheet > .sd-sh-desk { grid-area: desk; margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--cp-rule); font-size: 15px; }
+}
+/* the sheet's own parts belong to the phone: beside the text on a wide screen the pane has its own head, rows and links */
+@media (min-width: 900px) { :is(.sd-sh-head, .sd-sh-sel, .sd-sh-read, .sd-sh-cites, .sd-sh-desk) { display: none; } }
