@@ -1,0 +1,118 @@
+/*
+ * The organizational membership box on /dashboard/ (partials/dashboard-body.hbs,
+ * filled by assets/js/dashboard-org.js). Desktop and phones: a framed, lightly
+ * tinted card with a deep orange top rule, the organization's name as its
+ * kicker, and the rows of the phone dashboard's "New on Mere Orthodoxy".
+ */
+.dash-org {
+  margin: 0 0 44px;
+  padding: 18px 22px 6px;
+  background: #fbf6ee;
+  border: 1px solid var(--color-card-border, #d9c6a7);
+  border-top: 3px solid var(--color-secondary, #c1593c);
+  border-radius: 3px;
+  color: var(--color-dark, #2d2927);
+}
+.dash-org[hidden] { display: none; }
+.dash-org-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.dash-org-kicker {
+  margin: 0;
+  font: 600 12px/1.35 var(--font-body);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-primary-text, #b45f3d);
+}
+.dash-org-new {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font: 600 14px/1.3 var(--font-body);
+  color: var(--color-secondary, #c1593c);
+}
+.dash-org-new[hidden] { display: none; }
+.dash-org-new::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.dash-org-title {
+  margin: 6px 0 10px;
+  font: 600 22px/1.25 var(--font-body);
+  color: var(--color-dark, #2d2927);
+}
+.dash-org-list { margin: 0; padding: 0; list-style: none; }
+.dash-org-item { border-top: 1px solid var(--color-card-border, #d9c6a7); }
+.dash-org-link {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  column-gap: 12px;
+  min-height: 56px;
+  padding: 12px 0;
+  color: var(--color-dark, #2d2927);
+  text-decoration: none;
+}
+.dash-org-link:hover { text-decoration: none; }
+.dash-org-link:hover .dash-org-item-title { color: var(--color-secondary, #c1593c); }
+.dash-org-link:focus-visible { outline: 2px solid var(--color-primary, #ee7d51); outline-offset: 2px; }
+.dash-org-plate {
+  grid-row: 1 / 4;
+  align-self: center;
+  width: 56px;
+  height: 56px;
+  background: #fff center / cover no-repeat;
+}
+.dash-org-plate--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 400 24px/1 var(--font-body);
+  color: var(--color-primary, #ee7d51);
+}
+.dash-org-kind {
+  align-self: end;
+  font: 600 12px/1.3 var(--font-body);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted, #6b6660);
+}
+.dash-org-mark { margin-right: 10px; color: var(--color-secondary, #c1593c); }
+.dash-org-item-title {
+  margin-top: 2px;
+  font: 600 16px/1.3 var(--font-body);
+}
+.dash-org-when {
+  align-self: start;
+  margin-top: 2px;
+  font: 400 14px/1.4 var(--font-body);
+  color: var(--color-muted, #6b6660);
+}
+.dash-org-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0 2px;
+  font: 400 15px/1.55 var(--font-body);
+  color: var(--color-dark, #2d2927);
+  text-decoration: underline;
+  text-decoration-color: var(--color-card-border, #d9c6a7);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.dash-org-all:hover { color: var(--color-dark, #2d2927); text-decoration-color: var(--color-primary, #ee7d51); }
+
+/* Phones: one of the dashboard's 28px-spaced sections, 16px inside. */
+@media (max-width: 840px) {
+  .app-dash .dash-org { margin: 28px 0 0; padding: 16px 16px 4px; }
+}

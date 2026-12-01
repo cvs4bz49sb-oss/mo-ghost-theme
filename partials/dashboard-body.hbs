@@ -97,6 +97,24 @@
 
         {{!-- What arrived today: Daily Liturgy, the day's essays, and the
              two shows. Horizontal rail, collapsible, above the cards. --}}
+        {{!-- Organizational membership (Ian, 2026-11-30): what the member's
+             organization has pushed to them, above New on Mere Orthodoxy,
+             with a count of what they have not seen yet. Hidden unless the
+             member belongs to an organization with something pushed;
+             assets/js/dashboard-org.js fills it (one box per organization)
+             from assets/js/org-feed.js, which also drives the dot on the
+             tab bar's Dashboard tab. Replaces the old Organizational
+             Membership card in the cards below. --}}
+        <section class="dash-org" data-org-box hidden>
+          <div class="dash-org-head">
+            <p class="dash-org-kicker" data-org-name></p>
+            <p class="dash-org-new" data-org-new hidden></p>
+          </div>
+          <h2 class="dash-org-title" data-org-title>Shared with you by <span data-org-name></span></h2>
+          <ul class="dash-org-list" data-org-list></ul>
+          <a class="dash-org-all" href="/dashboard/institution/"><span>See everything from <span data-org-name></span></span></a>
+        </section>
+
         {{> "dashboard-new"}}
 
         {{!-- Saved-content categories as click-through cards (was: <details>
@@ -137,20 +155,6 @@
             <h2 class="dash-card-title"><em>The Faith Received</em></h2>
             <p class="dash-card-meta">Works you&rsquo;ve saved and passages you&rsquo;ve kept.</p>
             <span class="dash-card-foot"><span class="dash-card-count" data-card-count="faith-received"></span><span class="dash-card-open">Open<span class="app-desk-only"> &rarr;</span></span></span>
-          </a>
-
-          {{!-- Institution card — revealed by dashboard.js (hydrateInstitutions)
-               only when the member belongs to an institution with curated
-               content. Click-through to the existing full page. --}}
-          <a class="dash-card" href="/dashboard/institution/" data-institution-card hidden>
-            <span class="dash-card-kind">Organizational Membership</span>
-            {{!-- The title is the organization's own name, filled by
-                 dashboard.js. The server default is a placeholder for the
-                 moment before the fetch lands, and for the case where it
-                 fails. --}}
-            <h2 class="dash-card-title"><em data-institution-card-name>Your organization</em></h2>
-            <p class="dash-card-meta">Essays and episodes picked for you.</p>
-            <span class="dash-card-foot"><span class="dash-card-count" data-institution-card-count></span><span class="dash-card-open">Open<span class="app-desk-only"> &rarr;</span></span></span>
           </a>
 
           {{!-- Refer a Friend — an action card (no standalone page; it carries

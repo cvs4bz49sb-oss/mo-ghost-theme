@@ -22,7 +22,10 @@
     {{#if @member}}
     <a class="app-tab" href="/dashboard/" data-app-tab="/dashboard/ /manage/ /email-preferences/" data-hm-goal="app-tab-dashboard">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c.6-3.8 3.7-6.2 7.5-6.2s6.9 2.4 7.5 6.2"/></svg>
-        <span>Dashboard</span>
+        <span>Dashboard<span class="visually-hidden" data-app-tab-dot-label></span></span>
+        {{!-- Something new from the member's organization: assets/js/org-feed.js
+             shows the dot and fills the label above ("…, 3 new from X"). --}}
+        <i class="app-tab-dot" data-app-tab-dot aria-hidden="true" hidden></i>
     </a>
     {{else}}
     <a class="app-tab" href="/membership/" data-app-tab="/membership/ /give/ /student/" data-hm-goal="app-tab-join">
@@ -31,3 +34,4 @@
     </a>
     {{/if}}
 </nav>
+{{#if @member}}<script src="{{asset "js/org-feed.js"}}" defer></script>{{/if}}

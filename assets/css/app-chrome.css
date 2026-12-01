@@ -320,3 +320,17 @@ html.show-app-install .app-install-note { line-height: 1.55; }
 html.show-app-install .app-install-end p { font-size: 16px; line-height: 1.45; }
 html.show-app-install .app-install-icon { line-height: 1.55; color: var(--color-dark); }
 html.show-app-install .app-install-icon img { border: 0; border-radius: 14px; object-fit: cover; }
+
+/* Dashboard tab: a dot on the icon when the member's organization has pushed
+   something they have not seen (partials/app-tabbar.hbs, assets/js/org-feed.js). */
+.app-tab-dot {
+  position: absolute;
+  top: 6px;
+  left: calc(50% + 7px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-secondary, #c1593c);
+  box-shadow: 0 0 0 2px var(--color-page, #f6f3f2);
+}
+.app-tab-dot[hidden] { display: none; }
