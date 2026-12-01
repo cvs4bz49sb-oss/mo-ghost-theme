@@ -141,15 +141,18 @@ function orgList(kind) {
         h("div", { class: "tiles" }, tile(orgs ? "Active organizations" : "Active groups", fmt(active.length), null, 0), tile("Members", fmt(members), null, 1),
           tile("Active in the last 30 days", fmt(on), members ? `${Math.round(on / members * 100)}% of members` : null, 2),
           orgs ? tile("Pushed in the last 30 days", fmt(active.reduce((n, o) => n + o.pushes_30, 0)), "Essays and episodes their admins sent", 3) : null,
-          orgs ? tile("Renewing in 60 days", fmt(soon), null, 4) : null),
+          orgs ? tile("Renewing in 60 days", fmt(soon), null, 4) : null,
+          orgs && active.some(o => o.discussions) ? tile("Discussion messages, 30 days", fmt(active.reduce((n, o) => n + (o.discussions?.messages_30 || 0), 0)),
+            "Counts only: message text stays private to each organization", 5) : null),
         h("section", { class: "card rise" },
           h("div", { class: "ms-bar" }, M.chipset([["active", "Active"], ["all", `All ${fmt(all.length)}`]], MEM.pick[base], v => { MEM.pick[base] = v; paint(); }),
             search(base, `Search ${noun}s and admins`, paint)),
-          list.length ? table(orgs ? "ms-orgs" : "ms-groups", ["Name", "Members", "Seats", "Active, 30 days", ...(orgs ? ["Section views, 30 days", "Pushed, 30 days", "Renews"] : []), "Last activity", "Needs a look"],
+          list.length ? table(orgs ? "ms-orgs" : "ms-groups", ["Name", "Members", "Seats", "Active, 30 days", ...(orgs ? ["Section views, 30 days", "Pushed, 30 days", "Messages, 30 days", "Renews"] : []), "Last activity", "Needs a look"],
             list.map(o => h("div", { class: "trow" },
               h("span", { class: "ms-name" }, h("button", { type: "button", class: "plain", onclick: () => nav.go(o.id) }, o.name), h("span", { class: "lbl" }, [orgs ? o.type : "", o.status !== "active" ? o.status : ""].filter(Boolean).join(" · "))),
               h("span", {}, fmt(o.members)), h("span", {}, num(o.seats)), h("span", {}, fmt(o.active_30)),
-              orgs ? [h("span", {}, o.org_views_30 == null ? "" : fmt(o.org_views_30)), h("span", {}, fmt(o.pushes_30)), h("span", {}, day(o.renews_on))] : null,
+              orgs ? [h("span", {}, o.org_views_30 == null ? "" : fmt(o.org_views_30)), h("span", {}, fmt(o.pushes_30)),
+                h("span", {}, o.discussions ? fmt(o.discussions.messages_30) : ""), h("span", {}, day(o.renews_on))] : null,
               h("span", {}, ago(o.last_activity)), h("span", {}, flag(health(o)))))) : h("p", { class: "lbl" }, `No ${noun}s match.`),
           sourceNote(d) ? h("p", { class: "lbl ms-note" }, sourceNote(d)) : null));
     };
@@ -210,7 +213,11 @@ function orgOne(kind) {
         tile("Faith Received questions, 30 days", fmt(sum("tfr_questions_30")), null, 4),
         tile("Notification opens, 30 days", fmt(sum("push_opens_30")), `${many(current.filter(m => m.push_devices).length, "member")} with notifications on`, 5),
         act ? tile("Essays read", fmt(current.reduce((n, m) => n + (eng(m)?.[1] || 0), 0)), "All time, from Activity", 6) : null,
-        act ? tile("Daily Liturgy days, 30 days", fmt(current.reduce((n, m) => n + (eng(m)?.[3] || 0), 0)), null, 7) : null),
+        act ? tile("Daily Liturgy days, 30 days", fmt(current.reduce((n, m) => n + (eng(m)?.[3] || 0), 0)), null, 7) : null,
+        // Discussions are private to the organization: MOOS gets counts, never text or who wrote what.
+        d.discussions ? tile("Discussion messages, 30 days", fmt(d.discussions.messages_30), `${many(d.discussions.posters_30, "person", "people")} posting`, 8) : null,
+        d.discussions ? tile("Following a discussion", fmt(d.discussions.following), "Joined, so they get notified", 9) : null,
+        d.discussions ? tile("Circles", fmt(d.discussions.circles), `${many(d.discussions.people_in_circles, "person", "people")} in circles`, 10) : null),
       h("div", { class: "ms-grid" },
         h("section", { class: "card rise ms-wide" }, chartBox),
         h("section", { class: "card rise" }, h("h2", {}, "Admins"),
@@ -226,7 +233,8 @@ function orgOne(kind) {
             h("span", { class: "lbl" }, day(p.at)),
             h("span", {}, p.url ? h("a", { href: "https://mereorthodoxy.com" + p.url, target: "_blank", rel: "noopener" }, p.title || p.slug) : p.title,
               h("span", { class: "lbl" }, ` ${p.kind === "podcast" ? "Episode" : "Essay"}${p.by ? `, by ${p.by}` : ""}${p.removed_at ? `, taken down ${day(p.removed_at)}` : ""}`)),
-            h("span", { class: "lbl" }, p.seen_by == null ? "" : `${fmt(p.seen_by)} of ${fmt(current.length)} have looked since`)))) : h("p", { class: "lbl" }, "Nothing pushed yet.")) : null,
+            h("span", { class: "lbl" }, p.seen_by == null ? "" : `${fmt(p.seen_by)} of ${fmt(current.length)} have looked since`,
+              p.discussion ? h("span", { class: "ms-talk" }, `${p.discussion.circle ? `To ${p.discussion.circle}. ` : ""}${many(p.discussion.messages, "message")} from ${many(p.discussion.posters, "person", "people")}, ${fmt(p.discussion.following)} following`) : null)))) : h("p", { class: "lbl" }, "Nothing pushed yet.")) : null,
         h("section", { class: "card rise ms-wide" }, membersBox)),
       sourceNote(d) ? h("p", { class: "lbl ms-note" }, sourceNote(d)) : null,
       act ? null : h("p", { class: "lbl ms-note" }, "Reading, Daily Liturgy and email figures come with Activity access."));
@@ -380,7 +388,7 @@ document.head.append(h("style", { id: "ms-style" }, `
 .ms-table { display: grid; overflow-x: auto }
 .ms-table .trow { min-width: 0; gap: 12px }
 .ms-stack { display: grid; gap: 32px }
-.ms-orgs .trow { grid-template-columns: minmax(170px, 1.6fr) 64px 48px 64px 72px 64px 104px 96px 150px }
+.ms-orgs .trow { grid-template-columns: minmax(170px, 1.6fr) 64px 48px 64px 72px 64px 72px 104px 96px 150px }
 .ms-groups .trow { grid-template-columns: minmax(200px, 1.6fr) 72px 64px 88px 112px 168px }
 .ms-members .trow { grid-template-columns: minmax(200px, 1.6fr) 104px 112px 88px 112px 96px 96px }
 .ms-members.ms-act .trow { grid-template-columns: minmax(160px, 1.4fr) 100px 96px 64px 72px 72px 64px 64px 64px 100px }
@@ -402,6 +410,7 @@ document.head.append(h("style", { id: "ms-style" }, `
 .ms-timeline { display: grid; margin: 0; padding: 0; list-style: none }
 .ms-timeline li { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 16px; padding: 12px 0; border-top: 1px solid var(--rule) }
 .ms-timeline li:first-child { border-top: 0 }
+.ms-timeline .ms-talk { display: block }
 .ms-quote { margin: 0; white-space: pre-wrap }
 .ms-note { margin: 16px 0 0; font-size: 14px }
 @media (max-width: 1020px) { .ms-grid { grid-template-columns: minmax(0, 1fr) } }

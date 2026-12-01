@@ -1,6 +1,8 @@
 // MOOS module: Analytics, the Ads section. The Mere Orthodoxy Meta ad account: spend, reach, clicks and what each
 // click cost, by day; each campaign with its results and cost per result; and the ads that ran, with their pictures and
 // copy. Data: meta/analytics-ads, -ads-days and -ads-img-N (moos_part_ads.py, from meta_ads.mjs every run).
+// Funnel by ad (2026-11-30): each tagged ad (utm_campaign + utm_content on its link) from Meta's spend and clicks through
+// the site's own counts: landings on the page, checkouts started and purchases (analytics-ads "funnel", from D1).
 // Registers as M.analyticsAds; parts/analytics.js lists the section and lends its card helpers as M.an.
 const M = window.MOOS;
 const { S, h, put, fmt, money, icon } = M;
@@ -44,6 +46,23 @@ const STYLE = `
 .ads .camp .v .ev { font-size: 13px; color: var(--muted) }
 .ads .camp .v .delta { margin: 0 }
 .ads .camp-note { margin: -8px 0 22px; max-width: 70ch }
+.ads .ads-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px }
+.ads .ads-pick label { font-size: 13px; color: var(--muted) }
+.ads .ads-pick select { min-width: min(100%, 320px); max-width: 100%; font: inherit; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--ground); color: var(--ink) }
+.ads .fun { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+.ads .fun th, .ads .fun td { padding: 12px 8px; border-top: 1px solid var(--rule); text-align: right; vertical-align: top }
+.ads .fun th { border-top: 0; font-size: 13px; font-weight: 400; color: var(--muted); vertical-align: bottom }
+.ads .fun th:first-child, .ads .fun td:first-child { text-align: left }
+.ads .fun td:first-child { display: grid; gap: 3px; overflow-wrap: anywhere }
+.ads .fun .sub { font-size: 13px; color: var(--muted) }
+.ads .fun tr.total td { font-weight: 600 }
+@media (max-width: 760px) {
+  .ads .fun thead { display: none }
+  .ads .fun tr { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding: 12px 0; border-top: 1px solid var(--rule) }
+  .ads .fun td { border: 0; padding: 4px 0; text-align: left }
+  .ads .fun td:first-child { grid-column: 1 / -1 }
+  .ads .fun td[data-l]::before { content: attr(data-l) " "; color: var(--muted); font-size: 13px }
+}
 .ads .camp-sum { margin-bottom: 26px }
 .ads .ad-group + .ad-group { margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--rule) }
 .ads .ad-group h3 { margin: 0 0 18px; font-size: 17px; font-weight: 600; overflow-wrap: anywhere }
@@ -155,20 +174,44 @@ function adsIn(X, range) {
   return by;
 }
 
+// The campaign menu (2026-11-30): "all" or a campaign id, kept for the next visit.
+const pickKey = "moos-ads-campaign";
+let campPick = (() => { try { return localStorage.getItem(pickKey) || "all"; } catch { return "all"; } })();
+
 M.analyticsAds = function (P, range) {
   const A = M.an, D = A?.doc("analytics-ads", "daily");
   if (!D) return null;
   const host = h("div", { class: "grid s12 ads" });
-  put(host, body(A, D, P, range));
+  const paint = () => put(host, body(A, D, P, range, paint));
+  paint();
   return [host];
 };
 
-function body(A, D, P, range) {
-  const rows = A.inRange(D.daily, range), n = span(range[0], range[1]);
+function campaignMenu(A, D, pick, paint) {
+  if ((D.campaigns || []).length < 2) return null;
+  const order = D.campaigns.map((c, i) => [i, c]).sort((a, b) => (b[1][4] || "").localeCompare(a[1][4] || ""));
+  return A.scard("s12", null, h("div", { class: "ads-pick" },
+    h("label", { for: "ads-campaign" }, "Campaign"),
+    h("select", { id: "ads-campaign", onchange: e => {
+      campPick = e.target.value;
+      try { localStorage.setItem(pickKey, campPick); } catch { /* remembered for this visit only */ }
+      paint();
+    } },
+      h("option", { value: "all", selected: pick == null }, "All campaigns"),
+      order.map(([i, c]) => h("option", { value: c[0], selected: pick === i }, c[1] || "Untitled campaign")))));
+}
+
+function body(A, D, P, range, paint) {
+  // The picked campaign's index, or null for all of them (a campaign no longer in the data falls back to all)
+  const found = (D.campaigns || []).findIndex(c => c[0] === campPick);
+  const pick = campPick === "all" || found < 0 ? null : found;
+  const only = r => pick == null || r[1] === pick;
+  const rows = A.inRange(D.daily, range).filter(only), n = span(range[0], range[1]);
   const prevRange = [dayShift(range[0], -n), dayShift(range[0], -1)];
   const t = totals(rows), recorded = D.since && prevRange[0] >= D.since;
-  const p = recorded ? totals(A.inRange(D.daily, prevRange)) : null;
-  const [reach, prevReach] = D.periods?.[P] || [];
+  const p = recorded ? totals(A.inRange(D.daily, prevRange).filter(only)) : null;
+  // Meta gives reach for the whole account per period; it does not split by campaign
+  const [reach, prevReach] = pick == null ? D.periods?.[P] || [] : [];
   if (!D.daily.length) return [A.scard("s12", "Ads", A.none("No ad spend yet"))];
 
   // per day, the whole account
@@ -179,8 +222,9 @@ function body(A, D, P, range) {
 
   const X = D.ads ? A.doc("analytics-ads-days", "adDaily") : null;
   return [
+    campaignMenu(A, D, pick, paint),
     A.scard("s12", null, h("div", { class: "figures" },
-      A.figure(t.spend, "Spent", money, p?.spend), A.figure(reach || 0, "People reached", fmt, recorded ? prevReach : null),
+      A.figure(t.spend, "Spent", money, p?.spend), pick == null ? A.figure(reach || 0, "People reached", fmt, recorded ? prevReach : null) : null,
       A.figure(t.impressions, "Impressions", fmt, p?.impressions), A.figure(t.link, "Link clicks", fmt, p?.link),
       A.figure(t.landing, "Landing page views", fmt, p?.landing)),
       t.spend ? A.bars(days, [["Spent", r => r[1], SPEND]], "Spent by day", { show: n => "$" + A.short(Math.round(n)) }) : A.none("No ad spend in this period")),
@@ -188,15 +232,16 @@ function body(A, D, P, range) {
       A.figure(t.cpc ?? 0, "Per link click", cents, p?.cpc), A.figure(t.cpm ?? 0, "Per 1,000 impressions", cents, p?.cpm),
       A.figure(t.ctr ?? 0, "Click-through rate", pctText, p?.ctr)),
       t.link ? A.bars(days, [["Link clicks", r => r[2], CLICKS]], "Link clicks by day") : null),
-    campaignsCard(A, D, X, range, recorded ? prevRange : null),
-    X ? assetsCard(A, D, X, range) : null,
+    campaignsCard(A, D, X, range, recorded ? prevRange : null, pick),
+    funnelCard(A, D, X, range, pick),
+    X ? assetsCard(A, D, X, range, pick) : null,
   ];
 }
 
 // ---------------------------------------------------------------- Campaigns: what each spent, its results and what each cost
-function campaignsCard(A, D, X, range, prevRange) {
+function campaignsCard(A, D, X, range, prevRange, pick) {
   const now = campaignsIn(D, X, range), was = prevRange ? campaignsIn(D, X, prevRange) : new Map();
-  const list = [...now.values()].filter(c => c.spend > 0).sort((a, b) => b.spend - a.spend);
+  const list = [...now.values()].filter(c => c.spend > 0 && (pick == null || c.i === pick)).sort((a, b) => b.spend - a.spend);
   if (!list.length) return A.scard("s12", "Campaigns", A.none("No campaign spent in this period"));
   const today = D.today || range[1];
   // One cost per result across campaigns only when every campaign counts the same result
@@ -243,14 +288,58 @@ function campaignsCard(A, D, X, range, prevRange) {
 }
 
 // ---------------------------------------------------------------- Ad assets: each ad that ran, under its campaign
+// ---------------------------------------------------------------- Funnel by ad: Meta's side, then the site's
+// The tag rides on the link, or in the creative's URL parameters (Meta's url_tags) when Ads Manager moved it there.
+function tagOf(cr) {
+  const read = q => [(q.get("utm_campaign") || "").toLowerCase(), (q.get("utm_content") || "").toLowerCase()];
+  let c = "", a = "";
+  try { [c, a] = read(new URL(cr?.link || "").searchParams); } catch (_) { /* no link */ }
+  if (!c || !a) [c, a] = read(new URLSearchParams(cr?.tags || ""));
+  return c && a ? `${c}|${a}` : null;
+}
+function funnelCard(A, D, X, range, pick) {
+  const F = D.funnel;
+  const by = new Map(), get = k => by.get(k) || by.set(k, { k, label: "", sub: "", spend: 0, link: 0, land: 0, start: 0, buys: 0, cents: 0 }).get(k);
+  const inR = d => d >= range[0] && d <= range[1];
+  const adTag = new Map();
+  (D.ads || []).forEach((ad, i) => {
+    const k = tagOf(D.creatives?.[ad[4]]);
+    if (!k || (pick != null && ad[2] !== pick)) return;
+    adTag.set(i, k);
+    const row = get(k);
+    if (!row.label) { row.label = ad[1] || ""; row.sub = D.adsets?.[ad[3]]?.[1] || ""; }
+  });
+  for (const r of X?.adDaily || []) if (inR(r[0]) && adTag.has(r[1])) { const row = get(adTag.get(r[1])); row.spend += r[2]; row.link += r[4]; }
+  const mine = new Set(adTag.values()), keep = k => pick == null || mine.has(k);
+  for (const [d, c, a, e, n] of F?.daily || []) if (inR(d) && keep(`${c}|${a}`)) { const row = get(`${c}|${a}`); if (e === "land") row.land += n; else if (e === "start") row.start += n; }
+  for (const [d, c, a, , cents] of F?.conv || []) if (inR(d) && keep(`${c}|${a}`)) { const row = get(`${c}|${a}`); row.buys += 1; row.cents += cents; }
+  const list = [...by.values()].filter(r => r.spend || r.link || r.land || r.start || r.buys)
+    .sort((x, y) => x.k.localeCompare(y.k));
+  if (!list.length) return F ? A.scard("s12", "Funnel by ad", A.none("No tagged ad ran or brought a visit in this period")) : null;
+  const t = list.reduce((s, r) => { for (const f of ["spend", "link", "land", "start", "buys", "cents"]) s[f] += r[f]; return s; },
+    { spend: 0, link: 0, land: 0, start: 0, buys: 0, cents: 0 });
+  const per = (a, b) => b ? cents(a / b) : "none";
+  const row = (r, total) => h("tr", { class: total ? "total" : "" },
+    h("td", {}, total ? h("span", {}, "All tagged ads") : [h("span", {}, r.label || r.k.replace("|", " · ")),
+      r.label ? h("span", { class: "sub" }, [r.sub, r.k.replace("|", " · ")].filter(Boolean).join(" · ")) : null]),
+    [["Spent", cents(r.spend)], ["Link clicks", fmt(r.link)], ["Landed", fmt(r.land)], ["Checkouts started", fmt(r.start)],
+      ["Purchases", fmt(r.buys)], ["Revenue", cents(r.cents / 100)], ["Per purchase", per(r.spend, r.buys)]]
+      .map(([l, v]) => h("td", { "data-l": l }, v)));
+  return A.scard("s12", "Funnel by ad",
+    h("p", { class: "lbl camp-note" }, "Spent and link clicks are Meta's. Landed, checkouts started and purchases are the site's own count, by the tag on each ad's link."),
+    h("table", { class: "fun" },
+      h("thead", {}, h("tr", {}, ["Ad", "Spent", "Link clicks", "Landed", "Checkouts started", "Purchases", "Revenue", "Per purchase"].map(x => h("th", { scope: "col" }, x)))),
+      h("tbody", {}, list.map(r => row(r)), list.length > 1 ? row(t, true) : null)));
+}
+
 function images(D) {
   const out = {};
   for (let i = 0; i < (D.imageDocs || 0); i++) Object.assign(out, S.metaDocs?.[`analytics-ads-img-${i}`]?.images || {});
   return out;
 }
-function assetsCard(A, D, X, range) {
+function assetsCard(A, D, X, range, pick) {
   const per = adsIn(X, range), pics = images(D), today = D.today || range[1];
-  const ran = [...per.entries()].filter(([i, s]) => D.ads[i] && (s[0] > 0 || s[1] > 0));
+  const ran = [...per.entries()].filter(([i, s]) => D.ads[i] && (pick == null || D.ads[i][2] === pick) && (s[0] > 0 || s[1] > 0));
   if (!ran.length) return A.scard("s12", "Ad assets", A.none("No ad ran in this period"));
   const groups = new Map();
   for (const [i, s] of ran) { const c = D.ads[i][2]; (groups.get(c) || groups.set(c, []).get(c)).push([i, s]); }
