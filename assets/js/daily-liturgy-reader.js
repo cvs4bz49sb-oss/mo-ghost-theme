@@ -250,7 +250,8 @@
   function renderAdvent(dateStr) {
     if (!$advent) return;
     $advent.hidden = true;
-    if (dateStr !== adventDate) { $advent.open = false; adventDate = dateStr; }
+    // Each day's reading opens expanded (Ian, Nov 30); a reader can still fold it.
+    if (dateStr !== adventDate) { $advent.open = true; adventDate = dateStr; }
     if (dateStr < ADVENT_FIRST || dateStr > ADVENT_LAST) return;
     if (!adventReadings) {
       adventReadings = fetch(ADVENT_URL)
