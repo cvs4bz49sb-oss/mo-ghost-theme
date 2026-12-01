@@ -308,7 +308,7 @@ html.show-app-install .app-install-ill { margin-top: 8px; line-height: 1.55; }
 .aim-home { gap: 14px; padding: 10px 14px; align-items: flex-start; }
 .aim-ghost { width: 36px; height: 36px; border: 1px solid var(--color-card-border); border-radius: 9px; }
 .aim-app { flex-direction: column; align-items: center; gap: 3px; outline-offset: 3px; font-size: 10px; line-height: 1.55; }
-.aim-app img { display: block; width: 36px; height: 36px; border-radius: 9px; object-fit: cover; }
+.aim-app img { display: block; width: 36px; height: 36px; border-radius: 9px; object-fit: cover; box-shadow: 0 0 0 1px rgba(29, 27, 24, 0.12); }
 
 html.show-app-install .app-install-native-wrap { padding: 14px 0 12px; border-top: 1px solid var(--color-rule); }
 html.show-app-install .app-install-native-wrap:has(> [hidden]) { display: none; }
@@ -319,7 +319,7 @@ html.show-app-install .app-install-fallback-box .app-install-fallback { margin-t
 html.show-app-install .app-install-note { line-height: 1.55; }
 html.show-app-install .app-install-end p { font-size: 16px; line-height: 1.45; }
 html.show-app-install .app-install-icon { line-height: 1.55; color: var(--color-dark); }
-html.show-app-install .app-install-icon img { border: 0; border-radius: 14px; object-fit: cover; }
+html.show-app-install .app-install-icon img { border: 0; border-radius: 14px; object-fit: cover; box-shadow: 0 0 0 1px rgba(29, 27, 24, 0.12); }
 
 /* Dashboard tab: a dot on the icon when the member's organization has pushed
    something they have not seen (partials/app-tabbar.hbs, assets/js/org-feed.js). */
