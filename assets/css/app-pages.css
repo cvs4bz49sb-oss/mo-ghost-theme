@@ -101,3 +101,10 @@
     border-radius: 2px;
   }
 }
+
+/* Touch screens keep :hover on whatever was last tapped, so the site's hover
+   underline stayed on a tapped card or row (Ian, Nov 30). No hover underline
+   where there is no hover. :root wins over screen.css, which loads later. */
+@media (hover: none) {
+  :root a:hover { text-decoration: none; }
+}
