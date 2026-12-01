@@ -12,6 +12,8 @@ const params = new URL(self.location.href).searchParams;
 const API = params.get("api") || "";
 const DEVICE = params.get("device") || "other";
 const ICON = new URL("images/app/icon-192.png", self.location.href).href;
+const OPEN_CACHE = "mo-push-open"; // read by boot/app-shell.js
+const OPEN_KEY = "/__mo-push-open";
 
 self.addEventListener("install", () => self.skipWaiting());
 
@@ -43,10 +45,22 @@ self.addEventListener("notificationclick", (event) => {
   const target = new URL(raw, self.location.origin);
   // A payload may only open this site.
   const url = target.origin === self.location.origin ? target.href : `${self.location.origin}/`;
+  // A tap must land on the notification's page (Ian, Dec 1). This worker
+  // controls no page, so it cannot move an open window itself, and an
+  // installed app on iOS comes to the front on whatever page it was on.
+  // So the target is left in a cache entry every page checks when it opens
+  // or comes forward (boot/app-shell.js), and open windows are told at once.
+  const pending = caches.open(OPEN_CACHE)
+    .then((c) => c.put(OPEN_KEY, new Response(JSON.stringify({url, at: Date.now()}))))
+    .catch(() => {});
   event.waitUntil(Promise.all([
-    self.clients.matchAll({type: "window", includeUncontrolled: true}).then((windows) => {
-      const open = windows.find((w) => w.url === url);
-      return open ? open.focus() : self.clients.openWindow(url);
+    pending.then(() => self.clients.matchAll({type: "window", includeUncontrolled: true})).then((windows) => {
+      const same = windows.find((w) => w.url === url);
+      if (same) return same.focus();
+      if (!windows.length) return self.clients.openWindow(url);
+      const w = windows.find((x) => x.focused) || windows[0];
+      w.postMessage({type: "mo-push-open", url});
+      return w.focus().catch(() => self.clients.openWindow(url));
     }),
     report(data.nid, "opened"),
   ]));
