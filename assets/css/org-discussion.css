@@ -39,11 +39,12 @@
    header's height, measured by the script. */
 html.org-thread-open,
 html.org-thread-open body { overflow: hidden; }
-html.org-thread-open .site-footer,
-html.org-thread-open .app-tabbar,
-html.org-thread-open .app-tabbar-space,
-html.org-thread-open .eoy-bar,
-html.org-thread-open .app-install { display: none; }
+/* body adds weight: this file loads before screen.min.css, whose rules tie otherwise. */
+html.org-thread-open body .site-footer,
+html.org-thread-open body .app-tabbar,
+html.org-thread-open body .app-tabbar-space,
+html.org-thread-open body .eoy-bar,
+html.org-thread-open body .app-install { display: none; }
 .org-thread {
   display: flex;
   flex-direction: column;
