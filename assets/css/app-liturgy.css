@@ -147,11 +147,12 @@
     padding: 0 20px 40px;
   }
 
+  /* Tight under the header: the arrows sit 6px below it and Options follows straight on (Ian, Nov 30: the gap was too big). */
   .dlr-page .dlr-nav {
     justify-content: space-between;
     gap: 0;
-    margin: 0;
-    padding: 26px 0 4px;
+    margin: 0 -11px;
+    padding: 6px 0 0;
   }
   .dlr-page .dlr-nav[hidden] { display: none; }
   .dlr-page .dlr-nav-btn {
@@ -187,11 +188,19 @@
   .dlr-page .dlr-nav-today[hidden] { display: none; }
   .dlr-page .dlr-catchup { margin: 0 0 8px; font-size: 15px; }
 
+  /* One row under the header: ← Options →. Options rides up into the arrows' row
+     (the row passes taps through to the arrows); it drops back below when the
+     row also carries "Today" or a catch-up note sits between them. */
+  .dlr-page .dlr-nav:not([hidden]) ~ .dlr-options { margin-top: -44px; pointer-events: none; }
+  .dlr-page .dlr-nav:not([hidden]) ~ .dlr-options > * { pointer-events: auto; }
+  .dlr-page .dlr-nav:not([hidden]) ~ .dlr-options > .dlr-options-toggle { width: fit-content; margin: 0 auto; }
+  .dlr-page:has(.dlr-nav-today:not([hidden]), .dlr-catchup:not([hidden])) .dlr-options { margin-top: 0; }
+
   /* Options: a quiet row, not a centered control. */
   .dlr-page .dlr-options {
     max-width: none;
     margin: 0;
-    padding: 4px 0;
+    padding: 0;
     border-bottom: 1px solid var(--dlr-rule);
     text-align: left;
   }
