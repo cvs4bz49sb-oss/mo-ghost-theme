@@ -46,7 +46,7 @@
   let subscription = null;
 
   function readPrefs() {
-    const defaults = {essays: true, liturgy: true, liturgy_time: "07:00", podcasts: false, announcements: true};
+    const defaults = {essays: true, liturgy: true, liturgy_time: "07:00", podcasts: true, announcements: true}; // every kind on to start (Ian, Dec 1)
     try {
       const stored = JSON.parse(localStorage.getItem(PREFS_KEY) || "null");
       // On for a device's first subscribe; prefs saved before the toggle existed keep it off.
