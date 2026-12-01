@@ -26,6 +26,12 @@
   const adminsList = document.querySelector('[data-admins-list]');
   const adminsEmpty = document.querySelector('[data-admins-empty]');
   const adminAddForm = document.querySelector('[data-admin-add]');
+  const circlesSection = document.querySelector('[data-circles-section]');
+  const circlesList = document.querySelector('[data-circles-list]');
+  const circlesEmpty = document.querySelector('[data-circles-empty]');
+  const circleAddForm = document.querySelector('[data-circle-add]');
+  const circleError = document.querySelector('[data-circle-error]');
+  let openCircleId = null;
   const adminAddSubmit = document.querySelector('[data-admin-add-submit]');
   const adminAddError = document.querySelector('[data-admin-add-error]');
 
@@ -158,6 +164,10 @@
     if (curatedSection && Array.isArray(inst.curated)) {
       renderCurated(inst.curated);
       curatedSection.hidden = false;
+    }
+    if (circlesSection && Array.isArray(inst.circles)) {
+      renderCircles(inst);
+      circlesSection.hidden = false;
     }
     // Show admins section
     if (adminsSection && Array.isArray(inst.admins)) {
@@ -461,6 +471,172 @@
         await refreshInstitution();
       } catch (e) {
         btn.disabled = false;
+      }
+    });
+  }
+
+  // --- Circles ---
+
+  // Everyone who can be put in a circle: the roster and the admins.
+  function roster(inst) {
+    const people = new Map();
+    (inst.members || []).forEach((m) => {
+      people.set(m.member_email.toLowerCase(), [m.first_name, m.last_name].filter(Boolean).join(' '));
+    });
+    (inst.admins || []).forEach((a) => {
+      const email = (a.admin_email || '').toLowerCase();
+      if (email && !people.has(email)) people.set(email, '');
+    });
+    return [...people.entries()].sort((a, b) => (a[1] || a[0]).localeCompare(b[1] || b[0]));
+  }
+
+  function circlePeople(inst, circle) {
+    const box = document.createElement('div');
+    box.className = 'circle-people';
+    const inCircle = new Set(circle.members);
+    roster(inst).forEach(([email, name]) => {
+      const label = document.createElement('label');
+      label.className = 'circle-person';
+      const box2 = document.createElement('input');
+      box2.type = 'checkbox';
+      box2.value = email;
+      box2.checked = inCircle.has(email);
+      label.appendChild(box2);
+      const text = document.createElement('span');
+      text.textContent = name || email;
+      if (name) {
+        const small = document.createElement('small');
+        small.textContent = email;
+        text.appendChild(small);
+      }
+      label.appendChild(text);
+      box.appendChild(label);
+    });
+    const save = document.createElement('button');
+    save.type = 'button';
+    save.className = 'btn btn-primary btn-sm';
+    save.textContent = 'Save';
+    save.dataset.circleSave = String(circle.id);
+    box.appendChild(save);
+    const error = document.createElement('p');
+    error.className = 'btn-error';
+    error.setAttribute('role', 'alert');
+    box.appendChild(error);
+    return box;
+  }
+
+  function renderCircles(inst) {
+    if (!circlesList) return;
+    circlesList.querySelectorAll('.admin-list-row').forEach((n) => n.remove());
+    const circles = inst.circles || [];
+    if (circlesEmpty) circlesEmpty.hidden = circles.length > 0;
+    circles.forEach((circle) => {
+      const li = document.createElement('li');
+      li.className = 'admin-list-row circle-row';
+      const info = document.createElement('div');
+      info.className = 'admin-list-person';
+      const name = document.createElement('span');
+      name.className = 'admin-list-name';
+      name.textContent = circle.name;
+      info.appendChild(name);
+      const count = document.createElement('span');
+      count.className = 'admin-list-email';
+      count.textContent = `${circle.members.length} ${circle.members.length === 1 ? 'person' : 'people'}`;
+      info.appendChild(count);
+      li.appendChild(info);
+      const people = document.createElement('button');
+      people.type = 'button';
+      people.className = 'admin-list-toggle';
+      people.textContent = openCircleId === circle.id ? 'Close' : 'People';
+      people.setAttribute('aria-expanded', String(openCircleId === circle.id));
+      people.dataset.circlePeople = String(circle.id);
+      li.appendChild(people);
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'admin-list-remove';
+      remove.textContent = 'Remove';
+      remove.dataset.circleRemove = String(circle.id);
+      li.appendChild(remove);
+      if (openCircleId === circle.id) li.appendChild(circlePeople(inst, circle));
+      circlesList.appendChild(li);
+    });
+  }
+
+  if (circleAddForm) {
+    circleAddForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!useJwt || !currentInst) return;
+      if (circleError) circleError.textContent = '';
+      const name = circleAddForm.circle_name.value.trim();
+      if (!name) { circleAddForm.reportValidity(); return; }
+      const submit = circleAddForm.querySelector('[data-circle-add-submit]');
+      submit.classList.add('is-loading');
+      submit.disabled = true;
+      try {
+        const res = await jwtPost('/api/institution/circle/create', { institution_id: currentInst.id, name });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(body.error || 'Unable to add the circle.');
+        circleAddForm.reset();
+        openCircleId = body.circle.id;
+        await refreshInstitution();
+      } catch (err) {
+        if (circleError) circleError.textContent = err.message;
+      } finally {
+        submit.classList.remove('is-loading');
+        submit.disabled = false;
+      }
+    });
+  }
+
+  if (circlesList) {
+    circlesList.addEventListener('click', async (event) => {
+      if (!useJwt || !currentInst) return;
+      const toggle = event.target.closest('[data-circle-people]');
+      if (toggle) {
+        const id = Number(toggle.dataset.circlePeople);
+        openCircleId = openCircleId === id ? null : id;
+        renderCircles(currentInst);
+        return;
+      }
+      const save = event.target.closest('[data-circle-save]');
+      if (save) {
+        const id = Number(save.dataset.circleSave);
+        const circle = currentInst.circles.find((c) => c.id === id);
+        const box = save.closest('.circle-people');
+        const error = box.querySelector('.btn-error');
+        const checked = new Set([...box.querySelectorAll('input:checked')].map((i) => i.value));
+        const had = new Set(circle.members);
+        const add = [...checked].filter((e) => !had.has(e));
+        const remove = [...had].filter((e) => !checked.has(e));
+        if (!add.length && !remove.length) { openCircleId = null; renderCircles(currentInst); return; }
+        save.disabled = true;
+        error.textContent = '';
+        try {
+          const res = await jwtPost('/api/institution/circle/members', { circle_id: id, add, remove });
+          const body = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(body.error || 'Unable to save the circle.');
+          circle.members = body.members;
+          openCircleId = null;
+          renderCircles(currentInst);
+        } catch (err) {
+          error.textContent = err.message;
+          save.disabled = false;
+        }
+        return;
+      }
+      const remove = event.target.closest('[data-circle-remove]');
+      if (remove) {
+        remove.disabled = true;
+        if (circleError) circleError.textContent = '';
+        try {
+          const res = await jwtPost('/api/institution/circle/remove', { circle_id: Number(remove.dataset.circleRemove) });
+          const body = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(body.error || 'Unable to remove the circle.');
+          await refreshInstitution();
+        } catch (err) {
+          if (circleError) circleError.textContent = err.message;
+          remove.disabled = false;
+        }
       }
     });
   }

@@ -47,6 +47,13 @@ This is the canonical list of every theme→worker route, the auth model the the
 | mo-membership | `/api/institution/context` | POST | Token in body | Verify token, scope check | **SHIPPED** 2026-05-11 — POST with body-only token (worker version 8b6bcf76); GET route returns 404 |
 | mo-membership | `/api/institution/add-member` | POST | Token in body | Verify token, scope check | OK |
 | mo-membership | `/api/institution/remove-member` | POST | Token in body | Verify token, scope check | OK |
+| mo-membership | `/api/institution/discussion` | GET | Member JWT | In the org, and in the circle or an org admin; 404 otherwise; 60/min | OK (2026-12-01) |
+| mo-membership | `/api/institution/discussion/post` | POST | Member JWT | Same audience check; 20/min; text sanitized, size-capped | OK (2026-12-01) |
+| mo-membership | `/api/institution/discussion/follow` | POST | Member JWT | Same audience check; 30/min | OK (2026-12-01) |
+| mo-membership | `/api/institution/discussion/delete` | POST | Member JWT | Same audience check; author or org admin; 30/min; text scrubbed | OK (2026-12-01) |
+| mo-membership | `/api/institution/circle/create` | POST | Org-admin JWT | Admin of that org; 30/min; 200 circles max | OK (2026-12-01) |
+| mo-membership | `/api/institution/circle/remove` | POST | Org-admin JWT | Admin of the circle's org; refused while pushed to | OK (2026-12-01) |
+| mo-membership | `/api/institution/circle/members` | POST | Org-admin JWT | Admin of the circle's org; only people in the org | OK (2026-12-01) |
 | mo-membership | `/api/group/context` | POST | Token in body | Verify token, scope check | **SHIPPED** 2026-05-11 — POST with body-only token (worker version 8b6bcf76); GET route returns 404 |
 | mo-membership | `/api/group/add-member` | POST | Token in body | Verify token, scope check | OK |
 | mo-membership | `/api/group/remove-member` | POST | Token in body | Verify token, scope check | OK |

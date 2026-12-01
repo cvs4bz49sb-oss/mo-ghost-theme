@@ -116,3 +116,65 @@
 @media (max-width: 840px) {
   .app-dash .dash-org { margin: 28px 0 0; padding: 16px 16px 4px; }
 }
+
+/* Discussion link and the pushing admin's comment, on each pushed piece here
+   and on /dashboard/institution/. Built by window.MOOrgFeed (org-feed.js). */
+.dash-org-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+}
+.org-disc {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--color-card-border, #d9c6a7);
+  border-radius: 3px;
+  background: #fffdf9;
+  color: var(--color-dark, #2d2927);
+  font: 600 14px/1 var(--font-body);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.org-disc:hover { border-color: var(--color-secondary, #c1593c); color: var(--color-primary-text, #b45f3d); text-decoration: none; }
+.org-disc:focus-visible { outline: 2px solid var(--color-primary, #ee7d51); outline-offset: 2px; }
+.org-disc svg { width: 16px; height: 16px; flex: none; }
+.org-disc-n { color: var(--color-muted, #6b6660); font-variant-numeric: tabular-nums; }
+.org-disc.is-unread .org-disc-n { color: var(--color-primary-text, #b45f3d); }
+.org-disc-dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-secondary, #c1593c);
+  box-shadow: 0 0 0 2px #fbf6ee;
+}
+.org-note {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--color-secondary, #c1593c);
+  font: 400 15px/1.45 var(--font-body);
+  color: var(--color-dark, #2d2927);
+  overflow-wrap: anywhere;
+}
+.org-note strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-primary-text, #b45f3d);
+}
+.dash-org-item .org-note { grid-column: 1 / -1; margin: -4px 0 14px 68px; }
+.dash-org-circle { color: var(--color-primary-text, #b45f3d); }
+
+@media (max-width: 560px) {
+  .dash-org-item { grid-template-columns: minmax(0, 1fr); }
+  .dash-org-item .org-disc { justify-self: start; margin: -4px 0 12px 68px; }
+  .dash-org-item .org-note { margin-left: 0; }
+}

@@ -31,6 +31,8 @@
 (function () {
   const mount = document.querySelector('[data-dashboard-institution-full]');
   if (!mount) return;
+  // ?discussion=<id> is one piece's discussion: assets/js/page/org-discussion.js draws it.
+  if (/^\d+$/.test(new URLSearchParams(location.search).get('discussion') || '')) return;
 
   const loadingEl = document.querySelector('[data-institution-loading]');
 
@@ -141,6 +143,13 @@
     const kind = document.createElement('span');
     kind.className = 'dash-new-kind';
     kind.textContent = isPodcast ? 'Podcast' : 'Essay';
+    const circle = item.discussion && item.discussion.circle;
+    if (circle) {
+      const name = document.createElement('span');
+      name.className = 'institution-item-circle';
+      name.textContent = ` · ${circle.name}`;
+      kind.appendChild(name);
+    }
     a.appendChild(kind);
 
     const titleEl = document.createElement('h3');
@@ -157,14 +166,63 @@
     }
 
     li.appendChild(a);
+    // MOOrgFeed (org-feed.js) is deferred; the render waits for DOMContentLoaded.
+    const note = window.MOOrgFeed.commentNote(item);
+    if (note) li.appendChild(note);
+    const talk = window.MOOrgFeed.discussionLink(item);
+    if (talk) li.appendChild(talk);
     return li;
   }
 
-  window.MOAuth.fetch(`${apiBase.replace(/\/$/, '')}/api/institution/curated-for-me`, {
-    credentials: 'omit'
-  })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((data) => {
+  const COUNT_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+
+  // Everything, everyone, then each circle the member can see.
+  function circleFilter(inst, grid, items) {
+    const choices = [['all', 'Everything'], ['everyone', 'Everyone']]
+      .concat(inst.circles.map((c) => [String(c.id), c.name]));
+    const bar = document.createElement('div');
+    bar.className = 'institution-filters';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Show');
+    const show = (key) => {
+      grid.textContent = '';
+      items.filter((item) => {
+        const c = item.discussion && item.discussion.circle;
+        if (key === 'all') return true;
+        if (key === 'everyone') return !c;
+        return c && String(c.id) === key;
+      }).forEach((item) => grid.appendChild(buildTile(item)));
+      if (!grid.children.length) {
+        const empty = document.createElement('li');
+        empty.className = 'dashboard-empty';
+        empty.textContent = 'Nothing here yet.';
+        grid.appendChild(empty);
+      }
+      bar.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.key === key)));
+    };
+    choices.forEach(([key, label]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.key = key;
+      b.textContent = label;
+      b.addEventListener('click', () => show(key));
+      bar.appendChild(b);
+    });
+    show('all');
+    return bar;
+  }
+
+  const ready = document.readyState === 'loading'
+    ? new Promise((resolve) => document.addEventListener('DOMContentLoaded', resolve, { once: true }))
+    : Promise.resolve();
+
+  Promise.all([
+    window.MOAuth.fetch(`${apiBase.replace(/\/$/, '')}/api/institution/curated-for-me`, { credentials: 'omit' })
+      .then((r) => (r.ok ? r.json() : null)),
+    ready,
+  ])
+    .then(([data]) => {
+      if (!window.MOOrgFeed) throw new Error('org-feed.js did not load');
       if (loadingEl) loadingEl.hidden = true;
       const institutions = (data && data.institutions) || [];
       if (!institutions.length) {
@@ -184,6 +242,11 @@
         pageName.textContent = institutions.length === 1 && institutions[0].name
           ? institutions[0].name
           : 'Your organizations';
+      }
+      const sub = document.querySelector('[data-institution-page-sub]');
+      const circleCount = institutions.length === 1 && !institutions[0].is_admin ? (institutions[0].circles || []).length : 0;
+      if (sub && circleCount) {
+        sub.textContent += ` You are in ${COUNT_WORDS[circleCount] || circleCount} circle${circleCount === 1 ? '' : 's'}.`;
       }
 
       // With one organization the hero already carries the name, so a section
@@ -217,7 +280,11 @@
 
         const grid = document.createElement('ul');
         grid.className = 'institution-grid';
-        items.forEach((item) => { grid.appendChild(buildTile(item)); });
+        if ((inst.circles || []).length) {
+          section.appendChild(circleFilter(inst, grid, items));
+        } else {
+          items.forEach((item) => { grid.appendChild(buildTile(item)); });
+        }
         section.appendChild(grid);
         mount.appendChild(section);
       });

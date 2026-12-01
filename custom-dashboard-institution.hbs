@@ -7,6 +7,8 @@
 <meta property="og:description" content="Essays and episodes picked for you by your seminary, college, or organization." />
 <meta name="twitter:title" content="Organizational Membership" />
 <meta name="twitter:description" content="Essays and episodes picked for you by your seminary, college, or organization." />
+<link rel="stylesheet" href="{{asset "css/dashboard-org.css"}}" />
+<link rel="stylesheet" href="{{asset "css/org-discussion.css"}}" />
 {{/contentFor}}
 {{!-- /dashboard/institution/ — full institution curated content page.
 
@@ -51,15 +53,19 @@
              No .highlight span: the name is arbitrary length and a full-width
              terracotta block behind a long one reads as a mistake. --}}
         <h1 class="hero-headline"><em data-institution-page-name>Your organization</em></h1>
-        <p class="hero-sub">Essays and episodes picked by your organization's administrator.</p>
+        <p class="hero-sub" data-institution-page-sub>Essays and episodes picked for you. Each has a private discussion.</p>
       </div>
     </section>
+
+    {{!-- One piece's discussion (?discussion=<id>), drawn by
+         assets/js/page/org-discussion.js, which hides the sections around it. --}}
+    <div class="org-thread" data-org-thread hidden></div>
 
     <section class="dashboard-body">
       <div class="container">
         <p class="admin-back-link"><a href="/dashboard/"><span aria-hidden="true">&larr;</span> Back to dashboard</a></p>
         <div data-dashboard-institution-full></div>
-        <p class="dashboard-empty" data-institution-loading>Loading curated content...</p>
+        <p class="dashboard-empty" data-institution-loading>Loading...</p>
       </div>
     </section>
 
@@ -90,3 +96,4 @@
      2026-08-19. Page scripts execute BEFORE site.min.js, so nothing here
      may reach for a site-bundle global. --}}
 <script src="{{asset "js/page/dashboard-institution.js"}}"></script>
+<script src="{{asset "js/page/org-discussion.js"}}" defer></script>

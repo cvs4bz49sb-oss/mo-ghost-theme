@@ -62,6 +62,13 @@
       kind.appendChild(mark);
     }
     kind.appendChild(document.createTextNode(item.content_type === "podcast" ? "Podcast" : "Essay"));
+    const circle = item.discussion && item.discussion.circle;
+    if (circle) {
+      const name = document.createElement("span");
+      name.className = "dash-org-circle";
+      name.textContent = ` · ${circle.name}`;
+      kind.appendChild(name);
+    }
     a.appendChild(kind);
 
     const title = document.createElement("span");
@@ -77,6 +84,10 @@
       a.appendChild(meta);
     }
     li.appendChild(a);
+    const talk = window.MOOrgFeed.discussionLink(item);
+    if (talk) li.appendChild(talk);
+    const note = window.MOOrgFeed.commentNote(item);
+    if (note) li.appendChild(note);
     return li;
   }
 
