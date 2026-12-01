@@ -1,0 +1,18 @@
+{{!-- The notifications ask (mockup softAsk()): in place of the dashboard the
+     first time a signed-in reader opens the Home Screen app, and whenever they
+     tap "Turn on notifications" in the Notifications section
+     (partials/app-push.hbs). assets/js/app-push.js shows it and moves that
+     section's toggles in here; app-dashboard.css hides the rest of the page
+     while it is open. A direct child of main.app-dash. --}}
+<section class="app-push-ask app-only" data-app-push-ask aria-labelledby="app-push-ask-title" hidden>
+  <p class="app-push-k">Member Dashboard</p>
+  <h1 class="app-push-h" id="app-push-ask-title">Notifications</h1>
+  <p class="app-push-lede">Choose what Mere Orthodoxy may send to this device.</p>
+  <div data-app-push-ask-slot></div>
+  <div class="app-push-ask-actions">
+    <button type="button" class="app-push-btn app-push-btn--solid" data-app-push-on data-hm-goal="app-push-on" disabled>Turn on notifications</button>
+    <button type="button" class="app-push-link" data-app-push-later data-hm-goal="app-push-not-now">Not now</button>
+  </div>
+  <p class="app-push-ask-note">You can change this at any time. We will not send anything else.</p>
+  <p class="app-push-note" data-app-push-ask-error role="alert" hidden></p>
+</section>

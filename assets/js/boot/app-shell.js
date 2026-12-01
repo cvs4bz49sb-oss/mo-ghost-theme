@@ -63,6 +63,8 @@
     if (typeof window.plausible !== "function") return;
     window.plausible(name, {props: {mode, device: device || "other", ...props}});
   }
+  // For the dashboard's Notifications section (app-push.js).
+  window.MOApp = {device, standalone, track};
 
   const noTabbar = NO_TABBAR.some(under);
   if (noTabbar) root.classList.add("no-app-tabbar");
@@ -106,10 +108,11 @@
     });
   }
 
+  // The sheet opens from the strip and from the dashboard's Notifications
+  // section, so it is set up for every known device, strip or not.
   function setupInstall() {
-    const strip = document.querySelector("[data-app-install]");
     const sheet = document.querySelector("[data-app-install-sheet]");
-    if (!strip || !sheet || !root.classList.contains("show-app-install")) return;
+    if (!sheet || !device) return;
 
     let steps = null;
     sheet.querySelectorAll("[data-device]").forEach((el) => {
@@ -119,21 +122,26 @@
     });
     sheet.querySelector("[data-app-install-sub]").textContent = steps.getAttribute("data-sub");
 
-    strip.querySelector("[data-app-install-open]").addEventListener("click", () => {
-      track("App Install Sheet");
-      // <dialog> arrived in iOS 15.4; older phones get the steps inline instead.
-      if (typeof sheet.showModal === "function") sheet.showModal();
-      else sheet.setAttribute("open", "");
+    document.querySelectorAll("[data-app-install-open]").forEach((open) => {
+      open.addEventListener("click", () => {
+        track("App Install Sheet");
+        // <dialog> arrived in iOS 15.4; older phones get the steps inline instead.
+        if (typeof sheet.showModal === "function") sheet.showModal();
+        else sheet.setAttribute("open", "");
+      });
     });
-    strip.querySelector("[data-app-install-dismiss]").addEventListener("click", () => {
-      root.classList.remove("show-app-install");
-      track("App Install Not Now");
-      try {
-        window.localStorage.setItem(DISMISS_KEY, String(Date.now()));
-      } catch (e) {
-        // storage blocked: the strip stays hidden for this page only
-      }
-    });
+    const strip = document.querySelector("[data-app-install]");
+    if (strip && root.classList.contains("show-app-install")) {
+      strip.querySelector("[data-app-install-dismiss]").addEventListener("click", () => {
+        root.classList.remove("show-app-install");
+        track("App Install Not Now");
+        try {
+          window.localStorage.setItem(DISMISS_KEY, String(Date.now()));
+        } catch (e) {
+          // storage blocked: the strip stays hidden for this page only
+        }
+      });
+    }
     sheet.querySelector("[data-app-install-close]").addEventListener("click", () => sheet.close());
     // The dialog itself is the target for taps on its padding as well as on
     // the backdrop, so close only when the tap lands outside its box.

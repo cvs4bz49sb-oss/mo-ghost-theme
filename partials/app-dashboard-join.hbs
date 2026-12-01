@@ -10,8 +10,16 @@
      so here are two hidden ones: Member opens Portal on the Membership tier's
      yearly price (Monthly uses its monthly link from app-join.hbs), and
      Lifetime starts Stripe Checkout through
-     lifetime-checkout.js, as the Lifetime card does. --}}
+     lifetime-checkout.js, as the Lifetime card does.
+
+     A signed-in free subscriber also gets notifications: the ask here and
+     the Notifications section inside app-join (partials/app-push*.hbs). --}}
+{{#if @member}}
+{{> "app-push-ask"}}
+{{> "app-join" notifications=true}}
+{{else}}
 {{> "app-join"}}
+{{/if}}
 <div class="app-only" hidden>
   <a id="member-cta" href="#/portal/signup/69de3ce6faa6d3000856eba0/yearly" data-portal="signup/69de3ce6faa6d3000856eba0/yearly" tabindex="-1">Become a member</a>
   <button type="button" tabindex="-1" data-lifetime-checkout data-member-email="{{#if @member}}{{@member.email}}{{/if}}" data-member-name="{{#if @member}}{{@member.name}}{{/if}}"><span class="btn-label">Become a Lifetime Member</span></button>
