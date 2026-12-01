@@ -734,6 +734,7 @@
       show($pauseIcon, false);
       $podcast.classList.remove("is-playing");
       $podcast.hidden = false;
+      $audio.dispatchEvent(new CustomEvent("dlr:episode", { detail: ep }));
     }
 
     // Navigating to another day while something is playing does not cut
@@ -839,6 +840,16 @@
       if ($audio.paused) play();
       else $audio.pause();
     });
+
+    // dl-follow.js (paragraph follow-along and the bottom mini player)
+    // drives this same <audio> through these.
+    window.MODLRPlayer = {
+      audio: $audio,
+      play,
+      nudge,
+      episode: () => loadedEpisode,
+      artwork: ARTWORK_URL,
+    };
     $backBtn.addEventListener("click", () => { nudge(-SKIP_SECONDS); });
     $fwdBtn.addEventListener("click", () => { nudge(SKIP_SECONDS); });
 
