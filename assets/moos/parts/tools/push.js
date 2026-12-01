@@ -591,7 +591,10 @@ document.head.append(h("style", { id: "pu-style" }, `
 .pu-ferr:empty { display: none }
 .pu-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px }
 .pu-whenrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px }
-#pu-seg, .pu-whenrow select { max-width: 100% }
+/* Every select fits its column: a long option name must not widen the field past the screen. */
+.pu-field { min-width: 0 }
+.pu-field select { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; text-overflow: ellipsis }
+.pu-whenrow select, .pu-whenrow input { max-width: 100%; min-width: 0; box-sizing: border-box }
 .pu-whenrow input[type="time"] { min-height: 46px; padding: 11px 14px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--field); color: var(--ink); font: inherit; font-size: 15px }
 .pu-auto .pu-row.pu-srow, .pu-row.pu-srow { grid-template-columns: 168px minmax(0, 1fr) 112px auto; align-items: center }
 .pu-row.pu-srow.on { background: var(--tint) }
