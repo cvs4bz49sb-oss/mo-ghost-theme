@@ -16,15 +16,19 @@
   // Pages with their own bottom dock or a full-screen workspace. A path
   // covers itself and everything under it.
   // The reader (read, readen, reader) keeps the tab bar, as the approved mockup shows it.
+  // So does the Scripture reader: its commentary sheet starts shut on a phone (app-scripture.js) and covers the bar while it is open
+  // (app-scripture.css). Its Verse Desk does not.
   const TFR_TOOLS = [
     "review", "search", "compare", "pins", "desk", "ask",
-    "ask-workspace", "scripture", "connections", "constellations", "web", "dictionary",
+    "ask-workspace", "scripture/desk", "connections", "constellations", "web", "dictionary",
     "dtc", "commentary-decks", "fathers", "authors", "author",
   ];
   const NO_TABBAR = ["/admin/", "/digest-gen/", "/welcome/", "/complete-membership/"]
     .concat(TFR_TOOLS.map((name) => `/the-faith-received/${name}/`));
-  // Checkout and sign-up pages carry their own ask; the strip would compete.
-  const NO_STRIP = ["/membership/", "/give/", "/year-end/", "/donate/", "/join/", "/manage/", "/success/", "/offer/", "/student/"];
+  // Checkout and sign-up pages carry their own ask; the strip would compete. The Scripture reader opens on the chapter's text, which the
+  // strip pushed below the first screen.
+  const NO_STRIP = ["/membership/", "/give/", "/year-end/", "/donate/", "/join/", "/manage/", "/success/", "/offer/", "/student/",
+    "/the-faith-received/scripture/"];
   const DISMISS_KEY = "mo_app_install_dismissed";
   const DISMISS_DAYS = 30;
   const OPENED_KEY = "mo_app_opened";
