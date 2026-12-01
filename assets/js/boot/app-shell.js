@@ -187,6 +187,41 @@
     if (window.__kitEmit) window.__kitEmit("app_opened", {device});
   }
 
+  // A tapped push notification opens its own page (assets/sw.js leaves the
+  // target in the "mo-push-open" cache and messages open windows). Checked
+  // when a page loads and whenever it comes forward; a target older than two
+  // minutes is stale and only cleared.
+  const OPEN_CACHE = "mo-push-open";
+  const OPEN_KEY = "/__mo-push-open";
+  function go(raw) {
+    let u = null;
+    try { u = new URL(raw, window.location.origin); } catch (e) { return; }
+    if (u.origin !== window.location.origin) return;
+    if (u.pathname + u.search === window.location.pathname + window.location.search) return;
+    // Same origin checked above, and only the path is used, so no scheme or
+    // host can come through. MOSafeRedirect is for Stripe hosts only.
+    // eslint-disable-next-line no-restricted-syntax
+    window.location.replace(u.pathname + u.search + u.hash);
+  }
+  function followPushTap() {
+    if (!("caches" in window)) return;
+    window.caches.has(OPEN_CACHE)
+      .then((has) => has && window.caches.open(OPEN_CACHE).then((c) => c.match(OPEN_KEY).then((r) => {
+        if (!r) return null;
+        return c.delete(OPEN_KEY).then(() => r.json());
+      })))
+      .then((d) => { if (d && typeof d.url === "string" && Date.now() - Number(d.at) < 120000) go(d.url); })
+      .catch((err) => { console.error("push open", err); });
+  }
+  if (navigator.serviceWorker) {
+    navigator.serviceWorker.addEventListener("message", (e) => {
+      if (e.data && e.data.type === "mo-push-open") followPushTap();
+    });
+    navigator.serviceWorker.startMessages();
+  }
+  followPushTap();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) followPushTap(); });
+
   document.addEventListener("DOMContentLoaded", () => {
     setupTabs();
     setupInstall();
