@@ -32,6 +32,13 @@
 
   /* ---- Header (.dhero) ------------------------------------------- */
   .app-dash-hero { --app-photo-pos: center 0px; }
+  /* Fade stops in pixels of the closed header (app-dashboard.js sets --app-fade-h), so an
+     opened Collect continues on the same ground with no edge where the photo ends. */
+  .app-dash-hero.app-hero {
+    background-image:
+      linear-gradient(to bottom, rgb(var(--app-rgb) / 0) 0, rgb(var(--app-rgb) / 0.55) calc(var(--app-fade-h, 300px) * 0.3), rgb(var(--app-rgb)) calc(var(--app-fade-h, 300px) * 0.54)),
+      var(--app-photo, none);
+  }
   .app-dash-hero .app-t {
     font-family: "IM Fell Great Primer", Georgia, serif;
     overflow-wrap: break-word;

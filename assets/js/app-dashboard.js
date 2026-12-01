@@ -104,3 +104,21 @@
       });
   }
 })();
+
+/*
+ * The header's photo fade is measured once, closed, and kept in pixels
+ * (--app-fade-h), so opening the Collect lengthens the solid ground under it
+ * instead of stretching the fade and leaving a hard edge where the photo ends.
+ */
+(function () {
+  const hero = document.querySelector(".app-dash-hero");
+  if (!hero) return;
+  const open = () => hero.querySelector("details[open]");
+  function measure() {
+    if (open() || !hero.offsetHeight) return;
+    hero.style.setProperty("--app-fade-h", `${hero.offsetHeight}px`);
+  }
+  measure();
+  window.addEventListener("load", measure);
+  window.addEventListener("resize", measure);
+})();
