@@ -258,6 +258,15 @@
       <span class="dlr-advent-author" data-dlr-advent-author></span>
     </summary>
     <div class="dlr-advent-body">
+      {{!-- Music while you read: one licensed Epidemic Sound track (Like a Midnight Song, Rand Aldo), looped, off until tapped. app-liturgy.js. --}}
+      <div class="dlr-ambient" data-dlr-ambient>
+        <button type="button" class="dlr-ambient-btn" data-dlr-ambient-toggle aria-pressed="false" aria-label="Play music while you read">
+          <svg class="dlr-ambient-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+          <svg class="dlr-ambient-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+        </button>
+        <span class="dlr-ambient-text"><span class="dlr-ambient-k">Music while you read</span><span class="dlr-ambient-t">Like a Midnight Song &middot; Rand Aldo</span></span>
+        <audio data-dlr-ambient-audio src="{{asset "audio/dl-ambient-like-a-midnight-song.mp3"}}" preload="none" loop></audio>
+      </div>
       <p class="dlr-advent-scripture" data-dlr-advent-scripture></p>
       <div class="dlr-advent-text" data-dlr-advent-text></div>
       <p class="dlr-advent-source">

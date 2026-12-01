@@ -373,3 +373,19 @@
   main.dlr-page { max-width: 680px; margin: 0 auto; padding: 0 40px 40px; }
   .dlr-page .dlm-hero { margin: 0 calc(50% - 50vw); }
 }
+
+/* Music while you read (all widths): a round copper button and a two-line label. */
+.dlr-ambient { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; }
+.dlr-ambient-btn {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: #96694c; color: #fff; cursor: pointer;
+}
+.dlr-ambient-btn svg { width: 18px; height: 18px; }
+.dlr-ambient-btn:focus-visible { outline: 2px solid #96694c; outline-offset: 3px; }
+.dlr-ambient-pause, .dlr-ambient.is-playing .dlr-ambient-play { display: none; }
+.dlr-ambient.is-playing .dlr-ambient-pause { display: block; }
+.dlr-ambient-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.dlr-ambient-k { font: 600 11px/1.3 var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; color: #96694c; }
+.dlr-ambient-t { font: 400 15px/1.35 var(--font-body); color: inherit; opacity: 0.85; }
+html[data-theme="dark"] .dlr-ambient-k { color: #d9b49a; }

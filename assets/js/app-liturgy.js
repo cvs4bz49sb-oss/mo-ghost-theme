@@ -218,3 +218,35 @@
     paint();
   });
 })();
+
+/*
+ * Music while you read (the Advent reading's ambient player): one looped
+ * track, off until tapped, quieter than speech, and it steps aside when the
+ * day's episode starts so the two never play over each other.
+ */
+(function () {
+  const box = document.querySelector("[data-dlr-ambient]");
+  if (!box) return;
+  const btn = box.querySelector("[data-dlr-ambient-toggle]");
+  const audio = box.querySelector("[data-dlr-ambient-audio]");
+  audio.volume = 0.6;
+  function paint() {
+    const on = !audio.paused;
+    btn.setAttribute("aria-pressed", String(on));
+    btn.setAttribute("aria-label", on ? "Pause the music" : "Play music while you read");
+    box.classList.toggle("is-playing", on);
+  }
+  btn.addEventListener("click", () => {
+    if (audio.paused) {
+      audio.play().catch((err) => { console.error("dlr ambient", err); paint(); });
+    } else {
+      audio.pause();
+    }
+  });
+  audio.addEventListener("play", paint);
+  audio.addEventListener("pause", paint);
+  // The day's episode takes over: pause the music when any other audio starts.
+  document.addEventListener("play", (e) => {
+    if (e.target !== audio && e.target instanceof HTMLMediaElement) audio.pause();
+  }, true);
+})();
