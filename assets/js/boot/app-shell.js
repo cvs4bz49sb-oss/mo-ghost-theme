@@ -222,6 +222,35 @@
   followPushTap();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) followPushTap(); });
 
+  // The Home Screen app picks up the morning's essays (Ian, Dec 1). A phone
+  // resumes the app on the page it left, with no pull-to-refresh, and a web
+  // app cannot run on a timer while closed. So when the app comes forward
+  // and the page was loaded before the latest 6 AM (the phone's own clock),
+  // it reloads, unless audio is playing, someone is typing, or a dialog or
+  // sheet is open.
+  const loadedAt = Date.now();
+  function lastSixAm(now) {
+    const d = new Date(now);
+    d.setHours(6, 0, 0, 0);
+    if (d.getTime() > now) d.setDate(d.getDate() - 1);
+    return d.getTime();
+  }
+  function busy() {
+    const media = document.querySelectorAll("audio, video");
+    for (let i = 0; i < media.length; i++) if (!media[i].paused) return true;
+    const a = document.activeElement;
+    if (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return true;
+    return !!document.querySelector("dialog[open], [aria-modal='true']:not([hidden])");
+  }
+  function morningRefresh() {
+    if (!standalone || document.hidden) return;
+    if (loadedAt >= lastSixAm(Date.now()) || busy()) return;
+    window.location.reload();
+  }
+  document.addEventListener("visibilitychange", morningRefresh);
+  // iOS can bring the app back from its page cache without a visibility change.
+  window.addEventListener("pageshow", (e) => { if (e.persisted) morningRefresh(); });
+
   // A phone keeps the push worker at the version it registered, and only the
   // Dashboard (app-push.js) registers it again. So any page re-registers it
   // at this deploy's version, keeping its api and device settings, when the
