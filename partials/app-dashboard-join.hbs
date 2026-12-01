@@ -7,12 +7,13 @@
 
      app-join.js runs its button by clicking the page's checkout controls.
      /membership/ has them in its desktop pricing cards; this page has none,
-     so here are two hidden ones: Member goes to /membership/, the
-     dashboard's upgrade link, and Lifetime starts Stripe Checkout through
+     so here are two hidden ones: Member opens Portal on the Membership tier's
+     yearly price (Monthly uses its monthly link from app-join.hbs), and
+     Lifetime starts Stripe Checkout through
      lifetime-checkout.js, as the Lifetime card does. --}}
 {{> "app-join"}}
 <div class="app-only" hidden>
-  <a id="member-cta" href="/membership/" tabindex="-1">Become a member</a>
+  <a id="member-cta" href="#/portal/signup/69de3ce6faa6d3000856eba0/yearly" data-portal="signup/69de3ce6faa6d3000856eba0/yearly" tabindex="-1">Become a member</a>
   <button type="button" tabindex="-1" data-lifetime-checkout data-member-email="{{#if @member}}{{@member.email}}{{/if}}" data-member-name="{{#if @member}}{{@member.name}}{{/if}}"><span class="btn-label">Become a Lifetime Member</span></button>
   <p data-lifetime-error role="alert"></p>
 </div>

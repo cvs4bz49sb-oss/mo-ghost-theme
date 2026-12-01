@@ -22,11 +22,19 @@
       <h1 class="app-t">A reader-supported publication.</h1>
       <p class="app-s">The quarterly print journal, audio of every essay and the full archive.</p>
       {{/if}}
+      {{!-- Billing interval for the Member plan, Annual first. Prices are the
+           Membership tier's ($100 a year, $10 a month); a day is 1/365 of a
+           year, so 27 and 33 cents. Monthly opens Ghost Portal's signup for
+           that tier's monthly price (#/portal/signup/<tier id>/monthly). --}}
+      <div class="jt" role="radiogroup" aria-label="Billing">
+        <button type="button" class="jt-opt" role="radio" aria-checked="true" data-app-join-interval="annual" data-hm-goal="app-join-annual">Annual <span class="jt-save">Save 17%</span></button>
+        <button type="button" class="jt-opt" role="radio" aria-checked="false" tabindex="-1" data-app-join-interval="monthly" data-app-join-portal="#/portal/signup/69de3ce6faa6d3000856eba0/monthly" data-hm-goal="app-join-monthly">Monthly</button>
+      </div>
       <div class="jp" role="radiogroup" aria-label="Membership">
         <button type="button" class="jp-opt" role="radio" aria-checked="true" data-app-join-plan="member" data-hm-goal="app-join-plan-member">
           <span class="jp-n">Member</span>
-          <span class="jp-p">$100/yr</span>
-          <span class="jp-s">Just 27&cent;/day</span>
+          <span class="jp-p" data-annual="$100/yr" data-monthly="$10/mo">$100/yr</span>
+          <span class="jp-s" data-annual="Just 27&cent;/day" data-monthly="Just 33&cent;/day">Just 27&cent;/day</span>
         </button>
         <button type="button" class="jp-opt" role="radio" aria-checked="false" tabindex="-1" data-app-join-plan="lifetime" data-hm-goal="app-join-plan-lifetime">
           <span class="jp-n">Lifetime</span>
