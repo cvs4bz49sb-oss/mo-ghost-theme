@@ -548,7 +548,7 @@
     const $time = $("[data-dlr-time]");
     if (!$podcast || !$audio) return;
 
-    const ARTWORK_URL = "https://storage.ghost.io/c/7b/0b/7b0bd699-d78f-4472-8d29-233bd333f048/content/images/2026/07/Mere-Orthodoxy-Podcast-Covers--2-.jpg";
+    const ARTWORK_URL = "https://storage.ghost.io/c/7b/0b/7b0bd699-d78f-4472-8d29-233bd333f048/content/images/2026/12/daily-liturgy-podcast-cover.jpg";
     const SKIP_SECONDS = 15;
     const DEFAULT_NOTE = "Follows the Devotional Plan";
     const LATEST_NOTE = "Latest episode";
