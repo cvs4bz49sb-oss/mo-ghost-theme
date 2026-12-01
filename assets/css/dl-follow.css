@@ -1,0 +1,83 @@
+/*
+ * Daily Liturgy reader, after screen.min.css. Follow-along (dl-follow.js): while the episode plays, the
+ * part being read gets the essay player's orange line down its left side,
+ * and a tap on a part moves the audio there. Same line as the essay's
+ * (screen.css, .article-content.is-following-along). Loads after
+ * screen.min.css, linked in the page body like app-player.css.
+ */
+.dlr-body.is-following-along [data-mo-follow] { position: relative; cursor: pointer; }
+.dlr-body.is-following-along [data-mo-follow]::after {
+  content: "";
+  position: absolute;
+  top: 0.2em;
+  bottom: 0.2em;
+  left: -14px;
+  width: 3px;
+  border-radius: 2px;
+  background: #aa4e35;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+/* Readings sit in a shaded box with their own padding: the line goes inside it. */
+.dlr-body.is-following-along .dlr-scripture-text [data-mo-follow]::after,
+.dlr-body.is-following-along .dlr-scripture-text[data-mo-follow]::after { left: -10px; }
+html[data-theme="dark"] .dlr-body.is-following-along [data-mo-follow]::after { background: #ee7d51; }
+.dlr-body.is-following-along [data-mo-follow].is-audio-current::after { opacity: 1; }
+@media (hover: hover) {
+  .dlr-body.is-following-along [data-mo-follow]:not(.is-audio-current):hover::after { opacity: 0.3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dlr-body.is-following-along [data-mo-follow]::after { transition: none; }
+}
+
+/* "Listen on Apple Podcasts or Spotify" under the closing line (Ian, Dec 1). */
+.dlr-page .dlr-apps {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--dlr-text-secondary);
+}
+.dlr-page .dlr-apps a {
+  color: var(--dlr-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html[data-theme="dark"] .dlr-page .dlr-apps a { color: var(--dlr-accent-light); }
+
+/* ---------- The audio bar (dl-follow.js) in the Daily Liturgy's own colors ----------
+   Not the essay player's orange (Ian, Dec 1): the reading ground in Light,
+   the reader's dark brown in Dark. Same bar and layout as the essay's;
+   only the colors change. Linked after app-player.css, and .dlr-mini adds
+   the weight to beat its phone rules. */
+html .mo-player.dlr-mini,
+html .mo-player.app-pb.dlr-mini,
+html .mo-player.app-pb.dlr-mini.is-open.is-collapsed {
+  --mo-ink: #1c1917;
+  --mo-ground: #f1e0c9;
+  --mo-line: rgba(28, 25, 23, 0.5);
+  --mo-rail: rgba(28, 25, 23, 0.2);
+  border-top: 1px solid #d9c6a7;
+  box-shadow: 0 -8px 24px -14px rgba(28, 25, 23, 0.35);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html .mo-player.dlr-mini .mo-player-grip { background: rgba(28, 25, 23, 0.35); }
+html .mo-player.dlr-mini .mo-player-scrub { --mo-rail: rgba(28, 25, 23, 0.2); }
+html .mo-player.dlr-mini .mo-player-play { background: #1c1917; color: #f6f3f2; }
+html .mo-player.dlr-mini .mo-player-art { box-shadow: 0 0 0 1px #d9c6a7; }
+
+html[data-theme="dark"] .mo-player.dlr-mini,
+html[data-theme="dark"] .mo-player.app-pb.dlr-mini,
+html[data-theme="dark"] .mo-player.app-pb.dlr-mini.is-open.is-collapsed {
+  --mo-ink: #e8ddd0;
+  --mo-ground: #2a2320;
+  --mo-line: rgba(232, 221, 208, 0.5);
+  --mo-rail: rgba(232, 221, 208, 0.22);
+  border-top-color: #3d3530;
+  box-shadow: 0 -8px 24px -14px rgba(0, 0, 0, 0.6);
+}
+html[data-theme="dark"] .mo-player.dlr-mini .mo-player-grip { background: rgba(232, 221, 208, 0.4); }
+html[data-theme="dark"] .mo-player.dlr-mini .mo-player-scrub { --mo-rail: rgba(232, 221, 208, 0.22); }
+html[data-theme="dark"] .mo-player.dlr-mini .mo-player-play { background: #e8ddd0; color: #1a1714; }
+html[data-theme="dark"] .mo-player.dlr-mini .mo-player-art { box-shadow: 0 0 0 1px #3d3530; }

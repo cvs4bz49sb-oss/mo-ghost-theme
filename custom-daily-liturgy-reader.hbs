@@ -14,6 +14,9 @@
      Gated to subscribers/members. Paid members get translation switching. --}}
 
 {{#if @member}}
+{{!-- After screen.min.css: the follow-along line and the phone audio bar (dl-follow.js, app-player.js). --}}
+<link rel="stylesheet" href="{{asset "css/app-player.css"}}" />
+<link rel="stylesheet" href="{{asset "css/dl-follow.css"}}" />
 <main class="dlr-page" data-dlr-page>
   <meta name="mo-bible-base" content="{{@custom.bible_worker_url}}" />
 
@@ -130,6 +133,11 @@
       <div class="dlr-mode-row dlr-theme-row" data-dlr-theme-row role="group" aria-label="Page colour">
         <button type="button" class="dlr-mode-btn" data-dlr-theme="light" aria-pressed="false">Light</button>
         <button type="button" class="dlr-mode-btn" data-dlr-theme="dark" aria-pressed="false">Dark</button>
+      </div>
+      {{!-- Whether the page scrolls with the audio (dl-follow.js). On unless turned off. --}}
+      <div class="dlr-mode-row" data-dlr-scroll-row role="group" aria-label="Scroll with the audio">
+        <button type="button" class="dlr-mode-btn is-active" data-dlr-scroll="on" aria-pressed="true">Auto-scroll on</button>
+        <button type="button" class="dlr-mode-btn" data-dlr-scroll="off" aria-pressed="false">Auto-scroll off</button>
       </div>
       <div class="dlr-settings-bar">
         <div class="dlr-scripture-toggle" data-dlr-scripture-toggle>
@@ -284,6 +292,7 @@
   {{!-- Footer --}}
   <footer class="dlr-footer">
     <p class="dlr-closing" data-dlr-closing>We'll see you again tomorrow for another Daily Liturgy.</p>
+    <p class="dlr-apps">Listen on <a href="https://podcasts.apple.com/us/podcast/the-daily-liturgy-podcast/id1177180357" target="_blank" rel="noopener">Apple Podcasts</a> or <a href="https://open.spotify.com/show/5QgbJ8qxN4W7ftSn7dyK6u" target="_blank" rel="noopener">Spotify</a></p>
     <img src="https://storage.ghost.io/c/7b/0b/7b0bd699-d78f-4472-8d29-233bd333f048/content/images/2026/07/Mere-Orthodoxy---Coram-Deo.png" alt="Produced by Mere Orthodoxy and Coram Deo Church" class="dlr-partnership-logo" width="260" />
     <p class="dlr-footer-links">
       <a href="/daily-liturgy/">Subscribe</a>
@@ -310,8 +319,10 @@
 </main>
 
 <script src="{{asset "js/lib/dl-scripture.js"}}&amp;frv=1a4b4027e5db272e"></script>
-<script src="{{asset "js/daily-liturgy-reader.js"}}&amp;frv=44e6261987b84ba4"></script>
+<script src="{{asset "js/daily-liturgy-reader.js"}}&amp;frv=ee75ff318292ff09"></script>
 <script src="{{asset "js/app-liturgy.js"}}" defer></script>
+<script src="{{asset "js/dl-follow.js"}}" defer></script>
+<script src="{{asset "js/app-player.js"}}" defer></script>
 
 {{else}}
 {{!-- Not signed in: show gate --}}
