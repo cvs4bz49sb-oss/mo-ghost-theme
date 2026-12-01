@@ -114,6 +114,27 @@
         </ul>
       </section>
 
+      <section class="admin-list" id="circles" data-circles-section hidden>
+        <header class="admin-list-header">
+          <h2 class="admin-list-title"><em>Circles</em></h2>
+          <p class="admin-list-hint">Groups inside your organization, like a class or a small group. Push a piece to a circle and only its people and your administrators see it and its discussion.</p>
+        </header>
+        <form class="stacked-form stacked-form--inline" data-circle-add novalidate>
+          <label class="form-field form-field--grow">
+            <span class="form-label visually-hidden">Circle name</span>
+            <input type="text" name="circle_name" placeholder="Spring Theology 301" maxlength="80" autocomplete="off" required />
+          </label>
+          <button type="submit" class="btn btn-primary btn-sm" data-circle-add-submit>
+            <span class="btn-label">Add circle</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+          <p class="btn-error" data-circle-error role="alert"></p>
+        </form>
+        <ul class="admin-list-items" data-circles-list aria-live="polite">
+          <li class="admin-list-empty" data-circles-empty>No circles yet.</li>
+        </ul>
+      </section>
+
       <section class="admin-list" data-admins-section hidden>
         <header class="admin-list-header">
           <h2 class="admin-list-title"><em>Administrators</em></h2>

@@ -7,8 +7,10 @@
  *     Off the dashboard it reuses a count cached for 15 minutes (a day for
  *     members of no organization), so most pages make no request.
  *   - On /dashboard/institution/ it records a view of every organization.
+ *     Unread messages in discussions the member joined light it too.
  *   - window.MOOrgFeed is what assets/js/dashboard-org.js builds the
- *     dashboard box from.
+ *     dashboard box from, and it builds each piece's Discussion link and the
+ *     pushing admin's comment for that box and for /dashboard/institution/.
  *
  * Seen state lives in mo-membership: GET /api/institution/curated-for-me
  * returns last_seen and unseen per organization, and POST
@@ -72,6 +74,11 @@
     }).length;
   }
 
+  // Unread messages in discussions the member joined.
+  function unreadFollowing(inst) {
+    return (inst.curated || []).reduce((sum, c) => sum + (c.discussion && c.discussion.following ? c.discussion.unread : 0), 0);
+  }
+
   function load() {
     return window.MOAuth.fetch(`${apiBase}/api/institution/curated-for-me`, { credentials: "omit" })
       .then((r) => {
@@ -81,15 +88,15 @@
       .then((data) => {
         const institutions = ((data && data.institutions) || [])
           .filter((inst) => (inst.curated || []).length)
-          .map((inst) => ({ ...inst, unseenCount: countUnseen(inst) }));
+          .map((inst) => ({ ...inst, unseenCount: countUnseen(inst), unreadCount: unreadFollowing(inst) }));
         remember(institutions);
         return institutions;
       });
   }
 
   function remember(institutions) {
-    const total = institutions.reduce((sum, inst) => sum + inst.unseenCount, 0);
-    const names = institutions.filter((inst) => inst.unseenCount).map((inst) => inst.name).filter(Boolean);
+    const total = institutions.reduce((sum, inst) => sum + inst.unseenCount + inst.unreadCount, 0);
+    const names = institutions.filter((inst) => inst.unseenCount || inst.unreadCount).map((inst) => inst.name).filter(Boolean);
     writeJson(CACHE_KEY, { who: who(), at: Date.now(), total, names, none: !institutions.length });
     paintTab(total, names);
   }
@@ -130,7 +137,50 @@
     label.textContent = total > 0 ? `, ${total} new${from}` : "";
   }
 
-  window.MOOrgFeed = { load, markSeen, parseTime };
+  const BUBBLE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>';
+
+  // The piece's Discussion link with its message count, and a dot when the
+  // member joined and has unread messages. null when it has no discussion.
+  function discussionLink(item) {
+    const d = item.discussion;
+    if (!d) return null;
+    const unread = d.following && d.unread > 0;
+    const a = document.createElement("a");
+    a.className = unread ? "org-disc is-unread" : "org-disc";
+    a.href = `/dashboard/institution/?discussion=${encodeURIComponent(d.id)}`;
+    a.setAttribute("aria-label", d.count
+      ? `Discussion, ${d.count} message${d.count === 1 ? "" : "s"}${unread ? `, ${d.unread} new` : ""}`
+      : "Discussion, no messages yet");
+    a.innerHTML = BUBBLE;
+    a.appendChild(document.createTextNode("Discussion"));
+    if (d.count) {
+      const n = document.createElement("span");
+      n.className = "org-disc-n";
+      n.textContent = String(d.count);
+      a.appendChild(n);
+    }
+    if (unread) {
+      const dot = document.createElement("span");
+      dot.className = "org-disc-dot";
+      a.appendChild(dot);
+    }
+    return a;
+  }
+
+  // The pushing admin's comment, shown under the piece. null when there is none.
+  function commentNote(item) {
+    const d = item.discussion;
+    if (!d || !d.comment) return null;
+    const p = document.createElement("p");
+    p.className = "org-note";
+    const who = document.createElement("strong");
+    who.textContent = d.comment_by || "";
+    p.appendChild(who);
+    p.appendChild(document.createTextNode(d.comment));
+    return p;
+  }
+
+  window.MOOrgFeed = { load, markSeen, parseTime, discussionLink, commentNote };
 
   const path = location.pathname;
   if (path.indexOf("/dashboard/institution") === 0) {
