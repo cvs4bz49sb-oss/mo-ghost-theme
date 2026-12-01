@@ -30,6 +30,20 @@
         <li>Get a notification for new essays, the day&rsquo;s Daily Liturgy and new episodes.</li>
     </ul>
 
+    {{!-- iPhone and iPad: the reader picks the Home Screen icon before adding it.
+         iOS takes whatever icon the page offers when Add to Home Screen is
+         tapped, and a web app cannot adapt to the Home Screen style the way an
+         App Store app does, so the reader chooses. app-shell.js swaps the
+         apple-touch-icon and remembers the choice. --}}
+    <fieldset class="app-install-icons" data-app-icon-pick hidden>
+        <legend class="app-install-icons-t">Choose your icon</legend>
+        <div class="app-install-icons-row">
+            <label class="app-install-icon-opt"><input type="radio" name="app-icon" value="light" checked><img src="{{asset "images/app/icon-180.png"}}" alt="" width="56" height="56"><span>Light</span></label>
+            <label class="app-install-icon-opt"><input type="radio" name="app-icon" value="dark"><img src="{{asset "images/app/icon-180-dark.png"}}" alt="" width="56" height="56"><span>Dark</span></label>
+        </div>
+        <p class="app-install-icons-d">Dark suits dark, tinted and clear Home Screens.</p>
+    </fieldset>
+
     <ol class="app-install-steps" data-device="ios-safari" data-sub="Steps for Safari on iPhone." hidden>
         <li><div><p class="app-install-t">Tap the <strong>Share</strong> button (square with an arrow) in the bottom toolbar. If you don&rsquo;t see it, tap <strong>&middot;&middot;&middot;</strong> first.</p>
             <div class="app-install-ill" aria-hidden="true"><span class="aim"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M14.5 5 7.5 12l7 7"/></svg><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M9.5 5l7 7-7 7"/></svg><span class="aim-ring"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M8.5 9.5h-2v11h11v-11h-2"/><path d="M12 3.5v11"/><path d="M8.7 6.8 12 3.5l3.3 3.3"/></svg></span><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M3.5 5.5c3-1.2 5.9-1 8.5 1 2.6-2 5.5-2.2 8.5-1v13c-3-1.2-5.9-1-8.5 1-2.6-2-5.5-2.2-8.5-1z"/><path d="M12 6.5v13"/></svg><svg viewBox="0 0 24 24" stroke-width="1.6"><rect x="7.5" y="3.5" width="13" height="13" rx="2.5"/><path d="M16.5 20.5h-10a3 3 0 0 1-3-3v-10"/></svg></span></div></div></li>
@@ -38,7 +52,7 @@
         <li><div><p class="app-install-t">Leave <strong>Open as Web App</strong> on, then tap <strong>Add</strong>.</p>
             <div class="app-install-ill" aria-hidden="true"><span class="aim aim-list"><span class="aim-row"><span class="aim-dim">Cancel</span><span class="aim-strong">Add to Home Screen</span><span class="aim-ring aim-strong">Add</span></span><span class="aim-row"><span>Open as Web App</span><span class="aim-switch"></span></span></span></div></div></li>
         <li><div><p class="app-install-t">Open Mere Orthodoxy from your Home Screen.</p>
-            <div class="app-install-ill" aria-hidden="true"><span class="aim aim-home"><span class="aim-ghost"></span><span class="aim-ghost"></span><span class="aim-ring aim-app"><img src="{{asset "images/app/icon-180.png"}}" alt="" width="36" height="36" loading="lazy"><span>Mere O</span></span><span class="aim-ghost"></span></span></div></div></li>
+            <div class="app-install-ill" aria-hidden="true"><span class="aim aim-home"><span class="aim-ghost"></span><span class="aim-ghost"></span><span class="aim-ring aim-app"><img src="{{asset "images/app/icon-180.png"}}" alt="" width="36" height="36" loading="lazy" data-app-icon-img><span>Mere O</span></span><span class="aim-ghost"></span></span></div></div></li>
     </ol>
 
     <div class="app-install-steps-wrap" data-device="ios-chrome" data-sub="Steps for Chrome on iPhone." hidden>
@@ -50,7 +64,7 @@
             <li><div><p class="app-install-t">Tap <strong>Add</strong>.</p>
                 <div class="app-install-ill" aria-hidden="true"><span class="aim aim-list"><span class="aim-row"><span class="aim-dim">Cancel</span><span class="aim-strong">Add to Home Screen</span><span class="aim-ring aim-strong">Add</span></span></span></div></div></li>
             <li><div><p class="app-install-t">Open it from your Home Screen.</p>
-                <div class="app-install-ill" aria-hidden="true"><span class="aim aim-home"><span class="aim-ghost"></span><span class="aim-ghost"></span><span class="aim-ring aim-app"><img src="{{asset "images/app/icon-180.png"}}" alt="" width="36" height="36" loading="lazy"><span>Mere O</span></span><span class="aim-ghost"></span></span></div></div></li>
+                <div class="app-install-ill" aria-hidden="true"><span class="aim aim-home"><span class="aim-ghost"></span><span class="aim-ghost"></span><span class="aim-ring aim-app"><img src="{{asset "images/app/icon-180.png"}}" alt="" width="36" height="36" loading="lazy" data-app-icon-img><span>Mere O</span></span><span class="aim-ghost"></span></span></div></div></li>
         </ol>
         <p class="app-install-note">Safari is the most reliable browser for this on iPhone.</p>
     </div>
@@ -105,7 +119,7 @@
 
     <div class="app-install-end">
         <span class="app-install-icon">
-            <img src="{{asset "images/app/icon-180.png"}}" alt="" width="60" height="60" loading="lazy" />
+            <img src="{{asset "images/app/icon-180.png"}}" alt="" width="60" height="60" loading="lazy" data-app-icon-img />
             <span>Mere O</span>
         </span>
         <p>Once it is on your Home Screen, open it there and turn on notifications from the Dashboard.</p>
