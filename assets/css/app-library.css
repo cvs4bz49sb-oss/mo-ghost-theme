@@ -7,8 +7,12 @@
  * rule sits inside the 840px query, and .app-only markup is hidden above it.
  */
 @media (max-width: 840px) {
-  /* The TFR rail is the desktop's navigation; the tab bar does its job here. */
-  .tfr-rail { display: none; }
+  /* The TFR rail stays on phones (Ian, 2026-11-30: "add the TFR navrail back
+     to the top of the TFR mobile version"). It was hidden here on the theory
+     that the tab bar replaced it, but the tab bar only reaches the four app
+     sections; the rail is how a phone gets to Search, Read, Scripture, Topics,
+     Research and About. Its phone layout (a sideways-scrolling row with the
+     right-edge fade and full-width dropdowns) is in faith-received.css. */
 
   .faith-landing .tfr-app-hero .app-s strong { font-weight: 600; color: #fff; }
 
