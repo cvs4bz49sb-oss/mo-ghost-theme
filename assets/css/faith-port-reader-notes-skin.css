@@ -35,8 +35,10 @@ html #app .apptog:hover {
 }
 
 /* The page number in the margin beside the toggle: italic EB Garamond against the toggle's upright Source Serif, two
-   faces in one margin. Upright, the reading face's family; size, figures and place unchanged. */
-html:not(.fr-plain) #app .fmark .ff {
+   faces in one margin. Upright, the reading face's family; size, figures and place unchanged. The mark at a page turn
+   inside a paragraph (.pganchor) is the same mark since #317 (one size, strength and rail), so it takes the same face. */
+html:not(.fr-plain) #app .fmark .ff,
+html:not(.fr-plain) #app .pganchor {
   font-family: "Source Serif Pro", Georgia, serif;
   font-style: normal;
 }

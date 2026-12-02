@@ -193,7 +193,6 @@
   /* ── The text (mockup .fr-text, .fr-pair, .fr-hd, .fr-chip) ── */
   /* fr-reading-system.css and the reader skin pin the phone gutters with !important. */
   html.frm-on #app #scroll #reading { padding: 14px 20px 40px; padding-inline: 20px !important; line-height: 1.65; }
-  html.frm-on:not([data-lh]) #app #reading { --reading-lh: 1.65; }
   html.frm-on #app #reading section.folio { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
   /* The engine reads its body font from --fr-read-font; Sans and Legible set html[data-font] and keep theirs. */
   html.frm-on:not([data-font]) #app { --fr-read-font: var(--fserif); }

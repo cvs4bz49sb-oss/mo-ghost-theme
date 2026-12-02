@@ -1488,15 +1488,23 @@ html #app.faith-port-read-page { transition: none; }
  * was byte-identical at 399,335px in all three. The control was inert.
  *
  * WHY THIS IS SAFE. It is keyed off [data-lh], and applyLH() REMOVES that
- * attribute for "normal" — so the default reading surface is untouched and
- * keeps read.in01's 1.74. Only a reader who has explicitly asked for
- * compact or relaxed sees anything change. The same lanes the port's own
+ * attribute for "normal", so the default reading surface takes the leading
+ * set below. Only a reader who has explicitly asked for compact or relaxed
+ * sees anything change. The same lanes the port's own
  * rule names, so the two cannot disagree about scope. */
 html[data-lh] .app #reading :is(.row:not(.rapp) > .en, .row:not(.rapp) > .la,
                                 .stk > .en, .stk > .la,
                                 .zipcol > .en, .zipcol > .la) :is(p, li, blockquote) {
   line-height: var(--reading-lh);
 }
+
+/* One leading for the reader (2026-12-02). Since #317 the paragraphs follow
+   --reading-lh, which the engine tunes for EB Garamond (1.56, 1.62 dark).
+   Our text is Source Serif, so the column takes the phone reader's 1.65 on
+   every screen and in every theme: between the site's body (1.6) and essay
+   (1.75) leading, and midway between Compact (1.45) and Relaxed (1.85),
+   which still win when chosen. Greek keeps the engine's 1.72 on wide screens. */
+html:not([data-lh]) #app #reading { --reading-lh: 1.65; }
 
 /* The research sheet was a viewport tall and did not start at the top.
  *
