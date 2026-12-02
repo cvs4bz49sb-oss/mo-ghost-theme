@@ -1,7 +1,8 @@
 /* THE VERSE DESK, ONE MODULE FOR BOTH SITES (2026-10-22; owner: "do a whole design restructuring and graphics pass and ui and
  * collapsibility and organizational pass on verse deck"; "make sure its both mereo and tfr"). The Verse Desk of The Faith Received
  * (research_shell.html, #b/<book>/<c>?v=<v>&view=desk) and Mere Orthodoxy's (/the-faith-received/scripture/desk/?ref=<book>.<c>.<v>,
- * scripture-dev-desk.js) mount this one file, word for word on both, as they share scripture-verse-rail.js.
+ * scripture-dev-desk.js) mount this one file, as they share scripture-verse-rail.js. Since 11-09 the two copies differ in their order
+ * and some interface words (Mere Orthodoxy says "Select" where The Faith Received says "Choose"): diff them before porting a change.
  *
  * THE LISTS FIRST (2026-11-22, owner: "The verse deck is lowkey unusable to try and track down and open up whole Bible commentaries
  * and chapter commentaries want to make it easy to open a new tab"). The band stood between the verse and the lists, and the first
@@ -815,7 +816,7 @@
       </header>
       <div class="vdb-kinds" role="group" aria-label="Show only" data-vdb-kinds></div>
       ${cfg.side ? '<div class="vdb-cols"><div class="vdb-main">' : ""}<div class="vdb-groups" data-vdb-groups><p class="vdb-wait" role="status">Opening the commentaries on ${esc(chRef)}…</p></div>
-      <div class="vdb-pickbar" data-vdb-pickbar role="region" aria-label="Chosen works" hidden><div class="vdb-pb-row"><strong data-vdb-pn></strong><button type="button" class="vdb-pb-open" data-vdb-openpicked></button><button type="button" class="vdb-act" data-vdb-clearpicked>Clear</button></div><p class="vdb-pb-note" data-vdb-pnote hidden>The first time, your browser will hold tabs back until you allow pop-ups for this site.</p><p class="vdb-pb-msg" data-vdb-pmsg role="status" hidden></p></div>
+      <div class="vdb-pickbar" data-vdb-pickbar role="region" aria-label="Selected works" hidden><div class="vdb-pb-row"><strong data-vdb-pn></strong><button type="button" class="vdb-pb-open" data-vdb-openpicked></button><button type="button" class="vdb-act" data-vdb-clearpicked>Clear</button></div><p class="vdb-pb-note" data-vdb-pnote hidden>Your browser may open only the first tab until you allow pop-ups for this site.</p><p class="vdb-pb-msg" data-vdb-pmsg role="status" hidden></p></div>
       <div class="vdb-after" data-vdb-after></div>${cfg.side ? '</div><aside class="vdb-side" data-vdb-side aria-label="Reading" tabindex="-1"></aside></div>' : ""}
       <section class="vdb-band" aria-labelledby="${id}-bh"><div class="vdb-band-h"><h3 id="${id}-bh">Who treats this verse</h3><p class="vdb-band-sum" data-vdb-sum></p></div>
         <div class="vdb-strip" data-vdb-strip><p class="vdb-wait" role="status">Gathering who treats the verse…</p></div></section>`;
@@ -935,9 +936,9 @@
     const newTab = (slug, p, label) => (p != null && p !== "" ? `<a class="vdb-nt" href="${esc(cfg.read(slug, p))}" target="_blank" rel="noopener" title="Open in a new tab" aria-label="${esc(`Open ${label}, ${pgOf(slug, p)}, in a new tab`)}"><span class="vdb-nt-w">New tab</span>${ICON.out}</a>` : "");
     const outLinks = (href, cls) => (href ? `<a${cls ? ` class="${cls}"` : ""} href="${esc(href)}">Open in the reader</a><a class="${cls ? `${cls} ` : ""}vdb-out-a" href="${esc(href)}" target="_blank" rel="noopener">Open in a new tab${ICON.out}</a>` : "");
     const rowOut = (rb) => { const a = rb.closest(".vdb-r").querySelector(":scope > .vdb-rl .vdb-nt"); return a ? a.href : ""; };
-    // a box before each row that has a page to open, and "Choose all" at the head of a fold (CHOOSING SEVERAL, below)
-    const pickBox = (o) => (o.nt ? `<label class="vdb-pk"><input type="checkbox" data-vdb-pick="${esc(o.id)}"${st.pick.has(o.id) ? " checked" : ""}><span class="vdb-sr">Choose ${esc(o.who)}${o.what ? `, ${esc(o.what)}` : ""}, to open with others</span></label>` : '<span class="vdb-pk"></span>');
-    const pickAll = (gid, n) => (n > 1 ? `<p class="vdb-all"><label><input type="checkbox" data-vdb-pickall="${esc(gid)}"><span>Choose all ${fmt(n)}</span></label><small>Tick the works you want, then open them together in new tabs.</small></p>` : "");
+    // a box before each row that has a page to open, and "Select all" at the head of a fold (CHOOSING SEVERAL, below)
+    const pickBox = (o) => (o.nt ? `<label class="vdb-pk"><input type="checkbox" data-vdb-pick="${esc(o.id)}"${st.pick.has(o.id) ? " checked" : ""}><span class="vdb-sr">Select ${esc(o.who)}${o.what ? `, ${esc(o.what)}` : ""}</span></label>` : '<span class="vdb-pk"></span>');
+    const pickAll = (gid, n) => (n > 1 ? `<p class="vdb-all"><label><input type="checkbox" data-vdb-pickall="${esc(gid)}"><span>Select all ${fmt(n)}</span></label><small>Select works to open them together in new tabs.</small></p>` : "");
     const glimpse = (names) => { const u = [...new Set(names.filter(Boolean))]; return u.slice(0, 3).map((x) => cut(String(x), 30)).join(", ") + (u.length > 3 ? ", …" : ""); };
     const whenOf = (a, y) => datesOf(M, a) || (y && y < 9999 ? (y % 100 === 50 ? `${ord(Math.floor(y / 100) + 1)} century` : `c. ${y}`) : "");
     const hasLine = (w) => {
@@ -1076,7 +1077,7 @@
       hold(gb, y);
     }
     /* CHOOSING SEVERAL (2026-11-22, owner: "make it essy to open up a dozen commentaries if a user chooses on a passage", "a seamless
-     * experience"). A box stands before every row that has a page; "Choose all" heads a fold of commentaries, sermons or hymns. Once a
+     * experience"). A box stands before every row that has a page; "Select all" heads a fold of commentaries, sermons or hymns. Once a
      * work is chosen a bar stays at the foot of the list: how many are chosen, "Open N in new tabs", "Clear". The choices are kept in
      * memory only (never in the address), through every redrawing of the lists, and they stay when the verse changes, so the same
      * dozen can be opened verse after verse; each opens at its own page for the verse shown (the address its "New tab" has).
@@ -1113,7 +1114,7 @@
       const all = [...st.pick.keys()].filter((rid) => pickOut(rid)).length, n = pickLeft().length, k = Math.min(n, PICK_CAP);
       bar.hidden = !all;
       if (!all) return;
-      bar.querySelector("[data-vdb-pn]").textContent = `${fmt(all)} chosen`;
+      bar.querySelector("[data-vdb-pn]").textContent = `${fmt(all)} selected`;
       const label = st.done.size ? (n > PICK_CAP ? `Open the next ${k} of ${fmt(n)}` : `Open the other ${fmt(n)}`) : n > PICK_CAP ? `Open the first ${k} of ${fmt(n)}` : n === 1 ? "Open 1 in a new tab" : `Open ${fmt(n)} in new tabs`;
       bar.querySelector("[data-vdb-openpicked]").innerHTML = `${esc(label)}${ICON.out}`;
       const m = bar.querySelector("[data-vdb-pmsg]");
@@ -1132,10 +1133,10 @@
       if (opened > 1) { try { root.localStorage.setItem("fr_desk_tabs_ok", "1"); } catch (_) { /* a private window */ } }
       const rest = pickLeft().length; let msg;
       if (opened < batch.length) {
-        msg = opened ? `Your browser opened ${fmt(opened)} and held ${fmt(rest)} back. To open them all at once, allow pop-ups for this site: the pop-up sign in the address bar, then "Always allow". Until then each press opens the next one.`
-          : 'Your browser blocked the new tab. Allow pop-ups for this site (the pop-up sign in the address bar, "Always allow"), then press the button again.';
-      } else if (rest) msg = `${fmt(opened)} opened. ${fmt(rest)} to go: press the button again.`;
-      else { msg = `${fmt(st.done.size)} opened in new tabs.${verses.length > 1 ? " They stay chosen for the next verse." : ""}`; st.done.clear(); }
+        msg = opened ? `Your browser opened ${fmt(opened)} and blocked ${fmt(batch.length - opened)}. Allow pop-ups for this site to open them all at once. Most browsers show a blocked pop-up icon in the address bar. Until then each press opens one more.`
+          : `Your browser blocked the new ${batch.length > 1 ? "tabs" : "tab"}. Allow pop-ups for this site and press Open again. Most browsers show a blocked pop-up icon in the address bar.`;
+      } else if (rest) msg = `Opened ${fmt(opened)}. Press the button again for the next ${fmt(Math.min(rest, PICK_CAP))}.`;
+      else { msg = `Opened ${fmt(st.done.size)} in ${st.done.size === 1 ? "a new tab" : "new tabs"}.${verses.length > 1 ? " They stay selected for the next verse." : ""}`; st.done.clear(); }
       drawPick(msg);
     }
     function restore() {
