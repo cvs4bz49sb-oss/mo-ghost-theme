@@ -30318,6 +30318,38 @@ html.has-eoy-bar:not(.has-mo-player) body:not(.has-journal-address) { padding-bo
 @media (min-width: 600px) {
   .app-tabbar { grid-template-columns: repeat(5, minmax(0, 120px)); justify-content: center; }
 }
+/* Essays and the Daily Liturgy on phones: the tab bar leaves with the
+   header and comes back with it (Ian, 2026-12-02), as in the Faith Received
+   reader (app-reader.css). header-behaviors.js marks the hidden header
+   .is-hidden. The year-end bar leaves too; the audio player, journal address
+   prompt and slide-in drop by the bar's height and stay. `translate`, not
+   `transform`, so the player's and slide-in's own transforms still apply. */
+@media (max-width: 840px) {
+  body:is(.post-template, :has(.dlr-page)) .app-tabbar,
+  body:is(.post-template, :has(.dlr-page)) .eoy-bar,
+  body:is(.post-template, :has(.dlr-page)) .journal-address { transition: translate var(--hdr-ms) var(--hdr-ease); }
+  body:is(.post-template, :has(.dlr-page)) .mo-player { transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1), translate var(--hdr-ms) var(--hdr-ease); }
+  body:is(.post-template, :has(.dlr-page)) .slide-in { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), translate var(--hdr-ms) var(--hdr-ease); }
+  body:is(.post-template, :has(.dlr-page)) .mo-player.is-dragging { transition: none; }
+  body:is(.post-template, :has(.dlr-page)):has(.site-header.is-hidden):not(:has(.mobile-nav:not([hidden]))) .app-tabbar { translate: 0 101%; }
+  /* 32px more clears the bar's upward shadow. */
+  body:is(.post-template, :has(.dlr-page)):has(.site-header.is-hidden):not(:has(.mobile-nav:not([hidden]))) .eoy-bar { translate: 0 calc(100% + var(--app-tabbar-h) + 32px); }
+  body:is(.post-template, :has(.dlr-page)):has(.site-header.is-hidden):not(:has(.mobile-nav:not([hidden]))) .mo-player,
+  body:is(.post-template, :has(.dlr-page)):has(.site-header.is-hidden):not(:has(.mobile-nav:not([hidden]))) .journal-address,
+  body:is(.post-template, :has(.dlr-page)):has(.site-header.is-hidden):not(:has(.mobile-nav:not([hidden]))) .slide-in,
+  body:is(.post-template, :has(.dlr-page)):has(.site-header.is-hidden):not(:has(.mobile-nav:not([hidden]))) .mo-optin-bar,
+  body:is(.post-template, :has(.dlr-page)):has(.site-header.is-hidden):not(:has(.mobile-nav:not([hidden]))) .gift-toast,
+  body:is(.post-template, :has(.dlr-page)):has(.site-header.is-hidden):not(:has(.mobile-nav:not([hidden]))) .mo-version-banner { translate: 0 var(--app-tabbar-h); }
+  /* Tabbing into the hidden bar brings it back. */
+  body:is(.post-template, :has(.dlr-page)):has(.site-header.is-hidden):not(:has(.mobile-nav:not([hidden]))) .app-tabbar:focus-within { translate: none; }
+}
+@media (max-width: 840px) and (prefers-reduced-motion: reduce) {
+  body:is(.post-template, :has(.dlr-page)) .app-tabbar,
+  body:is(.post-template, :has(.dlr-page)) .eoy-bar,
+  body:is(.post-template, :has(.dlr-page)) .journal-address,
+  body:is(.post-template, :has(.dlr-page)) .mo-player,
+  body:is(.post-template, :has(.dlr-page)) .slide-in { transition: none; }
+}
 .app-tab svg {
   width: 24px;
   height: 24px;
