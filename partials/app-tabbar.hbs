@@ -1,8 +1,12 @@
 {{!-- Mobile tab bar, 840px and below. assets/js/boot/app-shell.js hides it on
      pages with their own bottom controls and marks the current tab from
-     data-app-tab (path prefixes). The spacer keeps the footer clear of it. --}}
+     data-app-tab (path prefixes). The spacer keeps the footer clear of it.
+     data-keep-href: these are this site's own addresses, so the library's
+     link rewriter (assets/js/page/faith-port-links.js) leaves them alone.
+     Without it, Library on a Faith Received page went to All Works instead
+     of the library's front page (Ian, 2026-12-02). --}}
 <div class="app-tabbar-space" aria-hidden="true"></div>
-<nav class="app-tabbar" aria-label="Sections" data-app-tabbar>
+<nav class="app-tabbar" aria-label="Sections" data-app-tabbar data-keep-href>
     <a class="app-tab" href="/" data-app-tab="/archive/ /tag/" data-app-tab-home data-hm-goal="app-tab-essays">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14.5 3v4.5H19"/><path d="M9 11.5h7M9 14.5h7M9 17.5h4.5"/></svg>
         <span>Essays</span>
