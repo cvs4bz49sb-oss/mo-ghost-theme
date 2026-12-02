@@ -193,7 +193,6 @@
   /* ── The text (mockup .fr-text, .fr-pair, .fr-hd, .fr-chip) ── */
   /* fr-reading-system.css and the reader skin pin the phone gutters with !important. */
   html.frm-on #app #scroll #reading { padding: 14px 20px 40px; padding-inline: 20px !important; line-height: 1.65; }
-  html.frm-on:not([data-lh]) #app #reading { --reading-lh: 1.65; }
   html.frm-on #app #reading section.folio { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
   /* The engine reads its body font from --fr-read-font; Sans and Legible set html[data-font] and keep theirs. */
   html.frm-on:not([data-font]) #app { --fr-read-font: var(--fserif); }
@@ -586,23 +585,23 @@
 
   /* The tab bar leaves with the header (Ian, 2026-12-02). Reading down, the
      engine sets html.mh-hide or mh-mini (reader-core.js) and Hide toolbar
-     sets fr-bar-hidden; each slides the header up. The tab bar slides down
-     with it, and the bars that stack on it (the year-end bar, the music
-     player) follow so no gap opens. All come back on the way up. */
+     sets fr-bar-hidden; each slides the header up. The tab bar and the
+     year-end bar leave the screen with it, for the whole screen to read on
+     (Stiven, #317); the year-end bar clears its own upward shadow too. The
+     music player drops by the tab bar's height and stays. All come back on
+     the way up, on the header's own timing. */
   html.frm-on .app-tabbar,
   html.frm-on .eoy-bar,
-  html.frm-on .frm-music { transition: transform var(--hdr-ms, 280ms) var(--hdr-ease, ease); }
-  html.frm-on.mh-hide .app-tabbar,
-  html.frm-on.mh-mini .app-tabbar,
-  html.frm-on.fr-bar-hidden .app-tabbar { transform: translateY(101%); }
-  /* Tabbing into the hidden bar brings it back, as focus does the header. */
-  html.frm-on .app-tabbar:focus-within { transform: none; }
-  html.frm-on.mh-hide .eoy-bar,
-  html.frm-on.mh-mini .eoy-bar,
-  html.frm-on.fr-bar-hidden .eoy-bar,
-  html.frm-on.mh-hide .frm-music,
-  html.frm-on.mh-mini .frm-music,
-  html.frm-on.fr-bar-hidden .frm-music { transform: translateY(var(--app-tabbar-h, 0px)); }
+  html.frm-on .frm-music { transition: transform var(--hdr-ms, 280ms) var(--hdr-ease, cubic-bezier(0.45, 0, 0.55, 1)); }
+  html.frm-on:is(.mh-hide, .mh-mini, .fr-bar-hidden) .app-tabbar { transform: translateY(101%); }
+  html.frm-on:is(.mh-hide, .mh-mini, .fr-bar-hidden) .eoy-bar { transform: translateY(calc(100% + var(--app-tabbar-h, 0px) + 32px)); }
+  html.frm-on:is(.mh-hide, .mh-mini, .fr-bar-hidden) .frm-music { transform: translateY(var(--app-tabbar-h, 0px)); }
+  /* Tabbing into a hidden bar brings it back, as focus does the header. */
+  html.frm-on .app-tabbar:focus-within,
+  html.frm-on .eoy-bar:focus-within { transform: none; }
+  /* Show toolbar sits above the music player while it plays. The tab bar
+     and the year-end bar are off the screen whenever the button shows. */
+  html.frm-on.frm-music-on .fr-read-restore:not(.fr-read-restore-sb) { bottom: calc(14px + var(--frm-music-h, 0px)); }
   @media (prefers-reduced-motion: reduce) {
     html.frm-on .app-tabbar,
     html.frm-on .eoy-bar,
