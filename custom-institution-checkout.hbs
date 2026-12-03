@@ -7,6 +7,7 @@
 <meta property="og:description" content="One annual membership for your whole church, seminary, college, or organization. Domain-based access, unlimited seats." />
 <meta name="twitter:title" content="Organizational Membership" />
 <meta name="twitter:description" content="One annual membership for your whole church, seminary, college, or organization. Domain-based access, unlimited seats." />
+<link rel="stylesheet" href="{{asset "css/organizations.css"}}" />
 {{/contentFor}}
 {{!-- custom-institution-checkout: kept so the /institutions/checkout/
      route that is already uploaded in Ghost keeps working. The purchase
@@ -14,6 +15,6 @@
      partial so they cannot drift. Once the route is retired from
      routes.yaml this template can go with it. --}}
 
-<main class="membership membership-support">
+<main class="org-lp">
   {{> "organization-purchase"}}
 </main>

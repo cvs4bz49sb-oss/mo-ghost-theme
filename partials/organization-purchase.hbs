@@ -1,62 +1,160 @@
-{{!-- Organizational membership purchase.
-     Shared by custom-institutions.hbs (/organizations/) and
+{{!-- Organizational membership: the sales page and the purchase form.
+     Shared by custom-institutions.hbs (/institutions/) and
      custom-institution-checkout.hbs (the older /institutions/checkout/
-     route) so the two can never drift apart.
+     route) so the two can never drift apart. Styles: css/organizations.css.
 
-     No inquiry form. Buyers pay here directly; anyone who needs an
-     invoice or a purchase order is told to email rather than being sent
-     through a separate lead-capture flow.
+     Rebuilt 2026-12-03 to the December design language (Clean setting on
+     the Working site): one highlight, square images, 3px controls, Source
+     Serif for everything people read, IM Fell for the page title only.
 
-     Groups (under 10 seats) stay a separate product at /groups/. The
-     seat boundary is stated in both directions so nobody lands on the
-     wrong one. --}}
+     The form, its field names and the three element ids are unchanged.
+     assets/js/institution-checkout.js binds to them.
 
-<section class="page-hero">
-  <div class="container">
-    <p class="eyebrow">Organizational membership</p>
-    <h1 class="page-hero-headline"><em>Bring Mere&nbsp;Orthodoxy</em> to your whole community.</h1>
-    <p class="page-hero-sub">One membership covers everyone at your church, seminary, college, denomination, or research center.</p>
+     No inquiry form. Buyers pay here directly. Anyone who needs an
+     invoice or a purchase order is told to email instead.
+
+     Groups (ten seats or fewer) stay a separate product at /groups/. --}}
+
+<section class="org-hero">
+  <div class="org-wrap org-hero__grid">
+    <div class="org-hero__text">
+      <p class="org-eyebrow"><span aria-hidden="true">&para;</span> Organizational membership</p>
+      <h1 class="org-hero__title"><span class="org-hl">Mere Orthodoxy</span> <span class="org-hero__line">for your whole community.</span></h1>
+      <p class="org-hero__sub">One membership covers everyone at your church, seminary, college or study center. You choose the essays and podcast episodes they take up together. They talk them over in private.</p>
+      <div class="org-actions">
+        <a class="org-btn org-btn--solid" href="#buy">Get started</a>
+        <a class="org-btn org-btn--ghost" href="/institutions/guide/">Read the setup guide</a>
+      </div>
+      <p class="org-hero__price">$2,500 a year. Any headcount.</p>
+    </div>
+    <figure class="org-hero__art">
+      <div class="org-frame">
+        <img src="{{asset "images/organizations/durer-jerome.jpg"}}" width="770" height="1000"
+             alt="Engraving of Saint Jerome reading at his desk in a sunlit study with a lion asleep on the floor." />
+      </div>
+      <figcaption>Albrecht D&uuml;rer, <cite>Saint Jerome in His Study</cite>, 1514.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section class="form-section">
-  <div class="container">
+<section class="org-section org-stakes">
+  <div class="org-wrap org-narrow">
+    <h2 class="org-h2">Your people are already reading something.</h2>
+    <p class="org-lede">Most of it is picked by a feed and forgotten by Friday. Mere Orthodoxy has published serious Christian thought on theology, culture and the church since 2005. One membership puts all of it in front of everyone you serve and gives you a way to take it up together.</p>
+  </div>
+</section>
 
-    <div class="pricing-table">
-      <div class="pricing-tier">
-        <p class="pricing-tier-label">Annual membership</p>
-        <p class="pricing-tier-price"><span class="price-amount">$2,500</span><span class="price-interval">/yr</span></p>
-        <p class="pricing-tier-detail">The price does not change with your headcount.</p>
+<section class="org-section org-band">
+  <div class="org-wrap org-split">
+    <div class="org-split__head">
+      <h2 class="org-h2">What everyone gets</h2>
+      <p class="org-muted">Each person you cover has a full membership of their own.</p>
+    </div>
+    <dl class="org-rows">
+      <div class="org-row">
+        <dt>The archive</dt>
+        <dd>Every essay since 2005 and every past issue of the print journal, online.</dd>
       </div>
+      <div class="org-row">
+        <dt>Audio essays</dt>
+        <dd>Every essay read aloud. Listen on the drive in or the walk home.</dd>
+      </div>
+      <div class="org-row">
+        <dt>The Faith Received</dt>
+        <dd>A library of 19,318 works from the Fathers to the Reformers. Read them in Latin, Greek or English.</dd>
+      </div>
+      <div class="org-row">
+        <dt>Ebooks and forums</dt>
+        <dd>The ebook library and recordings of our online forums.</dd>
+      </div>
+      <div class="org-row">
+        <dt>Reading tools</dt>
+        <dd>Bookmarks, a Commonplace Book for saved quotes and a member dashboard. No ads.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="org-section org-dark">
+  <div class="org-wrap org-split org-split--media">
+    <div>
+      <h2 class="org-h2">Pick the essay or the episode. Then talk it over.</h2>
+      <ol class="org-steps">
+        <li>
+          <span class="org-num" aria-hidden="true">I</span>
+          <div>
+            <h3>Push a piece</h3>
+            <p>Open any essay or podcast episode and press Push. It lands on everyone's dashboard under your organization's name. Add a note if you want one.</p>
+          </div>
+        </li>
+        <li>
+          <span class="org-num" aria-hidden="true">II</span>
+          <div>
+            <h3>Send it to a circle</h3>
+            <p>Circles are the smaller groups inside your organization. Think of a class, an elder board or a Thursday reading group. Push to everyone or to one circle.</p>
+          </div>
+        </li>
+        <li>
+          <span class="org-num" aria-hidden="true">III</span>
+          <div>
+            <h3>Talk it over</h3>
+            <p>Every push opens a discussion only your people can see. Quote a line from the essay and answer it. Every message carries a name.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <figure class="org-phone">
+      <div class="org-phone__device">
+        <img src="{{asset "images/organizations/discussion-phone.jpg"}}" width="780" height="1562" loading="lazy"
+             alt="A discussion thread on a phone. The essay sits at the top with a Join discussion button. Below it members quote the essay and reply by name." />
+      </div>
+      <figcaption>An example discussion, as members see it on a phone.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="org-section">
+  <div class="org-wrap org-split">
+    <div class="org-split__head">
+      <h2 class="org-h2">For the places that form people</h2>
+    </div>
+    <ul class="org-for">
+      <li>For the church that wants its adult class, small groups and elders reading the same essay in the same week.</li>
+      <li>For the seminary or college that assigns essays without a coursepack. Access follows the school email address.</li>
+      <li>For the study center or campus ministry that runs reading groups and needs something worth reading.</li>
+      <li>For the denomination or network that wants its pastors reading and arguing about the same things.</li>
+      <li>For the institute whose fellows and staff need the archive and the library.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="org-section org-buy" id="buy">
+  <div class="org-wrap org-buy__grid">
+    <div class="org-terms">
+      <h2 class="org-h2">One price for everyone</h2>
+      <p class="org-price"><span class="org-price__amount">$2,500</span> <span class="org-price__unit">a year</span></p>
+      <ul class="org-terms__list">
+        <li>The price stays the same at any headcount. For 100 people it comes to $25 a person.</li>
+        <li>Access goes by email domain. There are no seats, proxy servers or IP ranges to maintain.</li>
+        <li>Invite adjuncts, board members and anyone else outside your domain by name.</li>
+        <li>It runs one year from purchase and never renews on its own. We'll write before it ends.</li>
+      </ul>
+      <p class="org-small">Need an invoice or a purchase order? Email <a href="mailto:ian@mereorthodoxy.com">ian@mereorthodoxy.com</a> and we'll set it up.</p>
+      <p class="org-small">Covering ten people or fewer? A <a href="/groups/">group membership</a> is priced per seat and will cost you less.</p>
     </div>
 
-    <div class="institutional-overview">
-      <div class="institutional-point">
-        <h3>Access by email domain</h3>
-        <p>Anyone with an email address at your organization's domain gets a full membership. There are no seat assignments, proxy servers, or IP ranges to maintain.</p>
-      </div>
-      <div class="institutional-point">
-        <h3>Everything we publish</h3>
-        <p>Everyone you cover gets the full archive, ebook library, audio essays, and members' forum.</p>
-      </div>
-      <div class="institutional-point">
-        <h3>One year, no auto-renewal</h3>
-        <p>Your membership runs a year from purchase. We will reach out before it ends. Nothing is charged automatically.</p>
-      </div>
-    </div>
+    <form id="institution-checkout-form" class="org-form" novalidate>
+      <p class="org-form__intro">Payment runs on Stripe. Your join link and access code arrive by email once it clears.</p>
 
-    <form id="institution-checkout-form" class="stacked-form" novalidate>
-      <p class="form-intro">Payment runs on Stripe. Your join link and access code arrive by email once the payment clears.</p>
-
-      <fieldset class="form-group">
-        <legend class="form-legend">Your organization</legend>
-        <div class="form-row">
-          <label class="form-field">
-            <span class="form-label">Organization name</span>
+      <fieldset class="org-fieldset">
+        <legend>Your organization</legend>
+        <div class="org-field-row">
+          <label class="org-field">
+            <span class="org-label">Organization name</span>
             <input type="text" name="org_name" autocomplete="organization" required />
           </label>
-          <label class="form-field">
-            <span class="form-label">Type</span>
+          <label class="org-field">
+            <span class="org-label">Type</span>
             <select name="org_type" required>
               <option value="">Select one</option>
               <option value="other">Church</option>
@@ -67,61 +165,74 @@
             </select>
           </label>
         </div>
-        <label class="form-field">
-          <span class="form-label">Email domains</span>
+        <label class="org-field">
+          <span class="org-label">Email domains</span>
           <input type="text" name="email_domain" placeholder="yourchurch.org" required />
-          <span class="form-hint">The domain your people use for email. Separate several with commas.</span>
+          <span class="org-hint">The domain your people use for email. Separate several with commas.</span>
         </label>
-        <label class="form-field">
-          <span class="form-label">Approximate headcount</span>
+        <label class="org-field">
+          <span class="org-label">Approximate headcount</span>
           <input type="number" name="headcount" min="1" step="1" required />
-          <span class="form-hint">For our records only.</span>
+          <span class="org-hint">For our records only.</span>
         </label>
       </fieldset>
 
-      <fieldset class="form-group">
-        <legend class="form-legend">You</legend>
-        <div class="form-row">
-          <label class="form-field">
-            <span class="form-label">Your name</span>
+      <fieldset class="org-fieldset">
+        <legend>You</legend>
+        <div class="org-field-row">
+          <label class="org-field">
+            <span class="org-label">Your name</span>
             <input type="text" name="contact_name" autocomplete="name" required />
           </label>
-          <label class="form-field">
-            <span class="form-label">Your email</span>
+          <label class="org-field">
+            <span class="org-label">Your email</span>
             <input type="email" name="contact_email" autocomplete="email" required />
           </label>
         </div>
-        <label class="form-field">
-          <span class="form-label">Your role</span>
+        <label class="org-field">
+          <span class="org-label">Your role</span>
           <input type="text" name="contact_role" placeholder="e.g. Pastor or library director" required />
         </label>
-        <label class="form-field">
-          <span class="form-label">Notes <span class="form-hint">(optional)</span></span>
+        <label class="org-field">
+          <span class="org-label">Notes <span class="org-hint">(optional)</span></span>
           <textarea name="notes" rows="3" placeholder="Anything we should know."></textarea>
         </label>
       </fieldset>
 
-      <button type="submit" class="btn btn-solid btn-pill btn-primary btn-wide" id="institution-checkout-submit">
+      <button type="submit" class="org-btn org-btn--solid org-btn--wide" id="institution-checkout-submit">
         <span class="btn-label">Continue to payment</span>
         <span class="btn-spinner" aria-hidden="true"></span>
       </button>
-      <p class="btn-tagline">You will be charged $2,500 once.</p>
-      <p class="btn-error" id="institution-checkout-error" role="alert"></p>
-
-      <p class="form-intro">
-        Covering ten people or fewer? A <a href="/groups/">group membership</a> is priced per
-        seat and will cost you less.
-      </p>
-      <p class="form-intro">
-        Need an invoice or a purchase order instead? Email
-        <a href="mailto:ian@mereorthodoxy.com">ian@mereorthodoxy.com</a> and we will set it up.
-      </p>
-
-      <p class="form-intro">
-        Already purchased? <a href="/institutions/guide/">Read the setup guide</a> to get your
-        people signed up.
-      </p>
+      <p class="org-form__note">You'll be charged $2,500 once.</p>
+      <p class="org-form__error" id="institution-checkout-error" role="alert"></p>
     </form>
+  </div>
+</section>
+
+<section class="org-section org-faq">
+  <div class="org-wrap org-narrow">
+    <h2 class="org-h2">Questions</h2>
+    <details>
+      <summary>What do our people have to do?</summary>
+      <p>They open your link and fill in one form with their name, their work or school email and your eight-character code. There's nothing to pay and no trial to cancel.</p>
+    </details>
+    <details>
+      <summary>What about someone who only has a personal email?</summary>
+      <p>Invite them by name from your organization page. They don't need the code.</p>
+    </details>
+    <details>
+      <summary>Who can see what we push and discuss?</summary>
+      <p>Only the people you cover. A circle's discussion stays inside that circle. Our staff can see how many messages a discussion has but never what they say.</p>
+    </details>
+    <details>
+      <summary>Can more than one person choose the reading?</summary>
+      <p>Yes. Add colleagues as administrators from your organization page and the Push button appears for them too.</p>
+    </details>
+    <details>
+      <summary>What happens at the end of the year?</summary>
+      <p>We'll write before it ends. If you don't renew, access ends and nobody is charged.</p>
+    </details>
+    <p class="org-small">Already purchased? <a href="/institutions/guide/">Read the setup guide</a> to get your people signed up.</p>
   </div>
 </section>
 

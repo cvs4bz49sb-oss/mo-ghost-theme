@@ -1,0 +1,267 @@
+/* /institutions/ (organizational membership). Markup: partials/organization-purchase.hbs.
+   Values follow the December 2026 design language (brand/design-language):
+   neutrals plus one terracotta action, square images, 3px controls,
+   hairlines in Rule, IM Fell for the page title only. Until the shared
+   tokens file exists, the tokens live here under .org-lp. */
+
+.org-lp {
+  --ink: #2d2927;
+  --page: #f6f3f2;
+  --card: #fffdfa;
+  --tan: #f1e0c9;
+  --rule: #d9c6a7;
+  --muted: #6b6660;
+  --terracotta: #c1593c;
+  --terracotta-deep: #9c4126;
+  --orange: #ee7d51;
+  --dark: #1f1c1a;
+  --on-dark: #efe8e0;
+  --on-dark-muted: #bfb6ac;
+  --serif: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
+  --fell: 'IM Fell Great Primer', Georgia, serif;
+
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--serif);
+}
+
+.org-lp *,
+.org-lp *::before,
+.org-lp *::after { box-sizing: border-box; }
+
+.org-wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.org-narrow { max-width: 780px; }
+
+.org-section { padding: 96px 0; border-top: 1px solid var(--rule); }
+.org-band { background: var(--card); }
+
+.org-lp a { color: var(--terracotta-deep); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.org-lp a:hover { color: var(--ink); }
+
+/* Type */
+.org-h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 38px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 24px;
+  color: inherit;
+}
+.org-lede { font-size: 21px; line-height: 1.7; margin: 0; }
+.org-muted { color: var(--muted); font-size: 17px; line-height: 1.6; margin: 0; }
+.org-small { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 16px 0 0; }
+
+.org-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+}
+
+/* Buttons: one shape. 3px corners, sentence case, the terracotta sweep. */
+.org-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 12px 28px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-position 280ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
+}
+.org-lp a.org-btn { text-decoration: none; }
+.org-btn--solid {
+  color: #fff;
+  background: linear-gradient(to right, var(--terracotta-deep) 50%, var(--terracotta) 50%);
+  background-size: 200% 100%;
+  background-position: right bottom;
+}
+.org-lp a.org-btn--solid { color: #fff; }
+.org-btn--solid:hover,
+.org-btn--solid:focus-visible { background-position: left bottom; color: #fff; }
+.org-btn--ghost { color: var(--on-dark); border-color: var(--on-dark-muted); background: transparent; }
+.org-lp a.org-btn--ghost { color: var(--on-dark); }
+.org-lp a.org-btn--ghost:hover { color: #fff; border-color: #fff; }
+.org-btn--wide { width: 100%; }
+.org-btn:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
+.org-form .org-btn:focus-visible { outline-color: var(--terracotta-deep); }
+
+.org-btn .btn-spinner { display: none; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.45); border-top-color: #fff; border-radius: 50%; animation: org-spin 700ms linear infinite; }
+.org-btn.is-loading .btn-spinner { display: inline-block; }
+.org-btn:disabled { cursor: progress; }
+@keyframes org-spin { to { transform: rotate(360deg); } }
+
+/* Hero: the home page pattern. Ink band, one highlight. */
+.org-hero { background: var(--ink); color: var(--on-dark); padding: 96px 0; }
+.org-hero__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 64px; align-items: center; }
+.org-hero .org-eyebrow { color: var(--on-dark-muted); }
+.org-hero .org-eyebrow span { color: var(--orange); font-size: 17px; margin-right: 6px; }
+.org-hero__title {
+  font-family: var(--fell);
+  font-weight: 400;
+  font-size: 60px;
+  line-height: 1.12;
+  margin: 0 0 24px;
+  color: #fff;
+}
+.org-hero__line { display: block; font-size: 44px; line-height: 1.2; margin-top: 12px; }
+.org-hl {
+  background: var(--terracotta);
+  color: #fff;
+  padding: 0 12px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.org-hero__sub { font-size: 19px; line-height: 1.65; color: var(--on-dark); margin: 0 0 32px; max-width: 34em; }
+.org-actions { display: flex; flex-wrap: wrap; gap: 16px; }
+.org-hero__price { margin: 24px 0 0; font-size: 15px; letter-spacing: 0.02em; color: var(--on-dark-muted); }
+
+.org-hero__art { margin: 0; }
+.org-frame { border: 1px solid rgba(239, 232, 224, 0.28); padding: 12px; }
+.org-frame img { display: block; width: 100%; height: auto; }
+.org-hero__art figcaption,
+.org-phone figcaption { font-size: 13px; line-height: 1.5; margin-top: 12px; color: var(--on-dark-muted); }
+.org-lp cite { font-style: normal; }
+
+/* Stakes */
+.org-stakes { border-top: 0; }
+.org-stakes .org-h2 { font-size: 48px; }
+
+/* Split: heading left, content right */
+.org-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
+.org-split__head .org-h2 { margin-bottom: 12px; }
+
+/* What everyone gets: hairline rows, not cards */
+.org-rows { margin: 0; border-top: 1px solid var(--rule); }
+.org-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--rule); }
+.org-row dt { font-weight: 600; font-size: 17px; line-height: 1.5; }
+.org-row dd { margin: 0; font-size: 17px; line-height: 1.6; }
+
+/* Administrator section on the dark ground */
+.org-dark { background: var(--dark); color: var(--on-dark); border-top: 0; }
+.org-dark .org-h2 { color: #fff; margin-bottom: 40px; }
+.org-split--media { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; }
+.org-steps { list-style: none; margin: 0; padding: 0; }
+.org-steps li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; padding: 24px 0; border-top: 1px solid rgba(217, 198, 167, 0.25); }
+.org-steps li:last-child { border-bottom: 1px solid rgba(217, 198, 167, 0.25); }
+.org-num { font-family: var(--serif); font-weight: 600; font-size: 15px; letter-spacing: 0.12em; color: var(--orange); padding-top: 4px; }
+.org-steps h3 { font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.3; margin: 0 0 8px; color: #fff; }
+.org-steps p { margin: 0; font-size: 17px; line-height: 1.65; color: var(--on-dark); }
+.org-phone { margin: 0; justify-self: center; width: 100%; max-width: 340px; }
+/* Ian, 2026-12-03: the phone screenshot gets rounded corners and a thin
+   frame, so it reads as a device. An exception to the square-image rule. */
+.org-phone__device { padding: 6px; background: var(--ink); border: 1px solid rgba(217, 198, 167, 0.4); border-radius: 30px; }
+.org-phone img { display: block; width: 100%; height: auto; border-radius: 24px; }
+
+/* Who it's for: a plain list */
+.org-for { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.org-for li { padding: 18px 0; border-bottom: 1px solid var(--rule); font-size: 19px; line-height: 1.6; }
+
+/* Price and form */
+.org-buy { background: var(--tan); --muted: #5c5751; }
+.org-buy__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
+.org-price { margin: 0 0 24px; display: flex; align-items: baseline; gap: 10px; }
+.org-price__amount { font-size: 60px; font-weight: 600; line-height: 1; letter-spacing: -0.01em; font-variant-numeric: lining-nums; }
+.org-price__unit { font-size: 19px; color: var(--muted); }
+.org-terms__list { list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid var(--rule); }
+.org-terms__list li { padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 1.6; }
+
+.org-form { background: var(--card); border: 1px solid var(--rule); padding: 40px; }
+.org-form__intro { margin: 0 0 8px; font-size: 17px; line-height: 1.6; color: var(--muted); }
+.org-fieldset { border: 0; margin: 24px 0 0; padding: 0; min-width: 0; }
+.org-fieldset legend {
+  padding: 0;
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--terracotta-deep);
+}
+.org-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.org-field { display: block; margin: 0 0 20px; }
+.org-label { display: block; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+.org-hint { display: block; font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 6px; }
+.org-label .org-hint { display: inline; margin: 0; }
+.org-form input,
+.org-form select,
+.org-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+  font: 17px/1.4 var(--serif);
+  transition: border-color 150ms ease-out;
+}
+.org-form textarea { min-height: 96px; resize: vertical; }
+.org-form input:focus,
+.org-form select:focus,
+.org-form textarea:focus { outline: 2px solid var(--terracotta); outline-offset: 0; border-color: var(--terracotta); }
+.org-form .org-btn { margin-top: 8px; }
+.org-form__note { margin: 12px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
+.org-form__error { margin: 8px 0 0; text-align: center; font-size: 15px; color: var(--terracotta-deep); }
+.org-form__error:empty { display: none; }
+
+/* Questions */
+.org-faq details { border-bottom: 1px solid var(--rule); }
+.org-faq details:first-of-type { border-top: 1px solid var(--rule); }
+.org-faq summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 20px 40px 20px 0;
+  position: relative;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.org-faq summary::-webkit-details-marker { display: none; }
+.org-faq summary::after { content: '+'; position: absolute; right: 4px; top: 18px; font-size: 24px; font-weight: 400; color: var(--terracotta-deep); }
+.org-faq details[open] summary::after { content: '\2212'; }
+.org-faq details p { margin: 0 0 20px; font-size: 17px; line-height: 1.65; max-width: 40em; }
+.org-faq .org-small { margin-top: 32px; }
+
+@media (max-width: 960px) {
+  .org-hero__grid,
+  .org-split,
+  .org-split--media,
+  .org-buy__grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .org-hero__art { max-width: 420px; }
+  .org-phone { justify-self: start; max-width: 320px; }
+}
+
+@media (max-width: 640px) {
+  .org-wrap { padding: 0 16px; }
+  .org-section { padding: 64px 0; }
+  .org-hero { padding: 56px 0 64px; }
+  .org-hero__title { font-size: 44px; }
+  .org-hero__line { font-size: 32px; margin-top: 8px; }
+  .org-hl { padding: 0 8px; }
+  .org-h2 { font-size: 30px; }
+  .org-stakes .org-h2 { font-size: 34px; }
+  .org-lede { font-size: 19px; }
+  .org-actions .org-btn { width: 100%; }
+  .org-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .org-for li { font-size: 17px; }
+  .org-steps li { grid-template-columns: 36px minmax(0, 1fr); gap: 8px; }
+  .org-price__amount { font-size: 48px; }
+  .org-form { padding: 24px 16px; }
+  .org-field-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .org-btn { transition: none; }
+  .org-btn .btn-spinner { animation-duration: 1.6s; }
+}
