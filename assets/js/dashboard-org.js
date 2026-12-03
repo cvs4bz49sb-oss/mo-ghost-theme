@@ -28,9 +28,13 @@
     return `Shared ${d.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}`;
   }
 
+  const KINDS = { article: "Essay", podcast: "Podcast", tfr: "The Faith Received" };
+
   // Same links as /dashboard/institution/ (page/dashboard-institution.js).
   function itemUrl(item) {
-    return item.content_type === "podcast"
+    return item.content_type === "tfr"
+      ? `/the-faith-received/read/?${new URLSearchParams({w: String(item.content_id || "").replace(/^tfr:/, ""), ...(item.locator ? { p: item.locator } : {})})}`
+      : item.content_type === "podcast"
       ? `/podcasts/${item.show_slug || "mere-fidelity"}/#ep-${String(item.content_id || "").replace("podcast:", "")}`
       : `/${item.slug || ""}`;
   }
@@ -61,7 +65,7 @@
       mark.textContent = "New";
       kind.appendChild(mark);
     }
-    kind.appendChild(document.createTextNode(item.content_type === "podcast" ? "Podcast" : "Essay"));
+    kind.appendChild(document.createTextNode(KINDS[item.content_type] || "Essay"));
     const circle = item.discussion && item.discussion.circle;
     if (circle) {
       const name = document.createElement("span");
@@ -76,7 +80,8 @@
     title.textContent = item.title || item.content_id || "";
     a.appendChild(title);
 
-    const date = when(item.pushed_at);
+    // A work from The Faith Received names its author ahead of the date.
+    const date = [item.byline, when(item.pushed_at)].filter(Boolean).join(" · ");
     if (date) {
       const meta = document.createElement("span");
       meta.className = "dash-org-when";

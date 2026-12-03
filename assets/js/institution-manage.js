@@ -224,7 +224,7 @@
 
       const metaSpan = document.createElement('span');
       metaSpan.className = 'admin-list-email';
-      metaSpan.textContent = `${item.content_type} · ${new Date(item.pushed_at).toLocaleDateString()}`;
+      metaSpan.textContent = `${{ article: 'Essay', podcast: 'Podcast', tfr: 'The Faith Received' }[item.content_type] || item.content_type} · ${new Date(item.pushed_at).toLocaleDateString()}`;
       info.appendChild(metaSpan);
 
       li.appendChild(info);

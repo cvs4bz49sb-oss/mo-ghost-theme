@@ -118,8 +118,12 @@
     root.appendChild(box);
   }
 
+  const KINDS = { article: "Essay", podcast: "Podcast", tfr: "The Faith Received" };
+
   function pieceUrl(piece) {
-    return piece.content_type === "podcast"
+    return piece.content_type === "tfr"
+      ? `/the-faith-received/read/?${new URLSearchParams({w: String(piece.content_id || "").replace(/^tfr:/, ""), ...(piece.locator ? { p: piece.locator } : {})})}`
+      : piece.content_type === "podcast"
       ? `/podcasts/${piece.show_slug || "mere-fidelity"}/#ep-${String(piece.content_id || "").replace("podcast:", "")}`
       : `/${encodeURIComponent(piece.slug || "")}/`;
   }
@@ -147,7 +151,9 @@
     const plate = el("button", "org-thread-plate");
     plate.type = "button";
     plate.dataset.read = "";
-    plate.setAttribute("aria-label", `${isPodcast ? "Listen to" : "Read"} ${d.piece.title || "this piece"} here`);
+    plate.setAttribute("aria-label", d.piece.content_type === "tfr"
+      ? `Open ${d.piece.title || "this work"} in The Faith Received`
+      : `${isPodcast ? "Listen to" : "Read"} ${d.piece.title || "this piece"} here`);
     if (d.piece.feature_image && window.MOSafeHref.isSafe(d.piece.feature_image)) {
       plate.style.backgroundImage = `url(${JSON.stringify(d.piece.feature_image)})`;
     } else {
@@ -157,7 +163,7 @@
 
     const meta = el("div");
     meta.style.minWidth = "0";
-    const kind = el("p", "org-thread-kind", isPodcast ? "Podcast" : "Essay");
+    const kind = el("p", "org-thread-kind", KINDS[d.piece.content_type] || "Essay");
     if (d.circle) kind.appendChild(el("span", null, ` · ${d.circle.name}`));
     meta.appendChild(kind);
     const title = el("h1", "org-thread-title");
@@ -267,7 +273,7 @@
     const {d} = state;
     const isPodcast = d.piece.content_type === "podcast";
     const sub = q("[data-sub]");
-    sub.textContent = d.shared_by ? `Shared by ${d.shared_by}, ` : "Shared ";
+    sub.textContent = `${d.piece.byline ? `${d.piece.byline} · ` : ""}${d.shared_by ? `Shared by ${d.shared_by}, ` : "Shared "}`;
     const pushed = when(d.piece.pushed_at);
     sub.appendChild(document.createTextNode(pushed ? pushed.toLocaleDateString("en-US", { month: "short", day: "numeric" }) : ""));
     if (state.here > 1) {
@@ -276,7 +282,9 @@
     }
     const readBtn = q("[data-read-label]");
     readBtn.innerHTML = ICON.book;
-    readBtn.appendChild(document.createTextNode(state.reading ? "Close" : isPodcast ? "Listen here" : "Read it here"));
+    if (d.piece.content_type === "tfr") readBtn.setAttribute("aria-label", "Open in the library (opens in a new tab)");
+    readBtn.appendChild(document.createTextNode(d.piece.content_type === "tfr" ? "Open in the library"
+      : state.reading ? "Close" : isPodcast ? "Listen here" : "Read it here"));
     const join = q("[data-join]");
     join.textContent = state.following ? "Leave discussion" : "Join discussion";
     join.classList.toggle("org-thread-btn--primary", !state.following);
@@ -324,7 +332,7 @@
       const quote = el("button", "org-quote", m.quote);
       quote.type = "button";
       quote.dataset.quote = m.quote;
-      quote.appendChild(el("small", null, state.d.piece.content_type === "podcast" ? "From the episode" : "From the essay"));
+      quote.appendChild(el("small", null, { podcast: "From the episode", tfr: "From the work" }[state.d.piece.content_type] || "From the essay"));
       bubble.appendChild(quote);
     }
     if (m.body) bubble.appendChild(el("p", null, m.body));
@@ -481,9 +489,15 @@
     root.addEventListener("click", (e) => {
       const t = e.target;
       if (t.closest("[data-unquote]")) { state.quote = ""; paintChip(); say.focus(); return; }
-      if (t.closest("[data-read]")) { toggleReader(); return; }
+      if (t.closest("[data-read]")) {
+        // A work from The Faith Received is read in the library, at the page it was pushed from.
+        if (state.d.piece.content_type === "tfr") { window.open(pieceUrl(state.d.piece), "_blank", "noopener"); return; }
+        toggleReader();
+        return;
+      }
       const quote = t.closest("[data-quote]");
-      if (quote) { showInReader(quote.dataset.quote); return; }
+      // A work from The Faith Received has no reader here; its quotes stay in the thread.
+      if (quote) { if (state.d.piece.content_type !== "tfr") showInReader(quote.dataset.quote); return; }
       if (t.closest("[data-join]")) { toggleJoin(t.closest("[data-join]")); return; }
       const del = t.closest("[data-delete]");
       if (del) { remove(Number(del.dataset.delete)); return; }
@@ -563,8 +577,7 @@
     reader.appendChild(bar);
     const inner = el("div", "org-reader-in");
     inner.dataset.readerIn = "";
-    const isPodcast = state.d.piece.content_type === "podcast";
-    inner.appendChild(el("p", "org-thread-kind", isPodcast ? "Podcast" : "Essay"));
+    inner.appendChild(el("p", "org-thread-kind", KINDS[state.d.piece.content_type] || "Essay"));
     inner.appendChild(el("h2", null, state.d.piece.title || ""));
     reader.appendChild(inner);
     return inner;
