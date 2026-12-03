@@ -1544,7 +1544,7 @@ function can(perm) {
   return legacy(g) && !LOCKED.includes(perm);
 }
 const VIEW_PERM = { home: "contacts", analytics: "analytics", calendar: "calendar", tasks: "projects", projects: "projects", agenda: "projects", journal: "journal", donors: "giving", "donor-pipeline": "giving", support: "support" };
-const GROUP_PERM = { people: "contacts", finances: "finances", tools: "tools", editorial: "editorial", sponsors: "sponsors" };
+const GROUP_PERM = { people: "contacts", finances: "finances", tools: "tools", review: "tools", editorial: "editorial", sponsors: "sponsors" };
 function viewAllowed(id) {
   if (id === "access") return S.owner;
   const group = NAV.find(n => n[0] === id)?.[2];
@@ -1672,7 +1672,7 @@ const NAV = [["home", "Overview"], ["people", "Contacts", "people"], ["lists", "
 // The rail, top to bottom, whichever module loads first. "group:x" places a group. A view not named here
 // follows the view in its after, or comes last; inside a group the same goes for GROUP_ORDER.
 // Ian, Nov 25: Overview, Analytics, People, Work, Editorial (with Journal), Tools, Finances, Sponsors, Documents
-const ORDER = ["home", "analytics", "group:people", "group:work", "group:editorial", "group:tools", "group:finances", "group:sponsors", "group:documents"];
+const ORDER = ["home", "analytics", "group:people", "group:work", "group:editorial", "group:tools", "group:review", "group:finances", "group:sponsors", "group:documents"];
 const GROUP_ORDER = { people: ["people", "audience", "lists", "orgs", "groups", "gifts", "students", "review"], work: ["calendar", "tasks", "agenda"], editorial: ["editorial-inbox", "editorial-pipeline", "journal"], finances: ["finances", "donors", "donor-pipeline", "migration"], tools: ["email-builder", "placements", "events", "social", "push", "liturgy", "auto-responders", "slide-ins", "site-settings"] };
 const FOOT = new Set(["access"]);  // Access sits in the rail's foot, beside the theme and collapse switches
 const AFTER = {};

@@ -41,6 +41,8 @@
 //   MOOS.tools.who() ({ email, expires_at, device } or null), MOOS.tools.chip() (a small
 //   "connected as" control with Disconnect, for a tool's header), MOOS.tools.image(url)
 //   (a picture from the web as a data: URL for <img src>, since the page can't load one itself).
+//   MOOS.tools.media(path, { worker, accept }) (a file from mo-admin as a Blob, token sent, at most 120 MB: the
+//   Review Desk's episode audio).
 //
 // On the web (mereorthodoxy.com/admin/moos/app/, where the host page sets window.MOOS_WEB; see
 // website/moos/WEB.md) the page is already signed in as a Ghost staff member and can reach the
@@ -179,6 +181,59 @@ function image(src) {
   pictures.set(u.href, job);
   job.catch(() => pictures.delete(u.href));
   return job;
+}
+
+// A file from mo-admin as a Blob the page can play or save (the Review Desk's episode audio). The token goes with it
+// as with api(). On the desktop curl writes it to a temp file that is read once and removed; on the web MOAuth.fetch
+// brings it. At most 120 MB.
+const MEDIA_MAX = 120 * 1024 * 1024;
+function fromBase64(b64, type) {
+  const parts = [], step = 4 * 1024 * 1024;  // whole base64 quads, so each slice decodes on its own
+  for (let i = 0; i < b64.length; i += step) {
+    const bin = atob(b64.slice(i, i + step)), bytes = new Uint8Array(bin.length);
+    for (let j = 0; j < bin.length; j++) bytes[j] = bin.charCodeAt(j);
+    parts.push(bytes);
+  }
+  return new Blob(parts, { type });
+}
+async function media(path, { worker = "admin", accept = "audio/mpeg", timeout = 300000 } = {}) {
+  const w = WORKERS[worker];
+  if (!w?.auth) throw fail("bad_request", `No backend named ${worker}`);
+  if (typeof path !== "string" || path[0] !== "/" || path[1] === "/" || path.length > 4096 || /[\s\x00-\x1f\x7f"\\]/.test(path)) throw fail("bad_request", "Bad path");
+  const statusFail = s => fail(CODES[s] || (s >= 500 ? "server" : "bad_request"), (WEB ? SAYS_WEB : SAYS)[CODES[s] || (s >= 500 ? "server" : "")] || `The site answered ${s}`, s);
+  if (WEB) {
+    const base = String(WEB.workers?.[worker] || w.base).replace(/\/+$/, "");
+    const url = new URL(base + path);
+    if (url.origin !== new URL(base).origin || url.protocol !== "https:") throw fail("bad_request", "Bad path");
+    if (typeof window.MOAuth?.fetch !== "function") throw fail("unauthorized", SAYS_WEB.unauthorized, 401);
+    const once = async () => { try { return await window.MOAuth.fetch(url.href, { headers: { Accept: accept } }); } catch { throw fail("network", "Couldn't reach the site"); } };
+    let res = await once();
+    if (res.status === 401) { await sleep(300); res = await once(); }  // MOAuth drops a refused bearer; one more try gets a fresh one
+    if (!res.ok) throw statusFail(res.status);
+    const blob = await res.blob();
+    if (blob.size > MEDIA_MAX) throw fail("bad_request", "That file is too big to open here");
+    return new Blob([blob], { type: accept });
+  }
+  const url = new URL(path, w.base);
+  if (url.origin !== new URL(w.base).origin) throw fail("bad_request", "Bad path");
+  await ready;
+  if (state === "unavailable") throw fail("unavailable", "Tools work in the MOOS app on your computer");
+  if (!cred) throw fail("disconnected", "Connect to use Tools");
+  const dir = (await desktop.os.tmpdir()).replace(/[\\/]+$/, "");
+  const file = `${dir}${plat === "win32" ? "\\" : "/"}moos-${crypto.randomUUID()}.bin`;
+  try {
+    const cfg = [`url = ${q(url.href)}`, `output = ${q(file)}`, `max-filesize = ${MEDIA_MAX}`, `header = ${q("Accept: " + accept)}`, `header = ${q("User-Agent: MOOS-Tools/1")}`,
+      `header = ${q(`Authorization: Bearer ${cred.token}`)}`, `write-out = ${q(`${MARK}%{http_code}`)}`];
+    const args = ["-q", "--silent", "--show-error", "--proto", "=https", "--max-time", String(Math.round(timeout / 1000)), "--config", "-"];
+    const r = await slot(() => run(curlBin(), args, { input: cfg.join("\n") + "\n", timeout: timeout + 5000 }));
+    const at = r.out.lastIndexOf(MARK), s = at < 0 ? 0 : Number(r.out.slice(at + MARK.length).trim()) || 0;
+    if (r.code === 63) throw fail("bad_request", "That file is too big to open here");
+    if (r.code === 28) throw fail("timeout", "The site took too long to answer");
+    if (r.code !== 0 || !s) throw fail("network", r.code === 6 || r.code === 7 ? "This computer can't reach the site right now" : "Couldn't reach the site");
+    if (s === 401) { await forget(); set("disconnected"); toast("Connect again to use Tools"); }
+    if (s < 200 || s >= 300) throw statusFail(s);
+    return fromBase64(await desktop.fs.readFile(file, "base64"), accept);
+  } finally { desktop.fs.rm(file, { force: true }).catch(() => {}); }
 }
 
 async function where() {
@@ -501,7 +556,7 @@ const ready = WEB ? (state = "connected", isReady = true, Promise.resolve()) : (
 
 M.tools = {
   status: () => state,
-  connect, disconnect, api, gate, chip, ready, image,
+  connect, disconnect, api, gate, chip, ready, image, media,
   onChange(fn) { subs.add(fn); return () => subs.delete(fn); },
   register(id, label, factory, { icon: markup } = {}) { M.addView(id, label, factory, { group: "tools", icon: markup }); },
   who: () => WEB ? (webEmail ? { email: webEmail, expires_at: null, device: "Web" } : null) : cred ? { email: cred.email, expires_at: cred.expires_at, device: cred.device } : null,

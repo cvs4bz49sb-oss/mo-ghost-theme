@@ -10,7 +10,7 @@ const { h, svg, put, icon, toast } = M;
 const DOCS = [
   { slug: "writers-covenant", label: "Writer's Covenant", title: "The Mere Orthodoxy Writer's Covenant", file: "Mere Orthodoxy Writer's Covenant.pdf",
     icon: '<path d="M19.5 4.5C11 5.5 6.5 11 5 20"/><path d="M19.5 4.5c-.8 5.6-4.6 9.4-10.6 10.6"/><path d="M4 20h7"/>' },
-  { slug: "brand-guide", label: "Brand Guide", title: "Brand Guide", sub: "November 2026 edition", file: "Mere Orthodoxy Brand Guide.pdf",
+  { slug: "brand-guide", label: "Brand Guide", title: "Brand Guide", sub: "December 2026 edition", file: "Mere Orthodoxy Brand Guide.pdf",
     icon: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><circle cx="17" cy="17" r="3.6"/>' },
   { slug: "sponsorship-guide", label: "Sponsorship Guide", title: "Sponsorship Opportunities", sub: "2027", file: "Mere Orthodoxy Sponsorship 2027.pdf",
     icon: '<path d="M3.5 12V4.5a1 1 0 0 1 1-1H12l8.5 8.5-8.5 8.5z"/><circle cx="8" cy="8" r="1.4"/>' },
