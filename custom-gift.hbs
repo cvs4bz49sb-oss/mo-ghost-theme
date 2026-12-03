@@ -1,134 +1,169 @@
 {{!< default}}
 {{#contentFor "moHead"}}
 <title>Gift a Membership | Mere Orthodoxy</title>
-<meta name="description" content="Give Mere Orthodoxy to someone who would value it. Choose three months to a year, add a note, and pick the day it arrives. Gift memberships never auto-renew." />
+<meta name="description" content="Give a Mere Orthodoxy membership. Every gift includes the quarterly print journal. Choose three months, six, or a year, write a note, and pick the day it arrives." />
 <meta property="og:title" content="Gift a Membership" />
-<meta property="og:description" content="Give Mere Orthodoxy to someone who would value it. Choose three months to a year, add a note, and pick the day it arrives. Gift memberships never auto-renew." />
-<meta property="og:image" content="{{asset "images/mo-share-card.jpg"}}" />
+<meta property="og:description" content="Give a Mere Orthodoxy membership. Every gift includes the quarterly print journal." />
+<meta property="og:image" content="{{asset "images/give/give-share.jpg"}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="628" />
+<meta property="og:image:alt" content="Three issues of the Mere Orthodoxy journal on a wooden tray among flocked Christmas trees" />
 <meta name="twitter:title" content="Gift a Membership" />
-<meta name="twitter:description" content="Give Mere Orthodoxy to someone who would value it. Choose three months to a year, add a note, and pick the day it arrives. Gift memberships never auto-renew." />
-<meta name="twitter:image" content="{{asset "images/mo-share-card.jpg"}}" />
+<meta name="twitter:description" content="Give a Mere Orthodoxy membership. Every gift includes the quarterly print journal." />
+<meta name="twitter:image" content="{{asset "images/give/give-share.jpg"}}" />
+<meta name="twitter:image:alt" content="Three issues of the Mere Orthodoxy journal on a wooden tray among flocked Christmas trees" />
 {{/contentFor}}
-{{!-- custom-gift: the /give/ chooser.
+{{!-- custom-gift: /give/, the gift landing page. Rebuilt 2026-12-03 for
+     the December gift ads: Ian saw the old page from the ad and wanted it
+     photo-led.
 
-     Two products, two very different mechanics:
+     Sections: hero (photo, headline, price, CTA), what the gift holds
+     (journal, essays, past issues, the rest), how it arrives, the
+     checkout form, the lifetime gift, and the two practical notes.
 
-     1. Gift a membership (1/3/6/12 months) runs on GHOST'S NATIVE gift
-        subscriptions. The CTA opens Portal at the `gift` route. Portal
-        collects the recipient, the note, and the delivery date itself,
-        so this page carries NO form for it. The recipient redeems by
-        email and their term starts on the day they claim it.
+     HEADLINE: the ads link here with ?utm_content=friend or =spouse.
+     js/page/give-hero.js swaps the default headline for that ad's own
+     line, so the page opens on the words the reader just tapped. It is
+     loaded straight after the h1 so the swap lands before first paint.
 
-     2. Lifetime ($995) cannot run on Portal, which has no concept of a
-        one-time or perpetual purchase. It keeps the custom
-        mo-membership checkout and now lives on its own page at
-        /give/lifetime/ (custom-gift-lifetime.hbs).
+     Photos: assets/images/give/ (exported from brand/photos/gift-push-2026
+     and the journal covers) and assets/images/journal/ (the /journal/
+     page's plates).
 
-     `data-portal="gift"` is a real Portal route (it match-cases `gift`
-     alongside signin/account/offers). Portal enumerates [data-portal]
-     ONCE at init, so this anchor must stay in the served HTML and must
-     never be injected by script. Note also that Portal's handler bails
-     silently if gift subscriptions are switched off site-wide in Ghost
-     admin: it calls preventDefault() first, so the href is not a
-     fallback and the button would simply go dead. If this CTA ever
-     stops responding, check Settings first, not this template. --}}
+     CHECKOUT (2026-11-13, unchanged in the rebuild). Gift memberships are
+     20% off through the year-end campaign. Ghost refuses Offers on gifts
+     ("Offers cannot be applied to gift subscriptions"), so the discount
+     is a second paid tier, "Gift Membership" (slug gift-membership,
+     $8/mo, $80/yr), hidden from Portal. Portal's own gift picker only
+     lists visible tiers, so the form posts the same request Portal sends
+     to Ghost's members API with that tier's id. Ghost prices it, takes
+     payment in Stripe, sends the gift email and handles redemption.
 
-<main class="membership membership-support">
+     RENEWAL: a recipient who continues after their gift pays the gift
+     tier's price on the day they continue. mo-gift's scheduled job raises
+     the tier to $10/$100 at GIFT_SALE_ENDS (midnight Central, March 1,
+     2027), and gift-checkout-v2.js swaps every [data-full] price on this
+     page and hides every [data-sale-only] at data-sale-ends, the same
+     instant. Change the two together. The prices are written out because
+     a hidden tier is not in the Content API. Change them with the tier.
 
-  <section class="page-hero">
-    <div class="container">
-      <p class="eyebrow">Gift a Membership</p>
-      <h1 class="page-hero-headline"><span class="highlight">Share Mere&nbsp;Orthodoxy</span> with someone who would value it.</h1>
-      <p class="page-hero-sub">Gift memberships never auto-renew. Your recipient gets an email with your note, claims it whenever they like, and is never asked for a card.</p>
+     To end the sale for good, point the CTAs at Portal (data-portal="gift",
+     which must be in the served HTML, never injected) and remove the
+     form. After March 1 the form keeps working at full price.
+
+     Lifetime ($995) cannot run on Portal and lives on /give/lifetime/
+     (custom-gift-lifetime.hbs).
+
+     The address claim in "How it arrives" is kept honest by a Ghost
+     setting: the paid tier's welcome_page_url is /complete-membership/,
+     whose first step is the mailing address. If that setting is ever
+     cleared in Ghost admin, the sentence becomes false. --}}
+
+<main class="give">
+
+  <section class="give-hero" aria-labelledby="give-title">
+    <figure class="give-hero-photo">
+      <img src="{{asset "images/give/give-hero-1600.jpg"}}"
+           srcset="{{asset "images/give/give-hero-900.jpg"}} 900w, {{asset "images/give/give-hero-1600.jpg"}} 1600w"
+           sizes="(min-width: 900px) 55vw, 100vw"
+           alt="Issue 011 of the Mere Orthodoxy journal, with two earlier issues, on a green gingham cloth among pine branches and red berries"
+           width="1600" height="1066" fetchpriority="high" />
+    </figure>
+    <div class="give-hero-copy">
+      <p class="give-kicker">Gift a Membership</p>
+      <h1 class="give-headline" id="give-title" data-give-headline>Give a year of <span class="highlight">Mere&nbsp;Orthodoxy.</span></h1>
+      <script src="{{asset "js/page/give-hero.js"}}"></script>
+      <p class="give-lede">Every gift includes the quarterly print journal. Their first issue is the Winter issue, out in January.</p>
+      <p class="give-price">
+        <span class="give-price-term">One year</span>
+        <span class="give-price-amount" data-full="$100">$80</span>
+        <s class="give-price-was" data-sale-only><span class="visually-hidden">was </span>$100</s>
+      </p>
+      <p class="give-price-note" data-sale-only>20% off through February 28</p>
+      <a class="btn btn-solid btn-primary btn-lg give-hero-cta" href="#gift-form" data-hm-goal="gift-checkout">Give a Membership</a>
+      <p class="give-assure">Never renews. They are never asked for a card.</p>
     </div>
   </section>
 
-  <section class="pricing">
+  <section class="give-holds" aria-labelledby="give-holds-title">
     <div class="container">
-      <div class="cards">
+      <h2 class="give-section-title" id="give-holds-title">What the gift holds</h2>
 
-        {{!-- data-card-cta: membership-cards.js makes the whole card
-             fire its CTA. Carried over from the pricing cards, where
-             the heatmap recorded more dead clicks on benefit rows than
-             real clicks on the button. Its INTERACTIVE list already
-             excludes [data-portal], so forwarding to the Portal anchor
-             below is safe and does not double-fire. --}}
-        <article class="card card-member is-featured" data-card-cta data-hm-goal="gift-card">
-          <span class="card-flag">Most Popular</span>
-          <h2 class="card-label">Membership</h2>
-          <div class="card-price">
-            <span class="price-interval price-lead">Starts at</span>
-            <span class="price-amount" data-full="$10">$8</span>
-            <span class="price-interval">/month</span>
-            <s class="price-was" data-sale-only><span class="visually-hidden">was </span>$10</s>
-          </div>
-          <p class="card-subtext" data-full="Three months, six, or a full year">20% off through February 28</p>
-          <p class="card-pitch">Choose the length, write a note, and pick the day it lands in their inbox.</p>
-          <a
-            class="btn btn-primary"
-            href="#gift-form"
-            data-hm-goal="gift-checkout"
-          >Gift a Membership</a>
-          <p class="btn-tagline">Never renews. No card from them.</p>
-          <ul class="benefits">
-            <li>The quarterly print journal, mailed to their door</li>
-            <li>Digital archive of every past journal issue</li>
-            <li>Private Discord community of serious readers</li>
-            <li>Ebook and online event library</li>
-            <li>Monthly Mailbag from Jake Meador</li>
-            <li>The full archive, including 20+ years of essays</li>
-            <li>Audio versions of every essay</li>
-            <li>Ad-free experience and the Member Dashboard</li>
-          </ul>
-        </article>
-
-        <article class="card card-lifetime" data-card-cta data-hm-goal="gift-lifetime-card">
-          <h2 class="card-label">Lifetime</h2>
-          <div class="card-price">
-            <span class="price-amount">$995</span>
-          </div>
-          <p class="card-subtext">One-time payment</p>
-          <p class="card-pitch">For a reader you want to keep in Mere&nbsp;Orthodoxy for good, and who should have Trevin Wax's book on the shelf.</p>
-          <a
-            class="btn btn-dark"
-            href="/give/lifetime/"
-            data-hm-goal="gift-lifetime"
-          >Gift a Lifetime Membership</a>
-          <p class="btn-tagline">One-time. No renewal.</p>
-          <ul class="benefits">
-            <li><strong>Everything in Membership, plus:</strong></li>
-            <li>A copy of Trevin Wax's The Lord Is My Light: A Liturgy for Daily Prayer</li>
-            <li>Access that never expires</li>
-            <li>Two annual memberships to give away</li>
-          </ul>
-        </article>
-
+      <div class="give-feature">
+        <figure class="give-feature-photo">
+          <img src="{{asset "images/journal/issue-011-sunlit.jpg"}}" alt="Issue 011 on a wooden stool in window light" width="1400" height="933" loading="lazy" />
+        </figure>
+        <div class="give-feature-body">
+          <h3 class="give-feature-title">The print journal</h3>
+          <p>Four issues a year, mailed to their door. The Fall issue carried Paul Pastor on delight, Jaime Smith on infertility, Matthew Loftus on therapy culture, fiction from Katy Carl, and poetry from Mischa Willett.</p>
+        </div>
       </div>
 
-      {{!-- YEAR-END GIFT CHECKOUT (2026-11-13). Gift memberships are 20%
-           off through the year-end campaign. Ghost refuses Offers on
-           gifts ("Offers cannot be applied to gift subscriptions"), so
-           the discount is a second paid tier, "Gift Membership"
-           (slug gift-membership, $8/mo, $80/yr), hidden from Portal.
-           Portal's own gift picker only lists visible tiers, so this
-           form posts the same request Portal sends to Ghost's members
-           API with that tier's id. Ghost prices it, takes payment in
-           Stripe, sends the gift email and handles redemption.
+      <div class="give-feature give-feature-flip">
+        <figure class="give-feature-photo">
+          <img src="{{asset "images/journal/reader-cafe.jpg"}}" alt="A reader in a cafe holding an issue of the journal" width="1400" height="933" loading="lazy" />
+        </figure>
+        <div class="give-feature-body">
+          <h3 class="give-feature-title">Every essay, read or heard</h3>
+          <p>The full archive of more than twenty years of essays. Every essay has an audio version for the drive or the dishes.</p>
+        </div>
+      </div>
 
-           RENEWAL: a recipient who continues after their gift pays the
-           gift tier's price on the day they continue. mo-gift's scheduled
-           job raises the tier to $10/$100 at GIFT_SALE_ENDS (midnight
-           Central, March 1, 2027), and gift-checkout.js swaps every
-           [data-full] price on this page at data-sale-ends, the same
-           instant. Change the two together.
+      <div class="give-issues">
+        <h3 class="give-feature-title">Every past issue</h3>
+        <p>All eleven issues of the journal are online for Members to read.</p>
+        <ul class="give-covers" aria-label="Covers of the eleven issues of the journal">
+          <li><img src="{{asset "images/give/covers/issue-01.jpg"}}" alt="Issue 001" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-02.jpg"}}" alt="Issue 002" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-03.jpg"}}" alt="Issue 003" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-04.jpg"}}" alt="Issue 004" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-05.jpg"}}" alt="Issue 005" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-06.jpg"}}" alt="Issue 006" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-07.jpg"}}" alt="Issue 007" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-08.jpg"}}" alt="Issue 008" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-09.jpg"}}" alt="Issue 009" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-10.jpg"}}" alt="Issue 010" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-11.jpg"}}" alt="Issue 011" width="260" height="336" loading="lazy" /></li>
+        </ul>
+      </div>
 
-           The prices below are written out because a hidden tier is not
-           in the Content API. Change them with the tier. To end the
-           sale for good, restore the Portal CTA above (data-portal="gift")
-           and remove this section. After March 1 the form keeps working at
-           full price, so nothing breaks if that waits. --}}
-      <section class="gift-checkout" id="gift-form" aria-labelledby="gift-form-title">
-        <h2 class="gift-checkout-title" id="gift-form-title">Gift a Membership</h2>
+      <div class="give-also">
+        <h3 class="give-feature-title">And the rest of the membership</h3>
+        <ul class="give-also-list">
+          <li>Jake Meador's monthly Mailbag</li>
+          <li>The ebook and online event library</li>
+          <li>A private Discord of serious readers</li>
+          <li>No ads, and a Member Dashboard</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="give-how" aria-labelledby="give-how-title">
+    <div class="container">
+      <div class="give-how-grid">
+        <figure class="give-how-photo">
+          <img src="{{asset "images/journal/ways-gift.jpg"}}" alt="A reader carrying an issue of the journal under one arm" width="900" height="600" loading="lazy" />
+        </figure>
+        <div>
+          <h2 class="give-section-title" id="give-how-title">How it arrives</h2>
+          <ol class="give-steps">
+            <li><strong>Pick a length and write a note.</strong> Three months, six, or a year.</li>
+            <li><strong>Choose the day.</strong> We email it to them on that day. Christmas morning works. Or take a link and hand it over yourself.</li>
+            <li><strong>They claim it.</strong> They add their name and a mailing address. Their membership starts that day, so a year given at Christmas runs to the next Christmas. A gift nobody claims expires after a year. You can then ask us for a refund.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="give-checkout-band" aria-labelledby="gift-form-title">
+    <figure class="give-checkout-photo">
+      <img src="{{asset "images/give/give-winter.jpg"}}" alt="Three issues of the journal on a wooden tray among flocked Christmas trees" width="1400" height="934" loading="lazy" />
+    </figure>
+    <div class="container">
+      <div class="gift-checkout give-checkout" id="gift-form">
+        <h2 class="gift-checkout-title" id="gift-form-title">Choose a gift</h2>
         <form class="gift-checkout-form" method="post" data-gift-checkout data-gift-tier="6af751e9a28c1600017e7d61" data-sale-ends="2027-03-01T06:00:00Z" novalidate>
           <fieldset class="gift-checkout-group">
             <legend class="gift-checkout-legend">How long</legend>
@@ -140,7 +175,7 @@
           </fieldset>
 
           <fieldset class="gift-checkout-group">
-            <legend class="gift-checkout-legend">How it arrives</legend>
+            <legend class="gift-checkout-legend">Delivery</legend>
             <div class="gift-delivery">
               <label class="gift-delivery-option"><input type="radio" name="deliveryMethod" value="email" checked /> We email it to them on the day you choose</label>
               <label class="gift-delivery-option"><input type="radio" name="deliveryMethod" value="link" /> You get a link to hand over yourself</label>
@@ -166,28 +201,35 @@
           <button type="submit" class="btn btn-solid btn-primary gift-checkout-submit" data-hm-goal="gift-checkout-submit">Continue to payment</button>
           <p class="gift-checkout-note">You pay through Stripe.</p>
         </form>
-      </section>
+      </div>
+    </div>
+  </section>
 
-      {{!-- The two products behave differently at the moment of giving,
-           and that difference is the thing buyers get wrong. Say it
-           plainly rather than letting them find out by email.
-
-           These are h2 so all four headings on the page are siblings.
-           As h3 they parsed as subsections of the Lifetime card, which
-           is the last h2 above them. .gift-note-heading sets its own
-           family/size/margin and the theme has no base heading rule, so
-           the level is an outline change only, not a visual one.
-
-           The address claim below is kept honest by a Ghost setting,
-           not by theme code: the paid tier's welcome_page_url is
-           /complete-membership/, whose first step is the mailing
-           address, so a redeemer lands on it. If that setting is ever
-           cleared in Ghost admin, this sentence becomes false. --}}
-      <div class="gift-notes">
-        <div class="gift-note">
-          <h2 class="gift-note-heading">How a membership gift arrives</h2>
-          <p>We email your recipient on the day you choose. They claim it with their name and email address, and the clock starts then, so a year given at Christmas runs to the following Christmas. If they never claim it, the gift expires after a year and you can ask us for a refund.</p>
+  <section class="give-lifetime" aria-labelledby="give-lifetime-title">
+    <div class="container">
+      <div class="give-lifetime-grid">
+        <figure class="give-lifetime-photo">
+          <img src="{{asset "images/journal/reader-coffee.jpg"}}" alt="A reader at a cafe table with a coffee and an open issue of the journal" width="1400" height="933" loading="lazy" />
+        </figure>
+        <div class="give-lifetime-body">
+          <h2 class="give-section-title" id="give-lifetime-title">Or give it for good</h2>
+          <p class="give-lifetime-price">$995, one time</p>
+          <p>For a reader you want to keep in Mere&nbsp;Orthodoxy for good, and who should have Trevin Wax's book on the shelf.</p>
+          <ul class="give-lifetime-list">
+            <li>Everything in Membership, for life</li>
+            <li>A copy of Trevin Wax's <cite>The Lord Is My Light: A Liturgy for Daily Prayer</cite></li>
+            <li>Two annual memberships to give away</li>
+          </ul>
+          <a class="btn btn-ghost btn-lg give-lifetime-cta" href="/give/lifetime/" data-hm-goal="gift-lifetime">Gift a Lifetime Membership</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  {{!-- h2 so every heading on the page is a sibling under the h1. --}}
+  <section class="give-notes" aria-label="Questions about gifts">
+    <div class="container">
+      <div class="gift-notes">
         <div class="gift-note">
           <h2 class="gift-note-heading">About the print journal</h2>
           <p>Every gift includes the print journal. We ask your recipient for a mailing address when they claim the gift, so you do not need to know it.</p>
@@ -197,11 +239,9 @@
           <p>Email <a href="mailto:ian@mereorthodoxy.com">ian@mereorthodoxy.com</a> and we will sort it out by hand. That covers a gift that will not start, a wrong address, a recipient who never got the email, and a date you want changed.</p>
         </div>
       </div>
-
     </div>
   </section>
 
-  <script src="{{asset "js/page/membership-cards.js"}}"></script>
   <script src="{{asset "js/lib/safe-redirect.js"}}"></script>
   <script src="{{asset "js/page/gift-checkout-v2.js"}}"></script>
 </main>

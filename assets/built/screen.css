@@ -30488,3 +30488,209 @@ body:has(.dlr-page, .dlr-gate, .daily-liturgy-page) .app-install-why li::before 
 .app-install-end p { margin: 0; font-size: 16px; line-height: 1.45; }
 .app-install-icon { display: flex; flex-direction: column; align-items: center; gap: 5px; flex: none; font-size: 12px; }
 .app-install-icon img { width: 60px; height: 60px; border-radius: 14px; border: 1px solid var(--color-rule); }
+
+/* =============================================================
+   /give/ gift landing page (custom-gift.hbs, rebuilt 2026-12-03).
+   Photo-led: hero photo, what the gift holds, how it arrives, the
+   checkout (.gift-checkout rules above, adjusted here), lifetime, notes.
+   Brand guide: 3px corners, hairline rules, no italics, no shadows.
+   Photos carry the brand corner from photo-mask.png.
+   ============================================================= */
+.give { background: var(--color-page); color: var(--color-dark); }
+.give .gift-note-heading { font-style: normal; }
+.give-hero-photo img,
+.give-feature-photo img,
+.give-how-photo img,
+.give-lifetime-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-mask-image: url("../images/journal/photo-mask.png");
+  mask-image: url("../images/journal/photo-mask.png");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.give figure { margin: 0; }
+
+/* Hero: photo first on phones, photo right on wide screens. */
+.give-hero {
+  display: grid;
+  gap: 28px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 20px 64px;
+}
+.give-hero-photo img { aspect-ratio: 3 / 2; object-fit: cover; }
+.give-kicker {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-alert-text);
+  font-weight: 600;
+  margin: 0 0 14px;
+}
+.give-headline {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(36px, 4.6vw, 60px);
+  line-height: 1.08;
+  color: var(--color-dark);
+  text-wrap: balance;
+  margin: 0 0 18px;
+}
+.give-headline .highlight {
+  color: var(--color-white);
+  background-image: linear-gradient(90deg, rgba(193, 89, 60, 0.9) 0%, rgba(193, 89, 60, 0.9) 100%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  padding: 0 0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: hero-highlight-sweep 0.55s 0.25s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .give-headline .highlight { background-size: 100% 100%; animation: none; }
+}
+.give-lede { font-size: 19px; line-height: 1.55; margin: 0 0 24px; max-width: 34em; }
+.give-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-rule);
+  font-variant-numeric: lining-nums;
+}
+.give-price-term { font-size: 18px; }
+.give-price-amount { font-size: 44px; font-weight: 600; line-height: 1; }
+.give-price-was { font-size: 20px; color: var(--color-muted); }
+.give-price-note { margin: 6px 0 0; font-size: 16px; color: var(--color-alert-text); }
+.give-hero-cta { margin-top: 22px; }
+.give-assure { margin: 12px 0 0; font-size: 15px; color: var(--color-muted); }
+@media (max-width: 640px) {
+  .give-hero { padding: 0 0 56px; gap: 24px; }
+  .give-hero-photo img { -webkit-mask-image: none; mask-image: none; aspect-ratio: 16 / 9; }
+  .give-hero-copy { padding: 0 20px; }
+  .give-hero-cta { display: flex; width: 100%; }
+}
+@media (min-width: 900px) {
+  .give-hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: 56px;
+    padding: 48px 28px 96px;
+  }
+  .give-hero-photo { order: 2; }
+  .give-hero-copy { order: 1; }
+}
+
+/* Section titles. */
+.give-section-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: normal;
+  font-size: clamp(32px, 3.6vw, 46px);
+  line-height: 1.1;
+  margin: 0 0 32px;
+}
+.give-feature-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(26px, 2.6vw, 32px);
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+/* What the gift holds. */
+.give-holds { padding: 72px 0 80px; border-top: 1px solid var(--color-rule); }
+.give-feature { display: grid; gap: 20px; margin-bottom: 56px; }
+.give-feature-body p,
+.give-issues p { font-size: 18px; line-height: 1.6; margin: 0; max-width: 32em; }
+@media (min-width: 900px) {
+  .give-holds { padding: 112px 0 120px; }
+  .give-feature { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 56px; margin-bottom: 88px; }
+  .give-feature-flip .give-feature-photo { order: 2; }
+}
+.give-issues { margin-bottom: 56px; }
+.give-covers {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 28px 0 0;
+  padding: 0;
+}
+.give-covers li { width: calc((100% - 50px) / 6); }
+.give-covers img { display: block; width: 100%; height: auto; border-radius: 2px; outline: 1px solid var(--color-rule); outline-offset: -1px; }
+@media (min-width: 900px) {
+  .give-issues { margin-bottom: 88px; }
+  .give-covers { flex-wrap: nowrap; gap: 14px; }
+  .give-covers li { width: auto; flex: 1 1 0; }
+}
+.give-also-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  border-top: 1px solid var(--color-rule);
+}
+.give-also-list li { padding: 14px 0; border-bottom: 1px solid var(--color-rule); font-size: 18px; }
+@media (min-width: 700px) {
+  .give-also-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+}
+
+/* How it arrives. */
+.give-how { background: var(--color-background); padding: 72px 0; }
+.give-how-grid { display: grid; gap: 32px; }
+@media (min-width: 900px) {
+  .give-how { padding: 112px 0; }
+  .give-how-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 64px; }
+}
+.give-steps { list-style: none; counter-reset: give-step; margin: 0; padding: 0; display: grid; gap: 22px; }
+.give-steps li {
+  counter-increment: give-step;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  font-size: 18px;
+  line-height: 1.55;
+}
+.give-steps li::before {
+  content: counter(give-step);
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--color-secondary);
+  grid-row: span 2;
+}
+.give-steps strong { display: block; font-weight: 600; }
+
+/* Checkout: winter photo band, then the form. */
+.give-checkout-band { padding-bottom: 88px; }
+.give-checkout-photo img { display: block; width: 100%; height: 240px; object-fit: cover; }
+@media (min-width: 900px) { .give-checkout-photo img { height: 420px; } }
+.give .give-checkout { margin: 56px auto 0; padding-top: 0; border-top: 0; }
+.give .gift-checkout-title { font-size: clamp(32px, 3.6vw, 46px); }
+.give .gift-checkout-submit { min-height: 52px; font-size: 16px; }
+
+/* Lifetime: the one dark band. */
+.give-lifetime { background: var(--color-dark); color: var(--color-cream); padding: 72px 0; }
+.give-lifetime .give-section-title { color: var(--color-white); margin-bottom: 12px; }
+.give-lifetime-grid { display: grid; gap: 32px; }
+@media (min-width: 900px) {
+  .give-lifetime { padding: 112px 0; }
+  .give-lifetime-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: 64px; }
+}
+.give-lifetime-price { font-size: 22px; font-weight: 600; color: var(--color-white); margin: 0 0 14px; }
+.give-lifetime-body p { font-size: 18px; line-height: 1.6; margin: 0 0 18px; }
+.give-lifetime-list { margin: 0 0 28px; padding: 0; list-style: none; border-top: 1px solid rgba(245, 239, 225, 0.2); }
+.give-lifetime-list li { padding: 12px 0; border-bottom: 1px solid rgba(245, 239, 225, 0.2); font-size: 17px; }
+.give-lifetime-list cite { font-style: normal; }
+
+/* Notes. */
+.give-notes { padding: 24px 0 96px; }
+.give-notes .gift-notes { border-top: 0; }
