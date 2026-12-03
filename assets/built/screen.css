@@ -30572,10 +30572,20 @@ body:has(.dlr-page, .dlr-gate, .daily-liturgy-page) .app-install-why li::before 
 .give-hero-cta { margin-top: 22px; }
 .give-assure { margin: 12px 0 0; font-size: 15px; color: var(--color-muted); }
 @media (max-width: 640px) {
-  .give-hero { padding: 0 0 56px; gap: 24px; }
-  .give-hero-photo img { -webkit-mask-image: none; mask-image: none; aspect-ratio: 16 / 9; }
+  /* The ads open this page in Instagram's and Facebook's in-app
+     browsers, about 610px tall above the tab bar on an iPhone. These
+     keep the button on the first screen there. */
+  .give-hero { padding: 0 0 56px; gap: 18px; }
+  .give-hero-photo img { -webkit-mask-image: none; mask-image: none; aspect-ratio: 2 / 1; }
   .give-hero-copy { padding: 0 20px; }
-  .give-hero-cta { display: flex; width: 100%; }
+  .give-kicker { display: none; }
+  .give-headline { font-size: 32px; margin-bottom: 12px; }
+  .give-lede { font-size: 17px; line-height: 1.45; margin-bottom: 14px; }
+  .give-price { padding-top: 12px; }
+  .give-price-amount { font-size: 36px; }
+  .give-price-note { margin-top: 2px; font-size: 15px; }
+  .give-hero-cta { display: flex; width: 100%; margin-top: 14px; }
+  .give-assure { margin-top: 8px; }
 }
 @media (min-width: 900px) {
   .give-hero {
