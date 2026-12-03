@@ -37,6 +37,43 @@
     deliverAt.max = localISO(horizon);
   }
 
+  /*
+   * Paid-ad tag (2026-12-03). The gift ads land on /give/, where
+   * page/gift-checkout-v2.js keeps the tag in sessionStorage. A visitor who
+   * goes on to the Lifetime card brings it here; it is sent with the
+   * checkout so mo-membership can count the sale and tag the buyer. The
+   * workers' _shared/ad-campaign.js lists the tags that count, so this only
+   * checks the shape.
+   */
+  const AD_KEY = 'mo_ad_tag';
+  const AD_SLUG = /^[a-z0-9-]{1,40}$/;
+  const readAdTag = () => {
+    const q = new URLSearchParams(window.location.search);
+    const c = String(q.get('utm_campaign') || '').toLowerCase();
+    const a = String(q.get('utm_content') || '').toLowerCase();
+    if (AD_SLUG.test(c) && AD_SLUG.test(a)) return { c, a };
+    try {
+      const kept = JSON.parse(sessionStorage.getItem(AD_KEY) || 'null');
+      if (kept && AD_SLUG.test(kept.c) && AD_SLUG.test(kept.a)) return { c: kept.c, a: kept.a };
+    } catch (_) { /* storage blocked: no tag */ }
+    return null;
+  };
+  // "start" for the ad funnel in MOOS, once a page, as on /give/.
+  let adStarted = false;
+  const sendAdStart = (tag) => {
+    const base = ((document.body && document.body.getAttribute('data-admin-worker-url')) || '').replace(/\/+$/, '');
+    if (!base || !tag || adStarted) return;
+    adStarted = true;
+    const url = `${base}/ads/track`;
+    const body = JSON.stringify({ e: 'start', c: tag.c, a: tag.a });
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain;charset=UTF-8' }))) return;
+    } catch (_) { /* fall through to fetch */ }
+    try {
+      fetch(url, { method: 'POST', body, keepalive: true, mode: 'cors', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=UTF-8' } }).catch(() => {});
+    } catch (_) { /* telemetry only */ }
+  };
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     errorEl.textContent = '';
@@ -47,6 +84,12 @@
     }
 
     const data = Object.fromEntries(new FormData(form).entries());
+    const adTag = readAdTag();
+    if (adTag) {
+      data.ad_campaign = adTag.c;
+      data.ad_content = adTag.a;
+      sendAdStart(adTag);
+    }
 
     submit.classList.add('is-loading');
     submit.disabled = true;
