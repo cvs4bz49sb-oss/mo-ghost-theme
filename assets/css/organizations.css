@@ -291,9 +291,10 @@
 .org-shot { margin: 40px 0 0; }
 .org-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
 .org-shot figcaption { font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 10px; }
-.org-shot--wide { max-width: 880px; margin-left: auto; margin-right: auto; }
+/* Screenshots are captured at 2x and never shown wider than half their pixels, so text stays sharp. */
+.org-shot--wide { max-width: 882px; margin-left: auto; margin-right: auto; }
 .org-shot--phone { max-width: 300px; }
-.org-shot--sheet { max-width: 461px; }
+.org-shot--sheet { max-width: 460px; }
 .org-shot--box { max-width: 600px; }
 .org-shot--device img { border: 0; }
 
