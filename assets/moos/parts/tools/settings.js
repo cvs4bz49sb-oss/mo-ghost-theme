@@ -4,10 +4,10 @@
 // Same endpoints, payloads and checks as /admin/settings/ (custom-admin-settings.hbs,
 // assets/js/admin-settings.js): GET and PUT /settings (the whole set, every save),
 // GET /my-permissions, GET and PUT /admin-users, DELETE /admin-users/<email>.
-// The Year-end bar card (Ian, 2026-12-03: "just add an amount to it") adds a gift to the figure on the
-// site's year-end bar and the /year-end/ meter. It writes the offline amount /admin/slide-ins/ keeps
-// (assets/js/admin-eoy-tracker-v3.js): GET /eoy/stats, PUT /eoy/offline (mo-admin admin/lib/eoy-stats.js),
-// both under the Slide-ins grant.
+// The Year-end bar card (Ian, 2026-12-03) adds and takes off amounts on the site's year-end bar and the
+// /year-end/ meter, and keeps a record of each with an x to remove it. The amounts are the offline record
+// /admin/slide-ins/ also sets (mo-admin admin/lib/eoy-stats.js): GET /eoy/stats, POST /eoy/offline/entries,
+// DELETE /eoy/offline/entries/<id>, all under the Slide-ins grant.
 const M = window.MOOS, T = M.tools;
 const { h, put, icon, toast } = M;
 
@@ -17,14 +17,12 @@ const { h, put, icon, toast } = M;
 const EOY_ENDS = Date.parse("2027-01-01T06:00:00Z");
 const usd = c => "$" + (c / 100).toLocaleString("en-US", { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
 const onBar = c => "$" + Math.round(c / 100).toLocaleString("en-US");  // whole dollars, as eoy-meter-v2.js draws them
-const asDollars = c => (c / 100).toFixed(c % 100 ? 2 : 0);
 // An amount to add, in cents: "5,000" or "$5,000.50"; a leading minus takes it back off. null when it isn't one.
 function addCents(v) {
   const t = String(v ?? "").replace(/[$,\s]/g, "").replace(/^\u2212/, "-");
   const d = Number(t);
   return t && isFinite(d) && d !== 0 ? Math.round(d * 100) : null;
 }
-const OFFLINE_MAX = 1e9;  // mo-admin cleanOffline takes 0 to $10,000,000
 
 // mo-admin SETTINGS_DEFAULTS, in its order. A save sends exactly these keys.
 const STAGES = ["Drafting", "In Production", "Arriving"];
@@ -66,8 +64,8 @@ function settingsView() {
   const el = h("div", { class: "view ss" });
   let saved = null, draft = null, loadErr = null, saving = false;
   let access = { state: "idle", users: [], staff: false, open: null, confirm: null, busy: false, err: "" };
-  // draft is { add, note } as typed; meter is mo-admin's readEoyMeter
-  let eoy = { state: "idle", meter: null, offline: null, draft: null };
+  // meter is mo-admin's readEoyMeter, offline its record ({ cents, entries }); add and note are as typed
+  let eoy = { state: "idle", meter: null, offline: null, add: "", note: "", busy: false, confirm: null, err: "" };
   const bar = h("div", { class: "ss-bar", role: "region", "aria-label": "Unsaved changes" });
 
   async function load() {
@@ -81,7 +79,7 @@ function settingsView() {
     loadAccess();
     loadEoy();
   }
-  function takeEoy(meter, offline) { eoy = { state: "ready", meter, offline, draft: { add: "", note: "" } }; }
+  function takeEoy(meter, offline) { Object.assign(eoy, { state: "ready", meter, offline, add: "", note: "", confirm: null, err: "" }); }
   async function loadEoy() {
     if (Date.now() >= EOY_ENDS) { eoy.state = "off"; return paintEoy(); }
     eoy.state = "loading"; paintEoy();
@@ -89,19 +87,25 @@ function settingsView() {
       const s = await T.api("/eoy/stats");
       takeEoy(s.meter, s.offline);
     } catch (e) { eoy.state = e.status === 403 ? "off" : "error"; }
-    paintEoy(); paintBar();
+    paintEoy();
   }
-  // An amount typed is the change; a note goes with it
-  const eoyChanges = () => eoy.state === "ready" && eoy.draft.add.trim() ? 1 : 0;
-  // What the offline amount becomes, or a reason it can't
-  function eoyAfter(offline) {
-    const add = addCents(eoy.draft.add);
-    if (add == null) return { err: "Enter an amount to add, like 5,000" };
-    const next = offline + add;
-    if (next < 0) return { err: `That takes off more than the ${usd(offline)} added by hand` };
-    if (next > OFFLINE_MAX) return { err: "That amount is too large" };
-    return { cents: next, add };
+  // One entry: add it (an amount and its note) or remove it; mo-admin keeps the total from going below $0
+  async function eoyWrite(path, opts, done) {
+    eoy.busy = true; eoy.err = ""; paintEoy();
+    try {
+      const r = await T.api(path, opts);
+      takeEoy(r.meter, r.offline);
+      toast(`${done} The year-end bar shows ${onBar(r.meter.online_cents + r.offline.cents)} within a few minutes.`);
+    } catch (e) { eoy.err = e.message || "Couldn't save. Try again."; }
+    eoy.busy = false; paintEoy();
   }
+  function addEntry() {
+    const c = addCents(eoy.add);
+    if (c == null) { eoy.err = "Enter an amount, like 5,000 or -5,000"; return paintEoy(); }
+    if (eoy.offline.cents + c < 0) { eoy.err = `That takes off more than the ${usd(eoy.offline.cents)} added by hand`; return paintEoy(); }
+    eoyWrite("/eoy/offline/entries", { method: "POST", body: { dollars: String(eoy.add), note: eoy.note } }, `${c < 0 ? "Took off" : "Added"} ${usd(Math.abs(c))}.`);
+  }
+  const removeEntry = en => eoyWrite(`/eoy/offline/entries/${encodeURIComponent(en.id)}`, { method: "DELETE" }, `Removed ${en.cents < 0 ? "−" : ""}${usd(Math.abs(en.cents))}.`);
   async function loadAccess() {
     access.state = "loading";
     try {
@@ -133,13 +137,13 @@ function settingsView() {
   const edit = (k, v) => { draft[k] = v; paintBar(); };
   function paintBar() {
     if (!draft || !saved) return;
-    const n = KEYS.filter(k => String(draft[k]) !== String(saved[k])).length + eoyChanges();
+    const n = KEYS.filter(k => String(draft[k]) !== String(saved[k])).length;
     if (!n) { bar.classList.remove("on"); setTimeout(() => { if (!bar.classList.contains("on")) bar.remove(); }, 260); return; }
     if (!bar.isConnected) document.body.append(bar);
     const problem = check();
     put(bar, h("span", { class: "ss-count" }, n === 1 ? "1 change" : `${n} changes`),
       problem ? h("span", { class: "ss-problem" }, problem) : null,
-      h("button", { type: "button", class: "btn quiet", disabled: saving, onclick: () => { draft = { ...saved }; if (eoy.state === "ready") eoy.draft = { add: "", note: "" }; paint(); } }, "Discard"),
+      h("button", { type: "button", class: "btn quiet", disabled: saving, onclick: () => { draft = { ...saved }; paint(); } }, "Discard"),
       h("button", { type: "button", class: "btn solid", disabled: saving || !!problem, onclick: saveAll }, saving ? "Saving" : "Save"));
     requestAnimationFrame(() => bar.classList.add("on"));
   }
@@ -149,35 +153,18 @@ function settingsView() {
     if (!/^\d+$/.test(String(draft.gate_days).trim())) return "Gate days must be a whole number";
     if (!["members", "paid"].includes(draft.gate_tier)) return "Pick who the gate is for";
     for (const k of ["sponsor_mf_downloads_30d", "sponsor_crc_downloads_30d"]) if (draft[k] && !/^\d+$/.test(digits(draft[k]))) return "Downloads must be a number";
-    if (eoyChanges()) { const a = eoyAfter(eoy.offline.cents); if (a.err) return a.err; }
     return "";
   }
-  // Settings and the year-end amount are separate endpoints; each saves only when it changed
   async function saveAll() {
     if (check() || saving) return;
     saving = true; paintBar();
-    const said = [];
-    if (!same(draft, saved)) {
-      const body = Object.fromEntries(KEYS.map(k => [k, k.endsWith("_downloads_30d") ? digits(draft[k]) : k === "gate_days" ? String(parseInt(draft[k], 10)) : String(draft[k] ?? "")]));
-      try {
-        const s = await T.api("/settings", { method: "PUT", body });
-        saved = Object.fromEntries(KEYS.map(k => [k, String(s?.[k] ?? "")]));
-        draft = { ...saved };
-        said.push("Saved. The site shows it within a minute.");
-      } catch (e) { said.push(e.message || "Couldn't save the settings"); }
-    }
-    if (eoyChanges()) {
-      try {
-        // Added to the amount as it stands now, so two people adding at once both count
-        const now = await T.api("/eoy/stats"), a = eoyAfter(now.offline.cents);
-        if (a.err) throw new Error(a.err);
-        const note = eoy.draft.note.trim() || `${a.add < 0 ? "Took off" : "Added"} ${usd(Math.abs(a.add))}`;
-        const r = await T.api("/eoy/offline", { method: "PUT", body: { dollars: asDollars(a.cents), note } });
-        takeEoy(r.meter, r.offline);
-        said.push(`${a.add < 0 ? "Took off" : "Added"} ${usd(Math.abs(a.add))}. The year-end bar shows ${onBar(r.meter.online_cents + r.offline.cents)} within a few minutes.`);
-      } catch (e) { said.push(e.message || "Couldn't add it to the year-end bar"); }
-    }
-    toast(said.length === 2 && said[0].startsWith("Saved.") ? said[1] : said.join(" "));
+    const body = Object.fromEntries(KEYS.map(k => [k, k.endsWith("_downloads_30d") ? digits(draft[k]) : k === "gate_days" ? String(parseInt(draft[k], 10)) : String(draft[k] ?? "")]));
+    try {
+      const s = await T.api("/settings", { method: "PUT", body });
+      saved = Object.fromEntries(KEYS.map(k => [k, String(s?.[k] ?? "")]));
+      draft = { ...saved };
+      toast("Saved. The site shows it within a minute.");
+    } catch (e) { toast(e.message || "Couldn't save"); }
     saving = false;
     paint();
   }
@@ -194,23 +181,30 @@ function settingsView() {
     const m = e.meter, online = m.online_cents || 0, onSite = online + e.offline.cents;  // not m.raised_cents: KV can trail a fresh save
     const total = h("b", { class: "big" }), pct = h("span", { class: "lbl" }), fill = h("span", { class: "fill" }), now = h("p", { class: "lbl ss-eoy-now" });
     const offOut = h("b", {});
-    // The figures follow what is typed, so they read as the bar will once saved
+    // The figures follow what is typed, so they read as the bar will once it is added
     const drawNums = () => {
-      const a = e.draft.add.trim() ? eoyAfter(e.offline.cents) : null, off = a?.cents ?? e.offline.cents, raised = online + off;
+      const c = addCents(e.add), off = c != null && e.offline.cents + c >= 0 ? e.offline.cents + c : e.offline.cents, raised = online + off;
       total.textContent = onBar(raised);
       pct.textContent = `of the ${onBar(m.goal_cents)} goal · ${Math.min(100, Math.floor((100 * raised) / m.goal_cents))}%`;
       fill.style.setProperty("--k", Math.min(1, raised / m.goal_cents));
       offOut.textContent = usd(off);
-      now.textContent = raised !== onSite ? `The bar shows ${onBar(onSite)} until you save.` : "";
+      now.textContent = raised !== onSite ? `The bar shows ${onBar(onSite)} until you add it.` : "";
     };
-    const bad = v => !!String(v).trim() && !!eoyAfter(e.offline.cents).err;
-    const amount = h("input", { type: "text", inputmode: "decimal", class: "ss-eoy-amt", value: e.draft.add, placeholder: "5,000", "aria-invalid": String(bad(e.draft.add)), autocomplete: "off",
-      oninput: ev => { e.draft.add = ev.target.value; amount.setAttribute("aria-invalid", String(bad(ev.target.value))); drawNums(); paintBar(); } });
-    const note = h("input", { type: "text", value: e.draft.note, maxlength: 200, placeholder: "Check from the Smith family",
-      oninput: ev => { e.draft.note = ev.target.value; paintBar(); } });
-    const last = e.offline.updated_at
-      ? `Last added ${new Date(e.offline.updated_at).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" })} Central${e.offline.by ? ` by ${e.offline.by}` : ""}${e.offline.note ? `: ${e.offline.note}` : ""}.`
-      : "";
+    const errLine = h("p", { class: "ss-err", role: "alert" }, e.err);
+    const amount = h("input", { type: "text", inputmode: "decimal", class: "ss-eoy-amt", value: e.add, placeholder: "5,000", autocomplete: "off", disabled: e.busy,
+      "aria-invalid": String(!!e.err), oninput: ev => { e.add = ev.target.value; if (e.err) { e.err = ""; errLine.textContent = ""; amount.setAttribute("aria-invalid", "false"); } drawNums(); } });
+    const note = h("input", { type: "text", value: e.note, maxlength: 200, placeholder: "Check from the Smith family", disabled: e.busy, oninput: ev => { e.note = ev.target.value; } });
+    const when = iso => new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/Chicago" });
+    const signed = c => `${c < 0 ? "−" : "+"}${usd(Math.abs(c))}`;
+    const row = en => h("li", { class: "ss-eoy-entry" },
+      h("b", { class: en.cents < 0 ? "minus" : "plus" }, signed(en.cents)),
+      h("span", { class: "ss-eoy-what" }, h("span", {}, en.note || (en.cents < 0 ? "Taken off" : "Added")),
+        h("span", { class: "lbl" }, [en.id === "start" ? "Nov 13" : when(en.at), en.by].filter(Boolean).join(" · "))),
+      e.confirm === en.id
+        ? h("span", { class: "ss-eoy-ask" }, h("button", { type: "button", class: "btn solid", disabled: e.busy, onclick: () => removeEntry(en) }, "Remove"),
+          h("button", { type: "button", class: "btn quiet", onclick: () => { e.confirm = null; paintEoy(); } }, "Keep"))
+        : h("button", { type: "button", class: "x", "aria-label": `Remove ${signed(en.cents)}${en.note ? ", " + en.note : ""}`, disabled: e.busy, onclick: () => { e.confirm = en.id; paintEoy(); } }, icon("x")));
+    const entries = [...(e.offline.entries || [])].reverse();
     put(eoyBox,
       h("div", { class: "card-head" }, title, h("span", { class: "lbl" }, "The bottom bar on the site and the meter on /year-end/")),
       h("div", { class: "ss-eoy-grid" },
@@ -221,10 +215,13 @@ function settingsView() {
             h("span", {}, h("span", { class: "lbl" }, "Online"), h("b", {}, usd(online))),
             h("span", {}, h("span", { class: "lbl" }, "Added by hand"), offOut)),
           now),
-        h("div", { class: "ss-eoy-form" },
+        h("form", { class: "ss-eoy-form", onsubmit: ev => { ev.preventDefault(); addEntry(); } },
           h("label", {}, h("span", { class: "lbl" }, "Add to the bar"), h("span", { class: "ss-eoy-cash" }, h("span", { "aria-hidden": "true" }, "$"), amount)),
           h("label", {}, h("span", { class: "lbl" }, "Note"), note),
-          h("p", { class: "lbl" }, "For checks, stock and donor-advised fund gifts. Online gifts count themselves. Start an amount with a minus sign to take it back off.", last ? h("br") : null, last))));
+          h("div", { class: "ss-eoy-go" }, h("button", { class: "btn solid", disabled: e.busy }, e.busy ? "Saving" : "Add"),
+            h("span", { class: "lbl" }, "Checks, stock and donor-advised funds. Online gifts count themselves. A minus takes an amount off.")),
+          errLine)),
+      entries.length ? h("div", { class: "ss-eoy-log" }, h("h3", {}, "Added by hand"), h("ul", {}, entries.map(row))) : null);
     drawNums();
   }
 
@@ -460,10 +457,21 @@ document.body.append(h("style", {}, `
 .ss-eoy-total { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap }
 .ss-eoy-split { display: flex; gap: 32px } .ss-eoy-split > span { display: grid; gap: 2px } .ss-eoy-split b { font-weight: 600; font-size: 18px }
 .ss-eoy-now { margin: 0; color: var(--accent) } .ss-eoy-now:empty { display: none }
-.ss-eoy-form { display: grid; gap: 16px } .ss-eoy-form label { display: grid; gap: 6px } .ss-eoy-form p { margin: 0 }
+.ss-eoy-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px } .ss-eoy-form label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px } .ss-eoy-form p { margin: 0 }
 .ss-eoy-cash { display: flex; align-items: center; gap: 8px; font-size: 26px }
 .ss-eoy-cash input[type="text"] { flex: 1; min-width: 0; font-size: 26px; padding: 10px 14px }
 .ss-eoy-amt[aria-invalid="true"] { border-color: var(--alert) }
+.ss-eoy-go { display: flex; align-items: center; gap: 16px; flex-wrap: wrap } .ss-eoy-go .lbl { flex: 1 1 12em; min-width: 0 }
+.ss-eoy-grid > * { min-width: 0 }
+.ss-eoy-log { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--rule) }
+.ss-eoy-log h3 { margin-bottom: 8px }
+.ss-eoy-log ul { list-style: none; margin: 0; padding: 0 }
+.ss-eoy-entry { display: grid; grid-template-columns: 120px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--rule) }
+.ss-eoy-entry:first-child { border-top: 0 }
+.ss-eoy-entry > b { font-weight: 600; font-variant-numeric: tabular-nums } .ss-eoy-entry .plus { color: var(--cat-8) } .ss-eoy-entry .minus { color: var(--cat-11) }
+.ss-eoy-what { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere } .ss-eoy-what .lbl { font-size: 14px }
+.ss-eoy-ask { display: flex; gap: 8px }
+@media (max-width: 760px) { .ss-eoy-entry { grid-template-columns: minmax(0, 1fr) auto } .ss-eoy-entry > b { grid-column: 1 } .ss-eoy-what { grid-column: 1 } .ss-eoy-entry > :last-child { grid-column: 2; grid-row: 1 / span 2 } }
 .ss-people { display: grid }
 .ss-person { border-top: 1px solid var(--rule) } .ss-person:first-child { border-top: 0 }
 .ss-prow { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto 20px; gap: 16px; align-items: center; width: 100%; padding: 14px 6px; border: 0; background: none; text-align: left; border-radius: 6px }
