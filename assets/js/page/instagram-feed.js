@@ -50,4 +50,33 @@
 
   const label = document.querySelector("[data-ig-grid-label]");
   if (label && live.length === 1) label.hidden = true;
+
+  // Three rows sit above the button list; the rest follow it, ten rows at a
+  // time behind "Show more".
+  const ABOVE = 3 * 3;
+  const STEP = 10 * 3;
+  const rest = live.slice(1 + ABOVE);
+  const restWrap = document.querySelector("[data-ig-rest]");
+  const restGrid = document.querySelector("[data-ig-rest-grid]");
+  const more = document.querySelector("[data-ig-more]");
+  if (!rest.length || !restWrap || !restGrid || !more) return;
+
+  let shown = 0;
+  const reveal = () => {
+    const next = rest.slice(shown, shown + STEP);
+    next.forEach((item) => { item.hidden = false; });
+    shown += next.length;
+    more.hidden = shown >= rest.length;
+    return next[0];
+  };
+  rest.forEach((item) => {
+    item.hidden = true;
+    restGrid.appendChild(item);
+  });
+  reveal();
+  restWrap.hidden = false;
+  more.addEventListener("click", () => {
+    const first = reveal();
+    if (first) first.focus();
+  });
 })();

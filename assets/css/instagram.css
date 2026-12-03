@@ -78,4 +78,7 @@
 .ig-empty { color: var(--color-muted); font-size: 15px; margin: 0; }
 
 .ig-links { display: grid; gap: 10px; }
-.ig-links .btn { display: flex; box-sizing: border-box; width: 100%; min-height: 48px; }
+.ig-links .btn,
+.ig-grid-wrap .ig-more { display: flex; box-sizing: border-box; width: 100%; min-height: 48px; }
+.ig-more[hidden] { display: none; }
+.ig-grid-wrap[hidden] { display: none; }

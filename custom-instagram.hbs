@@ -19,8 +19,10 @@
      Items not yet live at sync time carry `hidden`.
 
      assets/js/page/instagram-feed.js shows each item once its time has
-     passed and lifts the newest live one into the featured card. Without
-     JS the grid still works; there is just no featured card. --}}
+     passed and lifts the newest live one into the featured card. Below it:
+     three rows of posts, the button list, ten more rows, then "Show more"
+     (ten rows at a time). Without JS the grid still works in one block
+     above the buttons; there is just no featured card. --}}
 
 <main class="ig-page">
   <header class="ig-head">
@@ -45,10 +47,12 @@
   <nav class="ig-links" aria-label="More from Mere Orthodoxy">
     <a class="btn" href="#/portal/signup">Subscribe for free</a>
     <a class="btn" href="/membership/">Become a Member</a>
-    <a class="btn" href="/give/">Give a membership</a>
-    <a class="btn" href="/daily-liturgy/">The Daily Liturgy</a>
-    <a class="btn" href="/the-faith-received/">The Faith Received</a>
   </nav>
+
+  <section class="ig-grid-wrap" data-ig-rest hidden aria-label="More posts">
+    <div class="ig-grid" data-ig-rest-grid></div>
+    <button type="button" class="btn ig-more" data-ig-more hidden>Show more</button>
+  </section>
 </main>
 
 <script src="{{asset "js/page/instagram-feed.js"}}" defer></script>
