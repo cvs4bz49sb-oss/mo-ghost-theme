@@ -1,0 +1,585 @@
+{
+ "books": [
+  {
+   "slug": "the-literate-soul",
+   "title": "The Literate Soul",
+   "full": "The Literate Soul: What Four Thousand Years of Reading Books Teaches Us About Loving God",
+   "author": "Nadya Williams",
+   "date": "February 23, 2027",
+   "publisher": "Brazos Press",
+   "page": "https://mereorthodoxy.com/the-literate-soul/",
+   "tags": [
+    "book:the-literate-soul",
+    "source:book-the-literate-soul"
+   ],
+   "schedule": [
+    {
+     "when": "Tue Dec 8",
+     "what": "Announce. Feed post, story and share image on every platform. Email 1 to the full list.",
+     "assets": "ig-announce, story-preorder, share image"
+    },
+    {
+     "when": "Tue Dec 15",
+     "what": "First quote card.",
+     "assets": "ig-quote1"
+    },
+    {
+     "when": "Tue Jan 5",
+     "what": "Second quote card.",
+     "assets": "ig-quote2"
+    },
+    {
+     "when": "Tue Jan 12",
+     "what": "Free introduction opens. Email 2 becomes the form's welcome email. Digest blurb runs.",
+     "assets": "ig-intro"
+    },
+    {
+     "when": "Tue Feb 9",
+     "what": "Two weeks out. Email 3 to everyone who hasn't opened a pre-order link.",
+     "assets": ""
+    },
+    {
+     "when": "Tue Feb 16",
+     "what": "One week out. Countdown story.",
+     "assets": "story-countdown"
+    },
+    {
+     "when": "Tue Feb 23",
+     "what": "Launch day. Feed post, link post, story and Email 4. Digest blurb runs.",
+     "assets": "ig-launch, wide, story-preorder"
+    },
+    {
+     "when": "Week of Mar 1",
+     "what": "Christians Reading Classics episode on the book [confirm with Nadya].",
+     "assets": ""
+    }
+   ],
+   "graphics": [
+    {
+     "file": "img/book-launches/ls-ig-announce.jpg",
+     "name": "Announcement",
+     "spec": "Feed · 1080 × 1350"
+    },
+    {
+     "file": "img/book-launches/ls-ig-quote1.jpg",
+     "name": "Quote card 1",
+     "spec": "Feed · 1080 × 1350"
+    },
+    {
+     "file": "img/book-launches/ls-ig-quote2.jpg",
+     "name": "Quote card 2",
+     "spec": "Feed · 1080 × 1350"
+    },
+    {
+     "file": "img/book-launches/ls-ig-intro.jpg",
+     "name": "Free introduction",
+     "spec": "Feed · 1080 × 1350"
+    },
+    {
+     "file": "img/book-launches/ls-ig-launch.jpg",
+     "name": "Launch day",
+     "spec": "Feed · 1080 × 1350"
+    },
+    {
+     "file": "img/book-launches/ls-story-preorder.jpg",
+     "name": "Pre-order story",
+     "spec": "Stories · 1080 × 1920 · keep the lower third clear for the link sticker"
+    },
+    {
+     "file": "img/book-launches/ls-story-countdown.jpg",
+     "name": "Countdown story",
+     "spec": "Stories · 1080 × 1920"
+    },
+    {
+     "file": "img/book-launches/ls-wide.jpg",
+     "name": "Launch link post",
+     "spec": "X, LinkedIn, Facebook · 1200 × 675"
+    },
+    {
+     "file": "img/book-launches/ls-email.jpg",
+     "name": "Email header",
+     "spec": "Email · 1200 × 480, shows at 600 wide"
+    },
+    {
+     "file": "img/book-launches/ls-og.jpg",
+     "name": "Share image",
+     "spec": "Announcement link post and the page's og:image · 1200 × 630"
+    }
+   ],
+   "posts": [
+    {
+     "graphic": "img/book-launches/ls-ig-announce.jpg",
+     "name": "Announcement",
+     "copy": [
+      {
+       "label": "Instagram and Facebook",
+       "text": "Our managing editor Nadya Williams has a new book coming February 23 from Brazos Press.\n\nThe Literate Soul follows readers from Mesopotamian clay tablets to the library you can build at home. Nadya shows how a rightly ordered love of books teaches us to love God and neighbor.\n\nPre-order at the link in our bio."
+      },
+      {
+       "label": "X",
+       "text": "The Literate Soul, the new book from Nadya Williams, is out February 23 from Brazos Press. It's about four thousand years of reading and what it teaches us about loving God.\n\nPre-order: mereorthodoxy.com/the-literate-soul"
+      },
+      {
+       "label": "LinkedIn",
+       "text": "Our managing editor Nadya Williams has a new book coming February 23 from Brazos Press.\n\nFewer than half of American adults read a single book in 2022. Now the machines offer to do our reading and writing for us. In The Literate Soul Nadya follows readers from Mesopotamian clay tablets to the library you can build at home. She shows how a rightly ordered love of books teaches us to love God and neighbor.\n\nPre-order: mereorthodoxy.com/the-literate-soul"
+      }
+     ]
+    },
+    {
+     "graphic": "img/book-launches/ls-ig-quote1.jpg",
+     "name": "Quote card 1",
+     "copy": [
+      {
+       "label": "Instagram and Facebook",
+       "text": "“The love of books is a powerful eros.”\n\nThe Literate Soul opens with a burglar in Rome who stopped to read a book on the job and got caught. Nadya Williams asks what kind of love does that to a person.\n\nOut February 23 from Brazos Press. Pre-order at the link in our bio."
+      },
+      {
+       "label": "X",
+       "text": "“The love of books is a powerful eros.”\n\nNadya Williams, The Literate Soul (Brazos, February 23)\nmereorthodoxy.com/the-literate-soul"
+      }
+     ]
+    },
+    {
+     "graphic": "img/book-launches/ls-ig-quote2.jpg",
+     "name": "Quote card 2",
+     "copy": [
+      {
+       "label": "Instagram and Facebook",
+       "text": "“Without books, ideas are simply forgotten.”\n\nNadya Williams, from the introduction to The Literate Soul. The book is out February 23 from Brazos Press. Pre-order at the link in our bio."
+      },
+      {
+       "label": "X",
+       "text": "“Without books, ideas are simply forgotten.”\n\nNadya Williams, The Literate Soul (Brazos, February 23)\nmereorthodoxy.com/the-literate-soul"
+      }
+     ]
+    },
+    {
+     "graphic": "img/book-launches/ls-ig-intro.jpg",
+     "name": "Free introduction",
+     "copy": [
+      {
+       "label": "Instagram and Facebook",
+       "text": "Read the introduction to The Literate Soul free.\n\nIt opens with a burglar in Rome who stopped to read a book and got arrested for it. From there Nadya Williams asks what the love of books does to us and what it looks like when it's rightly ordered.\n\nSign up at the link in our bio and we'll email it to you."
+      },
+      {
+       "label": "X",
+       "text": "Read the introduction to Nadya Williams's The Literate Soul free. Sign up and we'll email it to you.\n\nmereorthodoxy.com/the-literate-soul"
+      }
+     ]
+    },
+    {
+     "graphic": "img/book-launches/ls-story-countdown.jpg",
+     "name": "Countdown story",
+     "copy": [
+      {
+       "label": "Story sticker",
+       "text": "Link sticker: Pre-order → mereorthodoxy.com/the-literate-soul"
+      }
+     ]
+    },
+    {
+     "graphic": "img/book-launches/ls-ig-launch.jpg",
+     "name": "Launch day",
+     "copy": [
+      {
+       "label": "Instagram and Facebook",
+       "text": "The Literate Soul is out today.\n\nNadya Williams wrote it for book lovers, for lapsed readers and for parents who want to raise children in a house full of books. It's four thousand years of reading and what it teaches us about loving God.\n\nGet it at the link in our bio or wherever books are sold."
+      },
+      {
+       "label": "X",
+       "text": "The Literate Soul by Nadya Williams is out today from Brazos Press.\n\nmereorthodoxy.com/the-literate-soul"
+      },
+      {
+       "label": "LinkedIn",
+       "text": "The Literate Soul, the new book from our managing editor Nadya Williams, is out today from Brazos Press.\n\nNadya follows readers across four thousand years and asks what the love of books does to us. Her answer is that a rightly ordered love of reading teaches us to love God and neighbor.\n\nThank you to everyone who pre-ordered.\n\nmereorthodoxy.com/the-literate-soul"
+      }
+     ]
+    }
+   ],
+   "emails": [
+    {
+     "name": "Email 1 · Announcement",
+     "when": "Tue Dec 8 · full list",
+     "subject": "Nadya's new book is coming in February",
+     "preview": "The Literate Soul is out February 23 from Brazos Press.",
+     "body": [
+      "Our managing editor Nadya Williams has a new book coming February 23. It's called The Literate Soul: What Four Thousand Years of Reading Books Teaches Us About Loving God.",
+      "Fewer than half of American adults read a single book in 2022. Now the machines offer to do our reading and writing for us. Nadya follows readers from Mesopotamian clay tablets to the library you can build at home. She shows how a rightly ordered love of books teaches us to love God and neighbor.",
+      "Pre-orders tell booksellers a book is worth stocking. If you plan to read it, ordering now is the most useful thing you can do for it."
+     ],
+     "button": "Pre-order The Literate Soul",
+     "after": "You can also read the introduction free."
+    },
+    {
+     "name": "Email 2 · Free introduction",
+     "when": "Welcome email for the sign-up form · opens Jan 12",
+     "subject": "Here's the introduction to The Literate Soul",
+     "preview": "Read Nadya's introduction now.",
+     "body": [
+      "Thanks for signing up. Here's the introduction to The Literate Soul by Nadya Williams.",
+      "It opens with a burglar in Rome who stopped to read a book and got arrested for it. From there Nadya asks what the love of books does to us. The rest of the book follows four thousand years of readers to answer.",
+      "The Literate Soul is out February 23 from Brazos Press. We'll send you one note on launch day."
+     ],
+     "button": "Read the introduction",
+     "after": "Ready for the whole book? Pre-order your copy."
+    },
+    {
+     "name": "Email 3 · Two weeks out",
+     "when": "Tue Feb 9 · full list",
+     "subject": "Two weeks until The Literate Soul",
+     "preview": "Nadya's new book is out February 23.",
+     "body": [
+      "The Literate Soul comes out in two weeks. If you've been meaning to order it, now is a good time. Pre-orders count toward the book's first-week sales.",
+      "The last chapter is about building a library at home. It makes a good book for a reading group or for parents raising readers."
+     ],
+     "button": "Pre-order The Literate Soul",
+     "after": ""
+    },
+    {
+     "name": "Email 4 · Launch day",
+     "when": "Tue Feb 23 · full list",
+     "subject": "The Literate Soul is out today",
+     "preview": "Nadya Williams's new book is out from Brazos Press.",
+     "body": [
+      "The Literate Soul is out today.",
+      "Nadya wrote it for book lovers, for lapsed readers and for parents who want to raise children in a house full of books. It's four thousand years of reading and what it teaches us about loving God.",
+      "Thank you to everyone who pre-ordered. If you read it, a short review at your bookseller helps other readers find it."
+     ],
+     "button": "Get your copy",
+     "after": "Also at Amazon, Barnes & Noble and Baker Book House."
+    }
+   ],
+   "digest": "The Literate Soul · The new book from our managing editor Nadya Williams is out February 23 from Brazos Press. It follows four thousand years of readers and what their love of books teaches us about loving God. Pre-order it or read the introduction free.",
+   "podcast": "Before we go, our own Nadya Williams has a new book coming February 23 from Brazos Press. It's called The Literate Soul: What Four Thousand Years of Reading Books Teaches Us About Loving God. Nadya follows readers from clay tablets to the home library and shows how a rightly ordered love of books teaches us to love God and neighbor. Pre-order it or read the introduction free at mereorthodoxy.com/the-literate-soul.",
+   "ads": [
+    {
+     "name": "Ad A · Pre-order",
+     "graphic": "img/book-launches/ls-ig-announce.jpg",
+     "primary": "Screens have taught us to skim. In The Literate Soul Nadya Williams follows four thousand years of readers and shows how a rightly ordered love of books teaches us to love God and neighbor.",
+     "headline": "The Literate Soul: pre-order now",
+     "description": "Brazos Press · February 23, 2027",
+     "button": "Shop now"
+    },
+    {
+     "name": "Ad B · Free introduction",
+     "graphic": "img/book-launches/ls-ig-intro.jpg",
+     "primary": "Read the introduction to The Literate Soul free. It starts with a burglar in Rome who stopped to read a book and got arrested for it.",
+     "headline": "Read the introduction free",
+     "description": "The Literate Soul by Nadya Williams",
+     "button": "Sign up"
+    }
+   ],
+   "anywhere": [
+    {
+     "label": "One-liner",
+     "text": "Screens have taught us to skim. The Literate Soul tells the long story of people who loved books and shows how a rightly ordered love of reading teaches us to love God and neighbor."
+    },
+    {
+     "label": "Short description",
+     "text": "Fewer than half of American adults read a single book in 2022. Now the machines offer to do our reading and writing for us. In The Literate Soul Nadya Williams follows readers from Mesopotamian clay tablets to the library you can build at home. She shows how a rightly ordered love of books teaches us to love God and neighbor."
+    },
+    {
+     "label": "Author bio",
+     "text": "Nadya Williams is a classicist and the managing editor of Mere Orthodoxy. She is the author of Cultural Christians in the Early Church and Christians Reading Classics. She lives in Ohio with her husband, Dan, and their children."
+    },
+    {
+     "label": "Full title",
+     "text": "The Literate Soul: What Four Thousand Years of Reading Books Teaches Us About Loving God"
+    }
+   ]
+  },
+  {
+   "slug": "church-matters",
+   "title": "Church Matters",
+   "full": "Church Matters: Staying Human Together in a Dehumanizing Culture",
+   "author": "Jake Meador",
+   "date": "April 13, 2027",
+   "publisher": "IVP",
+   "page": "https://mereorthodoxy.com/church-matters/",
+   "tags": [
+    "book:church-matters",
+    "source:book-church-matters"
+   ],
+   "schedule": [
+    {
+     "when": "Tue Jan 19",
+     "what": "Announce. Feed post, story and share image on every platform. Email 1 to the full list.",
+     "assets": "ig-announce, story-preorder, share image"
+    },
+    {
+     "when": "Tue Feb 2",
+     "what": "First quote card.",
+     "assets": "ig-quote1"
+    },
+    {
+     "when": "Feb 16 to Mar 1",
+     "what": "Hold. The Literate Soul launches February 23.",
+     "assets": ""
+    },
+    {
+     "when": "Tue Mar 2",
+     "what": "Free introduction opens. Email 2 becomes the form's welcome email. Digest blurb runs.",
+     "assets": "ig-intro"
+    },
+    {
+     "when": "Tue Mar 9",
+     "what": "Second quote card.",
+     "assets": "ig-quote2"
+    },
+    {
+     "when": "Tue Mar 30",
+     "what": "Two weeks out. Email 3 to everyone who hasn't opened a pre-order link.",
+     "assets": ""
+    },
+    {
+     "when": "Tue Apr 6",
+     "what": "One week out. Countdown story.",
+     "assets": "story-countdown"
+    },
+    {
+     "when": "Tue Apr 13",
+     "what": "Launch day. Feed post, link post, story and Email 4. Digest blurb runs.",
+     "assets": "ig-launch, wide, story-preorder"
+    },
+    {
+     "when": "Week of Apr 19",
+     "what": "Podcast conversation with Jake on Mere Fidelity [confirm with the hosts].",
+     "assets": ""
+    }
+   ],
+   "graphics": [
+    {
+     "file": "img/book-launches/cm-ig-announce.jpg",
+     "name": "Announcement",
+     "spec": "Feed · 1080 × 1350"
+    },
+    {
+     "file": "img/book-launches/cm-ig-quote1.jpg",
+     "name": "Quote card 1",
+     "spec": "Feed · 1080 × 1350"
+    },
+    {
+     "file": "img/book-launches/cm-ig-quote2.jpg",
+     "name": "Quote card 2",
+     "spec": "Feed · 1080 × 1350"
+    },
+    {
+     "file": "img/book-launches/cm-ig-intro.jpg",
+     "name": "Free introduction",
+     "spec": "Feed · 1080 × 1350"
+    },
+    {
+     "file": "img/book-launches/cm-ig-launch.jpg",
+     "name": "Launch day",
+     "spec": "Feed · 1080 × 1350"
+    },
+    {
+     "file": "img/book-launches/cm-story-preorder.jpg",
+     "name": "Pre-order story",
+     "spec": "Stories · 1080 × 1920 · keep the lower third clear for the link sticker"
+    },
+    {
+     "file": "img/book-launches/cm-story-countdown.jpg",
+     "name": "Countdown story",
+     "spec": "Stories · 1080 × 1920"
+    },
+    {
+     "file": "img/book-launches/cm-wide.jpg",
+     "name": "Launch link post",
+     "spec": "X, LinkedIn, Facebook · 1200 × 675"
+    },
+    {
+     "file": "img/book-launches/cm-email.jpg",
+     "name": "Email header",
+     "spec": "Email · 1200 × 480, shows at 600 wide"
+    },
+    {
+     "file": "img/book-launches/cm-og.jpg",
+     "name": "Share image",
+     "spec": "Announcement link post and the page's og:image · 1200 × 630"
+    }
+   ],
+   "posts": [
+    {
+     "graphic": "img/book-launches/cm-ig-announce.jpg",
+     "name": "Announcement",
+     "copy": [
+      {
+       "label": "Instagram and Facebook",
+       "text": "Our editor-in-chief Jake Meador has a new book coming April 13 from IVP.\n\nChurch Matters walks through seven of the church's oldest practices. They run from baptism to last rites and carry people from the font to the grave. Jake argues that this life is the way out of a cruel and dehumanizing age. It's already being lived in ordinary congregations.\n\nPre-order at the link in our bio."
+      },
+      {
+       "label": "X",
+       "text": "Church Matters, the new book from Jake Meador, is out April 13 from IVP. It's about seven of the church's oldest practices and the life they make possible.\n\nPre-order: mereorthodoxy.com/church-matters"
+      },
+      {
+       "label": "LinkedIn",
+       "text": "Our editor-in-chief Jake Meador has a new book coming April 13 from IVP.\n\nWe're told to choose our own story, find our own people and hold ourselves together. That works until we get sick, grow old or fall apart. In Church Matters Jake argues that the way out is another form of life altogether. Ordinary congregations are already living it.\n\nPre-order: mereorthodoxy.com/church-matters"
+      }
+     ]
+    },
+    {
+     "graphic": "img/book-launches/cm-ig-quote1.jpg",
+     "name": "Quote card 1",
+     "copy": [
+      {
+       "label": "Instagram and Facebook",
+       "text": "“The church is a group of people defined by their weakness and their need.”\n\nJake Meador, from the introduction to Church Matters. The book is out April 13 from IVP. Pre-order at the link in our bio."
+      },
+      {
+       "label": "X",
+       "text": "“The church is a group of people defined by their weakness and their need.”\n\nJake Meador, Church Matters (IVP, April 13)\nmereorthodoxy.com/church-matters"
+      }
+     ]
+    },
+    {
+     "graphic": "img/book-launches/cm-ig-quote2.jpg",
+     "name": "Quote card 2",
+     "copy": [
+      {
+       "label": "Instagram and Facebook",
+       "text": "“We will not be saved by a communal experience of glib consumerism.”\n\nJake Meador writes that it isn't enough to find a few people to share the life we already live. We need another form of life altogether. Church Matters is out April 13 from IVP. Pre-order at the link in our bio."
+      },
+      {
+       "label": "X",
+       "text": "“We will not be saved by a communal experience of glib consumerism.”\n\nJake Meador, Church Matters (IVP, April 13)\nmereorthodoxy.com/church-matters"
+      }
+     ]
+    },
+    {
+     "graphic": "img/book-launches/cm-ig-intro.jpg",
+     "name": "Free introduction",
+     "copy": [
+      {
+       "label": "Instagram and Facebook",
+       "text": "Read the introduction to Church Matters free.\n\nJake Meador asks why the needs church once met have moved into stadiums, wellness routines and online fandoms. He argues that another life is possible and that it's already being lived in the church.\n\nSign up at the link in our bio and we'll email it to you."
+      },
+      {
+       "label": "X",
+       "text": "Read the introduction to Jake Meador's Church Matters free. Sign up and we'll email it to you.\n\nmereorthodoxy.com/church-matters"
+      }
+     ]
+    },
+    {
+     "graphic": "img/book-launches/cm-story-countdown.jpg",
+     "name": "Countdown story",
+     "copy": [
+      {
+       "label": "Story sticker",
+       "text": "Link sticker: Pre-order → mereorthodoxy.com/church-matters"
+      }
+     ]
+    },
+    {
+     "graphic": "img/book-launches/cm-ig-launch.jpg",
+     "name": "Launch day",
+     "copy": [
+      {
+       "label": "Instagram and Facebook",
+       "text": "Church Matters is out today.\n\nJake Meador wrote it for the skeptic, the burned-out churchgoer and the member in the third pew who wants to know why the old practices still matter. It's about how the church carries people from the font to the grave.\n\nGet it at the link in our bio or wherever books are sold."
+      },
+      {
+       "label": "X",
+       "text": "Church Matters by Jake Meador is out today from IVP.\n\nmereorthodoxy.com/church-matters"
+      },
+      {
+       "label": "LinkedIn",
+       "text": "Church Matters, the new book from our editor-in-chief Jake Meador, is out today from IVP.\n\nThe book walks through seven of the church's oldest practices, in the order a life receives them. Jake shows how the church receives people in their weakness and tells them the truth about who they are. Then it walks with them from the font to the grave.\n\nThank you to everyone who pre-ordered.\n\nmereorthodoxy.com/church-matters"
+      }
+     ]
+    }
+   ],
+   "emails": [
+    {
+     "name": "Email 1 · Announcement",
+     "when": "Tue Jan 19 · full list",
+     "subject": "Jake's new book is coming in April",
+     "preview": "Church Matters is out April 13 from IVP.",
+     "body": [
+      "Our editor-in-chief Jake Meador has a new book coming April 13. It's called Church Matters: Staying Human Together in a Dehumanizing Culture.",
+      "We're told to choose our own story, find our own people and hold ourselves together. That works until we get sick, grow old or fall apart. Jake argues that the way out is another form of life altogether. Ordinary congregations are already living it. The book walks through seven of the church's oldest practices, from baptism to last rites.",
+      "Pre-orders tell booksellers a book is worth stocking. If you plan to read it, ordering now is the most useful thing you can do for it."
+     ],
+     "button": "Pre-order Church Matters",
+     "after": "You can also read the introduction free."
+    },
+    {
+     "name": "Email 2 · Free introduction",
+     "when": "Welcome email for the sign-up form · opens Mar 2",
+     "subject": "Here's the introduction to Church Matters",
+     "preview": "Read Jake's introduction now.",
+     "body": [
+      "Thanks for signing up. Here's the introduction to Church Matters by Jake Meador.",
+      "In it Jake asks why the needs church once met have moved into stadiums, wellness routines and online fandoms. He argues that another life is possible and that it's already being lived in the church. The rest of the book walks through seven practices that make up that life.",
+      "Church Matters is out April 13 from IVP. We'll send you one note on launch day."
+     ],
+     "button": "Read the introduction",
+     "after": "Ready for the whole book? Pre-order your copy."
+    },
+    {
+     "name": "Email 3 · Two weeks out",
+     "when": "Tue Mar 30 · full list",
+     "subject": "Two weeks until Church Matters",
+     "preview": "Jake's new book is out April 13.",
+     "body": [
+      "Church Matters comes out in two weeks. If you've been meaning to order it, now is a good time. Pre-orders count toward the book's first-week sales.",
+      "If you lead a small group or a church staff, the book is made for reading together. Ten chapters make a good season of conversation."
+     ],
+     "button": "Pre-order Church Matters",
+     "after": ""
+    },
+    {
+     "name": "Email 4 · Launch day",
+     "when": "Tue Apr 13 · full list",
+     "subject": "Church Matters is out today",
+     "preview": "Jake Meador's new book is out from IVP.",
+     "body": [
+      "Church Matters is out today.",
+      "Jake wrote it for the skeptic, the burned-out churchgoer and the member in the third pew who wants to know why the old practices still matter. It's about how the church carries people from the font to the grave.",
+      "Thank you to everyone who pre-ordered. If you read it, a short review at your bookseller helps other readers find it."
+     ],
+     "button": "Get your copy",
+     "after": "Also at Amazon, Barnes & Noble and IVP."
+    }
+   ],
+   "digest": "Church Matters · The new book from our editor-in-chief Jake Meador is out April 13 from IVP. It walks through seven of the church's oldest practices and the life they make possible. Pre-order it or read the introduction free.",
+   "podcast": "Before we go, our own Jake Meador has a new book coming April 13 from IVP. It's called Church Matters: Staying Human Together in a Dehumanizing Culture. Jake walks through seven of the church's oldest practices and shows how they carry us from the font to the grave. You can pre-order it now or read the introduction free at mereorthodoxy.com/church-matters.",
+   "ads": [
+    {
+     "name": "Ad A · Pre-order",
+     "graphic": "img/book-launches/cm-ig-announce.jpg",
+     "primary": "We're told to choose our own story and hold ourselves together. That works until we get sick, grow old or fall apart. In Church Matters Jake Meador shows how the church's oldest practices carry us from the font to the grave.",
+     "headline": "Church Matters: pre-order now",
+     "description": "IVP · April 13, 2027",
+     "button": "Shop now"
+    },
+    {
+     "name": "Ad B · Free introduction",
+     "graphic": "img/book-launches/cm-ig-intro.jpg",
+     "primary": "Read the introduction to Church Matters free. Jake Meador asks why the needs church once met have moved into stadiums, wellness routines and online fandoms.",
+     "headline": "Read the introduction free",
+     "description": "Church Matters by Jake Meador",
+     "button": "Sign up"
+    }
+   ],
+   "anywhere": [
+    {
+     "label": "One-liner",
+     "text": "Our culture leaves each of us to carry the whole weight of a life alone. Church Matters shows how seven of the church's oldest practices carry us from the font to the grave."
+    },
+    {
+     "label": "Short description",
+     "text": "We're told to choose our own story, find our own people and hold ourselves together. That works until we get sick, grow old or fall apart. In Church Matters Jake Meador argues that the way out of a cruel and dehumanizing age is another form of life altogether. Through seven of the church's oldest practices he shows how ordinary congregations are already living it."
+    },
+    {
+     "label": "Author bio",
+     "text": "Jake Meador is the editor-in-chief of Mere Orthodoxy and the author of What Are Christians For? and In Search of the Common Good. He lives in Lincoln, Nebraska, with his wife, Joie, and their children."
+    },
+    {
+     "label": "Full title",
+     "text": "Church Matters: Staying Human Together in a Dehumanizing Culture"
+    }
+   ]
+  }
+ ]
+}
