@@ -19,7 +19,8 @@ const API = {
   list: () => T().api("/review/items?kind=social"),                                                  // { items: [summary] }
   get: id => T().api(`/review/items/${enc(id)}`),                                                     // { item, revisions }
   save: (id, body) => T().api(`/review/items/${enc(id)}`, { method: "PUT", body }),                   // { item }
-  schedule: (id, postIds) => T().api(`/review/items/${enc(id)}/schedule`, { method: "POST", body: { post_ids: postIds }, timeout: 180000 }),  // { item, results }
+  // Long: the server calls Buffer once per channel in turn and records the ids at the end; hanging up cancels it mid-run
+  schedule: (id, postIds) => T().api(`/review/items/${enc(id)}/schedule`, { method: "POST", body: { post_ids: postIds }, timeout: 600000 }),  // { item, results }
   unschedule: (id, post, ch) => T().api(`/review/items/${enc(id)}/schedule/${enc(post)}/${enc(ch)}`, { method: "DELETE", timeout: 60000 }),  // { item, buffer }
   media: (id, name) => T().media(`/review/items/${enc(id)}/media/${enc(name)}`, { accept: TYPES[name.split(".").pop()] }),  // a Blob
 };
@@ -209,7 +210,7 @@ function view() {
       pending.length ? h("div", { class: "rs-pending" }, h("p", { class: "lbl" }, "Not built yet"), h("ul", {}, pending.map(x => h("li", {}, h("strong", {}, `${andList(x.days)} at ${x.time}`), ` ${x.note}`)))) : null,
       h("div", { class: "rd-acts" },
         h("button", { type: "button", class: "btn quiet", disabled: !posts.some(p => edOf(item, p).status !== "approved") || W.sending, onclick: () => approveAll("ask") }, "Approve all"),
-        h("button", { type: "button", class: "btn solid", disabled: W.sending, onclick: askSchedule }, "Schedule approved"),
+        h("button", { type: "button", class: "btn solid", disabled: W.sending || item.status === "superseded", onclick: askSchedule }, "Schedule approved"),
         h("button", { type: "button", class: "plain rd-link", onclick: () => W.boxes.prompt.scrollIntoView({ block: "start" }) }, notes ? `Master prompt (${plural(notes, "note", "notes")})` : "Master prompt")),
       W.approveAll ? confirmApproveAll(posts) : null,
       scheduleBox());
@@ -260,7 +261,7 @@ function view() {
       changes || waiting ? h("p", { class: "lbl" }, `Not included: ${andList([changes && plural(changes, "post marked Needs changes", "posts marked Needs changes"), waiting && plural(waiting, "waiting post", "waiting posts")])}.`) : null,
       c.err ? h("p", { class: "rd-warn" }, icon("rd-alert"), c.err) : null,
       h("div", { class: "rd-acts" },
-        h("button", { type: "button", class: "btn solid", disabled: W.sending, onclick: () => sendSchedule(c) }, W.sending ? "Sending to Buffer" : `Yes, schedule ${plural(c.list.length, "post", "posts")}`),
+        h("button", { type: "button", class: "btn solid", disabled: W.sending || !c.list.length, onclick: () => sendSchedule(c) }, W.sending ? "Sending to Buffer" : `Yes, schedule ${plural(c.list.length, "post", "posts")}`),
         h("button", { type: "button", class: "btn quiet", disabled: W.sending, onclick: () => { W.confirm = null; paintHead(); } }, "Cancel")));
   }
   async function sendSchedule(c) {
@@ -273,7 +274,13 @@ function view() {
       MEM.results.set(id, Object.fromEntries((r.results || []).filter(x => !x.ok).map(x => [`${x.post}/${x.channel}`, x.error || "failed"])));
       c.results = r.results || [];
     } catch (e) {
-      c.err = errCode(e) === "not_recorded" ? errText(e) : `Buffer didn't take it: ${errText(e)}`;
+      // The server's own codes come before anything reaches Buffer, except not_recorded. No code (a timeout, a dropped
+      // connection, an unexpected 500) means some channels may have gone.
+      const code = errCode(e), msg = errText(e);
+      const before = (code && code !== "server_error") || ["unavailable", "disconnected", "unauthorized"].includes(e?.code);
+      c.err = code === "not_recorded" || /nothing was sent/i.test(msg) ? msg
+        : before ? `Nothing went to Buffer. ${msg}`
+        : `${e?.code === "server" || code === "server_error" ? "The desk hit an error partway" : msg.replace(/\.$/, "")}. Some posts may be on Buffer already. Check each post's channels below before scheduling again.`;
       await loadItem(id).catch(() => {});  // some channels may have gone before the failure
       c.list = toSchedule(MEM.items.get(id).item);
     }
