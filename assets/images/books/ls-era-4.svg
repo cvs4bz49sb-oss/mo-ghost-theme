@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="160" height="160" viewBox="0 0 160 160">
+  <title>Artboard 4</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path id="quill" d="M132 20 C100 34 72 70 58 112 L50 140 L56 138 L70 112 C100 100 124 74 136 44 C130 52 120 58 110 60 C122 50 132 36 132 20 Z" fill="#cf6f3b"/>
+    <path id="ink" d="M20 112 L60 112 L60 138 C60 140.667 58.667 142 56 142 L24 142 C21.333 142 20 140.667 20 138 Z M26 104 L54 104 L54 112 L26 112 Z" fill="#cf6f3b"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="160" height="160" viewBox="0 0 160 160">
+  <title>Artboard 3</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path id="codex" d="M76 118 C52 100 26 96 8 104 L8 44 C26 36 52 40 76 58 Z M84 118 C108 100 134 96 152 104 L152 44 C134 36 108 40 84 58 Z M2 112 C30 102 58 106 80 126 C102 106 130 102 158 112 L158 120 C130 112 102 116 80 134 C58 116 30 112 2 120 Z" fill="#cf6f3b"/>
+    <path id="codex-lines" d="M20 60 C36 56 52 58 66 66 M20 74 C36 70 52 72 66 80 M20 88 C36 84 52 86 66 94 M140 60 C124 56 108 58 94 66 M140 74 C124 70 108 72 94 80 M140 88 C124 84 108 86 94 94" fill="none" stroke="#f3e3c3" stroke-width="2.5" stroke-linecap="round" stroke-miterlimit="10"/>
+  </g>
+</svg>

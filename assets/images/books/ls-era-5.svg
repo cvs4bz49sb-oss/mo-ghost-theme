@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="160" height="160" viewBox="0 0 160 160">
+  <title>Artboard 5</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path id="shelf" d="M24 34 L42 34 L42 128 L24 128 Z M46 46 L60 46 L60 128 L46 128 Z M64 28 L84 28 L84 128 L64 128 Z M88 52 L100 52 L100 128 L88 128 Z M106 40 L122 35 L144 123 L128 128 Z M16 132 L148 132 L148 140 L16 140 Z" fill="#cf6f3b"/>
+    <path id="shelf-bands" d="M24 48 L42 48 M24 112 L42 112 M64 44 L84 44 M64 108 L84 108 M46 60 L60 60" fill="none" stroke="#f3e3c3" stroke-width="2.5" stroke-miterlimit="10"/>
+  </g>
+</svg>

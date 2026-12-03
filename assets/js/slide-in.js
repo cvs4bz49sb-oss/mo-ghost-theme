@@ -43,6 +43,8 @@
   // when the campaign ends or the partial is removed.
   const eoyBar = document.querySelector("[data-eoy-bar]");
   if (eoyBar && Date.now() < Date.parse(eoyBar.getAttribute("data-ends") || "")) return;
+  // A page can opt out of slide-ins altogether: the book launch pages run full screen (Ian, Dec 3).
+  if (document.querySelector("[data-no-slide-ins]")) return;
   const workerUrl = (document.body.getAttribute("data-admin-worker-url") || "").replace(/\/$/, "");
   if (!workerUrl) return;
 

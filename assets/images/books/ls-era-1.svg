@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="160" height="160" viewBox="0 0 160 160">
+  <title>Artboard 1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path id="tablet" d="M40 22 L120 22 C128 22 132 26 132 34 L132 126 C132 134 128 138 120 138 L40 138 C32 138 28 134 28 126 L28 34 C28 26 32 22 40 22 Z" fill="#cf6f3b"/>
+    <path id="cuneiform" d="M42 40 L56 44 L42 48 Z M60 46 L70 38 L70 54 Z M76 40 L90 44 L76 48 Z M96 38 L104 48 L92 50 Z M108 40 L120 44 L108 48 Z M42 62 L52 54 L52 70 Z M58 60 L72 64 L58 68 Z M80 56 L88 66 L76 68 Z M94 62 L108 66 L94 70 Z M112 58 L118 70 L108 68 Z M42 82 L56 86 L42 90 Z M62 80 L70 90 L58 92 Z M76 86 L86 78 L86 94 Z M92 82 L106 86 L92 90 Z M110 80 L118 90 L106 92 Z M42 104 L52 96 L52 112 Z M58 102 L72 106 L58 110 Z M78 98 L86 108 L74 110 Z M92 104 L106 108 L92 112 Z M110 100 L120 92 L120 108 Z" fill="#f3e3c3"/>
+  </g>
+</svg>

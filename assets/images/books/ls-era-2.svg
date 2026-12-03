@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="160" height="160" viewBox="0 0 160 160">
+  <title>Artboard 2</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path id="scroll" d="M42 42 L138 42 L138 118 L42 118 Z M24 40 C24 32 28 28 36 28 C44 28 48 32 48 40 L48 120 C48 128 44 132 36 132 C28 132 24 128 24 120 Z M132 40 C132 32 136 28 144 28 C152 28 156 32 156 40 L156 120 C156 128 152 132 144 132 C136 132 132 128 132 120 Z M31 18 L41 18 L41 28 L31 28 Z M31 132 L41 132 L41 142 L31 142 Z M139 18 L149 18 L149 28 L139 28 Z M139 132 L149 132 L149 142 L139 142 Z" fill="#cf6f3b"/>
+    <path id="scroll-detail" d="M62 62 L118 62 M62 78 L118 78 M62 94 L106 94" fill="none" stroke="#f3e3c3" stroke-width="3" stroke-linecap="round" stroke-miterlimit="10"/>
+  </g>
+</svg>
