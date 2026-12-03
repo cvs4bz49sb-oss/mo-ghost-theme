@@ -1543,7 +1543,7 @@ function can(perm) {
   if (g.admin || g[perm]) return true;
   return legacy(g) && !LOCKED.includes(perm);
 }
-const VIEW_PERM = { home: "contacts", analytics: "analytics", calendar: "calendar", tasks: "projects", projects: "projects", agenda: "projects", journal: "journal", donors: "giving", "donor-pipeline": "giving", support: "support" };
+const VIEW_PERM = { home: "contacts", analytics: "analytics", calendar: "calendar", tasks: "projects", projects: "projects", agenda: "projects", journal: "journal", donors: "giving", "donor-pipeline": "giving", support: "support", "doc-board-reports": "finances" };
 const GROUP_PERM = { people: "contacts", finances: "finances", tools: "tools", review: "tools", editorial: "editorial", sponsors: "sponsors" };
 function viewAllowed(id) {
   if (id === "access") return S.owner;

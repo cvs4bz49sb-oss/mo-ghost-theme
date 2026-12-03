@@ -2,10 +2,12 @@
 // Make a dropdown selector to select which report you want. Make a New Report button that runs this analysis again and
 // generates a new monthly report. When you click New Report, it should ask you what month and year you want."
 //
-// Store (owner writes, read one document at a time, never loaded at start):
-//   config/board-reports              { reports: [{ id: "2026-11", label: "November 2026", key, html: <parts>, pdf: <parts>, at }] }
-//   config/board-<key>-html-<n>       { d: "<part of the report's HTML>" }    key = month plus build time, e.g. 2026-11-202612031410
-//   config/board-<key>-pdf-<n>        { d: "<part of the PDF, base64>" }
+// Finances access only (VIEW_PERM in moos.html). Store: the collection board, which only the owner reads and writes in the
+// artifact (its db rule) and only Finances holders read on the site (mo-admin SECTION_COLLS). Read one document at a time,
+// and only once the view opens:
+//   board/index                       { reports: [{ id: "2026-11", label: "November 2026", key, html: <parts>, pdf: <parts>, at }] }
+//   board/<key>-html-<n>              { d: "<part of the report's HTML>" }    key = month plus build time, e.g. 2026-11-202612031410
+//   board/<key>-pdf-<n>               { d: "<part of the PDF, base64>" }
 // website/tools/board-report/push.mjs makes these documents.
 // Each report is a standalone page (business/board-report-<date>.html). It is drawn in a frame with scripts off; this
 // module gives its charts their tooltips. Export PDF saves the PDF made with the report, or prints the frame when none.
@@ -14,7 +16,7 @@
 // runs the analysis (skills/board-report.md), pushes the report here and reports in syncq/board-status
 // { state: "running" | "done" | "failed", month, step, at, error }.
 const M = window.MOOS;
-const { S, h, put, icon, toast, listen, hooks } = M;
+const { S, h, put, icon, toast, listen } = M;
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const labelOf = id => { const [y, m] = id.split("-").map(Number); return `${MONTHS[m - 1]} ${y}`; };
@@ -28,16 +30,18 @@ M.ICONS["doc-download"] ||= '<path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><pat
 let index = null, request = null, status = null;
 const views = new Set();
 const repaint = () => views.forEach(v => v.paint());
-function attach() {
-  listen(M.db.doc("config/board-reports"), d => { index = d.data()?.reports || []; repaint(); });
+let attached = false;
+function attach() {  // on the view's first opening, so nobody without Finances reads the store
+  if (attached || !M.db) return;
+  attached = true;
+  listen(M.db.doc("board/index"), d => { index = d.data()?.reports || []; repaint(); });
   listen(M.db.doc("syncq/board-request"), d => { request = d.data() || null; repaint(); });
   listen(M.db.doc("syncq/board-status"), d => { status = d.data() || null; repaint(); });
 }
-if (M.db) attach(); else hooks.connect.push(attach);  // this part can load after MOOS has connected
 
 // Each push writes its parts under a fresh key (month plus build time), so a new report never overwrites the one being read
 async function parts(r, kind, n) {
-  const docs = await Promise.all(Array.from({ length: n }, (_, i) => M.db.doc(`config/board-${r.key || r.id}-${kind}-${i}`).get()));
+  const docs = await Promise.all(Array.from({ length: n }, (_, i) => M.db.doc(`board/${r.key}-${kind}-${i}`).get()));
   if (docs.some(d => !d.exists)) throw new Error("missing part");
   return docs.map(d => d.data().d).join("");
 }
@@ -164,6 +168,7 @@ function newReportDialog() {
 
 // ---------------------------------------------------------------- the view
 function view() {
+  attach();
   const sel = h("select", { class: "br-pick", "aria-label": "Report", onchange: () => { remember(sel.value); show(sel.value); } });
   const exp = h("button", { type: "button", class: "btn solid", disabled: true }, icon("doc-download"), "Export PDF");
   const add = h("button", { type: "button", class: "btn quiet", onclick: newReportDialog }, icon("board-new"), "New Report");
