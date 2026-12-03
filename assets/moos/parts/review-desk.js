@@ -64,9 +64,41 @@ const dayOf = d => { if (!/^\d{4}-\d{2}-\d{2}$/.test(d || "")) return ""; const 
 const when = ms => { const d = new Date(ms); return isNaN(d) ? "" : d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); };
 const fullWhen = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString("en-US", { weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: TZ }) + " Central"; };
 const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
+const andList = parts => { const p = parts.filter(Boolean); return p.length > 1 ? `${p.slice(0, -1).join(", ")} and ${p.at(-1)}` : p[0] || ""; };
 const errText = e => e?.message || "Something went wrong";
 const firstName = s => String(s || "").split(/[\s@]/)[0] || "Someone";
 const fold = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+// A transcript turn reads as paragraphs. Breaks the transcript or a correction already has (a blank line) are kept.
+// A long turn without them is split at sentence ends: a new paragraph once one runs past about 110 words, or past
+// about 55 when the next sentence turns the thought ("So", "But", "Now"), never inside a quotation and never leaving
+// a short tail.
+const flat = s => String(s || "").replace(/\s+/g, " ").trim();
+const ABBR = new RegExp("(?:^|\\s)(?:" + ["Mr", "Mrs", "Ms", "Dr", "St", "Jr", "Sr", "Fr", "Rev", "Prof", "vs", "cf", "etc", "e\\.g", "i\\.e", "U\\.S", "ch", "vv?", "no", "vol", "pp?"].join("|") + ")\\.$", "i");
+const TURNS_TO = new RegExp("^[\"“‘(]?(?:" + ["So", "But", "Now", "And so", "And then", "Well", "Okay", "OK", "Anyway", "I mean", "I think", "Actually", "Also", "Then", "Again", "Still", "Of course", "In fact", "At the same time", "On the other hand", "The other thing", "One thing", "Another", "First", "Second", "Third", "Finally", "Part of", "What", "Which is why", "That's why", "Here's", "Think about", "Take"].join("|") + ")\\b");
+const LEAD_IN = 5; // seconds of run-up before a Listen to cut, so the join is heard in context
+const wordsIn = s => s ? s.split(" ").length : 0;
+const count = (s, c) => s.split(c).length - 1;
+const inQuote = s => count(s, '"') % 2 === 1 || count(s, "“") > count(s, "”");
+function sentences(text) {
+  const parts = text.split(/(?<=[.!?…]["”’)\]]*)\s+(?=["“‘(\[]?[A-Z0-9])/), out = [];
+  for (const x of parts) out.length && ABBR.test(out[out.length - 1]) ? out[out.length - 1] += ` ${x}` : out.push(x);
+  return out;
+}
+function paras(text) {
+  const given = String(text || "").split(/\n\s*\n/).map(flat).filter(Boolean);
+  if (given.length !== 1) return given;
+  const all = given[0];
+  if (wordsIn(all) < 90) return [all];
+  const sents = sentences(all), out = [];
+  let cur = [], n = 0, left = wordsIn(all);
+  for (const x of sents) {
+    const w = wordsIn(x);
+    if (cur.length && left >= 30 && !inQuote(cur.join(" ")) && (n >= 110 || (n >= 55 && TURNS_TO.test(x)))) { out.push(cur.join(" ")); cur = []; n = 0; }
+    cur.push(x); n += w; left -= w;
+  }
+  if (cur.length) out.push(cur.join(" "));
+  return out;
+}
 const isHttps = u => /^https:\/\/[^\s"'<>`]+$/i.test(String(u || ""));
 const store = { get(k) { try { return localStorage.getItem("rd:" + k); } catch { return null; } }, set(k, v) { try { localStorage.setItem("rd:" + k, v); } catch { /* private window */ } } };
 
@@ -208,10 +240,13 @@ function audioFor(item) {
 const turnsOf = rec => (rec.item.data?.transcript || []).map((t, i) => ({ ...t, i, orig: t.text, text: rec.item.edits?.transcript?.[i] ?? t.text, fixed: rec.item.edits?.transcript?.[i] != null }));
 const titleOf = item => item.edits?.chosen_title || item.title;
 const openMarks = rec => rec.marks.filter(m => !m.resolved).sort((a, b) => a.t - b.t);
+// Each issue the edit reported can be dismissed or added to the prompt with a comment (edits.issues, keyed by its number)
+const issuesOf = rec => (rec.item.data?.issues || []).map((text, i) => ({ text, i, ...(rec.item.edits?.issues?.[i] || {}) }));
+const promptIssues = rec => issuesOf(rec).filter(x => x.state === "prompt");
 
 // ---------------------------------------------------------------- the prompt
 function buildPrompt(rec) {
-  const { item } = rec, d = item.data || {}, f = d.files || {}, marks = openMarks(rec), fixes = turnsOf(rec).filter(t => t.fixed);
+  const { item } = rec, d = item.data || {}, f = d.files || {}, marks = openMarks(rec), fixes = turnsOf(rec).filter(t => t.fixed), issues = promptIssues(rec);
   const out = [
     "Revise the edit of this podcast episode. Change only what the notes below ask for and leave the rest of the edit as it is.",
     "",
@@ -233,12 +268,17 @@ function buildPrompt(rec) {
     });
     out.push("");
   }
-  if (fixes.length) {
-    out.push("Transcript corrections. These change the transcript files, not the audio:");
-    for (const t of fixes) out.push(`- ${clock(t.t)}, ${t.speaker}: "${t.orig}" should read "${t.text}"`);
+  if (issues.length) {
+    out.push("Issues the edit reported that need fixing:");
+    for (const x of issues) out.push(`- ${x.text}`, ...(x.note ? [`  Comment (from review): ${x.note}`] : []));
     out.push("");
   }
-  if (!marks.length && !fixes.length) out.push("(No open notes yet. Add marks while you listen and they appear here.)", "");
+  if (fixes.length) {
+    out.push("Transcript corrections. These change the transcript files, not the audio:");
+    for (const t of fixes) out.push(`- ${clock(t.t)}, ${t.speaker}: "${flat(t.orig)}" should read "${flat(t.text)}"`);
+    out.push("");
+  }
+  if (!marks.length && !fixes.length && !issues.length) out.push("(No open notes yet. Add marks while you listen and they appear here.)", "");
   out.push("When the changes are made, check them as in skills/podcast-auto-edit.md section 5. Then update the edit notes and the transcript (Markdown and PDF).",
     `Send the new version to the Review Desk with website/tools/review-desk/submit.mjs and the same source_id (${item.source_id}). It arrives as revision ${item.revision + 1}.`);
   return out.join("\n");
@@ -250,7 +290,7 @@ function view() {
   let alive = true, P = null, timer = 0;
   const go = screen => {
     P?.stop(); P = null; MEM.screen = screen; curTurn = -1;
-    Object.assign(E, { tab: "transcript", q: "", hit: 0, follow: true, draft: null, fixing: null, confirm: null, busy: false, pushing: false, pushErr: "", form: null, move: null, editMark: null, delMark: null, prompt: false, sn: null });
+    Object.assign(E, { tab: "transcript", q: "", hit: 0, follow: true, draft: null, fixing: null, confirm: null, busy: false, pushing: false, pushErr: "", form: null, move: null, editMark: null, delMark: null, prompt: false, sn: null, issueDraft: null });
     paint(); scrollTo(0, 0);
   };
   // after an await: is this episode still the one on screen?
@@ -299,7 +339,7 @@ function view() {
   }
 
   // -------------------------------------------------------------- one episode
-  const E = { tab: "transcript", q: "", hit: 0, follow: true, showResolved: false, draft: null, fixing: null, confirm: null, busy: false, pushing: false, pushErr: "", form: null, move: null, editMark: null, delMark: null, prompt: false, sn: null, boxes: {} };
+  const E = { tab: "transcript", q: "", hit: 0, follow: true, showResolved: false, draft: null, fixing: null, confirm: null, busy: false, pushing: false, pushErr: "", form: null, move: null, editMark: null, delMark: null, prompt: false, sn: null, issueDraft: null, boxes: {} };
   let rec = null, turns = [], curTurn = -1;
 
   function paintEpisode() {
@@ -332,9 +372,44 @@ function view() {
       newer ? h("p", { class: "rd-warn" }, icon("rd-alert"), "A newer edit of this episode came in. ", h("button", { type: "button", class: "plain rd-link", onclick: () => go({ kind: "episode", id: newer.id }) }, `Open revision ${newer.revision}`)) : null);
   }
   function paintIssues() {
-    const issues = rec.item.data?.issues || [];
-    put(E.boxes.issues, issues.length ? h("div", { class: "card rd-issues rise" }, h("h2", {}, icon("rd-alert"), plural(issues.length, "issue from the edit", "issues from the edit")),
-      h("ul", {}, issues.map(x => h("li", {}, mdNodes(x, { seek: P.seek, max: P.max() }).flatMap(n => n.tagName === "P" ? [...n.childNodes] : [n]))))) : null);
+    const box = E.boxes.issues; if (!box) return;
+    const all = issuesOf(rec);
+    if (!all.length) return put(box);
+    const dismissed = all.filter(x => x.state === "dismissed").length, queued = all.filter(x => x.state === "prompt").length, left = all.length - dismissed - queued;
+    const tally = [queued && `${fmt(queued)} in the prompt`, dismissed && `${fmt(dismissed)} dismissed`].filter(Boolean).join(" · ");
+    put(box, h("div", { class: `card rd-issues rise${left ? "" : " settled"}` },
+      h("h2", {}, icon("rd-alert"), plural(all.length, "issue from the edit", "issues from the edit"), tally ? h("span", { class: "rd-n" }, tally) : null),
+      h("ul", {}, all.map(issueRow))));
+  }
+  function issueRow(x) {
+    const body = h("div", { class: "rd-itext" }, mdNodes(x.text, { seek: P.seek, max: P.max() }).flatMap(n => n.tagName === "P" ? [...n.childNodes] : [n]));
+    const link = (label, fn, cls = "") => h("button", { type: "button", class: `plain rd-link${cls}`, disabled: E.busy, onclick: fn }, label);
+    const d = E.issueDraft;
+    if (d?.i === x.i) {
+      const ta = h("textarea", { rows: 2, maxlength: 2000, value: d.note, placeholder: "What should the fix do? (optional)", "aria-label": "Comment for the prompt", oninput: e => { d.note = e.target.value; } });
+      const save = () => setIssue(x.i, { state: "prompt", ...(d.note.trim() ? { note: d.note.trim() } : {}) }, x.state === "prompt" ? "Comment saved" : "Added to the prompt");
+      const cancel = () => { E.issueDraft = null; paintIssues(); };
+      ta.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); save(); } else if (e.key === "Escape") { e.preventDefault(); cancel(); } });
+      setTimeout(() => ta.focus());
+      return h("li", { class: "rd-issue" }, body, h("div", { class: "rd-idraft" }, ta,
+        h("div", { class: "rd-acts" }, h("button", { type: "button", class: "btn solid", disabled: E.busy, onclick: save }, x.state === "prompt" ? "Save comment" : "Add to prompt"), h("button", { type: "button", class: "btn quiet", onclick: cancel }, "Cancel"), h("span", { class: "lbl" }, "Enter saves · Esc cancels"))));
+    }
+    const draft = () => { E.issueDraft = { i: x.i, note: x.note || "" }; paintIssues(); };
+    if (x.state === "dismissed") return h("li", { class: "rd-issue done" }, body, h("div", { class: "rd-iacts" }, h("span", { class: "rd-itag" }, "Dismissed"), link("Restore", () => setIssue(x.i, null, "Restored"))));
+    if (x.state === "prompt") return h("li", { class: "rd-issue queued" }, body,
+      x.note ? h("p", { class: "rd-inote" }, x.note) : null,
+      h("div", { class: "rd-iacts" }, h("span", { class: "rd-itag" }, icon("rd-copy"), "In the prompt"), link(x.note ? "Edit comment" : "Add a comment", draft), link("Take out", () => setIssue(x.i, null, "Taken out of the prompt"))));
+    return h("li", { class: "rd-issue" }, body, h("div", { class: "rd-iacts" }, link("Add to prompt", draft), link("Dismiss", () => setIssue(x.i, { state: "dismissed" }, "Dismissed"))));
+  }
+  async function setIssue(i, value, done) {
+    if (E.issueDraft?.i !== i && E.issueDraft?.note.trim()) return toast("Save or cancel the open comment first");
+    E.busy = true; paintIssues();
+    const id = rec.item.id, ok = await saveItem({ issues: { [i]: value } }, done);
+    E.busy = false;
+    if (!still(id)) return;
+    if (ok) E.issueDraft = null;
+    paintIssues();
+    if (E.tab === "publish") paintTabs();
   }
 
   // -------------------------------------------------------------- the player
@@ -494,13 +569,13 @@ function view() {
   // -------------------------------------------------------------- prompt
   function paintPrompt() {
     const box = E.boxes.prompt; if (!box) return;
-    const text = buildPrompt(rec), open = openMarks(rec).length, fixes = turnsOf(rec).filter(t => t.fixed).length;
+    const text = buildPrompt(rec), open = openMarks(rec).length, fixes = turnsOf(rec).filter(t => t.fixed).length, queued = promptIssues(rec).length;
     const copy = async () => {
       await M.copy(text);
       if (rec.item.status === "new") { E.prompt = true; paintPrompt(); }
     };
-    put(box, h("div", { class: "card-head" }, h("h2", {}, "Prompt for Claude"), h("button", { type: "button", class: "btn solid", disabled: !open && !fixes, onclick: copy }, icon("rd-copy"), "Copy")),
-      h("p", { class: "lbl" }, open || fixes ? [open ? plural(open, "open mark", "open marks") : "", fixes ? plural(fixes, "transcript correction", "transcript corrections") : ""].filter(Boolean).join(" and ") + " compiled into one prompt to paste into Claude." : "Marks and transcript corrections compile into a prompt here."),
+    put(box, h("div", { class: "card-head" }, h("h2", {}, "Prompt for Claude"), h("button", { type: "button", class: "btn solid", disabled: !open && !fixes && !queued, onclick: copy }, icon("rd-copy"), "Copy")),
+      h("p", { class: "lbl" }, open || fixes || queued ? andList([open && plural(open, "open mark", "open marks"), queued && plural(queued, "issue", "issues"), fixes && plural(fixes, "transcript correction", "transcript corrections")]) + " compiled into one prompt to paste into Claude." : "Marks, issues and transcript corrections compile into a prompt here."),
       E.prompt ? h("p", { class: "rd-after" }, "Copied. Set this episode to Changes requested? ", h("button", { type: "button", class: "plain rd-link", onclick: () => { E.prompt = false; saveItem({ status: "changes" }, "Set to Changes requested"); } }, "Yes"), " ", h("button", { type: "button", class: "plain rd-link", onclick: () => { E.prompt = false; paintPrompt(); } }, "Not now")) : null,
       h("pre", { class: "rd-ptext" }, text));
   }
@@ -563,7 +638,7 @@ function view() {
   function transcript() {
     if (!turns.length) return h("div", { class: "card empty" }, h("h2", {}, "No transcript came with this edit"), h("p", { class: "lbl" }, "The nightly edit sends one with every episode. Ask for it in the prompt if it's missing."));
     const q = fold(E.q.trim());
-    const hits = q ? turns.filter(t => fold(t.text).includes(q) || fold(t.speaker).includes(q)).map(t => t.i) : [];
+    const hits = q ? turns.filter(t => fold(flat(t.text)).includes(q) || fold(t.speaker).includes(q)).map(t => t.i) : [];
     if (E.hit >= hits.length) E.hit = 0;
     const jump = n => { if (!hits.length) return; E.hit = (E.hit + n + hits.length) % hits.length; E.follow = false; if (!P.audio.paused) P.followBtn.hidden = false; const node = E.boxes.turns.querySelector(`[data-i="${hits[E.hit]}"]`); autoScroll = Date.now(); node?.scrollIntoView({ block: "center" }); countEl.textContent = `${E.hit + 1} of ${hits.length}`; };
     const search = h("input", { type: "search", placeholder: "Search the transcript", "aria-label": "Search the transcript", value: E.q });
@@ -581,26 +656,31 @@ function view() {
   }
   function turnEl(t, q, flagged) {
     if (E.fixing === t.i) {
-      const ta = h("textarea", { rows: Math.min(14, Math.max(3, Math.ceil(t.text.length / 90))), value: t.text, "aria-label": `Correct ${t.speaker} at ${clock(t.t)}` });
-      const save = async () => { const v = ta.value.replace(/\s+/g, " ").trim(); E.fixing = null; if (v === t.text) return paintTabs(); await saveItem({ transcript: { [t.i]: v === t.orig ? null : v } }, "Correction saved"); paintTabs(); };
+      const shown = paras(t.text).join("\n\n");
+      const ta = h("textarea", { rows: Math.min(18, Math.max(4, Math.ceil(t.text.length / 80) + paras(t.text).length)), value: shown, "aria-label": `Correct ${t.speaker} at ${clock(t.t)}` });
+      const save = async () => {
+        const v = paras(ta.value.trim()).join("\n\n"); E.fixing = null;
+        if (v === shown) return paintTabs();
+        await saveItem({ transcript: { [t.i]: v === paras(t.orig).join("\n\n") ? null : v } }, "Correction saved"); paintTabs();
+      };
       ta.addEventListener("keydown", e => { if (e.key === "Escape") { E.fixing = null; paintTabs(); } else if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); save(); } });
       setTimeout(() => ta.focus());
       return h("div", { class: "rd-turn fixing", "data-i": t.i },
         h("div", { class: "rd-tmeta" }, h("button", { type: "button", class: "rd-ts", onclick: () => P.seek(t.t, true) }, clock(t.t)), h("span", { class: "rd-spk", style: `--c: ${speakerColor(t.speaker)}` }, t.speaker)),
-        h("div", { class: "rd-tbody" }, ta, t.fixed ? h("p", { class: "lbl rd-orig" }, `Original: ${t.orig}`) : null,
+        h("div", { class: "rd-tbody" }, ta, t.fixed ? h("p", { class: "lbl rd-orig" }, `Original: ${flat(t.orig)}`) : null,
           h("div", { class: "rd-acts" }, h("button", { type: "button", class: "btn solid", onclick: save }, "Save correction"), h("button", { type: "button", class: "btn quiet", onclick: () => { E.fixing = null; paintTabs(); } }, "Cancel"),
-            t.fixed ? h("button", { type: "button", class: "plain rd-link", onclick: async () => { E.fixing = null; await saveItem({ transcript: { [t.i]: null } }, "Back to the original"); paintTabs(); } }, "Back to the original") : null, h("span", { class: "lbl" }, "Cmd+Enter saves"))));
+            t.fixed ? h("button", { type: "button", class: "plain rd-link", onclick: async () => { E.fixing = null; await saveItem({ transcript: { [t.i]: null } }, "Back to the original"); paintTabs(); } }, "Back to the original") : null, h("span", { class: "lbl" }, "A blank line starts a paragraph · Cmd+Enter saves"))));
     }
     let quote = "";
-    const textEl = h("p", { class: "rd-ttext" }, hl(t.text, q));
-    const grab = () => { const s = getSelection(); quote = s && !s.isCollapsed && textEl.contains(s.anchorNode) && textEl.contains(s.focusNode) ? s.toString().trim().slice(0, 1000) : ""; };
+    const textEl = h("div", { class: "rd-ttext" }, paras(t.text).map(x => h("p", {}, hl(x, q))));
+    const grab = () => { const s = getSelection(); quote = s && !s.isCollapsed && textEl.contains(s.anchorNode) && textEl.contains(s.focusNode) ? flat(s.toString()).slice(0, 1000) : ""; };
     return h("div", { class: `rd-turn${t.fixed ? " fixed" : ""}${flagged ? " flagged" : ""}${t.i === curTurn ? " now" : ""}`, "data-i": t.i },
       h("div", { class: "rd-tmeta" }, h("button", { type: "button", class: "rd-ts", title: `Play from ${clock(t.t)}`, onclick: () => P.seek(t.t, true) }, clock(t.t)), h("span", { class: "rd-spk", style: `--c: ${speakerColor(t.speaker)}` }, t.speaker)),
       h("div", { class: "rd-tbody" }, textEl,
         h("div", { class: "rd-tacts" },
           t.fixed ? h("span", { class: "rd-tag" }, "Corrected") : null, flagged ? h("span", { class: "rd-tag alert" }, "Flagged") : null,
           h("button", { type: "button", class: "plain rd-link", onclick: () => { E.fixing = t.i; paintTabs(); } }, icon("rd-edit"), "Correct"),
-          h("button", { type: "button", class: "plain rd-link", onpointerdown: grab, onclick: () => { if (!quote) grab(); newMark(t.t, { kind: "transcript", turn: t.i, quote: quote || t.text.slice(0, 200) + (t.text.length > 200 ? "…" : "") }); } }, icon("rd-flag"), "Flag"))));
+          h("button", { type: "button", class: "plain rd-link", onpointerdown: grab, onclick: () => { if (!quote) grab(); newMark(t.t, { kind: "transcript", turn: t.i, quote: quote || flat(t.text).slice(0, 200) + (flat(t.text).length > 200 ? "…" : "") }); } }, icon("rd-flag"), "Flag"))));
   }
 
   // ---- edit notes
@@ -609,7 +689,7 @@ function view() {
     const listen = (d.listen_to || []).map(l => ({ t: typeof l.t === "number" ? l.t : parseClock(l.t), note: l.note })).filter(l => l.t != null).sort((a, b) => a.t - b.t);
     const files = Object.entries({ "Final MP3": d.files?.mp3, "Edit notes": d.files?.edit_notes, "Transcript (Markdown)": d.files?.transcript_md, "Transcript (PDF)": d.files?.transcript_pdf }).filter(([, v]) => v);
     return h("div", { class: "rd-notes" },
-      listen.length ? h("div", { class: "card rise" }, h("h2", {}, "Listen to"), h("ul", { class: "rd-listen" }, listen.map(l => h("li", {}, h("button", { type: "button", class: "rd-ts", onclick: () => seek(l.t, true) }, clock(l.t)), h("span", {}, l.note || ""))))) : null,
+      listen.length ? h("div", { class: "card rise" }, h("div", { class: "card-head" }, h("h2", {}, "Listen to"), h("span", { class: "lbl" }, `Each plays from ${LEAD_IN} seconds before the cut`)), h("ul", { class: "rd-listen" }, listen.map(l => h("li", {}, h("button", { type: "button", class: "rd-ts", title: `Play from ${clock(Math.max(0, l.t - LEAD_IN))}, ${LEAD_IN} seconds before the cut`, onclick: () => seek(Math.max(0, l.t - LEAD_IN), true) }, clock(l.t)), h("span", {}, l.note || ""))))) : null,
       d.ads?.length ? h("div", { class: "card rise" }, h("h2", {}, "Ads placed"), h("ul", { class: "rd-ads" }, d.ads.map(a => h("li", {}, h("strong", {}, a.slot || "Ad"), `: ${a.sponsor || "sponsor not given"}`, a.file ? h("span", { class: "lbl" }, ` · ${a.file}`) : null,
         a.month_ok === false ? h("span", { class: "rd-tag alert" }, "Wrong month") : a.month_ok ? h("span", { class: "rd-tag" }, "This month's read") : null)))) : null,
       d.summary_md ? h("div", { class: "card rd-md rise" }, h("h2", {}, "Summary"), mdNodes(d.summary_md, { seek, max })) : null,
@@ -665,7 +745,7 @@ function view() {
     const f = E.form ||= { title: titleOf(item), titleTouched: false, season: info.next?.season ?? "", episode: info.next?.episode ?? "", date: centralToday(1), time: info.typical_time || "", explicit: false };
     if (!f.titleTouched) f.title = titleOf(item);
     const notesMd = item.edits?.show_notes_md ?? item.data?.show_notes_md ?? "";
-    const open = openMarks(rec).length, issues = item.data?.issues?.length || 0;
+    const open = openMarks(rec).length, issues = issuesOf(rec).filter(x => !x.state).length;
     const input = (k, attrs) => h("input", { ...attrs, value: f[k], oninput: e => { f[k] = e.target.value; if (k === "title") f.titleTouched = true; E.confirm = null; E.pushErr = ""; paintConfirm(); } });
     const unsaved = E.sn != null;
     const conf = h("div");
@@ -717,7 +797,7 @@ function view() {
       h("div", { class: "card rise" },
         h("div", { class: "card-head" }, h("h2", {}, "Publish to Buzzsprout"), h("span", { class: "lbl" }, showName(item.show))),
         info.err ? h("p", { class: "rd-warn" }, icon("rd-alert"), `Couldn't read ${showName(item.show)} from Buzzsprout: ${info.err}. Season and episode numbers aren't filled in.`) : null,
-        issues ? h("p", { class: "rd-warn" }, icon("rd-alert"), `The edit reported ${plural(issues, "issue", "issues")}. Check ${issues === 1 ? "it" : "them"} before this goes out.`) : null,
+        issues ? h("p", { class: "rd-warn" }, icon("rd-alert"), `${plural(issues, "issue from the edit hasn't", "issues from the edit haven't")} been dismissed or added to the prompt. Check ${issues === 1 ? "it" : "them"} before this goes out.`) : null,
         h("div", { class: "rd-form" },
           h("label", { class: "wide" }, h("span", { class: "lbl" }, "Title"), input("title", { type: "text", maxlength: 200 }), h("span", { class: "lbl" }, f.title === titleOf(item) ? "The chosen title (change it in Titles)" : "Changed here only")),
           h("label", {}, h("span", { class: "lbl" }, "Season"), input("season", { type: "number", min: 0, step: 1, inputmode: "numeric" })),
@@ -823,7 +903,15 @@ document.head.append(h("style", { id: "rd-style" }, `
 .rd-ts { align-self: start; justify-self: start; padding: 1px 6px; border: 1px solid var(--rule-strong); border-radius: 3px; background: var(--field); color: var(--accent); font-size: 14px; font-variant-numeric: tabular-nums; cursor: pointer; white-space: nowrap } .rd-ts:hover { border-color: var(--accent) }
 .rd-issues { border-color: color-mix(in srgb, var(--alert) 45%, var(--rule)); background: color-mix(in srgb, var(--alert) 5%, var(--card)) }
 .rd-issues h2 { display: flex; align-items: center; gap: 10px; color: var(--alert); margin-bottom: 14px } .rd-issues h2 svg { width: 20px; height: 20px }
-.rd-issues ul { margin: 0; padding-left: 22px; display: grid; gap: 8px }
+.rd-issues ul { margin: 0; padding-left: 22px; display: grid; gap: 12px }
+.rd-issues h2 .rd-n { margin-left: auto; color: var(--muted); font-size: 14px; font-weight: 400 }
+.rd-issues.settled { border-color: var(--rule); background: var(--card) } .rd-issues.settled h2 { color: var(--ink) }
+.rd-issue { display: grid; gap: 4px } .rd-issue.done .rd-itext { opacity: .55; text-decoration: line-through }
+.rd-iacts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px } .rd-iacts .rd-link { font-size: 14px }
+.rd-itag { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 14px } .rd-itag svg { width: 13px; height: 13px }
+.rd-issue.queued .rd-itag { color: var(--accent) }
+.rd-inote { margin: 0; padding-left: 10px; border-left: 2px solid var(--accent); font-size: 15px }
+.rd-idraft { display: grid; gap: 8px; margin-top: 4px } .rd-idraft textarea { width: 100% }
 
 .rd-player { position: sticky; top: 0; z-index: 20; display: grid; gap: 8px; padding: 16px 20px; border: 1px solid var(--rule-strong); border-radius: 10px; background: var(--card); box-shadow: 0 8px 24px rgba(45,41,39,.08) }
 .rd-ctl { display: flex; align-items: center; gap: 12px }
@@ -876,19 +964,22 @@ document.head.append(h("style", { id: "rd-style" }, `
 .rd-hitnav { display: inline-flex; gap: 8px } .rd-hitnav .btn { padding: 7px 12px; font-size: 14px }
 .rd-thint { font-size: 14px; margin: 0 0 12px }
 .rd-turns { display: grid }
-.rd-turn { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 14px 12px; margin: 0 -12px; border-radius: 8px; scroll-margin-top: 160px; transition: background-color .25s }
+.rd-turn { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 18px 14px; margin: 0 -14px; border-radius: 8px; scroll-margin-top: 160px; transition: background-color .25s }
+.rd-turn + .rd-turn { border-top: 1px solid var(--rule) } .rd-turn.now, .rd-turn.now + .rd-turn { border-top-color: transparent }
 .rd-turn.now { background: var(--tint) }
 .rd-turn.flagged { box-shadow: inset 3px 0 0 var(--alert) }
-.rd-tmeta { display: grid; align-content: start; justify-items: start; gap: 6px }
-.rd-spk { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 600; overflow-wrap: anywhere } .rd-spk::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c) }
-.rd-tbody { display: grid; gap: 6px; min-width: 0 }
-.rd-ttext { margin: 0; overflow-wrap: anywhere }
+.rd-tmeta { display: flex; align-items: center; gap: 10px }
+.rd-spk { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere } .rd-spk::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c) }
+.rd-tbody { display: grid; gap: 8px; min-width: 0 }
+.rd-ttext { max-width: 68ch; font-size: 17.5px; line-height: 1.7; overflow-wrap: anywhere; hyphens: manual; text-wrap: pretty }
+.rd-ttext p { margin: 0 } .rd-ttext p + p { margin-top: .85em }
+.rd-ttext mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: inherit; border-radius: 2px }
 .rd-tacts { display: flex; align-items: center; gap: 14px; opacity: 0; transition: opacity .15s } .rd-tacts .rd-link { font-size: 14px }
 .rd-turn:hover .rd-tacts, .rd-turn:focus-within .rd-tacts, .rd-turn.fixed .rd-tacts, .rd-turn.flagged .rd-tacts { opacity: 1 }
 @media (hover: none) { .rd-tacts { opacity: 1 } }
 .rd-tag { font-size: 13px; color: var(--cat-8) } .rd-tag.alert { color: var(--alert) }
 .rd-orig { margin: 0; font-size: 14px }
-.rd-turn.fixing textarea { min-height: 90px }
+.rd-turn.fixing textarea { min-height: 120px; font-size: 16.5px; line-height: 1.65 }
 
 .rd-md { overflow-wrap: anywhere } .rd-md p, .rd-md ul, .rd-md ol, .rd-md blockquote, .rd-md pre { margin: 0 0 12px } .rd-md > :last-child { margin-bottom: 0 }
 .rd-md h3 { font-size: 17px; margin: 20px 0 8px } .rd-md h4 { font-size: 15px; margin: 16px 0 6px; color: var(--muted) }
@@ -899,7 +990,7 @@ document.head.append(h("style", { id: "rd-style" }, `
 .rd-md hr { border: 0; border-top: 1px solid var(--rule); margin: 18px 0 }
 .rd-tablewrap { margin: 0 0 12px } .rd-md table { width: 100%; border-collapse: collapse; font-size: 14px } .rd-md th, .rd-md td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); vertical-align: top } .rd-md th { color: var(--muted); font-weight: 600 }
 .rd-listen, .rd-ads, .rd-files { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px }
-.rd-listen li { display: flex; gap: 12px; align-items: baseline }
+.rd-listen li { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 12px; align-items: baseline }
 .rd-ads li { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline }
 .rd-files li { display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; gap: 12px; align-items: baseline } .rd-files code { font-size: 13px; overflow-wrap: anywhere }
 
@@ -927,7 +1018,8 @@ document.head.append(h("style", { id: "rd-style" }, `
   .rd-row { grid-template-columns: minmax(0, 1fr) } .rd-rside { justify-content: flex-start }
   .rd-player { padding: 12px 14px; gap: 4px } .rd-ctl { flex-wrap: wrap; gap: 8px } .rd-track { order: 5; flex-basis: 100% } .rd-markbtn { margin-left: auto; padding: 10px 14px } .rd-keys { display: none }
   .rd-pbtn { width: 40px; height: 40px } .rd-pbtn.big { width: 48px; height: 48px } .rd-speed { padding: 8px 24px 8px 8px } .rd-pfoot { min-height: 0 }
-  .rd-turn { grid-template-columns: minmax(0, 1fr); gap: 6px } .rd-tmeta { display: flex; align-items: center; gap: 10px }
+  .rd-turn { padding: 16px 12px; margin: 0 -12px }
+  .rd-ttext { font-size: 17px; line-height: 1.65 }
   .rd-sngrid, .rd-form { grid-template-columns: minmax(0, 1fr) 1fr } .rd-sngrid { grid-template-columns: minmax(0, 1fr) }
   .rd-files li { grid-template-columns: minmax(0, 1fr) }
   .rd .card { padding: 20px }
