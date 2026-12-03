@@ -2,7 +2,7 @@
  "v": 1,
  "slug": "brand-guide",
  "title": "Brand Guide",
- "sub": "November 2026 edition",
+ "sub": "December 2026 edition",
  "blocks": [
   {
    "t": "chapter",
@@ -596,7 +596,7 @@
   },
   {
    "t": "p",
-   "text": "Most of what we make shares the magazine's look. The Daily Liturgy has its own (chapter XVIII)."
+   "text": "Most of what we make shares the magazine's look. The Daily Liturgy has its own (chapter XIV)."
   },
   {
    "t": "figures",
@@ -1522,7 +1522,7 @@
        "body": [
         {
          "t": "p",
-         "text": "The Daily Liturgy’s own look (chapter XVIII). Copper script on gray inside an inset double rule. The Mere Orthodoxy badge sits in the top left corner and Coram Deo’s mark at the foot. Never terracotta or tan."
+         "text": "The Daily Liturgy’s own look (chapter XIV). Copper script on gray inside an inset double rule. The Mere Orthodoxy badge sits in the top left corner and Coram Deo’s mark at the foot. Never terracotta or tan."
         }
        ]
       },
@@ -1809,7 +1809,7 @@
        "body": [
         {
          "t": "p",
-         "text": "The Daily Liturgy’s own look (chapter XVIII). Section labels in copper, Georgia for the text and hairline rules. Never terracotta or tan."
+         "text": "The Daily Liturgy’s own look (chapter XIV). Section labels in copper, Georgia for the text and hairline rules. Never terracotta or tan."
         }
        ]
       },
@@ -2577,271 +2577,6 @@
    "text": "The likeliest new Members are free Subscribers who open the Digest most weeks. Many of them have never been asked to join."
   },
   {
-   "t": "chapter",
-   "n": "X",
-   "text": "Messaging",
-   "id": "message"
-  },
-  {
-   "t": "h3",
-   "text": "In one line"
-  },
-  {
-   "t": "p",
-   "lede": true,
-   "text": "Mere Orthodoxy is a reader-supported publication for Christians who want to think well about faith and public life. We draw on the whole Christian tradition to make sense of the present."
-  },
-  {
-   "t": "h3",
-   "text": "The BrandScript"
-  },
-  {
-   "t": "p",
-   "text": "The first guide set out our story in the StoryBrand framework. The reader is the hero and Mere O is the guide. This version comes from our surveys: 344 Subscribers and 186 Members in 2026 and 636 readers in 2025. We read and coded every written answer by hand. That was 862 answers about readers' biggest challenge and 520 comments."
-  },
-  {
-   "t": "rows",
-   "items": [
-    {
-     "label": "The reader",
-     "body": [
-      {
-       "t": "p",
-       "text": "A Protestant who takes theology and the culture equally seriously. Most are lay people. Many lead something."
-      },
-      {
-       "t": "p",
-       "note": true,
-       "text": "Subscribers rank Theology (77%), Culture (76%) and Church (74%) almost level. 40% of Members are pastors, elders or deacons."
-      }
-     ]
-    },
-    {
-     "label": "What they want",
-     "body": [
-      {
-       "t": "p",
-       "text": "A steady Christian way to see this moment. They want enough depth to live and lead by it."
-      },
-      {
-       "t": "p",
-       "note": true,
-       "text": "More in-depth theology (52–56%) and more cultural commentary (51–55%) top all three surveys."
-      },
-      {
-       "t": "quote",
-       "text": "“…see the world through a stable, Christian lens in an accelerating culture…”",
-       "by": "Member, 2026"
-      }
-     ]
-    },
-    {
-     "label": "The problem outside",
-     "body": [
-      {
-       "t": "p",
-       "text": "The culture is changing fast and politics has split the church. The noise never lets up."
-      },
-      {
-       "t": "p",
-       "note": true,
-       "text": "Of 862 answers about their biggest challenge, 20% named politics or division in the church. 16% named living faithfully in a post-Christian culture. 23% named too little time or too much distraction."
-      },
-      {
-       "t": "quote",
-       "text": "“Being caught between MAGA and Never Trumpers”",
-       "by": "Subscriber, 2026"
-      },
-      {
-       "t": "quote",
-       "text": "“Sorting through all the noise to find the truth.”",
-       "by": "Reader, 2025"
-      }
-     ]
-    },
-    {
-     "label": "The problem inside",
-     "body": [
-      {
-       "t": "p",
-       "text": "They feel overwhelmed and alone."
-      },
-      {
-       "t": "p",
-       "note": true,
-       "text": "Overwhelm is the feeling readers name most. Loneliness comes next (\"politically homeless\"), then discouragement and weariness."
-      },
-      {
-       "t": "quote",
-       "text": "“Too much to read, but too little time to do it between work, church, and family responsibilities.”",
-       "by": "Member, 2026"
-      },
-      {
-       "t": "quote",
-       "text": "“…it now feels isolating…”",
-       "by": "Reader, 2025"
-      }
-     ]
-    },
-    {
-     "label": "What they believe",
-     "body": [
-      {
-       "t": "p",
-       "text": "The church should look like Jesus and not like a party. Ordinary Christians can handle real depth."
-      },
-      {
-       "t": "p",
-       "note": true,
-       "text": "Readers say this in their own words across all three surveys."
-      },
-      {
-       "t": "quote",
-       "text": "“The slow work of convincing pastors the congregation is hungry for more theological depth and can handle it.”",
-       "by": "Subscriber, 2026"
-      }
-     ]
-    },
-    {
-     "label": "Why we understand",
-     "body": [
-      {
-       "t": "p",
-       "text": "We don't belong to either camp either. Readers say we're a calm place in a loud fight."
-      },
-      {
-       "t": "p",
-       "note": true,
-       "text": "22 readers praised our independence without being asked. They say we don't map onto either side."
-      },
-      {
-       "t": "quote",
-       "text": "“In an economy of hot takes and all-or-nothing views, Mere Orthodoxy is helpful.”",
-       "by": "Reader, 2025"
-      }
-     ]
-    },
-    {
-     "label": "Why they trust us",
-     "body": [
-      {
-       "t": "p",
-       "text": "We're thoughtful and charitable. We've done it for twenty years."
-      },
-      {
-       "t": "p",
-       "note": true,
-       "text": "\"Thoughtful\" is the word readers use most. 65% of Members joined for our theological and cultural perspectives. Mere Fidelity and Jake Meador are named most often."
-      },
-      {
-       "t": "quote",
-       "text": "“…wise and winsome; thoughtful, thought-provoking, and irenic.”",
-       "by": "Reader, 2025"
-      },
-      {
-       "t": "quote",
-       "text": "“I've never felt Mere Orthodoxy to be a waste of my time.”",
-       "by": "Reader, 2025"
-      }
-     ]
-    },
-    {
-     "label": "The plan",
-     "body": [
-      {
-       "t": "p",
-       "text": "Subscribe to the Weekly Digest. Read what we flag as worth your time. Become a Member when you're ready."
-      },
-      {
-       "t": "p",
-       "note": true,
-       "text": "Readers short on time ask us to tell them what's worth reading. The Digest is where we do it."
-      }
-     ]
-    },
-    {
-     "label": "Our promise",
-     "body": [
-      {
-       "t": "p",
-       "text": "We'll keep writing at length. We won't pick a party. We'll publish what's worth reading and not more of it."
-      },
-      {
-       "t": "p",
-       "note": true,
-       "text": "These answer what readers fear we'll become: \"too popular,\" a shop for \"content for content's sake,\" or a voice for one side."
-      },
-      {
-       "t": "quote",
-       "text": "“I come to Mere O for 'nuance and wordcount' not short takes.”",
-       "by": "Member, 2026"
-      }
-     ]
-    },
-    {
-     "label": "The ask",
-     "body": [
-      {
-       "t": "p",
-       "text": "Become a Member. For readers who aren't ready, Subscribe to the Weekly Digest."
-      }
-     ]
-    },
-    {
-     "label": "What's at stake",
-     "body": [
-      {
-       "t": "p",
-       "text": "A church that splits along party lines, children formed by their screens, and readers who give up on thinking about any of it."
-      },
-      {
-       "t": "p",
-       "note": true,
-       "text": "11% of readers named raising children in the faith, and women named it more often than men (16% to 10%). Discouragement and loss of hope run under many answers."
-      },
-      {
-       "t": "quote",
-       "text": "“…a church that's either left or right, or… pastoral silence and withdrawal.”",
-       "by": "Reader, 2025"
-      }
-     ]
-    },
-    {
-     "label": "Where it ends",
-     "body": [
-      {
-       "t": "p",
-       "text": "A Christian who thinks for themselves and stays steady in a divided church. They can help others do the same."
-      },
-      {
-       "t": "p",
-       "note": true,
-       "text": "33 readers told us unprompted what Mere O has done for them."
-      },
-      {
-       "t": "quote",
-       "text": "“Helped me refine questions I didn't know I had.”",
-       "by": "Reader, 2025"
-      },
-      {
-       "t": "quote",
-       "text": "“You helped me through deconstruction as a pastor.”",
-       "by": "Reader, 2025"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "t": "eyebrow",
-   "text": "The one-liner"
-  },
-  {
-   "t": "p",
-   "lede": true,
-   "text": "The culture is moving fast and politics is splitting the church. Mere Orthodoxy helps you think it through from the whole Christian tradition."
-  },
-  {
    "t": "h3",
    "text": "What readers want us to fix"
   },
@@ -2875,6 +2610,776 @@
       }
      ]
     }
+   ]
+  },
+  {
+   "t": "chapter",
+   "n": "X",
+   "text": "Messaging",
+   "id": "message"
+  },
+  {
+   "t": "p",
+   "lede": true,
+   "dropcap": true,
+   "text": "Everything we say comes back to one argument. Ideas shape the world. Conversation shapes ideas. Mere Orthodoxy hosts the conversations that will shape the Church and the world for the rest of this century."
+  },
+  {
+   "t": "p",
+   "text": [
+    "We rebuilt this chapter in December 2026 from Mark Kremer's year-end message. That means his \"Cohesive Year End Messaging\" brief of November 19, his 2025 and 2026 appeals and his mission drafts. We checked each part against the 2026 reader surveys. The sources are collected in ",
+    {
+     "code": "business/fundraising/"
+    },
+    {
+     "w": "​"
+    },
+    {
+     "code": "eoy-campaign-sources-mark-kremer.md"
+    },
+    "."
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "The argument"
+  },
+  {
+   "t": "p",
+   "text": "Mark's brief sets out why we exist as a chain of ideas. Jake calls it our theory of change. It explains why we do everything we do."
+  },
+  {
+   "t": "rows",
+   "roman": true,
+   "items": [
+    {
+     "n": "I",
+     "label": "Ideas shape the world",
+     "body": [
+      {
+       "t": "p",
+       "text": "Every movement and every institution begins as an idea. Ideas have lasting consequences for good or ill."
+      }
+     ]
+    },
+    {
+     "n": "II",
+     "label": "Ideas come from people",
+     "body": [
+      {
+       "t": "p",
+       "text": "Human thinking matters. Every idea rests on what someone believes about meaning, purpose and belonging."
+      }
+     ]
+    },
+    {
+     "n": "III",
+     "label": "Conversation shapes ideas",
+     "body": [
+      {
+       "t": "p",
+       "text": "Ideas come to life when people talk them through. Conversation defines them and refines them. Movements and institutions are built on what comes out of it."
+      }
+     ]
+    },
+    {
+     "n": "IV",
+     "label": "Christians belong in that conversation",
+     "body": [
+      {
+       "t": "p",
+       "text": "The world is best served by Christians whose theology is lived first, then shared in conversation, then brought to bear on the hardest questions of the day."
+      }
+     ]
+    },
+    {
+     "n": "V",
+     "label": "Mere Orthodoxy hosts it",
+     "body": [
+      {
+       "t": "p",
+       "text": "The essays, the Journal, the podcasts, The Faith Received and the forums give Christians one place to have the crucial conversations of this century."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "rows",
+   "items": [
+    {
+     "label": "In Mark's words",
+     "body": [
+      {
+       "t": "quote",
+       "text": "“Mere Orthodoxy believes the world is best served by Christians whose theology is first lived, then shared in conversation and then brought to bear upon the most important/consequential and challenging issues/needs of our day.”",
+       "by": "Mark Kremer, November 2026"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Who we say it to"
+  },
+  {
+   "t": "p",
+   "text": "People support us for two reasons. Mark's brief names both, and the 2026 Member survey bears him out: 65% joined for our perspectives and 62% to support the mission."
+  },
+  {
+   "t": "rows",
+   "items": [
+    {
+     "label": "Readers, Subscribers and Members",
+     "body": [
+      {
+       "t": "p",
+       "text": "They come because it helps them. Lead with what they get: a steady way to think about faith, family, technology, the church and the culture."
+      }
+     ]
+    },
+    {
+     "label": "Donors and Lifetime Members",
+     "body": [
+      {
+       "t": "p",
+       "text": "They give because the work matters for the Church and the world. Lead with what the work does and who it forms."
+      }
+     ]
+    },
+    {
+     "label": "Nobody",
+     "body": [
+      {
+       "t": "p",
+       "text": "Nobody supports us for our own sake. Leave out our infrastructure, our org chart and our internal milestones unless they show how the work reaches people."
+      },
+      {
+       "t": "quote",
+       "text": "“People are not supporting us for our own sake. They don't care about ICCL/MO or any of us personally.”",
+       "by": "Mark Kremer, November 2026"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "One-liners"
+  },
+  {
+   "t": "eyebrow",
+   "text": "The one-liner"
+  },
+  {
+   "t": "p",
+   "lede": true,
+   "text": "The world is changing fast and the noise never stops. Mere Orthodoxy helps Christians think it through with the whole Christian tradition. Readers come away steady enough to live faithfully and help shape what comes next."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Line",
+    "Use it for"
+   ],
+   "rows": [
+    [
+     "Ideas shape the world. Conversation shapes ideas.",
+     "The short form of the argument. Openers, decks, the about page."
+    ],
+    [
+     "Shaping the crucial conversations of our time and the Christians who are having them.",
+     "Positioning. Partner pitches and introductions. It comes from Mark's mission draft, which isn't settled yet."
+    ],
+    [
+     "Faithful, thoughtful and patient.",
+     "How we describe our work and the Christians it forms"
+    ],
+    [
+     "We speak with clarity and calm.",
+     "When the news is loud. Mark used it for 2026."
+    ],
+    [
+     "We have no mega donors. Readers like you support this work.",
+     "Any ask. It tells a reader their gift matters."
+    ],
+    [
+     "Members are the backbone of our work.",
+     "Membership asks and renewals"
+    ],
+    [
+     "Ideas shape the world. Your year-end gift keeps the conversations going.",
+     "Year-end giving, on the site and in the Digest"
+    ],
+    [
+     "\"He who plants trees, loves others besides himself.\"",
+     "Giving for the next generation. Thomas Fuller, the epigraph of the 2026 kickoff appeal."
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Three words"
+  },
+  {
+   "t": "p",
+   "text": "Faithful, thoughtful and patient is the phrase Mark reaches for most. It appears in eight of his 22 year-end pieces. It describes our work and the Christians we hope it forms."
+  },
+  {
+   "t": "rows",
+   "items": [
+    {
+     "label": "Faithful",
+     "body": [
+      {
+       "t": "p",
+       "text": "Rooted in historic Christianity and the Nicene Creed. We read Scripture with the whole Church. That's Rooted Orthodoxy in a Fractured World."
+      }
+     ]
+    },
+    {
+     "label": "Thoughtful",
+     "body": [
+      {
+       "t": "p",
+       "text": "We think before we write and give the other side its best case. \"Thoughtful\" is the word readers use for us most often. That's Irenic Hearts in a Partisan World."
+      }
+     ]
+    },
+    {
+     "label": "Patient",
+     "body": [
+      {
+       "t": "p",
+       "text": "We write at length and for the long run. Good change takes time because conversation takes time. That's Patient Reflection in a Reactive World."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "The BrandScript"
+  },
+  {
+   "t": "p",
+   "text": "This is our story in the StoryBrand framework. The reader is the hero and Mere Orthodoxy is the guide. Mark's language sets the story. The surveys check it: 344 Subscribers and 186 Members in 2026 and 636 readers in 2025."
+  },
+  {
+   "t": "rows",
+   "items": [
+    {
+     "label": "The hero",
+     "body": [
+      {
+       "t": "p",
+       "text": "A Christian who wants to live faithfully in a fast, loud culture and help others do the same. Most are lay people. Many lead something."
+      },
+      {
+       "t": "p",
+       "note": true,
+       "text": "Subscribers rank Theology (77%), Culture (76%) and Church (74%) almost level. 40% of Members are pastors, elders or deacons."
+      }
+     ]
+    },
+    {
+     "label": "What they want",
+     "body": [
+      {
+       "t": "p",
+       "text": "A steady Christian way to think about faith, family, technology, the church and the culture. They want enough depth to live and lead by it."
+      },
+      {
+       "t": "quote",
+       "text": "“…rooted, thoughtful and patient ways of thinking about faith, family, technology, church and culture.”",
+       "by": "Mark Kremer, November 2026"
+      },
+      {
+       "t": "quote",
+       "text": "“…see the world through a stable, Christian lens in an accelerating culture…”",
+       "by": "Member, 2026"
+      }
+     ]
+    },
+    {
+     "label": "The villain",
+     "body": [
+      {
+       "t": "p",
+       "text": "The noise. Hot takes, partisan sorting and a feed that never stops form people faster than they can think."
+      },
+      {
+       "t": "quote",
+       "text": "“In an economy of hot takes and all-or-nothing views, Mere Orthodoxy is helpful.”",
+       "by": "Reader, 2025"
+      }
+     ]
+    },
+    {
+     "label": "The problem outside",
+     "body": [
+      {
+       "t": "p",
+       "text": "The world changes faster than anyone can think it through. Politics has split the church."
+      },
+      {
+       "t": "p",
+       "note": true,
+       "text": "Of 862 answers about readers' biggest challenge, 20% named politics or division in the church. 16% named living faithfully in a post-Christian culture."
+      },
+      {
+       "t": "quote",
+       "text": "“There was nothing steady and calm about 2026.”",
+       "by": "Mark Kremer, November 2026"
+      }
+     ]
+    },
+    {
+     "label": "The problem inside",
+     "body": [
+      {
+       "t": "p",
+       "text": "They feel overwhelmed and alone."
+      },
+      {
+       "t": "p",
+       "note": true,
+       "text": "23% named too little time or too much distraction. Loneliness comes next (\"politically homeless\"), then discouragement."
+      },
+      {
+       "t": "quote",
+       "text": "“Too much to read, but too little time to do it between work, church, and family responsibilities.”",
+       "by": "Member, 2026"
+      }
+     ]
+    },
+    {
+     "label": "What's wrong with that",
+     "body": [
+      {
+       "t": "p",
+       "text": "Christians ought to think with the whole Church across the centuries. A party or a feed is too small a guide."
+      },
+      {
+       "t": "quote",
+       "text": "“The slow work of convincing pastors the congregation is hungry for more theological depth and can handle it.”",
+       "by": "Subscriber, 2026"
+      }
+     ]
+    },
+    {
+     "label": "We understand",
+     "body": [
+      {
+       "t": "p",
+       "text": "We feel the pace too. We don't belong to either political camp. Readers say we're a calm place in a loud fight."
+      },
+      {
+       "t": "quote",
+       "text": "“It has seemed to me at times like we were collectively riding a mechanical bull…”",
+       "by": "Mark Kremer, November 2026"
+      },
+      {
+       "t": "p",
+       "note": true,
+       "text": "22 readers praised our independence without being asked."
+      }
+     ]
+    },
+    {
+     "label": "We know the way",
+     "body": [
+      {
+       "t": "p",
+       "text": "We've published since 2005. Mere Fidelity began in 2014. The Journal comes four times a year and The Faith Received opened in September 2026. Readers call us thoughtful."
+      },
+      {
+       "t": "p",
+       "note": true,
+       "text": "1,531 Members. In his November 14 appeal Mark wrote that readership more than doubled in 2026."
+      }
+     ]
+    },
+    {
+     "label": "The plan",
+     "body": [
+      {
+       "t": "p",
+       "text": "Subscribe to the Weekly Digest. Read and listen to what we flag as worth your time. Become a Member when it has become part of your week."
+      }
+     ]
+    },
+    {
+     "label": "Our promise",
+     "body": [
+      {
+       "t": "p",
+       "text": "We'll keep writing at length. We won't pick a party. We'll publish what's worth reading and not more of it. Every gift will be stewarded with care."
+      },
+      {
+       "t": "quote",
+       "text": "“…we will steward your gift with care and wisdom…”",
+       "by": "Mark Kremer, December 2025"
+      }
+     ]
+    },
+    {
+     "label": "The ask",
+     "body": [
+      {
+       "t": "p",
+       "text": "Become a Member. Readers who aren't ready can Subscribe to the Weekly Digest. Donors make a gift."
+      }
+     ]
+    },
+    {
+     "label": "What's at stake",
+     "body": [
+      {
+       "t": "p",
+       "text": "A church formed by its feeds and its parties. Children who inherit a thinner faith than their parents were given."
+      },
+      {
+       "t": "p",
+       "note": true,
+       "text": "11% of readers named raising children in the faith. Women named it more often than men (16% to 10%)."
+      }
+     ]
+    },
+    {
+     "label": "Where it ends",
+     "body": [
+      {
+       "t": "p",
+       "text": "A more vibrant church, flourishing families and communities, and institutions worth passing on."
+      },
+      {
+       "t": "quote",
+       "text": "“Investing in Mere Orthodoxy forms Christians who in turn help build a more vibrant and engaged church, create flourishing families and communities, and positively shape the institutions and culture we will pass on to future generations.”",
+       "by": "Mark Kremer and Jake Meador, October 2026"
+      }
+     ]
+    },
+    {
+     "label": "Who they become",
+     "body": [
+      {
+       "t": "p",
+       "text": "A Christian who stays steady in a divided church, thinks with the whole tradition and helps others do the same."
+      },
+      {
+       "t": "quote",
+       "text": "“Helped me refine questions I didn't know I had.”",
+       "by": "Reader, 2025"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "The giving story"
+  },
+  {
+   "t": "p",
+   "text": "Donors hear the same story from a different seat. They aren't looking for help thinking. They want the next generation to inherit something good."
+  },
+  {
+   "t": "rows",
+   "items": [
+    {
+     "label": "The donor",
+     "body": [
+      {
+       "t": "p",
+       "text": "A tree planter. They care about the Church, the community and the culture their grandchildren will live in."
+      },
+      {
+       "t": "quote",
+       "text": "“Because you are reading this email and support Mere Orthodoxy, I believe you are a tree planter too! A lover of others beside yourself.”",
+       "by": "Mark Kremer, October 2026"
+      }
+     ]
+    },
+    {
+     "label": "The need",
+     "body": [
+      {
+       "t": "p",
+       "text": "The conversations that will shape the next century are happening now. Christians need to be in them. The work costs money."
+      }
+     ]
+    },
+    {
+     "label": "Why it's theirs to meet",
+     "body": [
+      {
+       "t": "p",
+       "text": "We have no mega donors. A small staff on a small budget does the work. Mark counts 3.2 full-time staff and a 2025 budget under $400,000. Half of each year's gifts arrive in its last six weeks."
+      }
+     ]
+    },
+    {
+     "label": "The plan",
+     "body": [
+      {
+       "t": "p",
+       "text": "Give once. Give monthly. Or become a Lifetime Member for $995, which includes two gift memberships."
+      }
+     ]
+    },
+    {
+     "label": "The ask",
+     "body": [
+      {
+       "t": "p",
+       "text": "Make a gift. Name the goal and the date, and say where things stand."
+      }
+     ]
+    },
+    {
+     "label": "What's at stake",
+     "body": [
+      {
+       "t": "p",
+       "text": "The conversations go on without thoughtful Christians in them."
+      }
+     ]
+    },
+    {
+     "label": "Where it ends",
+     "body": [
+      {
+       "t": "p",
+       "text": "Christians formed to live calmly and confidently and to help shape what comes next."
+      },
+      {
+       "t": "quote",
+       "text": "“Will you invest in helping form Christians to calmly and confidently live in a constantly changing and often chaotic environment?”",
+       "by": "Mark Kremer, November 2026"
+      }
+     ]
+    },
+    {
+     "label": "Who they become",
+     "body": [
+      {
+       "t": "p",
+       "text": "A partner in the work. Mark calls giving an investment and the givers partners."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Proof points"
+  },
+  {
+   "t": "p",
+   "text": "Use facts we can stand behind. Each of these is on record."
+  },
+  {
+   "t": "figures",
+   "items": [
+    {
+     "value": "2005",
+     "label": "the year we began"
+    },
+    {
+     "value": "1,531",
+     "label": "Members as of October 31, 2026"
+    },
+    {
+     "value": "2×",
+     "label": "readership in 2026, by Mark's count"
+    },
+    {
+     "value": "4",
+     "label": "Journal issues a year from 2027"
+    },
+    {
+     "value": "3.2",
+     "label": "full-time staff"
+    },
+    {
+     "value": "Half",
+     "label": "of the year's gifts arrive in its last six weeks"
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Story openers"
+  },
+  {
+   "t": "p",
+   "text": "Mark opens almost every appeal with a story or an image. Then he turns to what Mere Orthodoxy does and makes the ask. Use one story per letter."
+  },
+  {
+   "t": "table",
+   "head": [
+    "Story",
+    "What it carries",
+    "Used"
+   ],
+   "rows": [
+    [
+     "Planting trees",
+     "Giving for people not yet born. Thomas Fuller and Psalm 1.",
+     "October 2026"
+    ],
+    [
+     "The mechanical bull",
+     "A chaotic year and the need for calm",
+     "November 2026"
+    ],
+    [
+     "The Berlin Airlift",
+     "We have the goods. We need the fuel.",
+     "October 2025"
+    ],
+    [
+     "A letter to the Church",
+     "Mere Orthodoxy as a letter to Christians in the West",
+     "October 2025"
+    ],
+    [
+     "Shackleton's Endurance",
+     "Steadfastness through hardship",
+     "November 2025"
+    ],
+    [
+     "Healing the terrain",
+     "Healthy conditions for the Church and the culture to flourish",
+     "December 2025"
+    ]
+   ],
+   "num": [
+    2
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "The year-end campaign"
+  },
+  {
+   "t": "rows",
+   "items": [
+    {
+     "label": "When",
+     "body": [
+      {
+       "t": "p",
+       "text": "From early October through December 31. Mark's 2026 kickoff went out on October 6. In 2025 eight emails ran from October 21 to December 30."
+      }
+     ]
+    },
+    {
+     "label": "The goal",
+     "body": [
+      {
+       "t": "p",
+       "text": "$125,000 by December 31, 2026. Use that figure everywhere. The October 6 email also counted memberships toward $225,000. Every message since has used $125,000."
+      }
+     ]
+    },
+    {
+     "label": "Progress",
+     "body": [
+      {
+       "t": "p",
+       "text": "Say where we stand in each email. The Weekly Digest carries the meter every Thursday."
+      }
+     ]
+    },
+    {
+     "label": "The ask",
+     "body": [
+      {
+       "t": "p",
+       "text": "A ladder of one-time gifts: $5,000, $2,500, $1,000, $500 and $250. Then a monthly gift and Lifetime Membership."
+      }
+     ]
+    },
+    {
+     "label": "Lifetime",
+     "body": [
+      {
+       "t": "p",
+       "text": "$995 once. It includes two one-year gift memberships. $500 of it is tax-deductible."
+      }
+     ]
+    },
+    {
+     "label": "Thank-you gift",
+     "body": [
+      {
+       "t": "p",
+       "text": "The Lord Is My Light, a daily prayer book with an introduction by Trevin Wax. It goes to anyone who gives $500 or more, starts a Lifetime Membership or sets up a monthly gift of $50 or more."
+      }
+     ]
+    },
+    {
+     "label": "Prayer",
+     "body": [
+      {
+       "t": "p",
+       "text": "Ask readers to pray for the work as well as to give. Mark does in almost every letter."
+      }
+     ]
+    },
+    {
+     "label": "Signature",
+     "body": [
+      {
+       "t": "p",
+       "text": "Mark signs the appeals. Jake co-signs when the letter is about the writing."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Say it this way"
+  },
+  {
+   "t": "p",
+   "text": "Mark's drafts carry the message. A few habits need the house voice (chapter XI) before they go out."
+  },
+  {
+   "t": "table",
+   "head": [
+    "In drafts",
+    "In what we send"
+   ],
+   "rows": [
+    [
+     "ICCL/Mere Orthodoxy",
+     "Mere Orthodoxy. ICCL appears only in the legal line about who publishes us."
+    ],
+    [
+     "A multi-platform Christian thought ecosystem",
+     "Name the parts: essays, a print journal, podcasts, a free library and live forums."
+    ],
+    [
+     "The leading Christian media organization",
+     "Say what we do. \"Leading\" is puffery."
+    ],
+    [
+     "What God is doing at Mere Orthodoxy",
+     "Say what happened: the new library, the fourth Journal, the readers."
+    ],
+    [
+     "Donate",
+     "Make a gift"
+    ],
+    [
+     "Members in lowercase",
+     "Member and Members, capitalized"
+    ]
    ]
   },
   {
@@ -2914,7 +3419,7 @@
   },
   {
    "t": "p",
-   "text": "The 2026 Member survey asked why people joined. They could pick more than one."
+   "text": "The 2026 Member survey asked why people joined. They could pick more than one. The top two are Mark's two reasons."
   },
   {
    "t": "table",
@@ -2972,12 +3477,28 @@
      "The tagline"
     ],
     [
+     "Forming Christians in the Church to participate in culture for the common good.",
+     "The mission. Keep this wording."
+    ],
+    [
+     "Ideas shape the world.",
+     "The argument and year-end giving"
+    ],
+    [
+     "Faithful, thoughtful and patient.",
+     "Our work and the Christians it forms"
+    ],
+    [
      "A Reader-Supported Publication",
      "Above the tagline on the homepage"
     ],
     [
      "Insights you can carry",
      "The Journal"
+    ],
+    [
+     "The Christian tradition is the Christian's inheritance.",
+     "The Faith Received"
     ],
     [
      "Books for the long view",
@@ -3510,12 +4031,321 @@
   {
    "t": "chapter",
    "n": "XIII",
-   "text": "Logo",
-   "id": "logo"
+   "text": "Creative and Clean",
+   "id": "styles"
   },
   {
    "t": "p",
-   "text": "The mark is a city of spires inside a circle. The full lockup sets it beside the wordmark and Est. MMV, which is 2005 in Roman numerals."
+   "text": "Two styles, one house. Creative leads with art. Clean leads with a headline.",
+   "lede": true
+  },
+  {
+   "t": "images",
+   "layout": "photos",
+   "items": [
+    {
+     "src": "img/brand-guide/design/ref-6.jpg",
+     "alt": "Creative example: an engraving over a terracotta circle and a paper arch",
+     "caption": "Creative",
+     "wide": true,
+     "w": 900,
+     "h": 450
+    },
+    {
+     "src": "img/brand-guide/design/g-slide-C-nicaea-to-now.jpg",
+     "alt": "Clean example: From Nicaea to now, with now highlighted in terracotta",
+     "caption": "Clean",
+     "wide": true,
+     "w": 1200,
+     "h": 676
+    }
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "",
+    "Creative",
+    "Clean"
+   ],
+   "rows": [
+    [
+     "For",
+     "Article images, social, regional events",
+     "Ads, slides, print, email, reports"
+    ],
+    [
+     "Leads with",
+     "One piece of art",
+     "A short headline"
+    ],
+    [
+     "Color",
+     "One flat shape",
+     "One terracotta highlight"
+    ],
+    [
+     "Words",
+     "A title, a quote or none",
+     "Headline, one line, the ask"
+    ],
+    [
+     "Logo",
+     "Show logos, small, at the foot",
+     "The lockup, on every piece"
+    ],
+    [
+     "Motion",
+     "Slow, one move per shot",
+     "The highlight sweeps in, once"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "note": true,
+   "text": "A principle takes judgment. A rule is yes or no, numbered so it can be cited."
+  },
+  {
+   "t": "h3",
+   "text": "Pick what you're making"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Making",
+    "Style",
+    "Size",
+    "Why",
+    "Key rules"
+   ],
+   "rows": [
+    [
+     "Article image",
+     "Creative",
+     "2000 × 1000 px",
+     "One idea from the essay, carried by one real public-domain work.",
+     [
+      "Article rule 1: no text",
+      {
+       "br": 1
+      },
+      "Article rule 2: real art only",
+      {
+       "br": 1
+      },
+      "Article rule 4: a person picks what ships"
+     ]
+    ],
+    [
+     "Instagram post",
+     "Creative",
+     "1080 × 1350 px",
+     "Art stops the scroll.",
+     [
+      "Creative rule 1: never recolor the art",
+      {
+       "br": 1
+      },
+      "Creative rule 2: an essay uses only its feature image",
+      {
+       "br": 1
+      },
+      "Creative rule 7: keep it in the center 3:4"
+     ]
+    ],
+    [
+     "Carousel",
+     "Creative",
+     "1080 × 1350 px, up to 10 slides",
+     "Slide one is a full Creative image. Later slides can be type only.",
+     [
+      "Creative rule 2: essays open on the feature image",
+      {
+       "br": 1
+      },
+      "Creative rule 4: show logos small at the foot",
+      {
+       "br": 1
+      },
+      "Words rule 1: quote exactly"
+     ]
+    ],
+    [
+     "Story",
+     "Creative",
+     "1080 × 1920 px",
+     "The day's image in 9:16, with room for the link sticker.",
+     [
+      "Creative rule 7: Story safe zones",
+      {
+       "br": 1
+      },
+      "Creative rule 4: show logos small at the foot"
+     ]
+    ],
+    [
+     "Reel",
+     "Creative",
+     "1080 × 1920 px, about −14 LUFS",
+     "A Creative image that moves slowly, with captions burned in.",
+     [
+      "Creative rule 5: no filler, essay narration",
+      {
+       "br": 1
+      },
+      "Creative rule 4: show logos small at the foot"
+     ]
+    ],
+    [
+     "Book list",
+     "Creative",
+     "1080 × 1350 px carousel",
+     "Covers as objects on a ground, in real color.",
+     [
+      "Creative rule 3: covers stay whole",
+      {
+       "br": 1
+      },
+      "Creative rule 1: never tint a cover",
+      {
+       "br": 1
+      },
+      "Words rule 4: confirmed handles only"
+     ]
+    ],
+    [
+     "Regional event",
+     "Creative",
+     "1920 × 1080 px, then re-laid out for feed and Story",
+     "A meetup or mixer graphic. The words are big and carry part of the idea.",
+     [
+      "Creative rule 1: never recolor the art",
+      {
+       "br": 1
+      },
+      "Words rule 3: credit every image in the caption"
+     ]
+    ],
+    [
+     "Paid social ad",
+     "Clean",
+     "1080 × 1350 and 1080 × 1920 px",
+     "An ad says what it sells in a second.",
+     [
+      "Clean rule 1: the lockup",
+      {
+       "br": 1
+      },
+      "Clean rule 5: ten words or fewer",
+      {
+       "br": 1
+      },
+      "Clean rule 2: one highlight"
+     ]
+    ],
+    [
+     "Conference slide",
+     "Clean",
+     "16:9, 3840 × 2160 px",
+     "Read from the back of a hall.",
+     [
+      "Clean rule 1: lockup about 600 px on 1920",
+      {
+       "br": 1
+      },
+      "Clean rule 5: ten words or fewer",
+      {
+       "br": 1
+      },
+      "Clean rule 8: the ask at the foot"
+     ]
+    ],
+    [
+     "Print ad",
+     "Clean",
+     "Trim plus 0.125 in bleed, CMYK, PDF/X-1a",
+     "Clean type and true photography.",
+     [
+      "Photography rule 3: no AI renders",
+      {
+       "br": 1
+      },
+      "Clean rule 3: no large bright orange"
+     ]
+    ],
+    [
+     "Email ad or header",
+     "Clean",
+     "1920 × 1080 px ad, 1200 × 600 px header",
+     "Lead with the line and the button.",
+     [
+      "Clean rule 8: a button replaces the address",
+      {
+       "br": 1
+      },
+      "Clean rule 2: one highlight"
+     ]
+    ],
+    [
+     "Report or deck",
+     "Clean",
+     "16:9 or US Letter",
+     "Hierarchy and numbers.",
+     [
+      "Clean rule 4: every number in Source Serif",
+      {
+       "br": 1
+      },
+      "Clean rule 2: one highlight per slide",
+      {
+       "br": 1
+      },
+      "Clean rule 3: no large bright orange"
+     ]
+    ],
+    [
+     "One-pager or kit",
+     "Clean",
+     "US Letter or 16:9",
+     "A partner reads it to decide.",
+     [
+      "Clean rule 7: products as full covers",
+      {
+       "br": 1
+      },
+      "Clean rule 1: the lockup"
+     ]
+    ],
+    [
+     "Daily Liturgy promo",
+     "Creative or Clean",
+     "By placement",
+     "Social is Creative in copper. Ads and print are Clean in its own colors.",
+     [
+      "Clean rule 6: copper on gray",
+      {
+       "br": 1
+      },
+      "Creative rule 4: the full logo, small, at the foot"
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "note": true,
+   "text": "From the 2026 brand guide, the December 2 Instagram posts and the TGC27 sponsorship set."
+  },
+  {
+   "t": "chapter",
+   "n": "XIV",
+   "text": "What both styles share",
+   "id": "basics"
+  },
+  {
+   "t": "h3",
+   "text": "Logo"
   },
   {
    "t": "images",
@@ -3523,78 +4353,99 @@
    "items": [
     {
      "src": "img/brand-guide/logo-color.png",
-     "alt": "Full lockup in color",
-     "w": 1000,
-     "h": 437,
-     "caption": "Full color on page, cream and tan grounds",
+     "alt": "Lockup in color on page, cream and tan",
+     "caption": "Lockup in color on page, cream and tan",
      "bg": "#f6f3f2"
     },
     {
      "src": "img/brand-guide/logo-white.png",
-     "alt": "Full lockup in white on near-black",
-     "w": 1000,
-     "h": 562,
-     "caption": "White on near-black and on photographs",
+     "alt": "Lockup in white on ink and photographs",
+     "caption": "Lockup in white on ink and photographs",
      "bg": "#2d2927"
     },
     {
-     "src": "img/brand-guide/logo-white.png",
-     "alt": "Full lockup in white on terracotta",
-     "w": 1000,
-     "h": 562,
-     "caption": "White on the darker terracotta",
-     "bg": "#c1593c"
+     "src": "img/brand-guide/icon.jpg",
+     "alt": "The icon, below 140 px and on badges",
+     "caption": "The icon, below 140 px and on badges",
+     "bg": "#f6f3f2",
+     "icon": true
     },
     {
-     "src": "img/brand-guide/icon.jpg",
-     "alt": "The icon on terracotta",
-     "w": 400,
-     "h": 400,
-     "caption": "The icon on avatars, favicons and podcast badges",
-     "bg": "#f1e0c9",
-     "icon": true
+     "src": "img/brand-guide/design/logo-mf.png",
+     "alt": "Mere Fidelity, on its slate",
+     "caption": "Mere Fidelity, on its slate",
+     "bg": "#293038",
+     "w": 352,
+     "h": 500
+    },
+    {
+     "src": "img/brand-guide/design/logo-crc.png",
+     "alt": "Christians Reading Classics, on its navy",
+     "caption": "Christians Reading Classics, on its navy",
+     "bg": "#2e404e",
+     "w": 392,
+     "h": 500
+    },
+    {
+     "src": "img/brand-guide/design/logo-dl.png",
+     "alt": "The Daily Liturgy, on its gray",
+     "caption": "The Daily Liturgy, on its gray",
+     "bg": "#e2e2e2",
+     "w": 489,
+     "h": 500
     }
    ]
   },
   {
-   "t": "p",
-   "text": "Give the lockup room. The clear space around it should be at least half the icon's width. Below 140 pixels wide on screen or 1.25 inches in print, switch to the icon."
+   "t": "table",
+   "head": [
+    "",
+    "Creative",
+    "Clean"
+   ],
+   "rows": [
+    [
+     "Lockup",
+     "Small at the foot of Reels and essay posts. Never on an article image.",
+     "On every piece, top left. White on ink and photos, color on paper and tan."
+    ],
+    [
+     "Show logos",
+     "Whole, small, centered at the foot. 110 to 150 px on a 1080 canvas.",
+     "The whole podcast cover, with the terracotta corner badge."
+    ]
+   ]
   },
   {
-   "t": "p",
-   "text": "The white logo never sits on the bright orange because the contrast is too weak. Put it on the darker terracotta instead. On a photograph, set the white logo over a calm, dark patch of the image."
+   "t": "rows",
+   "items": [
+    {
+     "label": "Never",
+     "body": [
+      {
+       "t": "p",
+       "text": "Recolor, crop, redraw or shadow a logo. Never type a show's name in place of its logo. Never put the white logo on bright orange."
+      }
+     ]
+    }
+   ]
   },
   {
-   "t": "p",
-   "text": "Don't recolor, stretch, outline or shadow the mark. Don't reset the wordmark in another typeface either."
+   "t": "h3",
+   "text": "Color"
   },
   {
-   "t": "chapter",
-   "n": "XIV",
-   "text": "Color",
-   "id": "color"
-  },
-  {
-   "t": "p",
-   "text": "If you need a new shade, mix it from these with transparency instead of adding a color."
+   "t": "h4",
+   "text": "House, both styles"
   },
   {
    "t": "swatches",
+   "mini": true,
    "items": [
-    {
-     "name": "Primary",
-     "hex": "#ee7d51",
-     "text": "Accents and the pilcrow"
-    },
-    {
-     "name": "Secondary",
-     "hex": "#c1593c",
-     "text": "Drop caps, the highlight and button fills"
-    },
     {
      "name": "Ink",
      "hex": "#2d2927",
-     "text": "Text, headlines and dark bands"
+     "text": "Text, headlines, dark bands"
     },
     {
      "name": "Page",
@@ -3604,7 +4455,7 @@
     {
      "name": "Tan",
      "hex": "#f1e0c9",
-     "text": "Warm sections and featured plates"
+     "text": "Warm sections and panels"
     },
     {
      "name": "Cream",
@@ -3612,155 +4463,1166 @@
      "text": "Soft panels"
     },
     {
-     "name": "Rule",
-     "hex": "#d9c6a7",
-     "text": "Every hairline and border"
+     "name": "Secondary",
+     "hex": "#c1593c",
+     "text": "The highlight, buttons"
     },
     {
-     "name": "Muted",
-     "hex": "#6b6660",
-     "text": "Dates, captions and meta"
+     "name": "Primary",
+     "hex": "#ee7d51",
+     "text": "Accents only, never large"
     },
     {
      "name": "Alert text",
      "hex": "#9c4126",
-     "text": "Small terracotta text, numerals and errors"
+     "text": "Small terracotta text"
+    },
+    {
+     "name": "Rule",
+     "hex": "#d9c6a7",
+     "text": "Every hairline"
+    },
+    {
+     "name": "Muted",
+     "hex": "#6b6660",
+     "text": "Captions and meta"
+    }
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Creative grounds"
+  },
+  {
+   "t": "swatches",
+   "mini": true,
+   "items": [
+    {
+     "name": "Paper",
+     "hex": "#efe6d4",
+     "text": "The default ground"
+    },
+    {
+     "name": "Stone",
+     "hex": "#d7d0c3",
+     "text": "Positive and negative"
+    },
+    {
+     "name": "Sage",
+     "hex": "#cdd6c6",
+     "text": "Calm, liturgical"
+    },
+    {
+     "name": "Navy",
+     "hex": "#22335f",
+     "text": "Painted cutouts"
+    },
+    {
+     "name": "Oxblood",
+     "hex": "#5a1f1f",
+     "text": "Sculpture, gravity"
+    },
+    {
+     "name": "Teal",
+     "hex": "#1f4e5a",
+     "text": "Sparingly"
+    }
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Creative shapes"
+  },
+  {
+   "t": "swatches",
+   "mini": true,
+   "items": [
+    {
+     "name": "Terracotta",
+     "hex": "#c4532f",
+     "text": "The default shape"
+    },
+    {
+     "name": "Mustard",
+     "hex": "#d39a2f",
+     "text": "Gold, warmth"
+    },
+    {
+     "name": "Sage",
+     "hex": "#8f9c7c",
+     "text": "Quiet"
+    },
+    {
+     "name": "Navy",
+     "hex": "#2c4170",
+     "text": "On light grounds"
+    },
+    {
+     "name": "Ink line",
+     "hex": "#2b2622",
+     "text": "Engraving lines"
+    }
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Family inks"
+  },
+  {
+   "t": "swatches",
+   "mini": true,
+   "items": [
+    {
+     "name": "Faith Received umber",
+     "hex": "#775b43",
+     "text": "On warm white #f8f4ec"
+    },
+    {
+     "name": "Daily Liturgy copper",
+     "hex": "#96694c",
+     "text": "On gray #e2e2e2"
+    },
+    {
+     "name": "Mere Fidelity slate",
+     "hex": "#293038",
+     "text": "With olive-gold #b5b08a"
+    },
+    {
+     "name": "CRC navy",
+     "hex": "#2e404e",
+     "text": "With gold #ddb637, red #ed4e28"
     }
    ]
   },
   {
    "t": "h3",
-   "text": "How much of each"
-  },
-  {
-   "t": "p",
-   "text": "Most of a page is the page color and tan. Ink carries the text and usually one dark band. Terracotta is the accent. Use a little of it. Never fill a large area with the bright orange."
-  },
-  {
-   "t": "h3",
-   "text": "Pairings that work for text"
-  },
-  {
-   "t": "table",
-   "head": [
-    "Text",
-    "Ground",
-    "Contrast",
-    "Use"
-   ],
-   "rows": [
-    [
-     "Ink",
-     "Page",
-     "13.1 : 1",
-     "All text"
-    ],
-    [
-     "Ink",
-     "Tan",
-     "11.1 : 1",
-     "All text"
-    ],
-    [
-     "Ink",
-     "Primary",
-     "5.3 : 1",
-     "Text on orange"
-    ],
-    [
-     "Muted",
-     "Page",
-     "5.2 : 1",
-     "Small meta text"
-    ],
-    [
-     "Muted",
-     "Tan",
-     "4.4 : 1",
-     "Large text only"
-    ],
-    [
-     "Alert text",
-     "Page",
-     "6.0 : 1",
-     "Small terracotta text"
-    ],
-    [
-     "White",
-     "Secondary",
-     "4.4 : 1",
-     "Buttons and large text"
-    ],
-    [
-     "Secondary",
-     "Page",
-     "4.0 : 1",
-     "Drop caps and large text only"
-    ],
-    [
-     "Primary",
-     "Page",
-     "2.5 : 1",
-     "Ornament only"
-    ],
-    [
-     "White",
-     "Primary",
-     "2.7 : 1",
-     "Never"
-    ]
-   ],
-   "num": [
-    2
-   ]
-  },
-  {
-   "t": "h3",
-   "text": "Retired colors"
-  },
-  {
-   "t": "p",
-   "text": [
-    "The first guide had four more colors. We've let go of the deep red ",
-    {
-     "code": "#a43a27"
-    },
-    ", the gold ",
-    {
-     "code": "#d89f5b"
-    },
-    ", the light brown text color ",
-    {
-     "code": "#9a8773"
-    },
-    " and the gray background ",
-    {
-     "code": "#c0b2a5"
-    },
-    ". The light brown was too faint to read."
-   ]
-  },
-  {
-   "t": "chapter",
-   "n": "XV",
-   "text": "Typography",
-   "id": "type"
-  },
-  {
-   "t": "p",
-   "text": "We use two typefaces and never set either one in italics."
+   "text": "Type"
   },
   {
    "t": "specimen",
    "face": "display",
    "sample": "Orthodoxy",
-   "text": "IM Fell Great Primer is our display face. It's for title pages, chapter titles, the Journal masthead and the titles of works. Keep it off anything a reader works with: lists, labels, buttons and charts. Keep it off numbers too. Figures, prices, dates and numerals all set in Source Serif. IM Fell has one weight, so never bold it."
+   "text": "IM Fell Great Primer. Never bold. Titles, the Journal masthead and one display word in Clean. Creative sets it in italic for titles and quotes."
   },
   {
    "t": "specimen",
    "face": "body",
-   "sample": "Instinct after instinct was answered by doctrine after doctrine.",
-   "text": "Source Serif Pro is our working face. It sets the body text, buttons, labels, navigation, captions and every number."
+   "sample": "Renewal 2005",
+   "text": "Source Serif 4. Clean headlines, body, labels and every number. Creative uses it for the small-capital labels."
+  },
+  {
+   "t": "p",
+   "note": true,
+   "text": "Italic belongs to Creative. Clean stays roman and uses the highlight instead. Neither uses a sans serif."
+  },
+  {
+   "t": "h3",
+   "text": "Photography"
+  },
+  {
+   "t": "p",
+   "note": true,
+   "text": "Clean's main image, and Creative's first choice for the Journal. Real people in real light, graded like Fujifilm film."
+  },
+  {
+   "t": "images",
+   "layout": "photos",
+   "items": [
+    {
+     "src": "img/brand-guide/design/ph-orange-shirt.jpg",
+     "alt": "A reader in an orange shirt, café, morning light",
+     "caption": "A reader in an orange shirt, café, morning light",
+     "wide": true,
+     "w": 1200,
+     "h": 748
+    },
+    {
+     "src": "img/brand-guide/design/ph-studio-0024.jpg",
+     "alt": "Issue 011 in hard afternoon light",
+     "caption": "Issue 011 in hard afternoon light",
+     "wide": true,
+     "w": 1200,
+     "h": 800
+    },
+    {
+     "src": "img/brand-guide/design/ph-cafe-wide.jpg",
+     "alt": "The Journal in a café",
+     "caption": "The Journal in a café",
+     "wide": true,
+     "w": 1200,
+     "h": 748
+    },
+    {
+     "src": "img/brand-guide/design/ph-studio-0069.jpg",
+     "alt": "Issue on a wooden stool, dark and airy",
+     "caption": "Issue on a wooden stool, dark and airy",
+     "wide": true,
+     "w": 1200,
+     "h": 1500
+    },
+    {
+     "src": "img/brand-guide/design/ph-studio-9954.jpg",
+     "alt": "Christmas: pine and gingham",
+     "caption": "Christmas: pine and gingham",
+     "wide": true,
+     "w": 1200,
+     "h": 800
+    },
+    {
+     "src": "img/brand-guide/design/ph-studio-0112.jpg",
+     "alt": "The spines, stacked",
+     "caption": "The spines, stacked",
+     "wide": true,
+     "w": 1200,
+     "h": 800
+    },
+    {
+     "src": "img/brand-guide/design/ph-fall-9799.jpg",
+     "alt": "Fall: white pumpkins",
+     "caption": "Fall: white pumpkins",
+     "wide": true,
+     "w": 1200,
+     "h": 800
+    },
+    {
+     "src": "img/brand-guide/design/ph-studio-0058.jpg",
+     "alt": "Issue on the stool, close",
+     "caption": "Issue on the stool, close",
+     "wide": true,
+     "w": 1200,
+     "h": 1200
+    },
+    {
+     "src": "img/brand-guide/design/ph-cafe-close.jpg",
+     "alt": "Over the shoulder, café",
+     "caption": "Over the shoulder, café",
+     "wide": true,
+     "w": 1200,
+     "h": 748
+    },
+    {
+     "src": "img/brand-guide/design/ph-studio-9906.jpg",
+     "alt": "Christmas: issues on a tray",
+     "caption": "Christmas: issues on a tray",
+     "wide": true,
+     "w": 1200,
+     "h": 800
+    },
+    {
+     "src": "img/brand-guide/design/ph-studio-0090.jpg",
+     "alt": "White issues in shade",
+     "caption": "White issues in shade",
+     "wide": true,
+     "w": 1200,
+     "h": 800
+    },
+    {
+     "src": "img/brand-guide/design/ph-studio-9991.jpg",
+     "alt": "Christmas: berries and pine",
+     "caption": "Christmas: berries and pine",
+     "wide": true,
+     "w": 1200,
+     "h": 800
+    }
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Principles"
+  },
+  {
+   "t": "rows",
+   "items": [
+    {
+     "label": "Let the light decide",
+     "body": [
+      {
+       "t": "p",
+       "text": "Hard shade can go dark with true blacks. Sun and glass stay bright."
+      }
+     ]
+    },
+    {
+     "label": "Color makes the film look",
+     "body": [
+      {
+       "t": "p",
+       "text": "True oranges and skin, olive greens, soft highlights, fine grain."
+      }
+     ]
+    },
+    {
+     "label": "Real things",
+     "body": [
+      {
+       "t": "p",
+       "text": "Books, the Journal, coffee and linen, real hands and tables."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Rules"
+  },
+  {
+   "t": "rows",
+   "roman": true,
+   "items": [
+    {
+     "n": "1",
+     "label": "The Journal reads true orange.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Cocoa or dusty pink means the grade is wrong."
+      },
+      {
+       "t": "images",
+       "layout": "photos",
+       "items": [
+        {
+         "src": "img/brand-guide/design/demo-photo-right.jpg",
+         "alt": "Right: issue 011 in true orange and real light",
+         "caption": "Right. True orange, real light.",
+         "wide": true,
+         "w": 900,
+         "h": 602
+        },
+        {
+         "src": "img/brand-guide/design/demo-photo-wrong.jpg",
+         "alt": "Wrong: the same photo with a dusty grade and a heavy vignette",
+         "caption": "Wrong. A dusty grade and a heavy vignette. The cover reads cocoa.",
+         "wide": true,
+         "w": 900,
+         "h": 602
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "2",
+     "label": "No heavy vignettes, muddy midtones, orange-and-teal or HDR.",
+     "body": []
+    },
+    {
+     "n": "3",
+     "label": "No AI renders shown as photographs.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Mockups of unprinted issues stay internal."
+      }
+     ]
+    },
+    {
+     "n": "4",
+     "label": "Never tint a photograph into a brand color.",
+     "body": []
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Words"
+  },
+  {
+   "t": "rows",
+   "roman": true,
+   "items": [
+    {
+     "n": "1",
+     "label": "Quote exactly.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Never change other people's words to fit a layout."
+      }
+     ]
+    },
+    {
+     "n": "2",
+     "label": "Write to house style.",
+     "body": [
+      {
+       "t": "p",
+       "text": "American spelling, no em dashes, one claim and the link."
+      }
+     ]
+    },
+    {
+     "n": "3",
+     "label": "Credit every image in the caption.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Art: artist, work, date, collection. Photos: photographer."
+      }
+     ]
+    },
+    {
+     "n": "4",
+     "label": "Tag only handles confirmed to exist.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Otherwise use the name."
+      }
+     ]
+    },
+    {
+     "n": "5",
+     "label": "The Faith Received never says \"we.\"",
+     "body": [
+      {
+       "t": "p",
+       "text": "Promo posts say many translations were made with AI."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "chapter",
+   "n": "XV",
+   "text": "Creative",
+   "id": "creative"
+  },
+  {
+   "t": "split",
+   "img": {
+    "src": "img/brand-guide/design/p-mf-nostalgia-cover-v2.jpg",
+    "alt": "Mere Fidelity episode post: catacomb Good Shepherd in an arch beside a flat olive arch on ivory",
+    "w": 720,
+    "h": 900
+   },
+   "blocks": [
+    {
+     "t": "eyebrow",
+     "text": "Style one"
+    },
+    {
+     "t": "p",
+     "text": "A picture you stop for. One real work from the tradition, cut out or in a window, with one flat shape for color on a quiet, grained ground.",
+     "lede": true
+    },
+    {
+     "t": "p",
+     "note": true,
+     "text": "For article images, Instagram, carousels, Stories, Reels and regional events."
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Principles"
+  },
+  {
+   "t": "split",
+   "img": {
+    "src": "img/brand-guide/design/ref-6.jpg",
+    "alt": "Bosse's Visiting the Sick in an arch over a terracotta disc",
+    "w": 900,
+    "h": 450
+   },
+   "blocks": [
+    {
+     "t": "h4",
+     "text": "One piece of art"
+    },
+    {
+     "t": "p",
+     "text": "An engraving, icon, painting or ivory, centered with room on every side."
+    }
+   ]
+  },
+  {
+   "t": "split",
+   "img": {
+    "src": "img/brand-guide/design/ref-7.jpg",
+    "alt": "One preacher cut out twice",
+    "w": 900,
+    "h": 450
+   },
+   "blocks": [
+    {
+     "t": "h4",
+     "text": "Cut out or windowed"
+    },
+    {
+     "t": "p",
+     "text": "A silhouette, or an arch, oval or circle. Painted cutouts get a thin paper edge."
+    }
+   ]
+  },
+  {
+   "t": "split",
+   "img": {
+    "src": "img/brand-guide/design/ref-9.jpg",
+    "alt": "Justice beside an empty oval",
+    "w": 900,
+    "h": 450
+   },
+   "blocks": [
+    {
+     "t": "h4",
+     "text": "One flat shape for color"
+    },
+    {
+     "t": "p",
+     "text": "One circle, oval or arch in one ink. The lines print over it."
+    }
+   ]
+  },
+  {
+   "t": "split",
+   "img": {
+    "src": "img/brand-guide/design/ref-10.jpg",
+    "alt": "Burgkmair's Fortitude facing her hollow likeness on rust",
+    "w": 900,
+    "h": 450
+   },
+   "blocks": [
+    {
+     "t": "h4",
+     "text": "Say it twice"
+    },
+    {
+     "t": "p",
+     "text": "Doubles, mirrors, positive and negative, an empty twin window."
+    }
+   ]
+  },
+  {
+   "t": "split",
+   "img": {
+    "src": "img/brand-guide/design/ref-8.jpg",
+    "alt": "A corroded Greek bronze on oxblood",
+    "w": 900,
+    "h": 450
+   },
+   "blocks": [
+    {
+     "t": "h4",
+     "text": "A quiet ground"
+    },
+    {
+     "t": "p",
+     "text": "Flat and grained like paper. Never busy, never a gradient."
+    }
+   ]
+  },
+  {
+   "t": "split",
+   "img": {
+    "src": "img/brand-guide/design/p-mf-nostalgia-quote.jpg",
+    "alt": "Mere Fidelity quote post: a fresco band over a quote",
+    "w": 720,
+    "h": 900
+   },
+   "blocks": [
+    {
+     "t": "h4",
+     "text": "Type whispers"
+    },
+    {
+     "t": "p",
+     "text": "Usually none. IM Fell italic speaks and Source Serif small capitals label."
+    }
+   ]
+  },
+  {
+   "t": "split",
+   "img": {
+    "src": "img/brand-guide/design/p-tfr-musculus-ps23-v1.jpg",
+    "alt": "The Faith Received post: Musculus on Psalm 23",
+    "w": 720,
+    "h": 900
+   },
+   "blocks": [
+    {
+     "t": "h4",
+     "text": "Same hand, different inks"
+    },
+    {
+     "t": "p",
+     "text": "Each family keeps its own inks. The treatment stays the same."
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Rules"
+  },
+  {
+   "t": "rows",
+   "roman": true,
+   "items": [
+    {
+     "n": "1",
+     "label": "Never recolor the art or a cover.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Engraving lines stay ink, or paper on a dark ground. A flat color can sit under them."
+      },
+      {
+       "t": "images",
+       "layout": "photos",
+       "items": [
+        {
+         "src": "img/brand-guide/design/demo-tint-right.jpg",
+         "alt": "Right: St. Jerome engraving in its own black on paper",
+         "caption": "Right. Engraving in its own black on paper.",
+         "wide": true,
+         "w": 900,
+         "h": 1127
+        },
+        {
+         "src": "img/brand-guide/design/demo-tint-wrong.jpg",
+         "alt": "Wrong: the same engraving with its lines recolored terracotta",
+         "caption": "Wrong. The lines themselves recolored terracotta.",
+         "wide": true,
+         "w": 900,
+         "h": 1127
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "2",
+     "label": "An article's posts use only its feature image.",
+     "body": [
+      {
+       "t": "p",
+       "text": "In an arch, circle or oval, or whole in a frame. Type-only slides are fine."
+      },
+      {
+       "t": "images",
+       "layout": "photos",
+       "items": [
+        {
+         "src": "img/brand-guide/design/demo-article-right.jpg",
+         "alt": "Right: the Meador essay post with its own feature image in an arch",
+         "caption": "Right. The essay's own feature image, fitted into the arch.",
+         "wide": true,
+         "w": 900,
+         "h": 1127
+        },
+        {
+         "src": "img/brand-guide/design/demo-article-wrong.jpg",
+         "alt": "Wrong: a stand-in Erasmus engraving in an arch over the essay title",
+         "caption": "Wrong. A stand-in engraving that isn't from the essay.",
+         "wide": true,
+         "w": 900,
+         "h": 1127
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "3",
+     "label": "Book covers stay whole.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Never cropped to a detail. Always real color."
+      },
+      {
+       "t": "images",
+       "layout": "photos",
+       "items": [
+        {
+         "src": "img/brand-guide/design/demo-cover-right.jpg",
+         "alt": "Right: a whole book cover in real color",
+         "caption": "Right. The whole cover, real color.",
+         "wide": true,
+         "w": 900,
+         "h": 1127
+        },
+        {
+         "src": "img/brand-guide/design/demo-cover-wrong.jpg",
+         "alt": "Wrong: a detail cropped out of the same cover",
+         "caption": "Wrong. A detail cropped out of the cover.",
+         "wide": true,
+         "w": 900,
+         "h": 1127
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "4",
+     "label": "Show logos in full, small, centered at the foot.",
+     "body": [
+      {
+       "t": "p",
+       "text": "110 to 150 px wide on a 1080 canvas. Never the hero."
+      },
+      {
+       "t": "images",
+       "layout": "photos",
+       "items": [
+        {
+         "src": "img/brand-guide/design/demo-logo-right.jpg",
+         "alt": "Right: the Mere Fidelity quote post with its logo small at the foot",
+         "caption": "Right. The full logo, small, centered at the foot.",
+         "wide": true,
+         "w": 900,
+         "h": 1127
+        },
+        {
+         "src": "img/brand-guide/design/demo-logo-wrong.jpg",
+         "alt": "Wrong: the same post with the Mere Fidelity logo blown up beside the art",
+         "caption": "Wrong. The logo blown up into a hero beside the art.",
+         "wide": true,
+         "w": 900,
+         "h": 1127
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "5",
+     "label": "Reels drop filler. Essay Reels use the essay's narration.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Epidemic Sound music sits about 20 dB under the voice."
+      }
+     ]
+    },
+    {
+     "n": "6",
+     "label": "Journal posts lead with real photography.",
+     "body": [
+      {
+       "t": "p",
+       "text": "A Creative image is the second version."
+      }
+     ]
+    },
+    {
+     "n": "7",
+     "label": "Keep what matters in the center 3:4.",
+     "body": [
+      {
+       "t": "p",
+       "text": "On Stories, no copy in the top 250 px or bottom 340 px."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Anatomy"
+  },
+  {
+   "t": "p",
+   "note": true,
+   "text": "Six parts at most. An article image uses only the first three."
+  },
+  {
+   "t": "split",
+   "img": {
+    "src": "img/brand-guide/design/anatomy-creative.jpg",
+    "alt": "Christians Reading Classics post, annotated with six numbered parts",
+    "w": 1040,
+    "h": 1300
+   },
+   "blocks": [
+    {
+     "t": "list",
+     "ordered": true,
+     "items": [
+      "Art. One object, cut out or in a window. Here, a 6th-century ivory in its own color.",
+      "Shape. One flat disc, arch or oval in one ink.",
+      "Ground. Flat and quiet. Here, the Christians Reading Classics navy.",
+      "Title. IM Fell italic, one line if it fits.",
+      "Label. Source Serif small capitals: guest, author or source.",
+      "Show logo. Whole, small, centered at the foot."
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Vocabulary"
+  },
+  {
+   "t": "p",
+   "note": true,
+   "text": "Any arrangement, any window, any ground. On dark grounds the lines knock out to paper."
+  },
+  {
+   "t": "images",
+   "layout": "photos",
+   "items": [
+    {
+     "src": "img/brand-guide/design/plate-1.jpg",
+     "alt": "an arch window of The Printer over a terracotta disc on paper",
+     "caption": "Overlap. The shape behind the window. The lines print over it.",
+     "wide": true,
+     "w": 900,
+     "h": 1126
+    },
+    {
+     "src": "img/brand-guide/design/plate-2.jpg",
+     "alt": "Erasmus in an oval beside a mustard oval on sage",
+     "caption": "Pair. Art in one window, the same window in flat color beside it.",
+     "wide": true,
+     "w": 900,
+     "h": 1126
+    },
+    {
+     "src": "img/brand-guide/design/plate-3.jpg",
+     "alt": "The Binder twice in arches, in paper lines on navy",
+     "caption": "Twin. The same art twice, knocked out to paper on a dark ground.",
+     "wide": true,
+     "w": 900,
+     "h": 1126
+    },
+    {
+     "src": "img/brand-guide/design/plate-4.jpg",
+     "alt": "St. Jerome in black on stone and mirrored in paper on terracotta",
+     "caption": "Positive and negative. Black lines on the light half, paper lines mirrored on the color.",
+     "wide": true,
+     "w": 900,
+     "h": 1126
+    },
+    {
+     "src": "img/brand-guide/design/plate-5.jpg",
+     "alt": "St. Jerome in a circle over a mustard disc on oxblood, with a hairline frame",
+     "caption": "Circle with a hairline frame. A one-pixel frame, inset, at half strength.",
+     "wide": true,
+     "w": 900,
+     "h": 1126
+    },
+    {
+     "src": "img/brand-guide/design/plate-6.jpg",
+     "alt": "The Printer in an arch beside an empty olive arch on stone",
+     "caption": "The empty arch. An empty window in flat color. Mere Fidelity and the Daily Liturgy use it.",
+     "wide": true,
+     "w": 900,
+     "h": 1126
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "In use"
+  },
+  {
+   "t": "p",
+   "note": true,
+   "text": "Instagram posts for December 2, from live Mere Orthodoxy material."
+  },
+  {
+   "t": "h4",
+   "text": "Essays"
+  },
+  {
+   "t": "images",
+   "layout": "logos",
+   "items": [
+    {
+     "src": "img/brand-guide/design/p-essay-mantravadi-cover-v2.jpg",
+     "alt": "Mantravadi: feature image in a circle over a navy disc",
+     "caption": "Mantravadi: feature image in a circle over a navy disc",
+     "w": 720,
+     "h": 900
+    },
+    {
+     "src": "img/brand-guide/design/p-essay-meador-carousel-s1.jpg",
+     "alt": "Meador: feature image in an arch, title below",
+     "caption": "Meador: feature image in an arch, title below",
+     "w": 720,
+     "h": 900
+    },
+    {
+     "src": "img/brand-guide/design/p-essay-cerbus-cover.jpg",
+     "alt": "Cerbus: the dragon in a circle on mustard",
+     "caption": "Cerbus: the dragon in a circle on mustard",
+     "w": 720,
+     "h": 900
+    },
+    {
+     "src": "img/brand-guide/design/p-essay-shear-quote.jpg",
+     "alt": "Shear: twin arches, quote tile",
+     "caption": "Shear: twin arches, quote tile",
+     "w": 720,
+     "h": 900
+    },
+    {
+     "src": "img/brand-guide/design/p-essay-reardon-cover-v1.jpg",
+     "alt": "Reardon: feature image in an oval on sage",
+     "caption": "Reardon: feature image in an oval on sage",
+     "w": 720,
+     "h": 900
+    },
+    {
+     "src": "img/brand-guide/design/p-essay-ehrett-cover.jpg",
+     "alt": "Ehrett: the book cover whole over a terracotta arch",
+     "caption": "Ehrett: the book cover whole over a terracotta arch",
+     "w": 720,
+     "h": 900
+    },
+    {
+     "src": "img/brand-guide/design/p-essay-mantravadi-cover-v1.jpg",
+     "alt": "Mantravadi: the whole photo in a hairline frame",
+     "caption": "Mantravadi: the whole photo in a hairline frame",
+     "w": 720,
+     "h": 900
+    }
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Podcasts"
+  },
+  {
+   "t": "images",
+   "layout": "logos",
+   "items": [
+    {
+     "src": "img/brand-guide/design/p-mf-nostalgia-cover-v1.jpg",
+     "alt": "Mere Fidelity: the Sinai Pantocrator in an arch",
+     "caption": "Mere Fidelity: the Sinai Pantocrator in an arch",
+     "w": 720,
+     "h": 900
+    },
+    {
+     "src": "img/brand-guide/design/p-mf-nostalgia-quote.jpg",
+     "alt": "Mere Fidelity: fresco band over a quote",
+     "caption": "Mere Fidelity: fresco band over a quote",
+     "w": 720,
+     "h": 900
+    },
+    {
+     "src": "img/brand-guide/design/p-crc-advent-plate.jpg",
+     "alt": "CRC: a 6th-century ivory over a gold disc",
+     "caption": "CRC: a 6th-century ivory over a gold disc",
+     "w": 720,
+     "h": 900
+    },
+    {
+     "src": "img/brand-guide/design/p-crc-sober-plate.jpg",
+     "alt": "CRC: Dürer's Prodigal Son over a red disc",
+     "caption": "CRC: Dürer's Prodigal Son over a red disc",
+     "w": 720,
+     "h": 900
+    }
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "The Faith Received"
+  },
+  {
+   "t": "images",
+   "layout": "logos",
+   "items": [
+    {
+     "src": "img/brand-guide/design/p-tfr-musculus-ps23-v1.jpg",
+     "alt": "Musculus on Psalm 23",
+     "caption": "Musculus on Psalm 23",
+     "w": 720,
+     "h": 900
+    },
+    {
+     "src": "img/brand-guide/design/p-tfr-advent-bernard-feed.jpg",
+     "alt": "Bernard on the three advents",
+     "caption": "Bernard on the three advents",
+     "w": 720,
+     "h": 900
+    },
+    {
+     "src": "img/brand-guide/design/p-tfr-library-titlepage.jpg",
+     "alt": "Bucer, 1523 title page",
+     "caption": "Bucer, 1523 title page",
+     "w": 720,
+     "h": 900
+    }
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Daily Liturgy, Journal and Digest"
+  },
+  {
+   "t": "images",
+   "layout": "logos",
+   "items": [
+    {
+     "src": "img/brand-guide/design/p-dl-2026-12-02-feed-v1.jpg",
+     "alt": "Daily Liturgy: Isaiah over a copper disc",
+     "caption": "Daily Liturgy: Isaiah over a copper disc",
+     "w": 720,
+     "h": 900
+    },
+    {
+     "src": "img/brand-guide/design/p-journal-gift-2026-12-v1-s1.jpg",
+     "alt": "Journal gift: real studio photo first",
+     "caption": "Journal gift: real studio photo first",
+     "w": 720,
+     "h": 900
+    },
+    {
+     "src": "img/brand-guide/design/p-journal-gift-2026-12-v2.jpg",
+     "alt": "Journal gift: the cover whole over a navy arch",
+     "caption": "Journal gift: the cover whole over a navy arch",
+     "w": 720,
+     "h": 900
+    },
+    {
+     "src": "img/brand-guide/design/p-digest-week-2026-12-02-s1.jpg",
+     "alt": "This week at Mere O, slide one",
+     "caption": "This week at Mere O, slide one",
+     "w": 720,
+     "h": 900
+    }
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Books"
+  },
+  {
+   "t": "images",
+   "layout": "logos",
+   "items": [
+    {
+     "src": "img/brand-guide/design/c-02-book-of-the-year.jpg",
+     "alt": "Books of the Year, title slide",
+     "caption": "Books of the Year, title slide",
+     "w": 720,
+     "h": 900
+    },
+    {
+     "src": "img/brand-guide/design/k-02-guite-galahad-tall.jpg",
+     "alt": "Books of the Year: a whole cover",
+     "caption": "Books of the Year: a whole cover",
+     "w": 720,
+     "h": 900
+    },
+    {
+     "src": "img/brand-guide/design/k-04-jacobs-tall.jpg",
+     "alt": "Books of the Year: a whole cover",
+     "caption": "Books of the Year: a whole cover",
+     "w": 720,
+     "h": 900
+    }
+   ]
+  },
+  {
+   "t": "h4",
+   "text": "Stories and Reels"
+  },
+  {
+   "t": "images",
+   "layout": "logos",
+   "items": [
+    {
+     "src": "img/brand-guide/design/p-story-mantravadi.jpg",
+     "alt": "Story: Mantravadi",
+     "caption": "Story: Mantravadi",
+     "w": 720,
+     "h": 1280
+    },
+    {
+     "src": "img/brand-guide/design/p-essay-mantravadi-cover.jpg",
+     "alt": "Reel cover: Mantravadi, with narration and music",
+     "caption": "Reel cover: Mantravadi, with narration and music",
+     "w": 720,
+     "h": 1280
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Regional events"
+  },
+  {
+   "t": "p",
+   "note": true,
+   "text": "Graphics for meetups and mixers, from the Dallas Meet Up. The words are big and part of the idea, not a label under the picture."
+  },
+  {
+   "t": "rows",
+   "items": [
+    {
+     "label": "The type carries the idea",
+     "body": [
+      {
+       "t": "p",
+       "text": "\"Dallas\" sits on the horizon and \"Meet Up\" hangs below it like the reflection. A legend circles the sun like a coin."
+      }
+     ]
+    },
+    {
+     "label": "Set the words big",
+     "body": [
+      {
+       "t": "p",
+       "text": "The title is the largest thing on the page, or close to it. No small italic captions."
+      }
+     ]
+    },
+    {
+     "label": "The place, in real art",
+     "body": [
+      {
+       "t": "p",
+       "text": "A public-domain photo or object of the city, cut out or windowed, with one flat shape."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "images",
+   "layout": "photos",
+   "items": [
+    {
+     "src": "img/brand-guide/design/ev-dallas-a-horizon.jpg",
+     "alt": "Horizon: the skyline and its reflection in a sun, the title split by the horizon line",
+     "caption": "Horizon: the skyline and its reflection in a sun, the title split by the horizon line",
+     "wide": true,
+     "w": 1200,
+     "h": 675
+    },
+    {
+     "src": "img/brand-guide/design/ev-dallas-b-spine.jpg",
+     "alt": "Spine: \"DALLAS\" up the left edge, the skyline against the sun",
+     "caption": "Spine: \"DALLAS\" up the left edge, the skyline against the sun",
+     "wide": true,
+     "w": 1200,
+     "h": 675
+    },
+    {
+     "src": "img/brand-guide/design/ev-dallas-c-behind-the-city.jpg",
+     "alt": "Behind the city: the towers stand in front of a giant \"Meet Up\"",
+     "caption": "Behind the city: the towers stand in front of a giant \"Meet Up\"",
+     "wide": true,
+     "w": 1200,
+     "h": 675
+    },
+    {
+     "src": "img/brand-guide/design/ev-dallas-d-coin-legend.jpg",
+     "alt": "Coin legend: \"DALLAS · MEET UP\" around the sun",
+     "caption": "Coin legend: \"DALLAS · MEET UP\" around the sun",
+     "wide": true,
+     "w": 1200,
+     "h": 675
+    }
+   ]
   },
   {
    "t": "h3",
@@ -3769,421 +5631,972 @@
   {
    "t": "table",
    "head": [
-    "Role",
-    "Face",
+    "Format",
     "Size",
-    "Line height"
+    "Keep in mind"
    ],
    "rows": [
     [
-     "Hero headline",
-     "IM Fell",
-     "38–62px",
-     "1.05"
+     "Article image",
+     "2000 × 1000 px",
+     "Focal point in the central 80%. Link previews crop to 16:9."
     ],
     [
-     "Section heading",
-     "IM Fell",
-     "36–52px",
-     "1.1"
+     "Event graphic",
+     "1920 × 1080 px",
+     "Start horizontal. Re-lay out for feed, Story or Eventbrite. Don't crop."
     ],
     [
-     "Entry title",
-     "Source Serif 600",
-     "20–28px",
-     "1.2"
+     "Feed post, carousel",
+     "1080 × 1350 px",
+     "The grid crops to the center 3:4. Up to 10 slides."
     ],
     [
-     "Article body",
-     "Source Serif 400",
-     "19px (17 on phones)",
-     "1.7"
+     "Story",
+     "1080 × 1920 px",
+     "No copy in the top 250 px or bottom 340 px."
     ],
     [
-     "Site body",
-     "Source Serif 400",
-     "17px",
-     "1.6"
-    ],
-    [
-     "Figures",
-     "Source Serif 600",
-     "32–40px",
-     "1.0"
-    ],
-    [
-     "Numerals",
-     "Source Serif 600 in terracotta, tracked",
-     "14–16px",
-     "1.2"
-    ],
-    [
-     "Eyebrow",
-     "Source Serif 600 in capitals",
-     "11px, tracked 0.22em",
-     "1.2"
+     "Reel and cover",
+     "1080 × 1920 px, H.264",
+     "Captions burned in. The cover is a Creative image. About −14 LUFS."
     ]
-   ],
-   "num": [
-    2,
-    3
    ]
-  },
-  {
-   "t": "p",
-   "text": "There's no sans serif anywhere. Monospace is only for code. Minion Pro was the body face in the first guide and it's gone from the web. The redesigned Journal sets in IM Fell and Source Serif 4. The Daily Liturgy uses Source Serif 4 alone."
   },
   {
    "t": "chapter",
    "n": "XVI",
-   "text": "The page",
-   "id": "devices"
+   "text": "Article images",
+   "id": "articles"
+  },
+  {
+   "t": "eyebrow",
+   "text": "Creative · Article images"
+  },
+  {
+   "t": "h3",
+   "text": "The header on every essay"
+  },
+  {
+   "t": "p",
+   "text": "Read the essay, pick one idea it argues, and find a real public-domain work that can carry it.",
+   "lede": true
+  },
+  {
+   "t": "images",
+   "layout": "photos",
+   "items": [
+    {
+     "src": "img/brand-guide/design/ref-6.jpg",
+     "alt": "Shepherding the Dying",
+     "caption": "Shepherding the Dying. Bosse's Visiting the Sick in an arch, a terracotta disc under the patient.",
+     "wide": true,
+     "w": 900,
+     "h": 450
+    },
+    {
+     "src": "img/brand-guide/design/ref-7.jpg",
+     "alt": "The Book of Homilies for Consumerist Megachurches",
+     "caption": "The Book of Homilies for Consumerist Megachurches. One preacher cut out twice: the same sermon, preached twice.",
+     "wide": true,
+     "w": 900,
+     "h": 450
+    },
+    {
+     "src": "img/brand-guide/design/ref-8.jpg",
+     "alt": "Church Age Mindset",
+     "caption": "Church Age Mindset. A corroded Greek bronze on oxblood: the Bronze Age ideal, broken.",
+     "wide": true,
+     "w": 900,
+     "h": 450
+    },
+    {
+     "src": "img/brand-guide/design/ref-9.jpg",
+     "alt": "Reviving the Christian Right",
+     "caption": "Reviving the Christian Right. Justice beside an empty oval where Mercy should be.",
+     "wide": true,
+     "w": 900,
+     "h": 450
+    },
+    {
+     "src": "img/brand-guide/design/ref-10.jpg",
+     "alt": "Courage and Its Semblances",
+     "caption": "Courage and Its Semblances. Burgkmair's Fortitude facing her hollow likeness on rust.",
+     "wide": true,
+     "w": 900,
+     "h": 450
+    },
+    {
+     "src": "img/brand-guide/design/h-psalms.jpg",
+     "alt": "The Poetry of Psalms",
+     "caption": "The Poetry of Psalms. One engraving in three panels, ink on ochre, cream and lapis, like verse columns.",
+     "wide": true,
+     "w": 1200,
+     "h": 600
+    },
+    {
+     "src": "img/brand-guide/design/h-democracy.jpg",
+     "alt": "Democracy Is More Than Elections",
+     "caption": "Democracy Is More Than Elections. A listening crowd in tiles, the speaker's place in flat terracotta.",
+     "wide": true,
+     "w": 1200,
+     "h": 600
+    },
+    {
+     "src": "img/brand-guide/design/h-healthy.jpg",
+     "alt": "Healthy Preparation",
+     "caption": "Healthy Preparation. Millet's sower over a plowed field, between moss and burnt orange.",
+     "wide": true,
+     "w": 1200,
+     "h": 600
+    },
+    {
+     "src": "img/brand-guide/design/h-beast.jpg",
+     "alt": "The Beast Returns",
+     "caption": "The Beast Returns. Dürer's Rhinoceros in a round window on dull red.",
+     "wide": true,
+     "w": 1200,
+     "h": 600
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Right and wrong"
+  },
+  {
+   "t": "p",
+   "note": true,
+   "text": "Four tries at one essay, The Crisis of Group Identity."
+  },
+  {
+   "t": "images",
+   "layout": "photos",
+   "items": [
+    {
+     "src": "img/brand-guide/design/h-callot.jpg",
+     "alt": "Wrong: wrong essay",
+     "caption": "Wrong: wrong essay. A good design. Ian: \"not right\" for this essay.",
+     "wide": true,
+     "w": 1200,
+     "h": 600
+    },
+    {
+     "src": "img/brand-guide/design/h-group-v3.jpg",
+     "alt": "Wrong: color on figures",
+     "caption": "Wrong: color on figures. Washes on a banner, a coat, a headcloth. Ian: \"More abstract splashes.\"",
+     "wide": true,
+     "w": 1200,
+     "h": 600
+    },
+    {
+     "src": "img/brand-guide/design/h-group-v5.jpg",
+     "alt": "Wrong: too bright",
+     "caption": "Wrong: too bright. Ian: \"Good coverage, but too bright.\"",
+     "wide": true,
+     "w": 1200,
+     "h": 600
+    },
+    {
+     "src": "img/brand-guide/design/h-group-v6.jpg",
+     "alt": "Right: approved",
+     "caption": "Right: approved. Abstract, muted washes over the whole print. Faces stay readable.",
+     "wide": true,
+     "w": 1200,
+     "h": 600
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Three modes"
+  },
+  {
+   "t": "p",
+   "note": true,
+   "text": "A range, not a template. The essay's tone picks the mode."
+  },
+  {
+   "t": "split",
+   "img": {
+    "src": "img/brand-guide/design/ref-10.jpg",
+    "alt": "Conceptual mode example",
+    "w": 900,
+    "h": 450
+   },
+   "blocks": [
+    {
+     "t": "h4",
+     "text": "Conceptual"
+    },
+    {
+     "t": "p",
+     "text": "When: An argument that can be staged."
+    },
+    {
+     "t": "p",
+     "text": "How: One image cut out, windowed, doubled or inverted, with one flat color."
+    }
+   ]
+  },
+  {
+   "t": "split",
+   "img": {
+    "src": "img/brand-guide/design/h-group-v2.jpg",
+    "alt": "Direct mode example",
+    "w": 1200,
+    "h": 600
+   },
+   "blocks": [
+    {
+     "t": "h4",
+     "text": "Direct"
+    },
+    {
+     "t": "p",
+     "text": "When: A serious or grieving essay."
+    },
+    {
+     "t": "p",
+     "text": "How: One image kept mostly whole, with grain, light and a hairline frame."
+    }
+   ]
+  },
+  {
+   "t": "split",
+   "img": {
+    "src": "img/brand-guide/design/h-group-v6.jpg",
+    "alt": "Color print mode example",
+    "w": 1200,
+    "h": 600
+   },
+   "blocks": [
+    {
+     "t": "h4",
+     "text": "Color print"
+    },
+    {
+     "t": "p",
+     "text": "When: A direct image that needs to pop."
+    },
+    {
+     "t": "p",
+     "text": "How: Line work over large, muted washes, with a few paper gaps."
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Principles and rules"
+  },
+  {
+   "t": "h4",
+   "text": "Principles"
   },
   {
    "t": "rows",
    "items": [
     {
-     "label": "The highlight",
+     "label": "One idea from the essay",
      "body": [
       {
        "t": "p",
-       "text": "A terracotta band sits behind the key words of a headline and sweeps in once from the left as the page loads. We use it where other publications would use italics."
+       "text": "The device carries the meaning. An empty oval is the missing virtue."
       }
      ]
     },
     {
-     "label": "The flourish",
+     "label": "Match the tone",
      "body": [
       {
        "t": "p",
-       "text": "A pilcrow between two hairlines marks a break between sections. A fleuron closes a long list."
+       "text": "A good design can still be wrong for its essay."
       }
      ]
     },
     {
-     "label": "The drop cap",
+     "label": "Strong art first",
      "body": [
       {
        "t": "p",
-       "text": "The first letter of an opening paragraph gets IM Fell and terracotta. It sits in the line instead of floating beside it."
+       "text": "Clear forms that read at phone size. If it isn't working, change the source before the treatment."
       }
      ]
     },
     {
-     "label": "Roman numerals",
+     "label": "Few, bold moves",
      "body": [
       {
        "t": "p",
-       "text": "We number with Roman numerals when the order means something, as with the Journal's sections. They set in Source Serif, never IM Fell. Ordinary lists don't get them."
+       "text": "One image, one color, grain. Hard edges look intentional."
       }
      ]
     },
     {
-     "label": "Hairlines",
+     "label": "Each alone, the set together",
      "body": [
       {
        "t": "p",
-       "text": "Every rule on screen is one pixel in the rule color. Frames in print and video use a heavier line with a weight of 3."
-      }
-     ]
-    },
-    {
-     "label": "Paper",
-     "body": [
-      {
-       "t": "p",
-       "text": "Tan sections and the navigation carry a faint paper texture. Nothing else does."
-      }
-     ]
-    },
-    {
-     "label": "Portraits",
-     "body": [
-      {
-       "t": "p",
-       "text": "Contributors appear in circles. When there's no photo, the circle shows their initial in Source Serif."
-      }
-     ]
-    },
-    {
-     "label": "The dark band",
-     "body": [
-      {
-       "t": "p",
-       "text": "Each page opens on a dark hero and usually has one more dark band lower down. A soft terracotta glow sits in one corner."
+       "text": "No two share a layout and palette."
       }
      ]
     }
    ]
   },
   {
-   "t": "buttons",
+   "t": "h4",
+   "text": "Rules"
+  },
+  {
+   "t": "rows",
+   "roman": true,
    "items": [
     {
-     "text": "Read the Journal"
+     "n": "1",
+     "label": "No text of any kind.",
+     "body": [
+      {
+       "t": "p",
+       "text": "No titles, captions, logos or lettering. Crop printed captions from the source."
+      }
+     ]
     },
     {
-     "text": "Become a Member",
-     "solid": true
+     "n": "2",
+     "label": "Real public-domain art only.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Never generated. The Met Open Access, Rijksmuseum, Wikimedia Commons."
+      }
+     ]
+    },
+    {
+     "n": "3",
+     "label": "Log the source and credit the artist.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Source details in a note beside the file. The artist in Ghost's caption."
+      }
+     ]
+    },
+    {
+     "n": "4",
+     "label": "A person picks what ships.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Ian or an editor chooses every header."
+      }
+     ]
+    },
+    {
+     "n": "5",
+     "label": "2000 × 1000 px.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Focal point in the central 80%."
+      }
+     ]
+    },
+    {
+     "n": "6",
+     "label": "Engraving lines stay ink.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Black, or paper on a dark ground. A flat color can sit under them."
+      }
+     ]
+    },
+    {
+     "n": "7",
+     "label": "Color-print washes are abstract and muted.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Large shapes, not color on figures. Faces stay readable."
+      }
+     ]
     }
-   ],
-   "portrait": "J"
-  },
-  {
-   "t": "h3",
-   "text": "The button"
-  },
-  {
-   "t": "p",
-   "text": "There's one button on the site. It rests hollow inside a thin ink outline with 3px corners. Its label is in sentence case. When you hover, terracotta sweeps across it from the left."
-  },
-  {
-   "t": "p",
-   "text": "Each page gets one solid button for its main ask. On a dark band the outline turns white."
-  },
-  {
-   "t": "h3",
-   "text": "What we leave out"
-  },
-  {
-   "t": "p",
-   "text": "We don't use floating cards with shadows or pill-shaped buttons. Nothing scrolls inside its own box on the page, though sidebars and drawers are fine. We skip decorative gradients, emoji and badges. Motion stays under a third of a second and respects a reader's reduced-motion setting."
+   ]
   },
   {
    "t": "chapter",
    "n": "XVII",
-   "text": "Photography",
-   "id": "photo"
+   "text": "Clean",
+   "id": "clean"
+  },
+  {
+   "t": "eyebrow",
+   "text": "Style two"
   },
   {
    "t": "p",
-   "lede": true,
-   "text": "We want our photos to look like a lifestyle shoot on Fujifilm film. Shoot in real light and put the Journal in someone's hands."
+   "text": "A page you read. A short headline, the terracotta highlight on the word that matters, and a real photo or a whole engraving.",
+   "lede": true
+  },
+  {
+   "t": "p",
+   "note": true,
+   "text": "For paid ads, slides, print, email, reports and one-pagers."
   },
   {
    "t": "images",
-   "layout": "grid",
+   "layout": "photos",
    "items": [
     {
-     "src": "img/brand-guide/IMG_9806.jpg",
-     "alt": "Journal on a table in soft light",
-     "w": 900,
-     "h": 600,
-     "caption": "Airy"
-    },
-    {
-     "src": "img/brand-guide/IMG_9782.jpg",
-     "alt": "Journal in hard shade",
-     "w": 900,
-     "h": 600,
-     "caption": "Dark"
-    },
-    {
-     "src": "img/brand-guide/IMG_9844.jpg",
-     "alt": "Journal with prism light",
-     "w": 900,
-     "h": 600,
-     "caption": "Airy with flare"
-    },
-    {
-     "src": "img/brand-guide/journal-cover.jpg",
-     "alt": "Cover of Issue 011",
-     "w": 900,
-     "h": 599,
-     "caption": "The cover reads true orange"
+     "src": "img/brand-guide/design/g-slide-A2-cafe-arch.jpg",
+     "alt": "Clean example: reader in an orange shirt in an arch window beside Shaping the conversations, highlighted",
+     "wide": true,
+     "w": 1200,
+     "h": 676
     }
    ]
   },
   {
-   "t": "p",
-   "text": "Let the light decide. A frame shot in hard shade can go dark with true blacks. A frame in sun or through glass stays bright with clean whites. Never darken it."
+   "t": "h3",
+   "text": "Principles"
   },
   {
-   "t": "p",
-   "text": "Film character comes from color. Look for true oranges and skin, greens leaning toward olive, highlights that roll off softly and a fine grain. Keep it restrained. That means no heavy vignettes, muddy midtones, orange-and-teal grading or HDR."
-  },
-  {
-   "t": "p",
-   "text": "The Journal's cover has to read as a saturated orange. If it looks cocoa or dusty pink, the grade is wrong."
-  },
-  {
-   "t": "p",
-   "text": "Our subjects are books, the Journal, coffee and linen. The hands and tables are real. We don't present AI renders as photographs. Our mockups of an issue we haven't printed stay internal."
-  },
-  {
-   "t": "p",
-   "text": [
-    "The recipe and presets are in ",
+   "t": "split",
+   "img": {
+    "src": "img/brand-guide/design/g-slide-01-think-in-centuries.jpg",
+    "alt": "Slide: Think in centuries",
+    "w": 1200,
+    "h": 676
+   },
+   "blocks": [
     {
-     "code": "brand/photos/"
+     "t": "h4",
+     "text": "Type leads"
     },
-    ". The photographer agent applies them."
+    {
+     "t": "p",
+     "text": "A short Source Serif headline, as large as the layout allows."
+    }
+   ]
+  },
+  {
+   "t": "split",
+   "img": {
+    "src": "img/brand-guide/design/g-slide-C-nicaea-to-now.jpg",
+    "alt": "Slide: From Nicaea to now",
+    "w": 1200,
+    "h": 676
+   },
+   "blocks": [
+    {
+     "t": "h4",
+     "text": "The highlight"
+    },
+    {
+     "t": "p",
+     "text": "A terracotta band behind the key word, where others use italic."
+    }
+   ]
+  },
+  {
+   "t": "split",
+   "img": {
+    "src": "img/brand-guide/design/g-slide-A-shaping-candle.jpg",
+    "alt": "Slide: the Journal's candle drawing",
+    "w": 1200,
+    "h": 676
+   },
+   "blocks": [
+    {
+     "t": "h4",
+     "text": "Two grounds"
+    },
+    {
+     "t": "p",
+     "text": "Warm ink, or paper and tan with a faint texture."
+    }
+   ]
+  },
+  {
+   "t": "split",
+   "img": {
+    "src": "img/brand-guide/design/g-slide-A2-cafe-arch.jpg",
+    "alt": "Slide: the reader in an arch",
+    "w": 1200,
+    "h": 676
+   },
+   "blocks": [
+    {
+     "t": "h4",
+     "text": "Real life, real light"
+    },
+    {
+     "t": "p",
+     "text": "Real people reading the Journal, in Fujifilm color."
+    }
+   ]
+  },
+  {
+   "t": "split",
+   "img": {
+    "src": "img/brand-guide/design/g-slide-F-durer-arch.jpg",
+    "alt": "Slide: Dürer's Jerome in an arch",
+    "w": 1200,
+    "h": 676
+   },
+   "blocks": [
+    {
+     "t": "h4",
+     "text": "The tradition, whole"
+    },
+    {
+     "t": "p",
+     "text": "Complete engravings in their own black, in a frame or arch."
+    }
+   ]
+  },
+  {
+   "t": "split",
+   "img": {
+    "src": "img/brand-guide/design/g-half-P2-faith-received.jpg",
+    "alt": "Half page: The Faith Received",
+    "w": 1200,
+    "h": 830
+   },
+   "blocks": [
+    {
+     "t": "h4",
+     "text": "Air and order"
+    },
+    {
+     "t": "p",
+     "text": "Lockup, headline, one line, the ask. Left-aligned."
+    }
+   ]
+  },
+  {
+   "t": "split",
+   "img": {
+    "src": "img/brand-guide/design/g-half-P5-all-four.jpg",
+    "alt": "Half page: all four",
+    "w": 1200,
+    "h": 830
+   },
+   "blocks": [
+    {
+     "t": "h4",
+     "text": "Products as objects"
+    },
+    {
+     "t": "p",
+     "text": "Real covers side by side, each with the corner badge."
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Rules"
+  },
+  {
+   "t": "rows",
+   "roman": true,
+   "items": [
+    {
+     "n": "1",
+     "label": "The lockup is on every piece.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Color on light grounds, white on ink and photos. The icon below 140 px wide."
+      }
+     ]
+    },
+    {
+     "n": "2",
+     "label": "One highlight, on one to three words.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Secondary terracotta #c1593c. Never two, never bright orange."
+      },
+      {
+       "t": "images",
+       "layout": "photos",
+       "items": [
+        {
+         "src": "img/brand-guide/design/demo-hl-right.jpg",
+         "alt": "Right: the Think in centuries slide with one highlight",
+         "caption": "Right. One band, behind the word that carries the idea.",
+         "wide": true,
+         "w": 900,
+         "h": 508
+        },
+        {
+         "src": "img/brand-guide/design/demo-hl-wrong.jpg",
+         "alt": "Wrong: Think in centuries with three highlights, one in bright orange",
+         "caption": "Wrong. Three highlights, one in bright orange.",
+         "wide": true,
+         "w": 900,
+         "h": 508
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "3",
+     "label": "No large areas of Primary #ee7d51.",
+     "body": [
+      {
+       "t": "p",
+       "text": "It is an accent."
+      }
+     ]
+    },
+    {
+     "n": "4",
+     "label": "Source Serif and IM Fell, both roman.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Source Serif for headlines, body and every number. IM Fell for one display word or a title."
+      }
+     ]
+    },
+    {
+     "n": "5",
+     "label": "Headlines run ten words or fewer.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Longer is body copy."
+      }
+     ]
+    },
+    {
+     "n": "6",
+     "label": "The Daily Liturgy keeps its own colors.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Copper #96694c on gray #e2e2e2, Source Serif only."
+      }
+     ]
+    },
+    {
+     "n": "7",
+     "label": "Products appear as full covers.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Each with the terracotta corner badge."
+      }
+     ]
+    },
+    {
+     "n": "8",
+     "label": "The ask goes small, at the foot.",
+     "body": [
+      {
+       "t": "p",
+       "text": "The address and one action. A button in email."
+      }
+     ]
+    },
+    {
+     "n": "9",
+     "label": "Engravings appear whole, in their own black.",
+     "body": [
+      {
+       "t": "p",
+       "text": "Never toned or cropped to a fragment."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Anatomy"
+  },
+  {
+   "t": "p",
+   "note": true,
+   "text": "The order the eye takes. Every Clean piece keeps it."
+  },
+  {
+   "t": "images",
+   "layout": "photos",
+   "items": [
+    {
+     "src": "img/brand-guide/design/anatomy-clean.jpg",
+     "alt": "From Nicaea to now, annotated with five numbered parts",
+     "wide": true,
+     "w": 1200,
+     "h": 677
+    }
+   ]
+  },
+  {
+   "t": "list",
+   "ordered": true,
+   "items": [
+    "Lockup. Top left. It does the work of an eyebrow.",
+    "Headline. Ten words or fewer, as large as it fits.",
+    "Highlight. One band, behind the word that carries the idea.",
+    "One line. What Mere Orthodoxy is or does.",
+    "The ask. The address and one action, small, at the foot."
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Type"
+  },
+  {
+   "t": "p",
+   "note": true,
+   "text": "The lockup changes color with the ground. The highlight never does."
+  },
+  {
+   "t": "images",
+   "layout": "photos",
+   "items": [
+    {
+     "src": "img/brand-guide/design/clean-spec-1.jpg",
+     "alt": "Ink specimen with the reader in an arch",
+     "caption": "On ink: white lockup, paper type.",
+     "wide": true,
+     "w": 1124,
+     "h": 634
+    },
+    {
+     "src": "img/brand-guide/design/clean-spec-2.jpg",
+     "alt": "Paper specimen with an engraving framed whole",
+     "caption": "On paper: color lockup, ink type, a terracotta ask.",
+     "wide": true,
+     "w": 1124,
+     "h": 634
+    },
+    {
+     "src": "img/brand-guide/design/clean-spec-3.jpg",
+     "alt": "Ink specimen with the Journal photograph at the edge",
+     "caption": "A photo can run to the edge of a dark piece.",
+     "wide": true,
+     "w": 1124,
+     "h": 634
+    },
+    {
+     "src": "img/brand-guide/design/clean-spec-4.jpg",
+     "alt": "Tan specimen, type only",
+     "caption": "Type alone, when the line is strong.",
+     "wide": true,
+     "w": 1124,
+     "h": 634
+    }
+   ]
+  },
+  {
+   "t": "table",
+   "head": [
+    "Role",
+    "Face",
+    "1920 slide",
+    "1080 feed ad"
+   ],
+   "rows": [
+    [
+     "Headline",
+     "Source Serif 4",
+     "96 to 140 px",
+     "80 to 100 px"
+    ],
+    [
+     "Display word",
+     "IM Fell, one word",
+     "up to 280 px",
+     "up to 200 px"
+    ],
+    [
+     "One line",
+     "Source Serif 4",
+     "28 to 32 px",
+     "32 to 36 px"
+    ],
+    [
+     "Tagline",
+     "Source Serif 4",
+     "26 px",
+     "not used"
+    ],
+    [
+     "The ask",
+     "Source Serif 4, semibold",
+     "24 to 28 px",
+     "28 px"
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "In use"
+  },
+  {
+   "t": "p",
+   "note": true,
+   "text": "The TGC27 sponsorship set: slides and half-page program ads."
+  },
+  {
+   "t": "images",
+   "layout": "photos",
+   "items": [
+    {
+     "src": "img/brand-guide/design/g-slide-C-nicaea-to-now.jpg",
+     "alt": "Slide: From Nicaea to now",
+     "caption": "Slide: From Nicaea to now",
+     "wide": true,
+     "w": 1200,
+     "h": 676
+    },
+    {
+     "src": "img/brand-guide/design/g-slide-A2-cafe-arch.jpg",
+     "alt": "Slide: the reader in an arch",
+     "caption": "Slide: the reader in an arch",
+     "wide": true,
+     "w": 1200,
+     "h": 676
+    },
+    {
+     "src": "img/brand-guide/design/g-slide-01-think-in-centuries.jpg",
+     "alt": "Slide: Think in centuries",
+     "caption": "Slide: Think in centuries",
+     "wide": true,
+     "w": 1200,
+     "h": 676
+    },
+    {
+     "src": "img/brand-guide/design/g-slide-02-handle-more.jpg",
+     "alt": "Slide: Your people can handle more",
+     "caption": "Slide: Your people can handle more",
+     "wide": true,
+     "w": 1200,
+     "h": 676
+    },
+    {
+     "src": "img/brand-guide/design/g-slide-A4-journal-stool.jpg",
+     "alt": "Slide: the Journal on a stool",
+     "caption": "Slide: the Journal on a stool",
+     "wide": true,
+     "w": 1200,
+     "h": 676
+    },
+    {
+     "src": "img/brand-guide/design/g-slide-F-durer-arch.jpg",
+     "alt": "Slide: Dürer's Jerome in an arch",
+     "caption": "Slide: Dürer's Jerome in an arch",
+     "wide": true,
+     "w": 1200,
+     "h": 676
+    },
+    {
+     "src": "img/brand-guide/design/g-slide-A-shaping-candle.jpg",
+     "alt": "Slide: the Journal's candle drawing",
+     "caption": "Slide: the Journal's candle drawing",
+     "wide": true,
+     "w": 1200,
+     "h": 676
+    },
+    {
+     "src": "img/brand-guide/design/g-slide-E-candle-paper.jpg",
+     "alt": "Slide: the candle on paper",
+     "caption": "Slide: the candle on paper",
+     "wide": true,
+     "w": 1200,
+     "h": 676
+    },
+    {
+     "src": "img/brand-guide/design/g-half-P1-journal.jpg",
+     "alt": "Half page: the Journal",
+     "caption": "Half page: the Journal",
+     "wide": true,
+     "w": 1200,
+     "h": 830
+    },
+    {
+     "src": "img/brand-guide/design/g-half-P2-faith-received.jpg",
+     "alt": "Half page: The Faith Received",
+     "caption": "Half page: The Faith Received",
+     "wide": true,
+     "w": 1200,
+     "h": 830
+    },
+    {
+     "src": "img/brand-guide/design/g-half-P3-daily-liturgy.jpg",
+     "alt": "Half page: the Daily Liturgy in its own colors",
+     "caption": "Half page: the Daily Liturgy in its own colors",
+     "wide": true,
+     "w": 1200,
+     "h": 830
+    },
+    {
+     "src": "img/brand-guide/design/g-half-P4-podcasts.jpg",
+     "alt": "Half page: the podcasts as covers",
+     "caption": "Half page: the podcasts as covers",
+     "wide": true,
+     "w": 1200,
+     "h": 830
+    },
+    {
+     "src": "img/brand-guide/design/g-half-P5-all-four.jpg",
+     "alt": "Half page: all four",
+     "caption": "Half page: all four",
+     "wide": true,
+     "w": 1200,
+     "h": 830
+    }
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Sizes"
+  },
+  {
+   "t": "table",
+   "head": [
+    "Format",
+    "Size",
+    "Keep in mind"
+   ],
+   "rows": [
+    [
+     "Slide",
+     "16:9, 3840 × 2160 px",
+     "Lockup about 600 px wide on a 1920 canvas."
+    ],
+    [
+     "Email ad",
+     "1920 × 1080 px",
+     "A button with the tracking link replaces the address."
+    ],
+    [
+     "Print ad",
+     "Trim plus 0.125 in bleed",
+     "0.5 in margin, CMYK, 300 dpi, PDF/X-1a, vector type."
+    ],
+    [
+     "Partner logo",
+     "350 × 150 px PNG",
+     "Full lockup. The icon only below 140 px wide."
+    ],
+    [
+     "Paid social",
+     "1080 × 1350 and 1080 × 1920 px",
+     "Creative's safe zones, in the Clean style."
+    ]
    ]
   },
   {
    "t": "chapter",
    "n": "XVIII",
-   "text": "Sub-brands",
-   "id": "sub"
-  },
-  {
-   "t": "p",
-   "text": "The Daily Liturgy has its own look. The Faith Received uses the magazine's look with a few rules of its own. Christians Reading Classics and the forums are in chapters IV and VIII."
-  },
-  {
-   "t": "h3",
-   "text": "The Daily Liturgy"
-  },
-  {
-   "t": "split",
-   "img": {
-    "src": "img/brand-guide/daily-liturgy.jpg",
-    "alt": "The Daily Liturgy podcast cover",
-    "w": 400,
-    "h": 400,
-    "sq": true
-   },
-   "blocks": [
-    {
-     "t": "swatches",
-     "cols": 2,
-     "items": [
-      {
-       "name": "Ground",
-       "hex": "#e2e2e2"
-      },
-      {
-       "name": "Copper",
-       "hex": "#96694C"
-      },
-      {
-       "name": "Light copper",
-       "hex": "#b8866a"
-      },
-      {
-       "name": "Text",
-       "hex": "#1c1917"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "t": "p",
-   "text": "Coram Deo Church makes The Daily Liturgy in partnership with Mere Orthodoxy. It wears copper on a gray ground and never the magazine's terracotta or tan."
-  },
-  {
-   "t": "p",
-   "text": "Everything sets in Source Serif 4. The script wordmark is its only display element, so IM Fell never appears. Its signature is the copper double rule from the podcast cover. The rule is inset from the edge and has a scalloped ornament in each corner."
-  },
-  {
-   "t": "p",
-   "text": "Section labels are uppercase and letterspaced. Always show the address as dailyliturgy.com."
-  },
-  {
-   "t": "h3",
-   "text": "The Faith Received"
-  },
-  {
-   "t": "p",
-   "text": "The library uses the magazine's colors and its one button. Its tools stay compact. Body text runs 15 to 16px and the headers are slim."
-  },
-  {
-   "t": "p",
-   "text": "IM Fell appears only on chapter titles, shelf names and period pieces like a title page. The library speaks for the texts. Its descriptions never say \"we\" or explain where Mere Orthodoxy stands."
-  },
-  {
-   "t": "chapter",
-   "n": "XIX",
-   "text": "Brand pieces",
-   "id": "pieces"
-  },
-  {
-   "t": "h3",
-   "text": "Quote cards"
-  },
-  {
-   "t": "p",
-   "text": "One template makes quote cards in five sizes: link, portrait, square, story and X. Each brand gets its own version. Ours sets the quote in Source Serif on the page color with a short terracotta rule above it. The speaker goes in small terracotta capitals with the source under them. The lockup sits at the foot. The Faith Received's cards use cream and the library's name instead of the logo."
-  },
-  {
-   "t": "images",
-   "layout": "grid",
-   "items": [
-    {
-     "src": "img/brand-guide/quote-cards-mo.jpg",
-     "alt": "Mere Orthodoxy quote cards in five sizes",
-     "w": 1400,
-     "h": 471,
-     "caption": "Mere Orthodoxy",
-     "wide": true
-    },
-    {
-     "src": "img/brand-guide/quote-cards-tfr.jpg",
-     "alt": "The Faith Received quote cards in five sizes",
-     "w": 1400,
-     "h": 471,
-     "caption": "The Faith Received",
-     "wide": true
-    }
-   ]
-  },
-  {
-   "t": "p",
-   "text": [
-    "The template, masters and samples are in ",
-    {
-     "code": "brand/tfr-quote-templates/"
-    },
-    ". Mere Fidelity and Christians Reading Classics have their own sets there too."
-   ]
-  },
-  {
-   "t": "h3",
-   "text": "Ads"
-  },
-  {
-   "t": "split",
-   "img": {
-    "src": "img/brand-guide/ad-think-again.jpg",
-    "alt": "Ad reading Think Again over a photo of a reader holding the Journal",
-    "w": 800,
-    "h": 800,
-    "caption": "A membership ad",
-    "sq": true
-   },
-   "blocks": [
-    {
-     "t": "p",
-     "text": "A membership ad pairs two or three words of IM Fell with the highlight on tan. A real photo of someone reading the Journal fills the rest. The photo gets one rounded corner."
-    }
-   ]
-  },
-  {
-   "t": "h3",
-   "text": "Seasonal promotions"
-  },
-  {
-   "t": "images",
-   "layout": "grid",
-   "items": [
-    {
-     "src": "img/brand-guide/christmas-promo.jpg",
-     "alt": "Issues of the Journal on green plaid with pine and red berries",
-     "w": 1200,
-     "h": 799,
-     "caption": "Christmas 2026",
-     "wide": true
-    }
-   ]
-  },
-  {
-   "t": "p",
-   "text": "Seasonal campaigns get their own shoot. The Christmas 2026 set lays the Journal on plaid with pine and berries. It follows the same film recipe as every other shoot."
-  },
-  {
-   "t": "chapter",
-   "n": "XX",
    "text": "Channels",
    "id": "channels"
   },
@@ -4312,11 +6725,11 @@
   },
   {
    "t": "p",
-   "text": "We push The Daily Liturgy at Advent, Lent and Ordinary Time. Members hear each Journal theme about three months before the issue arrives. Year-end giving runs from two weeks before Giving Tuesday through December 31."
+   "text": "We push The Daily Liturgy at Advent, Lent and Ordinary Time. Members hear each Journal theme about three months before the issue arrives. Year-end giving runs from early October through December 31 (chapter X)."
   },
   {
    "t": "chapter",
-   "n": "XXI",
+   "n": "XIX",
    "text": "Partners",
    "id": "partners"
   },
@@ -4405,7 +6818,7 @@
   },
   {
    "t": "chapter",
-   "n": "XXII",
+   "n": "XX",
    "text": "What changed",
    "id": "changed"
   },
@@ -4433,9 +6846,9 @@
      "Christian Renewal for the Common Good."
     ],
     [
-     "BrandScript",
-     "Written for the first guide",
-     "Kept and updated with 2026 figures"
+     "Messaging",
+     "A BrandScript written for the first guide",
+     "Rebuilt in December 2026 from Mark Kremer's year-end message, with one-liners, two BrandScripts and the campaign rules"
     ],
     [
      "Positioning",
@@ -4450,7 +6863,27 @@
     [
      "Display face",
      "IM Fell for headlines and italic subheads",
-     "IM Fell for title pages and chapter titles. Never on numbers. No italics anywhere."
+     "IM Fell for title pages and chapter titles. Never on numbers. Italic only in the Creative style."
+    ],
+    [
+     "Design",
+     "One look",
+     "Two styles. Creative leads with art, for article images, social and events. Clean leads with a headline, for ads, slides, print, email and reports."
+    ],
+    [
+     "Show logos",
+     [],
+     "Used in full, small, at the foot. Never typed out or made the hero."
+    ],
+    [
+     "Article images",
+     [],
+     "Their own rules: one idea from the essay, real public-domain art, no text, and a person picks what ships"
+    ],
+    [
+     "Left out",
+     [],
+     "The old design chapters' website detail (the button, the flourish, web type sizes and contrast pairs), the sub-brand pages for The Daily Liturgy and The Faith Received, and the quote card and ad examples"
     ],
     [
      "Palette",
@@ -4500,7 +6933,7 @@
   },
   {
    "t": "colophon",
-   "text": "Mere Orthodoxy is published by the Institute for Christianity and Common Life. This is the November 2026 edition of the brand guide. Ian Harber keeps it current."
+   "text": "Mere Orthodoxy is published by the Institute for Christianity and Common Life. This is the December 2026 edition of the brand guide. Messaging was rebuilt and the design chapters were replaced with the design guide on December 2, 2026. Ian Harber keeps it current."
   }
  ]
 }
