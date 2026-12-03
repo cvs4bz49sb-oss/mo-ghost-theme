@@ -56,7 +56,7 @@
 /* The page's one call to action is the site's solid .btn (screen.css,
    THE MERE O BUTTON); this only stretches it. screen.css loads after
    this file, so the selector outranks .btn's inline-flex. */
-.ig-featured .ig-featured-cta { display: flex; width: 100%; min-height: 48px; }
+.ig-featured .ig-featured-cta { display: flex; box-sizing: border-box; width: 100%; min-height: 48px; }
 
 .ig-grid-wrap { display: grid; gap: 12px; }
 .ig-grid {
@@ -78,4 +78,4 @@
 .ig-empty { color: var(--color-muted); font-size: 15px; margin: 0; }
 
 .ig-links { display: grid; gap: 10px; }
-.ig-links .btn { display: flex; width: 100%; min-height: 48px; }
+.ig-links .btn { display: flex; box-sizing: border-box; width: 100%; min-height: 48px; }
