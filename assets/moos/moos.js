@@ -1856,12 +1856,21 @@ function paintTabbar(here, counts) {
 function chrome() {
   paintNav(); paintTools();
   const at = S.meta.at, stale = at && Date.now() - new Date(at) > 36 * 36e5;
-  $("#sync").className = "sync" + (at ? stale ? " stale" : " live" : "");
-  put($("#sync"), h("span", { class: "dot", "aria-hidden": "true" }), h("span", { class: "label" }, at ? `Synced ${localDay(new Date(at)) === localDay() ? new Date(at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : dateLabel(localDay(new Date(at)))}` : "Waiting for the first sync"));
+  const synced = at ? `Synced ${localDay(new Date(at)) === localDay() ? new Date(at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : dateLabel(localDay(new Date(at)))}` : "Waiting for the first sync";
+  const dot = $("#sync");
+  dot.className = "sync" + (at ? stale ? " stale" : " live" : "") + (chrome.syncOpen ? " open" : "");
+  if (chrome.synced !== synced) {
+    chrome.synced = synced;
+    // parts/sync.js fills #sync-next. A tap opens the card on touch screens, where there is no hover.
+    put(dot, h("button", { type: "button", class: "sync-dot", "aria-describedby": "sync-tip", "aria-label": "Sync status",
+        onclick: e => { e.stopPropagation(); chrome.syncOpen = dot.classList.toggle("open"); } }, h("span", { class: "dot", "aria-hidden": "true" })),
+      h("div", { class: "sync-tip", id: "sync-tip", role: "status" }, h("span", {}, synced), h("span", { class: "sync-next", id: "sync-next" })));
+  }
   const due = S.tasks.filter(t => t.owner === S.me && t.due && t.due <= localDay()).length;
   if (desktop?.app && chrome.badge !== due) { chrome.badge = due; desktop.app.dock.setBadge(due ? String(due) : "").catch(() => {}); }
   hooks.chrome.forEach(fn => fn());
 }
+addEventListener("click", () => { if (chrome.syncOpen) { chrome.syncOpen = false; $("#sync").classList.remove("open"); } });
 
 // Tell people about tasks a teammate gives them, once the desktop app may notify
 let knownTasks = null;
