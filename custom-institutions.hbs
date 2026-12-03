@@ -5,19 +5,20 @@
      copy and it was noindex, so nobody could find organizational membership
      in search. Indexable now. The checkout step stays noindex, since
      it duplicates this page word for word. --}}
-<meta name="description" content="One annual membership for your whole church, seminary, college, or organization. Everyone with an email address at your domain gets access." />
+<meta name="description" content="One membership for everyone at your church, seminary, college or study center. Push essays and podcast episodes to your people and discuss them in private." />
 <meta property="og:title" content="Organizational Membership" />
-<meta property="og:description" content="One annual membership for your whole church, seminary, college, or organization. Everyone with an email address at your domain gets access." />
+<meta property="og:description" content="One membership for everyone at your church, seminary, college or study center. Push essays and podcast episodes to your people and discuss them in private." />
 <meta name="twitter:title" content="Organizational Membership" />
-<meta name="twitter:description" content="One annual membership for your whole church, seminary, college, or organization. Everyone with an email address at your domain gets access." />
+<meta name="twitter:description" content="One membership for everyone at your church, seminary, college or study center. Push essays and podcast episodes to your people and discuss them in private." />
+<link rel="stylesheet" href="{{asset "css/organizations.css"}}" />
 {{/contentFor}}
-{{!-- custom-institutions: the /organizations/ purchase page.
+{{!-- custom-institutions: the /institutions/ sales and purchase page.
      Replaced the inquiry form on 2026-08-12 — buyers can now pay
      directly rather than waiting on a sales conversation.
      custom-institution-checkout.hbs renders the same body so the
      older /institutions/checkout/ route keeps working. Body lives in
      partials/organization-purchase.hbs so the two cannot drift. --}}
 
-<main class="membership membership-support">
+<main class="org-lp">
   {{> "organization-purchase"}}
 </main>
