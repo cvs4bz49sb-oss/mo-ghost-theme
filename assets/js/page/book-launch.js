@@ -20,8 +20,8 @@
   const GRANT_URL = "https://mo-ebook-access.mo-podcast-feed.workers.dev/grant";
 
   // 1. Countdown
-  document.querySelectorAll("[data-countdown]").forEach(function (el) {
-    const target = new Date(el.getAttribute("data-countdown") + "T00:00:00-06:00");
+  document.querySelectorAll("[data-countdown]").forEach((el) => {
+    const target = new Date(`${el.getAttribute("data-countdown")}T00:00:00-06:00`);
     const days = Math.ceil((target - new Date()) / 86400000);
     if (isNaN(days)) return;
     if (days >= 1) {
@@ -55,8 +55,8 @@
       }
     };
     set(false);
-    fab.addEventListener("click", function () { set(!root.classList.contains("site-nav-open")); });
-    document.addEventListener("keydown", function (e) {
+    fab.addEventListener("click", () => { set(!root.classList.contains("site-nav-open")); });
+    document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && root.classList.contains("site-nav-open")) { set(false); fab.focus(); }
     });
   }
@@ -65,28 +65,28 @@
   const flourishes = document.querySelectorAll(".ls-flourish");
   if (flourishes.length && "IntersectionObserver" in window) {
     document.documentElement.classList.add("js-fl");
-    const io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
+    const io = new IntersectionObserver(((entries) => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) { entry.target.classList.add("is-in"); io.unobserve(entry.target); }
       });
-    }, { threshold: 0.35 });
-    flourishes.forEach(function (el) { io.observe(el); });
+    }), { threshold: 0.35 });
+    flourishes.forEach((el) => { io.observe(el); });
   }
 
   // 4. Sign-up
-  document.querySelectorAll("form[data-book-signup]").forEach(function (form) {
+  document.querySelectorAll("form[data-book-signup]").forEach((form) => {
     const status = form.querySelector('[role="status"]');
     const button = form.querySelector('button[type="submit"]');
     const say = function (msg) { if (status) status.textContent = msg; };
     const value = function (sel) { const el = form.querySelector(sel); return el ? el.value.trim() : ""; };
 
-    form.addEventListener("submit", function (e) {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      const name = (value('[name="first_name"]') + " " + value('[name="last_name"]')).trim();
+      const name = (`${value('[name="first_name"]')} ${value('[name="last_name"]')}`).trim();
       const body = {
         email: value('[name="email"]'),
-        name: name,
+        name,
         book: form.getAttribute("data-book"),
         redirect: window.location.origin + window.location.pathname,
       };
@@ -97,22 +97,22 @@
         headers: { "content-type": "application/json" },
         body: JSON.stringify(body),
       })
-        .then(function (res) {
+        .then((res) => {
           if (res.ok) {
             form.reset();
             say("Thanks. Check your inbox for an email from Mere Orthodoxy.");
             return;
           }
           if (res.status === 429) { say("Too many tries. Wait a few minutes and try again."); return; }
-          return res.json().catch(function () { return {}; }).then(function (data) {
+          return res.json().catch(() => { return {}; }).then((data) => {
             say((data && data.error) || "Something went wrong. Try again.");
           });
         })
-        .catch(function (err) {
+        .catch((err) => {
           const net = window.MONet && window.MONet.describe(err, "this form");
           say(net || "Something went wrong. Try again.");
         })
-        .finally(function () { button.disabled = false; });
+        .finally(() => { button.disabled = false; });
     });
   });
 })();
