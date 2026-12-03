@@ -1,0 +1,81 @@
+/* /instagram/ link-in-bio page (custom-instagram.hbs). Phone first: one
+   column, at most 520px wide on larger screens. Images are 4:5 exports, so
+   aspect-ratio only reserves space; nothing is cropped. */
+.ig-page {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 28px 16px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid;
+  gap: 32px;
+}
+.ig-head { text-align: center; display: grid; gap: 6px; }
+.ig-eyebrow,
+.ig-featured-kind,
+.ig-grid-label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--color-primary-text);
+  margin: 0;
+}
+.ig-title {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.1;
+  margin: 0;
+}
+.ig-handle { font-size: 15px; color: var(--color-muted); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; justify-self: center; }
+.ig-handle:hover { text-decoration: underline; }
+
+.ig-featured { display: grid; gap: 12px; }
+.ig-featured[hidden] { display: none; }
+.ig-featured-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+  background: var(--color-card-border);
+}
+.ig-featured-kind { margin-top: 4px; }
+.ig-featured-title {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 0;
+  text-wrap: balance;
+}
+/* The page's one call to action is the site's solid .btn (screen.css,
+   THE MERE O BUTTON); this only stretches it. screen.css loads after
+   this file, so the selector outranks .btn's inline-flex. */
+.ig-featured .ig-featured-cta { display: flex; width: 100%; min-height: 48px; }
+
+.ig-grid-wrap { display: grid; gap: 12px; }
+.ig-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+}
+.ig-item { display: block; }
+.ig-item[hidden] { display: none; }
+.ig-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  background: var(--color-card-border);
+}
+.ig-item:focus-visible,
+.ig-featured-img:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.ig-empty { color: var(--color-muted); font-size: 15px; margin: 0; }
+
+.ig-links { display: grid; gap: 10px; }
+.ig-links .btn { display: flex; width: 100%; min-height: 48px; }

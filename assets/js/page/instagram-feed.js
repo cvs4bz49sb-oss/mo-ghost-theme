@@ -1,0 +1,53 @@
+// /instagram/ (custom-instagram.hbs): show each post once its time has
+// passed, newest first, and lift the newest live post into the featured
+// card. The grid markup is written by MOCA website/tools/instagram-page/sync.mjs.
+(function () {
+  const grid = document.querySelector("[data-ig-feed]");
+  const featured = document.querySelector("[data-ig-featured]");
+  if (!grid || !featured) return;
+
+  const now = Date.now();
+  const items = Array.from(grid.querySelectorAll(".ig-item"));
+  items.sort((a, b) => Date.parse(b.dataset.at) - Date.parse(a.dataset.at));
+
+  const live = [];
+  items.forEach((item) => {
+    const at = Date.parse(item.dataset.at);
+    const isLive = !isNaN(at) && at <= now;
+    item.hidden = !isLive;
+    grid.appendChild(item);
+    if (isLive) live.push(item);
+  });
+
+  const empty = document.querySelector("[data-ig-empty]");
+  if (!live.length) {
+    if (empty) empty.hidden = false;
+    return;
+  }
+
+  const latest = live[0];
+  const img = latest.querySelector("img");
+  const set = (sel, fn) => {
+    const el = featured.querySelector(sel);
+    if (el) fn(el);
+  };
+  set("[data-ig-f-link]", (el) => {
+    window.MOSafeHref.set(el, latest.href, "#");
+    el.setAttribute("aria-label", latest.dataset.title || "");
+  });
+  set("[data-ig-f-img]", (el) => {
+    el.src = img ? window.MOSafeHref.sanitize(img.dataset.full || img.src) : "";
+    el.alt = img ? img.alt : "";
+  });
+  set("[data-ig-f-kind]", (el) => { el.textContent = latest.dataset.kind || ""; });
+  set("[data-ig-f-title]", (el) => { el.textContent = latest.dataset.title || ""; });
+  set("[data-ig-f-cta]", (el) => {
+    window.MOSafeHref.set(el, latest.href, "#");
+    el.textContent = latest.dataset.cta || "Open";
+  });
+  latest.hidden = true;
+  featured.hidden = false;
+
+  const label = document.querySelector("[data-ig-grid-label]");
+  if (label && live.length === 1) label.hidden = true;
+})();
