@@ -20,6 +20,7 @@ const API = {
   get: id => T().api(`/review/items/${enc(id)}`),                                                     // { item, revisions }
   save: (id, body) => T().api(`/review/items/${enc(id)}`, { method: "PUT", body }),                   // { item }
   schedule: (id, postIds) => T().api(`/review/items/${enc(id)}/schedule`, { method: "POST", body: { post_ids: postIds }, timeout: 180000 }),  // { item, results }
+  unschedule: (id, post, ch) => T().api(`/review/items/${enc(id)}/schedule/${enc(post)}/${enc(ch)}`, { method: "DELETE", timeout: 60000 }),  // { item, buffer }
   media: (id, name) => T().media(`/review/items/${enc(id)}/media/${enc(name)}`, { accept: TYPES[name.split(".").pop()] }),  // a Blob
 };
 
@@ -56,11 +57,16 @@ const captionsIn = p => CH_ORDER.filter(ch => ch in (p.captions || {}) || (p.cha
 const captionOf = (item, p, ch) => edOf(item, p).captions?.[ch] ?? p.captions?.[ch] ?? "";
 const isEdited = (item, p, ch) => { const e = edOf(item, p).captions?.[ch]; return e != null && e !== (p.captions?.[ch] ?? ""); };
 const channelsOf = (item, p) => { const on = edOf(item, p).channels || p.channels || []; return CH_ORDER.filter(ch => on.includes(ch)); };
+// scheduled[ch] is { buffer_id, due_at, by, at } once Buffer has it, or { pending, by, at }: a claim the server keeps
+// when Buffer's answer wasn't clear. Either one holds the channel: its caption and switch are locked until it's removed.
 const scheduledOf = (item, p) => edOf(item, p).scheduled || {};
+const onBuffer = (item, p, ch) => !!scheduledOf(item, p)[ch]?.buffer_id;
+const claimed = (item, p, ch) => { const r = scheduledOf(item, p)[ch]; return !!r && !r.buffer_id; };
+const errCode = e => e?.data?.code || "";
 const ahead = p => Date.parse(p.at) > Date.now();
 function stateOf(item, p) {
   const st = edOf(item, p).status, on = channelsOf(item, p), sch = scheduledOf(item, p);
-  if (st === "approved") return on.length && on.every(ch => sch[ch]) ? "scheduled" : "approved";
+  if (st === "approved") return on.length && on.every(ch => sch[ch]?.buffer_id) ? "scheduled" : "approved";
   return st === "changes" ? "changes" : "waiting";
 }
 // What Schedule approved sends: approved posts still ahead, each with its channels not yet on Buffer
@@ -126,10 +132,10 @@ function buildPrompt(item) {
 function view() {
   const el = h("div", { class: "view rd rs" });
   let alive = true, rec = null, chain = Promise.resolve();
-  const W = { tabs: {}, art: {}, confirm: null, sending: false, approveAll: false, copied: false, boxes: {}, cards: {} };
+  const W = { tabs: {}, art: {}, confirm: null, sending: false, approveAll: false, copied: false, unsched: null, removing: false, boxes: {}, cards: {} };
   // a focused field saves on blur; blur it before the page under it is replaced
   const flush = () => { const a = document.activeElement; if (a && el.contains(a) && a.matches("textarea")) a.blur(); };
-  const go = screen => { flush(); MEM.screen = screen; Object.assign(W, { tabs: {}, art: {}, confirm: null, sending: false, approveAll: false, copied: false }); paint(); scrollTo(0, 0); };
+  const go = screen => { flush(); MEM.screen = screen; Object.assign(W, { tabs: {}, art: {}, confirm: null, sending: false, approveAll: false, copied: false, unsched: null, removing: false }); paint(); scrollTo(0, 0); };
   const still = id => alive && MEM.screen.kind === "week" && MEM.screen.id === id;
 
   const head = (title, ...right) => h("div", { class: "head rise" }, h("div", { class: "rd-htitle" }, h("p", { class: "lbl" }, "Review Desk"), h("h1", {}, title)), h("div", { class: "rd-head-r" }, ...right, T().chip()));
@@ -184,7 +190,8 @@ function view() {
     put(el, back, b.head, b.note, h("div", { class: "rs-days" }, days()), b.prompt);
     paintHead(); paintNote(); paintPrompt();
   }
-  const refreshBits = () => { paintHead(); paintPrompt(); for (const p of postsOf(rec.item)) { const c = W.cards[p.id]; if (c) { c.paintActs(); c.paintTabs(); c.paintMeta(); } } };
+  // panels too: after Buffer changes, which locks or frees captions (never after a plain save, which would take the focus)
+  const refreshBits = panels => { paintHead(); paintPrompt(); for (const p of postsOf(rec.item)) { const c = W.cards[p.id]; if (c) { c.paintActs(); c.paintTabs(); if (panels) c.paintPanel(); else c.paintMeta(); } } };
 
   function paintHead() {
     const { item } = rec, posts = postsOf(item), st = STATUS[item.status] || [item.status, "var(--muted)"];
@@ -266,14 +273,14 @@ function view() {
       MEM.results.set(id, Object.fromEntries((r.results || []).filter(x => !x.ok).map(x => [`${x.post}/${x.channel}`, x.error || "failed"])));
       c.results = r.results || [];
     } catch (e) {
-      c.err = `Buffer didn't take it: ${errText(e)}`;
+      c.err = errCode(e) === "not_recorded" ? errText(e) : `Buffer didn't take it: ${errText(e)}`;
       await loadItem(id).catch(() => {});  // some channels may have gone before the failure
       c.list = toSchedule(MEM.items.get(id).item);
     }
     W.sending = false;
     if (!still(id)) return;
     rec = MEM.items.get(id);
-    refreshBits();
+    refreshBits(true);
   }
 
   // -------------------------------------------------------------- the week note
@@ -313,16 +320,17 @@ function view() {
         ch === "x" ? h("span", {}, "Links count as 23") : null,
         edited ? h("span", { class: "rs-edited" }, "Edited") : null,
         edited ? h("button", { type: "button", class: "plain rd-link", onclick: () => revert(ch) }, "Revert") : null,
-        scheduledOf(item(), p)[ch] ? h("span", { class: "rs-warnline" }, "Already on Buffer. Changes here don't reach it.") : null);
+        onBuffer(item(), p, ch) ? h("span", { class: "rs-warnline" }, "Already on Buffer. Remove it from Buffer below to change it.") : null,
+        claimed(item(), p, ch) ? h("span", { class: "rs-warnline" }, "Buffer's answer wasn't recorded. Check Buffer and clear it below to change it.") : null);
     }
     function paintPanel() {
-      const ch = tab(), on = channelsOf(item(), p).includes(ch), text = captionOf(item(), p, ch);
-      const ta = h("textarea", { rows: Math.min(14, Math.max(3, Math.ceil(text.length / 70) + (text.match(/\n/g) || []).length)), value: text, "aria-label": `${chLabel(ch)} caption`, oninput: paintMeta });
+      const ch = tab(), on = channelsOf(item(), p).includes(ch), text = captionOf(item(), p, ch), held = !!scheduledOf(item(), p)[ch];
+      const ta = h("textarea", { rows: Math.min(14, Math.max(3, Math.ceil(text.length / 70) + (text.match(/\n/g) || []).length)), value: text, readonly: held, "aria-label": `${chLabel(ch)} caption`, oninput: paintMeta });
       ta.addEventListener("blur", () => {
         if (ta.value === captionOf(item(), p, ch)) return;
         save({ posts: { [p.id]: { captions: { [ch]: ta.value === (p.captions?.[ch] ?? "") ? null : ta.value } } } }, `${chLabel(ch)} caption saved`);
       });
-      const box = h("input", { type: "checkbox", checked: on, onchange: e => setChannel(ch, e.target.checked) });
+      const box = h("input", { type: "checkbox", checked: on, disabled: held, onchange: e => setChannel(ch, e.target.checked) });
       const extra = ch === "linkedin" && p.media?.linkedin_pdf?.length ? h("p", { class: "lbl rs-small" }, `LinkedIn gets the slides as a document (${p.media.linkedin_pdf[0]}).`) : null;
       put(panel, h("label", { class: "rd-check" }, box, `Post to ${chLabel(ch)}`), extra, ta, meta);
       paintMeta();
@@ -341,17 +349,45 @@ function view() {
       const e = edOf(item(), p), st = stateOf(item(), p), sch = scheduledOf(item(), p), errs = MEM.results.get(id) || {};
       card.classList.toggle("approved", e.status === "approved"); card.classList.toggle("changes", e.status === "changes");
       const set = v => save({ posts: { [p.id]: { status: e.status === v ? null : v } } });
-      const chips = [...channelsOf(item(), p).filter(ch => sch[ch]).map(ch => h("span", { class: "rs-chip ok", title: sch[ch].due_at ? `Due ${new Date(sch[ch].due_at).toLocaleString("en-US", { timeZone: TZ })} Central` : null }, `${chLabel(ch)} scheduled`)),
+      const remove = ch => h("button", { type: "button", class: "plain rd-link", disabled: W.removing, onclick: () => { W.unsched = { post: p.id, ch }; paintActs(); } }, sch[ch].buffer_id ? "Remove from Buffer" : "Clear");
+      const chips = [...CH_ORDER.filter(ch => sch[ch]?.buffer_id).map(ch => h("span", { class: "rs-chip ok", title: `Due ${new Date(sch[ch].due_at).toLocaleString("en-US", { timeZone: TZ })} Central` }, `${chLabel(ch)} scheduled`, Date.parse(sch[ch].due_at) > Date.now() ? remove(ch) : null)),
+        ...CH_ORDER.filter(ch => sch[ch] && !sch[ch].buffer_id).map(ch => h("span", { class: "rs-chip held" }, `${chLabel(ch)}: check Buffer`, remove(ch))),
         ...CH_ORDER.filter(ch => !sch[ch] && errs[`${p.id}/${ch}`]).map(ch => h("span", { class: "rs-chip bad" }, `${chLabel(ch)}: ${errs[`${p.id}/${ch}`]}`))];
+      const u = W.unsched?.post === p.id && sch[W.unsched.ch] ? W.unsched.ch : null;
+      const ask = u ? h("div", { class: "rd-confirm rs-unsched" },
+        h("p", {}, sch[u].buffer_id ? `Remove the ${chLabel(u)} post from Buffer? It won't go out.` : `Clear the ${chLabel(u)} claim? The desk won't touch Buffer. Check Buffer first and delete the post there if it's there.`),
+        h("div", { class: "rd-acts" }, h("button", { type: "button", class: "btn solid", disabled: W.removing, onclick: () => unschedule(u) }, W.removing ? "Removing" : sch[u].buffer_id ? "Yes, remove it" : "Yes, clear it"),
+          h("button", { type: "button", class: "btn quiet", disabled: W.removing, onclick: () => { W.unsched = null; paintActs(); } }, "Cancel"))) : null;
       put(acts,
         h("button", { type: "button", class: "btn rs-yes", "aria-pressed": String(e.status === "approved"), onclick: () => set("approved") }, icon("rd-check"), "Approve"),
         h("button", { type: "button", class: "btn rs-no", "aria-pressed": String(e.status === "changes"), onclick: () => set("changes") }, "Needs changes"),
         h("span", { class: "rs-state", style: `--c: ${STATE[st][1]}` }, STATE[st][0]),
-        chips.length ? h("span", { class: "rs-chips" }, chips) : null);
+        chips.length ? h("span", { class: "rs-chips" }, chips) : null, ask);
+    }
+    async function unschedule(ch) {
+      W.removing = true; paintActs();
+      const claim = claimed(item(), p, ch);
+      try {
+        const r = await API.unschedule(id, p.id, ch);
+        merge(id, r.item);
+        toast(claim ? `${chLabel(ch)} cleared` : r.buffer === "not_found" ? `${chLabel(ch)} wasn't in Buffer anymore. It's cleared here.` : `${chLabel(ch)} removed from Buffer`);
+      } catch (e) {
+        const code = errCode(e), detail = typeof e?.data?.detail === "string" ? e.data.detail : "";
+        toast(code === "already_sent" ? `The ${chLabel(ch)} post's time has passed. Delete it in Buffer itself.`
+          : code === "not_scheduled" ? `${chLabel(ch)} isn't scheduled anymore.`
+          : code === "buffer_refused" ? `Buffer didn't remove it${detail ? `: ${detail}` : "."}`
+          : code === "buffer_unclear" ? "Buffer's answer couldn't be read. Check Buffer before trying again."
+          : `Couldn't remove it: ${errText(e)}`);
+        if (code === "not_scheduled") await loadItem(id).catch(() => {});
+      }
+      W.removing = false; W.unsched = null;
+      if (!still(id)) return;
+      rec = MEM.items.get(id);
+      refreshBits(true);
     }
     const noteTa = h("textarea", { rows: 2, maxlength: 4000, value: savedNote(), id: `rs-note-${p.id}`, placeholder: "What should change in this post?" });
     noteTa.addEventListener("blur", () => { if (noteTa.value !== savedNote()) save({ posts: { [p.id]: { note: noteTa.value } } }, "Note saved"); });
-    W.cards[p.id] = { paintActs, paintTabs, paintMeta };
+    W.cards[p.id] = { paintActs, paintTabs, paintMeta, paintPanel };
     put(card, h("div", { class: "rs-pgrid" },
       art(p),
       h("div", { class: "rs-body" },
@@ -423,7 +459,15 @@ function view() {
       if (done) toast(done);
       if (still(id)) { rec = MEM.items.get(id); refreshBits(); }
       return true;
-    }, e => { toast(`Couldn't save: ${errText(e)}`); if (still(id)) refreshBits(); return false; });
+    }, async e => {
+      const code = errCode(e);
+      if (code !== "in_buffer" && code !== "edit_conflict") { toast(`Couldn't save: ${errText(e)}`); if (still(id)) refreshBits(); return false; }
+      // the server's copy moved on (Buffer has the channel, or someone saved first): show the week as it is now
+      toast(code === "in_buffer" ? "That channel is in Buffer already. Remove it from Buffer first to change it." : "Someone changed this week a moment ago. It's reloaded.");
+      await loadItem(id).catch(err => toast(`Couldn't reload the week: ${errText(err)}`));
+      if (still(id)) { flush(); paintWeek(); }
+      return false;
+    });
     chain = job;
     return job;
   }
@@ -480,6 +524,9 @@ document.head.append(h("style", { id: "rs-style" }, `
 .rs-chips { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100% }
 .rs-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--rule-strong); border-radius: 3px; font-size: 13px }
 .rs-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cat-8) } .rs-chip.bad { color: var(--alert); border-color: color-mix(in srgb, var(--alert) 50%, var(--rule)) } .rs-chip.bad::before { background: var(--alert) }
+.rs-chip.held { border-color: var(--c-lifetime) } .rs-chip.held::before { background: var(--c-lifetime) } .rs-chip .rd-link { margin-left: 4px; font-size: 13px }
+.rs-unsched { flex-basis: 100%; margin-top: 0 }
+.rs-cpanel textarea[readonly] { background: var(--ground); color: var(--muted) }
 .rs-slist { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px }
 .rs-slist li { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 2px 14px; font-size: 15px } .rs-slist li > :not(.rs-when) { grid-column: 2 } .rs-slist .rs-chips { margin-top: 4px }
 .rs-slist li:has(> strong:first-child) { grid-template-columns: minmax(0, 1fr) } .rs-slist li:has(> strong:first-child) > * { grid-column: 1 }
