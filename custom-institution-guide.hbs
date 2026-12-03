@@ -2,233 +2,230 @@
 {{#contentFor "moHead"}}
 <title>Setting Up Your Organization's Membership | Mere Orthodoxy</title>
 <meta name="robots" content="noindex, nofollow" />
-<meta name="description" content="How to set up organizational membership at Mere Orthodoxy: add your domains, send out your code, and push essays and episodes to your people." />
+<meta name="description" content="How to set up your organization's membership: add your domains, send out your code, make circles and send essays and podcast episodes to your people." />
 <meta property="og:title" content="Setting Up Your Organization's Membership" />
-<meta property="og:description" content="How to add your domains, send out your code, and push essays and episodes to your people." />
+<meta property="og:description" content="How to add your domains, send out your code, make circles and send essays and podcast episodes to your people." />
 <meta name="twitter:title" content="Setting Up Your Organization's Membership" />
-<meta name="twitter:description" content="How to add your domains, send out your code, and push essays and episodes to your people." />
+<meta name="twitter:description" content="How to add your domains, send out your code, make circles and send essays and podcast episodes to your people." />
+<link rel="stylesheet" href="{{asset "css/organizations.css"}}" />
 {{/contentFor}}
 {{!-- custom-institution-guide: /institutions/guide/.
 
-     Rebuilt 2026-08-19 as a TUTORIAL, at Ian's direction. It had been a
-     StoryBrand sales page with screenshots bolted into the middle of it,
-     which was wrong twice over: the only inbound link is "Already purchased?
-     Read the setup guide" from partials/organization-purchase.hbs, so every
-     reader has already bought, and a pitch is the last thing they need. The
-     pitch lives at /institutions/. This page teaches the feature.
+     A TUTORIAL, not a sales page (Ian, 2026-08-19). The only way in is
+     "Read the setup guide" from /institutions/, so every reader has already
+     bought or been sent a link. Diátaxis rules: show the destination first,
+     two separate numbered runs for the two audiences, and every step ends in
+     a visible result.
 
-     Structure follows the Diátaxis tutorial rules:
-       - Destination first. The reader sees the finished Chosen for You page
-         before step one, so every instruction afterwards has somewhere
-         to land. This is also why the widest screenshot is at the top rather
-         than buried mid-page.
-       - One path, no alternatives. Two audiences with genuinely different
-         jobs get two separate numbered runs rather than one merged list.
-       - Every step ends in a visible result, stated in .tut-result, so the
-         reader can tell whether it worked.
-       - Explanation is minimal. The persuasive copy (the problem, the
-         capstone, "you cannot outpublish the feed") was cut, not moved.
+     Rebuilt 2026-12-03 on the December design language and the classes in
+     css/organizations.css (shared with /institutions/). Copy rewritten to
+     sound like a person. Circles and discussions got their own steps.
+     Screenshots come from the Dec 1 discussions harness and use the sample
+     organization "Trinity Seminary"; captions say so. No italics. --}}
 
-     Screenshots sit INSIDE the step they illustrate and after its prose,
-     which is the documented convention: the reader needs to know what to
-     look for before they look.
+<main class="org-lp org-guide">
 
-     NO ITALICS, per Ian. The house style italicises several display-heading
-     selectors, so rather than chase each one as markup changes, screen.css
-     forces upright inside .institution-guide. Do not add em tags here.
-
-     The terracotta .included band is deliberately gone. Screenshots need a
-     calm ground; a saturated brand colour behind UI captures is what made
-     the previous two attempts unreadable. --}}
-
-<main class="membership membership-support institution-guide">
-
-  <section class="page-hero">
-    <div class="container">
-      <p class="eyebrow">Organizational Membership</p>
-      <h1 class="page-hero-headline">Setting up your organization's membership.</h1>
-      <p class="page-hero-sub">How to use your organizational membership.</p>
+  <section class="org-hero org-hero--short">
+    <div class="org-wrap org-narrow">
+      <p class="org-eyebrow"><span aria-hidden="true">&para;</span> Organizational membership</p>
+      <h1 class="org-hero__title org-hero__title--guide">Setting up your organization's membership</h1>
+      <p class="org-hero__sub">Everything you need to get your people signed up and reading together.</p>
     </div>
   </section>
 
-  {{!-- Destination first. Diátaxis: show the learner where they are going
-       before asking them to do anything. --}}
-  <section class="tut-destination">
-    <div class="container">
-      <p class="eyebrow">The Dashboard</p>
-      <h2 class="tut-destination-title">One button and they all have it.</h2>
-      <p class="tut-destination-lede">Push an essay and it lands on every member's dashboard under your name. Everything below is how to get there.</p>
-      <figure class="tut-shot tut-shot--wide">
-        <img src="{{asset "images/guide/organization-reading.jpg"}}"
-             alt="The page a member opens. A dark header labelled Organizational Membership carries the organization's name. Below it sits a row of four covers, each marked Essay or Podcast."
-             width="2240" height="1045" fetchpriority="high" />
+  <section class="org-section org-stakes">
+    <div class="org-wrap org-narrow">
+      <h2 class="org-h2">Here's where you're headed</h2>
+      <p class="org-lede">Once you're set up, anything you send shows up on your organization's page and on each person's dashboard. Every piece gets its own discussion.</p>
+    </div>
+    <div class="org-wrap">
+      <figure class="org-shot org-shot--wide">
+        <img src="{{asset "images/guide/org-page-2026-12.jpg"}}" width="880" height="600" fetchpriority="high"
+             alt="An organization's page. Tabs for Everything, Everyone and two circles sit above three tiles: two essays and a podcast episode. Each tile has a Discussion button with a message count." />
+        <figcaption>Your organization's page. This example uses a sample seminary.</figcaption>
       </figure>
     </div>
-  </section>
-
-  {{!-- Role chooser. Two audiences, two jobs, and neither should have to
-       read the other's steps to find their own. --}}
-  <section class="tut-paths">
-    <div class="container">
-      <ul class="tut-path-list">
-        <li class="tut-path">
-          <a href="#administer">
-            <span class="tut-path-label">If you administer it</span>
-            <span class="tut-path-note">Seven steps: your domains, your code, and how to push.</span>
-          </a>
-        </li>
-        <li class="tut-path">
-          <a href="#your-people">
-            <span class="tut-path-label">If someone sent you a link</span>
-            <span class="tut-path-note">Three steps: nothing to pay, nothing to cancel.</span>
-          </a>
-        </li>
+    <div class="org-wrap org-narrow">
+      <ul class="org-paths">
+        <li><a href="#administer"><span class="org-paths__label">If you bought the membership</span><span class="org-paths__note">Nine steps. You only do the first four once.</span></a></li>
+        <li><a href="#your-people"><span class="org-paths__label">If someone sent you a link</span><span class="org-paths__note">Four steps and nothing to pay.</span></a></li>
       </ul>
     </div>
   </section>
 
-  <section class="tut-section" id="administer">
-    <div class="container">
-      <div class="tut-section-head">
-        <p class="eyebrow">Part One</p>
-        <h2 class="tut-section-title">If you administer it</h2>
-        <p class="tut-section-lede">Steps one to four are the setup and you do them once. Step five is the one you will use every week.</p>
-      </div>
+  <section class="org-section" id="administer">
+    <div class="org-wrap org-narrow">
+      <p class="org-part">Part one</p>
+      <h2 class="org-h2">If you bought the membership</h2>
+      <p class="org-muted">Steps one through four are setup. After that you'll mostly use six and seven.</p>
 
-      <ol class="tut-steps" role="list">
-        <li class="tut-step">
-          <span class="tut-num" aria-hidden="true">01</span>
-          <div class="tut-body">
+      <ol class="org-guide-steps">
+        <li>
+          <span class="org-num" aria-hidden="true">I</span>
+          <div>
             <h3>Sign in with the address you bought with</h3>
-            <p>Everything below needs you signed in as an administrator. Use <strong>Sign in</strong> at the top of any page and we will email you a link. A different address, even your own personal one, will not carry your administrator rights.</p>
-            <p class="tut-result">If <a href="/institution-manage/">your organization page</a> opens instead of a sign-in screen, you are in.</p>
+            <p>You need to be signed in as an administrator for all of this. Click <strong>Sign in</strong> at the top of any page and we'll email you a link. Use the same address you bought with. A different one won't have administrator access, even if it's your own personal email.</p>
+            <p class="org-result">If <a href="/institution-manage/">your organization page</a> opens instead of a sign-in screen, you're in.</p>
           </div>
         </li>
 
-        <li class="tut-step">
-          <span class="tut-num" aria-hidden="true">02</span>
-          <div class="tut-body">
+        <li>
+          <span class="org-num" aria-hidden="true">II</span>
+          <div>
             <h3>Check your email domains</h3>
-            <p>Open <a href="/institution-manage/">your organization page</a>. Under <strong>Email domains</strong> you will see every domain on your agreement. Anyone whose email address ends in one of them gets access by signing up.</p>
-            <p>Most organizations have more than one. A second campus, a school inside the university, an address people still use from before a rebrand. Check that all of them are listed <strong>before</strong> you announce anything. People on a missing domain will be turned away.</p>
-            <p>You cannot add a domain yourself. Email <a href="mailto:institutions@mereorthodoxy.com">institutions@mereorthodoxy.com</a> and we will add it.</p>
-            <p class="tut-result">Every domain your people use is listed under Email domains.</p>
+            <p>Open <a href="/institution-manage/">your organization page</a> and look under <strong>Email domains</strong>. Anyone whose address ends in one of those domains can join.</p>
+            <p>Most organizations have more than one. Think of a second campus, a school inside the university or an old address people still use. Make sure they're all listed before you tell anyone. People on a missing domain will get turned away.</p>
+            <p>You can't add a domain yourself. Email <a href="mailto:institutions@mereorthodoxy.com">institutions@mereorthodoxy.com</a> and we'll add it.</p>
+            <p class="org-result">Every domain your people use is listed under Email domains.</p>
           </div>
         </li>
 
-        <li class="tut-step">
-          <span class="tut-num" aria-hidden="true">03</span>
-          <div class="tut-body">
+        <li>
+          <span class="org-num" aria-hidden="true">III</span>
+          <div>
             <h3>Send out your link and code</h3>
-            <p>Both are on your organization page with a <strong>Copy</strong> button next to each. They were also in your confirmation email. The link looks like <code>mereorthodoxy.com/join/<wbr>?i=your-organization</code>. The code is eight characters.</p>
-            <p>Put them where your people actually look. A staff email, the intranet, a syllabus, the weekly bulletin. Send them this guide as well so they have Part Two.</p>
-            <p class="tut-result">Anyone at one of your domains who opens the link and enters the code becomes a member on the spot. If your agreement caps seats, the join page shows what is left.</p>
+            <p>Both are on your organization page with a <strong>Copy</strong> button next to each. They were in your confirmation email too. The link looks like <code>mereorthodoxy.com/join/?i=your-organization</code> and the code is eight characters.</p>
+            <p>Put them somewhere your people will actually see them, like a staff email, the bulletin or a syllabus. Send them this guide too so they have Part two.</p>
+            <p class="org-result">Anyone on your domains who opens the link and enters the code is a member right away. If your agreement has a seat limit, the join page shows how many are left.</p>
           </div>
         </li>
 
-        <li class="tut-step">
-          <span class="tut-num" aria-hidden="true">04</span>
-          <div class="tut-body">
-            <h3>Invite anyone outside your domains</h3>
-            <p>Adjuncts, partners, board members, a staff member who only has a personal address. On your organization page, use <strong>Invite an individual</strong> with their first name, last name and email. For a list, open <strong>Invite several at once</strong> and paste one person per line with the name and email separated by a comma.</p>
-            <p class="tut-result">They appear under <strong>Recently invited</strong>, and they do not need the code.</p>
+        <li>
+          <span class="org-num" aria-hidden="true">IV</span>
+          <div>
+            <h3>Invite people outside your domains</h3>
+            <p>Adjuncts, board members and staff with only a personal address can still get in. Use <strong>Invite an individual</strong> on your organization page. It asks for their first name, last name and email. Then press <strong>Add member</strong>.</p>
+            <p>For a longer list, open <strong>Invite several at once</strong>. Paste one person per line with the name and email separated by a comma. Then press <strong>Invite all</strong>.</p>
+            <p class="org-result">They show up under Recently invited. They won't need the code.</p>
           </div>
         </li>
 
-        <li class="tut-step">
-          <span class="tut-num" aria-hidden="true">05</span>
-          <div class="tut-body">
-            <h3>Push your first piece</h3>
-            <p>Open any essay or any episode of Mere Fidelity or Christians Reading Classics. Signed in as an administrator, you will see a <strong>Push</strong> button at the end of the row of controls under the title. Press it, choose who gets it (everyone, or one of your circles), and choose <strong>No comment</strong> or <strong>With comment</strong>. A comment shows under the piece on everyone's dashboard and starts its discussion.</p>
-            <p>No Push button means your account is not an administrator yet. Add yourself from the <strong>Administrators</strong> section of your organization page. Email us if you would rather we did it.</p>
-            <figure class="tut-shot">
-              <img src="{{asset "images/guide/push-button.png"}}"
-                   alt="The row of article controls: play, bookmark, PDF, gift and dark-mode buttons, then a Push button at the right-hand end."
-                   width="730" height="156" loading="lazy" />
-              <figcaption>The Push button sits at the end of the article controls. Only administrators see it.</figcaption>
+        <li>
+          <span class="org-num" aria-hidden="true">V</span>
+          <div>
+            <h3>Set up your circles</h3>
+            <p>Circles are the smaller groups inside your organization, like a class or a Thursday reading group. You don't need any to get started. Make one when you want to send something to part of your people instead of everyone.</p>
+            <p>On your organization page, type a name under <strong>Circles</strong> and press <strong>Add circle</strong>. Then press <strong>People</strong> next to it, check who belongs and press <strong>Save</strong>.</p>
+            <figure class="org-shot org-shot--phone">
+              <img src="{{asset "images/guide/circles-2026-12.jpg"}}" width="700" height="1440" loading="lazy"
+                   alt="The Circles section on a phone. A circle named Spring Theology 301 is open with a checkbox next to each person and a Save button." />
+              <figcaption>Circles on your organization page.</figcaption>
             </figure>
-            <p class="tut-result">The button changes to <strong>Pushed</strong>. Your people have it. Its discussion is private to them.</p>
+            <p class="org-result">The circle shows up when you push. It shows how many people are in it.</p>
           </div>
         </li>
 
-        <li class="tut-step">
-          <span class="tut-num" aria-hidden="true">06</span>
-          <div class="tut-body">
-            <h3>See what you have sent and take things down</h3>
-            <p>Your organization page lists everything you have pushed under <strong>Curated content</strong>. That list is exactly what your people see.</p>
-            <p>To remove something, open it, press <strong>Pushed</strong>, then <strong>Take down</strong>. Nothing is deleted and nobody is notified. Its discussion closes with it.</p>
-            <p class="tut-result">The button returns to <strong>Push</strong> and the piece leaves both the Curated content list and your people's page.</p>
+        <li>
+          <span class="org-num" aria-hidden="true">VI</span>
+          <div>
+            <h3>Send your first piece</h3>
+            <p>Open any essay or podcast episode while you're signed in. You'll see a <strong>Push</strong> button at the end of the controls under an essay's title, and under each episode on a podcast page.</p>
+            <p>Press it and choose who gets it: everyone, or one of your circles. Then pick <strong>No comment</strong> or <strong>With comment</strong>. A comment shows under the piece on everyone's dashboard and becomes the first message in its discussion. Then press <strong>Push to Everyone</strong>, or <strong>Push to</strong> and the circle's name.</p>
+            <figure class="org-shot org-shot--sheet">
+              <img src="{{asset "images/guide/push-sheet-2026-12.jpg"}}" width="461" height="560" loading="lazy"
+                   alt="The Push sheet. It lists Everyone at Trinity Seminary and two circles with head counts. Below them are a New circle link and a choice between No comment and With comment." />
+              <figcaption>The Push sheet.</figcaption>
+            </figure>
+            <p>No Push button? You're signed in with an address that isn't an administrator. Sign in with the address you bought with, or ask an administrator to add you under <strong>Administrators</strong>.</p>
+            <p class="org-result">The button changes to Pushed. Your people have it.</p>
           </div>
         </li>
 
-        <li class="tut-step">
-          <span class="tut-num" aria-hidden="true">07</span>
-          <div class="tut-body">
-            <h3>Let a colleague push too</h3>
-            <p>In the <strong>Administrators</strong> section of your organization page, enter a colleague's email and press <strong>Add admin</strong>. Useful if your communications director chooses the reading and you would rather not be the bottleneck.</p>
-            <p class="tut-result">Their name joins the administrator list. The Push button appears for them on every article.</p>
+        <li>
+          <span class="org-num" aria-hidden="true">VII</span>
+          <div>
+            <h3>Talk it over</h3>
+            <p>Every piece you send gets its own discussion. Only the people you sent it to can see it. Open it from the <strong>Discussion</strong> button under the piece. <strong>Read it here</strong> opens the essay right beside the conversation.</p>
+            <p>With the essay open there, highlight a line and press <strong>Quote in discussion</strong> to respond to it. Press <strong>Join discussion</strong> if you want a notification when someone posts.</p>
+            <figure class="org-shot org-shot--phone org-shot--device">
+              <div class="org-phone__device">
+                <img src="{{asset "images/organizations/discussion-phone.jpg"}}" width="780" height="1562" loading="lazy"
+                     alt="A discussion thread on a phone. The essay sits at the top with a Join discussion button. Below it members quote the essay and reply by name." />
+              </div>
+              <figcaption>A discussion on a phone. This example uses a sample seminary.</figcaption>
+            </figure>
+            <p class="org-result">Your message shows up with your name on it.</p>
+          </div>
+        </li>
+
+        <li>
+          <span class="org-num" aria-hidden="true">VIII</span>
+          <div>
+            <h3>See what you've sent and take things down</h3>
+            <p>Your organization page lists everything you've pushed. That list is exactly what your people see.</p>
+            <p>To take something down, open it and press <strong>Pushed</strong>, then <strong>Take down</strong>. Press <strong>Take down</strong> again to confirm. Nothing is deleted and nobody is notified. Its discussion closes with it.</p>
+            <p class="org-result">The button goes back to Push and the piece comes off your people's pages.</p>
+          </div>
+        </li>
+
+        <li>
+          <span class="org-num" aria-hidden="true">IX</span>
+          <div>
+            <h3>Add another administrator</h3>
+            <p>Under <strong>Administrators</strong> on your organization page, enter a colleague's email and press <strong>Add admin</strong>. It's handy if someone else picks the reading and you'd rather not be the bottleneck.</p>
+            <p class="org-result">Their email joins the list and they get the Push button too.</p>
           </div>
         </li>
       </ol>
     </div>
   </section>
 
-  {{!-- The one flourish on the page, at its only real division. Uses the
-       house partial rather than a hand-rolled mark. --}}
-  <div class="container">
-    <div class="flourish"></div>
-  </div>
+  <section class="org-section org-band" id="your-people">
+    <div class="org-wrap org-narrow">
+      <p class="org-part">Part two</p>
+      <h2 class="org-h2">If someone sent you a link</h2>
+      <p class="org-muted">Your church, school or employer already paid for this. Here's how to get in.</p>
 
-  <section class="tut-section" id="your-people">
-    <div class="container">
-      <div class="tut-section-head">
-        <p class="eyebrow">Part Two</p>
-        <h2 class="tut-section-title">If someone sent you a link</h2>
-        <p class="tut-section-lede">Your church, school, or employer has already paid for this.</p>
-      </div>
-
-      <ol class="tut-steps" role="list">
-        <li class="tut-step">
-          <span class="tut-num" aria-hidden="true">01</span>
-          <div class="tut-body">
-            <h3>Open the link and fill in one form</h3>
-            <p>Your name, your email, and the eight-character code you were sent. One page, one button.</p>
-            <p>Use your work or school email. That address is what identifies you as covered. A personal account will not be recognized even if it is the one you use for everything else. If your only address is a personal one, ask whoever sent you the link to invite you directly.</p>
-            <p class="tut-result">You are finished. Nothing to pay and no trial to remember to cancel.</p>
+      <ol class="org-guide-steps">
+        <li>
+          <span class="org-num" aria-hidden="true">I</span>
+          <div>
+            <h3>Open the link and fill out the form</h3>
+            <p>It asks for your name, your email and the eight-character code you were sent. Use your work or school email. That's how we know you're covered.</p>
+            <p>Only have a personal address? Ask whoever sent you the link to invite you directly.</p>
+            <p class="org-result">You're in. There's nothing to pay and no trial to cancel.</p>
           </div>
         </li>
 
-        <li class="tut-step">
-          <span class="tut-num" aria-hidden="true">02</span>
-          <div class="tut-body">
-            <h3>Find what your organization has sent you</h3>
-            <p>Go to your dashboard. If anyone at your organization has pushed something, a card is waiting there with your organization's name on it. Open it for the full page shown at the top of this guide. Each piece has a <strong>Discussion</strong> button for talking it over with your organization.</p>
-            <figure class="tut-shot">
-              <img src="{{asset "images/guide/dashboard-card.png"}}"
-                   alt="A dashboard card labelled Organizational Membership. It is titled with the organization's name and shows a short description, a count of the pieces waiting and an Open link."
-                   width="750" height="352" loading="lazy" />
-              <figcaption>The card counts what is waiting for you.</figcaption>
+        <li>
+          <span class="org-num" aria-hidden="true">II</span>
+          <div>
+            <h3>Find what's been sent to you</h3>
+            <p>Go to your <a href="/dashboard/">dashboard</a>. Anything your organization has sent is there under its name. Press <strong>See everything</strong> to open your organization's page.</p>
+            <figure class="org-shot org-shot--box">
+              <img src="{{asset "images/guide/dashboard-box-2026-12.jpg"}}" width="756" height="442" loading="lazy"
+                   alt="A box on the dashboard titled Shared with you by Trinity Seminary. It lists two essays and a podcast episode. Each has a Discussion button." />
+              <figcaption>The Shared with you box on your dashboard.</figcaption>
             </figure>
-            <p class="tut-result">No card means nothing has been pushed yet. It does not mean something has gone wrong.</p>
+            <p class="org-result">If nothing's there yet, nothing has been sent. It doesn't mean anything's wrong.</p>
           </div>
         </li>
 
-        <li class="tut-step">
-          <span class="tut-num" aria-hidden="true">03</span>
-          <div class="tut-body">
+        <li>
+          <span class="org-num" aria-hidden="true">III</span>
+          <div>
+            <h3>Join the discussion</h3>
+            <p>Each piece has a <strong>Discussion</strong> button. Press it to see what people are saying and add your own thoughts. Press <strong>Join discussion</strong> if you want a notification when someone posts.</p>
+            <p class="org-result">Only people in your organization or your circle can see what you write.</p>
+          </div>
+        </li>
+
+        <li>
+          <span class="org-num" aria-hidden="true">IV</span>
+          <div>
             <h3>Signing in later</h3>
-            <p>Use <strong>Sign in</strong> at the top of any page. We email you a link rather than asking you to invent another password. Sign in with the same work or school address you joined with. Otherwise we will not know you are covered.</p>
-            <p class="tut-result">Your organization's card is on your dashboard every time you return.</p>
+            <p>Click <strong>Sign in</strong> at the top of any page. We'll email you a link so you don't need another password. Use the same work or school address you joined with.</p>
+            <p class="org-result">Your organization's box is on your dashboard every time you come back.</p>
           </div>
         </li>
       </ol>
     </div>
   </section>
 
-  <section class="tut-close">
-    <div class="container">
-      <p class="tut-close-body">Questions? Email <a href="mailto:ian@mereorthodoxy.com">ian@mereorthodoxy.com</a>.</p>
-      <p class="tut-close-back"><a href="/institutions/">Back to organizational membership</a></p>
+  <section class="org-section">
+    <div class="org-wrap org-narrow">
+      <p class="org-lede">Questions? Email <a href="mailto:ian@mereorthodoxy.com">ian@mereorthodoxy.com</a>.</p>
+      <p class="org-small"><a href="/institutions/">Back to organizational membership</a></p>
     </div>
   </section>
 
