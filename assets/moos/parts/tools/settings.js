@@ -17,7 +17,6 @@ const { h, put, icon, toast } = M;
 const EOY_ENDS = Date.parse("2027-01-01T06:00:00Z");
 const usd = c => "$" + (c / 100).toLocaleString("en-US", { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
 const onBar = c => "$" + Math.round(c / 100).toLocaleString("en-US");  // whole dollars, as eoy-meter-v2.js draws them
-const asDollars = c => (c / 100).toFixed(c % 100 ? 2 : 0);
 // An amount to add, in cents: "5,000" or "$5,000.50"; a leading minus takes it back off. null when it isn't one.
 function addCents(v) {
   const t = String(v ?? "").replace(/[$,\s]/g, "").replace(/^\u2212/, "-");
