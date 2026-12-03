@@ -64,7 +64,13 @@ const scheduledOf = (item, p) => edOf(item, p).scheduled || {};
 const onBuffer = (item, p, ch) => !!scheduledOf(item, p)[ch]?.buffer_id;
 const claimed = (item, p, ch) => { const r = scheduledOf(item, p)[ch]; return !!r && !r.buffer_id; };
 const errCode = e => e?.data?.code || "";
+const reloadFailed = () => toast("Couldn't reload the week. Refresh to see the latest.");
 const ahead = p => Date.parse(p.at) > Date.now();
+// claim_recent: when the server will let a claim be cleared, from its clear_after field or the time in its message
+function clearAfter(e) {
+  const at = Date.parse(e?.data?.clear_after || errText(e).match(/\d{4}-\d\d-\d\dT[\d:.]+(?:Z|[+-]\d\d:\d\d)/)?.[0] || "");
+  return Number.isFinite(at) ? `after ${new Date(at).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}` : "in 15 minutes";
+}
 function stateOf(item, p) {
   const st = edOf(item, p).status, on = channelsOf(item, p), sch = scheduledOf(item, p);
   if (st === "approved") return on.length && on.every(ch => sch[ch]?.buffer_id) ? "scheduled" : "approved";
@@ -281,7 +287,7 @@ function view() {
       c.err = code === "not_recorded" || /nothing was sent/i.test(msg) ? msg
         : before ? `Nothing went to Buffer. ${msg}`
         : `${e?.code === "server" || code === "server_error" ? "The desk hit an error partway" : msg.replace(/\.$/, "")}. Some posts may be on Buffer already. Check each post's channels below before scheduling again.`;
-      await loadItem(id).catch(() => {});  // some channels may have gone before the failure
+      await loadItem(id).catch(reloadFailed);  // some channels may have gone before the failure
       c.list = toSchedule(MEM.items.get(id).item);
     }
     W.sending = false;
@@ -369,7 +375,9 @@ function view() {
         h("button", { type: "button", class: "btn rs-yes", "aria-pressed": String(e.status === "approved"), onclick: () => set("approved") }, icon("rd-check"), "Approve"),
         h("button", { type: "button", class: "btn rs-no", "aria-pressed": String(e.status === "changes"), onclick: () => set("changes") }, "Needs changes"),
         h("span", { class: "rs-state", style: `--c: ${STATE[st][1]}` }, STATE[st][0]),
-        chips.length ? h("span", { class: "rs-chips" }, chips) : null, ask);
+        chips.length ? h("span", { class: "rs-chips" }, chips) : null,
+        e.status !== "approved" && Object.keys(sch).length ? h("p", { class: "rs-warnline rs-still" }, "Some channels are already on Buffer and will still post. Remove them from Buffer below if they should not go out.") : null,
+        ask);
     }
     async function unschedule(ch) {
       W.removing = true; paintActs();
@@ -384,8 +392,9 @@ function view() {
           : code === "not_scheduled" ? `${chLabel(ch)} isn't scheduled anymore.`
           : code === "buffer_refused" ? `Buffer didn't remove it${detail ? `: ${detail}` : "."}`
           : code === "buffer_unclear" ? "Buffer's answer couldn't be read. Check Buffer before trying again."
+          : code === "claim_recent" ? `This was claimed less than 15 minutes ago and may still be sending. Try again ${clearAfter(e)}.`
           : `Couldn't remove it: ${errText(e)}`);
-        if (code === "not_scheduled") await loadItem(id).catch(() => {});
+        if (code === "not_scheduled") await loadItem(id).catch(reloadFailed);
       }
       W.removing = false; W.unsched = null;
       if (!still(id)) return;
@@ -533,6 +542,7 @@ document.head.append(h("style", { id: "rs-style" }, `
 .rs-chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cat-8) } .rs-chip.bad { color: var(--alert); border-color: color-mix(in srgb, var(--alert) 50%, var(--rule)) } .rs-chip.bad::before { background: var(--alert) }
 .rs-chip.held { border-color: var(--c-lifetime) } .rs-chip.held::before { background: var(--c-lifetime) } .rs-chip .rd-link { margin-left: 4px; font-size: 13px }
 .rs-unsched { flex-basis: 100%; margin-top: 0 }
+.rs-still { flex-basis: 100%; margin: 0; font-size: 14px }
 .rs-cpanel textarea[readonly] { background: var(--ground); color: var(--muted) }
 .rs-slist { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px }
 .rs-slist li { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 2px 14px; font-size: 15px } .rs-slist li > :not(.rs-when) { grid-column: 2 } .rs-slist .rs-chips { margin-top: 4px }
