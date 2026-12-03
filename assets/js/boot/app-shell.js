@@ -14,7 +14,9 @@
   const under = (prefix) => path.indexOf(prefix) === 0;
 
   // Pages with their own bottom dock or a full-screen workspace. A path
-  // covers itself and everything under it.
+  // covers itself and everything under it. /give/ (and /give/lifetime/) is
+  // the gift ads' landing page: no tab bar, so the page is the only ask
+  // (Ian, 2026-12-03).
   // The reader (read, readen, reader) keeps the tab bar, as the approved mockup shows it.
   // So does the Scripture reader: its commentary sheet starts shut on a phone (app-scripture.js) and covers the bar while it is open
   // (app-scripture.css). Its Verse Desk does not.
@@ -23,7 +25,7 @@
     "ask-workspace", "scripture/desk", "connections", "constellations", "web", "dictionary",
     "dtc", "commentary-decks", "fathers", "authors", "author",
   ];
-  const NO_TABBAR = ["/admin/", "/digest-gen/", "/welcome/", "/complete-membership/"]
+  const NO_TABBAR = ["/admin/", "/digest-gen/", "/welcome/", "/complete-membership/", "/give/"]
     .concat(TFR_TOOLS.map((name) => `/the-faith-received/${name}/`));
   // Checkout and sign-up pages carry their own ask; the strip would compete. The Scripture reader opens on the chapter's text, which the
   // strip pushed below the first screen.
