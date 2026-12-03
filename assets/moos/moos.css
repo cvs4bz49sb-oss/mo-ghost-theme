@@ -75,7 +75,6 @@ nav .label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-spac
 nav .n { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--accent) }
 .nav-ghead .chev { width: 14px; height: 14px; margin-left: auto; transition: transform .25s cubic-bezier(.2, .7, .2, 1) }
 .nav-ghead .n + .chev { margin-left: 8px } .nav-group.open .nav-ghead .chev { margin-left: auto }
-.foot > .sync { min-width: 0; white-space: nowrap } .foot > .sync .label { overflow: hidden; text-overflow: ellipsis }
 .nav-group.open .nav-ghead .chev { transform: rotate(180deg) }
 .nav-group.open .nav-ghead .n { display: none }
 .nav-gbody { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s cubic-bezier(.2, .7, .2, 1) }
@@ -93,8 +92,10 @@ nav .n { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--acce
 .foot { flex: none; min-height: 118px; align-content: end; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-auto-flow: row dense; align-items: center; gap: 12px; font-size: 14px; color: var(--muted) }
 .foot > *, #sync-slot > * { grid-column: 1 / -1 }
 #sync-slot { display: contents }
-.foot > .sync { grid-column: 1 } #sync-slot > .sync-btn { grid-column: 2; justify-self: end }
-.tools { display: flex; flex-wrap: wrap; gap: 4px; padding-top: 10px; border-top: 1px solid var(--rule); min-height: 51px }
+#sync-slot > .sync-btn { grid-column: 2; justify-self: end }
+/* The bottom bar: the switches, then a dot for the last sync that shows when it ran and when the next one is due */
+.foot-bar { display: flex; align-items: center; gap: 4px; padding-top: 10px; border-top: 1px solid var(--rule); min-height: 51px }
+.tools { display: flex; flex-wrap: wrap; gap: 4px }
 .tools > :first-child { margin-left: -10px } .narrow .tools > :first-child { margin-left: 0 }
 .tool { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--muted) }
 .tool:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent) }
@@ -102,7 +103,7 @@ nav .n { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--acce
 .tool svg { width: 19px; height: 19px }
 @media (max-height: 680px) and (min-width: 761px) {
   .rail { gap: 14px; padding-top: 18px; padding-bottom: 10px } .find { padding-top: 8px; padding-bottom: 8px }
-  .foot { gap: 8px } .tools { padding-top: 6px }
+  .foot { gap: 8px } .foot-bar { padding-top: 6px }
   nav a, .nav-ghead { min-height: 36px; padding-top: 6px; padding-bottom: 6px }
 }
 .app { transition: grid-template-columns .25s cubic-bezier(.4, 0, .2, 1) }
@@ -116,15 +117,20 @@ nav .n { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--acce
   .narrow .nav-ghead::after { content: ""; position: absolute; right: 4px; top: 50%; margin-top: -4px; border: 4px solid transparent; border-right: 0; border-left-color: currentColor; opacity: .55 }
   .narrow .nav-gbody { display: none }
   .narrow .find { width: 44px; justify-content: center; padding: 10px 0 }
-  .narrow .foot { grid-template-columns: minmax(0, 1fr); justify-items: center } .narrow #sync-slot > .sync-btn { grid-column: 1; justify-self: center; padding: 9px 11px } .narrow .tools { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 2px; width: 100% }
-  .narrow .sync { justify-content: center } .narrow .sync > :not(.dot) { display: none }
+  .narrow .foot { grid-template-columns: minmax(0, 1fr); justify-items: center } .narrow #sync-slot > .sync-btn { grid-column: 1; justify-self: center; padding: 9px 11px } .narrow .foot-bar, .narrow .tools { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 2px; width: 100% }
+  .narrow .sync { margin: 0 } .narrow .sync-tip { right: auto; left: calc(100% + 8px); bottom: 0; transform: translateX(-4px) }
 }
 /* Phones: the rail becomes a drawer, and a bar of the busiest views sits under the thumb */
 .tabbar, .scrim { display: none }
-.sync { display: flex; align-items: center; gap: 9px }
+.sync { position: relative; flex: none; margin: 0 -10px 0 auto }
+.sync-dot { display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 6px; background: none; cursor: default }
+.sync-dot:hover, .sync.open .sync-dot { background: color-mix(in srgb, var(--ink) 6%, transparent) }
+.sync-tip { position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 5; display: grid; gap: 4px; padding: 10px 12px; white-space: nowrap; background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(45, 41, 39, .05), 0 10px 28px rgba(45, 41, 39, .16); font-size: 14px; color: var(--ink); opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity .12s, transform .12s }
+.sync:hover .sync-tip, .sync:focus-within .sync-tip, .sync.open .sync-tip { opacity: 1; transform: none }
+.sync-tip .sync-next { color: var(--muted); font-variant-numeric: tabular-nums }
 .sync .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-dot); flex: none }
 .sync.live .dot { background: var(--accent); animation: beat 2.4s ease-in-out infinite }
-.sync.stale { color: var(--alert) }
 .sync.stale .dot { background: var(--alert) }
 .sync-warn { color: var(--alert); font-size: 14px } .sync-warn:hover { text-decoration: underline }
 .narrow .sync-warn { display: none }
@@ -603,7 +609,7 @@ svg.tl { display: block; width: 100%; height: auto; overflow: visible }
   .brand { min-height: 44px } .sync-warn { display: inline-flex; align-items: center; min-height: 44px; margin: -8px 0 }
   nav a, .nav-ghead { min-height: 46px; font-size: 17px }
   .nav-gin a { font-size: 16px }
-  .tool { width: 44px; height: 44px } .tool.fold { display: none }
+  .tool, .sync-dot { width: 44px; height: 44px } .tool.fold { display: none }
   .sync-btn { min-height: 44px }
   .tabbar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
     padding: 5px max(6px, env(safe-area-inset-right, 0px)) max(5px, env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px));

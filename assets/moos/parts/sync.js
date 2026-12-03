@@ -107,7 +107,7 @@ function paint() {
   const now = phase();
   clearTimeout(ticking);
   ticking = setTimeout(paint, now === "done" || now === "queued" ? 15e3 : 60e3);  // clears itself, and keeps the next sync's time current
-  const busy = now === "running" || now === "queued", n = errors().length;
+  const n = errors().length;
   if (pop && !n) closePop();
   const bar = pct => h("div", { class: "sync-bar" + (pct == null ? " wait" : "") }, h("span", { style: pct == null ? "" : `width:${Math.max(4, Math.min(100, pct))}%` }));
   const by = request?.by && request.by !== S.me ? ` for ${M.nameOf(request.by)}` : "";
@@ -116,15 +116,14 @@ function paint() {
     now === "queued" ? h("div", { class: "sync-live", role: "status" }, h("div", {}, `Sync requested${by}. Next sync around ${next()}.`), bar(null)) : null,
     now === "done" ? h("div", { class: "sync-live", role: "status" }, h("div", {}, "Sync finished"), bar(100)) : null,
     n ? h("button", { type: "button", class: "err-badge", "aria-haspopup": "dialog", "aria-expanded": pop ? "true" : "false", "aria-label": `${n} ${n === 1 ? "error" : "errors"}`, onclick: e => openPop(e.currentTarget) },
-      h("span", { class: "err-word" }, n === 1 ? "Error:" : "Errors:"), h("span", { class: "err-n" }, String(n))) : null,
-    busy ? null : h("span", { class: "sync-next", title: "MOOS syncs every hour" }, `Next sync: ${next()}`));
+      h("span", { class: "err-word" }, n === 1 ? "Error:" : "Errors:"), h("span", { class: "err-n" }, String(n))) : null);
+  // The second line of the sync dot's card on the bottom bar (moos.html chrome())
+  const nx = document.getElementById("sync-next");
+  if (nx) nx.textContent = now === "running" ? "Syncing now" : `Next sync: ${next()}`;
 }
 document.head.append(h("style", {}, `
-.foot > .sync { grid-column: 1 }
-#sync-slot > .err-badge { grid-column: 2; justify-self: end; align-self: center }  /* beside "Synced": the rail never grows when it appears */
-#sync-slot > .sync-next { grid-column: 1 / -1; order: 1; margin-top: -8px; padding-left: 17px; font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums }
-.foot > #install, .foot > .tools { order: 2 }
-.narrow #sync-slot > .sync-next { display: none }
+#sync-slot > .err-badge { justify-self: start; align-self: center }
+.foot > #install, .foot > .foot-bar { order: 2 }
 .err-badge { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 5px 11px; border: 1px solid color-mix(in srgb, var(--alert) 35%, transparent); border-radius: 6px; background: color-mix(in srgb, var(--alert) 9%, transparent); color: var(--alert); font: inherit; font-size: 14px; cursor: pointer; animation: err-in .3s ease-out }
 .err-badge:hover, .err-badge[aria-expanded="true"] { background: color-mix(in srgb, var(--alert) 16%, transparent) }
 .err-n { font-variant-numeric: tabular-nums }
