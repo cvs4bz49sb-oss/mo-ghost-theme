@@ -53,6 +53,7 @@
     moon: sv('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),
     link: sv('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
     mark: sv('<path d="M7 3.5h10v17l-5-4-5 4z"/>'),
+    push: sv('<path d="M12 3.5 5 10.5h4v6h6v-6h4z"/><path d="M5 20.5h14"/>'),
     markF: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
     flag: sv('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
     x: sv('<path d="M6 6l12 12M18 6 6 18"/>', 1.6),
@@ -466,6 +467,8 @@
       b("x-link", I.link, "Copy link") +
       b("x-keep", kept ? I.markF : I.mark, kept ? "Bookmarked" : "Bookmark", kept) +
       b("x-report", I.flag, "Report") +
+      /* Organization administrators only: institution-push.js adds #rdPush. */
+      (byId("rdPush") ? b("push", I.push, text(byId("rdPush").querySelector(".rdt-l")) || "Push") : "") +
       (music.ok ? b("music", I.music, "Music") : "") +
       "</div>";
   }
@@ -534,6 +537,7 @@
     if (!tb) return;
     var act = tb.getAttribute("data-frm-tool");
     if (act === "music") { shut(); music.open(); return; }
+    if (act === "push") { shut(); press(byId("rdPush")); return; }
     if (act === "lang") { press(tool("x-lang")); render(); panel.querySelector('[data-frm-tool="lang"]').focus(); return; }
     if (act === "x-theme" || act === "x-keep") {
       press(tool(act));

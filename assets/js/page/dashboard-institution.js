@@ -120,7 +120,10 @@
 
   function buildTile(item) {
     const isPodcast = item.content_type === 'podcast';
-    const url = isPodcast
+    // Same links as the dashboard box (dashboard-org.js).
+    const url = item.content_type === 'tfr'
+      ? `/the-faith-received/read/?${new URLSearchParams({w: String(item.content_id || '').replace(/^tfr:/, ''), ...(item.locator ? { p: item.locator } : {})})}`
+      : isPodcast
       ? `/podcasts/${item.show_slug || 'mere-fidelity'}/#ep-${String(item.content_id || '').replace('podcast:', '')}`
       : `/${item.slug || ''}`;
 
@@ -142,7 +145,7 @@
     // the podcasts beside them.
     const kind = document.createElement('span');
     kind.className = 'dash-new-kind';
-    kind.textContent = isPodcast ? 'Podcast' : 'Essay';
+    kind.textContent = { podcast: 'Podcast', tfr: 'The Faith Received' }[item.content_type] || 'Essay';
     const circle = item.discussion && item.discussion.circle;
     if (circle) {
       const name = document.createElement('span');
@@ -157,7 +160,8 @@
     titleEl.textContent = item.title || item.content_id;
     a.appendChild(titleEl);
 
-    const curated = item.pushed_at ? formatCurated(item.pushed_at) : '';
+    // A work from The Faith Received names its author ahead of the date.
+    const curated = [item.byline, item.pushed_at ? formatCurated(item.pushed_at) : ''].filter(Boolean).join(' · ');
     if (curated) {
       const dateEl = document.createElement('p');
       dateEl.className = 'institution-item-date';

@@ -9102,6 +9102,34 @@ html[data-theme="dark"] .article-content .inline-signup-success p {
 .institution-push-done { margin: 12px 0 0; font-size: 15px; color: var(--color-dark); }
 .institution-push-warn { flex: 1 0 100%; font-size: 15px; color: var(--color-alert-text); }
 .institution-push-error { margin: 8px 0 0; font-size: 14px; color: var(--color-alert-text); }
+/* The Faith Received reader: the Push sheet opens as a dialog over the reader. */
+.institution-push-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px));
+  background: rgba(31, 28, 26, 0.55);
+}
+.institution-push-modal[hidden] { display: none; }
+.institution-push-modal-panel { width: 100%; max-width: 460px; max-height: 100%; overflow-y: auto; }
+.institution-push-modal .institution-push-sheet { max-width: none; margin: 0; }
+.institution-push-modal-close {
+  display: block;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0 0 8px auto;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 3px;
+  background: transparent;
+  color: #fff;
+  font: 600 15px/1 var(--font-body);
+  cursor: pointer;
+}
+.institution-push-modal-close:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .institution-push--podcast + .institution-push-sheet { margin-left: 0; }
 
 /* Circles on /institution-manage/ (assets/js/institution-manage.js) */

@@ -109,6 +109,115 @@
     });
   }
 
+  // --- The Faith Received: a work in the library reader ---
+  //
+  // The entry sits in the reader's Tools menu, the one control every reader
+  // layout keeps on screen (faith-port-read-drawer.js folds the rest away on
+  // phones), and the sheet opens as a dialog over the reader. A push names
+  // the work; it opens at the page the administrator was on when they sent it.
+
+  const TFR_WORK = /^[a-z0-9][a-z0-9._-]{0,160}$/i;
+  let tfrPortrait = '';
+
+  // The author's portrait for the tile, when the library has one. Loaded
+  // only here, for an administrator, so ordinary readers never fetch it.
+  function loadTfrPortrait() {
+    const name = (document.getElementById('reader-author') || {}).textContent || '';
+    if (!name.trim()) return;
+    const ready = window.TFRPortrait ? Promise.resolve() : new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = '/assets/js/lib/tfr-portrait.js';
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+    ready
+      .then(() => window.TFRPortrait.load())
+      .then((manifest) => {
+        const p = window.TFRPortrait.find(manifest, name.trim());
+        if (p) tfrPortrait = new URL(window.TFRPortrait.url(p), window.location.origin).href;
+      })
+      .catch(() => {});
+  }
+
+  async function initTfrButton() {
+    const menu = document.getElementById('rdToolsPop');
+    const work = new URLSearchParams(window.location.search).get('w') || '';
+    if (!menu || !TFR_WORK.test(work) || menu.querySelector('[data-institution-push-tfr]')) return;
+
+    const insts = await getAdminInstitutions();
+    if (!insts.length) return;
+
+    const contentId = `tfr:${work}`;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'rdt institution-push--tfr';
+    btn.id = 'rdPush';
+    btn.setAttribute('role', 'menuitem');
+    btn.setAttribute('data-institution-push-tfr', '');
+    btn.innerHTML = `<span class="rdt-ic" aria-hidden="true">${PUSH_ICON}</span><span class="rdt-l institution-push-label">Push</span><span>Send this work to your organization</span>`;
+    // Beside Bookmark, wherever faith-port-read-drawer.js has put it: a
+    // toolbar button on desktop, a row in the Tools drawer on phones.
+    const keep = document.getElementById('rdKeep');
+    if (keep && keep.parentNode) keep.insertAdjacentElement('afterend', btn);
+    else menu.appendChild(btn);
+
+    const modal = el('div', 'institution-push-modal');
+    modal.hidden = true;
+    const panel = el('div', 'institution-push-modal-panel');
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-label', 'Push this work');
+    const close = el('button', 'institution-push-modal-close', 'Close');
+    close.type = 'button';
+    panel.appendChild(close);
+    const mark = el('span');
+    panel.appendChild(mark);
+    modal.appendChild(panel);
+    document.body.appendChild(modal);
+
+    const status = await fetchJson(`/api/institution/curate/status?content_type=tfr&content_id=${encodeURIComponent(contentId)}`);
+    setupPushButton(btn, mark, 'tfr', contentId, status);
+    const sheet = panel.querySelector('.institution-push-sheet');
+    if (!sheet) return;
+    // The dialog shows whenever the sheet does. While it is open the rest of
+    // the page is inert, so Tab stays inside it.
+    let madeInert = [];
+    const release = () => {
+      madeInert.forEach((n) => { n.inert = false; });
+      madeInert = [];
+    };
+    new MutationObserver(() => {
+      modal.hidden = sheet.hidden;
+      if (!sheet.hidden) {
+        madeInert = Array.from(document.body.children).filter((n) => n !== modal && !n.inert);
+        madeInert.forEach((n) => { n.inert = true; });
+        const first = sheet.querySelector('input, button, textarea');
+        if (first) first.focus();
+      } else {
+        release();
+      }
+    }).observe(sheet, { attributes: true, attributeFilter: ['hidden'] });
+    // Focus goes back to Push when it is on screen, else to whichever Tools
+    // control opened it (the toolbar's, or the phone dock's).
+    const shut = () => {
+      sheet.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+      release(); // now, not on the observer's turn: focus can't land on an inert page
+      const back = [btn, document.querySelector('.frm-dock [data-frm-open="tools"]'), document.getElementById('rdTools')]
+        .find((n) => n && n.getClientRects().length); // (offsetParent is null for the phone's fixed dock)
+      if (back) back.focus();
+    };
+    close.addEventListener('click', shut);
+    modal.addEventListener('click', (e) => { if (e.target === modal) shut(); });
+    modal.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      shut();
+    });
+    loadTfrPortrait();
+  }
+
   // --- Push sheet ---
   //
   // Push opens a sheet under the controls: who gets the piece (everyone in
@@ -123,6 +232,7 @@
     return node;
   }
   const people = (n) => `${n} ${n === 1 ? 'person' : 'people'}`;
+  const HEADINGS = { article: 'Push this essay', podcast: 'Push this episode', tfr: 'Push this work' };
 
   function setupPushButton(btn, anchor, contentType, contentId, status) {
     if (!status || !Array.isArray(status.audiences)) {
@@ -173,8 +283,12 @@
 
     function paint() {
       sheet.textContent = '';
-      sheet.appendChild(el('h2', null, contentType === 'podcast' ? 'Push this episode' : 'Push this essay'));
+      sheet.appendChild(el('h2', null, HEADINGS[contentType] || 'Push this essay'));
       sheet.appendChild(el('p', 'institution-push-hint', 'Each push opens a private discussion for the people you choose.'));
+      if (contentType === 'tfr') {
+        const { locator } = getContentMeta('tfr', contentId);
+        if (locator && locator !== '1') sheet.appendChild(el('p', 'institution-push-hint', `It opens at the page you're on (page ${locator}).`));
+      }
 
       ui.audiences.forEach((org) => {
         if (ui.audiences.length > 1) sheet.appendChild(el('p', 'institution-push-org', org.name));
@@ -362,7 +476,9 @@
       const submit = sheet.querySelector('.institution-push-submit');
       submit.disabled = true;
       const result = await send('/api/institution/curate/add', {
-        institution_id: Number(instId), content_type: contentType, content_id: contentId, ...meta,
+        institution_id: Number(instId), content_type: contentType, content_id: contentId,
+        // A work's page and portrait can change after the sheet is built.
+        ...(contentType === 'tfr' ? getContentMeta(contentType, contentId) : meta),
         circle_id: circleId ? Number(circleId) : null,
         comment: ui.comment ? ui.note : '',
       }, 'It could not be pushed.');
@@ -410,6 +526,16 @@
       const feature_image = coverMap[show_slug] ? (window.location.origin + coverMap[show_slug]) : '';
       return { title, show_slug, feature_image };
     }
+    if (contentType === 'tfr') {
+      const text = (id) => ((document.getElementById(id) || {}).textContent || '').trim();
+      const page = ((document.getElementById('pgJump') || {}).value || '').trim();
+      return {
+        title: text('h1'),
+        byline: text('reader-author'),
+        locator: /^[a-z0-9][a-z0-9.-]{0,23}$/i.test(page) ? page : '',
+        feature_image: tfrPortrait,
+      };
+    }
     return {};
   }
 
@@ -417,6 +543,16 @@
 
   // Article: run immediately
   initArticleButton();
+
+  // The Faith Received: once the reader has loaded a work and named it,
+  // or now if it got there first. Once either way.
+  if (document.getElementById('rdToolsPop')) {
+    let tfrInit = null;
+    const initTfrOnce = () => (tfrInit ||= initTfrButton());
+    window.addEventListener('fr-reader-navigation', initTfrOnce, { once: true });
+    const h1 = document.getElementById('h1');
+    if (h1 && h1.textContent.trim() && !/^Loading/.test(h1.textContent.trim())) initTfrOnce();
+  }
 
   // Podcast: wait for episodes to render, then inject buttons.
   // podcast-feed.js fetches async, so we observe mutations on .listen-grid containers.
