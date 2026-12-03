@@ -1,6 +1,6 @@
 {
   "christians-reading-classics": {
-    "updated": "2026-11-25T18:08:34.640Z",
+    "updated": "2026-12-03T09:21:29.149Z",
     "episodes": [
       {
         "id": 20159164,
@@ -1351,8 +1351,28 @@
     ]
   },
   "mere-fidelity": {
-    "updated": "2026-11-25T18:08:35.010Z",
+    "updated": "2026-12-03T09:21:29.552Z",
     "episodes": [
+      {
+        "id": 20210907,
+        "title": "Examining Our Nostalgia for the Early Church",
+        "slug": "examining-our-nostalgia-for-the-early-church",
+        "pubDate": "2026-12-02T06:00:00.000-05:00",
+        "episode": 415,
+        "season": "",
+        "duration": 3812,
+        "artwork": "https://storage.buzzsprout.com/4ly6jt1fyrif6y41iv5bfnxxymda",
+        "audioUrl": "https://www.buzzsprout.com/2612792/episodes/20210907-examining-our-nostalgia-for-the-early-church.mp3",
+        "description": "Many look at the early church with rose colored glasses, but should it be the default blueprint today? Is the church at its best when it imitates the ancient? Should the church ever embrace modernity? Alastair, Brad, and Derek chew on these questions as they discuss the impulses towards primitivism.",
+        "embedUrl": "https://www.buzzsprout.com/2612792/20210907?client_source=small_player&iframe=true",
+        "hasTranscript": true,
+        "transcriptUrl": "/transcript/mere-fidelity/examining-our-nostalgia-for-the-early-church/",
+        "guests": [],
+        "topics": [
+          "Ecclesiology & Sacraments",
+          "Secularism & Expressive Individualism"
+        ]
+      },
       {
         "id": 20175025,
         "title": "Replay: A Theology of Gratitude",
