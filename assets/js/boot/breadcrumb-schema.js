@@ -7,6 +7,7 @@
 
   const routes = {
     "/about/": [{ name: "About" }],
+    "/books-of-the-year-2026/": [{ name: "Books of the Year 2026" }],
     "/membership/": [{ name: "Membership" }],
     "/archive/": [{ name: "Archive" }],
     "/contributors/": [{ name: "Contributors" }],
