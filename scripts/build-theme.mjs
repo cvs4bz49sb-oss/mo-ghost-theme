@@ -227,6 +227,8 @@ const STYLESHEETS = [
   // rather than part of faith-received.css because exactly one page
   // loads it, and it is the size of a small stylesheet on its own.
   { src: "assets/css/faith-ask-workspace.css", out: "faith-ask-workspace.min.css" },
+  // Books of the Year: one page (custom-books-of-the-year.hbs) loads it.
+  { src: "assets/css/books-of-the-year.css", out: "books-of-the-year.min.css" },
 ];
 
 
