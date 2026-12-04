@@ -231,6 +231,32 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       };
+    } else if (kind === "gathering") {
+      // In-person gathering interest (custom-gathering.hbs) → mo-forms
+      // /gatherings/interest. Not an RSVP: how likely they are to come and
+      // how many they are bringing. The worker accepts only a gathering key
+      // that is open in D1, so data-gathering is checked there, not here.
+      url = `${worker}/gatherings/interest`;
+      const likelyEl = form.querySelector('[name="likely"]:checked');
+      if (!likelyEl) {
+        setStatus(status, "Say how likely you are to come.", true);
+        if (submitBtn) submitBtn.disabled = false;
+        return;
+      }
+      const body = {
+        gathering: form.getAttribute("data-gathering") || "",
+        firstName: val("[name=firstName]"),
+        lastName: val("[name=lastName]"),
+        email: val("[name=email]"),
+        likely: likelyEl.value,
+        guests: parseInt(val("[name=guests]"), 10) || 0,
+        turnstile_token: turnstileToken,
+      };
+      init = {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      };
     } else {
       url = `${worker}/submissions`;
       const fd = new FormData(form);
@@ -307,11 +333,13 @@
       contact: "Thanks — message sent.",
       sponsorship: "Thanks — inquiry received.",
       "writers-meetings": "You're on the list.",
+      gathering: "Thanks. You're counted.",
     };
     const bodies = {
       contact: "We'll be in touch soon.",
       sponsorship: "We'll follow up with rates and availability shortly.",
       "writers-meetings": "We'll send the Zoom link and the essay before the first meeting you picked.",
+      gathering: "We'll email you the details once the plans are set.",
     };
     const eyebrows = { "writers-meetings": "Registered" };
     let eyebrow = eyebrows[kind] || "Sent";

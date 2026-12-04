@@ -1,0 +1,26 @@
+{{!< default}}
+{{#contentFor "moHead"}}<title>{{meta_title}}</title>{{/contentFor}}
+{{!-- In-person gathering page (2026-12-04, first used for the Dallas Meet Up at /dallas/).
+     Pick "Gathering" as the page's template in Ghost. The feature image is the event art,
+     shown whole across the top; the page body holds the details and the interest form
+     (an HTML card with data-site-form="gathering" and data-gathering="<key from D1 gatherings>"),
+     so the words stay editable in Ghost. site-forms.js posts it to mo-forms /gatherings/interest. --}}
+<link rel="stylesheet" href="{{asset "css/gathering.css"}}" />
+
+{{#post}}
+<main class="gather">
+  <section class="gather-hero">
+    {{#if feature_image}}
+      <img class="gather-art" src="{{img_url feature_image}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" width="1920" height="1080" fetchpriority="high" />
+    {{/if}}
+    <h1 class="gather-title">{{title}}</h1>
+  </section>
+  <section class="gather-body">
+    <div class="gather-inner">
+      {{content}}
+    </div>
+  </section>
+</main>
+{{/post}}
+
+<script src="{{asset "js/site-forms.js"}}"></script>
