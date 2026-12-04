@@ -109,6 +109,13 @@
 .gather-choice label:hover { border-color: var(--g-ink); }
 .gather .gather-choice label:has(input:checked) { background: var(--g-ink); border-color: var(--g-ink); color: #fff; }
 
+/* "I am a": real checkboxes, two columns, any number */
+.gather-roles { margin: 0; padding: 0; border: 0; min-width: 0; }
+.gather-roles div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; }
+.gather-roles label { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 16px; line-height: 1.3; cursor: pointer; }
+.gather-roles input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--g-ink); cursor: pointer; }
+.gather-roles input:focus-visible { outline: 2px solid var(--g-ink); outline-offset: 2px; }
+
 .gather-form .site-form-submit {
   min-height: 52px;
   width: 100%;
@@ -143,5 +150,5 @@
   .gather-choice label { font-size: 15px; }
 }
 @media (max-width: 380px) {
-  .gather-choice div { grid-template-columns: minmax(0, 1fr); }
+  .gather-choice div, .gather-roles div { grid-template-columns: minmax(0, 1fr); }
 }

@@ -250,6 +250,7 @@
         email: val("[name=email]"),
         likely: likelyEl.value,
         guests: parseInt(val("[name=guests]"), 10) || 0,
+        roles: Array.from(form.querySelectorAll('[name="roles"]:checked')).map((cb) => cb.value),
         turnstile_token: turnstileToken,
       };
       init = {
