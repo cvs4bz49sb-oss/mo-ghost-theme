@@ -1,7 +1,26 @@
 {
   "christians-reading-classics": {
-    "updated": "2026-12-03T09:21:29.149Z",
+    "updated": "2026-12-04T16:20:25.422Z",
     "episodes": [
+      {
+        "id": 20174965,
+        "title": "Sherlock Holmes and Advent Classics, with Tim Larsen",
+        "slug": "sherlock-holmes-and-advent-classics-with-tim-larsen",
+        "pubDate": "2026-12-03T06:00:00.000-05:00",
+        "episode": 45,
+        "season": 2,
+        "duration": 2566,
+        "artwork": "https://storage.buzzsprout.com/2un9yr8vlv10xq05wrov9gidr29v",
+        "audioUrl": "https://www.buzzsprout.com/2612793/episodes/20174965-sherlock-holmes-and-advent-classics-with-tim-larsen.mp3",
+        "description": "Why would a Sherlock Holmes mystery open a collection of Christmas stories? In “The Adventure of the Blue Carbuncle,” a battered hat and a Christmas goose lead Holmes to a jewel thief. The ending turns on forgiveness. Timothy Larsen, sometimes called Dr. Christmas, joins Nadya to read it as an Advent story. They talk about why so many Christmas tales make room for suffering and death, what Conan D",
+        "embedUrl": "https://www.buzzsprout.com/2612793/20174965?client_source=small_player&iframe=true",
+        "hasTranscript": true,
+        "transcriptUrl": "/transcript/christians-reading-classics/sherlock-holmes-and-advent-classics-with-tim-larsen/",
+        "guests": [
+          "Tim Larsen"
+        ],
+        "topics": []
+      },
       {
         "id": 20159164,
         "title": "Alexis de Tocqueville - Democracy in America with John Wilsey (Replay)",
@@ -1351,7 +1370,7 @@
     ]
   },
   "mere-fidelity": {
-    "updated": "2026-12-03T09:21:29.552Z",
+    "updated": "2026-12-04T16:20:26.166Z",
     "episodes": [
       {
         "id": 20210907,
