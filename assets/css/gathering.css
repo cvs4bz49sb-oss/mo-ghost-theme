@@ -1,0 +1,143 @@
+/* In-person gathering page (custom-gathering.hbs, 2026-12-04). The event art runs whole across the
+   top on its own navy; the details and the interest form sit below on paper. The body comes from a
+   Ghost HTML card, so these rules style that card's classes. */
+.gather {
+  --g-navy: #22335f;  /* the ground of the event art, so the hero meets it without a seam */
+  --g-ink: var(--color-dark);
+  --g-terra: var(--color-secondary);
+  --g-paper: var(--color-cream);
+  --g-rule: var(--color-rule);
+  --g-field: #94805e;  /* input and chip borders: 3:1 on white */
+  --g-button: #a94a30; /* terra cotta dark enough for white text at AA */
+  background: var(--g-paper);
+  color: var(--g-ink);
+}
+
+.gather-hero { position: relative; background: var(--g-navy); }
+.gather-art { display: block; width: 100%; max-width: 1920px; height: auto; margin: 0 auto; }
+.gather-title {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.gather-body { padding: clamp(48px, 7vw, 96px) max(20px, env(safe-area-inset-left, 0px)) clamp(64px, 8vw, 112px); }
+.gather-inner { max-width: 1080px; margin: 0 auto; }
+
+.gather-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: clamp(40px, 6vw, 88px);
+  align-items: start;
+}
+
+.gather-when {
+  margin: 0;
+  font: 400 clamp(40px, 5.2vw, 64px)/1.02 var(--font-display, "IM Fell Great Primer", Georgia, serif);
+  color: var(--g-navy);
+  letter-spacing: -0.01em;
+}
+.gather-time {
+  margin: 10px 0 0;
+  font: 400 clamp(24px, 2.6vw, 32px)/1.15 var(--font-display, "IM Fell Great Primer", Georgia, serif);
+  color: var(--g-terra);
+}
+.gather-where {
+  margin: 28px 0 0;
+  padding-top: 18px;
+  border-top: 3px solid var(--g-navy);
+  font-size: 18px;
+  line-height: 1.5;
+}
+.gather-where strong { display: block; font-weight: 600; }
+.gather-where a { color: inherit; text-decoration: underline; text-decoration-color: rgba(45, 41, 39, .35); text-underline-offset: 4px; }
+.gather-about p:not([class]) { margin: 22px 0 0; font-size: 18px; line-height: 1.65; max-width: 34em; }
+
+.gather-panel {
+  background: #fff;
+  border: 1px solid var(--g-rule);
+  border-radius: var(--radius, 10px);
+  padding: clamp(24px, 3vw, 36px);
+  box-shadow: 0 1px 2px rgba(45, 41, 39, .04), 0 6px 20px rgba(45, 41, 39, .06);
+}
+.gather-panel h2 {
+  margin: 0 0 20px;
+  font: 400 clamp(28px, 3vw, 36px)/1.1 var(--font-display, "IM Fell Great Primer", Georgia, serif);
+  color: var(--g-navy);
+}
+.gather-form { display: grid; gap: 18px; margin: 0; }
+.gather-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.gather-field { display: grid; gap: 6px; min-width: 0; }
+.gather-field label, .gather-legend { font-size: 15px; font-weight: 600; color: var(--g-ink); }
+.gather-field input, .gather-field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  font: 17px/1.3 var(--font-body, "Source Serif Pro", Georgia, serif);
+  color: var(--g-ink);
+  background: #fff;
+  border: 1px solid var(--g-field);
+  border-radius: 8px;
+}
+.gather-field input:focus-visible, .gather-field select:focus-visible, .gather-choice label:has(input:focus-visible) {
+  outline: 2px solid var(--g-navy);
+  outline-offset: 2px;
+}
+
+.gather-choice { margin: 0; padding: 0; border: 0; min-width: 0; }
+.gather-legend { padding: 0; margin-bottom: 8px; }
+.gather-choice div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.gather-choice label {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 48px;
+  padding: 8px 6px;
+  border: 1px solid var(--g-field);
+  border-radius: 8px;
+  font-size: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.gather-choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.gather-choice label:hover { border-color: var(--g-navy); }
+.gather .gather-choice label:has(input:checked), .gather-choice label:hover { border-color: var(--g-navy); }
+.gather .gather-choice label:has(input:checked):hover { background: var(--g-navy); border-color: var(--g-navy); color: #fff; }
+
+.gather-form .site-form-submit {
+  min-height: 52px;
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: var(--g-button);
+  color: #fff;
+  font: 600 17px/1 var(--font-body, "Source Serif Pro", Georgia, serif);
+  cursor: pointer;
+}
+.gather-form .site-form-submit:hover { background: var(--color-alert-text, #9c4126); }
+.gather-form .site-form-submit:disabled { opacity: .6; cursor: default; }
+.gather-form .site-form-status { margin: 0; font-size: 15px; }
+.gather-form .site-form-status:empty { display: none; }
+.gather-form .site-form-status.is-error { color: var(--color-alert-text); }
+.gather-form [data-turnstile-wrap]:empty { display: none; }
+
+.gather-panel .site-form-success .eyebrow { display: none; }
+.gather-panel .site-form-success h3 {
+  margin: 0;
+  font: 400 32px/1.1 var(--font-display, "IM Fell Great Primer", Georgia, serif);
+  color: var(--g-navy);
+}
+.gather-panel .site-form-success h3 em { font-style: normal; }
+.gather-panel .site-form-success p { margin: 12px 0 0; font-size: 17px; line-height: 1.6; }
+
+@media (max-width: 820px) {
+  .gather-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  /* The coin fills a phone: crop the wide art to a square on its center */
+  .gather-art { aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 50%; }
+  .gather-pair { grid-template-columns: minmax(0, 1fr); }
+  .gather-choice label { font-size: 15px; }
+}
+@media (max-width: 380px) {
+  .gather-choice div { grid-template-columns: minmax(0, 1fr); }
+}
