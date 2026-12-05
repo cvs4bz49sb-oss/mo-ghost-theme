@@ -1,11 +1,23 @@
 {{!< default}}
 {{#contentFor "moHead"}}
 <title>The Daily Liturgy | Mere Orthodoxy</title>
+{{#> flip/old}}
 <meta name="description" content="Daily Scripture meditations that help you grow in your love for God and your understanding of His Word. Free by email and podcast." />
 <meta property="og:title" content="The Daily Liturgy" />
 <meta property="og:description" content="Daily Scripture meditations that help you grow in your love for God and your understanding of His Word. Free by email and podcast." />
 <meta name="twitter:title" content="The Daily Liturgy" />
 <meta name="twitter:description" content="Daily Scripture meditations that help you grow in your love for God and your understanding of His Word. Free by email and podcast." />
+{{/flip/old}}
+{{#> flip/new}}
+<meta name="description" content="Morning prayer from the Book of Common Prayer and the church’s older prayers. Read it or hear it every morning but Sunday." />
+<meta property="og:title" content="The Daily Liturgy" />
+<meta property="og:description" content="Morning prayer from the Book of Common Prayer and the church’s older prayers. Read it or hear it every morning but Sunday." />
+<meta name="twitter:title" content="The Daily Liturgy" />
+<meta name="twitter:description" content="Morning prayer from the Book of Common Prayer and the church’s older prayers. Read it or hear it every morning but Sunday." />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" />
+<link rel="stylesheet" href="{{asset "css/flip/daily-liturgy.css"}}" />
+{{/flip/new}}
 {{/contentFor}}
 {{!-- /daily-liturgy/ — routed via routes.yaml.
 
@@ -13,7 +25,175 @@
      listen (podcast) as co-equal paths, with the online reader
      surfaced as a subscriber benefit. Newsletter signup via mo-kit. --}}
 
-<main class="daily-liturgy-page">
+{{!-- Jan 1 2027 design (flip/new): the page is one morning. Mockup:
+     MOCA website/previews/brand-landing-2026-12/daily-liturgy/. Today's office,
+     the season and the episodes are filled from live data by
+     assets/js/flip/daily-liturgy.js: landing.json (built from the calendar and
+     devotionals), the mo-podcast-feed worker, and church-season.js (the Daily
+     Liturgy color rules). The form is the live one: same hooks, same mo-kit
+     worker, same Turnstile slot. ?date=YYYY-MM-DD previews another day. --}}
+{{#> flip/new}}
+<main class="flip-new fdl" data-flip-prune data-fdl>
+
+<section class="fdl-hero" id="today" aria-labelledby="fdl-h-top">
+  <div class="fdl-sky">
+    <i class="fdl-stars" aria-hidden="true"></i>
+    <div class="fdl-bands" aria-hidden="true"><i class="b0" aria-hidden="true"></i><i class="b1" aria-hidden="true"></i><i class="b2" aria-hidden="true"></i><i class="b3" aria-hidden="true"></i></div>
+    <div class="fdl-pw fdl-sky-in">
+      <img class="fdl-lg" src="{{asset "images/flip/daily-liturgy/daily-liturgy-dl-pale.svg"}}" width="880" height="900" alt="The Daily Liturgy" />
+      <div class="fdl-today">
+        <p class="fdl-lab fdl-k" data-fdl-k>Today</p>
+        <h1 class="fdl-t" id="fdl-h-top" data-fdl-t>The Daily Liturgy</h1>
+        <p class="fdl-op" data-fdl-op hidden></p>
+        <p class="fdl-sun" data-fdl-sun hidden></p>
+      </div>
+      <img class="fdl-bell" src="{{asset "images/flip/daily-liturgy/church-bell.webp"}}" width="916" height="1300" alt="" />
+    </div>
+  </div>
+  <div class="fdl-earth">
+    <div class="fdl-pw fdl-earth-in">
+      <div class="fdl-player" data-fdl-player>
+        <button class="fdl-pbtn" type="button" aria-label="Play today’s episode"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor"/></svg></button>
+        <p class="fdl-pmeta"><b data-fdl-ptitle>Today’s episode</b><span data-fdl-ptime></span></p>
+        <div class="fdl-bar" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><i aria-hidden="true"></i></div>
+      </div>
+      <div class="fdl-rd">
+        <a class="fdl-read" href="/daily-liturgy/read/">Read today’s office <svg class="fdl-ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+        <p class="fdl-refs" data-fdl-refs></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fdl-keep" id="subscribe" aria-label="Get the Daily Liturgy">
+  <div class="fdl-readit fdl-grain">
+    <div class="fdl-in" data-fdl-box>
+      <h2 class="fdl-word"><span data-fdl-fit data-fdl-fit-w=".62">Read</span></h2>
+      <p class="fdl-d">The newsletter. The whole office arrives in your inbox each morning.</p>
+      {{!-- The live signup: site-forms.js posts to mo-kit /newsletter-subscribe
+           (form-track.js counts it as liturgy-signup). Keep data-site-form,
+           data-worker-url, [data-turnstile-wrap], [data-form-status] and the
+           field names. --}}
+      <form class="fdl-form" data-site-form="newsletter" data-worker-url="{{@custom.kit_worker_url}}" novalidate>
+        <div class="fdl-row">
+          <label>First name<input type="text" name="firstName" autocomplete="given-name" required /></label>
+          <label>Last name<input type="text" name="lastName" autocomplete="family-name" required /></label>
+        </div>
+        <label>Email<input type="email" name="email" autocomplete="email" inputmode="email" required /></label>
+        <div class="fdl-turnstile" data-turnstile-wrap></div>
+        <button class="fdl-btn" type="submit">Subscribe free</button>
+        <p class="fdl-status" data-form-status role="status" aria-live="polite"></p>
+      </form>
+      <p class="fdl-fine">One email each morning. Unsubscribe anytime.</p>
+    </div>
+  </div>
+  <div class="fdl-hear fdl-grain fdl-dark" id="listen">
+    <div class="fdl-in" data-fdl-box>
+      <h2 class="fdl-word"><span data-fdl-fit data-fdl-fit-w=".62">Hear</span></h2>
+      <p class="fdl-d">The podcast. A new episode every morning but Sunday.</p>
+      <ul class="fdl-go">
+        <li><a href="https://podcasts.apple.com/us/podcast/the-daily-liturgy-podcast/id1177180357" target="_blank" rel="noopener">Apple Podcasts <svg class="fdl-ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5h8.5V13M15.5 4.5 4.5 15.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+        <li><a href="https://open.spotify.com/show/5QgbJ8qxN4W7ftSn7dyK6u" target="_blank" rel="noopener">Spotify <svg class="fdl-ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5h8.5V13M15.5 4.5 4.5 15.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+        <li><a href="https://www.youtube.com/@MereOrthodoxy" target="_blank" rel="noopener">YouTube <svg class="fdl-ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5h8.5V13M15.5 4.5 4.5 15.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+        <li><a href="https://rss.buzzsprout.com/2624965.rss" target="_blank" rel="noopener">RSS feed <svg class="fdl-ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5h8.5V13M15.5 4.5 4.5 15.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="fdl-office fdl-grain" id="office" aria-labelledby="fdl-h-office">
+  <div class="fdl-pw fdl-og" data-fdl-box>
+    <h2 class="fdl-vers" id="fdl-h-office"><span><span data-fdl-fit-g="v">O Lord, open</span></span><span><span data-fdl-fit-g="v">thou our lips.</span></span></h2>
+    <p class="fdl-lab fdl-vsrc">Morning Prayer · The Book of Common Prayer, 1928</p>
+    <figure class="fdl-hours">
+      <div class="fdl-bk"><i class="fdl-slab" aria-hidden="true"></i>
+      <img src="{{asset "images/flip/daily-liturgy/bening-hours.webp"}}" width="1800" height="1252" alt="A small Book of Hours lying open. The Annunciation is on the left page. The opening of Matins under a large painted initial D is on the right." loading="lazy" /></div>
+      <figcaption>Simon Bening, Book of Hours, about 1530. Matins opens “Domine, labia mea aperies.”</figcaption>
+    </figure>
+    <div class="fdl-what">
+      <p class="fdl-lede">The Daily Liturgy is a short order of morning prayer drawn from the Book of Common Prayer and the church’s older prayers.</p>
+      <p class="fdl-lede">Coram Deo Church in Omaha makes it with Mere Orthodoxy. It takes about ten minutes every morning but Sunday.</p>
+      <a class="fdl-btn" href="/daily-liturgy/read/">Read today’s office <svg class="fdl-ar" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      <p class="fdl-fine">The reader is free with your email address. It keeps every past day.</p>
+    </div>
+    <ol class="fdl-order" aria-label="The order of the office">
+      <li><span class="n">1</span><span class="nm">Opening Prayer</span><span class="rf" data-fdl-o="1"></span></li>
+      <li><span class="n">2</span><span class="nm">Confession</span><span class="rf"></span></li>
+      <li><span class="n">3</span><span class="nm">Old Testament</span><span class="rf" data-fdl-o="3"></span></li>
+      <li><span class="n">4</span><span class="nm">The Lord’s Prayer</span><span class="rf"></span></li>
+      <li><span class="n">5</span><span class="nm">New Testament</span><span class="rf" data-fdl-o="4"></span></li>
+      <li><span class="n">6</span><span class="nm">Adoration</span><span class="rf"></span></li>
+      <li><span class="n">7</span><span class="nm">Psalm</span><span class="rf" data-fdl-o="5"></span></li>
+      <li><span class="n">8</span><span class="nm">Consecration</span><span class="rf"></span></li>
+      <li><span class="n">9</span><span class="nm">Benediction</span><span class="rf"></span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="fdl-praise fdl-grain" aria-label="From a listener">
+  {{!-- Alan Noble's portrait: engraved-portrait.js draws dlp-noble-engrave.jpg as a line engraving. --}}
+  <figure class="fdl-pw fdl-nb">
+    <div class="fdl-ph"><canvas data-engrave="{{asset "images/dlp-noble-engrave.jpg"}}" width="200" height="250" aria-hidden="true"></canvas></div>
+    <blockquote><p>“I love this podcast. I listen to it daily when the semester starts up as I drive to work.”</p></blockquote>
+    <figcaption><b>O. Alan Noble</b><span>Author of You Are Not Your Own</span></figcaption>
+  </figure>
+</section>
+
+<section class="fdl-year fdl-grain" aria-labelledby="fdl-h-season">
+  <div class="fdl-pw" data-fdl-box>
+    <p class="fdl-yk" data-fdl-yk></p>
+    <h2 class="fdl-word" id="fdl-h-season"><span data-fdl-fit data-fdl-fit-max=".3" data-fdl-season-name>Advent</span></h2>
+    <div class="fdl-strip-wrap">
+      <img class="fdl-candle" src="{{asset "images/flip/daily-liturgy/pricket-candlestick.webp"}}" width="522" height="1300" alt="" />
+      <div class="fdl-strip" data-fdl-strip aria-hidden="true"></div>
+    </div>
+    <div class="fdl-yb">
+      <div>
+        <p class="fdl-yl" data-fdl-yl></p>
+        <p class="fdl-yn">The office follows the church year. Its prayers and readings change with the season.</p>
+        <p class="fdl-yn" data-fdl-advent hidden>This Advent the reader also carries a daily reading from The Faith Received.</p>
+      </div>
+      <figure class="fdl-yart" data-fdl-art data-src="{{asset "images/flip/daily-liturgy/season/memling-annunciation.webp"}}">
+        <span class="fdl-ph-frame"><img alt="" loading="lazy" /></span>
+        <figcaption></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="fdl-past fdl-grain" aria-labelledby="fdl-h-past">
+  <div class="fdl-pw fdl-pg">
+    <div>
+      <h2 id="fdl-h-past">Earlier mornings</h2>
+      <ol class="fdl-days" data-fdl-days></ol>
+      <p class="fdl-more">Every past day is in <a href="/daily-liturgy/read/">the reader</a> and in your podcast app.</p>
+    </div>
+  </div>
+</section>
+
+<section class="fdl-close" aria-labelledby="fdl-h-ben">
+  <div class="fdl-frame">
+    <i class="c c1" aria-hidden="true"></i><i class="c c2" aria-hidden="true"></i><i class="c c3" aria-hidden="true"></i><i class="c c4" aria-hidden="true"></i><i class="eh et" aria-hidden="true"></i><i class="eh eb" aria-hidden="true"></i><i class="ev el" aria-hidden="true"></i><i class="ev er" aria-hidden="true"></i>
+    <span class="fdl-dlw" role="img" aria-label="The Daily Liturgy"></span>
+    <h2 class="fdl-lab" id="fdl-h-ben" data-fdl-ben-k>Today’s benediction</h2>
+    <p class="fdl-ben" data-fdl-ben></p>
+    <div class="fdl-partners"><img class="mo" src="{{asset "images/flip/daily-liturgy/mo-logo.svg"}}" width="1200" height="301" alt="Mere Orthodoxy" /><i aria-hidden="true"></i><img class="cd" src="{{asset "images/flip/daily-liturgy/coram-deo.webp"}}" width="477" height="71" alt="Coram Deo Church" /></div>
+    <p class="fdl-lab fdl-url">dailyliturgy.com</p>
+  </div>
+</section>
+
+<div class="fdl-dock" aria-label="Now playing">
+  <div class="fdl-player" data-fdl-player>
+    <button class="fdl-pbtn" type="button" aria-label="Play today’s episode"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor"/></svg></button>
+    <p class="fdl-pmeta"><b data-fdl-ptitle>Today’s episode</b><span data-fdl-ptime></span></p>
+    <div class="fdl-bar" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><i aria-hidden="true"></i></div>
+  </div>
+</div>
+</main>
+{{/flip/new}}
+
+{{#> flip/old}}
+<main class="daily-liturgy-page flip-old" data-flip-prune>
 
   {{!-- Hero: full-bleed dark with DL logo --}}
   <section class="dl-hero">
@@ -234,10 +414,16 @@
   </section>
 
 </main>
+{{/flip/old}}
 
+{{#> flip/new}}<script src="{{asset "js/flip/dl-prune.js"}}"></script>{{/flip/new}}
 <script src="{{asset "js/site-forms.js"}}"></script>
-<script src="{{asset "js/daily-liturgy-player.js"}}"></script>
+{{#> flip/old}}<script src="{{asset "js/daily-liturgy-player.js"}}"></script>{{/flip/old}}
 <script src="{{asset "js/engraved-portrait.js"}}"></script>
 {{#if @custom.membership_api_base}}
     <script src="{{asset "js/institution-push.js"}}"></script>
 {{/if}}
+{{#> flip/new}}
+<script src="{{asset "js/flip/church-season.js"}}" defer></script>
+<script src="{{asset "js/flip/daily-liturgy.js"}}" defer></script>
+{{/flip/new}}
