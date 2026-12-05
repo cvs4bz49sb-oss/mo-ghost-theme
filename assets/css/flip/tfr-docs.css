@@ -1,0 +1,334 @@
+/* TFR creeds, confessions, catechisms and their Memorize pages, 2027 design
+   (FLIP-PREP 3.18 and 3.19). Restyles the generated markup of
+   scripts/build-faith-received.mjs in place, so every live hook stays:
+   data-faith-view-target, data-faith-toc-*, data-modernizer-toggle,
+   data-faith-memorize-*, data-faith-intro, data-faith-verse, the beta band.
+   Loaded inside {{#> flip/new}} by those wrappers only; every rule is under
+   html.flip-2027.
+
+   Private tokens (--dx-*): the Vermeer colors and type of the TFR system
+   (mockups tfr-pages-2026-12/creeds, system/tfr.css). Nothing here writes
+   the theme's --bg, --fg or --rule. */
+
+html.flip-2027 :is(main.faith-doc, main.faith-memorize) {
+  --dx-linen: #EDE5D2; --dx-ink: #211912; --dx-ultra: #1E2D47; --dx-madder: #A3312A;
+  --dx-ochre: #C4983F; --dx-slate: #56625E; --dx-page: #FBFAF7;
+  --dx-fg-2: rgba(33,25,18,.74); --dx-fg-3: rgba(33,25,18,.64);
+  --dx-rule: rgba(33,25,18,.16); --dx-rule-2: rgba(33,25,18,.36);
+  --dx-hov: rgba(33,25,18,.045);
+  --dx-fell: "IM Fell Great Primer", "Iowan Old Style", Georgia, serif;
+  --dx-ss: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  --dx-d1: clamp(64px, 10vw, 160px);
+  --dx-d2: clamp(44px, 5.8vw, 92px);
+  --dx-d3: clamp(32px, 3.4vw, 52px);
+  --dx-h1: clamp(21px, 1.8vw, 27px);
+  --dx-g: max(16px, 4vw);
+  --dx-read: 20px;
+  --dx-ease: cubic-bezier(.2,.7,.2,1);
+  background: var(--dx-page);
+  color: var(--dx-ink);
+  font-family: var(--dx-ss);
+  -webkit-font-smoothing: antialiased;
+}
+html.flip-2027 :is(main.faith-doc, main.faith-memorize) :focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+html.flip-2027 :is(main.faith-doc, main.faith-memorize) em { font-style: normal }
+
+/* ============ The plate: the document's header ============ */
+html.flip-2027 main.faith-doc { display: flex; flex-direction: column }
+html.flip-2027 main.faith-doc > .faith-doc-header {
+  background: var(--dx-ink); color: var(--dx-linen); text-align: left;
+  padding: clamp(40px, 5.6vw, 84px) 0 clamp(36px, 4.6vw, 64px); margin: 0; border: 0;
+}
+html.flip-2027 main.faith-doc > .faith-doc-header::before,
+html.flip-2027 main.faith-doc > .faith-doc-header::after { display: none }
+html.flip-2027 main.faith-doc .faith-doc-header .article-header-inner {
+  max-width: 1440px; margin: 0 auto; padding: 0 var(--dx-g); text-align: left;
+}
+html.flip-2027 main.faith-doc .faith-doc-header .article-topic {
+  display: flex; flex-wrap: wrap; width: auto; border: 0; border-radius: 0; background: none; padding: 0;
+  justify-content: flex-start; margin: 0 0 clamp(14px, 2vw, 26px); gap: 4px 0;
+  font: 600 12px/1.3 var(--dx-ss); letter-spacing: .2em; text-transform: uppercase;
+}
+html.flip-2027 main.faith-doc .faith-doc-header .article-topic-tag {
+  color: rgba(237,229,210,.82); background: none; border: 0; padding: 0; border-radius: 0;
+  text-decoration: none; border-bottom: 1px solid rgba(237,229,210,.42); font: inherit; letter-spacing: inherit;
+}
+html.flip-2027 main.faith-doc .faith-doc-header .article-topic-tag + .article-topic-tag::before {
+  content: "·"; margin: 0 .7em; border: 0; color: rgba(237,229,210,.66);
+}
+html.flip-2027 main.faith-doc .faith-doc-header .article-title {
+  font: 400 var(--dx-d2)/.92 var(--dx-fell); letter-spacing: -.012em; color: var(--dx-linen);
+  margin: 0; max-width: 14em; text-align: left; text-wrap: balance;
+}
+html.flip-2027 main.faith-doc .faith-doc-header .faith-doc-dek,
+html.flip-2027 main.faith-doc .faith-doc-header .faith-doc-translator {
+  text-align: left; margin: clamp(14px, 1.6vw, 20px) 0 0; color: var(--dx-ochre);
+  font: 600 12px/1.3 var(--dx-ss); letter-spacing: .2em; text-transform: uppercase; font-style: normal;
+}
+html.flip-2027 main.faith-doc .faith-doc-header .faith-doc-description {
+  text-align: left; margin: clamp(16px, 2vw, 24px) 0 0; max-width: 34em; color: rgba(237,229,210,.82);
+  font: 400 18px/1.55 var(--dx-ss);
+}
+html.flip-2027 main.faith-doc .faith-doc-header .faith-doc-actions { justify-content: flex-start; margin-top: 22px }
+html.flip-2027 main.faith-doc .faith-doc-header .faith-doc-actions:empty { display: none }
+
+/* The introduction, folded */
+html.flip-2027 main.faith-doc .faith-intro { background: var(--dx-page); padding: clamp(26px, 3vw, 40px) 0 0; border: 0; text-align: left }
+/* One left edge with the plate: the 1440 wrap, the text column inside it */
+html.flip-2027 main.faith-doc :is(.faith-intro, .faith-doc-body) .container-narrow { max-width: 1440px; margin: 0 auto; padding-inline: var(--dx-g) }
+html.flip-2027 main.faith-doc :is(.faith-intro, .faith-doc-body) .container-narrow > * { max-width: 900px; margin-left: 0; margin-right: 0 }
+html.flip-2027 main.faith-doc .faith-intro-disclosure { border: 0; background: none; padding: 0; margin: 0; max-width: 40em; text-align: left; display: block }
+html.flip-2027 main.faith-doc .faith-intro-summary {
+  display: inline-flex; gap: 10px; align-items: center; cursor: pointer; list-style: none; padding: 0;
+  font: 600 16.5px/1.4 var(--dx-ss); color: var(--dx-ink); letter-spacing: 0; text-transform: none;
+}
+html.flip-2027 main.faith-doc .faith-intro-summary::-webkit-details-marker { display: none }
+html.flip-2027 main.faith-doc .faith-intro-summary-label { font: inherit; color: inherit; letter-spacing: 0; text-transform: none }
+html.flip-2027 main.faith-doc .faith-intro-summary-chev {
+  width: 8px; height: 8px; border: 0; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); background: none;
+}
+html.flip-2027 main.faith-doc .faith-intro-disclosure[open] .faith-intro-summary-chev { transform: translateY(2px) rotate(225deg) }
+html.flip-2027 main.faith-doc .faith-intro-body { padding: 0; border: 0 }
+html.flip-2027 main.faith-doc .faith-intro-prose { margin: 12px 0 0; color: var(--dx-fg-2); font: 400 16.5px/1.6 var(--dx-ss) }
+html.flip-2027 main.faith-doc .faith-intro-prose::first-letter { all: unset }
+
+/* Essays come after the text, as in the mockup (the module mounts them under the introduction) */
+html.flip-2027 main.faith-doc > .container:has([data-moa-host]) { order: 2; max-width: 1440px; width: 100%; margin-inline: auto; padding-inline: var(--dx-g); margin-bottom: clamp(40px, 5vw, 72px) }
+html.flip-2027 main.faith-doc > .lp-beta { order: 3 }
+
+/* ============ The bar: views, Original or Modern English, contents ============ */
+html.flip-2027 main.faith-doc .faith-doc-body { background: var(--dx-page); padding: clamp(28px, 3.4vw, 48px) 0 clamp(48px, 6vw, 88px) }
+html.flip-2027 :is(main.faith-doc, main.faith-memorize) .faith-reading-controls,
+html.flip-2027 main.faith-doc .faith-view-toggle {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px 10px;
+  margin: 0 0 clamp(22px, 2.6vw, 32px); padding: 12px 0; border-bottom: 1px solid var(--dx-rule);
+  background: var(--dx-page);
+}
+html.flip-2027 main.faith-doc .faith-reading-controls { position: sticky; top: 0; z-index: 30 }
+html.flip-2027 main.faith-doc .faith-reading-controls:not(:has(> :not([hidden]))) { display: none }
+html.flip-2027 :is(main.faith-doc, main.faith-memorize) :is(.faith-toggle-switch, .faith-view-toggle-tab, .faith-reading-control, .faith-toc-toggle) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; min-width: 38px;
+  padding: 0 12px; margin: 0; border: 1px solid var(--dx-rule-2); border-radius: 3px; background: var(--dx-page);
+  color: var(--dx-ink); font: 600 14px/1 var(--dx-ss); letter-spacing: 0; text-transform: none; font-style: normal;
+  text-decoration: none; cursor: pointer; box-shadow: none; white-space: nowrap;
+  transition: border-color .22s var(--dx-ease), background .22s var(--dx-ease);
+}
+html.flip-2027 :is(main.faith-doc, main.faith-memorize) :is(.faith-toggle-switch, .faith-view-toggle-tab, .faith-reading-control, .faith-toc-toggle):hover { border-color: var(--dx-ink) }
+html.flip-2027 :is(main.faith-doc, main.faith-memorize) :is(.faith-toggle-switch[aria-pressed="true"], .faith-view-toggle-tab.is-active, .faith-view-toggle-tab[aria-pressed="true"]) {
+  background: var(--dx-ink); color: var(--dx-page); border-color: var(--dx-ink);
+}
+html.flip-2027 :is(main.faith-doc, main.faith-memorize) .faith-toggle-switch[hidden] { display: none }
+html.flip-2027 :is(main.faith-doc, main.faith-memorize) :is(.faith-toggle-label, .faith-modernizer-label) { font: inherit; color: inherit; letter-spacing: 0; text-transform: none }
+html.flip-2027 :is(main.faith-doc, main.faith-memorize) .faith-toggle-switch::before,
+html.flip-2027 :is(main.faith-doc, main.faith-memorize) .faith-toggle-switch::after { display: none }
+
+/* ============ The text: creeds by section ============ */
+html.flip-2027 main.faith-doc .faith-section {
+  display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 0 16px; margin: 0;
+  padding: 18px 0 30px; border: 0; border-top: 2px solid var(--dx-ink); background: none;
+}
+html.flip-2027 main.faith-doc .faith-section + .faith-section { border-top-width: 1px; border-top-color: var(--dx-rule) }
+html.flip-2027 main.faith-doc .faith-section > .faith-section-numeral {
+  grid-row: span 2; margin: 0; padding-top: 2px; text-align: left;
+  font: 400 clamp(32px, 2.6vw, 40px)/1 var(--dx-fell); color: var(--dx-madder); letter-spacing: 0; text-transform: none;
+}
+html.flip-2027 main.faith-doc .faith-section-title {
+  margin: 0 0 10px; text-align: left; font: 600 var(--dx-h1)/1.25 var(--dx-ss); letter-spacing: -.005em; color: var(--dx-ink);
+}
+html.flip-2027 main.faith-doc :is(.faith-section-body, .faith-qa-answer, .faith-memorize-answer-text) {
+  font: 400 var(--dx-read)/1.65 var(--dx-ss); color: var(--dx-ink); max-width: 34em;
+  font-variant-numeric: oldstyle-nums proportional-nums; hyphens: auto; -webkit-hyphens: auto;
+}
+html.flip-2027 main.faith-doc :is(.faith-section-body, .faith-qa-answer) p { margin: 0 0 .85em; font: inherit }
+html.flip-2027 main.faith-doc .faith-section-body p::first-letter { all: unset }
+
+/* Folding sections (articles, Lord's Days, chapters) */
+html.flip-2027 main.faith-doc .faith-section-details { border: 0; border-bottom: 1px solid var(--dx-rule); margin: 0; background: none; border-radius: 0 }
+html.flip-2027 main.faith-doc .faith-section-summary {
+  display: grid; grid-template-columns: minmax(0, 1fr) 14px; align-items: center; gap: 16px;
+  padding: 14px 0; cursor: pointer; list-style: none; background: none; border: 0;
+}
+html.flip-2027 main.faith-doc .faith-section-summary::-webkit-details-marker { display: none }
+html.flip-2027 main.faith-doc .faith-section-summary-inner { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: baseline; gap: 4px 16px; text-align: left }
+html.flip-2027 main.faith-doc .faith-section-summary .faith-section-numeral {
+  margin: 0; font: 600 12px/1.3 var(--dx-ss); letter-spacing: .18em; text-transform: uppercase; color: var(--dx-fg-2);
+}
+html.flip-2027 main.faith-doc .faith-section-summary .faith-section-title { margin: 0 }
+html.flip-2027 main.faith-doc .faith-section-summary:hover .faith-section-title { color: var(--dx-madder) }
+html.flip-2027 main.faith-doc .faith-chev {
+  width: 9px; height: 9px; border: 0; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: translateY(-3px) rotate(45deg); background: none; transition: transform .22s var(--dx-ease);
+}
+html.flip-2027 main.faith-doc .faith-chev::before, html.flip-2027 main.faith-doc .faith-chev::after { display: none }
+html.flip-2027 main.faith-doc .faith-section-details[open] > .faith-section-summary .faith-chev { transform: translateY(1px) rotate(225deg) }
+html.flip-2027 main.faith-doc .faith-section-details > .faith-section-body { padding: 4px 0 20px; max-width: none }
+
+/* Heidelberg's three parts */
+html.flip-2027 main.faith-doc .faith-heidelberg-part { margin: 0 0 18px }
+html.flip-2027 main.faith-doc .faith-heidelberg-part-summary {
+  display: grid; grid-template-columns: minmax(0, 1fr) 14px; align-items: end; gap: 6px 20px; width: 100%;
+  border: 0; border-top: 2px solid var(--dx-ink); background: none; padding: 18px 0 16px; text-align: left; color: inherit; cursor: pointer;
+}
+html.flip-2027 main.faith-doc .faith-heidelberg-part-summary-inner { display: block; text-align: left }
+html.flip-2027 main.faith-doc .faith-view-toggle { border-top: 0 }
+html.flip-2027 main.faith-doc .faith-view-toggle-tab::after { display: none }
+html.flip-2027 main.faith-doc .faith-heidelberg-part-summary[aria-expanded="true"] .faith-chev { transform: translateY(1px) rotate(225deg) }
+html.flip-2027 main.faith-doc .faith-part-eyebrow {
+  display: block; margin: 0 0 6px; font: 400 clamp(32px, 3.4vw, 52px)/1 var(--dx-fell); letter-spacing: -.012em; text-transform: none; color: var(--dx-ink);
+}
+html.flip-2027 main.faith-doc .faith-part-subtitle { display: block; font: 400 13.5px/1.45 var(--dx-ss); color: var(--dx-fg-3); letter-spacing: 0; text-transform: none }
+
+/* ============ Questions and answers ============ */
+html.flip-2027 main.faith-doc .faith-qa {
+  display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 0 16px; margin: 0;
+  padding: 10px 0 28px; border: 0; background: none; scroll-margin-top: 90px;
+}
+html.flip-2027 main.faith-doc .faith-qa + .faith-qa { border-top: 1px dotted var(--dx-rule-2); padding-top: 24px }
+html.flip-2027 main.faith-doc .faith-qa > * { grid-column: 2 }
+html.flip-2027 main.faith-doc .faith-qa > .faith-qa-number {
+  grid-column: 1; grid-row: 1 / span 3; margin: 0; padding-top: 4px;
+  font: 400 clamp(32px, 2.6vw, 40px)/1 var(--dx-fell); color: var(--dx-madder); letter-spacing: 0; text-transform: none;
+}
+html.flip-2027 main.faith-doc .faith-qa-question { margin: 0 0 10px; font: 600 var(--dx-h1)/1.3 var(--dx-ss); letter-spacing: -.005em; color: var(--dx-ink); max-width: 30em }
+html.flip-2027 main.faith-doc .faith-qa:target .faith-qa-number { text-decoration: underline; text-decoration-color: var(--dx-ochre); text-decoration-thickness: 3px; text-underline-offset: 8px }
+
+/* Proof texts */
+html.flip-2027 :is(main.faith-doc, main.faith-memorize) .faith-qa-references {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 4px 0 0; font: 400 15px/1.5 var(--dx-ss); color: var(--dx-fg-2);
+}
+html.flip-2027 :is(main.faith-doc, main.faith-memorize) .faith-qa-ref-label,
+html.flip-2027 main.faith-memorize .faith-memorize-refs > span:first-child {
+  font: 600 12px/1.3 var(--dx-ss); letter-spacing: .16em; text-transform: uppercase; color: var(--dx-fg-3);
+}
+html.flip-2027 :is(main.faith-doc, main.faith-memorize) .faith-verse-ref {
+  border: 0; background: none; padding: 0; margin: 0; cursor: pointer; color: var(--dx-ink); border-radius: 0;
+  font: 400 15px/1.5 var(--dx-ss); text-decoration: underline; text-decoration-color: var(--dx-ochre);
+  text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+}
+html.flip-2027 :is(main.faith-doc, main.faith-memorize) .faith-verse-ref:hover { text-decoration-color: currentColor }
+html.flip-2027 :is(main.faith-doc, main.faith-memorize) .faith-verse-sep { display: none }
+
+/* ============ Contents drawer ============ */
+html.flip-2027 main.faith-doc .faith-toc-sidebar { background: var(--dx-page); color: var(--dx-ink); font-family: var(--dx-ss) }
+html.flip-2027 main.faith-doc .faith-toc-label-heading {
+  margin: 0 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--dx-ink);
+  font: 600 11.5px/1.3 var(--dx-ss); letter-spacing: .18em; text-transform: uppercase; color: var(--dx-ink);
+}
+html.flip-2027 main.faith-doc .faith-toc-group-label { margin: 22px 0 6px; font: 600 12px/1.3 var(--dx-ss); letter-spacing: .16em; text-transform: uppercase; color: var(--dx-madder) }
+html.flip-2027 main.faith-doc .faith-toc-item { border-bottom: 1px solid var(--dx-rule) }
+html.flip-2027 main.faith-doc .faith-toc-item a { display: flex; gap: 10px; padding: 7px 0; text-decoration: none; color: var(--dx-ink); font: 400 15px/1.35 var(--dx-ss) }
+html.flip-2027 main.faith-doc .faith-toc-item a:hover .faith-toc-label { color: var(--dx-madder) }
+html.flip-2027 main.faith-doc .faith-toc-num { flex: none; min-width: 3.4em; font-weight: 600; color: var(--dx-fg-3); font-variant-numeric: tabular-nums lining-nums }
+
+/* ============ Memorize ============ */
+html.flip-2027 main.faith-memorize .faith-memorize-hero {
+  background: var(--dx-ochre); color: var(--dx-ink); text-align: left;
+  padding: clamp(40px, 5.6vw, 84px) 0 clamp(36px, 4.6vw, 64px);
+}
+html.flip-2027 main.faith-memorize .faith-memorize-hero::before,
+html.flip-2027 main.faith-memorize .faith-memorize-hero::after { display: none }
+html.flip-2027 main.faith-memorize .faith-memorize-hero > .container {
+  max-width: 1440px; padding-inline: var(--dx-g);
+  display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); grid-template-rows: auto auto 1fr; gap: 0 clamp(24px, 4vw, 72px); align-items: start;
+}
+html.flip-2027 main.faith-memorize .faith-memorize-hero > .container > :not(.mz-art) { grid-column: 1 }
+html.flip-2027 main.faith-memorize .faith-memorize-hero .hero-kicker {
+  margin: 0 0 clamp(14px, 2vw, 26px); color: rgba(33,25,18,.86);
+  font: 600 12px/1.3 var(--dx-ss); letter-spacing: .2em; text-transform: uppercase;
+}
+html.flip-2027 main.faith-memorize .faith-memorize-hero .hero-headline {
+  margin: 0; max-width: 12em; color: var(--dx-ink); font: 400 var(--dx-d2)/.92 var(--dx-fell); letter-spacing: -.012em;
+}
+html.flip-2027 main.faith-memorize .faith-memorize-hero .highlight { background: none; color: inherit; padding: 0; box-shadow: none }
+html.flip-2027 main.faith-memorize .faith-memorize-hero .hero-sub {
+  margin: clamp(16px, 2vw, 24px) 0 0; max-width: 34em; color: rgba(33,25,18,.86); font: 400 18px/1.55 var(--dx-ss);
+}
+html.flip-2027 main.faith-memorize .mz-art { grid-column: 2; grid-row: 1 / span 3; align-self: end; position: relative; margin: 0; justify-self: end; width: min(100%, 300px) }
+html.flip-2027 main.faith-memorize .mz-art > div { position: relative }
+html.flip-2027 main.faith-memorize .mz-art i { position: absolute; left: -10%; top: 6%; width: 100%; height: 94%; background: var(--dx-ink) }
+html.flip-2027 main.faith-memorize .mz-art img { position: relative; z-index: 1; display: block; width: 100%; height: auto; box-shadow: 0 18px 40px -22px rgba(33,25,18,.45) }
+html.flip-2027 main.faith-memorize .mz-art figcaption { position: relative; z-index: 1; margin-top: 10px; font-size: 12.5px; line-height: 1.4; color: rgba(33,25,18,.84); max-width: 24em }
+
+html.flip-2027 main.faith-memorize .faith-memorize-body { background: var(--dx-page); padding: clamp(36px, 4.6vw, 64px) 0 clamp(48px, 6vw, 88px) }
+html.flip-2027 main.faith-memorize .faith-memorize-body > .container { max-width: 1440px; margin: 0 auto; padding-inline: var(--dx-g) }
+html.flip-2027 main.faith-memorize .faith-memorize-body > .container > * { max-width: 820px; margin-left: 0; margin-right: 0 }
+
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-progress { margin: 0 0 18px }
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-progress-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px }
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-progress-label { font: 600 15px/1.3 var(--dx-ss); letter-spacing: 0; text-transform: none; color: var(--dx-ink) }
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-progress-pct { font: 400 var(--dx-d3)/1 var(--dx-fell); color: var(--dx-ink); letter-spacing: 0; font-variant-numeric: lining-nums }
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-progress-track { height: 4px; margin-top: 10px; background: var(--dx-rule); border-radius: 0 }
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-progress-fill { background: var(--dx-ink); border-radius: 0 }
+
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-filters { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin: 0 0 clamp(26px, 3vw, 36px) }
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-filter {
+  display: inline-flex; align-items: center; height: 38px; padding: 0 12px; margin: 0; border: 1px solid var(--dx-rule-2);
+  border-radius: 3px; background: var(--dx-page); color: var(--dx-ink); font: 600 14px/1 var(--dx-ss); font-style: normal;
+  letter-spacing: 0; text-transform: none; text-decoration: none; box-shadow: none; cursor: pointer;
+}
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-filter:hover { border-color: var(--dx-ink) }
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-filter.is-active { background: var(--dx-ink); color: var(--dx-page); border-color: var(--dx-ink) }
+
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-card {
+  border: 0; border-top: 2px solid var(--dx-ink); border-radius: 0; background: none; box-shadow: none;
+  padding: 22px 0 0; text-align: left;
+}
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-numeral {
+  margin: 0 0 14px; color: var(--dx-madder); font: 600 12px/1.3 var(--dx-ss); letter-spacing: .2em; text-transform: uppercase;
+}
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-question {
+  margin: 0 0 28px; max-width: 17em; text-align: left; color: var(--dx-ink);
+  font: 400 clamp(32px, 3.3vw, 50px)/1.06 var(--dx-fell); letter-spacing: -.012em; text-wrap: balance;
+}
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-answer { margin: 0 0 26px; padding: 4px 0 0 20px; border-left: 3px solid var(--dx-ochre); text-align: left }
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-answer-text { font: 400 var(--dx-read)/1.65 var(--dx-ss); color: var(--dx-ink); max-width: 34em }
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-answer-text p { margin: 0 0 .6em; font: inherit }
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-actions { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px }
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) :is(.faith-memorize-reveal, .faith-memorize-mark) {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; margin: 0;
+  border: 2px solid var(--dx-ink); border-radius: 3px; background: none; color: var(--dx-ink); box-shadow: none;
+  font: 600 15px/1 var(--dx-ss); font-style: normal; letter-spacing: 0; text-transform: none; text-decoration: none; cursor: pointer;
+  transition: background .22s var(--dx-ease), color .22s var(--dx-ease), border-color .22s var(--dx-ease);
+}
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-reveal:hover { background: var(--dx-ochre); border-color: var(--dx-ochre) }
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-mark { background: var(--dx-ink); color: var(--dx-page) }
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-mark:hover { background: var(--dx-ultra); border-color: var(--dx-ultra); color: var(--dx-linen) }
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-mark.is-memorized { background: var(--dx-slate); border-color: var(--dx-slate); color: var(--dx-linen) }
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 30px; padding-top: 14px;
+  border-top: 1px solid var(--dx-rule); font: 400 15px/1.3 var(--dx-ss);
+}
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-step {
+  border: 0; background: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0;
+  font: 600 15px var(--dx-ss); color: var(--dx-ink); letter-spacing: 0; text-transform: none; cursor: pointer;
+}
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-step:hover { color: var(--dx-madder) }
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-position { color: var(--dx-fg-2); letter-spacing: 0; text-transform: none; font: 400 15px var(--dx-ss); font-variant-numeric: tabular-nums lining-nums }
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-hint { margin: 14px 0 0; text-align: left; font: 400 13.5px/1.45 var(--dx-ss); color: var(--dx-fg-3) }
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-hint kbd {
+  font: 600 12px var(--dx-ss); border: 1px solid var(--dx-rule-2); border-radius: 2px; padding: 1px 5px; color: var(--dx-fg-2); background: none; box-shadow: none;
+}
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-empty { text-align: left; padding: 22px 0; border-top: 2px solid var(--dx-ink) }
+html.flip-2027 :is(main.faith-memorize, main.faith-doc) .faith-memorize-empty-link {
+  border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--dx-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+}
+html.flip-2027 main.faith-memorize .faith-memorize-back { text-align: left; margin-top: clamp(30px, 3.6vw, 44px) }
+html.flip-2027 main.faith-memorize .faith-memorize-back a {
+  font: 600 16.5px/1.4 var(--dx-ss); color: var(--dx-ink); text-decoration: underline;
+  text-decoration-color: var(--dx-ochre); text-decoration-thickness: 2px; text-underline-offset: 5px;
+}
+
+@media (max-width: 900px) {
+  html.flip-2027 main.faith-memorize .faith-memorize-hero > .container { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 main.faith-memorize .mz-art { grid-column: 1; grid-row: auto; width: 52%; margin-top: 18px }
+}
+@media (max-width: 640px) {
+  html.flip-2027 main.faith-doc :is(.faith-section, .faith-qa) { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 main.faith-doc .faith-qa > * { grid-column: 1 }
+  html.flip-2027 main.faith-doc .faith-section > .faith-section-numeral,
+  html.flip-2027 main.faith-doc .faith-qa > .faith-qa-number { grid-row: auto; margin-bottom: 10px }
+  html.flip-2027 main.faith-doc .faith-section-summary-inner { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 :is(main.faith-doc, main.faith-memorize) { --dx-read: 18px }
+}
