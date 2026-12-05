@@ -47,6 +47,20 @@ html.flip-2027:not([data-sd-theme="dark"]) :is(main.tfr-decks, main.tfr-atlas, m
   --accent: var(--t-ink); --on-accent: var(--t-page);
   background: var(--t-page); color: var(--t-ink);
 }
+/* Their Dark mode (html[data-sd-theme], the tools' own switch or the system's) in the system's dark: lamp black and
+   linen, as the Scripture page has it. The --t-* text and rule tokens turn with it, so every rule below reads on both.
+   tfr-tools.css paints these mains light with a selector list that holds an id (main#atlas); the unused #fx-rt-dark in
+   this list carries the same weight, so the dark ground wins. */
+html.flip-2027[data-sd-theme="dark"] :is(main.tfr-decks, main.tfr-atlas, main.tfr-lexicon, main.tfr-set-index, #fx-rt-dark) {
+  color-scheme: dark;
+  --bg: var(--t-ink); --fg: var(--t-linen); --muted: rgba(237,229,210,.82); --border: rgba(237,229,210,.22);
+  --card-bg: #261D15; --card: #261D15; --highlight: #3A2E1F; --tint: #2C2219; --hl: #3A2E1F; --sel: #261D15;
+  --affirms: #9DB0A9; --denies: #D9786C; --accent: var(--t-linen); --on-accent: var(--t-ink); --lx-accent: var(--t-linen);
+  --t-fg: var(--t-linen); --t-fg-2: rgba(237,229,210,.82); --t-fg-3: rgba(237,229,210,.66);
+  --t-rule: rgba(237,229,210,.22); --t-rule-2: rgba(237,229,210,.42); --t-rule-3: var(--t-linen);
+  --t-hov: rgba(237,229,210,.08); --t-hot: var(--t-ochre); --t-well: #261D15;
+  background: var(--t-ink); color: var(--t-linen); box-shadow: 0 0 0 100vmax var(--t-ink);
+}
 /* One left edge with the plate */
 html.flip-2027 :is(main.tfr-decks, main.tfr-atlas, main.tfr-lexicon, main.tfr-set-index) > .wrap {
   max-width: 1440px; margin-inline: auto;
@@ -271,8 +285,8 @@ html.flip-2027 main.tfr-lexicon .lx-facts dl > div { border-top-color: var(--t-r
 html.flip-2027 main.tfr-lexicon .lx-facts dl > div:first-child { border-top: 1px solid var(--t-rule) }
 html.flip-2027 main.tfr-lexicon .lx-facts dt { color: var(--t-fg-2); font: 400 var(--t-s)/1.3 var(--t-ss); letter-spacing: 0; text-transform: none }
 html.flip-2027 main.tfr-lexicon .lx-facts dd { font: 600 var(--t-s)/1.3 var(--t-ss); font-variant-numeric: tabular-nums lining-nums }
-html.flip-2027 main.tfr-lexicon .lx-btn { height: 36px; padding: 0 12px; border: 1.5px solid var(--t-ink); color: var(--t-ink); background: none; font: 600 14px/1 var(--t-ss) }
-html.flip-2027 main.tfr-lexicon a.lx-btn { color: var(--t-ink) }
+html.flip-2027 main.tfr-lexicon .lx-btn { height: 36px; padding: 0 12px; border: 1.5px solid var(--fg); color: var(--fg); background: none; font: 600 14px/1 var(--t-ss) }
+html.flip-2027 main.tfr-lexicon a.lx-btn { color: var(--fg) }
 html.flip-2027 main.tfr-lexicon :is(.lx-btn, a.lx-btn):hover { background: var(--t-ochre); border-color: var(--t-ochre); color: var(--t-ink) }
 html.flip-2027 main.tfr-lexicon .lx-sh { border-bottom: 2px solid var(--t-rule-3) }
 html.flip-2027 main.tfr-lexicon .lx-sh h2, html.flip-2027 main.tfr-lexicon .lx-hist h2 { color: var(--fg); font: 600 var(--t-h-1)/1.2 var(--t-ss) }
