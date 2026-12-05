@@ -178,7 +178,7 @@ html.flip-2027 .fdl .fdl-partners .mo { height: 34px; width: auto }
 html.flip-2027 .fdl .fdl-partners .cd { height: 22px; width: auto }
 html.flip-2027 .fdl .fdl-partners i { width: 1px; height: 28px; background: var(--ink2); opacity: .5 }
 html.flip-2027 .fdl .fdl-url { margin: 18px 0 0; color: var(--sct) }
-html.flip-2027 .fdl .fdl-dock { position: fixed; z-index: 50; left: 50%; bottom: max(14px, env(safe-area-inset-bottom, 0px)); width: min(560px, calc(100% - 24px)); transform: translate(-50%, 160%); transition: transform .35s cubic-bezier(.2,.7,.2,1); background: var(--night); color: var(--pale); border-radius: 3px; box-shadow: 0 16px 40px rgba(0,0,0,.35); padding: 10px 14px 10px 10px }
+html.flip-2027 .fdl .fdl-dock { position: fixed; z-index: 50; left: 50%; bottom: max(14px, env(safe-area-inset-bottom, 0px)); width: min(560px, calc(100% - 24px)); transform: translate(-50%, 160%); transition: transform .35s cubic-bezier(.2,.7,.2,1); background: var(--night); color: var(--pale); border-radius: 3px; box-shadow: 0 16px 40px rgba(0,0,0,.35); padding: 10px 14px 10px 10px } /* over-head: bottom-anchored */
 html.flip-2027 .fdl .fdl-dock .fdl-player { gap: 2px 14px }
 html.flip-2027 .fdl .fdl-dock.fdl-on { transform: translate(-50%, 0) }
 html.flip-2027 .fdl .fdl-dock .fdl-pbtn { width: 46px; height: 46px }
