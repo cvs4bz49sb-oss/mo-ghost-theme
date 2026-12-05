@@ -165,7 +165,7 @@
 
 <section class="crc-host crc-grain" id="host" aria-labelledby="h-host">
   <div class="crc-pw">
-    <div data-fitbox><h2 class="crc-word" id="h-host"><span data-fit>Nadya Williams</span></h2></div>
+    <div data-fitbox><h2 class="crc-word" id="h-host"><a href="/tag/author-nadya-williams/"><span data-fit>Nadya Williams</span></a></h2></div>
     <div class="crc-grid">
       <figure class="crc-photo" style="margin-block:0"><span class="crc-blk" aria-hidden="true"></span><span class="crc-mo-ph"><img src="{{asset "images/flip/podcasts/nadya.webp"}}" width="560" height="842" alt="Nadya Williams in front of her bookshelves" loading="lazy"></span></figure>
       <div class="crc-bio">
@@ -183,6 +183,8 @@
   </div>
 </section>
 
+{{!-- Members (paid and comped: Ghost sets @member.paid for both) do not see the membership band. --}}
+{{#unless @member.paid}}
 <section class="crc-members crc-grain" aria-labelledby="h-mem">
   <div class="crc-pw">
     <div>
@@ -193,6 +195,7 @@
   </div>
   <figure class="crc-ph crc-mo-ph crc-mo-ph--fill"><img src="{{asset "images/flip/podcasts/journals-stack.webp"}}" width="1400" height="933" alt="A stack of Mere Orthodoxy journals" loading="lazy"></figure>
 </section>
+{{/unless}}
 
 <section class="crc-close crc-grain crc-dark" aria-label="Subscribe">
   <div class="crc-pw">

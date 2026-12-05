@@ -28,6 +28,11 @@ jobs:
         run: node scripts/check-liturgy-data.mjs
       - name: Daily Liturgy day titles are current
         run: node scripts/build-liturgy-day-titles.mjs --check
+      - name: Daily Liturgy landing data from the devotionals being shipped
+        # /daily-liturgy/ (Jan 1 2027 design) reads today's office from this
+        # slim file, not the 1.6MB devotionals.json. verify.py edits the
+        # devotionals unattended, so rebuild it on every deploy, dated today.
+        run: node scripts/build-liturgy-landing.mjs
 
       - name: Use the podcast wiki index from the data branch
         # Podcast Wiki publishes assets/data/podcast-wiki.json to the

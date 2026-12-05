@@ -18,6 +18,14 @@
 <link rel="stylesheet" href="{{asset "css/verse-desk-skin.css"}}" />
 {{!-- Dark or light, set on <html> before first paint (external: the CSP forbids inline script). --}}
 <script src="{{asset "js/page/scripture-view-boot.js"}}&amp;frv=b619c4b13b360add"></script>
+{{!-- The 2027 design (Jan 1 flip, staff preview until then): the plate header and the Vermeer restyle of the desk. --}}
+{{#> flip/new}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&display=swap">
+<link rel="stylesheet" href="{{asset "css/flip/tfr-core.css"}}&amp;frv=149525c72e38da31" />
+<link rel="stylesheet" href="{{asset "css/flip/tfr-scripture.css"}}&amp;frv=f1d177e2ab412422" />
+{{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/scripture/desk/?ref=<book>.<c>.<v> — the Verse Desk.
 
@@ -31,6 +39,7 @@
 {{!-- The same hero as the live Topics and Scripture Index pages
      (Ian, 2026-09-22: "they both need headers"). It carries the page's
      one h1; the chapter, verse or topic below is an h2. --}}
+{{#> flip/old}}<div class="flip-old">
 <section class="bhero bhero--tool">
   <div class="bhero-inner container">
     <p class="bhero-kicker"><a href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> <a href="/the-faith-received/scripture/">Scripture</a> <span aria-hidden="true">&middot;</span> Verse Desk</p>
@@ -38,6 +47,24 @@
     <p class="bhero-sub">Everything the library holds on one verse.</p>
   </div>
 </section>
+</div>{{/flip/old}}
+{{!-- The 2027 plate, the same as Scripture's (mockup: website/previews/tfr-pages-2026-12/scripture/ ?desk in MOCA). --}}
+{{#> flip/new}}
+<header class="flip-new fx-plate fx-scr-plate" data-fx-ground="mauve">
+  <div class="fx-wrap">
+    <div class="fx-plate-body">
+      <p class="fx-crumb"><a href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> <a href="/the-faith-received/scripture/">Scripture</a> <span aria-hidden="true">&middot;</span> Verse Desk</p>
+      <h1>Verse Desk</h1>
+      <p class="fx-lede">Everything the library holds on one verse: the verse in four translations, the commentaries that treat it, and every citation by century and tradition.</p>
+      <form class="fx-search" role="search" action="/the-faith-received/scripture/" method="get">
+        <label class="fx-sr" for="fx-scr-ref">Go to a passage</label><input id="fx-scr-ref" name="ref" type="search" placeholder="Go to a passage" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="submit">Go</button>
+      </form>
+      <p class="fx-scr-try"><span>Try</span> <a class="fx-link" href="/the-faith-received/scripture/?ref=john.1.1">John 1:1</a> <a class="fx-link" href="/the-faith-received/scripture/?ref=romans.8">Romans 8</a> <a class="fx-link" href="/the-faith-received/scripture/?ref=psalms.23">Psalm 23</a> <a class="fx-link" href="/the-faith-received/scripture/?ref=isaiah.53">Isaiah 53</a> <a class="fx-link" href="/the-faith-received/scripture/?ref=matthew.16.18">Matthew 16:18</a></p>
+    </div>
+    <figure class="fx-art"><div class="fx-artimg"><i class="fx-blk" aria-hidden="true"></i><img src="{{asset "images/flip/tfr-core/baldung-john-patmos.webp"}}" width="860" height="1000" alt="Saint John in a red robe sits on a rock on Patmos writing in a book on his knee. The Virgin and Child appear in a ring of clouds above. His eagle stands on a closed book at his side." fetchpriority="high"></div><figcaption>Hans Baldung, Saint John on Patmos, about 1511. The Metropolitan Museum of Art.</figcaption></figure>
+  </div>
+</header>
+{{/flip/new}}
 
 
   <div class="container sd-viewbar" data-sd-viewbar>
