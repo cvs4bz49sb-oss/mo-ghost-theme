@@ -42,12 +42,17 @@
      The tier these resolve to lives in ONE place, feature-gate.js's
      TFR_BETA_OPEN_TO_ALL_MEMBERS, checked against both library workers
      by website/workers/scripts/check-tfr-tier.mjs. --}}
+{{!-- The 2027 TFR system (tokens, type, this rail's restyle, the foot band) loads in <head> from here, so one include
+     covers every page with the rail. See partials/flip/tfr-system-head.hbs. --}}
+{{#> flip/new}}{{> "flip/tfr-system-head"}}{{/flip/new}}
 <nav class="tfr-rail" aria-label="The Faith Received" data-keep-href>
   <div class="container tfr-rail-inner">
 
     {{!-- thefaithreceived.com 301s here, so this is the same door
          without the redirect hop or the trip off-origin. --}}
-    <a class="tfr-rail-brand" href="/the-faith-received/">The Faith Received <span class="tfr-rail-home">| Home</span></a>
+    {{!-- 2027 design (FLIP-PREP 3.23): the seal before the name and a solid madder Beta tag after it; "| Home" is
+         today's design only. Same link, same place, so the script and the tours find it as before. --}}
+    <a class="tfr-rail-brand" href="/the-faith-received/">{{#> flip/new}}{{> "flip/tfr-seal" class="t-seal--rail flip-new"}}{{/flip/new}}The Faith Received {{#> flip/old}}<span class="tfr-rail-home flip-old">| Home</span>{{/flip/old}}{{#> flip/new}}<span class="t-beta flip-new">Beta</span>{{/flip/new}}</a>
 
     <ul class="tfr-rail-items">
       <li><a class="tfr-rail-link" href="/the-faith-received/search/" data-feature-gate="tfr-search">Search</a></li>
@@ -158,6 +163,53 @@
           </div>
         </div>{{!-- /about panel --}}
       </li>
+
+      {{!-- More (2027 design only). Up to 1100px the row shows Search, Read, Scripture and Topics; at 640px and below
+           it shows none of them. More is one more drop-down of the same kind, so faith-tfr-rail.js opens and closes
+           it with the others (Esc, a click outside, focus back on the button) and needs no change. Its first two
+           columns show only at 640px and below, where the row is empty. Research goes to the Research page, which
+           gates itself, so the tools and their keys stay in one list, the Research panel above. --}}
+      {{#> flip/new}}
+      <li class="tfr-rail-group tfr-rail-more flip-new">
+        <button type="button" class="tfr-rail-link tfr-rail-toggle" data-tfr-drawer="more" aria-expanded="false" aria-controls="tfrDrawerMore">More</button>
+        <div class="tfr-rail-drawer tfr-rail-dd tfr-rail-dd--more" id="tfrDrawerMore" data-tfr-drawer-for="more" role="region" aria-label="More" hidden>
+          <div class="container tfr-dd-grid">
+            <div class="tfr-dd-col tfr-more-phone">
+              <ul class="tfr-dd-links">
+                <li><a href="/the-faith-received/search/" data-feature-gate="tfr-search"><span class="tfr-dd-name">Search</span></a></li>
+                <li><a href="/the-faith-received/scripture/"><span class="tfr-dd-name">Scripture</span></a></li>
+                <li><a href="/the-faith-received/topics/"><span class="tfr-dd-name">Topics</span></a></li>
+              </ul>
+            </div>
+            <div class="tfr-dd-col tfr-more-phone">
+              <p class="tfr-dd-title">Read</p>
+              <ul class="tfr-dd-links">
+                <li><a href="/the-faith-received/curated/"><span class="tfr-dd-name">Curated</span></a></li>
+                <li><a href="/the-faith-received/all-works/?collection=all"><span class="tfr-dd-name">Full Library</span></a></li>
+                <li><a href="/the-faith-received/authors/"><span class="tfr-dd-name">Authors</span></a></li>
+                <li><a href="/the-faith-received/tradition/"><span class="tfr-dd-name">Traditions</span></a></li>
+                <li><a href="/the-faith-received/guide/"><span class="tfr-dd-name">Guides</span></a></li>
+                <li><a href="/the-faith-received/dictionary/"><span class="tfr-dd-name">Dictionary</span></a></li>
+              </ul>
+            </div>
+            <div class="tfr-dd-col">
+              <ul class="tfr-dd-links">
+                <li><a href="/the-faith-received/research/"><span class="tfr-dd-name">Research</span></a></li>
+                <li><a href="/the-faith-received/resources/"><span class="tfr-dd-name">Resources</span></a></li>
+              </ul>
+            </div>
+            <div class="tfr-dd-col">
+              <p class="tfr-dd-title">About</p>
+              <ul class="tfr-dd-links">
+                <li><a href="/the-faith-received/manifesto/"><span class="tfr-dd-name">About TFR</span></a></li>
+                <li><a href="/the-faith-received/tutorial/"><span class="tfr-dd-name">Tutorial</span></a></li>
+                <li><a href="/the-faith-received/how-to-use/"><span class="tfr-dd-name">How to use</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>{{!-- /more panel --}}
+      </li>
+      {{/flip/new}}
     </ul>
   </div>
 </nav>

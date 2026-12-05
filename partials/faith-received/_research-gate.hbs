@@ -18,14 +18,15 @@
      registry in scripts/data/research-tools.json. --}}
 <link rel="stylesheet" href="{{asset "css/faith-tool-skin.css"}}&amp;frv=1043b5a28dd79041">
 <link rel="stylesheet" href="{{asset "css/faith-research-gate.css"}}&amp;frv=46b29a34983f1e2e">
-<section class="bhero bhero--tool bhero--desk">
+{{#> flip/old}}
+<section class="bhero bhero--tool bhero--desk flip-old">
   <div class="bhero-inner container">
     <p class="bhero-kicker"><a href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> {{kicker}}</p>
     <h1>{{title}}</h1>
     <p class="bhero-sub">{{sub}}</p>
   </div>
 </section>
-<main class="tfr-tool tfr-gated"><div class="wrap">
+<main class="tfr-tool tfr-gated flip-old"><div class="wrap">
   <span hidden data-gate-on-arrival data-feature-gate="{{feature}}"></span>
   <section class="rg-state" aria-labelledby="rg-title">
     <h2 id="rg-title">Free account required</h2>
@@ -33,3 +34,27 @@
     <p class="rg-actions"><button type="button" class="rg-btn" data-feature-gate="{{feature}}">Create a free account</button> <a class="rg-signin" href="#/portal/signin" data-portal="signin">Sign in</a></p>
   </section>
 </div></main>
+{{/flip/old}}
+{{!-- 2027 design: the tool's title header, then the account panel every TFR mockup draws for a gate. The arrival
+     span and both controls carry the same feature key, so feature-gate.js behaves as above (with both designs on the
+     page it reads the first span it finds and opens the modal once). --}}
+{{#> flip/new}}
+<main class="flip-new tfr">
+  <header class="t-title">
+    <div class="t-wrap">
+      <p class="t-caps t-crumb"><a class="t-quiet" href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> {{kicker}}</p>
+      <h1 class="t-d3">{{title}}</h1>
+      <p class="t-lede">{{sub}}</p>
+    </div>
+  </header>
+  <div class="t-gate"><div class="t-wrap">
+    <span hidden data-gate-on-arrival data-feature-gate="{{feature}}"></span>
+    <section class="t-gatebox t-grain" data-ground="linen" aria-labelledby="rg-title-2027">
+      {{> "flip/tfr-seal"}}
+      <h2 class="t-d3" id="rg-title-2027">Free account required</h2>
+      <p>Give us your email address and we will send a sign-in link.</p>
+      <p class="t-gate-acts"><button type="button" class="t-btn t-btn--solid" data-feature-gate="{{feature}}">Create a free account</button> <a class="t-link t-link--strong" href="#/portal/signin" data-portal="signin">Sign in</a></p>
+    </section>
+  </div></div>
+</main>
+{{/flip/new}}
