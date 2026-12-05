@@ -258,6 +258,32 @@ html.flip-2027 .crc-page .crc-back { margin: 0 0 14px }
 /* Nadya's name links to her contributor page, as on the live page. */
 html.flip-2027 .crc-page .crc-host .crc-word a { text-decoration: none }
 html.flip-2027 .crc-page .crc-host .crc-word a:hover { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 12px }
+/* Every book on the show: the Season 2 case made small, at the foot of Take up and read.
+   The red shelf hangs under each cover box and reaches half a gap each side, so a row reads as one plank. */
+html.flip-2027 .crc-page .crc-shelves { position: relative; z-index: 2; margin-top: clamp(48px, 6vw, 88px); border-top: 3px solid var(--navy); padding-top: 16px }
+html.flip-2027 .crc-page .crc-shelves .crc-lab { color: var(--navy) }
+html.flip-2027 .crc-page .crc-row { --n: 10; --gap: clamp(12px, 1.4vw, 22px); list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 30px var(--gap) }
+html.flip-2027 .crc-page .crc-scv { position: relative; display: block; width: 100%; aspect-ratio: 1 / 1.55 }
+html.flip-2027 .crc-page .crc-scv::after { content: ""; position: absolute; left: calc(var(--gap) / -2); right: calc(var(--gap) / -2); top: 100%; height: 6px; background: var(--red) }
+html.flip-2027 .crc-page .crc-scv img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; max-height: 100%; object-fit: contain; object-position: left bottom; box-shadow: 0 1px 0 rgba(0,0,0,.25), 0 12px 16px -10px rgba(0,0,0,.55) }
+html.flip-2027 .crc-page .crc-scv:hover img { filter: brightness(1.04) }
+html.flip-2027 .crc-page .crc-scv.crc-is-playing img { outline: 3px solid var(--red); outline-offset: 3px }
+html.flip-2027 .crc-page .crc-row p { margin: 0 }
+html.flip-2027 .crc-page .crc-row .crc-st { margin-top: 18px; font: 500 16px/1.15 var(--gar); color: var(--navy) }
+html.flip-2027 .crc-page .crc-row .crc-sa { margin-top: 3px; font-size: 12.5px; line-height: 1.35; color: #4c5a66 }
+html.flip-2027 .crc-page .crc-row .crc-sl { margin-top: 6px; font-size: 12.5px; font-weight: 600 }
+html.flip-2027 .crc-page .crc-row .crc-sl a { color: var(--navy); text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 3px }
+html.flip-2027 .crc-page .crc-shelves:not(.crc-open) .crc-row > li:nth-child(n+21) { display: none }
+@media (max-width: 1100px) {
+  html.flip-2027 .crc-page .crc-row { --n: 8 }
+  html.flip-2027 .crc-page .crc-shelves:not(.crc-open) .crc-row > li:nth-child(n+17) { display: none }
+}
+@media (max-width: 760px) {
+  html.flip-2027 .crc-page .crc-row { --n: 4; row-gap: 26px }
+  html.flip-2027 .crc-page .crc-row .crc-st { margin-top: 14px; font-size: 14px }
+  html.flip-2027 .crc-page .crc-row .crc-sa, html.flip-2027 .crc-page .crc-row .crc-sl { font-size: 11.5px }
+  html.flip-2027 .crc-page .crc-shelves:not(.crc-open) .crc-row > li:nth-child(n+9) { display: none }
+}
 /* The reset above also drops the browser's [hidden] rule; put it back last so it wins ties. */
 html.flip-2027 .crc-page [hidden] { display: none }
 /* The site's year-end bar (eoy-bar-v3.js, z-index 900) is fixed to the same bottom edge: the player sits above it while it shows (phones: in the 840px block above). */
