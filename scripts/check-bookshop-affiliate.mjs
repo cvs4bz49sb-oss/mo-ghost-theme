@@ -9,10 +9,14 @@ const files = execFileSync('git', ['grep', '-l', '-I', 'bookshop.org', '--', ':!
 const URL_RE = /https?:\/\/(?:www\.)?bookshop\.org\/[^\s"'<>)`\\]*/g;
 const bad = [];
 for (const file of files) {
-  for (const url of readFileSync(file, 'utf8').match(URL_RE) || []) {
-    if (/[?&](amp;)?affiliate=13748\b/.test(url) || url.includes('/shop/mereorthodoxy') || url.includes('/a/13748/')) continue;
-    if (file === 'scripts/scrape-bookshop.mjs' && url.endsWith('/lists/${slug}')) continue; // the scraper's own fetch
-    bad.push(`${file}: ${url}`);
+  for (const line of readFileSync(file, 'utf8').split('\n')) {
+    for (const url of line.match(URL_RE) || []) {
+      if (/[?&](amp;)?affiliate=13748\b/.test(url) || url.includes('/shop/mereorthodoxy') || url.includes('/a/13748/')) continue;
+      // A URL built in a template literal: the parameter sits after the interpolation, so check the line.
+      if (url.includes('${') && /[?&]affiliate=13748\b/.test(line)) continue;
+      if (file === 'scripts/scrape-bookshop.mjs' && url.endsWith('/lists/${slug}')) continue; // the scraper's own fetch
+      bad.push(`${file}: ${url}`);
+    }
   }
 }
 if (bad.length) {

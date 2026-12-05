@@ -9,7 +9,7 @@
    "cover": "images/flip/podcasts/covers/sherlock.webp",
    "w": 334,
    "h": 500,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Adventures%20of%20Sherlock%20Holmes%20Arthur%20Conan%20Doyle",
+   "bookshop": "https://bookshop.org/search?keywords=The%20Adventures%20of%20Sherlock%20Holmes%20Arthur%20Conan%20Doyle&affiliate=13748",
    "source": "Wikimedia Commons, first edition (see the page credits)"
   },
   {
@@ -21,7 +21,7 @@
    "cover": "images/flip/podcasts/covers/crime-punishment.webp",
    "w": 441,
    "h": 613,
-   "bookshop": "https://bookshop.org/search?keywords=Crime%20and%20Punishment%20Fyodor%20Dostoevsky",
+   "bookshop": "https://bookshop.org/search?keywords=Crime%20and%20Punishment%20Fyodor%20Dostoevsky&affiliate=13748",
    "source": "Wikimedia Commons, first edition (see the page credits)"
   },
   {
@@ -33,7 +33,7 @@
    "cover": "images/flip/podcasts/covers/moby.webp",
    "w": 640,
    "h": 1051,
-   "bookshop": "https://bookshop.org/search?keywords=Moby-Dick%20Herman%20Melville",
+   "bookshop": "https://bookshop.org/search?keywords=Moby-Dick%20Herman%20Melville&affiliate=13748",
    "source": "Wikimedia Commons, first edition (see the page credits)"
   },
   {
@@ -45,7 +45,7 @@
    "cover": "images/flip/podcasts/covers/all-quiet-on-the-western-front.webp",
    "w": 240,
    "h": 384,
-   "bookshop": "https://bookshop.org/search?keywords=All%20Quiet%20on%20the%20Western%20Front%20Erich%20Maria%20Remarque",
+   "bookshop": "https://bookshop.org/search?keywords=All%20Quiet%20on%20the%20Western%20Front%20Erich%20Maria%20Remarque&affiliate=13748",
    "source": "Open Library cover 15262512"
   },
   {
@@ -57,7 +57,7 @@
    "cover": "images/flip/podcasts/covers/billy-budd.webp",
    "w": 240,
    "h": 356,
-   "bookshop": "https://bookshop.org/search?keywords=Billy%20Budd%20Herman%20Melville",
+   "bookshop": "https://bookshop.org/search?keywords=Billy%20Budd%20Herman%20Melville&affiliate=13748",
    "source": "Open Library cover 9223569"
   },
   {
@@ -69,7 +69,7 @@
    "cover": "images/flip/podcasts/covers/brideshead-revisited.webp",
    "w": 240,
    "h": 386,
-   "bookshop": "https://bookshop.org/search?keywords=Brideshead%20Revisited%20Evelyn%20Waugh",
+   "bookshop": "https://bookshop.org/search?keywords=Brideshead%20Revisited%20Evelyn%20Waugh&affiliate=13748",
    "source": "Open Library cover 13229858"
   },
   {
@@ -81,7 +81,7 @@
    "cover": "images/flip/podcasts/covers/meditations.webp",
    "w": 240,
    "h": 395,
-   "bookshop": "https://bookshop.org/search?keywords=Meditations%20Marcus%20Aurelius",
+   "bookshop": "https://bookshop.org/search?keywords=Meditations%20Marcus%20Aurelius&affiliate=13748",
    "source": "Open Library cover 211529"
   },
   {
@@ -93,7 +93,7 @@
    "cover": "images/flip/podcasts/covers/mere-christianity.webp",
    "w": 240,
    "h": 372,
-   "bookshop": "https://bookshop.org/search?keywords=Mere%20Christianity%20C.%20S.%20Lewis",
+   "bookshop": "https://bookshop.org/search?keywords=Mere%20Christianity%20C.%20S.%20Lewis&affiliate=13748",
    "source": "Open Library cover 14910577"
   },
   {
@@ -105,7 +105,7 @@
    "cover": "images/flip/podcasts/covers/crossing-to-safety.webp",
    "w": 240,
    "h": 383,
-   "bookshop": "https://bookshop.org/search?keywords=Crossing%20to%20Safety%20Wallace%20Stegner",
+   "bookshop": "https://bookshop.org/search?keywords=Crossing%20to%20Safety%20Wallace%20Stegner&affiliate=13748",
    "source": "Open Library cover 7890556"
   },
   {
@@ -117,7 +117,7 @@
    "cover": "images/flip/podcasts/covers/a-canticle-for-leibowitz.webp",
    "w": 240,
    "h": 395,
-   "bookshop": "https://bookshop.org/search?keywords=A%20Canticle%20for%20Leibowitz%20Walter%20M.%20Miller%20Jr.",
+   "bookshop": "https://bookshop.org/search?keywords=A%20Canticle%20for%20Leibowitz%20Walter%20M.%20Miller%20Jr.&affiliate=13748",
    "source": "Open Library cover 10221348"
   },
   {
@@ -129,7 +129,7 @@
    "cover": "images/flip/podcasts/covers/notes-on-the-state-of-virginia.webp",
    "w": 240,
    "h": 371,
-   "bookshop": "https://bookshop.org/search?keywords=Notes%20on%20the%20State%20of%20Virginia%20Thomas%20Jefferson",
+   "bookshop": "https://bookshop.org/search?keywords=Notes%20on%20the%20State%20of%20Virginia%20Thomas%20Jefferson&affiliate=13748",
    "source": "Open Library cover 8234334"
   },
   {
@@ -141,7 +141,7 @@
    "cover": "images/flip/podcasts/covers/the-idiot.webp",
    "w": 240,
    "h": 383,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Idiot%20Fyodor%20Dostoevsky",
+   "bookshop": "https://bookshop.org/search?keywords=The%20Idiot%20Fyodor%20Dostoevsky&affiliate=13748",
    "source": "Open Library cover 10249475"
   },
   {
@@ -153,7 +153,7 @@
    "cover": "images/flip/podcasts/covers/declaration.webp",
    "w": 640,
    "h": 788,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Declaration%20of%20Independence%20Thomas%20Jefferson",
+   "bookshop": "https://bookshop.org/search?keywords=The%20Declaration%20of%20Independence%20Thomas%20Jefferson&affiliate=13748",
    "source": "Wikimedia Commons, first edition (see the page credits)"
   },
   {
@@ -165,7 +165,7 @@
    "cover": "images/flip/podcasts/covers/till-we-have-faces.webp",
    "w": 240,
    "h": 380,
-   "bookshop": "https://bookshop.org/search?keywords=Till%20We%20Have%20Faces%20C.%20S.%20Lewis",
+   "bookshop": "https://bookshop.org/search?keywords=Till%20We%20Have%20Faces%20C.%20S.%20Lewis&affiliate=13748",
    "source": "Open Library cover 15080027"
   },
   {
@@ -177,7 +177,7 @@
    "cover": "images/flip/podcasts/covers/east-of-eden.webp",
    "w": 240,
    "h": 349,
-   "bookshop": "https://bookshop.org/search?keywords=East%20of%20Eden%20John%20Steinbeck",
+   "bookshop": "https://bookshop.org/search?keywords=East%20of%20Eden%20John%20Steinbeck&affiliate=13748",
    "source": "Open Library cover 15266412"
   },
   {
@@ -189,7 +189,7 @@
    "cover": "images/flip/podcasts/covers/the-journals-of-lewis-and-clark.webp",
    "w": 240,
    "h": 366,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Journals%20of%20Lewis%20and%20Clark%20Meriwether%20Lewis%20and%20William%20Clark",
+   "bookshop": "https://bookshop.org/search?keywords=The%20Journals%20of%20Lewis%20and%20Clark%20Meriwether%20Lewis%20and%20William%20Clark&affiliate=13748",
    "source": "Open Library cover 6519945"
   },
   {
@@ -201,7 +201,7 @@
    "cover": "images/flip/podcasts/covers/confessions.webp",
    "w": 240,
    "h": 338,
-   "bookshop": "https://bookshop.org/search?keywords=Confessions%20Augustine",
+   "bookshop": "https://bookshop.org/search?keywords=Confessions%20Augustine&affiliate=13748",
    "source": "Open Library cover 9022521"
   },
   {
@@ -213,7 +213,7 @@
    "cover": "images/flip/podcasts/covers/institutions-of-divine-and-secular-learning.webp",
    "w": 240,
    "h": 344,
-   "bookshop": "https://bookshop.org/search?keywords=Institutions%20of%20Divine%20and%20Secular%20Learning%20Cassiodorus",
+   "bookshop": "https://bookshop.org/search?keywords=Institutions%20of%20Divine%20and%20Secular%20Learning%20Cassiodorus&affiliate=13748",
    "source": "Open Library cover 9987595"
   },
   {
@@ -225,7 +225,7 @@
    "cover": "images/flip/podcasts/covers/canzoniere.webp",
    "w": 240,
    "h": 399,
-   "bookshop": "https://bookshop.org/search?keywords=Canzoniere%20Petrarch",
+   "bookshop": "https://bookshop.org/search?keywords=Canzoniere%20Petrarch&affiliate=13748",
    "source": "Open Library cover 8925437"
   },
   {
@@ -237,7 +237,7 @@
    "cover": "images/flip/podcasts/covers/gatsby.webp",
    "w": 640,
    "h": 907,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Great%20Gatsby%20F.%20Scott%20Fitzgerald",
+   "bookshop": "https://bookshop.org/search?keywords=The%20Great%20Gatsby%20F.%20Scott%20Fitzgerald&affiliate=13748",
    "source": "Wikimedia Commons, first edition (see the page credits)"
   },
   {
@@ -249,7 +249,7 @@
    "cover": "images/flip/podcasts/covers/summa-theologiae.webp",
    "w": 240,
    "h": 372,
-   "bookshop": "https://bookshop.org/search?keywords=Summa%20Theologiae%20Thomas%20Aquinas",
+   "bookshop": "https://bookshop.org/search?keywords=Summa%20Theologiae%20Thomas%20Aquinas&affiliate=13748",
    "source": "Open Library cover 330116"
   },
   {
@@ -261,7 +261,7 @@
    "cover": "images/flip/podcasts/covers/scarlet-letter.webp",
    "w": 640,
    "h": 939,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Scarlet%20Letter%20Nathaniel%20Hawthorne",
+   "bookshop": "https://bookshop.org/search?keywords=The%20Scarlet%20Letter%20Nathaniel%20Hawthorne&affiliate=13748",
    "source": "Wikimedia Commons, first edition (see the page credits)"
   },
   {
@@ -273,7 +273,7 @@
    "cover": "images/flip/podcasts/covers/tom-sawyer.webp",
    "w": 640,
    "h": 895,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Adventures%20of%20Tom%20Sawyer%20Mark%20Twain",
+   "bookshop": "https://bookshop.org/search?keywords=The%20Adventures%20of%20Tom%20Sawyer%20Mark%20Twain&affiliate=13748",
    "source": "Wikimedia Commons, first edition (see the page credits)"
   },
   {
@@ -285,7 +285,7 @@
    "cover": "images/flip/podcasts/covers/atlas-shrugged.webp",
    "w": 240,
    "h": 372,
-   "bookshop": "https://bookshop.org/search?keywords=Atlas%20Shrugged%20Ayn%20Rand",
+   "bookshop": "https://bookshop.org/search?keywords=Atlas%20Shrugged%20Ayn%20Rand&affiliate=13748",
    "source": "Open Library cover 15312209"
   },
   {
@@ -297,7 +297,7 @@
    "cover": "images/flip/podcasts/covers/mansfield-park.webp",
    "w": 640,
    "h": 1141,
-   "bookshop": "https://bookshop.org/search?keywords=Mansfield%20Park%20Jane%20Austen",
+   "bookshop": "https://bookshop.org/search?keywords=Mansfield%20Park%20Jane%20Austen&affiliate=13748",
    "source": "Wikimedia Commons, first edition (see the page credits)"
   },
   {
@@ -309,7 +309,7 @@
    "cover": "images/flip/podcasts/covers/nicomachean-ethics.webp",
    "w": 240,
    "h": 374,
-   "bookshop": "https://bookshop.org/search?keywords=Nicomachean%20Ethics%20Aristotle",
+   "bookshop": "https://bookshop.org/search?keywords=Nicomachean%20Ethics%20Aristotle&affiliate=13748",
    "source": "Open Library cover 15264465"
   },
   {
@@ -321,7 +321,7 @@
    "cover": "images/flip/podcasts/covers/wuthering-heights.webp",
    "w": 640,
    "h": 1094,
-   "bookshop": "https://bookshop.org/search?keywords=Wuthering%20Heights%20Emily%20Bront%C3%AB",
+   "bookshop": "https://bookshop.org/search?keywords=Wuthering%20Heights%20Emily%20Bront%C3%AB&affiliate=13748",
    "source": "Wikimedia Commons, first edition (see the page credits)"
   },
   {
@@ -333,7 +333,7 @@
    "cover": "images/flip/podcasts/covers/uncle-toms-cabin.webp",
    "w": 640,
    "h": 1028,
-   "bookshop": "https://bookshop.org/search?keywords=Uncle%20Tom%E2%80%99s%20Cabin%20Harriet%20Beecher%20Stowe",
+   "bookshop": "https://bookshop.org/search?keywords=Uncle%20Tom%E2%80%99s%20Cabin%20Harriet%20Beecher%20Stowe&affiliate=13748",
    "source": "Wikimedia Commons, first edition (see the page credits)"
   },
   {
@@ -345,7 +345,7 @@
    "cover": "images/flip/podcasts/covers/brave-new-world.webp",
    "w": 240,
    "h": 383,
-   "bookshop": "https://bookshop.org/search?keywords=Brave%20New%20World%20Aldous%20Huxley",
+   "bookshop": "https://bookshop.org/search?keywords=Brave%20New%20World%20Aldous%20Huxley&affiliate=13748",
    "source": "Open Library cover 8231823"
   },
   {
@@ -357,7 +357,7 @@
    "cover": "images/flip/podcasts/covers/henry-adams.webp",
    "w": 640,
    "h": 943,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Education%20of%20Henry%20Adams%20Henry%20Adams",
+   "bookshop": "https://bookshop.org/search?keywords=The%20Education%20of%20Henry%20Adams%20Henry%20Adams&affiliate=13748",
    "source": "Wikimedia Commons, first edition (see the page credits)"
   },
   {
@@ -369,7 +369,7 @@
    "cover": "images/flip/podcasts/covers/douglass.webp",
    "w": 354,
    "h": 563,
-   "bookshop": "https://bookshop.org/search?keywords=Narrative%20of%20the%20Life%20of%20Frederick%20Douglass%20Frederick%20Douglass",
+   "bookshop": "https://bookshop.org/search?keywords=Narrative%20of%20the%20Life%20of%20Frederick%20Douglass%20Frederick%20Douglass&affiliate=13748",
    "source": "Wikimedia Commons, first edition (see the page credits)"
   },
   {
@@ -381,7 +381,7 @@
    "cover": "images/flip/podcasts/covers/the-great-divorce.webp",
    "w": 240,
    "h": 379,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Great%20Divorce%20C.%20S.%20Lewis",
+   "bookshop": "https://bookshop.org/search?keywords=The%20Great%20Divorce%20C.%20S.%20Lewis&affiliate=13748",
    "source": "Open Library cover 12788722"
   },
   {
@@ -393,7 +393,7 @@
    "cover": "images/flip/podcasts/covers/gaudy-night.webp",
    "w": 240,
    "h": 362,
-   "bookshop": "https://bookshop.org/search?keywords=Gaudy%20Night%20Dorothy%20L.%20Sayers",
+   "bookshop": "https://bookshop.org/search?keywords=Gaudy%20Night%20Dorothy%20L.%20Sayers&affiliate=13748",
    "source": "Open Library cover 8367583"
   },
   {
@@ -405,7 +405,7 @@
    "cover": "images/flip/podcasts/covers/a-good-man-is-hard-to-find.webp",
    "w": 240,
    "h": 372,
-   "bookshop": "https://bookshop.org/search?keywords=A%20Good%20Man%20Is%20Hard%20to%20Find%20Flannery%20O%E2%80%99Connor",
+   "bookshop": "https://bookshop.org/search?keywords=A%20Good%20Man%20Is%20Hard%20to%20Find%20Flannery%20O%E2%80%99Connor&affiliate=13748",
    "source": "Open Library cover 112500"
   },
   {
@@ -417,7 +417,7 @@
    "cover": "images/flip/podcasts/covers/it-cant-happen-here.webp",
    "w": 240,
    "h": 383,
-   "bookshop": "https://bookshop.org/search?keywords=It%20Can%E2%80%99t%20Happen%20Here%20Sinclair%20Lewis",
+   "bookshop": "https://bookshop.org/search?keywords=It%20Can%E2%80%99t%20Happen%20Here%20Sinclair%20Lewis&affiliate=13748",
    "source": "Open Library cover 15324560"
   },
   {
@@ -429,7 +429,7 @@
    "cover": "images/flip/podcasts/covers/the-heart-of-a-dog.webp",
    "w": 240,
    "h": 358,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Heart%20of%20a%20Dog%20Mikhail%20Bulgakov",
+   "bookshop": "https://bookshop.org/search?keywords=The%20Heart%20of%20a%20Dog%20Mikhail%20Bulgakov&affiliate=13748",
    "source": "Open Library cover 10481182"
   },
   {
@@ -441,7 +441,7 @@
    "cover": "images/flip/podcasts/covers/that-hideous-strength.webp",
    "w": 240,
    "h": 416,
-   "bookshop": "https://bookshop.org/search?keywords=That%20Hideous%20Strength%20C.%20S.%20Lewis",
+   "bookshop": "https://bookshop.org/search?keywords=That%20Hideous%20Strength%20C.%20S.%20Lewis&affiliate=13748",
    "source": "Open Library cover 9184879"
   },
   {
@@ -453,7 +453,7 @@
    "cover": "images/flip/podcasts/covers/democracy-in-america.webp",
    "w": 240,
    "h": 429,
-   "bookshop": "https://bookshop.org/search?keywords=Democracy%20in%20America%20Alexis%20de%20Tocqueville",
+   "bookshop": "https://bookshop.org/search?keywords=Democracy%20in%20America%20Alexis%20de%20Tocqueville&affiliate=13748",
    "source": "Open Library cover 15186498"
   },
   {
@@ -465,7 +465,7 @@
    "cover": "images/flip/podcasts/covers/the-return-of-the-king.webp",
    "w": 240,
    "h": 321,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Return%20of%20the%20King%20J.%20R.%20R.%20Tolkien",
+   "bookshop": "https://bookshop.org/search?keywords=The%20Return%20of%20the%20King%20J.%20R.%20R.%20Tolkien&affiliate=13748",
    "source": "Open Library cover 8461536"
   },
   {
@@ -477,7 +477,7 @@
    "cover": "images/flip/podcasts/covers/alices-adventures-in-wonderland.webp",
    "w": 240,
    "h": 372,
-   "bookshop": "https://bookshop.org/search?keywords=Alice%E2%80%99s%20Adventures%20in%20Wonderland%20Lewis%20Carroll",
+   "bookshop": "https://bookshop.org/search?keywords=Alice%E2%80%99s%20Adventures%20in%20Wonderland%20Lewis%20Carroll&affiliate=13748",
    "source": "Wikimedia Commons, File:Alice's Adventures in Wonderland cover (1865).jpg"
   },
   {
@@ -489,7 +489,7 @@
    "cover": "images/flip/podcasts/covers/little-house-on-the-prairie.webp",
    "w": 240,
    "h": 356,
-   "bookshop": "https://bookshop.org/search?keywords=Little%20House%20on%20the%20Prairie%20Laura%20Ingalls%20Wilder",
+   "bookshop": "https://bookshop.org/search?keywords=Little%20House%20on%20the%20Prairie%20Laura%20Ingalls%20Wilder&affiliate=13748",
    "source": "Open Library cover 11277564"
   },
   {
@@ -501,7 +501,7 @@
    "cover": "images/flip/podcasts/covers/bread-and-wine.webp",
    "w": 240,
    "h": 402,
-   "bookshop": "https://bookshop.org/search?keywords=Bread%20and%20Wine%20Ignazio%20Silone",
+   "bookshop": "https://bookshop.org/search?keywords=Bread%20and%20Wine%20Ignazio%20Silone&affiliate=13748",
    "source": "Open Library cover 295490"
   },
   {
@@ -513,7 +513,7 @@
    "cover": "images/flip/podcasts/covers/winnie-the-pooh.webp",
    "w": 240,
    "h": 347,
-   "bookshop": "https://bookshop.org/search?keywords=Winnie-the-Pooh%20A.%20A.%20Milne",
+   "bookshop": "https://bookshop.org/search?keywords=Winnie-the-Pooh%20A.%20A.%20Milne&affiliate=13748",
    "source": "Wikimedia Commons, File:Winnie-the-Pooh US cover.jpg"
   },
   {
@@ -525,7 +525,7 @@
    "cover": "images/flip/podcasts/covers/the-everlasting-man.webp",
    "w": 240,
    "h": 428,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Everlasting%20Man%20G.%20K.%20Chesterton",
+   "bookshop": "https://bookshop.org/search?keywords=The%20Everlasting%20Man%20G.%20K.%20Chesterton&affiliate=13748",
    "source": "Open Library cover 1258023"
   }
  ],
