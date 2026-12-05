@@ -591,9 +591,9 @@ html.flip-2027 .faith-ask-door .faith-ask-door-title { margin: 0 0 14px; font: 4
 html.flip-2027 .faith-ask-door .faith-ask-door-body { max-width: 34em; margin: 0 0 clamp(22px, 3vw, 36px); color: var(--t-fg-2); font-size: var(--t-l); line-height: 1.55 }
 html.flip-2027 .faith-ask-door .faith-ask-door-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); margin-bottom: clamp(22px, 3vw, 36px) }
 html.flip-2027 .faith-ask-door .faith-ask-door-card { padding: 0; border: 0; border-top: 2px solid var(--t-rule-3); border-radius: 0; background: none; box-shadow: none }
-html.flip-2027 .faith-ask-door .faith-ask-door-card h3 { margin: 0; padding: 10px 0 8px; font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase }
+html.flip-2027 .faith-ask-door .faith-ask-door-card h3 { margin: 0; padding: 10px 0 8px; color: var(--t-ink); font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase }
 html.flip-2027 .faith-ask-door .faith-ask-door-card ul { margin: 0; padding: 0; list-style: none }
-html.flip-2027 .faith-ask-door .faith-ask-door-card li { padding: 10px 0; border-bottom: 1px solid var(--t-rule); font-size: var(--t-m); line-height: 1.5 }
+html.flip-2027 .faith-ask-door .faith-ask-door-card li { margin: 0; padding: 10px 0; border: 0; border-bottom: 1px solid var(--t-rule); font-size: var(--t-m); line-height: 1.5 }
 html.flip-2027 .faith-ask-door .fr-plan-open { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid var(--t-ink); border-radius: var(--t-r); background: var(--t-ink); color: var(--t-page); font: 600 var(--t-s)/1 var(--t-ss); letter-spacing: 0; text-transform: none; text-decoration: none }
 html.flip-2027 .faith-ask-door .fr-plan-open:hover { background: var(--t-ultra); border-color: var(--t-ultra); color: var(--t-linen) }
 @media (max-width: 640px) { html.flip-2027 .faith-ask-door .faith-ask-door-cards { grid-template-columns: minmax(0, 1fr); row-gap: 24px } }
