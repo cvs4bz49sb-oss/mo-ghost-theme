@@ -8,6 +8,9 @@
 
    Mockups: website/previews/tfr-pages-2026-12/ (MOCA), system/tfr.css. */
 
+/* Screen-reader-only text. */
+html.flip-2027 .fx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
 /* ── Plate header: a flat ground, the page word in IM Fell, one work of
    art on an offset block. The ground is set by data-fx-ground. ───────── */
 html.flip-2027 .fx-plate {

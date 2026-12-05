@@ -68,7 +68,6 @@ html.flip-2027[data-sd-theme="dark"] {
 html.flip-2027[data-sd-theme="dark"] main.sd { background: #211912; color: #EDE5D2; --tfr-btn: #EDE5D2; --tfr-btn-ink: #211912; }
 
 /* ── Plate ──────────────────────────────────────────────────────────── */
-html.flip-2027 .fx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 html.flip-2027 .fx-scr-plate .fx-lede { max-width: 36em; margin-bottom: clamp(22px, 2.6vw, 34px); }
 html.flip-2027 .fx-scr-plate .fx-search { max-width: 720px; }
 html.flip-2027 .fx-scr-try { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; margin: 16px 0 0; font-size: 15px; color: var(--fx-pfg); }
