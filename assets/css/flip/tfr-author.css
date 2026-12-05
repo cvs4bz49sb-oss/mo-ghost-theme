@@ -578,7 +578,9 @@ html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) :fo
 }
 @media (max-width: 640px) {
   html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) { grid-template-columns: minmax(0, 1fr); }
-  html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-portrait { grid-column: 1; grid-row: 3; justify-self: end; width: 46%; margin: 0 0 8px; }
+  /* Name, dates and actions first, then the portrait, as every TFR plate stacks on a phone. */
+  html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .rx-profile { grid-row: 3; }
+  html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-portrait { grid-column: 1; grid-row: 4; justify-self: end; width: 46%; margin: 24px 0 8px; }
   html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-portrait .tfr-por { box-shadow: -14px 14px 0 var(--t-slate); width: calc(100% - 14px); margin: 0 0 14px 14px; }
   html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-portrait .tfr-por-credit { margin-left: 14px; }
   html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile)::before { margin-bottom: -32px; }

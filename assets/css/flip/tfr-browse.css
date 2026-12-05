@@ -154,7 +154,7 @@ html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room
 }
 @media (max-width: 560px) {
   html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero-inner { grid-template-columns: minmax(0, 1fr) }
-  html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .tfrb-art { grid-column: 1; grid-row: auto; width: 62%; margin-top: 22px }
+  html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .tfrb-art { grid-column: 1; grid-row: auto; order: 1; width: 62%; margin-top: 22px }
   html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero h1 { font-size: clamp(48px, 14vw, 72px) }
 }
 
