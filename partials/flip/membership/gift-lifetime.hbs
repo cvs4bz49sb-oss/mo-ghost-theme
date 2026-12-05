@@ -1,0 +1,55 @@
+{{!-- /give/lifetime/ in the 2027 design (custom-gift-lifetime.hbs, inside flip/new).
+     Mockup: website/previews/mo-pages-2026-12/membership/gift-lifetime.html.
+     The form is the live one, hook for hook, so assets/js/gift.js runs it:
+     form#gift-form, the hidden tier "lifetime", every field name,
+     [data-gift-deliver-at], #gift-submit (with .btn-label and .btn-spinner)
+     and #gift-error. It posts to mo-membership /api/create-gift-checkout.
+     The [data-full] price in the lede turns to full price with the others list's
+     data-sale-ends (gift-checkout-v2.js, loaded by the template). --}}
+<section class="fmb-top" aria-labelledby="fmb-h1">
+  <figure class="fmb-top-ph fmb-ph fmb-ph--fill"><img src="{{asset "images/flip/membership/stack.webp"}}" width="1600" height="1067" alt="A tall stack of Mere Orthodoxy journals, spines out" fetchpriority="high" /></figure>
+  <div class="container fmb-top-in"><div class="fmb-top-tx">
+    <h1 class="fmb-h1" id="fmb-h1">A membership that <span class="fmb-hl">does not end.</span></h1>
+    <p class="fmb-lede">One payment of $995. Your recipient gets permanent access, the quarterly print journal for as long as we print it, and a copy of Trevin Wax&rsquo;s The Lord Is My Light. <a href="/give/">Shorter gifts start at <span data-full="$30">$24</span>.</a></p>
+    <div class="fmb-acts"><a class="fmb-btn solid" href="#gift-form">Give a Lifetime Membership</a></div>
+  </div></div>
+</section>
+
+<section class="fmb-sec fmb-buy" aria-labelledby="fmb-h-life">
+  <div class="container fmb-buy-in">
+    <div class="fmb-buy-l"><h2 class="fmb-h2" id="fmb-h-life">Everything in Membership, for life</h2>
+      <ul class="fmb-list"><li>The quarterly print journal, mailed to their door</li><li>A copy of Trevin Wax&rsquo;s The Lord Is My Light: A Liturgy for Daily Prayer</li><li>Two annual memberships to give away</li></ul>
+      <figure class="fmb-ph"><img src="{{asset "images/flip/membership/coffee.webp"}}" width="1400" height="776" alt="An open issue of the journal beside a coffee on a wooden table" loading="lazy" /></figure></div>
+    <form id="gift-form" class="fmb-form" novalidate>
+      <input type="hidden" name="tier" value="lifetime" />
+      <fieldset><legend>1. Your details</legend><div class="fmb-grid">
+        <label class="fmb-field"><span>Your name</span><input type="text" name="purchaser_name" autocomplete="name" required /></label>
+        <label class="fmb-field"><span>Your email</span><input type="email" name="purchaser_email" autocomplete="email" required /></label>
+      </div></fieldset>
+      <fieldset><legend>2. Recipient</legend><div class="fmb-grid">
+        <label class="fmb-field"><span>Recipient name</span><input type="text" name="recipient_name" required /></label>
+        <label class="fmb-field"><span>Recipient email</span><input type="email" name="recipient_email" required /></label>
+        <label class="fmb-field wide"><span>Personal message <span class="fmb-opt">(optional, 500 characters max)</span></span><textarea name="message" maxlength="500" rows="4" placeholder="A line or two that goes in the gift email."></textarea></label>
+        <label class="fmb-field wide"><span>Deliver on</span><input type="date" name="deliver_at" data-gift-deliver-at /><small>Leave blank to send immediately. Lifetime gifts are set up as soon as they are delivered, so there is nothing for your recipient to claim.</small></label>
+      </div></fieldset>
+      <fieldset><legend>3. Where to mail the print journal <span class="fmb-opt">(optional)</span></legend>
+        <p class="fmb-small fmb-mt12">Mere&nbsp;Orthodoxy members receive the quarterly print journal. If you know your recipient&rsquo;s address, drop it in here. Otherwise leave it blank and we will ask them.</p>
+        <div class="fmb-grid">
+          <label class="fmb-field wide"><span>Street</span><input type="text" name="recipient_line1" autocomplete="address-line1" /></label>
+          <label class="fmb-field wide"><span>Apartment, suite, or unit <span class="fmb-opt">(optional)</span></span><input type="text" name="recipient_line2" autocomplete="address-line2" /></label>
+          <label class="fmb-field"><span>City</span><input type="text" name="recipient_city" autocomplete="address-level2" /></label>
+          <label class="fmb-field"><span>State / Province</span><input type="text" name="recipient_state" autocomplete="address-level1" maxlength="3" /></label>
+          <label class="fmb-field"><span>ZIP / Postal code</span><input type="text" name="recipient_postal_code" autocomplete="postal-code" /></label>
+          <label class="fmb-field"><span>Country</span><select name="recipient_country"><option value="">Select one</option>{{> "flip/membership/countries"}}</select></label>
+        </div></fieldset>
+      <div>
+        <div class="fmb-total"><span>Lifetime membership</span><b>$995</b></div>
+        <button type="submit" class="fmb-btn solid fmb-mt14" id="gift-submit"><span class="btn-label">Continue to payment</span><span class="btn-spinner" aria-hidden="true"></span></button>
+        <p class="fmb-note">Payment runs on Stripe. Your recipient is notified after purchase.</p>
+        <p class="fmb-err fmb-mt12" id="gift-error" role="alert"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+{{#> "flip/membership/others" heading="Other ways to share it."}}{{> "flip/membership/row-gift"}}{{> "flip/membership/row-team"}}{{> "flip/membership/row-student"}}{{/flip/membership/others}}

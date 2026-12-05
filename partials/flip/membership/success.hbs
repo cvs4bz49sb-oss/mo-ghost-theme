@@ -1,0 +1,30 @@
+{{!-- /success/ in the 2027 design (custom-success.hbs, inside flip/new).
+     Mockup: website/previews/mo-pages-2026-12/membership/success.html.
+     All four confirmations render, as today. assets/js/page/success.js shows
+     one from ?lifetime=, ?gift= or ?group= ([data-success-*]); the default is
+     the Portal member. The three live em dashes are now a period or "and". --}}
+<section class="fmb-top fmb-done" aria-label="Confirmation">
+  <figure class="fmb-top-ph fmb-ph fmb-ph--fill"><img src="{{asset "images/flip/membership/square.webp"}}" width="1200" height="1200" alt="An orange issue of the Mere Orthodoxy journal on a wooden stool in window light" fetchpriority="high" /></figure>
+  <div class="container fmb-top-in"><div class="fmb-top-tx">
+    <div data-success-default>
+      <h1 class="fmb-h1 sm">Welcome to <span class="fmb-hl">Mere&nbsp;Orthodoxy.</span></h1>
+      <p class="fmb-lede">Your membership is confirmed. You&rsquo;ll receive a welcome email shortly. If you signed up for the print journal, your first issue arrives with the next shipment.</p>
+    </div>
+    <div data-success-lifetime hidden>
+      <h1 class="fmb-h1 sm"><span class="fmb-hl">Thank you.</span> Your lifetime membership is active.</h1>
+      <p class="fmb-lede">No renewal, no annual charge, permanent access. Your welcome email is on its way. It includes a one-click sign-in link to your Member Dashboard. The quarterly print journal goes out to the address you provided at checkout.</p>
+    </div>
+    <div data-success-gift hidden>
+      <h1 class="fmb-h1 sm">Your gift is <span class="fmb-hl">on its way.</span></h1>
+      <p class="fmb-lede">We&rsquo;ve emailed your recipient their membership details and a one-click sign-in link. They&rsquo;ll know exactly what to do and who it&rsquo;s from.</p>
+    </div>
+    <div data-success-group hidden>
+      <h1 class="fmb-h1 sm">Your group membership <span class="fmb-hl">is ready.</span></h1>
+      <p class="fmb-lede">Check your email. We&rsquo;ve sent you a secure link to the group dashboard where you can assign seats. Each person you add gets an instant welcome email with one-click access.</p>
+    </div>
+    <div class="fmb-acts"><a class="fmb-btn solid" href="/">Read Mere&nbsp;Orthodoxy</a><a class="fmb-btn" href="/manage/">Manage Your Membership</a></div>
+    <p class="fmb-small">Questions? Email us at <a href="mailto:ian@mereorthodoxy.com">ian@mereorthodoxy.com</a>.</p>
+  </div></div>
+</section>
+
+{{#> "flip/membership/others" heading="Share Mere Orthodoxy with others."}}{{> "flip/membership/row-gift"}}{{> "flip/membership/row-team"}}{{> "flip/membership/row-org"}}{{/flip/membership/others}}

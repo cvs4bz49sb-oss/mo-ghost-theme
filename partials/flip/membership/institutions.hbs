@@ -1,0 +1,114 @@
+{{!-- /institutions/ (and the older /institutions/checkout/ route) in the 2027
+     design, inside flip/new in custom-institutions.hbs and
+     custom-institution-checkout.hbs. Mockup:
+     website/previews/mo-pages-2026-12/membership/institutions.html.
+     The form is the live one (partials/organization-purchase.hbs), hook for
+     hook, so assets/js/institution-checkout.js runs it:
+     form#institution-checkout-form, every field name and the type values,
+     #institution-checkout-submit and #institution-checkout-error. It posts to
+     mo-membership /api/create-institutional-checkout.
+     The hero photo replaces Durer's Saint Jerome (Decision 3 in the mockup NOTES). --}}
+<section class="fmb-top" aria-labelledby="fmb-h1">
+  <figure class="fmb-top-ph fmb-ph fmb-ph--fill"><img src="{{asset "images/flip/membership/darkwood.webp"}}" width="1600" height="887" alt="Three issues of the Mere Orthodoxy journal on a dark wooden table" fetchpriority="high" /></figure>
+  <div class="container fmb-top-in"><div class="fmb-top-tx">
+    <h1 class="fmb-h1" id="fmb-h1"><span class="fmb-hl">Mere&nbsp;Orthodoxy</span> for your whole community.</h1>
+    <p class="fmb-lede">Give everyone at your church, school or ministry a full membership for one price. Then send them an essay or a podcast episode and talk about it together on the site.</p>
+    <div class="fmb-acts"><a class="fmb-btn solid" href="#buy">Get started</a><a class="fmb-link" href="/institutions/guide/">Read the setup guide</a></div>
+    <p class="fmb-small fmb-mt18">$2,500 a year, no matter how many people you have.</p>
+  </div></div>
+</section>
+
+<section class="fmb-sec" aria-labelledby="fmb-h-stakes">
+  <div class="container fmb-two">
+    <h2 class="fmb-h2" id="fmb-h-stakes">Your people are already reading something.</h2>
+    <p class="fmb-lede fmb-lede--top">Most of it is whatever their phone served up that morning. We&rsquo;ve published careful writing on theology, culture and the church since 2005. An organizational membership puts all of it in front of every one of your people and gives you a place to talk it over.</p>
+  </div>
+</section>
+
+<section class="fmb-sec fmb-readers" aria-labelledby="fmb-h-gets">
+  <div class="container fmb-two">
+    <div><h2 class="fmb-h2" id="fmb-h-gets">What everyone gets</h2><p class="fmb-p">Everyone you cover gets their own full membership.</p></div>
+    <dl class="fmb-dl">
+      <div><dt>The archive</dt><dd>Every essay we&rsquo;ve published since 2005, plus every back issue of the print journal online.</dd></div>
+      <div><dt>Audio essays</dt><dd>Every essay read aloud. Good for the drive in.</dd></div>
+      <div><dt>The Faith Received</dt><dd>Our library of 19,955 works from the Fathers to the Reformers. Read them in Latin, Greek or English.</dd></div>
+      <div><dt>Ebooks and forums</dt><dd>Our ebooks, plus recordings of past online forums.</dd></div>
+      <div><dt>Reading tools</dt><dd>Bookmarks, a Commonplace Book for saving quotes and a dashboard of their own. No ads.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="fmb-sec fmb-ink" aria-labelledby="fmb-h-push">
+  <div class="container fmb-feat-row">
+    <div><h2 class="fmb-h2" id="fmb-h-push">Send them something good. Then talk about it.</h2>
+      <ol class="fmb-steps-ink">
+        <li><span class="n" aria-hidden="true">I</span><div><h3>Push a piece</h3><p>Find an essay or podcast episode you want your people to see and hit Push. It shows up on everyone&rsquo;s dashboard with your organization&rsquo;s name on it. You can add a note about why you&rsquo;re sending it.</p></div></li>
+        <li><span class="n" aria-hidden="true">II</span><div><h3>Send it to a circle</h3><p>Set up circles for the groups you already have (a Sunday school class, the elders, a Thursday reading group). Then send a piece to just that circle.</p></div></li>
+        <li><span class="n" aria-hidden="true">III</span><div><h3>Talk it over</h3><p>Every piece you send gets its own private discussion. People can quote a line and respond to it under their own name.</p></div></li>
+      </ol></div>
+    <figure class="fmb-phone"><div><img src="{{asset "images/organizations/discussion-phone.jpg"}}" width="780" height="1562" alt="A discussion thread on a phone. The essay sits at the top with a Join discussion button. Below it members quote the essay and reply by name." loading="lazy" /></div><figcaption>An example discussion, as members see it on a phone.</figcaption></figure>
+  </div>
+</section>
+
+<section class="fmb-sec" aria-labelledby="fmb-h-for">
+  <div class="container fmb-two">
+    <h2 class="fmb-h2" id="fmb-h-for">For the places that form people</h2>
+    <ul class="fmb-list">
+      <li>For the church that wants its small groups, adult class and elders reading the same thing this month.</li>
+      <li>For the seminary or college that wants to assign an essay without building a coursepack. Students get in with their school email.</li>
+      <li>For the study center or campus ministry looking for something good to put in front of its reading groups.</li>
+      <li>For the denomination or network that wants its pastors reading (and arguing about) the same things.</li>
+      <li>For the institute whose fellows and staff need the archive and the library.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="fmb-sec fmb-buy" id="buy" aria-labelledby="fmb-h-price">
+  <div class="container fmb-buy-in">
+    <div class="fmb-buy-l"><h2 class="fmb-h2" id="fmb-h-price">One price for everyone</h2>
+      <p class="fmb-price"><b>$2,500</b><small>a year</small></p>
+      <ul class="fmb-list">
+        <li>It&rsquo;s $2,500 whether you have 30 people or 300. At 100 people that&rsquo;s $25 each.</li>
+        <li>Access works by email domain. There are no seats, proxy servers or IP ranges to manage.</li>
+        <li>You can also invite people by name, like adjuncts or board members without your email address.</li>
+        <li>It runs for a year and doesn&rsquo;t renew automatically. We&rsquo;ll email you before it ends.</li>
+      </ul>
+      <p class="fmb-small fmb-mt18">Need an invoice or a purchase order? Email <a href="mailto:ian@mereorthodoxy.com">ian@mereorthodoxy.com</a> and I&rsquo;ll set it up.</p>
+      <p class="fmb-small fmb-mt8">Covering ten people or fewer? A <a href="/groups/">group membership</a> will cost you less.</p></div>
+    <form id="institution-checkout-form" class="fmb-form" novalidate>
+      <p class="fmb-small">Payment goes through Stripe. Once it clears, we&rsquo;ll email you a join link and an access code to send to your people.</p>
+      <fieldset><legend>Your organization</legend><div class="fmb-grid">
+        <label class="fmb-field"><span>Organization name</span><input type="text" name="org_name" autocomplete="organization" required /></label>
+        <label class="fmb-field"><span>Type</span><select name="org_type" required><option value="">Select one</option><option value="other">Church</option><option value="seminary">Seminary</option><option value="college">Christian college or university</option><option value="denomination">Denomination</option><option value="research_center">Research center or institute</option></select></label>
+        <label class="fmb-field wide"><span>Email domains</span><input type="text" name="email_domain" placeholder="yourchurch.org" required /><small>The domain your people use for email. Separate several with commas.</small></label>
+        <label class="fmb-field wide"><span>Approximate headcount</span><input type="number" name="headcount" min="1" step="1" required /><small>For our records only.</small></label>
+      </div></fieldset>
+      <fieldset><legend>You</legend><div class="fmb-grid">
+        <label class="fmb-field"><span>Your name</span><input type="text" name="contact_name" autocomplete="name" required /></label>
+        <label class="fmb-field"><span>Your email</span><input type="email" name="contact_email" autocomplete="email" required /></label>
+        <label class="fmb-field wide"><span>Your role</span><input type="text" name="contact_role" placeholder="e.g. Pastor or library director" required /></label>
+        <label class="fmb-field wide"><span>Notes <span class="fmb-opt">(optional)</span></span><textarea name="notes" rows="3" placeholder="Anything we should know."></textarea></label>
+      </div></fieldset>
+      <div>
+        <button type="submit" class="fmb-btn solid" id="institution-checkout-submit"><span class="btn-label">Continue to payment</span><span class="btn-spinner" aria-hidden="true"></span></button>
+        <p class="fmb-note">You&rsquo;ll be charged $2,500 once.</p>
+        <p class="fmb-err fmb-mt12" id="institution-checkout-error" role="alert"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="fmb-sec" aria-labelledby="fmb-h-iq">
+  <div class="container fmb-faq-in">
+    <div><h2 class="fmb-h2" id="fmb-h-iq">Questions</h2><p class="fmb-small fmb-mt16">Already purchased? <a href="/institutions/guide/">Read the setup guide</a> to get your people signed up.</p></div>
+    <div class="fmb-faq">
+      <details><summary>What do our people have to do?</summary><div><p>They open your link and fill out one short form. That&rsquo;s it. There&rsquo;s nothing for them to pay and nothing to cancel later.</p></div></details>
+      <details><summary>What about someone who only has a personal email?</summary><div><p>Invite them by name from your organization page. They won&rsquo;t need the code.</p></div></details>
+      <details><summary>Who can see what we push and discuss?</summary><div><p>Only your people. If you send something to a circle, only that circle sees the discussion. Our staff can see how many messages a discussion has but never what they say.</p></div></details>
+      <details><summary>Can more than one person pick what gets sent?</summary><div><p>Yes. Add colleagues as administrators on your organization page and they&rsquo;ll get the Push button too.</p></div></details>
+      <details><summary>What happens at the end of the year?</summary><div><p>We&rsquo;ll email you before it ends. If you don&rsquo;t renew, access just stops. Nobody gets charged.</p></div></details>
+    </div>
+  </div>
+</section>
+
+{{#> "flip/membership/others" heading="Other ways in."}}{{> "flip/membership/row-team"}}{{> "flip/membership/row-gift"}}{{> "flip/membership/row-student"}}{{/flip/membership/others}}

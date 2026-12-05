@@ -10,10 +10,12 @@
 <meta property="og:description" content="Mere Orthodoxy for your staff, cohort, or reading group. One purchase, one invoice, many seats." />
 <meta name="twitter:title" content="Group Memberships" />
 <meta name="twitter:description" content="Mere Orthodoxy for your staff, cohort, or reading group. One purchase, one invoice, many seats." />
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/membership.css"}}">{{/flip/new}}
 {{/contentFor}}
 {{!-- custom-groups: Mere Orthodoxy group memberships --}}
 
-<main class="membership membership-support">
+{{#> flip/old}}
+<main class="membership membership-support flip-old" data-flip-prune>
 
   <section class="page-hero">
     <div class="container">
@@ -76,6 +78,18 @@
     </div>
   </section>
 
-  <script src="{{asset "js/lib/safe-redirect.js"}}"></script>
-  <script src="{{asset "js/groups.js"}}"></script>
 </main>
+{{/flip/old}}
+{{!-- 2027 flip: partials/flip/membership/groups.hbs reuses this form's ids, so under
+     Staff preview flip/prune.js keeps only the copy that shows, and groups.js loads
+     after both copies. --}}
+{{#> flip/new}}
+<main class="flip-new fmb" data-flip-prune>
+  {{> "flip/membership/groups"}}
+</main>
+<script src="{{asset "js/flip/prune.js"}}"></script>
+<script src="{{asset "js/page/gift-checkout-v2.js"}}"></script>
+{{/flip/new}}
+<script src="{{asset "js/lib/safe-redirect.js"}}"></script>
+<script src="{{asset "js/groups.js"}}"></script>
+{{#> flip/new}}<script src="{{asset "js/flip/membership.js"}}" defer></script>{{/flip/new}}

@@ -1,0 +1,50 @@
+{{!-- /groups/ in the 2027 design (custom-groups.hbs, inside flip/new).
+     Mockup: website/previews/mo-pages-2026-12/membership/groups.html.
+     The form is the live one, hook for hook, so assets/js/groups.js runs it:
+     form#group-form, #group-seats (min 5, max 10), #group-total-amount,
+     #group-submit and #group-error. It posts to mo-membership
+     /api/create-group-checkout. The minus and plus buttons
+     ([data-fmb-seat], assets/js/flip/membership.js) step #group-seats and fire
+     its input event, so groups.js recomputes the total as it does for typing. --}}
+<section class="fmb-top" aria-labelledby="fmb-h1">
+  <figure class="fmb-top-ph fmb-ph fmb-ph--fill"><img src="{{asset "images/flip/membership/lightwood.webp"}}" width="1600" height="887" alt="Three issues of the Mere Orthodoxy journal on a light wooden table" fetchpriority="high" /></figure>
+  <div class="container fmb-top-in"><div class="fmb-top-tx">
+    <h1 class="fmb-h1 sm" id="fmb-h1"><span class="fmb-hl">Mere&nbsp;Orthodoxy</span> for your staff, cohort, or reading group.</h1>
+    <p class="fmb-lede">One purchase, one invoice, many seats. You assign who receives access.</p>
+    <p class="fmb-price"><span class="fmb-price-k">5 to 10 seats</span><b>$80</b><small>/seat / yr</small></p><p class="fmb-small">20% off the individual rate.</p>
+    <div class="fmb-acts"><a class="fmb-btn solid" href="#group-form">Choose your seats</a></div>
+  </div></div>
+</section>
+
+<section class="fmb-sec fmb-buy" aria-labelledby="fmb-h-seats">
+  <div class="container fmb-buy-in">
+    <div class="fmb-buy-l"><h2 class="fmb-h2" id="fmb-h-seats">For a small team</h2>
+      <p class="fmb-p fmb-mt16">A church staff, a session, or a reading group.</p>
+      <ol class="fmb-steps">
+        <li><div><b>Pay once.</b>Payment runs on Stripe. You will receive a seat-assignment link by email.</div></li>
+        <li><div><b>Assign the seats.</b>Each person you add gets an instant welcome email with one-click access. You can reassign seats at any time.</div></li>
+      </ol>
+      <p class="fmb-small fmb-mt20">Need to cover more than ten people? An <a href="/institutions/">organizational membership</a> is $2,500/yr for as many people as you like.</p></div>
+    <form id="group-form" class="fmb-form" novalidate>
+      <fieldset><legend>Seats</legend>
+        <div class="fmb-seats">
+          <div class="fmb-field"><label for="group-seats">How many seats?</label>
+            <span class="fmb-step-ctl"><button type="button" data-fmb-seat="-1" aria-label="One fewer seat">&minus;</button><input type="number" name="seats" id="group-seats" min="5" max="10" step="1" value="5" required /><button type="button" data-fmb-seat="1" aria-label="One more seat">+</button></span></div>
+          <p class="fmb-seats-total" id="group-total" aria-live="polite"><span class="fmb-small">Annual total</span><b id="group-total-amount">$400</b></p>
+        </div>
+        <p class="fmb-small fmb-mt8">Five to ten seats. You can reassign seats at any time.</p></fieldset>
+      <fieldset><legend>Organization</legend><div class="fmb-grid">
+        <label class="fmb-field"><span>Organization name</span><input type="text" name="org_name" required /></label>
+        <label class="fmb-field"><span>Admin email</span><input type="email" name="admin_email" autocomplete="email" required /><small>This is who will manage seat assignments.</small></label>
+        <label class="fmb-field wide"><span>Admin name</span><input type="text" name="admin_name" autocomplete="name" required /></label>
+      </div></fieldset>
+      <div>
+        <button type="submit" class="fmb-btn solid" id="group-submit"><span class="btn-label">Continue to payment</span><span class="btn-spinner" aria-hidden="true"></span></button>
+        <p class="fmb-note">Payment runs on Stripe. You will receive a seat-assignment link by email.</p>
+        <p class="fmb-err fmb-mt12" id="group-error" role="alert"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+{{#> "flip/membership/others" heading="Other ways in."}}{{> "flip/membership/row-org"}}{{> "flip/membership/row-gift"}}{{> "flip/membership/row-student"}}{{/flip/membership/others}}

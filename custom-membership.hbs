@@ -7,6 +7,7 @@
 <meta name="twitter:title" content="Become a Member" />
 <meta name="twitter:description" content="Mere Orthodoxy is a reader-supported publication. Membership brings the print journal, the ebook library, audio essays, and the full archive." />
 <link rel="stylesheet" href="{{asset "css/app-join.css"}}">
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/membership.css"}}">{{/flip/new}}
 {{/contentFor}}
 {{!-- custom-membership: Mere Orthodoxy membership landing page. Body
      content lives in partials/membership-body.hbs so the homepage
@@ -16,8 +17,36 @@
      touching the shared partial. is-app-member keeps the "already a
      member" section showing for paid, comped and gift members. --}}
 
-<main class="membership membership--app{{#match @member.status "paid"}} is-app-member{{else}}{{#match @member.status "comped"}} is-app-member{{else}}{{#match @member.status "gift"}} is-app-member{{/match}}{{/match}}{{/match}}">
+{{!-- 2027 flip (partials/flip/membership/membership.hbs), the homepage Join's pattern
+     (index.hbs). The new copy reuses the live checkout hooks (#member-cta,
+     data-portal, [data-lifetime-checkout], membership-toggle.js's data attributes,
+     #lifetime-upgrade), and membership-body.hbs runs its scripts as soon as it is
+     parsed, so the order matters under Staff preview, where the five staff get both
+     copies: the new copy comes first, prune.js drops whichever copy is not showing
+     (the new one, for staff who chose Old), membership-body's scripts bind the first
+     copy left, and the second prune.js drops the old copy (for New). Under On the
+     old copy is never sent, so its scripts load here. --}}
+{{#> flip/new}}
+<main class="flip-new fmb" data-flip-prune>
+  {{> "flip/membership/membership"}}
+</main>
+<script src="{{asset "js/flip/prune.js"}}"></script>
+{{/flip/new}}
+{{#> flip/old}}
+<main class="membership membership--app flip-old{{#match @member.status "paid"}} is-app-member{{else}}{{#match @member.status "comped"}} is-app-member{{else}}{{#match @member.status "gift"}} is-app-member{{/match}}{{/match}}{{/match}}" data-flip-prune>
   {{> "app-join"}}
   {{> "membership-body"}}
 </main>
+{{/flip/old}}
+{{#> flip/new}}
+<script src="{{asset "js/flip/prune.js"}}"></script>
+{{#match @custom.flip_2027 "On"}}
+<script src="{{asset "js/page/membership-toggle.js"}}"></script>
+<script src="{{asset "js/lib/safe-redirect.js"}}"></script>
+<script src="{{asset "js/lifetime-checkout.js"}}"></script>
+<script src="{{asset "js/page/lifetime-upgrade.js"}}"></script>
+{{/match}}
+<script src="{{asset "js/page/gift-checkout-v2.js"}}"></script>
+<script src="{{asset "js/flip/membership.js"}}" defer></script>
+{{/flip/new}}
 <script src="{{asset "js/app-join.js"}}" defer></script>

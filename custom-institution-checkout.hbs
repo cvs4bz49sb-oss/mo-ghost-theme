@@ -8,6 +8,7 @@
 <meta name="twitter:title" content="Organizational Membership" />
 <meta name="twitter:description" content="One annual membership for your whole church, seminary, college, or organization. Domain-based access, unlimited seats." />
 <link rel="stylesheet" href="{{asset "css/organizations.css"}}" />
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/membership.css"}}">{{/flip/new}}
 {{/contentFor}}
 {{!-- custom-institution-checkout: kept so the /institutions/checkout/
      route that is already uploaded in Ghost keeps working. The purchase
@@ -15,6 +16,25 @@
      partial so they cannot drift. Once the route is retired from
      routes.yaml this template can go with it. --}}
 
-<main class="org-lp">
+{{!-- 2027 flip (partials/flip/membership/institutions.hbs), the homepage Join's
+     pattern (index.hbs). The new copy reuses the purchase form's ids, and
+     organization-purchase.hbs runs institution-checkout.js as soon as it is parsed:
+     the new copy comes first, prune.js drops whichever copy is not showing, the
+     script binds the form left, and the second prune.js drops the old copy. Under
+     On the old copy is never sent, so the script loads here. --}}
+{{#> flip/new}}
+<main class="flip-new fmb" data-flip-prune>
+  {{> "flip/membership/institutions"}}
+</main>
+<script src="{{asset "js/flip/prune.js"}}"></script>
+{{/flip/new}}
+{{#> flip/old}}
+<main class="org-lp flip-old" data-flip-prune>
   {{> "organization-purchase"}}
 </main>
+{{/flip/old}}
+{{#> flip/new}}
+<script src="{{asset "js/flip/prune.js"}}"></script>
+{{#match @custom.flip_2027 "On"}}<script src="{{asset "js/institution-checkout.js"}}"></script>{{/match}}
+<script src="{{asset "js/page/gift-checkout-v2.js"}}"></script>
+{{/flip/new}}
