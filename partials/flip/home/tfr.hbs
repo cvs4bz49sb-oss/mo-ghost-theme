@@ -1,0 +1,26 @@
+{{!-- Homepage Faith Received band, 2027 design (FLIP-PREP §3.1 item 3): the mockup's compact band. It keeps the
+     live band's switch: shown when the theme setting tfr_home_band is on, otherwise hidden unless the address
+     carries ?tfr=preview (assets/js/flip/home.js). The works total is the TFR home's headline, counted at build by
+     scripts/build-home-tfr.mjs into assets/data/flip/home-tfr.json; "In the library today" is four works a day from
+     the live band's pools (assets/data/tfr-spotlight.json). Replaces section.mo-tfr-band, which keeps
+     mo-tfr-band.js's hooks, so both copies carry data-flip-prune. --}}
+<section class="flip-new hy hy-tfr" id="the-faith-received" data-flip-prune data-hm-section="tfr-band" data-home-tfr{{#if @custom.tfr_home_band}} data-tfr-live{{else}} hidden{{/if}} data-tfr-spot="{{asset "data/tfr-spotlight.json"}}" data-tfr-total="{{asset "data/flip/home-tfr.json"}}" aria-labelledby="hy-h-tfr">
+  <div class="container hy-tfr-in">
+    <div class="hy-tfr-copy">
+      <p class="hy-seal">{{> "flip/tfr-seal"}}<span class="hy-beta">Beta</span></p>
+      <h2 id="hy-h-tfr">The Faith Received</h2>
+      <p class="hy-lede">The church&rsquo;s own books are free to read. <span data-tfr-count hidden><span data-tfr-n></span> works in Latin, Greek and English. </span>The Fathers, the medieval doctors and the Reformers.</p>
+      <form class="hy-tsearch" action="/the-faith-received/all-works/" method="get" role="search"><label class="hy-vh" for="hy-tq">Search the library</label><input id="hy-tq" name="q" type="search" placeholder="Search a work, an author or a verse"><button type="submit">Search</button></form>
+      <p class="hy-try">Try <a href="/the-faith-received/all-works/?q=Augustine">Augustine of Hippo</a><a href="/the-faith-received/read/?w=pg-2880&amp;p=95#b95-5">On the Incarnation</a><a href="/the-faith-received/scripture/?ref=romans.8">Romans 8</a></p>
+    </div>
+    <div class="hy-tlists">
+      <div><h3>Creeds and confessions</h3><ul><li><a href="/the-faith-received/read/?w=apostles-creed">The Apostles&rsquo; Creed</a></li><li><a href="/the-faith-received/read/?w=nicene-creed">The Nicene Creed</a></li><li><a href="/the-faith-received/read/?w=rc-061-heidelberg-catechism-1563">The Heidelberg Catechism</a></li><li><a href="/the-faith-received/read/?w=rc-060-thirty-nine-articles-1562">The Thirty-nine Articles</a></li><li><a href="/the-faith-received/read/?w=rc-111-westminster-confession-of-faith-1646">Westminster Confession of Faith</a></li></ul></div>
+      <div data-tfr-today hidden><h3>In the library today</h3><ul data-tfr-list></ul></div>
+    </div>
+    <div class="hy-tfr-side">
+      <figure class="hy-plate"><div class="hy-fr"><i aria-hidden="true"></i><div class="hy-mat"><img src="{{asset "images/flip/book-awards/loggan-bodleian.webp"}}" width="1400" height="1006" alt="David Loggan&rsquo;s engraving of the Bodleian Library reading room in Oxford seen from both ends" loading="lazy"></div></div>
+        <figcaption>The Bodleian Library. Engraving by David Loggan (1675). Rijksmuseum. Public domain.</figcaption></figure>
+      <a class="hy-btn" href="/the-faith-received/" data-hm-goal="tfr-home-band">Open the library</a>
+    </div>
+  </div>
+</section>

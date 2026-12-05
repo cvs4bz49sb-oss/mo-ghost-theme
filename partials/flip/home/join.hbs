@@ -1,0 +1,42 @@
+{{!-- Join, 2027 design (FLIP-PREP §3.1 item 5): replaces the homepage's copy of partials/membership-body.hbs.
+     Visitors and free subscribers see the plans; paid, comped and gift members see a thank-you. The buttons keep
+     the live checkout: Member opens Ghost Portal signup (data-portal="signup"), Lifetime posts to the mo-membership
+     Worker (data-lifetime-checkout, assets/js/lifetime-checkout.js), and the Annual/Monthly toggle is
+     assets/js/page/membership-toggle.js through its own data attributes. Those scripts bind the first copy of each
+     hook, so this section and the old one both carry data-flip-prune (see index.hbs). id="join" stays for the
+     hero's #join buttons. --}}
+<section class="flip-new hy hy-join" id="join" data-flip-prune data-hm-section="join" aria-labelledby="hy-h-join">
+{{#match @member.status "paid"}}{{> "flip/home/join-member"}}{{else}}{{#match @member.status "comped"}}{{> "flip/home/join-member"}}{{else}}{{#match @member.status "gift"}}{{> "flip/home/join-member"}}{{else}}
+  <div class="container hy-join-in">
+    <div class="hy-jx">
+      {{#if @member}}
+      <h2 id="hy-h-join">Want more Mere Orthodoxy?</h2>
+      <p>You&rsquo;re on our free list. Members get everything here and our full print journal. It comes to your door four times a year.</p>
+      {{else}}
+      <h2 id="hy-h-join">Join Mere Orthodoxy.</h2>
+      <p>Mere Orthodoxy is a reader-supported publication. We are able to produce top-notch essays and podcasts on faith, church, and culture because of readers just like you. If you believe in quality Christian media for the sake of renewal, join us.</p>
+      {{/if}}
+      <blockquote class="hy-rq"><p>&ldquo;I love Mere Orthodoxy! One of the best Protestant publications out there!&rdquo;</p><footer>From our readers</footer></blockquote>
+    </div>
+    <div class="hy-jplans">
+      <div class="hy-tog" role="tablist" aria-label="Billing interval"><button type="button" class="toggle-option is-active" data-interval="annual" role="tab" aria-selected="true" data-hm-goal="plan-annual">Annual<small>Save 17%</small></button><button type="button" class="toggle-option" data-interval="monthly" role="tab" aria-selected="false" data-hm-goal="plan-monthly">Monthly</button></div>
+      <div class="hy-plans">
+        <div class="hy-plan" data-hm-goal="join-card"><h3>Member</h3><p class="hy-price"><span data-price-annual-amount="$100" data-price-monthly-amount="$10">$100</span><small data-price-annual-interval="/yr" data-price-monthly-interval="/mo">/yr</small></p><p class="hy-sub" data-price-subtext data-price-annual-subtext="Just 27¢/day" data-price-monthly-subtext="Billed monthly">Just 27¢/day</p><p class="hy-for">For readers who want serious Christian thought and the quarterly print journal.</p><a class="hy-btn solid" id="member-cta" href="#/portal/signup" data-portal="signup" data-hm-goal="join-checkout">Become a Member</a><p class="hy-sub">Cancel anytime</p></div>
+        <div class="hy-plan" data-hm-goal="lifetime-card"><h3>Lifetime</h3><p class="hy-price">$995</p><p class="hy-sub">One-time. No renewal.</p><p class="hy-for">Everything in Member. Plus a copy of Trevin Wax&rsquo;s The Lord Is My Light and two annual memberships to give away.</p><button type="button" class="hy-btn" data-hm-goal="join-lifetime" data-lifetime-checkout data-member-email="{{#if @member}}{{@member.email}}{{/if}}" data-member-name="{{#if @member}}{{@member.name}}{{/if}}"><span class="btn-label">Become a Lifetime Member</span><span class="btn-spinner" aria-hidden="true"></span></button><p class="btn-error" data-lifetime-error role="alert"></p></div>
+      </div>
+      <div class="hy-incl">
+        <div><h4>In print</h4><ul><li>The quarterly print journal, mailed to your door</li><li>Digital archive of every past journal issue</li></ul></div>
+        <div><h4>To read and hear</h4><ul><li>The full archive, including 20+ years of essays</li><li>Audio versions of every essay</li><li>Ebook and online event library</li><li>Monthly Mailbag from Jake Meador</li><li>Ad-free experience</li></ul></div>
+        <div><h4>Kept for you</h4><ul><li>Save essays to Bookmarks</li><li>Save quotes to Commonplace Book</li><li>Member Dashboard</li><li>Church calendar site themes</li></ul></div>
+        <div><h4>Among readers</h4><ul><li>Private Discord community of serious readers</li></ul></div>
+      </div>
+      <ul class="hy-others" aria-label="Other memberships">
+        <li><a href="/give/" data-hm-goal="gift"><b>Give a membership</b><span>One month, three, six, or a full year for a friend, a pastor, or a seminary student.</span><small class="hy-pr">From $10</small></a></li>
+        <li><a href="/groups/"><b>For a small team</b><span>A church staff, a session, or a reading group. Five to ten seats.</span><small class="hy-pr">$80 a seat</small></a></li>
+        <li><a href="/institutions/"><b>For your whole organization</b><span>Churches, seminaries, colleges, and denominations. As many people as you like.</span><small class="hy-pr">$2,500 a year</small></a></li>
+        <li><a href="/student/"><b>For students</b><span>A discounted membership for students with a school email. Digital only or with the print journal.</span><small class="hy-pr">Student rate</small></a></li>
+      </ul>
+    </div>
+  </div>
+{{/match}}{{/match}}{{/match}}
+</section>
