@@ -1,0 +1,28 @@
+{{!-- Homepage Daily Liturgy band, 2027 design: the live band (section.dlp-band in index.hbs) in the Daily Liturgy
+     page's look (custom-daily-liturgy.hbs), at the live band's height. Same copy, same player: it keeps every
+     data-dlp-* hook so dlp-band.js (in site.min.js) drives it, which is why both copies carry data-flip-prune.
+     Today's church season colors it (assets/js/flip/home-dl.js). No italics on the Daily Liturgy. --}}
+<section class="flip-new hdl app-desk-only" data-flip-prune aria-labelledby="hdl-h" data-hm-section="dlp-band">
+  <div class="container hdl-in">
+    <img class="hdl-lg" src="{{asset "images/flip/daily-liturgy/daily-liturgy-dl-pale.svg"}}" width="880" height="900" alt="The Daily Liturgy">
+    <div class="hdl-copy">
+      <p class="hdl-lab">The Daily Liturgy Podcast &amp; Newsletter</p>
+      <h2 class="hdl-t" id="hdl-h">Read and pray. Every day.</h2>
+    </div>
+    <div class="hdl-player" data-dlp-band hidden>
+      <button type="button" class="hdl-pbtn" data-dlp-play aria-label="Play the latest episode">
+        <svg class="dlp-band-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+        <svg class="dlp-band-pause-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z" fill="currentColor"/></svg>
+      </button>
+      <p class="hdl-pmeta"><b data-dlp-title></b><span data-dlp-time role="status" aria-live="off"></span></p>
+      {{!-- dlp-band.js fills both tracks with bars; here they draw as one seek line. --}}
+      <div class="hdl-bar" data-dlp-wave aria-hidden="true">
+        <div data-dlp-wave-track></div>
+        <div class="hdl-fill" data-dlp-wave-fill><div data-dlp-wave-track></div></div>
+      </div>
+      <audio data-dlp-audio preload="none"></audio>
+    </div>
+    <a class="hdl-btn" href="/daily-liturgy/">Start Now</a>
+  </div>
+  <div class="hdl-dawn" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+</section>
