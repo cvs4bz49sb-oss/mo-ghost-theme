@@ -1,0 +1,629 @@
+{
+ "books": [
+  {
+   "id": "20174965",
+   "title": "The Adventures of Sherlock Holmes",
+   "author": "Arthur Conan Doyle",
+   "season": 2,
+   "date": "2026-12-03",
+   "cover": "images/flip/podcasts/covers/sherlock.webp",
+   "w": 334,
+   "h": 500,
+   "bookshop": "https://bookshop.org/search?keywords=The%20Adventures%20of%20Sherlock%20Holmes%20Arthur%20Conan%20Doyle",
+   "source": "Wikimedia Commons, first edition (see the page credits)"
+  },
+  {
+   "id": "20076850",
+   "title": "Crime and Punishment",
+   "author": "Fyodor Dostoevsky",
+   "season": 2,
+   "date": "2026-11-05",
+   "cover": "images/flip/podcasts/covers/crime-punishment.webp",
+   "w": 441,
+   "h": 613,
+   "bookshop": "https://bookshop.org/search?keywords=Crime%20and%20Punishment%20Fyodor%20Dostoevsky",
+   "source": "Wikimedia Commons, first edition (see the page credits)"
+  },
+  {
+   "id": "20001259",
+   "title": "Moby-Dick",
+   "author": "Herman Melville",
+   "season": 2,
+   "date": "2026-10-22",
+   "cover": "images/flip/podcasts/covers/moby.webp",
+   "w": 640,
+   "h": 1051,
+   "bookshop": "https://bookshop.org/search?keywords=Moby-Dick%20Herman%20Melville",
+   "source": "Wikimedia Commons, first edition (see the page credits)"
+  },
+  {
+   "id": "19965102",
+   "title": "All Quiet on the Western Front",
+   "author": "Erich Maria Remarque",
+   "season": 2,
+   "date": "2026-10-15",
+   "cover": "images/flip/podcasts/covers/all-quiet-on-the-western-front.webp",
+   "w": 240,
+   "h": 384,
+   "bookshop": "https://bookshop.org/search?keywords=All%20Quiet%20on%20the%20Western%20Front%20Erich%20Maria%20Remarque",
+   "source": "Open Library cover 15262512"
+  },
+  {
+   "id": "19925709",
+   "title": "Billy Budd",
+   "author": "Herman Melville",
+   "season": 2,
+   "date": "2026-10-08",
+   "cover": "images/flip/podcasts/covers/billy-budd.webp",
+   "w": 240,
+   "h": 356,
+   "bookshop": "https://bookshop.org/search?keywords=Billy%20Budd%20Herman%20Melville",
+   "source": "Open Library cover 9223569"
+  },
+  {
+   "id": "19811179",
+   "title": "Brideshead Revisited",
+   "author": "Evelyn Waugh",
+   "season": 2,
+   "date": "2026-09-17",
+   "cover": "images/flip/podcasts/covers/brideshead-revisited.webp",
+   "w": 240,
+   "h": 386,
+   "bookshop": "https://bookshop.org/search?keywords=Brideshead%20Revisited%20Evelyn%20Waugh",
+   "source": "Open Library cover 13229858"
+  },
+  {
+   "id": "19782753",
+   "title": "Meditations",
+   "author": "Marcus Aurelius",
+   "season": 2,
+   "date": "2026-09-10",
+   "cover": "images/flip/podcasts/covers/meditations.webp",
+   "w": 240,
+   "h": 395,
+   "bookshop": "https://bookshop.org/search?keywords=Meditations%20Marcus%20Aurelius",
+   "source": "Open Library cover 211529"
+  },
+  {
+   "id": "19741650",
+   "title": "Mere Christianity",
+   "author": "C. S. Lewis",
+   "season": 2,
+   "date": "2026-09-03",
+   "cover": "images/flip/podcasts/covers/mere-christianity.webp",
+   "w": 240,
+   "h": 372,
+   "bookshop": "https://bookshop.org/search?keywords=Mere%20Christianity%20C.%20S.%20Lewis",
+   "source": "Open Library cover 14910577"
+  },
+  {
+   "id": "19705461",
+   "title": "Crossing to Safety",
+   "author": "Wallace Stegner",
+   "season": 2,
+   "date": "2026-08-27",
+   "cover": "images/flip/podcasts/covers/crossing-to-safety.webp",
+   "w": 240,
+   "h": 383,
+   "bookshop": "https://bookshop.org/search?keywords=Crossing%20to%20Safety%20Wallace%20Stegner",
+   "source": "Open Library cover 7890556"
+  },
+  {
+   "id": "19670785",
+   "title": "A Canticle for Leibowitz",
+   "author": "Walter M. Miller Jr.",
+   "season": 2,
+   "date": "2026-08-20",
+   "cover": "images/flip/podcasts/covers/a-canticle-for-leibowitz.webp",
+   "w": 240,
+   "h": 395,
+   "bookshop": "https://bookshop.org/search?keywords=A%20Canticle%20for%20Leibowitz%20Walter%20M.%20Miller%20Jr.",
+   "source": "Open Library cover 10221348"
+  },
+  {
+   "id": "19636167",
+   "title": "Notes on the State of Virginia",
+   "author": "Thomas Jefferson",
+   "season": 2,
+   "date": "2026-08-13",
+   "cover": "images/flip/podcasts/covers/notes-on-the-state-of-virginia.webp",
+   "w": 240,
+   "h": 371,
+   "bookshop": "https://bookshop.org/search?keywords=Notes%20on%20the%20State%20of%20Virginia%20Thomas%20Jefferson",
+   "source": "Open Library cover 8234334"
+  },
+  {
+   "id": "19519735",
+   "title": "The Idiot",
+   "author": "Fyodor Dostoevsky",
+   "season": 2,
+   "date": "2026-07-23",
+   "cover": "images/flip/podcasts/covers/the-idiot.webp",
+   "w": 240,
+   "h": 383,
+   "bookshop": "https://bookshop.org/search?keywords=The%20Idiot%20Fyodor%20Dostoevsky",
+   "source": "Open Library cover 10249475"
+  },
+  {
+   "id": "19420408",
+   "title": "The Declaration of Independence",
+   "author": "Thomas Jefferson",
+   "season": 2,
+   "date": "2026-07-02",
+   "cover": "images/flip/podcasts/covers/declaration.webp",
+   "w": 640,
+   "h": 788,
+   "bookshop": "https://bookshop.org/search?keywords=The%20Declaration%20of%20Independence%20Thomas%20Jefferson",
+   "source": "Wikimedia Commons, first edition (see the page credits)"
+  },
+  {
+   "id": "19397594",
+   "title": "Till We Have Faces",
+   "author": "C. S. Lewis",
+   "season": 2,
+   "date": "2026-06-25",
+   "cover": "images/flip/podcasts/covers/till-we-have-faces.webp",
+   "w": 240,
+   "h": 380,
+   "bookshop": "https://bookshop.org/search?keywords=Till%20We%20Have%20Faces%20C.%20S.%20Lewis",
+   "source": "Open Library cover 15080027"
+  },
+  {
+   "id": "19361771",
+   "title": "East of Eden",
+   "author": "John Steinbeck",
+   "season": 2,
+   "date": "2026-06-18",
+   "cover": "images/flip/podcasts/covers/east-of-eden.webp",
+   "w": 240,
+   "h": 349,
+   "bookshop": "https://bookshop.org/search?keywords=East%20of%20Eden%20John%20Steinbeck",
+   "source": "Open Library cover 15266412"
+  },
+  {
+   "id": "19278201",
+   "title": "The Journals of Lewis and Clark",
+   "author": "Meriwether Lewis and William Clark",
+   "season": 2,
+   "date": "2026-06-04",
+   "cover": "images/flip/podcasts/covers/the-journals-of-lewis-and-clark.webp",
+   "w": 240,
+   "h": 366,
+   "bookshop": "https://bookshop.org/search?keywords=The%20Journals%20of%20Lewis%20and%20Clark%20Meriwether%20Lewis%20and%20William%20Clark",
+   "source": "Open Library cover 6519945"
+  },
+  {
+   "id": "19250148",
+   "title": "Confessions",
+   "author": "Augustine",
+   "season": 2,
+   "date": "2026-05-28",
+   "cover": "images/flip/podcasts/covers/confessions.webp",
+   "w": 240,
+   "h": 338,
+   "bookshop": "https://bookshop.org/search?keywords=Confessions%20Augustine",
+   "source": "Open Library cover 9022521"
+  },
+  {
+   "id": "19211012",
+   "title": "Institutions of Divine and Secular Learning",
+   "author": "Cassiodorus",
+   "season": 2,
+   "date": "2026-05-21",
+   "cover": "images/flip/podcasts/covers/institutions-of-divine-and-secular-learning.webp",
+   "w": 240,
+   "h": 344,
+   "bookshop": "https://bookshop.org/search?keywords=Institutions%20of%20Divine%20and%20Secular%20Learning%20Cassiodorus",
+   "source": "Open Library cover 9987595"
+  },
+  {
+   "id": "19203974",
+   "title": "Canzoniere",
+   "author": "Petrarch",
+   "season": 2,
+   "date": "2026-05-14",
+   "cover": "images/flip/podcasts/covers/canzoniere.webp",
+   "w": 240,
+   "h": 399,
+   "bookshop": "https://bookshop.org/search?keywords=Canzoniere%20Petrarch",
+   "source": "Open Library cover 8925437"
+  },
+  {
+   "id": "19203975",
+   "title": "The Great Gatsby",
+   "author": "F. Scott Fitzgerald",
+   "season": 2,
+   "date": "2026-05-07",
+   "cover": "images/flip/podcasts/covers/gatsby.webp",
+   "w": 640,
+   "h": 907,
+   "bookshop": "https://bookshop.org/search?keywords=The%20Great%20Gatsby%20F.%20Scott%20Fitzgerald",
+   "source": "Wikimedia Commons, first edition (see the page credits)"
+  },
+  {
+   "id": "19203977",
+   "title": "Summa Theologiae",
+   "author": "Thomas Aquinas",
+   "season": 2,
+   "date": "2026-04-23",
+   "cover": "images/flip/podcasts/covers/summa-theologiae.webp",
+   "w": 240,
+   "h": 372,
+   "bookshop": "https://bookshop.org/search?keywords=Summa%20Theologiae%20Thomas%20Aquinas",
+   "source": "Open Library cover 330116"
+  },
+  {
+   "id": "19061466",
+   "title": "The Scarlet Letter",
+   "author": "Nathaniel Hawthorne",
+   "season": 2,
+   "date": "2026-04-16",
+   "cover": "images/flip/podcasts/covers/scarlet-letter.webp",
+   "w": 640,
+   "h": 939,
+   "bookshop": "https://bookshop.org/search?keywords=The%20Scarlet%20Letter%20Nathaniel%20Hawthorne",
+   "source": "Wikimedia Commons, first edition (see the page credits)"
+  },
+  {
+   "id": "19061467",
+   "title": "The Adventures of Tom Sawyer",
+   "author": "Mark Twain",
+   "season": 2,
+   "date": "2026-04-09",
+   "cover": "images/flip/podcasts/covers/tom-sawyer.webp",
+   "w": 640,
+   "h": 895,
+   "bookshop": "https://bookshop.org/search?keywords=The%20Adventures%20of%20Tom%20Sawyer%20Mark%20Twain",
+   "source": "Wikimedia Commons, first edition (see the page credits)"
+  },
+  {
+   "id": "19203979",
+   "title": "Atlas Shrugged",
+   "author": "Ayn Rand",
+   "season": 2,
+   "date": "2026-03-26",
+   "cover": "images/flip/podcasts/covers/atlas-shrugged.webp",
+   "w": 240,
+   "h": 372,
+   "bookshop": "https://bookshop.org/search?keywords=Atlas%20Shrugged%20Ayn%20Rand",
+   "source": "Open Library cover 15312209"
+  },
+  {
+   "id": "19203980",
+   "title": "Mansfield Park",
+   "author": "Jane Austen",
+   "season": 2,
+   "date": "2026-03-18",
+   "cover": "images/flip/podcasts/covers/mansfield-park.webp",
+   "w": 640,
+   "h": 1141,
+   "bookshop": "https://bookshop.org/search?keywords=Mansfield%20Park%20Jane%20Austen",
+   "source": "Wikimedia Commons, first edition (see the page credits)"
+  },
+  {
+   "id": "19203981",
+   "title": "Nicomachean Ethics",
+   "author": "Aristotle",
+   "season": 2,
+   "date": "2026-03-12",
+   "cover": "images/flip/podcasts/covers/nicomachean-ethics.webp",
+   "w": 240,
+   "h": 374,
+   "bookshop": "https://bookshop.org/search?keywords=Nicomachean%20Ethics%20Aristotle",
+   "source": "Open Library cover 15264465"
+  },
+  {
+   "id": "19203982",
+   "title": "Wuthering Heights",
+   "author": "Emily Brontë",
+   "season": 2,
+   "date": "2026-03-05",
+   "cover": "images/flip/podcasts/covers/wuthering-heights.webp",
+   "w": 640,
+   "h": 1094,
+   "bookshop": "https://bookshop.org/search?keywords=Wuthering%20Heights%20Emily%20Bront%C3%AB",
+   "source": "Wikimedia Commons, first edition (see the page credits)"
+  },
+  {
+   "id": "19203983",
+   "title": "Uncle Tom’s Cabin",
+   "author": "Harriet Beecher Stowe",
+   "season": 2,
+   "date": "2026-02-26",
+   "cover": "images/flip/podcasts/covers/uncle-toms-cabin.webp",
+   "w": 640,
+   "h": 1028,
+   "bookshop": "https://bookshop.org/search?keywords=Uncle%20Tom%E2%80%99s%20Cabin%20Harriet%20Beecher%20Stowe",
+   "source": "Wikimedia Commons, first edition (see the page credits)"
+  },
+  {
+   "id": "19203984",
+   "title": "Brave New World",
+   "author": "Aldous Huxley",
+   "season": 2,
+   "date": "2026-02-19",
+   "cover": "images/flip/podcasts/covers/brave-new-world.webp",
+   "w": 240,
+   "h": 383,
+   "bookshop": "https://bookshop.org/search?keywords=Brave%20New%20World%20Aldous%20Huxley",
+   "source": "Open Library cover 8231823"
+  },
+  {
+   "id": "19203985",
+   "title": "The Education of Henry Adams",
+   "author": "Henry Adams",
+   "season": 2,
+   "date": "2026-02-12",
+   "cover": "images/flip/podcasts/covers/henry-adams.webp",
+   "w": 640,
+   "h": 943,
+   "bookshop": "https://bookshop.org/search?keywords=The%20Education%20of%20Henry%20Adams%20Henry%20Adams",
+   "source": "Wikimedia Commons, first edition (see the page credits)"
+  },
+  {
+   "id": "19203986",
+   "title": "Narrative of the Life of Frederick Douglass",
+   "author": "Frederick Douglass",
+   "season": 2,
+   "date": "2026-02-05",
+   "cover": "images/flip/podcasts/covers/douglass.webp",
+   "w": 354,
+   "h": 563,
+   "bookshop": "https://bookshop.org/search?keywords=Narrative%20of%20the%20Life%20of%20Frederick%20Douglass%20Frederick%20Douglass",
+   "source": "Wikimedia Commons, first edition (see the page credits)"
+  },
+  {
+   "id": "19203991",
+   "title": "The Great Divorce",
+   "author": "C. S. Lewis",
+   "season": 1,
+   "date": "2025-10-16",
+   "cover": "images/flip/podcasts/covers/the-great-divorce.webp",
+   "w": 240,
+   "h": 379,
+   "bookshop": "https://bookshop.org/search?keywords=The%20Great%20Divorce%20C.%20S.%20Lewis",
+   "source": "Open Library cover 12788722"
+  },
+  {
+   "id": "19203992",
+   "title": "Gaudy Night",
+   "author": "Dorothy L. Sayers",
+   "season": 1,
+   "date": "2025-10-09",
+   "cover": "images/flip/podcasts/covers/gaudy-night.webp",
+   "w": 240,
+   "h": 362,
+   "bookshop": "https://bookshop.org/search?keywords=Gaudy%20Night%20Dorothy%20L.%20Sayers",
+   "source": "Open Library cover 8367583"
+  },
+  {
+   "id": "19203993",
+   "title": "A Good Man Is Hard to Find",
+   "author": "Flannery O’Connor",
+   "season": 1,
+   "date": "2025-10-02",
+   "cover": "images/flip/podcasts/covers/a-good-man-is-hard-to-find.webp",
+   "w": 240,
+   "h": 372,
+   "bookshop": "https://bookshop.org/search?keywords=A%20Good%20Man%20Is%20Hard%20to%20Find%20Flannery%20O%E2%80%99Connor",
+   "source": "Open Library cover 112500"
+  },
+  {
+   "id": "19203994",
+   "title": "It Can’t Happen Here",
+   "author": "Sinclair Lewis",
+   "season": 1,
+   "date": "2025-09-25",
+   "cover": "images/flip/podcasts/covers/it-cant-happen-here.webp",
+   "w": 240,
+   "h": 383,
+   "bookshop": "https://bookshop.org/search?keywords=It%20Can%E2%80%99t%20Happen%20Here%20Sinclair%20Lewis",
+   "source": "Open Library cover 15324560"
+  },
+  {
+   "id": "19203995",
+   "title": "The Heart of a Dog",
+   "author": "Mikhail Bulgakov",
+   "season": 1,
+   "date": "2025-09-18",
+   "cover": "images/flip/podcasts/covers/the-heart-of-a-dog.webp",
+   "w": 240,
+   "h": 358,
+   "bookshop": "https://bookshop.org/search?keywords=The%20Heart%20of%20a%20Dog%20Mikhail%20Bulgakov",
+   "source": "Open Library cover 10481182"
+  },
+  {
+   "id": "19203996",
+   "title": "That Hideous Strength",
+   "author": "C. S. Lewis",
+   "season": 1,
+   "date": "2025-09-11",
+   "cover": "images/flip/podcasts/covers/that-hideous-strength.webp",
+   "w": 240,
+   "h": 416,
+   "bookshop": "https://bookshop.org/search?keywords=That%20Hideous%20Strength%20C.%20S.%20Lewis",
+   "source": "Open Library cover 9184879"
+  },
+  {
+   "id": "19203997",
+   "title": "Democracy in America",
+   "author": "Alexis de Tocqueville",
+   "season": 1,
+   "date": "2025-09-04",
+   "cover": "images/flip/podcasts/covers/democracy-in-america.webp",
+   "w": 240,
+   "h": 429,
+   "bookshop": "https://bookshop.org/search?keywords=Democracy%20in%20America%20Alexis%20de%20Tocqueville",
+   "source": "Open Library cover 15186498"
+  },
+  {
+   "id": "19203999",
+   "title": "The Return of the King",
+   "author": "J. R. R. Tolkien",
+   "season": 1,
+   "date": "2025-08-21",
+   "cover": "images/flip/podcasts/covers/the-return-of-the-king.webp",
+   "w": 240,
+   "h": 321,
+   "bookshop": "https://bookshop.org/search?keywords=The%20Return%20of%20the%20King%20J.%20R.%20R.%20Tolkien",
+   "source": "Open Library cover 8461536"
+  },
+  {
+   "id": "19204000",
+   "title": "Alice’s Adventures in Wonderland",
+   "author": "Lewis Carroll",
+   "season": 1,
+   "date": "2025-08-12",
+   "cover": "images/flip/podcasts/covers/alices-adventures-in-wonderland.webp",
+   "w": 240,
+   "h": 372,
+   "bookshop": "https://bookshop.org/search?keywords=Alice%E2%80%99s%20Adventures%20in%20Wonderland%20Lewis%20Carroll",
+   "source": "Wikimedia Commons, File:Alice's Adventures in Wonderland cover (1865).jpg"
+  },
+  {
+   "id": "19204001",
+   "title": "Little House on the Prairie",
+   "author": "Laura Ingalls Wilder",
+   "season": 1,
+   "date": "2025-08-12",
+   "cover": "images/flip/podcasts/covers/little-house-on-the-prairie.webp",
+   "w": 240,
+   "h": 356,
+   "bookshop": "https://bookshop.org/search?keywords=Little%20House%20on%20the%20Prairie%20Laura%20Ingalls%20Wilder",
+   "source": "Open Library cover 11277564"
+  },
+  {
+   "id": "19204002",
+   "title": "Bread and Wine",
+   "author": "Ignazio Silone",
+   "season": 1,
+   "date": "2025-08-12",
+   "cover": "images/flip/podcasts/covers/bread-and-wine.webp",
+   "w": 240,
+   "h": 402,
+   "bookshop": "https://bookshop.org/search?keywords=Bread%20and%20Wine%20Ignazio%20Silone",
+   "source": "Open Library cover 295490"
+  },
+  {
+   "id": "19204003",
+   "title": "Winnie-the-Pooh",
+   "author": "A. A. Milne",
+   "season": 1,
+   "date": "2025-08-12",
+   "cover": "images/flip/podcasts/covers/winnie-the-pooh.webp",
+   "w": 240,
+   "h": 347,
+   "bookshop": "https://bookshop.org/search?keywords=Winnie-the-Pooh%20A.%20A.%20Milne",
+   "source": "Wikimedia Commons, File:Winnie-the-Pooh US cover.jpg"
+  },
+  {
+   "id": "19204004",
+   "title": "The Everlasting Man",
+   "author": "G. K. Chesterton",
+   "season": 1,
+   "date": "2025-08-12",
+   "cover": "images/flip/podcasts/covers/the-everlasting-man.webp",
+   "w": 240,
+   "h": 428,
+   "bookshop": "https://bookshop.org/search?keywords=The%20Everlasting%20Man%20G.%20K.%20Chesterton",
+   "source": "Open Library cover 1258023"
+  }
+ ],
+ "skipped": [
+  {
+   "id": "20159164",
+   "title": "Alexis de Tocqueville - Democracy in America with John Wilsey (Replay)",
+   "reason": "Replay of the Democracy in America episode"
+  },
+  {
+   "id": "20147778",
+   "title": "Staying Sober: The Healing Power of Classic Books, with Ken Craycraft",
+   "reason": "Four novels on alcoholism"
+  },
+  {
+   "id": "20112293",
+   "title": "Advent in the Early Church, with Adam & Lynneth Renberg",
+   "reason": "Advent in the early church, not one book"
+  },
+  {
+   "id": "20038398",
+   "title": "Edgar Allan Poe: America's Spookiest Classic with Fr. Ryan Duns and Steven Knepper",
+   "reason": "Three works by Poe"
+  },
+  {
+   "id": "19887927",
+   "title": "Aristotle, with Philip Freeman",
+   "reason": "A life of Aristotle, not one of his books"
+  },
+  {
+   "id": "19852877",
+   "title": "Howard Thurman For Our Time with Myles Werntz",
+   "reason": "Howard Thurman, not one book"
+  },
+  {
+   "id": "19603658",
+   "title": "Nolan's Odyssey and Epics with Jonathan Geltner, Eric Hutchinson, and Rob Wyllie",
+   "reason": "The Odyssey film and epic poetry, not one book"
+  },
+  {
+   "id": "19563706",
+   "title": "Augustine - Enchiridion and Morals of the Catholic Church with Joseph Lanier and Travis Montgomery",
+   "reason": "Two works by Augustine"
+  },
+  {
+   "id": "19499940",
+   "title": "Jack London: An American Classic with Elizabeth Stice",
+   "reason": "Jack London, several books"
+  },
+  {
+   "id": "19465890",
+   "title": "The Declaration of Independence and the Classics with Brad Birzer",
+   "reason": "Second episode on the Declaration of Independence"
+  },
+  {
+   "id": "19305141",
+   "title": "James Fenimore Cooper with Dr. Wayne Franklin",
+   "reason": "James Fenimore Cooper, not one book"
+  },
+  {
+   "id": "19203976",
+   "title": "Great American Sermons with John Wilsey and Daniel K. Williams [FULL EPISODE]",
+   "reason": "Four American sermons"
+  },
+  {
+   "id": "19203978",
+   "title": "Moby Dick by Herman Melville with Christina Bieber Lake",
+   "reason": "Earlier episode on Moby-Dick"
+  },
+  {
+   "id": "19203987",
+   "title": "America 250: Books American Christians Should Read | Season 2 Preview",
+   "reason": "Season 2 preview"
+  },
+  {
+   "id": "19203988",
+   "title": "Reading Ancient Pagans As Modern Christians",
+   "reason": "Reading ancient pagans, not one book"
+  },
+  {
+   "id": "19203989",
+   "title": "The Scandal of the Christian Imagination",
+   "reason": "Season 1 finale reflection"
+  },
+  {
+   "id": "19203990",
+   "title": "T.S. Eliot - The Hollow Men with Eric Hutchinson",
+   "reason": "The Hollow Men, a poem with no cover of its own"
+  },
+  {
+   "id": "19203998",
+   "title": "The Nicene Creed with Shawn Wilhite and Coleman Ford",
+   "reason": "The Nicene Creed, a creed with no cover"
+  },
+  {
+   "id": "19204005",
+   "title": "Introducing: Christians Reading Classics",
+   "reason": "Show trailer"
+  }
+ ]
+}
