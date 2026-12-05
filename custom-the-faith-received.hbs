@@ -32,7 +32,8 @@
      does not show is marked app-desk-only below, so the desktop page is
      unchanged. assets/js/app-library.js wires the search and the
      Continue reading card. --}}
-<header class="app-hero app-only tfr-app-hero" style="--app-photo:url({{asset "images/tfr/vermeer-martha-mary.jpg"}});--app-photo-pos:center -30px">
+{{#> flip/old}}
+<header class="app-hero app-only tfr-app-hero flip-old" data-flip-prune style="--app-photo:url({{asset "images/tfr/vermeer-martha-mary.jpg"}});--app-photo-pos:center -30px">
   <div class="app-hero-in">
     <p class="app-k">The Faith Received &middot; Beta</p>
     <p class="app-t" role="heading" aria-level="1">The Christian tradition is the Christian&rsquo;s inheritance.</p>
@@ -59,7 +60,7 @@
     </a>
   </div>
 </header>
-<section class="app-only tfr-app-body" aria-labelledby="tfrAppStart">
+<section class="app-only tfr-app-body flip-old" data-flip-prune aria-labelledby="tfrAppStart">
   <p class="tfr-app-lede">Read Christian theology from the early church to the early modern period. Search the works, compare translations with the original texts, and follow their sources, publicly available, practically usable, and beautifully readable.</p>
   <h2 class="tfr-app-label" id="tfrAppStart">Where to start</h2>
   <ul class="tfr-app-entries">
@@ -91,7 +92,9 @@
     </li>
   </ul>
 </section>
-{{#> flip/new}}{{> "flip/tfr-browse/home-top"}}{{/flip/new}}
+{{/flip/old}}
+{{#> flip/new}}{{> "flip/tfr-browse/home-top"}}
+<script src="{{asset "js/flip/prune.js"}}"></script>{{/flip/new}}
 {{#> flip/old}}
 <div class="flip-old">
 <!-- ── Hero ─────────────────────────────────────────────────────── -->
