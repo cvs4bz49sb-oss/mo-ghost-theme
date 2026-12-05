@@ -1,0 +1,132 @@
+{{!-- /membership/ in the 2027 design (custom-membership.hbs, inside flip/new).
+     Mockup: website/previews/mo-pages-2026-12/membership/index.html.
+
+     Who sees what, as today: paid, comped and gift members get the thanks,
+     Give a membership, Manage and the Lifetime upgrade (which
+     assets/js/page/lifetime-upgrade.js keeps hidden for lifetime members).
+     Free subscribers and visitors get the plans.
+
+     Checkout, as today:
+       Member  #member-cta, Ghost Portal signup (data-portal="signup"). Monthly
+               opens Portal's signup for the Membership tier's monthly price,
+               the route the live phone page uses (assets/js/flip/membership.js).
+       Lifetime [data-lifetime-checkout] + [data-lifetime-error],
+               assets/js/lifetime-checkout.js.
+     The Annual/Monthly toggle is membership-toggle.js through its own data
+     attributes (.toggle-option[data-interval], [data-price-*]), as on the
+     homepage Join. custom-membership.hbs orders the copies so it binds this one. --}}
+<section class="fmb-top" aria-labelledby="fmb-h1">
+  <figure class="fmb-top-ph fmb-ph fmb-ph--fill fmb-pos-top"><img src="{{asset "images/flip/membership/reader.webp"}}" width="1600" height="887" alt="A reader in an orange shirt with a coffee and an open issue of the Mere Orthodoxy journal" fetchpriority="high" /></figure>
+  <div class="container fmb-top-in"><div class="fmb-top-tx">
+{{#match @member.status "paid"}}{{> "flip/membership/membership-hero-member"}}{{else match @member.status "comped"}}{{> "flip/membership/membership-hero-member"}}{{else match @member.status "gift"}}{{> "flip/membership/membership-hero-member"}}{{else}}
+    {{#if @member}}
+    <h1 class="fmb-h1" id="fmb-h1">Want more <span class="fmb-hl">Mere&nbsp;Orthodoxy?</span></h1>
+    <p class="fmb-lede">You&rsquo;re a free subscriber. Members support the work and get the quarterly print journal at their door. They also get the full archive and the members&rsquo; forum.</p>
+    {{else}}
+    <h1 class="fmb-h1" id="fmb-h1">Join <span class="fmb-hl">Mere&nbsp;Orthodoxy.</span></h1>
+    <p class="fmb-lede">Mere&nbsp;Orthodoxy is a reader-supported publication. We are able to produce top-notch essays and podcasts on faith, church, and culture because of readers just like you. If you believe in quality Christian media for the sake of renewal, join us.</p>
+    {{/if}}
+    <div class="fmb-acts"><a class="fmb-btn solid" href="#plans">See the plans</a><span class="fmb-small">Member $100 a year or $10 a month. Lifetime $995.</span></div>
+{{/match}}
+  </div></div>
+</section>
+
+{{#match @member.status "paid"}}{{> "flip/membership/membership-upgrade"}}{{else match @member.status "comped"}}{{> "flip/membership/membership-upgrade"}}{{else match @member.status "gift"}}{{> "flip/membership/membership-upgrade"}}{{else}}
+<section class="fmb-sec fmb-join" id="plans" aria-labelledby="fmb-h-plans">
+  <div class="container fmb-join-in">
+    <div>
+      <h2 class="fmb-vh" id="fmb-h-plans">Membership plans</h2>
+      <div class="fmb-tog" role="tablist" aria-label="Billing interval"><button type="button" class="toggle-option is-active" data-interval="annual" role="tab" aria-selected="true" data-hm-goal="plan-annual">Annual<small>Save 17%</small></button><button type="button" class="toggle-option" data-interval="monthly" role="tab" aria-selected="false" data-hm-goal="plan-monthly">Monthly</button></div>
+      <div class="fmb-plans">
+        <div class="fmb-plan" data-hm-goal="join-card">
+          <h3>Member</h3>
+          <p class="fmb-price"><b data-price-annual-amount="$100" data-price-monthly-amount="$10">$100</b><small data-price-annual-interval="/yr" data-price-monthly-interval="/mo">/yr</small></p>
+          <p class="fmb-sub" data-price-subtext data-price-annual-subtext="Just 27&cent;/day" data-price-monthly-subtext="Billed monthly">Just 27&cent;/day</p>
+          <p class="fmb-for">For readers who want serious Christian thought and the quarterly print journal.</p>
+          <a class="fmb-btn solid" id="member-cta" href="#/portal/signup" data-portal="signup" data-fmb-portal data-hm-goal="join-checkout">Become a Member</a>
+          <p class="fmb-sub">Cancel anytime</p>
+        </div>
+        <div class="fmb-plan" data-hm-goal="lifetime-card">
+          <h3>Lifetime</h3>
+          <p class="fmb-price"><b>$995</b></p>
+          <p class="fmb-sub">One-time. No renewal.</p>
+          <p class="fmb-for">For readers who want to help sustain Mere&nbsp;Orthodoxy permanently.</p>
+          <p class="fmb-for fmb-mt14 fmb-strong">Everything in Member, plus:</p>
+          <ul class="fmb-plus"><li>A copy of Trevin Wax&rsquo;s The Lord Is My Light: A Liturgy for Daily Prayer</li><li>Two annual memberships to give away</li></ul>
+          <button type="button" class="fmb-btn" data-hm-goal="join-lifetime" data-lifetime-checkout data-member-email="{{#if @member}}{{@member.email}}{{/if}}" data-member-name="{{#if @member}}{{@member.name}}{{/if}}"><span class="btn-label">Become a Lifetime Member</span><span class="btn-spinner" aria-hidden="true"></span></button>
+          <p class="fmb-err" data-lifetime-error role="alert"></p>
+        </div>
+      </div>
+      <h3 class="fmb-lab fmb-incl-h">What membership includes</h3>
+      <div class="fmb-incl">
+        <div><h4>In print</h4><ul><li>The quarterly print journal, mailed to your door</li><li>Digital archive of every past journal issue</li></ul></div>
+        <div><h4>To read and hear</h4><ul><li>The full archive, including 20+ years of essays</li><li>Audio versions of every essay</li><li>Ebook and online event library</li><li>Monthly Mailbag from Jake Meador</li><li>Ad-free experience</li></ul></div>
+        <div><h4>Kept for you</h4><ul><li>Save essays to Bookmarks</li><li>Save quotes to Commonplace Book</li><li>Member Dashboard</li><li>Church calendar site themes</li></ul></div>
+        <div><h4>Among readers</h4><ul><li>Private Discord community of serious readers</li></ul></div>
+      </div>
+      <p class="fmb-sign">{{#if @member}}<button type="button" data-portal="signout" data-hm-goal="app-join-signout">Sign out</button>{{else}}<a href="#/portal/signin" data-portal="signin" data-hm-goal="app-join-signin">Already a member? Sign in</a>{{/if}}</p>
+    </div>
+    <aside class="fmb-aside" aria-label="From our readers">
+      <figure class="fmb-ph"><img src="{{asset "images/flip/membership/stool.webp"}}" width="1000" height="1251" alt="An issue of the Mere Orthodoxy journal on a wooden stool in window light" loading="lazy" /></figure>
+      <blockquote class="fmb-rq"><p>&ldquo;I love Mere&nbsp;Orthodoxy! One of the best protestant publications out there!&rdquo;</p><footer>From our readers</footer></blockquote>
+    </aside>
+  </div>
+</section>
+{{/match}}
+
+<section class="fmb-sec fmb-ink" aria-labelledby="fmb-h-sup">
+  <div class="container fmb-sup-in">
+    <div class="fmb-sup-l">
+      <h2 class="fmb-h2" id="fmb-h-sup">What You&rsquo;re Supporting</h2>
+      <figure class="fmb-ph"><img src="{{asset "images/flip/membership/white.webp"}}" width="1400" height="934" alt="A stack of white Mere Orthodoxy journals on a wooden stool" loading="lazy" /></figure>
+    </div>
+    <div>
+      <ol class="fmb-sup">
+        <li><span class="n" aria-hidden="true">I</span><h3>Long-Form Essays</h3><p>Writing on theology, culture, and spiritual formation built for rereading, not the news cycle.</p></li>
+        <li><span class="n" aria-hidden="true">II</span><h3>The Print Journal</h3><p>A quarterly of serious Protestant thought, printed and mailed four times a year.</p></li>
+        <li><span class="n" aria-hidden="true">III</span><h3>Mere Fidelity</h3><p>The flagship podcast. Long, patient conversations about theology, church, and the life of faith.</p></li>
+        <li><span class="n" aria-hidden="true">IV</span><h3>Christians Reading Classics</h3><p>A slow walk through the great books of the Christian and classical tradition, one volume at a time.</p></li>
+        <li><span class="n" aria-hidden="true">V</span><h3>The Daily Liturgy</h3><p>Scripture and prayer for every morning. Read it in your inbox or hear it as a podcast.</p></li>
+        <li><span class="n" aria-hidden="true">VI</span><h3>The Faith Received</h3><p>An online library of 19,955 primary source works from across church history, made readable and usable.</p></li>
+        <li><span class="n" aria-hidden="true">VII</span><h3>A Community of Readers</h3><p>A private forum where members read, argue, and think together, away from the noise of public platforms.</p></li>
+        <li><span class="n" aria-hidden="true">VIII</span><h3>Ebooks and Online Forums</h3><p>Short books, lectures, and live gatherings on the questions that don&rsquo;t go away.</p></li>
+      </ol>
+      <div class="fmb-cap"><h3>And the work itself.</h3><p>Your membership funds the next writer commissioned, the next journal published, and the next essay and episode we can bring to readers and listeners like you.</p>
+{{#match @member.status "paid"}}{{else match @member.status "comped"}}{{else match @member.status "gift"}}{{else}}
+        <div class="fmb-acts"><a class="fmb-btn solid" href="#plans" data-hm-goal="member-cta">Become a Member</a></div>
+{{/match}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fmb-sec fmb-readers" aria-labelledby="fmb-h-readers">
+  <div class="container">
+    <h2 class="fmb-h2" id="fmb-h-readers">From our readers.</h2>
+    <blockquote><p class="fmb-feat">&ldquo;I&rsquo;m very grateful for the work of Mere&nbsp;Orthodoxy. It has been a genuine companion on my spiritual journey.&rdquo;</p></blockquote>
+    <div class="fmb-quotes">
+      <blockquote><p>&ldquo;Thank you for offering thoughtful, reasonable and decent commentary. It is a boon to my sanity at this stage of my life in this cultural moment.&rdquo;</p></blockquote>
+      <blockquote><p>&ldquo;I used to be a campus minister with a parachurch organization. In finding Mere&nbsp;Orthodoxy, it has felt like a little more balance in perspectives like I had when I worked for the ministry. Appreciate your work as it grows my faith.&rdquo;</p></blockquote>
+      <blockquote><p>&ldquo;Mere&nbsp;Orthodoxy is (for me) a counterpoint to social media, a place of depth and critical thought.&rdquo;</p></blockquote>
+    </div>
+  </div>
+</section>
+
+{{#> "flip/membership/others" heading="Share Mere Orthodoxy with others."}}{{> "flip/membership/row-gift"}}{{> "flip/membership/row-team"}}{{> "flip/membership/row-org"}}{{> "flip/membership/row-student"}}{{/flip/membership/others}}
+
+<section class="fmb-sec" aria-labelledby="fmb-h-faq">
+  <div class="container fmb-faq-in">
+    <h2 class="fmb-h2" id="fmb-h-faq">Questions</h2>
+    <div class="fmb-faq">
+      <details><summary>Do you mail the print journal outside the United States?</summary><div><p>Yes. The quarterly print journal goes anywhere we can post it, including the United Kingdom, Ireland, Canada, Australia, and the rest of the world. Membership is $100 a year wherever you live, with no separate postage charge.</p><p>International copies travel by international post, so allow an extra two to three weeks after an issue ships. Everything digital reaches you the same day it reaches everyone else.</p></div></details>
+      <details><summary>Where do I give you my mailing address?</summary><div><p>Right after you join. Checkout asks for your email and payment, then we take you to a short address form. You can pick any country there.</p><p>If you skip it, or if you move, you can add or change your address any time from your <a href="/dashboard/">Member Dashboard</a>. We pull addresses fresh before every print run, so an address added before an issue goes to press will catch that issue.</p></div></details>
+      <details><summary>What if I only want the digital membership?</summary><div><p>Leave the address form blank. Nothing will be mailed to you, and everything else about your membership works exactly the same: the full archive, audio versions, the digital edition of every journal issue, the members&rsquo; forum, and the ebook library.</p><p>Students can also join at a reduced rate, digital or print, on the <a href="/student/">student membership</a> page.</p></div></details>
+      <details><summary>Is this the same thing as supporting you on Patreon?</summary><div><p>No. They are two separate accounts. Membership here is what carries the print journal, the full archive, audio, the members&rsquo; forum, and the ebook library. A Patreon pledge supports the work but does not unlock any of that, and paying in both places means paying twice.</p><p>If you are supporting us on Patreon and would rather be a member here, write to <a href="mailto:press@mereorthodoxy.com">press@mereorthodoxy.com</a> and we will sort it out with you.</p></div></details>
+      <details><summary>What happens to the journal if I cancel?</summary><div><p>Cancelling stops the next renewal. It does not cut off the membership you have already paid for, so you keep full access, and you keep receiving the journal, until the end of the period you paid for. An issue that lands after you cancel is one you already paid for.</p></div></details>
+    </div>
+  </div>
+</section>
+
+{{#match @member.status "paid"}}{{else match @member.status "comped"}}{{else match @member.status "gift"}}{{else}}
+<div class="fmb-jbar" data-fmb-jbar aria-hidden="true"><p><b>Member</b><span data-fmb-annual="$100/yr &middot; Just 27&cent;/day" data-fmb-monthly="$10/mo &middot; Billed monthly">$100/yr &middot; Just 27&cent;/day</span></p><a class="fmb-btn solid" href="#/portal/signup" data-portal="signup" data-fmb-portal data-hm-goal="app-join-bar-cta" tabindex="-1">Become a member</a></div>
+{{/match}}

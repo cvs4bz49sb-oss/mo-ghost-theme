@@ -1,0 +1,119 @@
+{{!-- /give/ in the 2027 design (custom-gift.hbs, inside flip/new).
+     Mockup: website/previews/mo-pages-2026-12/membership/gift.html.
+     Every checkout hook is the live form's, unchanged, so the same scripts run
+     it (custom-gift.hbs loads them after both copies and flip/prune.js):
+       assets/js/page/gift-checkout-v2.js  form[data-gift-checkout] with
+         data-gift-tier and data-sale-ends, the field names, [data-gift-email-fields],
+         [data-gift-buyer-email], [data-gift-date], [data-gift-error], [data-full]
+         and [data-sale-only]. It posts Portal's gift request to Ghost.
+       assets/js/page/give-hero.js  [data-give-headline], the ad headline swap
+         (loaded again after prune.js so it finds this h1).
+     The form keeps no required attributes, as live: the script checks it. --}}
+<section class="fmb-top" aria-labelledby="give-title">
+  <figure class="fmb-top-ph fmb-ph fmb-ph--fill"><img src="{{asset "images/flip/membership/pine.webp"}}" width="1600" height="1067" alt="Issue 011 of the Mere Orthodoxy journal, with two earlier issues, on a green gingham cloth among pine branches and red berries" fetchpriority="high" /></figure>
+  <div class="container fmb-top-in"><div class="fmb-top-tx">
+    <h1 class="fmb-h1" id="give-title" data-give-headline>Give a year of <span class="fmb-hl">Mere&nbsp;Orthodoxy.</span></h1>
+    <p class="fmb-lede">Every gift includes the quarterly print journal. Their first issue is the Winter issue, out in January.</p>
+    <p class="fmb-price"><span class="fmb-price-k">One year</span><b data-full="$100">$80</b><s data-sale-only><span class="visually-hidden">was </span>$100</s></p>
+    <p class="fmb-small" data-sale-only>20% off through February 28</p>
+    <div class="fmb-acts"><a class="fmb-btn solid" href="#gift-form" data-hm-goal="gift-checkout">Give a Membership</a></div>
+    <p class="fmb-small fmb-mt14">Never renews. They are never asked for a card.</p>
+  </div></div>
+</section>
+
+<section class="fmb-sec" aria-labelledby="fmb-h-holds">
+  <div class="container">
+    <h2 class="fmb-h2" id="fmb-h-holds">What the gift holds</h2>
+    <div class="fmb-feats">
+      <div class="fmb-feat-row"><figure class="fmb-ph"><img src="{{asset "images/flip/membership/sunlit.webp"}}" width="1400" height="933" alt="Issue 011 on a wooden stool in window light" loading="lazy" /></figure>
+        <div><h3 class="fmb-h3">The print journal</h3><p class="fmb-p">Four issues a year, mailed to their door. The Fall issue carried Paul Pastor on delight, Jaime Smith on infertility, Matthew Loftus on therapy culture, fiction from Katy Carl, and poetry from Mischa Willett.</p></div></div>
+      <div class="fmb-feat-row flip"><figure class="fmb-ph"><img src="{{asset "images/flip/membership/window.webp"}}" width="1600" height="887" alt="A reader in an orange shirt at a cafe table with an open issue of the journal" loading="lazy" /></figure>
+        <div><h3 class="fmb-h3">Every essay, read or heard</h3><p class="fmb-p">The full archive of more than twenty years of essays. Every essay has an audio version for the drive or the dishes.</p></div></div>
+      <div><h3 class="fmb-h3">Every past issue</h3><p class="fmb-p fmb-mt12">All eleven issues of the journal are online for Members to read.</p>
+        <ul class="fmb-covers" aria-label="Covers of the eleven issues of the journal">
+          <li><img src="{{asset "images/give/covers/issue-01.jpg"}}" alt="Issue 001" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-02.jpg"}}" alt="Issue 002" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-03.jpg"}}" alt="Issue 003" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-04.jpg"}}" alt="Issue 004" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-05.jpg"}}" alt="Issue 005" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-06.jpg"}}" alt="Issue 006" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-07.jpg"}}" alt="Issue 007" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-08.jpg"}}" alt="Issue 008" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-09.jpg"}}" alt="Issue 009" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-10.jpg"}}" alt="Issue 010" width="260" height="336" loading="lazy" /></li>
+          <li><img src="{{asset "images/give/covers/issue-11.jpg"}}" alt="Issue 011" width="260" height="336" loading="lazy" /></li>
+        </ul></div>
+      <div class="fmb-two"><h3 class="fmb-h3">And the rest of the membership</h3>
+        <ul class="fmb-list"><li>Jake Meador&rsquo;s monthly Mailbag</li><li>The ebook and online event library</li><li>A private Discord of serious readers</li><li>No ads, and a Member Dashboard</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="fmb-sec fmb-readers" aria-labelledby="fmb-h-how">
+  <div class="container fmb-feat-row">
+    <figure class="fmb-ph"><img src="{{asset "images/flip/membership/arm.webp"}}" width="1400" height="776" alt="A reader in an orange shirt carrying an issue of the journal under one arm" loading="lazy" /></figure>
+    <div><h2 class="fmb-h2" id="fmb-h-how">How it arrives</h2>
+      <ol class="fmb-steps">
+        <li><div><b>Pick a length and write a note.</b>Three months, six, or a year.</div></li>
+        <li><div><b>Choose the day.</b>We email it to them on that day. Christmas morning works. Or take a link and hand it over yourself.</div></li>
+        <li><div><b>They claim it.</b>They add their name and a mailing address. Their membership starts that day, so a year given at Christmas runs to the next Christmas. A gift nobody claims expires after a year. You can then ask us for a refund.</div></li>
+      </ol></div>
+  </div>
+</section>
+
+<section class="fmb-sec fmb-buy" aria-labelledby="gift-form-title" id="gift-form">
+  <div class="container fmb-buy-in">
+    <div class="fmb-buy-l"><h2 class="fmb-h2" id="gift-form-title">Choose a gift</h2>
+      <figure class="fmb-ph"><img src="{{asset "images/flip/membership/winter.webp"}}" width="1400" height="934" alt="Three issues of the journal on a wooden tray among flocked Christmas trees" loading="lazy" /></figure></div>
+    <form class="fmb-form" method="post" data-gift-checkout data-gift-tier="6af751e9a28c1600017e7d61" data-sale-ends="2027-03-01T06:00:00Z" novalidate>
+      <fieldset><legend>How long</legend>
+        <div class="fmb-opts">
+          <label class="fmb-opt-row"><input type="radio" name="duration" value="3" /><b>Three months</b><span class="pr"><span data-full="$30">$24</span><s data-sale-only><span class="visually-hidden">was </span>$30</s></span></label>
+          <label class="fmb-opt-row"><input type="radio" name="duration" value="6" /><b>Six months</b><span class="pr"><span data-full="$60">$48</span><s data-sale-only><span class="visually-hidden">was </span>$60</s></span></label>
+          <label class="fmb-opt-row"><input type="radio" name="duration" value="12" checked /><b>One year</b><span class="pr"><span data-full="$100">$80</span><s data-sale-only><span class="visually-hidden">was </span>$100</s></span></label>
+        </div></fieldset>
+      <fieldset><legend>Delivery</legend>
+        <label class="fmb-radio"><input type="radio" name="deliveryMethod" value="email" checked /> We email it to them on the day you choose</label>
+        <label class="fmb-radio"><input type="radio" name="deliveryMethod" value="link" /> You get a link to hand over yourself</label>
+      </fieldset>
+      <div data-gift-email-fields>
+        <div class="fmb-grid">
+          <label class="fmb-field"><span>Their name <span class="fmb-opt">(optional)</span></span><input type="text" name="recipientName" maxlength="191" autocomplete="off" /></label>
+          <label class="fmb-field"><span>Their email</span><input type="email" name="recipientEmail" maxlength="191" autocomplete="off" /></label>
+          <label class="fmb-field wide"><span>Send it on</span><input type="date" name="deliveryDate" data-gift-date /></label>
+          <label class="fmb-field wide"><span>Your note <span class="fmb-opt">(up to 250 characters)</span></span><textarea name="personalMessage" maxlength="250" rows="3"></textarea></label>
+        </div>
+      </div>
+      <div class="fmb-grid">
+        <label class="fmb-field"><span>Your name</span><input type="text" name="buyerName" maxlength="191" autocomplete="name" /></label>
+        <label class="fmb-field" data-gift-buyer-email><span>Your email</span><input type="email" name="customerEmail" maxlength="191" autocomplete="email" /></label>
+      </div>
+      <div>
+        <noscript><p class="fmb-small">Checkout needs JavaScript. Email ian@mereorthodoxy.com and we will set up your gift by hand.</p></noscript>
+        <p class="fmb-err" role="alert" data-gift-error></p>
+        <button type="submit" class="fmb-btn solid" data-hm-goal="gift-checkout-submit">Continue to payment</button>
+        <p class="fmb-note">You pay through Stripe.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="fmb-sec" aria-labelledby="fmb-h-good">
+  <div class="container fmb-feat-row flip">
+    <figure class="fmb-ph"><img src="{{asset "images/flip/membership/coffee.webp"}}" width="1400" height="776" alt="An open issue of the journal beside a coffee on a wooden table" loading="lazy" /></figure>
+    <div><h2 class="fmb-h2" id="fmb-h-good">Or give it for good</h2>
+      <p class="fmb-price"><b>$995</b><small>one time</small></p>
+      <p class="fmb-p fmb-mt16">For a reader you want to keep in Mere&nbsp;Orthodoxy for good, and who should have Trevin Wax&rsquo;s book on the shelf.</p>
+      <ul class="fmb-list"><li>Everything in Membership, for life</li><li>A copy of Trevin Wax&rsquo;s The Lord Is My Light: A Liturgy for Daily Prayer</li><li>Two annual memberships to give away</li></ul>
+      <div class="fmb-acts"><a class="fmb-btn" href="/give/lifetime/" data-hm-goal="gift-lifetime">Gift a Lifetime Membership</a></div></div>
+  </div>
+</section>
+
+<section class="fmb-sec fmb-readers fmb-sec--notes" aria-label="Questions about gifts">
+  <div class="container fmb-two">
+    <div><h2 class="fmb-h3">About the print journal</h2><p class="fmb-p fmb-mt12">Every gift includes the print journal. We ask your recipient for a mailing address when they claim the gift, so you do not need to know it.</p></div>
+    <div><h2 class="fmb-h3">If something goes wrong</h2><p class="fmb-p fmb-mt12">Email <a href="mailto:ian@mereorthodoxy.com">ian@mereorthodoxy.com</a> and we will sort it out by hand. That covers a gift that will not start, a wrong address, a recipient who never got the email, and a date you want changed.</p></div>
+  </div>
+</section>
+
+{{#> "flip/membership/others" heading="Other ways to share it."}}{{> "flip/membership/row-team"}}{{> "flip/membership/row-org"}}{{> "flip/membership/row-student"}}{{/flip/membership/others}}
