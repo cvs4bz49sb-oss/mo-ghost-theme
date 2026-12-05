@@ -19,5 +19,9 @@
       location.reload();
     });
   }
-  toggle.hidden = false;
+  // Shown only after flip/boot.js has confirmed with Ghost that this is the
+  // staff member the page was rendered for.
+  const show = () => { toggle.hidden = false; };
+  if (document.documentElement.dataset.flipOk === '1') show();
+  else document.addEventListener('flip:verified', show, { once: true });
 })();

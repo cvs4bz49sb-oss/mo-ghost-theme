@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{@site.locale}}"{{#match @custom.flip_2027 "On"}} class="flip-2027"{{else match @custom.flip_2027 "Staff preview"}}{{#> flip/new}} class="flip-staff"{{/flip/new}}{{/match}}>
+<html lang="{{@site.locale}}"{{#match @custom.flip_2027 "On"}} class="flip-2027"{{else match @custom.flip_2027 "Staff preview"}}{{#> flip/new}} class="flip-staff" data-flip-for="{{@member.uuid}}"{{/flip/new}}{{/match}}>
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
