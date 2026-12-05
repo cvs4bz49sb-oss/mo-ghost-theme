@@ -89,7 +89,7 @@ html.flip-2027 main.faith-doc .faith-view-toggle {
   margin: 0 0 clamp(22px, 2.6vw, 32px); padding: 12px 0; border-bottom: 1px solid var(--t-rule);
   background: var(--t-page);
 }
-html.flip-2027 main.faith-doc .faith-reading-controls { position: sticky; top: var(--flip-head, 80px); z-index: 15 }
+html.flip-2027 main.faith-doc .faith-reading-controls { position: sticky; top: calc(var(--flip-head, 80px) + var(--t-rail-stick, 0px)); z-index: 15 }
 html.flip-2027 main.faith-doc .faith-reading-controls:not(:has(> :not([hidden]))) { display: none }
 html.flip-2027 :is(main.faith-doc, main.faith-memorize) :is(.faith-toggle-switch, .faith-view-toggle-tab, .faith-reading-control, .faith-toc-toggle) {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; min-width: 38px;
