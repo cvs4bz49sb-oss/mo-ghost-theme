@@ -5,6 +5,11 @@
 <title>All works &mdash; The Faith Received</title>
 <meta name="description" content="Every work in The Faith Received in one table of contents, filtered by century, tradition or collection." />
 <meta name="tfr-room-collection" content="all" />
+{{#> flip/new}}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&display=swap">
+<link rel="stylesheet" href="{{asset "css/flip/tfr-core.css"}}&amp;frv=149525c72e38da31">
+<link rel="stylesheet" href="{{asset "css/flip/tfr-allworks.css"}}&amp;frv=92ea826c6ecf7d54">
+{{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/century/ — every collection at once, cut by date.
 
@@ -14,7 +19,8 @@
 
 <main class="faith-received faith-room">
 
-  <section class="bhero bhero--tool">
+{{#> flip/old}}
+  <section class="bhero bhero--tool flip-old">
     <div class="bhero-inner container">
       <p class="bhero-kicker"><a href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> <a href="/the-faith-received/all-works/?collection=all">All works</a></p>
       <h1 class="bhero-title">Every work in the library</h1>
@@ -27,6 +33,31 @@
       </p>
     </div>
   </section>
+{{/flip/old}}
+{{!-- The 2027 plate (FLIP-PREP 3.8, mockup tfr-pages-2026-12/all-works/).
+     The search is the room's own: assets/js/flip/tfr-allworks.js mirrors
+     it into [data-room-filter] as you type and carries the current filters
+     on submit; without script it is a plain GET to ?q=, which faith-room.js
+     reads. The Dictionary keeps its place in the rail's Read menu. --}}
+{{#> flip/new}}
+  <header class="fx-plate flip-new fx-aw-plate" data-fx-ground="ultra" data-hm-section="plate">
+    <div class="fx-wrap">
+      <div class="fx-plate-body">
+        <p class="fx-crumb"><a href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> Read</p>
+        <h1>All works</h1>
+        <p class="fx-lede"><span data-fx-aw-total hidden>The library holds <span data-fx-aw-n></span> works of Christian theology. </span>Find one by author, century, collection or tradition.</p>
+        <form class="fx-search" role="search" action="/the-faith-received/all-works/" method="get" data-fx-aw-search>
+          <input type="hidden" name="collection" value="all">
+          <label class="fx-sr" for="fxAwQ">Search authors and titles</label>
+          <input id="fxAwQ" name="q" type="search" placeholder="An author or a title" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <button type="submit">Search</button>
+        </form>
+        <p class="fx-alt">Looking for words inside the works? <a href="/the-faith-received/search/?m=full">Search the text of every page</a></p>
+      </div>
+      <figure class="fx-art"><div class="fx-artimg"><i class="fx-blk" aria-hidden="true"></i><img src="{{asset "images/flip/tfr-core/durer-erasmus.webp"}}" width="843" height="1086" alt="Albrecht Dürer's engraving of Erasmus writing at a standing desk. Open books lie on the table before him." loading="eager" decoding="async"></div><figcaption>Albrecht Dürer, Erasmus of Rotterdam, 1526</figcaption></figure>
+    </div>
+  </header>
+{{/flip/new}}
 <script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
 
 
@@ -67,3 +98,4 @@
 <script src="{{asset "js/lib/faith-work-bookmarks.js"}}"></script>
 <script src="{{asset "js/port/research-notebook.js"}}&amp;frv=c5faba0179c5d5db"></script>
 <script src="{{asset "js/faith-work-bookmark-rows.js"}}&amp;frv=86f1a15a84204821"></script>
+{{#> flip/new}}<script defer src="{{asset "js/flip/tfr-allworks.js"}}&amp;frv=ebc5c23b233f4e94"></script>{{/flip/new}}
