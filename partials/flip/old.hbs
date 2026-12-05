@@ -1,0 +1,4 @@
+{{!-- Today's design: {{#> flip/old}}existing markup{{/flip/old}}. Renders
+     unless flip_2027 is On. Under Staff preview the five staff get both
+     designs and assets/css/flip/base.css hides one. --~}}
+{{#match @custom.flip_2027 "!=" "On"}}{{> @partial-block}}{{/match~}}
