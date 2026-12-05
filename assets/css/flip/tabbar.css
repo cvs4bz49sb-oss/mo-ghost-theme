@@ -1,0 +1,16 @@
+/* The phone tab bar, 2027 design (FLIP-PREP 3.24). Mockup: website/previews/brand-landing-2026-12/_shared/tabbar.mjs
+   (MOCA). Same five tabs, routes, icons, 53px height and behavior as partials/app-tabbar.hbs today (Dashboard for
+   members, Join for everyone else; app-shell.js still decides where it shows and marks the current tab). What
+   changes: Source Serif 4 labels, a lighter hairline on top, the terracotta of "Become a Member" for the current tab
+   and its rule, and the current label in ink. The Daily Liturgy keeps its copper (screen.css), so those pages are
+   left out of the active-color rules. Loaded inside flip/new by partials/app-tabbar.hbs, on every page. */
+html.flip-2027 .app-tabbar { border-top-color: rgba(45, 41, 39, .14); background: #f6f3f2 }
+html.flip-2027 .app-tab { color: #6b625c; font-family: "Source Serif 4", "Source Serif Pro", Georgia, serif }
+html.flip-2027 .app-tab:hover { color: #2d2927 }
+html.flip-2027 body:not(:has(.dlr-page, .dlr-gate, .daily-liturgy-page)) .app-tab[aria-current="page"] { color: #c1593c }
+html.flip-2027 body:not(:has(.dlr-page, .dlr-gate, .daily-liturgy-page)) .app-tab[aria-current="page"] span { color: #2d2927 }
+html.flip-2027 body:not(:has(.dlr-page, .dlr-gate, .daily-liturgy-page)) .app-tab[aria-current="page"]::before { background: #c1593c }
+html.flip-2027 .app-tab:focus-visible { outline-color: #c1593c }
+@media (max-width: 599px) {
+  html.flip-2027 .app-tabbar { grid-template-columns: repeat(5, minmax(0, 120px)); justify-content: center }
+}

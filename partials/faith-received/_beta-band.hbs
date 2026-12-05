@@ -18,7 +18,8 @@
      PLACEMENT. Last band before the footer, inside <main>. On the
      landing page it sits between the member CTA and the transparency
      block, which is where it has always been. --}}
-<section class="lp-band lp-band--cream lp-beta">
+{{#> flip/old}}
+<section class="lp-band lp-band--cream lp-beta flip-old">
   <div class="container container-narrow">
     <p class="lp-num">Beta</p>
     <p>We are actively working on The Faith Received. We expect there are bugs. If you find one, please tell us so we can make it better.</p>
@@ -31,6 +32,9 @@
     </p>
   </div>
 </section>
+{{/flip/old}}
+{{!-- 2027 design: the madder support band (member test from _library-cta) and the one-line beta strip. --}}
+{{#> flip/new}}{{> "flip/tfr-support"}}{{/flip/new}}
 
 {{!-- Library cards use the same reader address contract as ported research. --}}
 <script defer src="{{asset "js/page/faith-port-links.js"}}&amp;frv=9c50bdcb009beceb"></script>
