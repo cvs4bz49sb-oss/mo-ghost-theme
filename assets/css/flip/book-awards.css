@@ -86,9 +86,6 @@ html.flip-2027 .ba-plate--culture { background: var(--tan) }
 html.flip-2027 .ba-plate--family { background: var(--sage) }
 html.flip-2027 .ba-plate--formation { background: var(--ink2); color: var(--paper) }
 html.flip-2027 .ba-plate--technology { background: var(--stone) }
-html.flip-2027 .ba-def { display: flex; gap: 14px; align-items: baseline; margin: 0; font-size: 17px; line-height: normal }
-html.flip-2027 .ba-no { font: 400 22px/1 var(--fell); color: var(--giltd) }
-html.flip-2027 :is(.ba-plate--church, .ba-plate--formation) .ba-no { color: var(--gilt) }
 html.flip-2027 .ba-word { position: relative; z-index: 1; margin: .02em 0 0; font: 400 100px/.84 var(--fell); letter-spacing: -.012em }
 html.flip-2027 .ba-plate--church .ba-word { color: var(--gilt) }
 html.flip-2027 .ba-plate--formation .ba-word { color: #e9dfcc }
@@ -147,7 +144,6 @@ html.flip-2027 .ba-plate-img figcaption { margin-top: 30px; font-size: 13px; lin
 /* close */
 html.flip-2027 .ba-close { background: var(--ink); color: var(--paper); text-align: center; padding-block: clamp(56px, 7vw, 110px) clamp(64px, 8vw, 120px) }
 html.flip-2027 .ba .ba-lo { display: block; width: min(86%, 1100px); margin: 0 auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)) }
-html.flip-2027 .ba-close p { margin: clamp(10px, 2vw, 28px) auto 0; font: 400 clamp(26px, 3.2vw, 50px)/1.1 var(--fell); max-width: 22ch }
 html.flip-2027 .ba .ba-mo { display: block; height: 52px; width: auto; margin: clamp(32px, 4vw, 56px) auto 0 }
 
 /* motion: ba-js and ba-fitted are set by assets/js/flip/book-awards.js, so
