@@ -46,7 +46,7 @@ html.flip-2027 .hy-show-hd { display:grid; grid-template-columns:clamp(124px, 11
 html.flip-2027 .hy-cover { display:block; align-self:start }
 html.flip-2027 .hy-mf .hy-cover img { box-shadow:8px 8px 0 var(--olive) }
 html.flip-2027 .hy-crc .hy-cover::after { content:""; display:block; height:9px; margin:0 -7px; background:var(--red); border-radius:2px }
-html.flip-2027 .hy-pn .hy-cover img { outline:1px solid var(--silver); outline-offset:5px }
+html.flip-2027 .hy-pn .hy-cover { padding:5px; border:1px solid var(--silver); border-radius:6px } html.flip-2027 .hy-pn .hy-cover img { border-radius:4px }
 html.flip-2027 .hy-mf .hy-lab { color:var(--olive) }
 html.flip-2027 .hy-crc .hy-lab { color:var(--gold) }
 html.flip-2027 .hy-pn .hy-lab { color:var(--silver) }
