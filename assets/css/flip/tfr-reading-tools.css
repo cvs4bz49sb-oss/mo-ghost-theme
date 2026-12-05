@@ -12,24 +12,15 @@
    7 Page Scans */
 
 /* ============ 1. The plate ============ */
-/* Ask's plate, with the art in the house frame (a hairline, a 6px gap, 6px corners) and no shadow. */
+/* Ask's plate without the art (Ian, Dec 5: no art on working tools): the ground, the crumb, the title and the lede in one
+   column. A tool's plate is shorter than a hub's, so the tool starts on the first screen. */
 html.flip-2027 .fx-plate[data-fx-ground="ink"] { background: var(--t-ink) }
-html.flip-2027 .fx-rt-plate .fx-art { width: min(100%, 230px) }
-html.flip-2027 .fx-rt-plate .fx-frame { position: relative; z-index: 1; display: block; padding: 6px; border: 1px solid rgba(237,229,210,.42); border-radius: 6px }
-html.flip-2027 .fx-rt-plate .fx-art img { border-radius: 6px; box-shadow: none }
-html.flip-2027 .fx-rt-plate .fx-art--slate .fx-blk { background: var(--t-slate) }
+html.flip-2027 .fx-plate.fx-rt-plate > .fx-wrap { grid-template-columns: minmax(0, 1fr) }
 html.flip-2027 .fx-rt-plate .fx-alt a { font-weight: 600 }
 html.flip-2027 .fx-rt-plate[hidden] { display: none }
-/* A tool's plate is shorter than a hub's: the tool starts on the first screen. */
 html.flip-2027 .fx-rt-plate { padding-top: clamp(28px, 3.6vw, 56px) }
 html.flip-2027 .fx-rt-plate .fx-plate-body { padding-bottom: clamp(28px, 3.6vw, 52px) }
 html.flip-2027 .fx-rt-plate .fx-plate-body > :last-child { margin-bottom: 0 }
-html.flip-2027 .fx-rt-plate .fx-art .fx-blk { height: 92% }
-html.flip-2027 .fx-rt-plate .fx-art figcaption { margin-bottom: clamp(20px, 2.6vw, 32px) }
-@media (max-width: 560px) {
-  html.flip-2027 .fx-rt-plate .fx-art { width: 46%; margin-top: -4px }
-  html.flip-2027 .fx-rt-plate .fx-plate-body { padding-bottom: 22px }
-}
 
 /* ============ 2. The shared tool ground ============ */
 /* The four tool mains draw from the same private tokens (--bg, --fg, --muted, --border, --card-bg, --highlight, --tint and
@@ -183,12 +174,6 @@ html.flip-2027 main.tfr-decks .switch { background: var(--bg) }
 @media (max-width: 640px) {
   html.flip-2027 main.tfr-decks .ln, html.flip-2027 main.tfr-decks .ln .ap > p { font-size: 18px }
   html.flip-2027 main.tfr-decks .tgk { display: none }
-}
-/* Phones: the art sits small at the right with its caption beside it, so the tool starts higher. */
-@media (max-width: 560px) {
-  html.flip-2027 .fx-rt-plate .fx-art { display: grid; grid-template-columns: minmax(0, 1fr) 42%; align-items: end; gap: 0 14px; width: 100%; margin-top: 0 }
-  html.flip-2027 .fx-rt-plate .fx-art .fx-artimg { grid-column: 2; grid-row: 1 }
-  html.flip-2027 .fx-rt-plate .fx-art figcaption { grid-column: 1; grid-row: 1; margin: 0 0 20px; padding-right: 10%; text-align: right; font-size: 12px }
 }
 
 /* ============ 4. Disputed questions (custom-faith-atlas.hbs, faith-atlas.js) ============ */
