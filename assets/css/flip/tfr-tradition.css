@@ -1,0 +1,47 @@
+/* TFR tradition, 2027 design (FLIP-PREP §1 row 13). Restyles the sections
+   faith-tradition.js draws into [data-trad-root]; the jump bar comes from
+   js/flip/tfr-tradition.js. Loads after tfr-browse.css, inside flip/new. */
+html.flip-2027 .tfr-trad .tfr-trad-sec { border: 0; border-top: 2px solid var(--ink); margin: 0 0 clamp(36px, 4vw, 56px); padding: 0; background: transparent }
+html.flip-2027 .tfr-trad .tfr-trad-sum { padding: 14px 0 10px; scroll-margin-top: 140px }
+html.flip-2027 .tfr-trad .tfr-trad-sum h2 { margin: 0; font: 400 clamp(32px, 3.4vw, 52px)/.98 var(--fell); letter-spacing: -.012em; color: var(--ink); scroll-margin-top: 140px }
+html.flip-2027 .tfr-trad .tfr-trad-note { font: 400 15px/1.45 var(--ss); color: var(--fg-3); margin: 0 0 12px }
+html.flip-2027 .tfr-trad .tfr-trad-prose p { font: 400 18px/1.62 var(--ss); color: var(--ink) }
+html.flip-2027 .tfr-trad .tfr-trad-related a,
+html.flip-2027 .tfr-trad .tfr-trad-joined a { background: transparent; border: 0; border-radius: 0; padding: 0; margin-right: 22px; font: 600 16.5px/1.6 var(--ss); color: var(--ink); text-decoration: underline; text-decoration-color: var(--ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px }
+html.flip-2027 .tfr-trad .tfr-trad-related a:hover { text-decoration-color: currentColor }
+html.flip-2027 .tfr-trad .tfr-trad-docs > li { border-bottom: 1px solid var(--rule) }
+html.flip-2027 .tfr-trad .tfr-trad-docs a { color: var(--ink) }
+html.flip-2027 .tfr-trad .tfr-trad-yr { font: 400 15px/1.4 var(--ss); color: var(--fg-2); font-variant-numeric: tabular-nums lining-nums }
+html.flip-2027 .tfr-trad .tfr-trad-t { font: 600 clamp(17px, 1.3vw, 20px)/1.3 var(--ss); color: var(--ink) }
+html.flip-2027 .tfr-trad .tfr-trad-docs a:hover .tfr-trad-t { color: var(--madder) }
+html.flip-2027 .tfr-trad .tfr-trad-kind { font: 600 11.5px/1.3 var(--ss); letter-spacing: .18em; color: var(--fg-3) }
+html.flip-2027 .tfr-trad .tfr-trad-authors > li { border-bottom: 1px solid var(--rule) }
+html.flip-2027 .tfr-trad .tfr-trad-authors a { color: var(--ink) }
+html.flip-2027 .tfr-trad .tfr-trad-an { font: 600 17px/1.3 var(--ss); color: var(--ink) }
+html.flip-2027 .tfr-trad .tfr-trad-authors a:hover .tfr-trad-an { color: var(--madder) }
+html.flip-2027 .tfr-trad .tfr-trad-ad { font: 400 14px/1.4 var(--ss); font-style: normal; color: var(--fg-3) }
+html.flip-2027 .tfr-trad .tfr-trad-ax { font: 400 14px/1.4 var(--ss); color: var(--fg-2) }
+html.flip-2027 .tfr-trad .tfr-trad-aw { font: 400 15px/1.4 var(--ss); color: var(--fg-2); font-variant-numeric: tabular-nums lining-nums }
+html.flip-2027 .tfr-trad .tfr-trad-more,
+html.flip-2027 .tfr-trad .btrad-all { font: 600 15px/1.3 var(--ss); color: var(--ink) }
+
+/* Jump bar (js/flip/tfr-tradition.js) */
+html.flip-2027 .tfrt-jump { position: sticky; top: var(--tfrt-top, 0px); z-index: 20; background: var(--page); border-bottom: 1px solid var(--rule); margin: calc(-1 * clamp(36px, 4.6vw, 64px)) 0 clamp(32px, 4vw, 52px) }
+html.flip-2027 .tfrt-jump > div { max-width: 1440px; margin: 0 auto; padding: 0 max(var(--g), env(safe-area-inset-right, 0px)) 0 max(var(--g), env(safe-area-inset-left, 0px)); display: flex; align-items: center; gap: clamp(16px, 2.4vw, 34px); min-height: 54px; overflow-x: auto; scrollbar-width: none }
+html.flip-2027 .tfrt-jump a { flex: none; font: 600 15px/1.2 var(--ss); color: var(--fg-2); text-decoration: none; padding: 8px 0 6px; border-bottom: 2px solid transparent; white-space: nowrap }
+html.flip-2027 .tfrt-jump a:hover { color: var(--ink); border-color: var(--rule-2) }
+html.flip-2027 .tfrt-jump a[aria-current] { color: var(--ink); border-color: var(--ochre) }
+html.flip-2027 .tfrt-jump button { flex: none; margin-left: auto; background: none; border: 0; padding: 8px 0 4px; font: 600 15px/1.2 var(--ss); color: var(--ink); text-decoration: underline; text-decoration-color: var(--ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer; white-space: nowrap }
+
+/* Traditions index (faith-traditions-index.js) */
+html.flip-2027 .tfr-trad .tix-eyebrow { display: none }
+html.flip-2027 .tfr-trad .tix-band h2, html.flip-2027 .tfr-trad .tix-subhead { font: 400 clamp(32px, 3.4vw, 52px)/.98 var(--fell); letter-spacing: -.012em; color: var(--ink) }
+html.flip-2027 .tfr-trad .tix-say { font: 400 17px/1.55 var(--ss); color: var(--fg-2) }
+html.flip-2027 .tfr-trad .tix-card { background: transparent; border: 0; border-top: 2px solid var(--ink); border-radius: 0; box-shadow: none; padding: 18px 0 26px }
+html.flip-2027 .tfr-trad .tix-card h3 { font: 400 clamp(32px, 2.8vw, 42px)/1 var(--fell); color: var(--ink) }
+html.flip-2027 .tfr-trad .tix-era { font: 600 12px/1.3 var(--ss); letter-spacing: .2em; color: var(--fg-3) }
+html.flip-2027 .tfr-trad .tix-dek { font-style: normal; color: var(--fg-2) }
+html.flip-2027 .tfr-trad .tix-ov { font: 400 17px/1.6 var(--ss) }
+html.flip-2027 .tfr-trad .tix-go a, html.flip-2027 .tfr-trad .tix-go .main { border: 1.5px solid var(--ink); border-radius: 3px; background: transparent; color: var(--ink); font: 600 14.5px/1.2 var(--ss); letter-spacing: 0; text-transform: none }
+html.flip-2027 .tfr-trad .tix-go .main { background: var(--ink); color: var(--page) }
+html.flip-2027 .tfr-trad .tix-go a:hover { background: var(--ink); color: var(--page) }
