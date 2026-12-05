@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&display=swap">
 <link rel="stylesheet" href="{{asset "css/flip/tfr-core.css"}}&amp;frv=149525c72e38da31" />
-<link rel="stylesheet" href="{{asset "css/flip/tfr-scripture.css"}}&amp;frv=337604e939c97a19" />
+<link rel="stylesheet" href="{{asset "css/flip/tfr-scripture.css"}}&amp;frv=4f683cc3bb2ea74a" />
 {{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/scripture/ — the Scripture reader, rebuilt (Ian, 2026-09-22). The whole chapter is typeset as the old
@@ -174,5 +174,7 @@
 <script defer src="{{asset "js/app-scripture.js"}}&amp;frv=6fe5dd791935db35"></script>
 {{!-- 2027: one commentator picker over the pane's key commentaries (Ian, Dec 5). After the pane and the phone sheet, which it builds on. --}}
 {{#> flip/new}}<script defer src="{{asset "js/flip/tfr-scripture.js"}}&amp;frv=c54563d869d577ec"></script>{{/flip/new}}
+{{!-- 2027: the note set clean, modernized and split as the Reader sets its text (Ian, Dec 5), with the Reader's own engines. --}}
+{{#> flip/new}}<script defer src="{{asset "js/faith-modernize.js"}}&amp;frv=1657975ba7101d25"></script><script defer src="{{asset "js/page/faith-port-read-paragraphs.js"}}&amp;frv=56a9a422b7ca2299"></script><script defer src="{{asset "js/flip/tfr-scripture-text.js"}}&amp;frv=2cd024e240d4f841"></script>{{/flip/new}}
 {{!-- The 2027 design's support band and beta strip, as _beta-band renders them. Only the new half: the old page never had the band. --}}
 {{#> flip/new}}{{> "flip/tfr-support"}}{{/flip/new}}
