@@ -31,16 +31,11 @@
   const scroll = document.getElementById("scroll");
   const ph = document.querySelector("#app .ph.fr-reader-head");
   const ctr = ph && ph.querySelector(".ctr");
-  if (!scroll || !ctr) return;
-
-  const KEY = "fr_para_split";
   const MIN = 700; // split only paragraphs longer than this
   const TARGET = 450; // aim for pieces about this long
   const TAIL = 200; // never leave a last piece shorter than this
   const ABBR = /^(?:cap|art|lib|tom|vol|vid|seq|seqq|ibid|etc|viz|fol|pag|num|col|cent|quaest|disp|sect|conf|resp|obs|not|cit|loc|matth|marc|luc|ioh|joh|act|rom|cor|gal|eph|phil|coloss|thess|tim|tit|philem|hebr|heb|iac|jac|petr|iud|jud|apoc|gen|exod|lev|num|deut|jos|judg|ruth|sam|reg|chron|esd|neh|esth|job|psal|ps|prov|eccl|cant|sap|eccli|isa|jer|lam|bar|ezek|dan|hos|joel|amos|obad|jon|mic|nah|hab|zeph|hag|zech|mal|mr|mrs|dr|st|ch|chap|p|pp|v|vv|ver|vers|cf|ed|eds|trans|fr|lat|gr|heb|n|no|nos)$/i;
 
-  let on = false;
-  try { on = window.localStorage.getItem(KEY) === "1"; } catch (e) { on = false; }
   let seq = 0;
 
   function cuts(text) {
@@ -102,6 +97,15 @@
       p.after(part);
     }
   }
+
+  // The Scripture page's commentary pane splits its notes with these same rules (js/flip/tfr-scripture-text.js).
+  window.FRParaSplit = { splitOne };
+
+  if (!scroll || !ctr) return;
+
+  const KEY = "fr_para_split";
+  let on = false;
+  try { on = window.localStorage.getItem(KEY) === "1"; } catch (e) { on = false; }
 
   function joinAll(root) {
     (root || document).querySelectorAll("[data-fr-split]").forEach((p) => {
