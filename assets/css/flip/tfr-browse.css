@@ -5,156 +5,168 @@
    html.flip-2027 and this file loads only on those templates, inside
    flip/new. Mockups: website/previews/tfr-pages-2026-12/{traditions,topics,guide,work}/. */
 
-html.flip-2027 :is(main.faith-received, main.td-page) {
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) {
   --tfrb-plate: var(--t-madder);
   background: var(--t-page);
   color: var(--t-ink);
   font-family: var(--t-ss);
 }
-html.flip-2027 :is(main.faith-received, main.td-page).tfr-trad { --tfrb-plate: var(--t-madder) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool).tfr-trad { --tfrb-plate: var(--t-madder) }
 
 /* 1. Plate header (.bhero): a flat ground, a crumb in caps, the page word
    in IM Fell, a lede, actions. Art, where the page has it, sits on an
    offset block at the right (.tfrb-art, flip/new markup). */
-html.flip-2027 :is(main.faith-received, main.td-page) .bhero {
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero {
   position: relative; isolation: isolate; overflow: hidden;
   background: var(--tfrb-plate); background-image: none; color: var(--t-linen);
   min-height: 0; padding: clamp(36px, 5vw, 76px) 0 clamp(36px, 4.6vw, 64px); text-align: left;
 }
-html.flip-2027 :is(main.faith-received, main.td-page) .bhero::before { content: none }
-html.flip-2027 :is(main.faith-received, main.td-page) .bhero-inner {
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero::before { content: none }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero-inner {
   position: relative; z-index: 1; max-width: 1440px; margin: 0 auto;
   padding-left: max(var(--t-g), env(safe-area-inset-left, 0px)); padding-right: max(var(--t-g), env(safe-area-inset-right, 0px));
   display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: clamp(24px, 4vw, 72px); align-items: end;
 }
-html.flip-2027 :is(main.faith-received, main.td-page) .bhero-inner > * { grid-column: 1 }
-html.flip-2027 :is(main.faith-received, main.td-page) .bhero-kicker {
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero-inner > * { grid-column: 1 }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero-kicker {
   margin: 0 0 clamp(14px, 2vw, 26px); font: 600 12px/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: rgba(237,229,210,.82);
 }
-html.flip-2027 :is(main.faith-received, main.td-page) .bhero-kicker a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(237,229,210,.42) }
-html.flip-2027 :is(main.faith-received, main.td-page) .bhero-kicker a:hover { border-color: currentColor }
-html.flip-2027 :is(main.faith-received, main.td-page) .bhero h1 {
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero-kicker a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(237,229,210,.42) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero-kicker a:hover { border-color: currentColor }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero h1 {
   margin: 0 0 clamp(18px, 2.4vw, 32px); font: 400 clamp(64px, 9vw, 150px)/.86 var(--t-fell); letter-spacing: -.012em;
   color: var(--t-linen); text-transform: none; max-width: none; overflow-wrap: anywhere;
 }
-html.flip-2027 :is(main.faith-received, main.td-page) .bhero-sub {
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero-sub {
   margin: 0 0 clamp(22px, 3vw, 40px); max-width: 34em; font: 400 18px/1.55 var(--t-ss); color: rgba(237,229,210,.86);
 }
-html.flip-2027 :is(main.faith-received, main.td-page) .bhero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 }
-html.flip-2027 :is(main.faith-received, main.td-page) .bhero-actions[hidden] { display: none }
-html.flip-2027 :is(main.faith-received, main.td-page) .bhero-btn,
-html.flip-2027 :is(main.faith-received, main.td-page) .bhero-actions a {
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero-actions[hidden] { display: none }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero-btn,
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero-actions a {
   display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border: 2px solid var(--t-linen); border-radius: 3px;
   background: transparent; color: var(--t-linen); font: 600 16px/1.2 var(--t-ss); letter-spacing: 0; text-transform: none; text-decoration: none;
 }
-html.flip-2027 :is(main.faith-received, main.td-page) .bhero-actions a:first-child { background: var(--t-linen); color: var(--t-ink) }
-html.flip-2027 :is(main.faith-received, main.td-page) .bhero-btn:hover,
-html.flip-2027 :is(main.faith-received, main.td-page) .bhero-actions a:hover { background: var(--t-ochre); border-color: var(--t-ochre); color: var(--t-ink) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero-actions a:first-child { background: var(--t-linen); color: var(--t-ink) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero-btn:hover,
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero-actions a:hover { background: var(--t-ochre); border-color: var(--t-ochre); color: var(--t-ink) }
 
-html.flip-2027 :is(main.faith-received, main.td-page) .tfrb-art {
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .tfrb-art {
   grid-column: 2; grid-row: 1 / span 6; align-self: end; justify-self: end;
   position: relative; margin: 0; width: min(100%, 300px);
 }
-html.flip-2027 :is(main.faith-received, main.td-page) .tfrb-artimg { position: relative; display: block }
-html.flip-2027 :is(main.faith-received, main.td-page) .tfrb-art .tfrb-blk { position: absolute; left: -10%; top: 8%; width: 100%; height: 100%; z-index: 0; background: var(--blk, var(--t-ink)) }
-html.flip-2027 :is(main.faith-received, main.td-page) .tfrb-art img { position: relative; z-index: 1; display: block; width: 100%; height: auto; box-shadow: 0 24px 48px -24px rgba(0,0,0,.7) }
-html.flip-2027 :is(main.faith-received, main.td-page) .tfrb-art figcaption { position: relative; z-index: 1; margin-top: 12px; font: 400 12.5px/1.45 var(--t-ss); color: rgba(237,229,210,.78); max-width: 26em }
-html.flip-2027 :is(main.faith-received, main.td-page) .tfrb-art[hidden] { display: none }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .tfrb-artimg { position: relative; display: block }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .tfrb-art .tfrb-blk { position: absolute; left: -10%; top: 8%; width: 100%; height: 100%; z-index: 0; background: var(--blk, var(--t-ink)) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .tfrb-art img { position: relative; z-index: 1; display: block; width: 100%; height: auto; box-shadow: 0 24px 48px -24px rgba(0,0,0,.7) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .tfrb-art figcaption { position: relative; z-index: 1; margin-top: 12px; font: 400 12.5px/1.45 var(--t-ss); color: rgba(237,229,210,.78); max-width: 26em }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .tfrb-art[hidden] { display: none }
 
 /* 2. Working ground */
-html.flip-2027 :is(main.faith-received, main.td-page) .bband { background: var(--t-page); color: var(--t-ink); padding-block: clamp(36px, 4.6vw, 64px) }
-html.flip-2027 :is(main.faith-received, main.td-page) .bband > .container,
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-shelf-research.container { max-width: 1440px; padding-left: max(var(--t-g), env(safe-area-inset-left, 0px)); padding-right: max(var(--t-g), env(safe-area-inset-right, 0px)) }
-html.flip-2027 :is(main.faith-received, main.td-page) h2 { font-family: var(--t-ss); text-transform: none; letter-spacing: -.005em }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bband { background: var(--t-page); color: var(--t-ink); padding-block: clamp(36px, 4.6vw, 64px) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bband > .container,
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-shelf-research.container { max-width: 1440px; padding-left: max(var(--t-g), env(safe-area-inset-left, 0px)); padding-right: max(var(--t-g), env(safe-area-inset-right, 0px)) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) h2 { font-family: var(--t-ss); text-transform: none; letter-spacing: -.005em }
 
 /* Study this shelf */
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-shelf-study-head { align-items: end; border-bottom: 2px solid var(--t-ink); padding-bottom: 14px; margin-bottom: 0 }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-shelf-study-head h2 { margin: 0; font: 400 clamp(32px, 3.4vw, 52px)/.98 var(--t-fell); letter-spacing: -.012em; color: var(--t-ink) }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-shelf-study-head p { margin: 6px 0 0; font-size: 15px; color: var(--t-fg-3) }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-shelf-ask { border: 2px solid var(--t-ink); border-radius: 3px; background: transparent; color: var(--t-ink); font: 600 15px/1.2 var(--t-ss); padding: 10px 16px; letter-spacing: 0; text-transform: none }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-shelf-ask:hover { background: var(--t-ink); color: var(--t-page) }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-shelf-study-grid { gap: 0 clamp(20px, 3vw, 44px); margin-top: 0 }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-shelf-study-card {
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-shelf-study-head { align-items: end; border-bottom: 2px solid var(--t-ink); padding-bottom: 14px; margin-bottom: 0 }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-shelf-study-head h2 { margin: 0; font: 400 clamp(32px, 3.4vw, 52px)/.98 var(--t-fell); letter-spacing: -.012em; color: var(--t-ink) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-shelf-study-head p { margin: 6px 0 0; font-size: 15px; color: var(--t-fg-3) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-shelf-ask { border: 2px solid var(--t-ink); border-radius: 3px; background: transparent; color: var(--t-ink); font: 600 15px/1.2 var(--t-ss); padding: 10px 16px; letter-spacing: 0; text-transform: none }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-shelf-ask:hover { background: var(--t-ink); color: var(--t-page) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-shelf-study-grid { gap: 0 clamp(20px, 3vw, 44px); margin-top: 0 }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-shelf-study-card {
   background: transparent; border: 0; border-bottom: 1px solid var(--t-rule); border-radius: 0; box-shadow: none; padding: 14px 0; color: var(--t-ink);
 }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-shelf-study-card strong { font: 600 clamp(18px, 1.35vw, 21px)/1.25 var(--t-ss); color: var(--t-ink) }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-shelf-study-card span { font-style: normal; font-size: 15px; color: var(--t-fg-2) }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-shelf-study-card:hover strong { color: var(--t-madder) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-shelf-study-card strong { font: 600 clamp(18px, 1.35vw, 21px)/1.25 var(--t-ss); color: var(--t-ink) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-shelf-study-card span { font-style: normal; font-size: 15px; color: var(--t-fg-2) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-shelf-study-card:hover strong { color: var(--t-madder) }
 
 /* View tabs */
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-view-toggle { border-bottom: 1px solid var(--t-rule); gap: clamp(16px, 2vw, 28px) }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-view-toggle-tab {
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-view-toggle { border-bottom: 1px solid var(--t-rule); gap: clamp(16px, 2vw, 28px) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-view-toggle-tab {
   font: 600 15px/1.2 var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-fg-2); background: none;
   border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 10px 0 8px;
 }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-view-toggle-tab.is-active,
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-view-toggle-tab[aria-selected="true"] { color: var(--t-ink); border-bottom-color: var(--t-ochre) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-view-toggle-tab.is-active,
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-view-toggle-tab[aria-selected="true"] { color: var(--t-ink); border-bottom-color: var(--t-ochre) }
 
 /* Search, filters, letters */
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-room-panel { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 18px 0 }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-room-filter,
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-room-select {
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room-panel { background: transparent; border: 0; border-radius: 0; box-shadow: none; padding: 18px 0 }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room-filter,
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room-select {
   background: #fff; border: 1px solid var(--t-rule-2); border-radius: 3px; color: var(--t-ink); font: 400 17px/1.3 var(--t-ss); box-shadow: none;
 }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-room-filter { min-height: 54px; padding: 0 16px }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-room-filter:focus,
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-room-select:focus { outline: 3px solid var(--t-ochre); outline-offset: 2px; border-color: var(--t-ink) }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-room-count { font: 400 15px/1.4 var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-fg-2) }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-room-filters label,
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-room-check,
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-room-undated { font-family: var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-fg-2) }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-room-letters { border-top: 1px solid var(--t-rule); border-bottom: 1px solid var(--t-rule); background: transparent; padding-block: 10px }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-room-letters button,
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-room-letters a { font: 600 15px/1 var(--t-ss); color: var(--t-ink); letter-spacing: 0 }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-room-letter-n { color: var(--t-fg-3) }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-room-section > h2,
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-room-section-head,
-html.flip-2027 :is(main.faith-received, main.td-page) .lp-num { font: 600 12px/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: var(--t-fg-2) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room-filter { min-height: 54px; padding: 0 16px }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room-filter:focus,
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room-select:focus { outline: 3px solid var(--t-ochre); outline-offset: 2px; border-color: var(--t-ink) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room-count { font: 400 15px/1.4 var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-fg-2) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room-filters label,
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room-check,
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room-undated { font-family: var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-fg-2) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room-letters { border-top: 1px solid var(--t-rule); border-bottom: 1px solid var(--t-rule); background: transparent; padding-block: 10px }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room-letters button,
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room-letters a { font: 600 15px/1 var(--t-ss); color: var(--t-ink); letter-spacing: 0 }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room-letter-n { color: var(--t-fg-3) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room-section > h2,
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room-section-head,
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .lp-num { font: 600 12px/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: var(--t-fg-2) }
 
 /* Author folds: Source Serif names on dotted leaders to the count */
-html.flip-2027 :is(main.faith-received, main.td-page) .btrad { border: 0; border-bottom: 1px solid var(--t-rule); background: transparent; border-radius: 0 }
-html.flip-2027 :is(main.faith-received, main.td-page) .btrad-sum { padding: 10px 0; color: var(--t-ink) }
-html.flip-2027 :is(main.faith-received, main.td-page) .btrad-sum h3 {
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .btrad { border: 0; border-bottom: 1px solid var(--t-rule); background: transparent; border-radius: 0 }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .btrad-sum { padding: 10px 0; color: var(--t-ink) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .btrad-sum h3 {
   display: flex; align-items: last baseline; gap: 10px; margin: 0;
   font: 600 clamp(17px, 1.3vw, 20px)/1.25 var(--t-ss); letter-spacing: -.005em; text-transform: none; color: var(--t-ink);
 }
-html.flip-2027 :is(main.faith-received, main.td-page) .btrad-sum h3::after { content: ""; order: 2; flex: 1 1 24px; min-width: 24px; border-bottom: 2px dotted var(--t-leader); transform: translateY(-.28em) }
-html.flip-2027 :is(main.faith-received, main.td-page) .btrad-sum .btrad-dates { order: 1; font: 400 14px/1.3 var(--t-ss); color: var(--t-fg-3); font-style: normal; letter-spacing: 0 }
-html.flip-2027 :is(main.faith-received, main.td-page) .btrad-sum .btrad-n { order: 3; margin-left: 0; font: 400 15px/1.3 var(--t-ss); color: var(--t-fg-2); font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0; text-transform: none }
-html.flip-2027 :is(main.faith-received, main.td-page) .btrad-office { font: 400 14.5px/1.4 var(--t-ss); color: var(--t-fg-2); font-style: normal }
-html.flip-2027 :is(main.faith-received, main.td-page) .btrad-sum:hover h3 { color: var(--t-madder) }
-html.flip-2027 :is(main.faith-received, main.td-page) .btrad-all { font: 600 15px/1.3 var(--t-ss); color: var(--t-ink); text-decoration: underline; text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px; letter-spacing: 0; text-transform: none }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .btrad-sum h3::after { content: ""; order: 2; flex: 1 1 24px; min-width: 24px; border-bottom: 2px dotted var(--t-leader); transform: translateY(-.28em) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .btrad-sum .btrad-dates { order: 1; font: 400 14px/1.3 var(--t-ss); color: var(--t-fg-3); font-style: normal; letter-spacing: 0 }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .btrad-sum .btrad-n { order: 3; margin-left: 0; font: 400 15px/1.3 var(--t-ss); color: var(--t-fg-2); font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0; text-transform: none }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .btrad-office { font: 400 14.5px/1.4 var(--t-ss); color: var(--t-fg-2); font-style: normal }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .btrad-sum:hover h3 { color: var(--t-madder) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .btrad-all { font: 600 15px/1.3 var(--t-ss); color: var(--t-ink); text-decoration: underline; text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px; letter-spacing: 0; text-transform: none }
 
 /* Work rows */
-html.flip-2027 :is(main.faith-received, main.td-page) .blist { border: 0 }
-html.flip-2027 :is(main.faith-received, main.td-page) .blist > li { border-bottom: 1px solid var(--t-rule) }
-html.flip-2027 :is(main.faith-received, main.td-page) .blist a { color: var(--t-ink) }
-html.flip-2027 :is(main.faith-received, main.td-page) .brow-t { font: 600 16.5px/1.35 var(--t-ss); color: var(--t-ink); letter-spacing: 0; text-transform: none }
-html.flip-2027 :is(main.faith-received, main.td-page) .blist a:hover .brow-t { color: var(--t-madder) }
-html.flip-2027 :is(main.faith-received, main.td-page) .brow-la { font-family: var(--t-ss); color: var(--t-fg-2) }
-html.flip-2027 :is(main.faith-received, main.td-page) .brow-m { font: 400 13.5px/1.45 var(--t-ss); color: var(--t-fg-3); letter-spacing: 0; text-transform: none }
-html.flip-2027 :is(main.faith-received, main.td-page) .brow-blurb { font: 400 15px/1.5 var(--t-ss); color: var(--t-fg-2) }
-html.flip-2027 :is(main.faith-received, main.td-page) .brow-author { font: 600 clamp(18px, 1.35vw, 21px)/1.25 var(--t-ss); letter-spacing: -.005em; text-transform: none; color: var(--t-ink); border-bottom: 2px solid var(--t-ink); padding-bottom: 6px }
-html.flip-2027 :is(main.faith-received, main.td-page) .brow-author a { color: inherit }
-html.flip-2027 :is(main.faith-received, main.td-page) .fr-ed-chip { border-radius: 3px; font-family: var(--t-ss); letter-spacing: 0 }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .blist { border: 0 }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .blist > li { border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .blist a { color: var(--t-ink) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .brow-t { font: 600 16.5px/1.35 var(--t-ss); color: var(--t-ink); letter-spacing: 0; text-transform: none }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .blist a:hover .brow-t { color: var(--t-madder) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .brow-la { font-family: var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .brow-m { font: 400 13.5px/1.45 var(--t-ss); color: var(--t-fg-3); letter-spacing: 0; text-transform: none }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .brow-blurb { font: 400 15px/1.5 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .brow-author { font: 600 clamp(18px, 1.35vw, 21px)/1.25 var(--t-ss); letter-spacing: -.005em; text-transform: none; color: var(--t-ink); border-bottom: 2px solid var(--t-ink); padding-bottom: 6px }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .brow-author a { color: inherit }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .fr-ed-chip { border-radius: 3px; font-family: var(--t-ss); letter-spacing: 0 }
 
 /* Pager */
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-room-pager button {
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room-pager button {
   font: 600 15px/1 var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-ink);
   background: transparent; border: 1px solid var(--t-rule-2); border-radius: 3px;
 }
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-room-pager .is-current,
-html.flip-2027 :is(main.faith-received, main.td-page) .faith-room-pager [aria-current="page"] { background: var(--t-ink); border-color: var(--t-ink); color: var(--t-page) }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room-pager .is-current,
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .faith-room-pager [aria-current="page"] { background: var(--t-ink); border-color: var(--t-ink); color: var(--t-page) }
 
 
 @media (max-width: 820px) {
-  html.flip-2027 :is(main.faith-received, main.td-page) .bhero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 38%) }
+  html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 38%) }
 }
 @media (max-width: 560px) {
-  html.flip-2027 :is(main.faith-received, main.td-page) .bhero-inner { grid-template-columns: minmax(0, 1fr) }
-  html.flip-2027 :is(main.faith-received, main.td-page) .tfrb-art { grid-column: 1; grid-row: auto; width: 62%; margin-top: 22px }
-  html.flip-2027 :is(main.faith-received, main.td-page) .bhero h1 { font-size: clamp(48px, 14vw, 72px) }
+  html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero-inner { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .tfrb-art { grid-column: 1; grid-row: auto; width: 62%; margin-top: 22px }
+  html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero h1 { font-size: clamp(48px, 14vw, 72px) }
 }
 
 /* Grain over the plate (the system's file) */
-html.flip-2027 :is(main.faith-received, main.td-page) .bhero::after { content: ""; position: absolute; inset: 0; background: url("../../images/flip/tfr/grain.webp") 0 0/1000px 500px; mix-blend-mode: screen; opacity: .09; pointer-events: none; z-index: 0 }
+html.flip-2027 :is(main.faith-received, main.td-page, main.tfr-tool) .bhero::after { content: ""; position: absolute; inset: 0; background: url("../../images/flip/tfr/grain.webp") 0 0/1000px 500px; mix-blend-mode: screen; opacity: .09; pointer-events: none; z-index: 0 }
+
+/* The older feature hero (/topics/reading-guides/): the same plate */
+html.flip-2027 main.faith-feature .faith-feature-hero { position: relative; isolation: isolate; background: var(--tfrb-plate); background-image: none; color: var(--t-linen); padding: clamp(36px, 5vw, 76px) 0 clamp(36px, 4.6vw, 64px); text-align: left }
+html.flip-2027 main.faith-feature.faith-topics-index { --tfrb-plate: var(--t-slate) }
+html.flip-2027 main.faith-feature .faith-feature-hero > .container { max-width: 1440px; padding-left: max(var(--t-g), env(safe-area-inset-left, 0px)); padding-right: max(var(--t-g), env(safe-area-inset-right, 0px)) }
+html.flip-2027 main.faith-feature .faith-feature-hero .hero-kicker { margin: 0 0 clamp(14px, 2vw, 26px); font: 600 12px/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: rgba(237,229,210,.82) }
+html.flip-2027 main.faith-feature .faith-feature-hero .hero-kicker .dot { display: none }
+html.flip-2027 main.faith-feature .faith-feature-hero h1,
+html.flip-2027 main.faith-feature .faith-feature-hero h1 em { margin: 0 0 clamp(18px, 2.4vw, 32px); font: 400 var(--t-d-1)/.86 var(--t-fell); font-style: normal; letter-spacing: -.012em; color: var(--t-linen); background: none; text-align: left }
+html.flip-2027 main.faith-feature .faith-feature-hero .hero-sub { max-width: 34em; margin: 0; font: 400 18px/1.55 var(--t-ss); color: rgba(237,229,210,.86); text-align: left }
+html.flip-2027 main.faith-feature .faith-feature-hero::before { content: none }
+html.flip-2027 main.faith-feature .faith-feature-hero::after { content: ""; position: absolute; inset: 0; background: url("../../images/flip/tfr/grain.webp") 0 0/1000px 500px; mix-blend-mode: screen; opacity: .09; pointer-events: none; z-index: -1 }
