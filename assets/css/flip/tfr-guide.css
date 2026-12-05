@@ -23,3 +23,99 @@ html.flip-2027 main.tfr-guide-page [data-guide-root] a { color: var(--ink); text
 html.flip-2027 main.tfr-guide-page [data-guide-root] .chip { border-radius: 3px }
 html.flip-2027 main.tfr-guide-page [data-guide-root] .card,
 html.flip-2027 main.tfr-guide-page [data-guide-root] .frame { border-radius: 3px; box-shadow: none; border-color: var(--rule) }
+
+/* ======== The body in the system (Ian, Dec 5: the Guides body had no 2027 design). ========
+   The engine (faith-guide-engine.js) and the scenes are the corpus owner's export and are not edited; this restyles
+   what they draw. G below is main.tfr-guide-page [data-guide-root]. */
+
+/* No italics anywhere in a guide: guide.css sets them with id selectors (#names), hence the one !important. */
+html.flip-2027 main.tfr-guide-page [data-guide-root] * { font-style: normal !important }
+
+/* The hero under our plate: the working ground, no count strip, no scroll prompt (labels rule, Ian, Dec 5) */
+html.flip-2027 main.tfr-guide-page [data-guide-root] .hero { background: var(--t-page); border-bottom: 2px solid var(--t-ink) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .hero :is(.facts, .scroll) { display: none }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .hero .lede { font: 400 var(--t-l)/1.6 var(--t-ss); color: var(--t-ink) }
+
+/* Chapters: the number and name in madder caps, the heading in IM Fell, working text in Source Serif */
+html.flip-2027 main.tfr-guide-page [data-guide-root] .scene { border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .eyebrow { font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; color: var(--t-madder) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] h2 { font: 400 var(--t-d-3)/.98 var(--t-fell); letter-spacing: -.012em; color: var(--t-ink) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] h3 { font-family: var(--t-ss); font-weight: 600; letter-spacing: -.003em }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .say { font: 400 var(--t-m)/1.6 var(--t-ss); color: var(--t-ink) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .scene .big { font-family: var(--t-fell); color: var(--t-ink) }
+
+/* The chapter lists (a chronology, numbered steps): ruled rows; the one being told carries a madder rule and full ink */
+html.flip-2027 main.tfr-guide-page [data-guide-root] :is(.chron, .steps) { gap: 0; border-top: 2px solid var(--t-ink) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] :is(.chron, .steps) li { padding: 10px 12px 10px 14px; border-left: 2px solid transparent; border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] :is(.chron, .steps) li.now { background: none; border-left-color: var(--t-madder) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] :is(.chron .e, .steps li b) { font: 600 var(--t-m)/1.3 var(--t-ss); color: var(--t-ink) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] :is(.chron .d, .steps li::before) { color: var(--t-madder) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] :is(.chron .w, .steps li p) { font: 400 var(--t-s)/1.5 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .legend { font-size: var(--t-xs); color: var(--t-fg-2) }
+
+/* Controls: plain words and the system's outline buttons, no pills, no lifted cards */
+html.flip-2027 main.tfr-guide-page [data-guide-root] .chip { border-color: var(--t-rule-2); background: none; font-family: var(--t-ss) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .chip[aria-pressed="true"] { background: var(--t-ink); border-color: var(--t-ink); color: var(--t-page) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .fams .chip[aria-pressed="true"] { background: none; border-color: var(--t-rule-2); color: var(--t-ink) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .tg-replay { padding: 6px 12px; border: 1.5px solid var(--t-ink); border-radius: var(--t-r); background: none; color: var(--t-ink); font: 600 14px/1 var(--t-ss) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .tg-replay:hover { background: var(--t-ochre); border-color: var(--t-ochre) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] :is(.card, .instrument) { background: none; border: 0; border-top: 1px solid var(--t-rule); border-radius: 0; padding-inline: 0 }
+
+/* Who's who: the system's tabs, and each person a flat entry under a rule (no gilt edge, no lift on hover) */
+html.flip-2027 main.tfr-guide-page [data-guide-root] #names .kn-tabs { gap: 0 clamp(16px, 2vw, 28px); border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] #names .kn-tabs button { padding: 10px 0 9px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; margin-bottom: -1px; background: none; color: var(--t-fg-2); font: 600 var(--t-s)/1.2 var(--t-ss) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] #names .kn-tabs button:hover { color: var(--t-ink) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] #names .kn-tabs button[aria-selected="true"] { background: none; color: var(--t-ink); border-bottom-color: var(--t-ochre) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] #names .kn-say { font: 400 var(--t-m)/1.55 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] #names .kn-grid { gap: 0 clamp(24px, 3vw, 40px) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] #names .kn-card { background: none; border: 0; border-top: 1px solid var(--t-rule); border-radius: 0; padding: 16px 0 18px; box-shadow: none; transform: none }
+html.flip-2027 main.tfr-guide-page [data-guide-root] #names .kn-card:hover { box-shadow: none; transform: none; border-color: var(--t-ink) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] #names .kn-card::before { content: none }
+html.flip-2027 main.tfr-guide-page [data-guide-root] #names .kn-card h3 { font: 600 var(--t-h-1)/1.2 var(--t-ss) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] #names :is(.kn-d, .kn-aff) { color: var(--t-fg-3) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] #names .kn-note { font: 400 var(--t-xs)/1.4 var(--t-ss); color: var(--t-madder) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] #names .kn-go a { color: var(--t-ink) }
+
+/* Find the authors: the system's field, tabs and folds */
+html.flip-2027 main.tfr-guide-page [data-guide-root] .fx-search { font: 600 var(--t-cap)/1.3 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .fx-search input { height: 48px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff; font: 400 var(--t-m) var(--t-ss) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .fx-search input:focus { border-color: var(--t-ink); box-shadow: none; outline: 3px solid var(--t-ochre); outline-offset: 2px }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .fx-tabs button { padding: 10px 0 9px; margin-right: clamp(16px, 2vw, 28px); font: 600 var(--t-s)/1.2 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .fx-tabs button[aria-selected="true"] { color: var(--t-ink) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .fx-ink { height: 3px; background: var(--t-ochre) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] :is(.fx-cent > summary b, .fx-who > summary b) { font-family: var(--t-ss); font-weight: 600 }
+html.flip-2027 main.tfr-guide-page [data-guide-root] :is(.fx-cent[open] > summary b, .fx-who[open] > summary b, .fx-cent > summary:hover b, .fx-who > summary:hover b) { color: var(--t-madder) }
+
+/* The books to know: js/flip/tfr-guide.js replaces the shelf of spines (no fake bookshelves, Ian) with the mockup's
+   list: the year in IM Fell, the author's engraved portrait, the title, the author and size, the note. */
+html.flip-2027 main.tfr-guide-page [data-guide-root] #works.tgk-on { min-height: 0 }
+html.flip-2027 main.tfr-guide-page [data-guide-root] #works.tgk-on :is(.kw-stage, .kw-card, .tg-replay) { display: none }
+html.flip-2027 .tgk { list-style: none; margin: clamp(20px, 2.4vw, 28px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 56px); border-top: 2px solid var(--t-ink) }
+html.flip-2027 .tgk > li { display: grid; grid-template-columns: 4.4em 60px minmax(0, 1fr); gap: 0 18px; align-items: start; padding: 18px 0 20px; border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 .tgk-y { font: 400 clamp(32px, 2.8vw, 40px)/1 var(--t-fell); color: var(--t-madder); font-variant-numeric: lining-nums }
+html.flip-2027 .tgk-por { display: block; width: 60px; height: 75px }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .tgk h3 { margin: 0 0 4px; font: 600 var(--t-h-2)/1.25 var(--t-ss) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .tgk h3 a { color: var(--t-ink); text-decoration: none }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .tgk h3 a:hover { color: var(--t-madder) }
+html.flip-2027 .tgk-m { margin: 0 0 6px; font-size: var(--t-xs); color: var(--t-fg-3) }
+html.flip-2027 .tgk-note { margin: 0; font: 400 var(--t-s)/1.5 var(--t-ss); color: var(--t-fg-2) }
+@media (max-width: 860px) {
+  html.flip-2027 .tgk { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 520px) {
+  html.flip-2027 .tgk > li { grid-template-columns: 52px minmax(0, 1fr); gap: 6px 14px }
+  html.flip-2027 .tgk-y { grid-column: 1 / -1; font-size: 30px }
+  html.flip-2027 .tgk-por { width: 52px; height: 65px }
+}
+
+/* Buttons and links between guides: the system's ink outline, filled ochre on hover (the skin's terracotta was the old TFR button) */
+html.flip-2027 main.tfr-guide-page [data-guide-root] :is(.next a, .tile .open, .member, .chip:not(.fams .chip)) { border: 1.5px solid var(--t-ink); border-radius: var(--t-r); background: none; color: var(--t-ink); font-family: var(--t-ss); font-weight: 600 }
+html.flip-2027 main.tfr-guide-page [data-guide-root] :is(.next a, .tile .open, .member, .chip:not(.fams .chip)):hover { background: var(--t-ochre); border-color: var(--t-ochre); color: var(--t-ink) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .chip:not(.fams .chip)[aria-pressed="true"] { background: var(--t-ink); border-color: var(--t-ink); color: var(--t-page) }
+
+/* The guides index (?s= absent): each shelf a flat entry under its family color, not a card */
+html.flip-2027 main.tfr-guide-page [data-guide-root] .tile { background: none; border: 0; border-top: 4px solid var(--c, var(--t-ink)); border-radius: 0; padding: 14px 0 22px }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .tile h3 { font: 600 var(--t-h-1)/1.2 var(--t-ss) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .tile .desc { font: 400 var(--t-s)/1.5 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .tile .subs { gap: 4px 16px }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .tile .subs a { padding: 0; border: 0; border-radius: 0; background: none; font: 600 var(--t-s)/1.5 var(--t-ss); text-decoration: underline; text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px }

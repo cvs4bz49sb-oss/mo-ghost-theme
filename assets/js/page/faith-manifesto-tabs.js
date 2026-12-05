@@ -10,6 +10,8 @@
  */
 (function () {
   "use strict";
+  // The 2027 design reads the six pieces in order under its own contents list (Ian, Dec 5: no tab grid).
+  if (document.documentElement.classList.contains("flip-2027")) return;
   const bar = document.querySelector("[data-mf-tabs]");
   if (!bar) return;
   const tabs = [...bar.querySelectorAll("[data-mf-tab]")];
