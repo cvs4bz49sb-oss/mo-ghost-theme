@@ -8,7 +8,9 @@
      reads this meta). The list of scanned works is
      assets/data/faith-received/scanned-works.json. --}}
 <meta name="tfr-room-scans" content="1" />
-{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-tools.css"}}">{{/flip/new}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-tools.css"}}">
+{{!-- The room below is faith-room.js's, as on All Works: it takes All Works' 2027 sheet. --}}
+<link rel="stylesheet" href="{{asset "css/flip/tfr-allworks.css"}}">{{> "flip/tfr-rtools-head"}}{{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/scans/ — the works with page scans (Ian,
      2026-09-24: "I feel like we should have a page just of works that
@@ -19,7 +21,8 @@
 {{#if @member}}
 <main class="faith-received faith-room">
 
-  <section class="bhero bhero--tool">
+{{#> flip/old}}
+  <section class="bhero bhero--tool flip-old">
     <div class="bhero-inner container">
       <p class="bhero-kicker"><a href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> <a href="/the-faith-received/scans/">Page Scans</a></p>
       <h1 class="bhero-title">Page Scans</h1>
@@ -29,6 +32,27 @@
       </p>
     </div>
   </section>
+{{/flip/old}}
+  {{!-- 2027: the plate. Its search is the room's own (assets/js/flip/tfr-allworks.js mirrors it into [data-room-filter], as on
+       All Works); without script it is a plain GET to ?q=, which faith-room.js reads. --}}
+{{#> flip/new}}
+<header class="fx-plate flip-new fx-rt-plate" data-fx-ground="ultra" data-hm-section="plate">
+  <div class="fx-wrap">
+    <div class="fx-plate-body">
+      <p class="fx-crumb"><a href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> <a href="/the-faith-received/research/">Research</a></p>
+      <h1>Page Scans</h1>
+      <p class="fx-lede">Works you can read beside the printed page they were transcribed from. Open one and choose Scan to see the page.</p>
+      <form class="fx-search" role="search" action="/the-faith-received/scans/" method="get" data-fx-aw-search>
+        <label class="fx-sr" for="fxScQ">Search authors and titles</label>
+        <input id="fxScQ" name="q" type="search" placeholder="An author or a title" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button type="submit">Search</button>
+      </form>
+      <p class="fx-alt"><a href="/the-faith-received/all-works/?collection=all">Full Library</a></p>
+    </div>
+    <figure class="fx-art"><div class="fx-artimg"><i class="fx-blk" aria-hidden="true"></i><span class="fx-frame"><img src="{{asset "images/flip/tfr-core/author-aic-132183-holbein-bible.webp"}}" width="843" height="1206" alt="A leaf of a German Bible printed in two columns of blackletter type. A small woodcut is set into the text." loading="eager" decoding="async"></span></div><figcaption>After Hans Holbein the Younger, Illustration from a German Bible, 1534. Art Institute of Chicago, public domain.</figcaption></figure>
+  </div>
+</header>
+{{/flip/new}}
 
   <section class="bband faith-room-body">
     <div class="container">
@@ -48,6 +72,7 @@
 <script src="{{asset "js/lib/faith-work-bookmarks.js"}}"></script>
 <script src="{{asset "js/port/research-notebook.js"}}&amp;frv=c5faba0179c5d5db"></script>
 <script src="{{asset "js/faith-work-bookmark-rows.js"}}&amp;frv=86f1a15a84204821"></script>
+{{#> flip/new}}<script defer src="{{asset "js/flip/tfr-allworks.js"}}"></script>{{/flip/new}}
 {{else}}
 {{> "faith-received/_research-gate" feature="tfr-scans" kicker="Page Scans" title="Page Scans" sub="Works you can read beside the printed page they were transcribed from."}}
 {{/if}}
