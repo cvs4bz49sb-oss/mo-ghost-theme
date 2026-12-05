@@ -97,6 +97,9 @@ html.flip-2027 .pn-page .pn-hosts .pn-lab { color: var(--silver) }
 html.flip-2027 .pn-page .pn-host-list { list-style: none; margin: 16px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(181,181,181,.4); display: flex; flex-wrap: wrap; gap: 24px clamp(32px, 5vw, 80px) }
 html.flip-2027 .pn-page .pn-host-list a { display: flex; align-items: center; gap: 20px; text-decoration: none }
 html.flip-2027 .pn-page .pn-host-list .pn-mo-ph { width: 112px; flex: none }
+/* Both hosts the same shape (Ian, Dec 5): one portrait is cut as a circle, so both are circles in a round frame */
+html.flip-2027 .pn-page .pn-host-list .pn-mo-ph { border-radius: 50% }
+html.flip-2027 .pn-page .pn-host-list .pn-mo-ph img { aspect-ratio: 1; height: auto; object-fit: cover; border-radius: 50% }
 html.flip-2027 .pn-page .pn-hn { font: 500 clamp(34px, 3.6vw, 56px)/1 var(--cg); color: #fff }
 html.flip-2027 .pn-page .pn-host-list a:hover .pn-hn { text-decoration: underline; text-decoration-color: var(--silver); text-decoration-thickness: 2px; text-underline-offset: 6px }
 html.flip-2027 .pn-page #h-guests { margin-top: clamp(40px, 5vw, 64px) }
