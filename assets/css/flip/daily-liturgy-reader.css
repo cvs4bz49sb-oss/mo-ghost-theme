@@ -1,0 +1,176 @@
+/*
+ * /daily-liturgy/read/, the Jan 1 2027 design (flip/new). Ported from the
+ * mockup, MOCA website/previews/brand-landing-2026-12/daily-liturgy-reader/
+ * build.mjs. Every rule is scoped under html.flip-2027 .fdlr. The markup keeps
+ * the live hooks (.dlr-section, .dlr-label, .dlr-transition, .dlr-scripture,
+ * .dlr-line ...) that screen.css also styles, so those are restated here at
+ * higher specificity. Dark is the site's reading theme, html[data-theme="dark"].
+ * No italics anywhere on the Daily Liturgy (Ian, Dec 4).
+ */
+html.flip-2027 .fdlr { --g: max(20px, 4vw); --ss: "Source Serif 4", Georgia, serif; --gar: "EB Garamond", "Iowan Old Style", Georgia, serif; --copper: #9A6440; --copperL: #b8866a; --pale: #ECE9E3; --night: #1c1917;
+  --bg: var(--pale); --tx: #1c1917; --tx2: #4a4540; --rule: #d9c6a7; --acc: var(--copper); --accL: var(--copperL); --well: #f1e0c9;
+  display: block; background: var(--bg); color: var(--tx); font-family: var(--ss); line-height: normal; overflow-x: clip; padding: 0; margin: 0; max-width: none }
+html.flip-2027[data-theme="dark"] .fdlr { --bg: #1a1714; --tx: #e8ddd0; --tx2: #9a8e82; --rule: #3a322b; --acc: var(--copperL); --well: #241f1b }
+html.flip-2027 .fdlr *, html.flip-2027 .fdlr *::before, html.flip-2027 .fdlr *::after { box-sizing: border-box }
+html.flip-2027 .fdlr :is(em, i, cite, blockquote, q) { font-style: normal }
+html.flip-2027 .fdlr a { color: inherit }
+html.flip-2027 .fdlr button { font: inherit; color: inherit }
+html.flip-2027 .fdlr :is(a, button, select, summary):focus-visible { outline: 2px solid var(--acc); outline-offset: 3px }
+html.flip-2027 .fdlr .fdlr-src { display: none !important }
+html.flip-2027 .fdlr .fdlr-col { max-width: 680px; margin: 0 auto; padding-inline: max(var(--g), env(safe-area-inset-left, 0px)) }
+
+/* header: the Advent candle fading into near-black, the day, its episode */
+html.flip-2027 .fdlr .fdlr-hero { color: #fff; background: linear-gradient(to bottom, rgb(28 25 23 / 0) 0%, rgb(28 25 23 / .6) 30%, rgb(28 25 23) 54%), url("../../images/daily-liturgy-advent-hero-m-900.jpg") center -40px / 100% auto no-repeat, var(--night); padding-top: 150px }
+@media (min-width: 600px) { html.flip-2027 .fdlr .fdlr-hero { background: linear-gradient(to bottom, rgb(28 25 23 / .1) 0%, rgb(28 25 23 / .65) 40%, rgb(28 25 23) 72%), url("../../images/daily-liturgy-advent-hero-1600.jpg") center 30% / cover no-repeat, var(--night) } }
+@media (min-width: 841px) { html.flip-2027 .fdlr .fdlr-hero { padding-top: 190px } }
+html.flip-2027 .fdlr .fdlr-hero .fdlr-col { padding-bottom: 22px }
+html.flip-2027 .fdlr .fdlr-hlogo { display: block; width: 150px; height: auto; margin: 0 0 10px }
+html.flip-2027 .fdlr .fdlr-title { margin: 0; padding: 0; font: 400 34px/1.1 var(--gar); color: #fff; letter-spacing: 0; text-transform: none }
+html.flip-2027 .fdlr .fdlr-title[hidden], html.flip-2027 .fdlr .fdlr-season[hidden] { display: none }
+html.flip-2027 .fdlr .fdlr-season { margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.8) }
+
+/* the slim player: play, the episode and its progress, then −15, +15 and speed */
+html.flip-2027 .fdlr .fdlr-player { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; gap: 0 14px; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.18) }
+html.flip-2027 .fdlr .fdlr-player[hidden] { display: none }
+html.flip-2027 .fdlr .fdlr-pbtn { width: 50px; height: 50px; padding: 0; border: 0; border-radius: 50%; background: var(--copper); color: #fff; display: grid; place-items: center; cursor: pointer }
+html.flip-2027 .fdlr .fdlr-pbtn svg { width: 20px; height: 20px; grid-area: 1 / 1 }
+html.flip-2027 .fdlr .fdlr-pbtn svg[hidden] { display: none }
+html.flip-2027 .fdlr .fdlr-pk { margin: 0; font: 600 11px/1.3 var(--ss); letter-spacing: .18em; text-transform: uppercase; color: #d9b49a }
+html.flip-2027 .fdlr .fdlr-pk b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+html.flip-2027 .fdlr .fdlr-pk span { display: block; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0; text-transform: none; font-weight: 400; font-size: 13px; color: rgba(255,255,255,.8) }
+html.flip-2027 .fdlr .fdlr-scrub { position: relative; height: 3px; margin: 10px 0 5px; background: rgba(255,255,255,.25); cursor: pointer; touch-action: none }
+html.flip-2027 .fdlr .fdlr-scrub::after { content: ""; position: absolute; inset: -20px 0 }
+html.flip-2027 .fdlr .fdlr-scrub i { position: absolute; top: 0; bottom: 0; left: 0; width: 0; background: #fff }
+html.flip-2027 .fdlr .fdlr-times { display: flex; justify-content: space-between; font-size: 12px; line-height: 1.55; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.75) }
+html.flip-2027 .fdlr .fdlr-pc { display: flex; margin-right: -8px }
+html.flip-2027 .fdlr .fdlr-tb { min-width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; font: 600 14px/1 var(--ss); color: rgba(255,255,255,.88); font-variant-numeric: tabular-nums }
+html.flip-2027 .fdlr .fdlr-tb:hover { color: #d9b49a }
+html.flip-2027 .fdlr .fdlr-pnote { margin: 8px 0 0; font-size: 13px; color: rgba(255,255,255,.7) }
+html.flip-2027 .fdlr .fdlr-pnote[hidden] { display: none }
+
+/* ← Options → in one row */
+html.flip-2027 .fdlr .fdlr-navrow { position: relative; display: flex; justify-content: space-between; align-items: center; margin: 0 -11px; padding: 6px 0 0; max-width: none; border: 0 }
+html.flip-2027 .fdlr .fdlr-navrow[hidden] { display: none }
+html.flip-2027 .fdlr .fdlr-nb { width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; color: var(--tx) }
+html.flip-2027 .fdlr .fdlr-nb:disabled { color: var(--rule); cursor: default }
+html.flip-2027 .fdlr .fdlr-nb svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+html.flip-2027 .fdlr .fdlr-today { min-height: 44px; padding: 0 12px; border: 0; background: none; cursor: pointer; font-size: 15px; text-decoration: underline; text-decoration-color: var(--accL); text-underline-offset: 4px }
+html.flip-2027 .fdlr .fdlr-today[hidden] { display: none }
+html.flip-2027 .fdlr .fdlr-catch { margin: 0 0 8px; font-size: 15px; color: var(--tx2) }
+html.flip-2027 .fdlr .fdlr-catch[hidden] { display: none }
+html.flip-2027 .fdlr .fdlr-opts { max-width: none; margin: 0; text-align: left; border-bottom: 1px solid var(--rule) }
+html.flip-2027 .fdlr .fdlr-opts[hidden] { display: none }
+html.flip-2027 .fdlr .fdlr-opts summary { list-style: none; cursor: pointer; display: flex; align-items: center; min-height: 44px; width: fit-content; font: 400 15px/1.4 var(--ss); letter-spacing: 0; text-transform: none; color: var(--tx2) }
+html.flip-2027 .fdlr .fdlr-opts summary::-webkit-details-marker { display: none }
+html.flip-2027 .fdlr .fdlr-opts summary::after { content: none }
+/* Options sits in the middle of the arrow row while Today is hidden */
+html.flip-2027 .fdlr .fdlr-navrow ~ .fdlr-opts { margin-top: -44px; pointer-events: none }
+html.flip-2027 .fdlr .fdlr-navrow ~ .fdlr-opts > * { pointer-events: auto }
+html.flip-2027 .fdlr .fdlr-navrow ~ .fdlr-opts > summary { margin: 0 auto }
+html.flip-2027 .fdlr:has(.fdlr-today:not([hidden])) .fdlr-navrow ~ .fdlr-opts,
+html.flip-2027 .fdlr .fdlr-navrow[hidden] ~ .fdlr-opts { margin-top: 0 }
+html.flip-2027 .fdlr .fdlr-ob { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; padding: 0 0 12px }
+html.flip-2027 .fdlr .fdlr-pick { display: flex; flex-basis: 100%; gap: 0 20px; border: 0; border-radius: 0; overflow: visible }
+html.flip-2027 .fdlr .fdlr-pick.fdlr-exp { flex-basis: auto }
+html.flip-2027 .fdlr .fdlr-pick button { min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; cursor: pointer; font: 400 15px/1.55 var(--ss); letter-spacing: 0; text-transform: none; color: var(--tx) }
+html.flip-2027 .fdlr .fdlr-pick button.is-active, html.flip-2027 .fdlr .fdlr-pick button[aria-pressed="true"] { background: none; color: var(--tx); text-decoration: underline; text-decoration-color: var(--acc); text-underline-offset: 4px }
+html.flip-2027 .fdlr .fdlr-pick button:not(.is-active):hover { background: none; color: var(--acc) }
+html.flip-2027 .fdlr .fdlr-select { height: 44px; padding: 0 4px 0 0; border: 0; background: transparent; font: 400 15px var(--ss); color: var(--tx2) }
+
+/* the office: each part a section with a hairline under it */
+html.flip-2027 .fdlr .fdlr-body[hidden] { display: none }
+html.flip-2027 .fdlr .fdlr-sec { margin: 0; padding: 22px 0; border-bottom: 1px solid var(--rule) }
+html.flip-2027 .fdlr .dlr-transition { margin: 0 0 4px; font: 400 18px/1.4 var(--gar); color: var(--tx2); text-align: center }
+html.flip-2027 .fdlr .dlr-label { margin: 0 0 12px; padding: 0; font: 700 11px/1.35 var(--ss); letter-spacing: .15em; text-transform: uppercase; text-align: center; color: var(--acc) }
+html.flip-2027 .fdlr .fdlr-txt, html.flip-2027 .fdlr .fdlr-verse { margin: 0; font: 400 17px/1.8 var(--ss); color: var(--tx); text-align: left }
+html.flip-2027 .fdlr .fdlr-txt p { margin: 0 } html.flip-2027 .fdlr .fdlr-txt p + p { margin-top: .7em }
+html.flip-2027 .fdlr .fdlr-verse .dlr-line { display: block; padding-left: 1.2em; text-indent: -1.2em }
+html.flip-2027 .fdlr .fdlr-sc { margin: 0; padding: 0; border: 0; border-radius: 3px; background: var(--well); font: inherit; color: var(--tx) }
+html.flip-2027 .fdlr .dlr-scripture-ref { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; margin: 0; padding: 10px 14px; border: 0; background: none; cursor: pointer; text-align: left; font: 400 16px/1.3 var(--ss); letter-spacing: 0; color: var(--tx) }
+html.flip-2027 .fdlr .dlr-scripture-ref::after { content: ""; flex: none; width: 18px; height: 18px; margin: 0; border: 0; transform: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform .2s }
+html.flip-2027 .fdlr .dlr-scripture.is-collapsed .dlr-scripture-ref::after { transform: rotate(-90deg) }
+html.flip-2027 .fdlr .dlr-scripture-text { padding: 0 14px 14px; font: 400 16px/1.75 var(--ss); color: var(--tx) }
+html.flip-2027 .fdlr .dlr-scripture.is-collapsed .dlr-scripture-text { padding-bottom: 0 }
+html.flip-2027 .fdlr .dlr-scripture-text p { margin: 0 } html.flip-2027 .fdlr .dlr-scripture-text p + p { margin-top: .85em }
+html.flip-2027 .fdlr .dlr-scripture-text sup { font-size: .66em; font-weight: 600; color: var(--acc); vertical-align: .42em; line-height: 0; margin-right: .22em; font-variant-numeric: lining-nums }
+html.flip-2027 .fdlr .dlr-scripture-text .dlr-scripture-gap { margin: .85em 0 0; text-align: center; letter-spacing: 0; color: var(--tx2) }
+html.flip-2027 .fdlr .fdlr-bene { text-align: center }
+html.flip-2027 .fdlr .fdlr-bene .fdlr-txt { text-align: center }
+html.flip-2027 .fdlr .fdlr-orn { margin: 0 0 6px; font-size: 20px; line-height: 1; color: var(--acc); text-align: center }
+
+/* Advent reading from The Faith Received: a card under the Benediction */
+html.flip-2027 .fdlr .fdlr-adv { margin-top: 24px; border: 1px solid var(--rule); border-radius: 3px }
+html.flip-2027 .fdlr .fdlr-adv[hidden] { display: none }
+html.flip-2027 .fdlr .fdlr-adv summary { position: relative; list-style: none; cursor: pointer; padding: 16px 48px 16px 16px; display: grid; gap: 4px }
+html.flip-2027 .fdlr .fdlr-adv summary::-webkit-details-marker { display: none }
+html.flip-2027 .fdlr .fdlr-adv summary .dlr-label { display: block; text-align: left; margin: 0 0 4px }
+html.flip-2027 .fdlr .fdlr-chev { position: absolute; right: 14px; top: 50%; width: 18px; height: 18px; margin-top: -9px; transition: transform .2s; transform: rotate(-90deg) }
+html.flip-2027 .fdlr .fdlr-adv[open] .fdlr-chev { transform: none }
+html.flip-2027 .fdlr .fdlr-at { font: 400 22px/1.25 var(--gar); text-wrap: balance }
+html.flip-2027 .fdlr .fdlr-aa { font-size: 15px; color: var(--tx2) }
+html.flip-2027 .fdlr .fdlr-amb { display: flex; align-items: center; gap: 14px; margin: 18px 0 }
+html.flip-2027 .fdlr .fdlr-amb button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--copper); color: #fff; cursor: pointer; display: grid; place-items: center; flex: none }
+html.flip-2027 .fdlr .fdlr-amb svg { width: 18px; height: 18px }
+html.flip-2027 .fdlr .fdlr-amb .fdlr-pa { display: none }
+html.flip-2027 .fdlr .fdlr-amb [aria-pressed="true"] .fdlr-pa { display: block }
+html.flip-2027 .fdlr .fdlr-amb [aria-pressed="true"] .fdlr-pl { display: none }
+html.flip-2027 .fdlr .fdlr-amb span { font: 600 11px/1.3 var(--ss); letter-spacing: .18em; text-transform: uppercase; color: var(--acc) }
+html.flip-2027 .fdlr .fdlr-ab { padding: 2px 16px 18px; border-top: 1px solid var(--rule) }
+html.flip-2027 .fdlr .fdlr-asc { margin: 0; font-size: 14px; font-weight: 600; color: var(--acc) }
+html.flip-2027 .fdlr .fdlr-aq { margin-top: 10px; font-size: 17px; line-height: 1.8 }
+html.flip-2027 .fdlr .fdlr-aq p { margin: 0 } html.flip-2027 .fdlr .fdlr-aq p + p { margin-top: .7em }
+html.flip-2027 .fdlr .fdlr-aw { margin: 14px 0 0; font-size: 14px; color: var(--tx2); display: grid; gap: 6px }
+html.flip-2027 .fdlr .fdlr-aw a { color: var(--acc); font-weight: 600; text-underline-offset: 3px }
+
+/* loading, error, the Lord's Day */
+html.flip-2027 .fdlr .fdlr-loading, html.flip-2027 .fdlr .fdlr-error, html.flip-2027 .fdlr .fdlr-empty { padding: 40px 0; text-align: center }
+html.flip-2027 .fdlr :is(.fdlr-loading, .fdlr-error, .fdlr-empty)[hidden] { display: none }
+html.flip-2027 .fdlr .fdlr-loading p, html.flip-2027 .fdlr .fdlr-error p { margin: 0; font-size: 16px; color: var(--tx2) }
+html.flip-2027 .fdlr .fdlr-retry { margin-top: 14px; min-height: 44px; padding: 0 18px; border: 1px solid var(--rule); border-radius: 3px; background: none; cursor: pointer }
+html.flip-2027 .fdlr .fdlr-empty p { margin: 0 auto; max-width: 22em; font: 400 24px/1.35 var(--gar) }
+html.flip-2027 .fdlr .fdlr-empty a { display: inline-block; margin-top: 16px; color: var(--acc); font-weight: 600 }
+
+/* footer of the reader */
+html.flip-2027 .fdlr .fdlr-foot { padding: 24px 0 8px; text-align: center }
+html.flip-2027 .fdlr .fdlr-closing { margin: 0; font-size: 17px; line-height: 1.55 }
+html.flip-2027 .fdlr .fdlr-closing[hidden] { display: none }
+html.flip-2027 .fdlr .fdlr-apps { margin: 10px 0 0; font-size: 15px }
+html.flip-2027 .fdlr .fdlr-apps a { text-decoration-color: var(--accL); text-underline-offset: 4px }
+html.flip-2027 .fdlr .fdlr-partners { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 18px auto 8px }
+html.flip-2027 .fdlr .fdlr-partners .mo { height: 28px; width: auto }
+html.flip-2027 .fdlr .fdlr-partners .cd { height: 18px; width: auto }
+html.flip-2027 .fdlr .fdlr-partners i { width: 1px; height: 22px; background: var(--tx2); opacity: .5 }
+html.flip-2027[data-theme="dark"] .fdlr .fdlr-partners img { filter: invert(1) hue-rotate(180deg) }
+html.flip-2027 .fdlr .fdlr-prod { margin: 6px auto 0; max-width: 30em; font-size: 14px; line-height: 1.5; color: var(--tx2) }
+html.flip-2027 .fdlr .fdlr-flinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; margin: 0 }
+html.flip-2027 .fdlr .fdlr-flinks a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration-color: var(--accL); text-underline-offset: 4px }
+html.flip-2027 .fdlr .fdlr-copy { margin: 10px auto 30px; max-width: 34em; font-size: 12px; line-height: 1.5; color: var(--tx2) }
+
+/* the sign-up gate in the header */
+html.flip-2027 .fdlr .fdlr-gate-t { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.18); font: 400 26px/1.2 var(--gar) }
+html.flip-2027 .fdlr .fdlr-gate-d { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.8) }
+html.flip-2027 .fdlr .fdlr-gate-cta { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 12px; border-radius: 3px; background: var(--copper); color: #fff; text-decoration: none; font-size: 16px }
+html.flip-2027 .fdlr .fdlr-gate-sign { margin: 2px 0 0; text-align: center }
+html.flip-2027 .fdlr .fdlr-gate-sign a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration-color: rgba(255,255,255,.4); text-underline-offset: 4px }
+
+/* the follow-along line (dl-follow.css) in the season's place: copper */
+html.flip-2027 .fdlr .fdlr-body.is-following-along [data-mo-follow]::after { background: var(--acc) }
+
+/* The bottom player once the header player scrolls away is dl-follow.js's
+   .mo-player bar (it keeps its controls and the drag-to-open sheet). Dressed
+   as the mockup's dock: near-black, a copper round play button. */
+html.flip-2027 .mo-player.dlr-mini,
+html.flip-2027 .mo-player.app-pb.dlr-mini,
+html.flip-2027 .mo-player.app-pb.dlr-mini.is-open.is-collapsed { background: #1c1917; color: #fff; border-color: transparent; box-shadow: 0 14px 36px rgba(0,0,0,.3) }
+html.flip-2027 .mo-player.dlr-mini .mo-player-play { background: #9A6440; color: #fff; border-radius: 50% }
+html.flip-2027 .mo-player.dlr-mini .mo-player-scrub { --mo-rail: rgba(255,255,255,.25) }
+html.flip-2027 .mo-player.dlr-mini .mo-player-grip { background: rgba(255,255,255,.4) }
+html.flip-2027 .mo-player.dlr-mini :is(.mo-player-title, .mo-player-byline, .mo-player-time, .mo-player-skip, .mo-player-close) { color: #fff }
+html.flip-2027 .mo-player.dlr-mini .mo-player-art { box-shadow: none }
+
+@media (max-width: 360px) {
+  html.flip-2027 .fdlr .fdlr-player { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 0 10px }
+  html.flip-2027 .fdlr .fdlr-player .fdlr-pbtn { width: 44px; height: 44px }
+  html.flip-2027 .fdlr .fdlr-tb { min-width: 34px }
+  html.flip-2027 .fdlr .fdlr-pk { letter-spacing: .12em }
+}
