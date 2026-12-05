@@ -94,7 +94,7 @@ html.flip-2027 .lx-hd .lx-sub { margin: 0; max-width: 34em; color: var(--t-fg-2)
       eyebrows) becomes madder, the tan card rule becomes the system's rule. --font-display goes to Source
       Serif: IM Fell is set by hand on the few titles that reach 32px.
    ====================================================================================================== */
-html.flip-2027 :is(main.tfr-research, main.research-compare, main.faith-feature, main.tfr-tool, main.faith-doctrines-page, main.fr-res, main.faith-room, main#atlas, main.pins-main, .faith-port-dtc-page) {
+html.flip-2027 :is(main.tfr-research, main.research-compare, main.faith-feature, main.tfr-tool, main.faith-doctrines-page, main.fr-res, main.faith-room, main#atlas, main.pins-main) {
   --color-page: var(--t-page); --color-dark: var(--t-ink); --color-darkgrey: var(--t-fg-2); --color-muted: var(--t-fg-2);
   --color-secondary: var(--t-ink); --color-primary: var(--t-madder); --color-primary-text: var(--t-madder);
   --color-alert-text: var(--t-madder); --color-card-border: var(--t-rule-2); --color-rule: var(--t-rule);
@@ -163,9 +163,9 @@ html.flip-2027 main.faith-feature .frt-hub-card .frt-btn:hover { background: var
 }
 html.flip-2027 main.tfr-lexicon { overflow-x: clip }
 
-/* ================= The ported tools (Compare, Connections, the Dictionary): their own --bg/--fg set, re-pointed in the
+/* ================= The ported tools (Compare, Connections): their own --bg/--fg set, re-pointed in the
    light theme only. These pages are not the reader, Author or the Desk, whose Sepia and Dark read the same names. */
-html.flip-2027:not([data-theme="dark"]) :is(main.research-compare, main.pins-main, body.web-page, .faith-port-dtc-page) {
+html.flip-2027:not([data-theme="dark"]) :is(main.research-compare, main.pins-main, body.web-page) {
   --bg: var(--t-page); --card: #fff; --card-bg: #fff; --panel: #fff; --paper: var(--t-page);
   --fg: var(--t-ink); --ink: var(--t-ink); --muted: var(--t-fg-2); --faint: var(--t-fg-3);
   --accent: var(--t-ink); --accent2: var(--t-madder); --accent-soft: var(--t-rule-2); --gold: var(--t-ochre);
@@ -185,15 +185,6 @@ html.flip-2027 body.web-page #atlas select { border: 1px solid var(--t-rule-2); 
 html.flip-2027 body.web-page #explorer input:is([type="search"], [type="number"]):focus,
 html.flip-2027 body.web-page #atlas select:focus { outline: 3px solid var(--t-ochre); outline-offset: 2px; border-color: var(--t-ink) }
 html.flip-2027 body.web-page #explorer #prq { accent-color: var(--t-madder) }
-
-/* The Dictionary: its title bar becomes a compact linen plate, its search the system's field */
-html.flip-2027:not([data-theme="dark"]) .faith-port-dtc-page { --masthead: var(--t-linen); --masthead-ink: var(--t-ink); --font-display: var(--t-ss); --font-body: var(--t-ss); --sans: var(--t-ss) }
-html.flip-2027 .faith-port-dtc-page .top { padding: 18px var(--t-g) 16px; gap: 10px 18px; border-bottom: 1px solid var(--t-rule) }
-html.flip-2027 .faith-port-dtc-page .top .wm { font: 400 var(--t-d-3)/1 var(--t-fell); letter-spacing: -.012em }
-html.flip-2027 .faith-port-dtc-page .top .sub { font: 600 12px/1.3 var(--t-ss); font-style: normal; letter-spacing: .16em; text-transform: uppercase; opacity: 1; color: var(--t-fg-2) }
-html.flip-2027 .faith-port-dtc-page #q { border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff; color: var(--t-ink); font: 400 var(--t-m)/1.3 var(--t-ss); height: 44px }
-html.flip-2027 .faith-port-dtc-page #q:focus { outline: 3px solid var(--t-ochre); outline-offset: 2px; border-color: var(--t-ink) }
-html.flip-2027 .faith-port-dtc-page .welcome { font-style: normal; color: var(--t-fg-2) }
 
 /* ================= Shared controls across the tool bodies */
 /* Tabs: the system's tabs, an ochre rule under the chosen one */
