@@ -101,3 +101,5 @@
 <script defer src="{{asset "js/page/scripture-view.js"}}&amp;frv=633c328d4b412260"></script>
 {{!-- 2027: the Desk is free to read with an account, like Scripture (Ian, Dec 5), with the same gate and copy. Under flip/new only, so today's Desk stays open. --}}
 {{#> flip/new}}{{> "faith-received/_account-gate" source="feature-gate:tfr-scripture" description="Scripture, the Verse Desk and every citation are free to read with an account."}}{{/flip/new}}
+{{!-- The 2027 design's support band and beta strip, as _beta-band renders them. Only the new half: the old page never had the band. --}}
+{{#> flip/new}}{{> "flip/tfr-support"}}{{/flip/new}}

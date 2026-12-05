@@ -261,6 +261,8 @@ html.flip-2027.g-mobile .frm-dock button[aria-expanded="true"],
 html.flip-2027.g-mobile .frm-dock button[aria-pressed="true"] { color: var(--fg); box-shadow: inset 0 -2px var(--t-ochre); }
 html.flip-2027.g-mobile .frm-sheet { background: var(--bg); color: var(--fg); border-top: 2px solid var(--fg); border-radius: 0; font-family: var(--t-ss, "Source Serif 4", Georgia, serif); }
 html.flip-2027.g-mobile .frm-sheet :is(button, input, select) { font-family: inherit; border-radius: 3px; }
+/* Staff only: the Old/New toggle (base.css) sits 12px above the tab bar, 46px tall, over the panel's last rows. The panel scrolls them clear of it. */
+html.flip-staff.flip-2027.g-mobile .frm-sheet .frm-panel { padding-bottom: 80px; }
 
 /* Phone Tools: tabs over one panel; Language: three choices. */
 html.flip-2027.g-mobile .frm-sheet .frm-tabs { display: flex; gap: 0 18px; margin: 0 0 6px; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }

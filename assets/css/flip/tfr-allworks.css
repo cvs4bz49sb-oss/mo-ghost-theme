@@ -45,7 +45,7 @@ html.flip-2027 [data-room-shell] {
 html.flip-2027 [data-room-shell] .faith-room-panel { display: contents; }
 html.flip-2027 [data-room-shell] .faith-room-head { grid-area: head; }
 html.flip-2027 [data-room-shell] > .faith-room-views { grid-area: views; }
-html.flip-2027 [data-room-shell] [data-room-controls] { grid-area: filters; position: sticky; top: calc(var(--flip-head, 80px) + 16px); }
+html.flip-2027 [data-room-shell] [data-room-controls] { grid-area: filters; position: sticky; top: calc(var(--flip-head, 80px) + var(--t-rail-stick, 0px) + 16px); }
 html.flip-2027 [data-room-shell] [data-room-rail] { grid-area: rail; min-width: 0; }
 html.flip-2027 [data-room-shell] [data-room-list] { grid-area: list; min-width: 0; }
 html.flip-2027 [data-room-shell] [data-room-pager] { grid-area: pager; }

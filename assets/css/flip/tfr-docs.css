@@ -37,8 +37,11 @@ html.flip-2027 main.faith-doc .faith-doc-header .article-topic-tag {
   color: rgba(237,229,210,.82); background: none; border: 0; padding: 0; border-radius: 0;
   text-decoration: none; border-bottom: 1px solid rgba(237,229,210,.42); font: inherit; letter-spacing: inherit;
 }
-html.flip-2027 main.faith-doc .faith-doc-header .article-topic-tag + .article-topic-tag::before {
-  content: "·"; margin: 0 .7em; border: 0; color: rgba(237,229,210,.66);
+/* The separator trails each crumb, outside its underline, so a wrapped line never starts with it. */
+html.flip-2027 main.faith-doc .faith-doc-header .article-topic-tag + .article-topic-tag::before { content: none }
+html.flip-2027 main.faith-doc .faith-doc-header .article-topic-tag:not(:last-child) { position: relative; margin-right: 1.9em }
+html.flip-2027 main.faith-doc .faith-doc-header .article-topic-tag:not(:last-child)::after {
+  content: "·"; position: absolute; right: -1.25em; bottom: 1px; border: 0; color: rgba(237,229,210,.66);
 }
 html.flip-2027 main.faith-doc .faith-doc-header .article-title {
   font: 400 var(--t-d-2)/.92 var(--t-fell); letter-spacing: -.012em; color: var(--t-linen);
@@ -89,7 +92,7 @@ html.flip-2027 main.faith-doc .faith-view-toggle {
   margin: 0 0 clamp(22px, 2.6vw, 32px); padding: 12px 0; border-bottom: 1px solid var(--t-rule);
   background: var(--t-page);
 }
-html.flip-2027 main.faith-doc .faith-reading-controls { position: sticky; top: var(--flip-head, 80px); z-index: 15 }
+html.flip-2027 main.faith-doc .faith-reading-controls { position: sticky; top: calc(var(--flip-head, 80px) + var(--t-rail-stick, 0px)); z-index: 15 }
 html.flip-2027 main.faith-doc .faith-reading-controls:not(:has(> :not([hidden]))) { display: none }
 html.flip-2027 :is(main.faith-doc, main.faith-memorize) :is(.faith-toggle-switch, .faith-view-toggle-tab, .faith-reading-control, .faith-toc-toggle) {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; min-width: 38px;
