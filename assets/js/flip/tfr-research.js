@@ -4,6 +4,12 @@
 (function () {
   if (!document.documentElement.classList.contains("flip-2027")) return;
   const mode = window.location.hash.replace(/^#/, "").split("&")[0];
+  // Compare has its own page (Ian, Dec 5); an old /research/#compare address goes there, keeping any state after it.
+  if (mode === "compare") {
+    const rest = window.location.hash.replace(/^#compare&?/, "");
+    window.location.replace("/the-faith-received/compare/" + (rest ? "#" + rest : ""));
+    return;
+  }
   const title = document.getElementById("rx-desk-title");
   if (!mode || !title || !document.querySelector('[data-research-mode="' + CSS.escape(mode) + '"]')) return;
   window.addEventListener("load", () => title.scrollIntoView({ block: "start" }), { once: true });
