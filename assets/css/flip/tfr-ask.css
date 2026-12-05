@@ -63,10 +63,6 @@ html.flip-2027 #fra-workspace.fra #fra-show-archived { font: 600 var(--t-s)/1.3 
 html.flip-2027 #fra-workspace.fra #fra-show-archived[aria-pressed="false"],
 html.flip-2027 #fra-workspace.fra .fra-history-label:has(#fra-show-archived[aria-pressed="true"]) span { color: var(--fra-muted); }
 html.flip-2027 #fra-workspace.fra #fra-show-archived:hover { color: var(--fra-fg); }
-/* Explainer and helper lines (Ian, Dec 5): the welcome's dek, the sidebar's
-   note on where conversations are saved, and the keyboard hint. The save
-   state beside the composer stays. */
-html.flip-2027 #fra-workspace.fra :is(.fra-welcome > p, .fra-sidebar-foot p, .fra-key-hint) { display: none; }
 html.flip-2027 #fra-workspace.fra #fra-history-list :is(a, button) { border-radius: 0; border-bottom: 1px solid var(--fra-border); }
 html.flip-2027 #fra-workspace.fra .fra-empty-history { font-style: normal; color: var(--fra-muted); }
 html.flip-2027 #fra-workspace.fra .fra-sidebar-foot { border-top: 1px solid var(--fra-border); }
