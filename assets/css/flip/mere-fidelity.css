@@ -1,0 +1,228 @@
+/* Mere Fidelity, 2027 design (FLIP-PREP §3.3). Ported from the approved mockup's CSS with every
+   class prefixed mf- and every rule scoped under html.flip-2027, so screen.min.css (which loads
+   after this file) cannot reach in. The first rule puts the elements back to browser defaults,
+   which is what the mockup was drawn on. */
+html.flip-2027 .mf-page :where(h1, h2, h3, p, ol, ul, li, a, button, time, article, aside, nav, section, figure, figcaption, div, span, b, i, sup) { all: revert; box-sizing: border-box }
+html.flip-2027 .mf-page { font-size: 16px; line-height: normal; font-weight: 400; letter-spacing: normal; text-align: left; -webkit-font-smoothing: antialiased }
+html.flip-2027 .mf-page { --slate:#293038; --slate2:#20262C; --ivory:#ECE9E1; --olive:#B5B08A; --oliveD:#6F6A47; --stone:#9C9B93; --paper:#EFE6D4; --ink:#2D2927; --terra:#C1593C;
+  --fell:"IM Fell Great Primer", "Iowan Old Style", Georgia, serif; --ss:"Source Serif 4", Georgia, serif; --g: max(20px, 4vw); }
+html.flip-2027 .mf-page { color: var(--slate); font-family: var(--ss); overflow: hidden }
+html.flip-2027 .mf-page a { color: inherit }
+html.flip-2027 .mf-page img { max-width: 100%; height: auto }
+html.flip-2027 .mf-page .mf-pw { max-width: 1440px; margin: 0 auto; padding-left: max(var(--g), env(safe-area-inset-left, 0px)); padding-right: max(var(--g), env(safe-area-inset-right, 0px)) }
+html.flip-2027 .mf-page .mf-grain { position: relative; isolation: isolate }
+html.flip-2027 .mf-page .mf-grain::after { content: ""; position: absolute; inset: 0; background: url("../../images/flip/podcasts/grain.webp") 0 0/1000px 500px; mix-blend-mode: multiply; opacity: .3; pointer-events: none; z-index: 8 }
+html.flip-2027 .mf-page .mf-dark.mf-grain::after { mix-blend-mode: screen; opacity: .07 }
+html.flip-2027 .mf-page [data-fit] { display: inline-block; white-space: nowrap }
+html.flip-2027 .mf-page :focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+html.flip-2027 .mf-page .mf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+html.flip-2027 .mf-page .mf-pb, html.flip-2027 .mf-page .mf-pl-b { flex: none; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 3px; background: var(--slate); color: var(--ivory); cursor: pointer }
+html.flip-2027 .mf-page .mf-pb svg, html.flip-2027 .mf-page .mf-pl-b svg { width: 18px; height: 18px; fill: currentColor }
+html.flip-2027 .mf-page .mf-i-pause, html.flip-2027 .mf-page .mf-playing .mf-i-play { display: none }
+html.flip-2027 .mf-page .mf-playing .mf-i-pause { display: block }
+html.flip-2027 .mf-page .mf-pb:hover { background: #3a4450 }
+html.flip-2027 .mf-page .mf-hero { position: relative; background: var(--slate2); color: var(--ivory); padding-block: clamp(40px, 5vw, 80px) clamp(48px, 6vw, 96px); overflow: hidden }
+html.flip-2027 .mf-page .mf-hero .mf-etch-bg { position: absolute; inset: 0; background: url("../../images/flip/podcasts/rembrandt-disputing.webp") 62% 22%/cover no-repeat; opacity: .58 }
+html.flip-2027 .mf-page .mf-hero .mf-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(32,38,44,.05) 0%, rgba(32,38,44,.3) 30%, var(--slate2) 52%) }
+html.flip-2027 .mf-page .mf-hero .mf-pw { position: relative; z-index: 2 }
+html.flip-2027 .mf-page .mf-hero .mf-credit { margin: 0 0 clamp(90px, 13vw, 210px); text-align: right; font-size: 12px; opacity: .65 }
+html.flip-2027 .mf-page .mf-mast { display: grid; grid-template-columns: minmax(0, 32fr) minmax(0, 68fr); gap: clamp(18px, 2.4vw, 40px); align-items: end }
+html.flip-2027 .mf-page .mf-mast .mf-win { display: block; width: 100%; height: auto; margin-bottom: -2px; filter: drop-shadow(0 20px 30px rgba(0,0,0,.45)) }
+html.flip-2027 .mf-page .mf-hero h1 { margin: 0; font: 400 100px/.84 var(--fell); letter-spacing: -.01em; padding-bottom: .02em }
+html.flip-2027 .mf-page .mf-hero h1 .mf-w1 { color: var(--ivory) }
+html.flip-2027 .mf-page .mf-hero h1 .mf-w2 { color: var(--olive) }
+html.flip-2027 .mf-page .mf-sill { height: 3px; margin-top: clamp(12px, 1.3vw, 20px); background: var(--olive) }
+html.flip-2027 .mf-page .mf-tag { margin: clamp(22px, 2.4vw, 36px) 0 0; font: 400 clamp(28px, 3.2vw, 50px)/1.08 var(--fell); max-width: 26ch }
+html.flip-2027 .mf-page .mf-hero-foot { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(28px, 5vw, 90px); margin-top: clamp(32px, 3.6vw, 56px); align-items: start }
+html.flip-2027 .mf-page .mf-now { border-top: 1px solid rgba(236,233,225,.35); padding-top: 18px }
+html.flip-2027 .mf-page .mf-now-meta { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--olive) }
+html.flip-2027 .mf-page .mf-now-meta span:first-child { color: var(--ivory); margin-right: .9em }
+html.flip-2027 .mf-page .mf-now-meta .mf-nw { white-space: nowrap }
+html.flip-2027 .mf-page .mf-now h2 { margin: .45em 0 0; font: 400 clamp(30px, 3vw, 46px)/1.04 var(--fell) }
+html.flip-2027 .mf-page .mf-now h2 a { text-decoration: none }
+html.flip-2027 .mf-page .mf-now h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px }
+html.flip-2027 .mf-page .mf-now .mf-voices { margin: .6em 0 0; font-size: 17px; color: #cfcabd }
+html.flip-2027 .mf-page .mf-now .mf-desc { margin: .7em 0 0; font-size: 18px; line-height: 1.55; max-width: 40em }
+html.flip-2027 .mf-page .mf-pl { display: flex; align-items: center; gap: 16px; margin-top: 22px; padding: 12px; background: rgba(236,233,225,.07); border: 1px solid rgba(236,233,225,.18); border-radius: 3px }
+html.flip-2027 .mf-page .mf-pl-b { width: 56px; height: 56px; background: var(--olive); color: var(--slate) }
+html.flip-2027 .mf-page .mf-pl-b:hover { background: #c6c19c }
+html.flip-2027 .mf-page .mf-pl-t { flex: 1; min-width: 0 }
+html.flip-2027 .mf-page .mf-pl-bar { position: relative; height: 22px; cursor: pointer }
+html.flip-2027 .mf-page .mf-pl-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: rgba(236,233,225,.28) }
+html.flip-2027 .mf-page .mf-pl-bar .mf-blk { position: absolute; left: 0; top: 9px; height: 4px; width: 0; background: var(--olive) }
+html.flip-2027 .mf-page .mf-pl-time { display: flex; justify-content: space-between; font-size: 13px; color: #cfcabd; font-variant-numeric: tabular-nums }
+html.flip-2027 .mf-page .mf-pl-s { flex: none; min-width: 52px; height: 40px; border: 1px solid rgba(236,233,225,.35); border-radius: 3px; background: none; color: var(--ivory); font: 600 14px var(--ss); cursor: pointer }
+html.flip-2027 .mf-page .mf-side { border-top: 1px solid rgba(236,233,225,.35); padding-top: 18px }
+html.flip-2027 .mf-page .mf-side-h { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--olive) }
+html.flip-2027 .mf-page .mf-subs { list-style: none; margin: 0; padding: 0 }
+html.flip-2027 .mf-page .mf-subs a { display: flex; justify-content: space-between; align-items: baseline; padding: 13px 0; border-bottom: 1px solid rgba(236,233,225,.2); font-size: 17px; font-weight: 600; text-decoration: none }
+html.flip-2027 .mf-page .mf-subs a::after { content: "→"; font-weight: 400; color: var(--olive) }
+html.flip-2027 .mf-page .mf-subs a:hover { color: var(--olive) }
+html.flip-2027 .mf-page .mf-when { margin: 18px 0 0; font-size: 16px; line-height: 1.55; color: #cfcabd }
+html.flip-2027 .mf-page .mf-idx { background: var(--slate2); color: var(--ivory) }
+html.flip-2027 .mf-page .mf-idx ol { list-style: none; margin: 0 auto; padding-block: 16px; display: flex; flex-wrap: wrap; gap: 8px clamp(18px, 3vw, 48px) }
+html.flip-2027 .mf-page .mf-idx a { font-size: 13px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; text-decoration: none; color: #ddd8cb; display: inline-block; padding-block: 6px }
+html.flip-2027 .mf-page .mf-idx a:hover { color: var(--olive) }
+html.flip-2027 .mf-page .mf-ww { background: var(--paper); padding-block: clamp(56px, 7vw, 120px) clamp(64px, 8vw, 130px); overflow: hidden }
+html.flip-2027 .mf-page .mf-ww .mf-pw { position: relative }
+html.flip-2027 .mf-page .mf-ww-pre { position: relative; z-index: 3; margin: 0; font: 400 clamp(22px, 2.6vw, 40px)/1.1 var(--fell) }
+html.flip-2027 .mf-page .mf-ww-word { position: relative; z-index: 1; margin: .04em 0 0; font: 400 100px/.8 var(--fell); letter-spacing: -.012em; color: var(--slate) }
+html.flip-2027 .mf-page .mf-ww-word [data-fit] span { display: inline-block }
+html.flip-2027 .mf-page .mf-ww-word .mf-lt-l, html.flip-2027 .mf-page .mf-ww-word .mf-lt-d { will-change: transform }
+html.flip-2027 .mf-page .mf-ww-word .mf-lt-l { color: var(--oliveD) }
+html.flip-2027 .mf-page .mf-ww-post { position: relative; z-index: 3; margin: .1em 0 0; text-align: right; font: 400 clamp(22px, 2.6vw, 40px)/1.1 var(--fell) }
+html.flip-2027 .mf-page .mf-ww-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 90px); align-items: start; margin-top: calc(-1 * clamp(30px, 4.6vw, 76px)) }
+html.flip-2027 .mf-page .mf-ww-copy { position: relative; z-index: 3; padding-top: clamp(50px, 6.6vw, 110px) }
+html.flip-2027 .mf-page .mf-ww-copy .mf-ww-post { text-align: left; margin: 0 0 1.1em; font: 400 clamp(22px, 2.6vw, 40px)/1.1 var(--fell); max-width: none }
+html.flip-2027 .mf-page .mf-ww-copy p { margin: 0 0 1em; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.6; max-width: 32em }
+html.flip-2027 .mf-page .mf-ww-copy p.mf-lead { font: 400 clamp(26px, 2.4vw, 36px)/1.2 var(--fell); max-width: 20ch }
+html.flip-2027 .mf-page .mf-globe { position: relative; z-index: 2; margin: 0; will-change: transform }
+html.flip-2027 .mf-page .mf-gw { position: relative }
+html.flip-2027 .mf-page .mf-globe img { position: relative; display: block; width: 100%; clip-path: ellipse(49.6% 49.4% at 50% 50%); filter: drop-shadow(0 30px 40px rgba(45,41,39,.35)) }
+html.flip-2027 .mf-page .mf-globe .mf-blk { position: absolute; left: 4%; right: calc(-1 * var(--g) - 2px); top: 50%; bottom: -9%; background: var(--olive) }
+html.flip-2027 .mf-page .mf-globe figcaption { margin-top: calc(5% + 12px); font-size: 13px; color: #6b625c; text-align: right }
+html.flip-2027 .mf-page .mf-eps { background: var(--olive); padding-block: clamp(56px, 7vw, 120px) clamp(64px, 8vw, 120px) }
+html.flip-2027 .mf-page .mf-eps-head { position: relative; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); align-items: end; gap: clamp(12px, 2vw, 32px) }
+html.flip-2027 .mf-page .mf-ap { position: relative; margin: 0; aspect-ratio: 542 / 1100; width: 100%; max-width: 260px }
+html.flip-2027 .mf-page .mf-ap .mf-blk { position: absolute; left: -8%; right: 18%; top: 14%; bottom: -3%; background: var(--ivory) }
+html.flip-2027 .mf-page .mf-ap--paul { justify-self: end }
+html.flip-2027 .mf-page .mf-ap--paul .mf-blk { left: 18%; right: -8%; background: var(--slate) }
+html.flip-2027 .mf-page .mf-ap img { position: relative; display: block; width: 100%; height: 100% }
+html.flip-2027 .mf-page .mf-eps h2 { margin: 0 0 .35em; text-align: center; font: 400 clamp(54px, 8vw, 128px)/.86 var(--fell) }
+html.flip-2027 .mf-page .mf-eps h2 span { display: block }
+html.flip-2027 .mf-page .mf-eps-lede { margin: 0 auto; max-width: 30em; text-align: center; font-size: 18px; line-height: 1.55 }
+html.flip-2027 .mf-page .mf-eps-body { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(28px, 4vw, 72px); margin-top: clamp(40px, 5vw, 80px); border-top: 3px solid var(--slate); padding-top: 8px }
+html.flip-2027 .mf-page .mf-eps ol, html.flip-2027 .mf-page .mf-top ol { list-style: none; margin: 0; padding: 0 }
+html.flip-2027 .mf-page .mf-ep { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 18px; align-items: center; padding-block: 18px; border-bottom: 1px solid rgba(41,48,56,.32) }
+html.flip-2027 .mf-page .mf-ep-date { margin: 0; align-self: start; padding-top: 6px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase }
+html.flip-2027 .mf-page .mf-ep h3 { margin: 0; font: 400 clamp(24px, 2vw, 31px)/1.12 var(--fell) }
+html.flip-2027 .mf-page .mf-ep h3 a { text-decoration: none }
+html.flip-2027 .mf-page .mf-ep h3 a:hover { text-decoration: underline; text-underline-offset: 5px }
+html.flip-2027 .mf-page .mf-ep-v { margin: .35em 0 0; font-size: 15.5px; line-height: 1.4 }
+html.flip-2027 .mf-page .mf-ep-v span { white-space: nowrap; margin-left: .8em; padding-left: .8em; border-left: 1px solid rgba(41,48,56,.45) }
+html.flip-2027 .mf-page .mf-more { display: inline-block; margin-top: 24px; font-size: 16px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px }
+html.flip-2027 .mf-page .mf-top h3 { margin: 22px 0 6px; font: 400 clamp(28px, 2.4vw, 38px)/1 var(--fell) }
+html.flip-2027 .mf-page .mf-top li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-block: 12px; border-bottom: 1px solid rgba(41,48,56,.32); font-size: 16.5px; line-height: 1.35 }
+html.flip-2027 .mf-page .mf-top .mf-pb { width: 38px; height: 38px }
+html.flip-2027 .mf-page .mf-top .mf-pb svg { width: 14px; height: 14px }
+html.flip-2027 .mf-page .mf-tp { margin-top: clamp(64px, 8vw, 120px) }
+html.flip-2027 .mf-page .mf-tp h2 { margin: 0; font: 400 clamp(44px, 5.4vw, 84px)/.9 var(--fell) }
+html.flip-2027 .mf-page .mf-tp p.mf-tp-lede { margin: .7em 0 0; font-size: 18px }
+html.flip-2027 .mf-page .mf-tp ul { list-style: none; margin: clamp(24px, 3vw, 40px) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 0; font: 400 clamp(23px, 2.25vw, 36px)/1.3 var(--fell) }
+html.flip-2027 .mf-page .mf-tp li { display: inline; white-space: nowrap }
+html.flip-2027 .mf-page .mf-tp li:not(:last-child)::after { content: "·"; margin: 0 .42em 0 .3em; color: var(--oliveD) }
+html.flip-2027 .mf-page .mf-tp a { text-decoration: none; background-image: linear-gradient(var(--slate), var(--slate)); background-size: 0 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .3s }
+html.flip-2027 .mf-page .mf-tp a:hover { background-size: 100% 2px }
+html.flip-2027 .mf-page .mf-tp sup { font: 600 12px var(--ss); letter-spacing: .06em; margin-left: .25em; vertical-align: .9em; color: #4b4c3c }
+html.flip-2027 .mf-page .mf-hosts { background: var(--slate); color: var(--ivory); padding-block: clamp(56px, 7vw, 110px) clamp(64px, 8vw, 120px) }
+html.flip-2027 .mf-page .mf-etch { position: relative; margin: 0 calc(-1 * var(--g)); will-change: transform }
+html.flip-2027 .mf-page .mf-etch img { display: block; width: 100% }
+html.flip-2027 .mf-page .mf-etch figcaption { margin: 12px var(--g) 0; font-size: 13px; color: #a9a59a; text-align: right }
+html.flip-2027 .mf-page .mf-hosts h2 { position: relative; z-index: 2; margin: calc(-1 * clamp(40px, 6vw, 100px)) 0 0; font: 400 clamp(54px, 8vw, 128px)/.86 var(--fell); color: var(--ivory); text-shadow: 0 0 40px var(--slate), 0 0 18px var(--slate) }
+html.flip-2027 .mf-page .mf-duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 5vw, 96px); margin-top: clamp(32px, 4vw, 60px) }
+html.flip-2027 .mf-page .mf-host { display: grid; grid-template-columns: clamp(110px, 12vw, 180px) minmax(0, 1fr); gap: clamp(18px, 2vw, 30px); align-items: start }
+html.flip-2027 .mf-page .mf-host .mf-mo-ph { display: block; box-shadow: 10px 10px 0 var(--olive) }
+html.flip-2027 .mf-page .mf-host img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover }
+html.flip-2027 .mf-page .mf-host h3 { margin: 0; font: 400 clamp(32px, 3.2vw, 50px)/1 var(--fell) }
+html.flip-2027 .mf-page .mf-host p { margin: .7em 0 0; font-size: 17px; line-height: 1.55; color: #ddd8cb }
+html.flip-2027 .mf-page .mf-host a { font-weight: 600; text-decoration: underline; text-decoration-color: var(--olive); text-decoration-thickness: 2px; text-underline-offset: 4px }
+html.flip-2027 .mf-page .mf-with { margin-top: clamp(44px, 5vw, 80px); border-top: 1px solid rgba(236,233,225,.3); padding-top: 26px; display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); gap: 18px clamp(20px, 3vw, 48px); align-items: center }
+html.flip-2027 .mf-page .mf-with > p { margin: 0; font: 400 clamp(24px, 2.2vw, 34px)/1 var(--fell); color: var(--olive) }
+html.flip-2027 .mf-page .mf-with div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: center }
+html.flip-2027 .mf-page .mf-with .mf-mo-ph { display: block }
+html.flip-2027 .mf-page .mf-with img { width: 64px; height: 64px; object-fit: cover; display: block }
+html.flip-2027 .mf-page .mf-with b { display: block; font: 400 22px/1.1 var(--fell) }
+html.flip-2027 .mf-page .mf-with span { font-size: 14px; color: #c6c1b4 }
+html.flip-2027 .mf-page .mf-mem { background: var(--ivory); padding-block: clamp(64px, 8vw, 130px) }
+html.flip-2027 .mf-page .mf-mem .mf-pw { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 110px); align-items: center }
+html.flip-2027 .mf-page .mf-ph { position: relative; margin: 0 }
+html.flip-2027 .mf-page .mf-ph .mf-blk { position: absolute; left: 12%; right: -7%; top: -9%; bottom: 22%; background: var(--terra) }
+html.flip-2027 .mf-page .mf-ph .mf-mo-ph { position: relative; display: block }
+html.flip-2027 .mf-page .mf-ph img { display: block; width: 100% }
+html.flip-2027 .mf-page .mf-mem h2 { margin: 0; font: 400 clamp(40px, 4.6vw, 72px)/.96 var(--fell) }
+html.flip-2027 .mf-page .mf-mem p { margin: 1em 0 0; font-size: 19px; line-height: 1.6; max-width: 30em }
+html.flip-2027 .mf-page .mf-mem .mf-price { font: 400 clamp(26px, 2.4vw, 34px)/1 var(--fell); margin-top: 1.1em }
+html.flip-2027 .mf-page .mf-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 28px }
+html.flip-2027 .mf-page .mf-btn { display: inline-block; background: var(--terra); color: #fff !important; padding: 15px 26px; border-radius: 3px; font-weight: 600; font-size: 17px; text-decoration: none }
+html.flip-2027 .mf-page .mf-btn:hover { background: #a94a30 }
+html.flip-2027 .mf-page .mf-cta a:not(.mf-btn) { font-weight: 600; font-size: 16px; text-decoration: underline; text-decoration-color: var(--terra); text-decoration-thickness: 2px; text-underline-offset: 5px }
+html.flip-2027 .mf-page .mf-src { max-width: 1440px; margin: 0 auto; padding: 28px var(--g) 0; font-size: 13px; line-height: 1.6; color: #6b625c }
+html.flip-2027 .mf-page .mf-src p { margin: 0; max-width: 70em }
+html.flip-2027 .mf-page .mf-dock { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; background: var(--slate2); color: var(--ivory); transform: translateY(105%); transition: transform .35s ease; box-shadow: 0 -10px 30px rgba(0,0,0,.25); font-family: var(--ss) }
+html.flip-2027 .mf-page .mf-dock.mf-on { transform: none }
+html.flip-2027 .mf-page .mf-dock .mf-pw { display: flex; align-items: center; gap: 16px; padding-block: 10px; padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)) }
+html.flip-2027 .mf-page .mf-dock .mf-pl-b { width: 44px; height: 44px }
+html.flip-2027 .mf-page .mf-dock .mf-pl-b svg { width: 16px; height: 16px }
+html.flip-2027 .mf-page .mf-dock-t { flex: 1; min-width: 0 }
+html.flip-2027 .mf-page .mf-dock-t b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 400 19px/1.2 var(--fell) }
+html.flip-2027 .mf-page .mf-dock .mf-pl-bar { height: 16px }
+html.flip-2027 .mf-page .mf-dock .mf-pl-bar::before { top: 7px }
+html.flip-2027 .mf-page .mf-dock .mf-pl-bar .mf-blk { top: 6px }
+html.flip-2027 .mf-page .mf-dock-time { flex: none; font-size: 13px; color: #cfcabd; font-variant-numeric: tabular-nums }
+html.flip-2027 .mf-page .mf-dock-x { flex: none; width: 40px; height: 40px; border: 0; background: none; color: #cfcabd; font-size: 22px; cursor: pointer }
+html.flip-2027 .mf-page.mf-js .mf-rv { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1) }
+html.flip-2027 .mf-page.mf-js .mf-rv.mf-in { opacity: 1; transform: none }
+html.flip-2027 .mf-page.mf-js [data-fit] { visibility: hidden }
+html.flip-2027 .mf-page.mf-fitted [data-fit] { visibility: visible }
+html.flip-2027 .mf-page .mf-mo-ph { box-sizing:border-box; padding:6px; background:transparent; border:1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius:6px }
+html.flip-2027 .mf-page .mf-mo-ph img { display:block; border-radius:6px }
+html.flip-2027 .mf-page .mf-mo-ph--fill img { position:absolute; inset:6px; width:calc(100% - 12px); height:calc(100% - 12px); max-width:none; object-fit:cover }
+@media (prefers-reduced-motion: reduce) {
+  html.flip-2027 .mf-page.mf-js .mf-rv { opacity: 1; transform: none; transition: none }
+  html.flip-2027 .mf-page .mf-dock { transition: none }
+}
+@media (max-width: 960px) {
+  html.flip-2027 .mf-page .mf-hero-foot { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 .mf-page .mf-ww-grid { grid-template-columns: minmax(0, 1fr); margin-top: 0 }
+  html.flip-2027 .mf-page .mf-globe { order: -1; margin-top: calc(-1 * clamp(20px, 5vw, 60px)) }
+  html.flip-2027 .mf-page .mf-ww-copy { padding-top: 0 }
+  html.flip-2027 .mf-page .mf-eps-body { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 .mf-page .mf-mem .mf-pw { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 .mf-page .mf-ph { margin-right: 6% }
+  html.flip-2027 .mf-page .mf-with { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  html.flip-2027 .mf-page .mf-with > p { grid-column: 1 / -1 }
+}
+@media (max-width: 640px) {
+  html.flip-2027 .mf-page .mf-eps-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 0 }
+  html.flip-2027 .mf-page .mf-eps-head > div { grid-column: 1 / -1; grid-row: 1 }
+  html.flip-2027 .mf-page .mf-ap { grid-row: 2; max-width: 150px; margin-top: 24px }
+  html.flip-2027 .mf-page .mf-ep { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px }
+  html.flip-2027 .mf-page .mf-ep-date { grid-column: 1 / -1; padding-top: 0 }
+  html.flip-2027 .mf-page .mf-ep-v span { display: block; margin: 2px 0 0; padding: 0; border: 0 }
+  html.flip-2027 .mf-page .mf-duo { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 .mf-page .mf-host { grid-template-columns: 96px minmax(0, 1fr) }
+  html.flip-2027 .mf-page .mf-host .mf-mo-ph { box-shadow: 6px 6px 0 var(--olive) }
+  html.flip-2027 .mf-page .mf-with { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 .mf-page .mf-pl { gap: 10px; padding: 10px }
+  html.flip-2027 .mf-page .mf-pl-s { min-width: 44px }
+  html.flip-2027 .mf-page .mf-subs { gap: 8px 20px }
+  html.flip-2027 .mf-page .mf-subs b { flex-basis: 100% }
+  html.flip-2027 .mf-page .mf-now .mf-desc { font-size: 17px }
+  html.flip-2027 .mf-page .mf-dock-time { display: none }
+  html.flip-2027 .mf-page .mf-ww-pre { font-size: 5.05vw }
+  html.flip-2027 .mf-page .mf-hosts h2 { margin-top: 14px }
+  html.flip-2027 .mf-page .mf-etch figcaption { text-align: left }
+  html.flip-2027 .mf-page .mf-mast { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 .mf-page .mf-mast .mf-win { width: 64%; margin: 0 0 14px }
+  html.flip-2027 .mf-page .mf-hero .mf-credit { margin-bottom: 34vw }
+  html.flip-2027 .mf-page .mf-tag { font-size: 25px }
+  html.flip-2027 .mf-page .mf-now-meta span:first-child { display: block; margin-bottom: 6px }
+}
+/* Not in the mockup: the full archive, the guest list, transcript links and the topic view the
+   live page has (FLIP-PREP D3), drawn in the mockup's own type. */
+html.flip-2027 .mf-page .mf-more { background: none; border: 0; padding: 0; color: inherit; font-family: inherit; cursor: pointer }
+html.flip-2027 .mf-page .mf-voices a, html.flip-2027 .mf-page .mf-ep-v a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px }
+html.flip-2027 .mf-page .mf-ep-v :first-child { margin-left: 0; padding-left: 0; border-left: 0 }
+html.flip-2027 .mf-page .mf-tp-sub { margin: clamp(40px, 5vw, 72px) 0 0; font: 400 clamp(28px, 2.4vw, 38px)/1 var(--fell) }
+html.flip-2027 .mf-page .mf-tp ul.mf-tp-guests { margin-top: 16px; font-size: clamp(20px, 1.8vw, 28px) }
+html.flip-2027 .mf-page .mf-tv { margin-top: clamp(32px, 4vw, 56px); border-top: 3px solid var(--slate); padding-top: 18px }
+html.flip-2027 .mf-page .mf-tv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px }
+html.flip-2027 .mf-page .mf-tv-head h3 { margin: 0; font: 400 clamp(28px, 2.4vw, 38px)/1.05 var(--fell); outline: 0 }
+html.flip-2027 .mf-page .mf-tv-x { background: none; border: 0; padding: 0; color: inherit; cursor: pointer; font: 600 16px var(--ss); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px }
+html.flip-2027 .mf-page .mf-tp a[aria-current] { background-size: 100% 2px }
+/* The site's phone tab bar (partials/app-tabbar.hbs) is 53px plus the safe area at 840px and below. */
+@media (max-width: 840px) {
+  html.flip-2027 .mf-page .mf-dock { bottom: calc(53px + env(safe-area-inset-bottom, 0px)) }
+}
+/* The reset above also drops the browser's [hidden] rule; put it back last so it wins ties. */
+html.flip-2027 .mf-page [hidden] { display: none }
