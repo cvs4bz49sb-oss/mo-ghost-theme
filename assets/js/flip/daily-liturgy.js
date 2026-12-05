@@ -140,7 +140,7 @@
     $("[data-fdl-k]").textContent = `Today · ${longDate(today)}`;
     const t = $("[data-fdl-t]"), op = $("[data-fdl-op]"), sun = $("[data-fdl-sun]");
     const weeks = Math.floor((today - Y.cur.start) / 864e5 / 7) + 1;
-    t.textContent = dev && isToday ? titleOf(dev[0]) : (["Christmas", "Holy Week", "Pentecost"].includes(Y.cur.name) ? Y.cur.name : `Week ${weeks} of ${Y.cur.name}`);
+    t.textContent = dev && isToday ? titleOf(dev[0]) : S.day || (["Christmas", "Holy Week", "Pentecost"].includes(Y.cur.name) ? Y.cur.name : `Week ${weeks} of ${Y.cur.name}`);
     if (dev && dev[2]) {
       op.innerHTML = dev[2].split("\n").filter(Boolean).map((l) => `<span>${esc(curly(l))}</span>`).join("");
       op.hidden = false;
