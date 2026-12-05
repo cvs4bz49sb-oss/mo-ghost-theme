@@ -234,8 +234,8 @@ html.flip-2027 .fdl .fdl-status { margin: 0; font-size: 15px; line-height: 1.5; 
 html.flip-2027 .fdl .fdl-status:empty { display: none }
 html.flip-2027 .fdl .fdl-status.is-error { color: #8E3B2E }
 html.flip-2027 .fdl .site-form-success { margin-top: 30px; padding: 22px 0 0; border-top: 2px solid var(--ink) }
-html.flip-2027 .fdl .site-form-success .eyebrow { margin: 0; font: 600 12px/1.3 var(--ss); letter-spacing: .2em; text-transform: uppercase; color: var(--sct) }
-html.flip-2027 .fdl .site-form-success h3 { margin: 8px 0 0; font: 400 clamp(30px, 2.6vw, 40px)/1.1 var(--gar) }
+html.flip-2027 .fdl .site-form-success .eyebrow { display: none }
+html.flip-2027 .fdl .site-form-success h3 { margin: 0; font: 400 clamp(30px, 2.6vw, 40px)/1.1 var(--gar) }
 html.flip-2027 .fdl .site-form-success em { font-style: normal }
 html.flip-2027 .fdl .site-form-success p:last-child { margin: 10px 0 0; font-size: 17px; line-height: 1.5 }
 html.flip-2027 .fdl .site-form-success:focus { outline: none }
