@@ -1,0 +1,125 @@
+/* TFR single-work and curated topic pages, 2027 design (FLIP-PREP §1 rows
+   20 and 10, wave 1). One stylesheet for every page built on the
+   generated .faith-doc partials: the 56 work landings (the 47 that 301 to
+   the reader never render; nine still do) and the 13 curated topics. The
+   header becomes a plate (ink for works, slate for topics); the intro,
+   contents drawer, sections and topic filters move to the new type and
+   palette. No markup or hook changes. Loads inside flip/new only. */
+
+html.flip-2027 main.faith-doc {
+  --linen: #EDE5D2; --ink: #211912; --ultra: #1E2D47; --madder: #A3312A;
+  --ochre: #C4983F; --mauve: #5C4352; --slate: #56625E; --umber: #5A3F27; --page: #FBFAF7;
+  --fell: "IM Fell Great Primer", "Iowan Old Style", Georgia, serif;
+  --ss: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  --fg-2: rgba(33,25,18,.74); --fg-3: rgba(33,25,18,.64);
+  --rule: rgba(33,25,18,.16); --rule-2: rgba(33,25,18,.36); --leader: rgba(33,25,18,.36);
+  --g: max(16px, 4vw);
+  --plate: var(--ink);
+  background: var(--page);
+  color: var(--ink);
+}
+html.flip-2027 main.faith-doc.faith-doc--topic { --plate: var(--slate) }
+
+/* Plate header */
+html.flip-2027 main.faith-doc .faith-doc-header {
+  background: var(--plate); background-image: none; color: var(--linen); text-align: left;
+  padding: clamp(36px, 5vw, 76px) 0 clamp(32px, 4vw, 56px); margin: 0; border: 0;
+}
+html.flip-2027 main.faith-doc .faith-doc-header::before,
+html.flip-2027 main.faith-doc .faith-doc-header::after,
+html.flip-2027 main.faith-doc .faith-doc-header .article-header-inner::before,
+html.flip-2027 main.faith-doc .faith-doc-header .article-header-inner::after { content: none }
+html.flip-2027 main.faith-doc .faith-doc-header .article-header-inner {
+  max-width: 1440px; margin: 0 auto; text-align: left;
+  padding-left: max(var(--g), env(safe-area-inset-left, 0px)); padding-right: max(var(--g), env(safe-area-inset-right, 0px));
+}
+html.flip-2027 main.faith-doc .faith-doc-header .article-topic { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; width: auto; display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: flex-start; margin: 0 0 clamp(14px, 2vw, 26px) }
+html.flip-2027 main.faith-doc .faith-doc-header .article-topic-tag {
+  background: none; border: 0; border-bottom: 1px solid rgba(237,229,210,.42); border-radius: 0; padding: 0;
+  font: 600 12px/1.3 var(--ss); letter-spacing: .2em; text-transform: uppercase; color: rgba(237,229,210,.82); text-decoration: none;
+}
+html.flip-2027 main.faith-doc .faith-doc-header .article-topic-tag:hover { border-color: currentColor }
+html.flip-2027 main.faith-doc .faith-doc-header .article-title {
+  margin: 0 0 clamp(14px, 2vw, 24px); max-width: 14em; font: 400 clamp(56px, 7.6vw, 128px)/.9 var(--fell); letter-spacing: -.012em;
+  color: var(--linen); text-align: left; text-transform: none;
+}
+html.flip-2027 main.faith-doc .faith-doc-dek {
+  display: inline-block; margin: 0 0 clamp(16px, 2vw, 24px); padding-bottom: 6px; border-bottom: 2px solid var(--ochre);
+  font: 400 clamp(22px, 2vw, 30px)/1.2 var(--ss); font-style: normal; color: var(--linen); text-align: left;
+}
+html.flip-2027 main.faith-doc .faith-doc-description { max-width: 34em; margin: 0 0 clamp(18px, 2.4vw, 30px); font: 400 18px/1.55 var(--ss); color: rgba(237,229,210,.86); text-align: left }
+html.flip-2027 main.faith-doc .faith-doc-rule { display: none }
+html.flip-2027 main.faith-doc .faith-doc-actions { justify-content: flex-start; gap: 10px }
+html.flip-2027 main.faith-doc .faith-doc-actions button,
+html.flip-2027 main.faith-doc .faith-doc-actions a {
+  display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border: 2px solid var(--linen); border-radius: 3px;
+  background: transparent; color: var(--linen); font: 600 15px/1.2 var(--ss); letter-spacing: 0; text-transform: none;
+}
+html.flip-2027 main.faith-doc .faith-doc-actions button:hover,
+html.flip-2027 main.faith-doc .faith-doc-actions a:hover { background: var(--linen); color: var(--ink) }
+html.flip-2027 main.faith-doc .faith-doc-toc-toggle-icon span { background: currentColor }
+
+/* Introduction */
+html.flip-2027 main.faith-doc .faith-intro { background: var(--linen); padding-block: clamp(20px, 2.6vw, 34px); border: 0 }
+html.flip-2027 main.faith-doc .faith-intro-summary { font: 600 16px/1.3 var(--ss); letter-spacing: 0; text-transform: none; color: var(--ink) }
+html.flip-2027 main.faith-doc .faith-intro-summary-label { text-decoration: underline; text-decoration-color: var(--ochre); text-decoration-thickness: 2px; text-underline-offset: 5px }
+html.flip-2027 main.faith-doc .faith-intro-prose { font: 400 19px/1.62 var(--ss); color: var(--ink) }
+html.flip-2027 main.faith-doc .faith-intro-prose.hero-excerpt-dropcap::first-letter { font-family: var(--fell); color: var(--madder) }
+
+/* Reading surface */
+html.flip-2027 main.faith-doc .faith-doc-body { background: var(--page) }
+html.flip-2027 main.faith-doc .faith-doc-body .article-content,
+html.flip-2027 main.faith-doc .faith-section-body { font-family: var(--ss); color: var(--ink) }
+html.flip-2027 main.faith-doc .faith-section-details { border: 0; border-bottom: 1px solid var(--rule); background: transparent }
+html.flip-2027 main.faith-doc .faith-section-summary { color: var(--ink) }
+html.flip-2027 main.faith-doc .faith-section-numeral,
+html.flip-2027 main.faith-doc .faith-edwards-number,
+html.flip-2027 main.faith-doc .faith-thesis-number { font: 600 13px/1.4 var(--ss); letter-spacing: .14em; color: var(--madder); font-variant-numeric: lining-nums }
+html.flip-2027 main.faith-doc .faith-section-title { font: 600 clamp(18px, 1.4vw, 22px)/1.3 var(--ss); letter-spacing: -.005em; color: var(--ink); text-transform: none }
+html.flip-2027 main.faith-doc .faith-section-summary:hover .faith-section-title { color: var(--madder) }
+html.flip-2027 main.faith-doc .faith-edwards-text,
+html.flip-2027 main.faith-doc .faith-thesis-text,
+html.flip-2027 main.faith-doc .faith-edwards-preamble { font-family: var(--ss); color: var(--ink) }
+html.flip-2027 main.faith-doc .faith-chev { color: var(--fg-3) }
+html.flip-2027 main.faith-doc .faith-toggle-switch { border-radius: 3px; font-family: var(--ss); letter-spacing: 0; text-transform: none }
+
+/* Contents drawer */
+html.flip-2027 main.faith-doc .faith-toc-sidebar { background: var(--page); border-color: var(--rule) }
+html.flip-2027 main.faith-doc .faith-toc-label-heading { font: 600 12px/1.3 var(--ss); letter-spacing: .2em; text-transform: uppercase; color: var(--fg-2) }
+html.flip-2027 main.faith-doc .faith-toc-item { border-bottom: 1px solid var(--rule) }
+html.flip-2027 main.faith-doc .faith-toc-item a { color: var(--ink); font-family: var(--ss) }
+html.flip-2027 main.faith-doc .faith-toc-item a:hover .faith-toc-label { color: var(--madder) }
+html.flip-2027 main.faith-doc .faith-toc-num { color: var(--madder); font-family: var(--ss) }
+
+/* Curated topics: filters, the synthesis and the groups */
+html.flip-2027 main.faith-doc .faith-topic-synthesis { background: var(--linen); border: 0 }
+html.flip-2027 main.faith-doc .faith-topic-filters { border-bottom: 1px solid var(--rule); padding-bottom: 14px }
+html.flip-2027 main.faith-doc .faith-filter-label { font: 600 12px/1.3 var(--ss); letter-spacing: .2em; text-transform: uppercase; color: var(--fg-2) }
+html.flip-2027 main.faith-doc .faith-filter-pill {
+  background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 6px 0 4px; margin-right: 14px;
+  font: 600 15px/1.2 var(--ss); letter-spacing: 0; text-transform: none; color: var(--fg-2);
+}
+html.flip-2027 main.faith-doc .faith-filter-pill:hover { color: var(--ink); border-color: var(--rule-2) }
+html.flip-2027 main.faith-doc .faith-filter-pill.is-active { background: none; color: var(--ink); border-color: var(--ochre) }
+html.flip-2027 main.faith-doc .faith-topic-group { border: 0; border-top: 2px solid var(--ink); background: transparent; border-radius: 0; box-shadow: none; margin-top: clamp(24px, 3vw, 40px) }
+html.flip-2027 main.faith-doc .faith-topic-group .eyebrow { font: 600 12px/1.3 var(--ss); letter-spacing: .2em; text-transform: uppercase; color: var(--fg-3) }
+html.flip-2027 main.faith-doc .faith-topic-group .section-heading { font: 400 clamp(32px, 2.8vw, 44px)/1 var(--fell); letter-spacing: -.012em; color: var(--ink); text-transform: none }
+html.flip-2027 main.faith-doc .faith-topic-group-count,
+html.flip-2027 main.faith-doc .faith-topic-group-author { font: 400 15px/1.4 var(--ss); color: var(--fg-2); letter-spacing: 0; text-transform: none }
+html.flip-2027 main.faith-doc .faith-topic-row { border-bottom: 1px solid var(--rule) }
+html.flip-2027 main.faith-doc .faith-topic-row-label { font: 600 16.5px/1.35 var(--ss); color: var(--ink); letter-spacing: 0; text-transform: none }
+html.flip-2027 main.faith-doc .faith-topic-row-link:hover .faith-topic-row-label { color: var(--madder) }
+html.flip-2027 main.faith-doc .faith-topic-row-meta { font: 400 13.5px/1.45 var(--ss); color: var(--fg-3); letter-spacing: 0; text-transform: none }
+html.flip-2027 main.faith-doc .faith-topic-row-excerpt,
+html.flip-2027 main.faith-doc .faith-topic-row-snippet { font: 400 15.5px/1.55 var(--ss); color: var(--fg-2) }
+html.flip-2027 main.faith-doc .faith-topic-row-read { font: 600 14.5px/1.3 var(--ss); color: var(--ink); text-decoration: underline; text-decoration-color: var(--ochre); text-underline-offset: 4px; letter-spacing: 0; text-transform: none }
+
+/* Beta band */
+html.flip-2027 main.faith-doc .lp-beta { background: var(--page); color: var(--ink); border-top: 1px solid var(--rule) }
+html.flip-2027 main.faith-doc .lp-beta .lp-num { font: 600 12px/1.3 var(--ss); letter-spacing: .2em; text-transform: uppercase; color: var(--madder) }
+html.flip-2027 main.faith-doc .lp-beta p { font-family: var(--ss) }
+html.flip-2027 main.faith-doc .lp-beta .fr-btn { border: 2px solid var(--ink); border-radius: 3px; background: transparent; color: var(--ink); font: 600 15px/1.2 var(--ss); letter-spacing: 0; text-transform: none }
+
+@media (max-width: 560px) {
+  html.flip-2027 main.faith-doc .faith-doc-header .article-title { font-size: clamp(44px, 12vw, 64px) }
+}
