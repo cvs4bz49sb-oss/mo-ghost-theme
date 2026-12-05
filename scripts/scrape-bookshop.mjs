@@ -112,7 +112,7 @@ function parseBooks(html) {
       title,
       author,
       slug,
-      url: `https://bookshop.org${slug}?aid=mereorthodoxy`,
+      url: `https://bookshop.org${slug}?affiliate=13748`,
     });
   }
 
@@ -135,7 +135,7 @@ async function main() {
     data.categories.push({
       id: cat.slug.replace(/-[a-f0-9]{4,}.*$/, "").replace(/-/g, "-"),
       label: cat.label,
-      listUrl: `https://bookshop.org/lists/${cat.slug}`,
+      listUrl: `https://bookshop.org/lists/${cat.slug}?affiliate=13748`,
       books,
     });
     // Be polite
