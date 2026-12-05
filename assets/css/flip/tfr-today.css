@@ -1,0 +1,89 @@
+/* TFR Today, 2027 design (FLIP-PREP 3.15). Ported from the mockup
+   website/previews/tfr-pages-2026-12/today/build.mjs (td- rules). The t-
+   system (plates, buttons, type, tokens) comes from tfr-system.css. */
+
+html.flip-2027 .tdy-page .td-plate { padding-bottom: clamp(40px, 5vw, 72px) }
+html.flip-2027 .tdy-page .td-plate > .t-wrap { align-items: start }
+html.flip-2027 .tdy-page .td-plate h1 { padding-bottom: 0; line-height: .86 }
+html.flip-2027 .tdy-page .td-date { margin: clamp(14px, 1.8vw, 24px) 0 0; font: 400 var(--d-3)/1 var(--fell); letter-spacing: -.01em; font-variant-numeric: lining-nums }
+html.flip-2027 .tdy-page .td-plate .t-lede { margin: clamp(16px, 2vw, 24px) 0 clamp(20px, 2.4vw, 30px); max-width: 33em }
+html.flip-2027 .tdy-page .td-plate .t-art { width: clamp(190px, 19vw, 290px); margin-right: 1%; margin-top: 4px }
+html.flip-2027 .tdy-page .td-plate .t-art .t-blk { left: -12%; top: 6%; height: 94%; background: var(--ultra) }
+html.flip-2027 .tdy-page .td-plate .t-art figcaption { color: var(--fg-2); max-width: 17em }
+html.flip-2027 .tdy-page .td-hacts { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center }
+html.flip-2027 .tdy-page .td-hacts .t-btn { min-height: 40px }
+html.flip-2027 .tdy-page .td-past { display: inline-block; margin: 12px 0 0; font: 600 var(--t-s)/1.3 var(--ss); color: var(--madder) }
+
+/* Two columns on the working surface */
+html.flip-2027 .tdy-page .td-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); gap: clamp(32px, 5vw, 88px); padding-block: clamp(36px, 4.6vw, 64px) clamp(48px, 6vw, 88px) }
+html.flip-2027 .tdy-page #reading { scroll-margin-top: 72px }
+html.flip-2027 .tdy-page .td-side { position: sticky; top: 88px; align-self: start }
+html.flip-2027 .tdy-page .td-side h2 { font: 600 11.5px/1.3 var(--ss); letter-spacing: .18em; text-transform: uppercase; margin: 0; padding-bottom: 8px; border-bottom: 2px solid var(--rule-3) }
+html.flip-2027 .tdy-page .td-side dl { margin: 0 0 30px }
+html.flip-2027 .tdy-page .td-side dl div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: var(--t-s); line-height: 1.4 }
+html.flip-2027 .tdy-page .td-side dt { color: var(--fg-3) }
+html.flip-2027 .tdy-page .td-side dd { margin: 0 }
+html.flip-2027 .tdy-page .td-side dd a { text-decoration: none; border-bottom: 1px solid var(--rule-2) }
+html.flip-2027 .tdy-page .td-side dd a:hover { border-color: currentColor }
+html.flip-2027 .tdy-page .td-side p { margin: 12px 0 0; font-size: var(--t-s); color: var(--fg-2); line-height: 1.5 }
+html.flip-2027 .tdy-page .td-side .t-btn { margin-top: 14px; width: 100% }
+
+/* The reading */
+html.flip-2027 .tdy-page .td-eye { color: var(--madder); margin: 0 0 14px }
+html.flip-2027 .tdy-page .td-r h2 { max-width: 15em }
+html.flip-2027 .tdy-page .td-by { margin: 16px 0 0; font: 600 var(--t-m)/1.4 var(--ss) }
+html.flip-2027 .tdy-page .td-by a { text-decoration: none; border-bottom: 1px solid var(--rule-2) }
+html.flip-2027 .tdy-page .td-by span { font-weight: 400; color: var(--fg-2) }
+html.flip-2027 .tdy-page .td-r .t-read { max-width: var(--measure); margin-top: clamp(26px, 3vw, 38px); padding-top: clamp(22px, 2.6vw, 32px); border-top: 2px solid var(--rule-3) }
+html.flip-2027 .tdy-page .td-r .t-read > p:first-child::first-letter { font: 400 3.4em/.8 var(--fell); float: left; margin: .06em .08em 0 0; color: var(--madder) }
+html.flip-2027 .tdy-page .td-r .t-read > p.td-wait::first-letter { font: inherit; float: none; margin: 0; color: inherit }
+html.flip-2027 .tdy-page .td-wait { color: var(--fg-3); font-size: var(--t-m) }
+html.flip-2027 .tdy-page .td-more { margin: 4px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; font-size: var(--t-s); color: var(--fg-2) }
+html.flip-2027 .tdy-page .td-more button { border: 0; background: none; padding: 0; font: 600 var(--t-m) var(--ss); color: var(--fg); text-decoration: underline; text-decoration-color: var(--ul); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer }
+html.flip-2027 .tdy-page .td-acts { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: clamp(26px, 3vw, 36px) 0 0 }
+html.flip-2027 .tdy-page .td-acts .t-tool { height: 44px }
+html.flip-2027 .tdy-page .td-copied { font-size: var(--t-s); color: var(--slate); font-weight: 600; overflow-wrap: anywhere }
+html.flip-2027 .tdy-page .td-pager { margin-top: clamp(30px, 3.6vw, 44px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 32px; padding-top: 16px; border-top: 2px solid var(--rule-3) }
+html.flip-2027 .tdy-page .td-pager a, html.flip-2027 .tdy-page .td-pager > span { display: grid; gap: 4px; align-content: start; text-decoration: none; min-width: 0 }
+html.flip-2027 .tdy-page .td-pager .td-nx { text-align: right; justify-items: end }
+html.flip-2027 .tdy-page .td-pager small { font: 600 11.5px/1.3 var(--ss); letter-spacing: .16em; text-transform: uppercase; color: var(--fg-3) }
+html.flip-2027 .tdy-page .td-pager b { font: 600 var(--t-m)/1.35 var(--ss) }
+html.flip-2027 .tdy-page .td-pager em { font-style: normal; font-size: var(--t-s); color: var(--fg-2); line-height: 1.4 }
+html.flip-2027 .tdy-page .td-pager a:hover b { color: var(--hot) }
+html.flip-2027 .tdy-page .td-pager > span[aria-disabled] { opacity: .55 }
+html.flip-2027 .tdy-page .td-status { margin: 0; padding: 22px 0; border-top: 2px solid var(--rule-3); border-bottom: 1px solid var(--rule); font-size: var(--t-m); color: var(--fg-2) }
+html.flip-2027 .tdy-page .td-status.is-error { color: var(--madder); font-weight: 600 }
+
+/* The month: the archive, one ruled row a day */
+html.flip-2027 .tdy-page .td-arch { border-top: 1px solid var(--rule); padding-block: clamp(40px, 5vw, 72px); scroll-margin-top: 72px }
+html.flip-2027 .tdy-page .td-ah { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; margin-bottom: 14px }
+html.flip-2027 .tdy-page .td-ah p { margin: 12px 0 0; color: var(--fg-2); max-width: 40em }
+html.flip-2027 .tdy-page .td-mnav { display: flex; gap: 8px; align-items: center }
+html.flip-2027 .tdy-page .td-mnav > span:not(.t-btn) { font: 600 var(--t-s) var(--ss); padding: 0 8px }
+html.flip-2027 .tdy-page .td-month { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--rule-3); columns: 2; column-gap: clamp(32px, 4vw, 64px) }
+html.flip-2027 .tdy-page .td-month li { break-inside: avoid; border-bottom: 1px solid var(--rule) }
+html.flip-2027 .tdy-page .td-month a, html.flip-2027 .tdy-page .td-month .td-fut { display: grid; grid-template-columns: 62px minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding: 11px 0; text-decoration: none }
+html.flip-2027 .tdy-page .td-month .td-d { font: 600 var(--t-s)/1.2 var(--ss); font-variant-numeric: tabular-nums lining-nums }
+html.flip-2027 .tdy-page .td-month .td-d small { display: block; font-weight: 400; color: var(--fg-3); font-size: 12.5px; margin-top: 2px }
+html.flip-2027 .tdy-page .td-month .td-t { font-size: var(--t-s); line-height: 1.4; min-width: 0; overflow-wrap: anywhere }
+html.flip-2027 .tdy-page .td-month .td-t small { display: block; color: var(--fg-3); font-size: 12.5px; letter-spacing: .02em; margin-bottom: 2px }
+html.flip-2027 .tdy-page .td-month .td-s { font-size: 12.5px; color: var(--fg-3); white-space: nowrap }
+html.flip-2027 .tdy-page .td-month a:hover .td-t { color: var(--hot) }
+html.flip-2027 .tdy-page .td-month [aria-current] .td-d, html.flip-2027 .tdy-page .td-month [aria-current] .td-s { color: var(--madder) }
+html.flip-2027 .tdy-page .td-month [aria-current] .td-t { font-weight: 600 }
+html.flip-2027 .tdy-page .td-month .td-fut { color: var(--fg-3) }
+html.flip-2027 .tdy-page .td-month .td-fut .td-t { color: var(--fg-2) }
+
+@media (max-width: 960px) {
+  html.flip-2027 .tdy-page .td-body { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 .tdy-page .td-side { position: static; max-width: 34em }
+  html.flip-2027 .tdy-page .td-month { columns: 1 }
+}
+@media (max-width: 560px) {
+  html.flip-2027 .tdy-page .td-plate .t-art { width: 52%; margin-top: 18px }
+  html.flip-2027 .tdy-page .td-pager { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 .tdy-page .td-pager .td-nx { text-align: left; justify-items: start; padding-top: 14px; border-top: 1px solid var(--rule) }
+  html.flip-2027 .tdy-page .td-month a, html.flip-2027 .tdy-page .td-month .td-fut { grid-template-columns: 52px minmax(0, 1fr) }
+  html.flip-2027 .tdy-page .td-month .td-s { grid-column: 2 }
+  html.flip-2027 .tdy-page .td-acts .t-btn--solid { width: 100% }
+}

@@ -8,6 +8,7 @@
 <meta property="og:description" content="A daily passage from the creeds, confessions, and classic works of The Faith Received." />
 <meta name="twitter:title" content="Today's Reading | The Faith Received" />
 <meta name="twitter:description" content="A daily passage from the creeds, confessions, and classic works of The Faith Received." />
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-today.css"}}">{{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/today/ — Today's reading. A single passage
      deterministically picked from the library by day-of-year. Plan
@@ -16,7 +17,8 @@
      Body markup lives in _today-body.hbs so the home Today tab and
      this routed page render identical content. --}}
 
-<main class="faith-received faith-feature">
+{{#> flip/old}}
+<main class="faith-received faith-feature flip-old">
 
   <section class="hero faith-feature-hero">
     <div class="container">
@@ -27,11 +29,6 @@
       <p class="hero-sub" data-faith-today-date>Loading&hellip;</p>
     </div>
   </section>
-{{!-- The TFR rail, under the hero as on every other TFR page (Ian,
-     2026-09-23: "The pages don't have the navrail"). --}}
-<script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
-
-
 
   <section class="faith-feature-body faith-today-body">
     <div class="container container-narrow">
@@ -41,6 +38,78 @@
 
 {{> "faith-received/_beta-band"}}
 </main>
+{{/flip/old}}
 
+{{!-- The 2027 Today page (FLIP-PREP 3.15, mockup tfr-pages-2026-12/today/index.html).
+     assets/js/flip/tfr-today.js fills it from today.json and the library's
+     v1/mo/<slug>.json, the same sources initToday reads. #d=<day> picks a
+     day of the shown month, #m=<month> a month of this year. --}}
+{{#> flip/new}}
+<main class="flip-new tfr tdy-page" data-td>
+  <header class="t-plate td-plate t-grain" data-ground="linen">
+    <div class="t-wrap">
+      <div>
+        <p class="t-caps t-crumb"><a href="/the-faith-received/">The Faith Received</a> · <a href="/the-faith-received/today/">Today’s reading</a></p>
+        <h1 class="t-d1">Today</h1>
+        <p class="td-date" data-td-date>&nbsp;</p>
+        <p class="td-past" data-td-past hidden>An earlier day’s reading. <a class="t-link" href="#" data-td-today>Back to today</a></p>
+        <p class="t-lede">One passage from the library each day. Every reader gets the same one. <span data-td-plan>The plan reads through the library’s works in order.</span></p>
+        <div class="td-hacts">
+          <a class="t-btn t-btn--solid" href="#reading" data-td-rb>Read today’s passage</a>
+          <a class="t-btn" href="#month"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>This month’s readings</a>
+          <a class="t-btn" href="/the-faith-received/devotional/">Build a devotional plan</a>
+        </div>
+      </div>
+      <figure class="t-art"><div class="t-artimg"><i class="t-blk" aria-hidden="true"></i><img src="{{asset "images/flip/tfr-today/hours-leaf.webp"}}" width="900" height="1279" alt="A text leaf from a fifteenth-century Book of Hours: Latin in black and red, a large blue initial D filled with flowers, and painted borders of vines and beasts."></div><figcaption>Text leaf from a Book of Hours, c. 1430. Art Institute of Chicago, public domain.</figcaption></figure>
+    </div>
+  </header>
+
+  <div class="t-wrap td-body" id="reading">
+    <div>
+      <p class="td-status" data-td-status>Loading today’s reading…</p>
+      <article class="td-r" data-td-reading hidden aria-labelledby="td-title">
+        <p class="t-caps td-eye" data-td-eye></p>
+        <h2 class="t-d3" id="td-title" data-td-title></h2>
+        <p class="td-by" data-td-by hidden><a data-td-author href="#"></a> <span data-td-len></span></p>
+        <div class="t-read" data-td-text></div>
+        <p class="td-more" data-td-more hidden><button type="button" class="td-open" aria-expanded="false" data-td-open>Read the rest of the chapter</button><span data-td-more-n></span></p>
+        <div class="td-acts">
+          <a class="t-btn t-btn--solid" href="#" data-td-continue>Continue in the work</a>
+          <button class="t-tool" type="button" data-td-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copy link</button>
+          <button class="t-tool" type="button" data-td-share hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v8h14v-8"/></svg>Share</button>
+          <span class="td-copied" role="status" data-td-copied></span>
+        </div>
+        <nav class="td-pager" aria-label="Other days" data-td-pager></nav>
+      </article>
+    </div>
+    <aside class="td-side" aria-label="About this reading">
+      <h2>This reading</h2>
+      <dl>
+        <div><dt>Work</dt><dd data-td-f="work">&nbsp;</dd></div>
+        <div><dt>Author</dt><dd data-td-f="author">&nbsp;</dd></div>
+        <div><dt>Place</dt><dd data-td-f="place">&nbsp;</dd></div>
+        <div><dt>In the plan</dt><dd data-td-f="plan">&nbsp;</dd></div>
+        <div><dt>Length</dt><dd data-td-f="len">&nbsp;</dd></div>
+      </dl>
+      <h2>More than one a day</h2>
+      <p>Pick the creeds, confessions and classics you want, add a Bible track, and read one entry from each every day. We keep your place.</p>
+      <a class="t-btn" href="/the-faith-received/devotional/">Build a devotional plan</a>
+    </aside>
+  </div>
+
+  <section class="td-arch" id="month" aria-labelledby="td-month-h"><div class="t-wrap">
+    <div class="td-ah">
+      <div><h2 class="t-d2" id="td-month-h" data-td-month-name>&nbsp;</h2><p>Every day’s reading this month. Earlier days stay open to read. The rest open on their morning.</p></div>
+      <nav class="td-mnav" aria-label="Months" data-td-mnav></nav>
+    </div>
+    <ol class="td-month" data-td-month></ol>
+  </div></section>
+
+  {{> "faith-received/_beta-band"}}
+</main>
+<script src="{{asset "js/flip/tfr-today.js"}}" defer></script>
+{{/flip/new}}
+
+<script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
 <script src="{{asset "js/lib/faith-public-slugs.js"}}"></script>
 <script src="{{asset "js/faith-received.js"}}"></script>
