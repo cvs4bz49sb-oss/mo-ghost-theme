@@ -6,6 +6,11 @@
 <meta property="og:description" content="A Mere Orthodoxy podcast on the documents, arguments, and people behind the Nicene Creed. All thirteen episodes, show notes, and where to listen." />
 <meta name="twitter:title" content="Passages: Nicaea" />
 <meta name="twitter:description" content="A Mere Orthodoxy podcast on the documents, arguments, and people behind the Nicene Creed. All thirteen episodes, show notes, and where to listen." />
+{{#> flip/new}}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="{{asset "css/flip/passages-nicaea.css"}}">
+{{/flip/new}}
 {{/contentFor}}
 {{!-- /podcasts/passages-nicaea/ — routed via routes.yaml.
 
@@ -27,7 +32,8 @@
      default.hbs loads on every page, so this template does NOT add a
      second <script> tag for it. --}}
 
-<main class="podcast-page podcast-page--roman">
+{{#> flip/old}}
+<main class="podcast-page podcast-page--roman flip-old">
 
   {{!-- This page runs upright. The house style italicises section
        headings, show names, host names and episode titles; here the
@@ -120,7 +126,9 @@
   </section>
 
 </main>
+{{/flip/old}}
 
+{{#> flip/new}}{{> "flip/passages-nicaea"}}{{/flip/new}}
 {{#if @custom.membership_api_base}}
     <script src="{{asset "js/institution-push.js"}}"></script>
 {{/if}}

@@ -1,0 +1,129 @@
+{{!-- Passages: Nicaea, 2027 design, built on the Christians Reading Classics page (partials/flip/christians-reading-classics.hbs).
+     The player and Contents are filled by assets/js/flip/podcasts.js from the mo-podcast-feed Worker. Passages is on Libsyn,
+     so there is no podcast-wiki.json entry and no Most listened list, and Contents runs oldest first. --}}
+<main class="flip-new pn-page" data-pod-page="passages-nicaea" data-pod-bz="https://passages.libsyn.com/" data-hm-section="podcast">
+
+<section class="pn-hero pn-grain pn-dark" aria-labelledby="h-top">
+  <div class="pn-pw">
+    <h1 id="h-top"><span class="pn-name" data-fitbox><span data-fit>Passages</span></span><span class="pn-series">Nicaea</span></h1>
+    <div class="pn-hero-foot">
+      <div>
+        <p class="pn-tag">How the church came to say <em>Light of Light</em>.</p>
+        <p class="pn-intro">Passages: Nicaea traces the texts, the arguments, and the people behind the Nicene Creed, one chapter at a time. Joshua Heavin and Caleb Wait recorded the thirteen-part series in 2021 with guests including Khaled Anatolios, Fred Sanders, Scott Swain, and Amy Brown Hughes. The series is complete and best heard in order.</p>
+      </div>
+      <div class="pn-player" aria-label="Episode player">
+        <p class="pn-lab">Episode 1</p>
+        <h2 data-pod-f="title"></h2>
+        <p class="pn-meta" data-pod-f="meta"></p>
+        <p class="pn-desc" data-pod-f="desc"></p>
+        <div class="pn-ctl">
+          <button class="pn-big pn-tog" type="button" aria-label="Play"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pn-i-play" d="M4 2.5v11l9.5-5.5z"/><path class="pn-i-pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg><span class="pn-tx">Play episode</span></button>
+          <button class="pn-skip" type="button" data-skip="-15" aria-label="Back 15 seconds">−15s</button>
+          <button class="pn-skip" type="button" data-skip="30" aria-label="Forward 30 seconds">+30s</button>
+          <button class="pn-rate" type="button" aria-label="Playback speed">1×</button>
+          <div class="pn-bar"><input class="pn-seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span class="pn-time">0:00</span></div>
+        </div>
+      </div>
+      <div>
+        <p class="pn-lab pn-subs-lab">Subscribe</p>
+        <ul class="pn-subs">
+          <li><a href="https://podcasts.apple.com/us/podcast/passages-nicaea/id1555959543" rel="noopener" data-hm-goal="podcast">Apple Podcasts</a></li>
+          <li><a href="https://open.spotify.com/show/0FGBFgoNRInCc0QcLBj57x" rel="noopener" data-hm-goal="podcast">Spotify</a></li>
+          <li><a href="https://rss.libsyn.com/shows/328571/destinations/2674430.xml" data-copy="https://rss.libsyn.com/shows/328571/destinations/2674430.xml">RSS feed</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pn-contents" id="episodes" aria-labelledby="h-eps">
+  <div class="pn-pw">
+    <div class="pn-side">
+      <h2 id="h-eps">Contents</h2>
+      <p>The creed, clause by clause.</p>
+      {{#get "posts" filter="tag:hash-podcast-transcript+tag:passages-nicaea" order="published_at desc" limit="20"}}
+        {{#if posts}}
+          <p class="pn-lab pn-tr-lab">Transcripts</p>
+          <ul class="pn-tr">
+            {{#foreach posts}}<li><a href="{{url}}">{{title}}</a></li>{{/foreach}}
+          </ul>
+        {{/if}}
+      {{/get}}
+    </div>
+    <div>
+      <div data-pod-tocs></div>
+    </div>
+  </div>
+</section>
+
+<section class="pn-read pn-grain" id="nicaea" aria-labelledby="h-read">
+  <div class="pn-pw">
+    <div data-fitbox><h2 class="pn-word" id="h-read"><span data-fit>Nicaea, 325</span></h2></div>
+    <div class="pn-grid">
+      <figure class="pn-plate"><span class="pn-mo-ph"><img src="{{asset "images/flip/passages/vercelli-council.webp"}}" width="1000" height="1369" alt="Pen drawing of the Council of Nicaea. Constantine sits enthroned among his guards beside the bishops. Below, Arian books burn." loading="lazy"></span>
+        <figcaption>The Council of Nicaea, drawing on vellum, about 825. Biblioteca Capitolare, Vercelli, MS CLXV.</figcaption></figure>
+      <div class="pn-txt">
+        <p>The bishops met at Nicaea in 325. The creed the church still confesses was set down there and finished at Constantinople in 381.</p>
+        <ul class="pn-works">
+          <li><h3>The Nicene Creed</h3><p class="pn-by">Council of Nicaea, 325</p><p class="pn-wl"><a href="/the-faith-received/read/?w=cf-013-council-of-nicea-i-325">Read it in The Faith Received</a><button type="button" data-play="chapter-1">Listen to Chapter 1</button></p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pn-hosts pn-grain pn-dark" id="hosts" aria-labelledby="h-hosts">
+  <div class="pn-pw">
+    <h2 class="pn-lab" id="h-hosts">Hosts</h2>
+    <ul class="pn-host-list">
+      <li><a href="/tag/author-joshua-heavin/">{{#get "tags" filter="slug:author-joshua-heavin" limit="1"}}{{#foreach tags}}{{#if feature_image}}<span class="pn-mo-ph"><img src="{{img_url feature_image size="s"}}" alt="" loading="lazy"></span>{{/if}}{{/foreach}}{{/get}}<span class="pn-hn">Joshua Heavin</span></a></li>
+      <li><a href="/tag/author-caleb-wait/">{{#get "tags" filter="slug:author-caleb-wait" limit="1"}}{{#foreach tags}}{{#if feature_image}}<span class="pn-mo-ph"><img src="{{img_url feature_image size="s"}}" alt="" loading="lazy"></span>{{/if}}{{/foreach}}{{/get}}<span class="pn-hn">Caleb Wait</span></a></li>
+    </ul>
+    <h2 class="pn-lab" id="h-guests">Guests</h2>
+    <ul class="pn-guests" aria-labelledby="h-guests">
+      <li>Khaled Anatolios</li>
+      <li>Fred Sanders</li>
+      <li>Scott Swain</li>
+      <li>Amy Brown Hughes</li>
+      <li>Stephen Bagby</li>
+    </ul>
+  </div>
+</section>
+
+{{!-- Members (paid and comped: Ghost sets @member.paid for both) do not see the membership band. --}}
+{{#unless @member.paid}}
+<section class="pn-members pn-grain" aria-labelledby="h-mem">
+  <div class="pn-pw">
+    <div>
+      <h2 id="h-mem">The show is free. Members keep Mere Orthodoxy going.</h2>
+      <p>Mere Orthodoxy is reader-supported. Membership brings the print journal, the ebook library, audio essays and the full archive.</p>
+      <a class="pn-btn" href="/membership/" data-hm-goal="member-cta">Become a member</a>
+    </div>
+  </div>
+  <figure class="pn-ph pn-mo-ph pn-mo-ph--fill"><img src="{{asset "images/flip/podcasts/journals-stack.webp"}}" width="1400" height="933" alt="A stack of Mere Orthodoxy journals" loading="lazy"></figure>
+</section>
+{{/unless}}
+
+<section class="pn-close pn-grain pn-dark" aria-label="Subscribe">
+  <div class="pn-pw">
+    <img class="pn-lo" src="{{asset "images/flip/passages/passages-lockup-nicaea.svg"}}" width="773" height="481" alt="Passages: Nicaea" loading="lazy">
+    <p class="pn-tg">How the church came to say <em>Light of Light</em>.</p>
+    <ul class="pn-subs">
+      <li><a href="https://podcasts.apple.com/us/podcast/passages-nicaea/id1555959543" rel="noopener" data-hm-goal="podcast">Apple Podcasts</a></li>
+      <li><a href="https://open.spotify.com/show/0FGBFgoNRInCc0QcLBj57x" rel="noopener" data-hm-goal="podcast">Spotify</a></li>
+      <li><a href="https://rss.libsyn.com/shows/328571/destinations/2674430.xml" data-copy="https://rss.libsyn.com/shows/328571/destinations/2674430.xml">RSS feed</a></li>
+    </ul>
+    <p class="pn-credits">Art and sources. The Council of Nicaea and the burning of Arian books. Drawing on vellum from about 825 in the Biblioteca Capitolare at Vercelli (MS CLXV). Public domain, via Wikimedia Commons. Journal photograph from the Mere Orthodoxy studio shoot. The Passages logo is drawn from the show’s cover.</p>
+  </div>
+</section>
+
+<div class="pn-np" aria-hidden="true" inert aria-label="Now playing">
+  <div class="pn-pw">
+    <button class="pn-tog" type="button" aria-label="Play"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="pn-i-play" d="M4 2.5v11l9.5-5.5z"/><path class="pn-i-pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg></button>
+    <p class="pn-nt"></p>
+    <div class="pn-bar"><input class="pn-seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span class="pn-time">0:00</span></div>
+  </div>
+</div>
+<p class="pn-copied" role="status">Feed address copied</p>
+</main>
+<script src="{{asset "js/flip/podcasts.js"}}" defer></script>
