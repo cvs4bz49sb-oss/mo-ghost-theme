@@ -1,0 +1,340 @@
+/* TFR Search and Power Search, 2027 design (FLIP-PREP 3.23).
+
+   Loaded inside {{#> flip/new}} by custom-faith-port-search.hbs (Search, /the-faith-received/search/) and
+   custom-faith-research.hbs (the Power Search workspace, /research/#power-search). Every rule is scoped under
+   html.flip-2027 and to its page, so the old design and every other page are untouched.
+
+   SEARCH. The engine (assets/js/port/search.in03.js) binds its controls by id at parse time, so the page keeps ONE
+   copy of them. The template opens the slate plate (.tsr-plate) around the mode tabs, the field and the passage
+   method, and the near-white working surface (.tsr-work) around the shelf row, the filters, the count and the
+   results. The selectors below are the engine's own: #id plus the old sheets' .faith-port-search-page #main #results
+   chains, which is why most rules start html.flip-2027 .faith-port-search-page.
+
+   POWER SEARCH. faith-power-search.js renders into [data-research-panel="power-search"]; its rules are the
+   .ps-* block at the end, drawn in the same field, rows and pager as Search so the two read as one tool.
+
+   Tokens and shared classes: assets/css/flip/tfr-system.css (the --t-* table at its top). */
+
+/* ============ 1. The page ============ */
+html.flip-2027 .faith-port-search-page { background: var(--t-page); color: var(--t-ink); font-family: var(--t-ss) }
+html.flip-2027 .faith-port-search-page main.main { max-width: none; width: auto; margin: 0; padding: 0; background: var(--t-page); font-family: var(--t-ss) }
+html.flip-2027 .faith-port-search-page #main :is(button, input, select) { font-family: var(--t-ss); letter-spacing: 0 }
+
+/* ============ 2. The plate: title, mode tabs on the field, art on an ochre block ============ */
+html.flip-2027 .tsr-plate { padding-bottom: 0; font-family: var(--t-ss) }
+html.flip-2027 .tsr-plate > .t-wrap { grid-template-columns: minmax(0, 1fr) clamp(200px, 21vw, 290px); align-items: end }
+html.flip-2027 .tsr-lead { display: flex; flex-direction: column; min-width: 0; padding-bottom: clamp(36px, 4.4vw, 64px) }
+html.flip-2027 .tsr-plate h1.t-d1 { order: 0; padding-bottom: clamp(22px, 2.8vw, 40px); color: var(--t-linen) }
+html.flip-2027 .tsr-lead > .smodes-wrap { order: 1 }
+html.flip-2027 .tsr-lead > .search-query { order: 2 }
+html.flip-2027 .tsr-lead > #passageMethod { order: 3 }
+html.flip-2027 .tsr-lead > #hint { display: none }
+html.flip-2027 .tsr-plate .t-art { width: 100%; margin-bottom: -1px }
+html.flip-2027 .tsr-plate .t-art .t-blk { left: -12%; top: 7%; height: 93%; background: var(--t-ochre) }
+html.flip-2027 .tsr-plate .t-art img { border-radius: var(--t-r) }
+html.flip-2027 .tsr-plate .t-art figcaption { color: var(--t-fg-2); padding-bottom: 14px }
+
+/* Mode tabs: joined to the top of the field; the chosen tab is the field's own white. */
+html.flip-2027 .faith-port-search-page #main .smodes-wrap { position: static; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; overflow: visible; opacity: 1; transform: none }
+html.flip-2027 .faith-port-search-page #main .smodes-wrap::before, html.flip-2027 .faith-port-search-page #main .smodes-wrap::after { content: none; display: none }
+html.flip-2027 .faith-port-search-page #main .smodes { display: flex; flex-wrap: nowrap; gap: 2px; margin: 0; padding: 0; border: 0; background: none; overflow: visible; box-shadow: none; width: auto }
+html.flip-2027 .faith-port-search-page #main .smodes button { flex: none; height: auto; min-height: 44px; margin: 0; padding: 0 18px; border: 0; border-radius: var(--t-r) var(--t-r) 0 0; background: rgba(237,229,210,.1); color: var(--t-linen); font: 600 var(--t-s)/1 var(--t-ss); letter-spacing: 0; text-transform: none; box-shadow: none; cursor: pointer; white-space: nowrap; transition: background var(--t-dur) var(--t-ease), color var(--t-dur) var(--t-ease) }
+html.flip-2027 .faith-port-search-page #main .smodes button::after, html.flip-2027 .faith-port-search-page #main .smodes button::before { content: none; display: none }
+html.flip-2027 .faith-port-search-page #main .smodes button:hover { background: rgba(237,229,210,.2) }
+html.flip-2027 .faith-port-search-page #main .smodes button.active, html.flip-2027 .faith-port-search-page #main .smodes button[aria-pressed="true"] { background: #fff; color: var(--t-ink) }
+html.flip-2027 .faith-port-search-page #main .smodes button:focus-visible { outline: 3px solid var(--t-ochre); outline-offset: -3px }
+
+/* The field. */
+html.flip-2027 .faith-port-search-page #main .search-query { display: flex; align-items: stretch; margin: 0; padding: 0; border: 0; border-radius: 0 var(--t-r) var(--t-r) var(--t-r); background: #fff; box-shadow: 0 24px 48px -24px rgba(0,0,0,.55); color: var(--t-ink); max-width: none }
+html.flip-2027 .faith-port-search-page #main .search-query:focus-within { outline: 3px solid var(--t-ochre); outline-offset: 3px }
+html.flip-2027 .faith-port-search-page #main #q.search-box { flex: 1; min-width: 0; width: auto; height: clamp(60px, 4.8vw, 72px); margin: 0; padding: 0 22px; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--t-ink); font: 400 clamp(18px, 1.55vw, 22px)/1.2 var(--t-ss); opacity: 1; transform: none }
+html.flip-2027 .faith-port-search-page #main #q.search-box::placeholder { color: #6f6152; opacity: 1 }
+html.flip-2027 .faith-port-search-page #main #q.search-box:focus { outline: none; box-shadow: none }
+html.flip-2027 .faith-port-search-page #main #runSearch { flex: none; height: auto; margin: 8px; padding: 0 26px; border: 0; border-radius: var(--t-r); background: var(--t-ink); color: var(--t-linen); font: 600 var(--t-s)/1 var(--t-ss); letter-spacing: 0; text-transform: none; box-shadow: none; cursor: pointer }
+html.flip-2027 .faith-port-search-page #main #runSearch:hover { background: var(--t-ultra) }
+html.flip-2027 .faith-port-search-page #main #runSearch:focus-visible { outline: 3px solid var(--t-ochre); outline-offset: 2px }
+/* Ask hands off to the shared Ask workspace and the engine hides the field; the tabs keep their place. */
+html.flip-2027 body.mode-ask .faith-port-search-page #main .search-query { display: none }
+
+/* Exact words or By idea, under Search the texts. */
+html.flip-2027 .faith-port-search-page #main #passageMethod { display: inline-flex; align-self: flex-start; gap: 0; margin: 14px 0 0; padding: 0; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: none; overflow: hidden }
+html.flip-2027 .faith-port-search-page #main #passageMethod[hidden] { display: none }
+html.flip-2027 .faith-port-search-page #main #passageMethod button { height: 38px; margin: 0; padding: 0 16px; border: 0; border-left: 1px solid var(--t-rule-2); border-radius: 0; background: none; color: var(--t-linen); font: 600 14px/1 var(--t-ss); letter-spacing: 0; text-transform: none; box-shadow: none; cursor: pointer }
+html.flip-2027 .faith-port-search-page #main #passageMethod button:first-child { border-left: 0 }
+html.flip-2027 .faith-port-search-page #main #passageMethod button:hover { background: var(--t-hov) }
+html.flip-2027 .faith-port-search-page #main #passageMethod button[aria-pressed="true"] { background: var(--t-linen); color: var(--t-ink) }
+
+/* ============ 3. The working surface ============ */
+html.flip-2027 .tsr-work { padding-block: clamp(24px, 3vw, 40px) clamp(56px, 7vw, 104px); color: var(--t-ink); font: 400 var(--t-m)/1.55 var(--t-ss) }
+html.flip-2027 .tsr-work a { color: inherit }
+
+/* Shelf, then Filters & order: quiet controls in one row. The "Shelf" word stays as the select's label for
+   screen readers (the select also carries aria-label="Shelf"); on screen the select names itself. */
+html.flip-2027 .faith-port-search-page #main .shelf-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 0 0 clamp(18px, 2vw, 26px); padding: 0; border: 0; background: none }
+html.flip-2027 .faith-port-search-page #main .shelf-controls > label { display: inline-flex; margin: 0; padding: 0; font-size: 0; line-height: 0; color: transparent; gap: 0 }
+html.flip-2027 .faith-port-search-page #main .shelf-controls #fTrad { width: auto; min-width: 12em; height: 40px; margin: 0; padding: 0 38px 0 12px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23211912' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 13px center/11px 7px; appearance: none; -webkit-appearance: none; color: var(--t-ink); font: 600 var(--t-s)/1 var(--t-ss); box-shadow: none; cursor: pointer }
+html.flip-2027 .faith-port-search-page #main .shelf-controls #fTrad:hover { border-color: var(--t-ink) }
+html.flip-2027 .faith-port-search-page #main .shelf-controls #fTrad:focus-visible { outline: 3px solid var(--t-ochre); outline-offset: 2px }
+html.flip-2027 .faith-port-search-page #main #scopeToggle { display: inline-flex; align-items: center; gap: 6px; height: 40px; margin: 0; padding: 0 14px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff; color: var(--t-ink); font: 600 var(--t-s)/1 var(--t-ss); letter-spacing: 0; text-transform: none; box-shadow: none; cursor: pointer }
+html.flip-2027 .faith-port-search-page #main #scopeToggle:hover { border-color: var(--t-ink) }
+html.flip-2027 .faith-port-search-page #main #scopeToggle[aria-expanded="true"] { background: var(--t-ink); border-color: var(--t-ink); color: var(--t-page) }
+html.flip-2027 .faith-port-search-page #main #scopeToggle[hidden] { display: none }
+html.flip-2027 .faith-port-search-page #main #stSum { color: var(--t-madder); font-weight: 600 }
+html.flip-2027 .faith-port-search-page #main #scopeToggle[aria-expanded="true"] #stSum { color: var(--t-ochre) }
+html.flip-2027 .faith-port-search-page #main #activeSearchScope { margin: -8px 0 18px; padding: 0; font-size: var(--t-s); color: var(--t-fg-2); background: none; border: 0 }
+
+/* Filters & order, open: one ruled panel of labeled fields. */
+html.flip-2027 .faith-port-search-page #main #scopeWrap { margin: 0 0 26px; padding: 18px 0 20px; border: 0; border-top: 2px solid var(--t-ink); border-bottom: 1px solid var(--t-rule); border-radius: 0; background: none; box-shadow: none }
+html.flip-2027 .faith-port-search-page #main #facets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px 20px; align-items: end; margin: 0; padding: 0; border: 0; background: none }
+html.flip-2027 .faith-port-search-page #main #facets > label { display: flex; flex-direction: column; gap: 7px; margin: 0; font: 600 14px/1.2 var(--t-ss); color: var(--t-ink); letter-spacing: 0; text-transform: none }
+html.flip-2027 .faith-port-search-page #main #facets :is(input, select) { width: 100%; height: 44px; margin: 0; padding: 0 12px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff; color: var(--t-ink); font: 400 var(--t-m)/1.2 var(--t-ss); box-shadow: none }
+html.flip-2027 .faith-port-search-page #main #facets select { appearance: none; -webkit-appearance: none; padding-right: 36px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23211912' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 13px center/11px 7px; cursor: pointer }
+html.flip-2027 .faith-port-search-page #main #facets :is(input, select):focus { outline: 3px solid var(--t-ochre); outline-offset: 2px; border-color: var(--t-ink) }
+html.flip-2027 .faith-port-search-page #main #facets input::placeholder { color: var(--t-fg-3) }
+html.flip-2027 .faith-port-search-page #main #fClear { justify-self: start; align-self: end; height: 44px; margin: 0; padding: 0; border: 0; background: none; color: var(--t-ink); font: 600 var(--t-s)/1 var(--t-ss); text-decoration: underline; text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer }
+html.flip-2027 .faith-port-search-page #main #fClear[hidden] { display: none }
+
+/* The results head: what was found on the left, Expand / Collapse and Compact on the right, an ink rule under. */
+html.flip-2027 .faith-port-search-page #main .count-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 18px; margin: 0 0 4px; padding: 0 0 12px; border: 0; border-bottom: 2px solid var(--t-ink); background: none; position: static }
+html.flip-2027 .faith-port-search-page #main .count-row #count { flex: 1 1 18em; margin: 0; padding: 0; font: 400 var(--t-s)/1.4 var(--t-ss); color: var(--t-fg-2); font-variant-numeric: tabular-nums lining-nums }
+html.flip-2027 .faith-port-search-page #main .count-row #count:empty { visibility: hidden }
+html.flip-2027 .faith-port-search-page #main .group-controls { display: inline-flex; gap: 16px; margin: 0 }
+html.flip-2027 .faith-port-search-page #main .group-controls[hidden] { display: none }
+html.flip-2027 .faith-port-search-page #main .group-controls button { height: 36px; margin: 0; padding: 0; border: 0; background: none; color: var(--t-ink); font: 600 14px/1 var(--t-ss); text-decoration: underline; text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer }
+html.flip-2027 .faith-port-search-page #main #densityBtn { height: 36px; margin: 0; padding: 0 12px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff; color: var(--t-ink); font: 600 14px/1 var(--t-ss); letter-spacing: 0; text-transform: none; box-shadow: none; cursor: pointer }
+html.flip-2027 .faith-port-search-page #main #densityBtn:hover { border-color: var(--t-ink) }
+html.flip-2027 .faith-port-search-page #main #densityBtn[aria-pressed="true"] { background: var(--t-ink); border-color: var(--t-ink); color: var(--t-page) }
+/* Before a search (the four ways in are showing) there is no count and nothing to make compact. */
+html.flip-2027 .faith-port-search-page #main .tsr-work:has(#results > .sstart) .count-row { display: none }
+
+/* The pager: Previous, the page, Next. */
+html.flip-2027 .faith-port-search-page #main .results-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 14px 0 6px; padding: 0; border: 0; background: none; font: 400 var(--t-s)/1.3 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 .faith-port-search-page #main .results-pager[hidden] { display: none }
+html.flip-2027 .faith-port-search-page #main .results-pager button { height: 38px; margin: 0; padding: 0 14px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff; color: var(--t-ink); font: 600 14px/1 var(--t-ss); box-shadow: none; cursor: pointer }
+html.flip-2027 .faith-port-search-page #main .results-pager button:hover:not(:disabled) { border-color: var(--t-ink) }
+html.flip-2027 .faith-port-search-page #main .results-pager button:disabled { opacity: .4; cursor: default }
+html.flip-2027 .faith-port-search-page #main .results-pager span { text-align: center; font-variant-numeric: tabular-nums lining-nums }
+
+/* ============ 4. Before a search: the four ways in, each with a real search to run ============ */
+html.flip-2027 .faith-port-search-page #main .sstart { margin: 0; padding: 0; border: 0; background: none }
+html.flip-2027 .tsr-work > * { max-width: 60rem }
+html.flip-2027 .faith-port-search-page #main .sstart-h { display: none }
+html.flip-2027 .faith-port-search-page #main .sdoors { display: block; max-width: none; margin: 0; padding: 0; border-top: 2px solid var(--t-ink); background: none }
+html.flip-2027 .faith-port-search-page #main .sdoor { display: flex; flex-direction: row; align-items: last baseline; gap: 12px; width: 100%; min-height: 0; margin: 0; padding: 15px 0; border: 0; border-bottom: 1px solid var(--t-rule); border-radius: 0; background: none; box-shadow: none; color: var(--t-ink); text-align: left; text-decoration: none; cursor: pointer; transform: none }
+html.flip-2027 .faith-port-search-page #main .sdoor::after { content: ""; order: 1; flex: 1 1 24px; min-width: 24px; border-bottom: 2px dotted var(--t-leader); transform: translateY(-.28em) }
+html.flip-2027 .faith-port-search-page #main .sdoor .sd-n { order: 0; flex: none; font: 600 var(--t-h-2)/1.25 var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-ink) }
+html.flip-2027 .faith-port-search-page #main .sdoor .sd-d { display: none }
+html.flip-2027 .faith-port-search-page #main .sdoor .sd-ex { order: 2; flex: 0 1 auto; min-width: 0; margin: 0; font: 400 var(--t-m)/1.35 var(--t-ss); color: var(--t-fg-2); text-align: right; overflow-wrap: anywhere }
+html.flip-2027 .faith-port-search-page #main .sdoor:hover .sd-n { color: var(--t-madder) }
+html.flip-2027 .faith-port-search-page #main .sdoor:focus-visible { outline: 3px solid var(--t-ochre); outline-offset: 2px }
+
+/* ============ 5. Results ============ */
+html.flip-2027 .faith-port-search-page #main #results { display: block; gap: 0; margin: 0; padding: 0; background: none; border: 0 }
+/* Shelf: a section head. Author: a working heading. Work: a row. */
+html.flip-2027 .faith-port-search-page #main #results > details.result-shelf { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none }
+html.flip-2027 .faith-port-search-page #main #results > details.result-shelf + details.result-shelf { margin-top: clamp(22px, 2.6vw, 34px) }
+html.flip-2027 .faith-port-search-page #main #results > details.result-shelf > summary,
+html.flip-2027 .faith-port-search-page #main #results > details.result-shelf[open] > summary { display: flex; align-items: baseline; gap: 10px; margin: 0; padding: 18px 28px 8px 0; border: 0; border-bottom: 1px solid var(--t-rule); background: none; color: var(--t-ink); font: 600 var(--t-h-1)/1.2 var(--t-ss); letter-spacing: -.005em; text-transform: none; cursor: pointer; list-style: none }
+html.flip-2027 .faith-port-search-page #main #results details.result-author { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none }
+html.flip-2027 .faith-port-search-page #main #results details.result-author > summary,
+html.flip-2027 .faith-port-search-page #main #results details.result-author[open] > summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin: 0; padding: 16px 28px 4px 0; border: 0; background: none; color: var(--t-ink); font: 600 var(--t-h-2)/1.25 var(--t-ss); text-transform: none; letter-spacing: 0; cursor: pointer; list-style: none }
+html.flip-2027 .faith-port-search-page #main #results .result-author-count { font: 400 var(--t-xs)/1.3 var(--t-ss); color: var(--t-fg-3) }
+html.flip-2027 .faith-port-search-page #main #results :is(details.result-shelf, details.result-author, details.scripture-work) > summary { position: relative; padding-right: 28px }
+html.flip-2027 .faith-port-search-page #main #results :is(details.result-shelf, details.result-author, details.scripture-work) > summary::after { content: ""; position: absolute; right: 4px; top: calc(50% - 6px); width: 8px; height: 8px; margin: 0; border: 0; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; background: none; transform: translateY(-2px) rotate(45deg); transition: transform var(--t-dur) var(--t-ease); opacity: .7 }
+html.flip-2027 .faith-port-search-page #main #results :is(details.result-shelf, details.result-author, details.scripture-work):not([open]) > summary::after { transform: rotate(-45deg) }
+html.flip-2027 .faith-port-search-page #main #results summary:focus-visible { outline: 3px solid var(--t-ochre); outline-offset: 2px }
+html.flip-2027 .faith-port-search-page #main #results .search-work-block { margin: 0; padding: 0; border: 0; background: none }
+html.flip-2027 .faith-port-search-page #main #results a.sr-author { color: inherit; text-decoration: none }
+html.flip-2027 .faith-port-search-page #main #results a.sr-author:hover { text-decoration: underline; text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px }
+
+/* The row: where (meta), what (the title or the passage), and Save on the right. */
+html.flip-2027 .faith-port-search-page #main #results article.search-result { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 4px 18px; margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--t-rule); background: none; box-shadow: none }
+html.flip-2027 .faith-port-search-page #main #results a.sr { display: block; min-width: 0; margin: 0; padding: 12px 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--t-ink); text-decoration: none; font: 400 var(--t-m)/1.5 var(--t-ss) }
+html.flip-2027 .faith-port-search-page #main #results a.sr > div:not(.sr-cite) { overflow-wrap: anywhere; white-space: normal; overflow: visible; text-overflow: clip }
+html.flip-2027 .faith-port-search-page #main #results a.sr > .sr-cite + div { font-weight: 600 }
+html.flip-2027 .faith-port-search-page #main #results a.sr:hover > .sr-cite + div { text-decoration: underline; text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px }
+html.flip-2027 .faith-port-search-page #main #results a.sr:focus-visible { outline: 3px solid var(--t-ochre); outline-offset: 2px }
+html.flip-2027 .faith-port-search-page #main #results .sr-cite { margin: 0 0 3px; font: 400 var(--t-xs)/1.4 var(--t-ss); color: var(--t-fg-3); letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums lining-nums }
+html.flip-2027 .faith-port-search-page #main #results .sr-cite:empty { display: none }
+html.flip-2027 .faith-port-search-page #main #results mark { background: rgba(196,152,63,.38); color: inherit; border-radius: 2px; padding: 0 .05em }
+html.flip-2027 .faith-port-search-page #main #results .search-save { position: static; float: none; align-self: center; height: 34px; min-height: 0; margin: 0; padding: 0 12px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff; color: var(--t-ink); font: 600 13.5px/1 var(--t-ss); letter-spacing: 0; text-transform: none; white-space: nowrap; box-shadow: none; cursor: pointer }
+html.flip-2027 .faith-port-search-page #main #results .search-save:hover { border-color: var(--t-ink) }
+html.flip-2027 .faith-port-search-page #main #results .search-save[aria-pressed="true"] { background: var(--t-ink); border-color: var(--t-ink); color: var(--t-page) }
+/* Compact: one line a row, the title first and where it is after it. */
+html.flip-2027 .faith-port-search-page #main #results.sr-compact a.sr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding: 7px 0 }
+html.flip-2027 .faith-port-search-page #main #results.sr-compact a.sr > .sr-cite { order: 2; margin: 0 }
+html.flip-2027 .faith-port-search-page #main #results.sr-compact .search-save { height: 30px }
+
+/* Scripture: a passage's works fold open to their places. */
+html.flip-2027 .faith-port-search-page #main #results .scripture-context { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; margin: 14px 0 4px; padding: 0; border: 0; background: none; font-size: var(--t-s) }
+html.flip-2027 .faith-port-search-page #main #results .scripture-context > a { font-weight: 600; text-decoration: underline; text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px }
+html.flip-2027 .faith-port-search-page #main #results details.scripture-work { margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--t-rule); border-radius: 0; background: none }
+html.flip-2027 .faith-port-search-page #main #results details.scripture-work > summary { position: relative; display: block; margin: 0; padding: 12px 28px 12px 0; border: 0; background: none; color: var(--t-ink); font: 600 var(--t-m)/1.35 var(--t-ss); cursor: pointer; list-style: none }
+html.flip-2027 .faith-port-search-page #main #results details.scripture-work > summary > span { display: block; margin-top: 2px; font: 400 var(--t-xs)/1.4 var(--t-ss); color: var(--t-fg-3) }
+html.flip-2027 .faith-port-search-page #main #results .scripture-locations { margin: 0 0 12px; padding: 0 0 0 16px; border-left: 2px solid var(--t-ochre) }
+html.flip-2027 .faith-port-search-page #main #results .scripture-locations article.search-result:last-of-type { border-bottom: 0 }
+html.flip-2027 .faith-port-search-page #main #results .scripture-locations a.sr { padding: 9px 0 }
+html.flip-2027 .faith-port-search-page #main #results .scripture-locations a.sr > .sr-cite { margin: 0; color: var(--t-ink); font-weight: 600; font-size: var(--t-s) }
+html.flip-2027 .faith-port-search-page #main #results .scripture-locations a.sr > .sr-cite + div { font-weight: 400; color: var(--t-fg-2); font-size: var(--t-s) }
+html.flip-2027 .faith-port-search-page #main #results .scripture-locations button { margin: 8px 8px 8px 0; height: 34px; padding: 0 12px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff; color: var(--t-ink); font: 600 13.5px/1 var(--t-ss); cursor: pointer }
+/* Books and chapters to choose from: a grid of plain boxed names. */
+html.flip-2027 .faith-port-search-page #main #results .sb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 6px; margin: 16px 0 0; padding: 0 }
+html.flip-2027 .faith-port-search-page #main #results .sb-chip { display: flex; align-items: center; min-height: 44px; margin: 0; padding: 8px 12px; border: 1px solid var(--t-rule); border-radius: var(--t-r); background: #fff; color: var(--t-ink); font: 600 var(--t-s)/1.2 var(--t-ss); text-align: left; box-shadow: none; cursor: pointer }
+html.flip-2027 .faith-port-search-page #main #results .sb-chip:hover { border-color: var(--t-ink); color: var(--t-madder) }
+
+/* Nothing found, and a search that could not run. */
+html.flip-2027 .faith-port-search-page #main #results .sr-zero { margin: 0; padding: clamp(24px, 3vw, 40px) 0 0; border: 0; background: none; font-size: var(--t-l); line-height: 1.5 }
+html.flip-2027 .faith-port-search-page #main #results .sr-zero p { margin: 0 0 6px }
+html.flip-2027 .faith-port-search-page #main #results .sr-zero .sr-zero-tip { font-size: var(--t-m); color: var(--t-fg-2) }
+html.flip-2027 .faith-port-search-page #main #results .search-recovery { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 0; padding: clamp(24px, 3vw, 40px) 0 0; border: 0; background: none; font-size: var(--t-m); color: var(--t-fg-2) }
+html.flip-2027 .faith-port-search-page #main #results .search-recovery p { margin: 0 }
+html.flip-2027 .faith-port-search-page #main #results #retrySearch { height: 44px; margin: 0; padding: 0 18px; border: 2px solid var(--t-ink); border-radius: var(--t-r); background: var(--t-ink); color: var(--t-page); font: 600 var(--t-s)/1 var(--t-ss); cursor: pointer }
+html.flip-2027 .faith-port-search-page #main #results #retrySearch:hover { background: var(--t-ultra); border-color: var(--t-ultra) }
+
+/* The method note: a quiet fold, as on every TFR page. */
+html.flip-2027 .faith-port-search-page #main .tfr-method { margin: 0; padding: 0; border: 0; font-size: var(--t-xs); color: var(--t-fg-2) }
+html.flip-2027 .faith-port-search-page #main .tfr-method > summary { cursor: pointer; font-weight: 600; color: var(--t-ink); text-decoration: underline; text-decoration-color: var(--t-ochre); text-underline-offset: 3px }
+html.flip-2027 .faith-port-search-page #main .tfr-method-b { margin-top: 6px; max-width: 40em }
+
+/* ============ 6. Authors who match (above Find a work and Search the texts) ============ */
+html.flip-2027 .faith-port-search-page #main .search-authors { margin: 18px 0 6px; padding: 0; border: 0; background: none }
+html.flip-2027 .faith-port-search-page #main .bsearch-authors { margin: 0; padding: 0; border: 0; background: none }
+html.flip-2027 .faith-port-search-page #main .bsearch-authors-label { display: none; margin: 0 0 4px; font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: var(--t-fg-2) }
+html.flip-2027 .faith-port-search-page #main .bsearch-authors-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 32px; margin: 0; padding: 0 }
+html.flip-2027 .faith-port-search-page #main .bsearch-author { display: flex; align-items: last baseline; gap: 10px; min-height: 0; margin: 0; padding: 10px 0; border: 0; border-bottom: 1px solid var(--t-rule); border-radius: 0; background: none; box-shadow: none; color: var(--t-ink); text-decoration: none }
+html.flip-2027 .faith-port-search-page #main .bsearch-author::after { content: ""; order: 1; flex: 1 1 20px; min-width: 20px; border-bottom: 2px dotted var(--t-leader); transform: translateY(-.28em) }
+html.flip-2027 .faith-port-search-page #main .bsearch-author-name { order: 0; min-width: 0; font: 600 var(--t-m)/1.3 var(--t-ss); overflow-wrap: anywhere }
+html.flip-2027 .faith-port-search-page #main .bsearch-author-n { order: 2; flex: none; letter-spacing: 0; text-transform: none; font: 400 var(--t-s)/1.3 var(--t-ss); color: var(--t-fg-2); font-variant-numeric: tabular-nums lining-nums }
+html.flip-2027 .faith-port-search-page #main .bsearch-author-go { display: none }
+html.flip-2027 .faith-port-search-page #main .bsearch-author:hover .bsearch-author-name { color: var(--t-madder) }
+
+/* ============ 7. Search the texts: the concept and the concordance above the passages ============ */
+html.flip-2027 .faith-port-search-page #main #wordIndex:empty { display: none }
+html.flip-2027 .faith-port-search-page #main #wordIndex { margin: 0 0 20px; color: var(--t-ink) }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wix { margin: 0 0 18px; padding: 18px 0 0; border: 0; border-top: 2px solid var(--t-ink); border-radius: 0; background: none; box-shadow: none; font-size: var(--t-s); line-height: 1.5 }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wix-teaser { padding: 14px 0; border-top: 1px solid var(--t-rule); border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 .faith-port-search-page #main #wordIndex :is(.wix-go, .wix-more button) { margin: 0 0 0 6px; padding: 0; border: 0; background: none; color: var(--t-ink); font: 600 var(--t-s)/1.3 var(--t-ss); text-decoration: underline; text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wcx-k { margin: 0 0 6px; font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: var(--t-fg-2) }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wcx h3 { margin: 0 0 6px; font: 600 var(--t-h-1)/1.2 var(--t-ss); letter-spacing: -.005em; color: var(--t-ink) }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wcx-gl { margin: 0 0 6px; max-width: 46em; font-size: var(--t-m); color: var(--t-fg-2) }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wcx-meta { margin: 0 0 12px; font-size: var(--t-xs); color: var(--t-fg-3) }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wcx-row { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 4px 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--t-rule) }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wcx-row > b { font: 600 14px/1.4 var(--t-ss) }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wcx-chips { display: flex; flex-wrap: wrap; gap: 4px 18px }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wcx-t { padding: 0; border: 0; border-radius: 0; background: none; color: var(--t-ink); font: 400 var(--t-s)/1.5 var(--t-ss); text-decoration: underline; text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wcx-t span { color: var(--t-fg-3); font-size: 13px; font-variant-numeric: tabular-nums lining-nums }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wcx-t:hover { color: var(--t-madder) }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wix-f { display: inline-flex; align-items: center; gap: 6px; margin: 0 14px 6px 0; font-size: var(--t-s) }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wix-f input { width: 16px; height: 16px; margin: 0; accent-color: var(--t-ink) }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wix-f span { color: var(--t-fg-3); font-size: 13px }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wix-dist { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 10px 0 }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wix-dist button { height: 34px; margin: 0; padding: 0 12px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff; color: var(--t-ink); font: 600 13.5px/1 var(--t-ss); cursor: pointer }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wix-dist button[aria-pressed="true"] { background: var(--t-ink); border-color: var(--t-ink); color: var(--t-page) }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wix-sum { margin: 8px 0; color: var(--t-fg-2) }
+
+/* Every control in the concordance is a box with the system's 3px corner, never a pill. */
+html.flip-2027 .faith-port-search-page #main #wordIndex :is(button, label.wix-f, .wcx-en) { border-radius: var(--t-r) }
+html.flip-2027 .faith-port-search-page #main #wordIndex button[aria-pressed="true"] { background: var(--t-ink); border-color: var(--t-ink); color: var(--t-page) }
+html.flip-2027 .faith-port-search-page #main #wordIndex .wcx-t span { display: inline-block; text-decoration: none }
+
+/* ============ 8. Phones ============ */
+@media (max-width: 720px) {
+  html.flip-2027 .tsr-plate > .t-wrap { grid-template-columns: minmax(0, 1fr) 31%; grid-template-areas: "h art" "tabs tabs" "field field" "method method"; align-items: end; column-gap: 18px }
+  html.flip-2027 .tsr-lead { display: contents }
+  html.flip-2027 .tsr-plate h1.t-d1 { grid-area: h; align-self: end; padding-bottom: 22px }
+  html.flip-2027 .tsr-plate .t-art { grid-area: art; align-self: end; justify-self: end; width: 100%; margin: 0 0 22px }
+  html.flip-2027 .tsr-plate .t-art figcaption { display: none }
+  html.flip-2027 .tsr-lead > .smodes-wrap { grid-area: tabs }
+  html.flip-2027 .tsr-lead > .search-query { grid-area: field; margin-bottom: 28px }
+  html.flip-2027 .tsr-lead > #passageMethod { grid-area: method; margin: -14px 0 28px; justify-self: start }
+  html.flip-2027 .faith-port-search-page #main .smodes button { flex: 1 1 auto; padding: 0 9px; font-size: 14px; min-height: 42px }
+  html.flip-2027 .faith-port-search-page #main #q.search-box { height: 56px; padding: 0 14px; font-size: 17px }
+  html.flip-2027 .faith-port-search-page #main #runSearch { margin: 6px; padding: 0 16px }
+  html.flip-2027 .faith-port-search-page #main .shelf-controls #fTrad { min-width: 0; max-width: 62vw }
+  html.flip-2027 .faith-port-search-page #main .sdoor { flex-wrap: wrap; gap: 2px 12px }
+  html.flip-2027 .faith-port-search-page #main .sdoor::after { display: none }
+  html.flip-2027 .faith-port-search-page #main .sdoor .sd-ex { flex-basis: 100%; text-align: left }
+  html.flip-2027 .faith-port-search-page #main #results article.search-result { gap: 0 12px }
+  html.flip-2027 .faith-port-search-page #main #wordIndex .wcx-row { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 380px) {
+  html.flip-2027 .faith-port-search-page #main .smodes button { padding: 0 7px; font-size: 13.5px }
+}
+
+/* ============ 9. Power Search (the Research workspace's tab, faith-power-search.js) ============ */
+/* The same field as Search: white, ink button, ochre focus ring. Scope is a quiet disclosure under it, the examples are
+   an index of real searches, and the works found are rows with their passages folded under them. */
+html.flip-2027 [data-research-panel="power-search"] { font-family: var(--t-ss); color: var(--t-ink) }
+html.flip-2027 [data-research-panel="power-search"] :is(button, input) { font-family: var(--t-ss); letter-spacing: 0 }
+html.flip-2027 [data-research-panel="power-search"] .ps-controls { margin: 0 0 clamp(20px, 2.4vw, 30px) }
+html.flip-2027 [data-research-panel="power-search"] .ps-form { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: stretch; margin: 0; padding: 0; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff; box-shadow: var(--t-shadow) }
+html.flip-2027 [data-research-panel="power-search"] .ps-form:focus-within { outline: 3px solid var(--t-ochre); outline-offset: 3px }
+html.flip-2027 main [data-research-panel="power-search"] .ps-controls .ps-form input.ps-input { flex: 1; min-width: 0; height: clamp(56px, 4.6vw, 66px); margin: 0; padding: 0 20px; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--t-ink); font: 400 clamp(17px, 1.45vw, 20px)/1.2 var(--t-ss) }
+html.flip-2027 main [data-research-panel="power-search"] .ps-controls .ps-form input.ps-input::placeholder { color: #6f6152; opacity: 1 }
+html.flip-2027 main [data-research-panel="power-search"] .ps-controls .ps-form input.ps-input:focus { outline: none; box-shadow: none }
+html.flip-2027 [data-research-panel="power-search"] .ps-submit { flex: none; width: auto; min-height: 0; height: auto; margin: 7px; padding: 0 24px; border: 0; border-radius: var(--t-r); background: var(--t-ink); color: var(--t-linen); font: 600 var(--t-s)/1 var(--t-ss); text-transform: none; box-shadow: none; cursor: pointer }
+html.flip-2027 [data-research-panel="power-search"] .ps-submit:hover { background: var(--t-ultra) }
+html.flip-2027 [data-research-panel="power-search"] .ps-submit:disabled { opacity: .5; cursor: default }
+html.flip-2027 [data-research-panel="power-search"] .ps-scope { margin: 14px 0 0; padding: 0; border: 0; background: none }
+html.flip-2027 [data-research-panel="power-search"] .ps-scope-summary { display: inline-flex; align-items: baseline; gap: 8px; padding: 6px 0; border: 0; background: none; font: 600 var(--t-s)/1.3 var(--t-ss); color: var(--t-ink); cursor: pointer; list-style: none }
+html.flip-2027 [data-research-panel="power-search"] .ps-scope-title { font: 600 var(--t-s)/1.3 var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-ink) }
+html.flip-2027 [data-research-panel="power-search"] .ps-scope-state { font-weight: 400; color: var(--t-fg-2); text-decoration: underline; text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px }
+html.flip-2027 [data-research-panel="power-search"] .ps-scope--set .ps-scope-state { color: var(--t-madder); font-weight: 600 }
+html.flip-2027 [data-research-panel="power-search"] .ps-scope-body { margin: 8px 0 0; padding: 14px 0 0; border-top: 1px solid var(--t-rule) }
+html.flip-2027 [data-research-panel="power-search"] .ps-scope-legend { margin: 0 0 8px; font: 600 14px/1.3 var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-ink) }
+html.flip-2027 [data-research-panel="power-search"] .ps-scope-pills { display: flex; flex-wrap: wrap; gap: 6px }
+html.flip-2027 [data-research-panel="power-search"] .ps-scope-pills .faith-filter-pill { height: 36px; margin: 0; padding: 0 12px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff; color: var(--t-ink); font: 600 14px/1 var(--t-ss); text-transform: none; letter-spacing: 0; box-shadow: none; cursor: pointer }
+html.flip-2027 [data-research-panel="power-search"] .ps-scope-pills .faith-filter-pill:hover { border-color: var(--t-ink) }
+html.flip-2027 [data-research-panel="power-search"] .ps-scope-pills .faith-filter-pill.is-active, html.flip-2027 [data-research-panel="power-search"] .ps-scope-pills .faith-filter-pill[aria-pressed="true"] { background: var(--t-ink); border-color: var(--t-ink); color: var(--t-page) }
+html.flip-2027 [data-research-panel="power-search"] :is(.ps-status, .ps-count) { margin: 0 0 4px; padding: 0 0 12px; border-bottom: 2px solid var(--t-ink); font: 400 var(--t-s)/1.4 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 [data-research-panel="power-search"] .ps-error { margin: 0 0 12px; padding: 12px 0; border-top: 2px solid var(--t-madder); color: var(--t-madder); font-size: var(--t-s) }
+html.flip-2027 [data-research-panel="power-search"] .ps-empty { margin: 0; padding: clamp(20px, 3vw, 40px) 0 0; border: 0; background: none; text-align: left }
+html.flip-2027 [data-research-panel="power-search"] .ps-empty-lede { margin: 0 0 14px; font: 400 var(--t-d-3)/.98 var(--t-fell); letter-spacing: -.012em; color: var(--t-ink) }
+html.flip-2027 [data-research-panel="power-search"] .ps-empty-note { max-width: 40em; margin: 0; font-size: var(--t-m); color: var(--t-fg-2) }
+html.flip-2027 [data-research-panel="power-search"] .ps-examples { list-style: none; margin: 22px 0 0; padding: 0; border-top: 2px solid var(--t-ink) }
+html.flip-2027 [data-research-panel="power-search"] .ps-examples li { margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 [data-research-panel="power-search"] .ps-example { display: block; width: 100%; margin: 0; padding: 13px 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--t-ink); font: 600 var(--t-h-2)/1.3 var(--t-ss); text-align: left; cursor: pointer }
+html.flip-2027 [data-research-panel="power-search"] .ps-example:hover { color: var(--t-madder) }
+html.flip-2027 [data-research-panel="power-search"] .ps-example:focus-visible { outline: 3px solid var(--t-ochre); outline-offset: 2px }
+html.flip-2027 [data-research-panel="power-search"] .ps-filters { margin: 0 0 14px; padding: 0; border: 0; background: none }
+html.flip-2027 [data-research-panel="power-search"] .ps-filters-summary { display: inline-flex; gap: 8px; padding: 6px 0; font: 600 var(--t-s)/1.3 var(--t-ss); cursor: pointer; list-style: none }
+html.flip-2027 [data-research-panel="power-search"] .ps-filters-title { letter-spacing: 0; text-transform: none }
+html.flip-2027 [data-research-panel="power-search"] .ps-filters-state { color: var(--t-fg-2); font-weight: 400 }
+html.flip-2027 [data-research-panel="power-search"] .ps-filters--set .ps-filters-state { color: var(--t-madder); font-weight: 600 }
+html.flip-2027 [data-research-panel="power-search"] .ps-filters-body { margin: 8px 0 0; padding: 14px 0; border-top: 1px solid var(--t-rule); border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 main [data-research-panel="power-search"] .ps-filters-body input.ps-narrow { width: min(100%, 420px); height: 44px; padding: 0 12px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff; font: 400 var(--t-m) var(--t-ss) }
+html.flip-2027 [data-research-panel="power-search"] :is(.ps-facet-legend, .ps-narrow-field label) { display: block; margin: 12px 0 6px; font: 600 14px/1.3 var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-ink) }
+html.flip-2027 [data-research-panel="power-search"] .ps-facet-chips { display: flex; flex-wrap: wrap; gap: 6px }
+html.flip-2027 [data-research-panel="power-search"] .ps-chip { display: inline-flex; align-items: center; gap: 6px; height: 34px; margin: 0; padding: 0 11px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff; color: var(--t-ink); font: 600 13.5px/1 var(--t-ss); box-shadow: none; cursor: pointer }
+html.flip-2027 [data-research-panel="power-search"] .ps-chip[aria-pressed="true"] { background: var(--t-ink); border-color: var(--t-ink); color: var(--t-page) }
+html.flip-2027 [data-research-panel="power-search"] .ps-chip-count { font-weight: 400; opacity: .75 }
+html.flip-2027 [data-research-panel="power-search"] .ps-clear { margin: 12px 0 0; padding: 0; border: 0; background: none; color: var(--t-ink); font: 600 var(--t-s)/1.3 var(--t-ss); text-decoration: underline; text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer }
+html.flip-2027 [data-research-panel="power-search"] .ps-results { list-style: none; margin: 0; padding: 0 }
+html.flip-2027 [data-research-panel="power-search"] .ps-work { margin: 0; padding: 14px 0; border: 0; border-bottom: 1px solid var(--t-rule); border-radius: 0; background: none; box-shadow: none }
+html.flip-2027 [data-research-panel="power-search"] .ps-work-trad { margin: 0 0 3px; font: 400 var(--t-xs)/1.4 var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-fg-3) }
+html.flip-2027 [data-research-panel="power-search"] .ps-work-title { margin: 0; font: 600 var(--t-h-2)/1.3 var(--t-ss); color: var(--t-ink) }
+html.flip-2027 [data-research-panel="power-search"] .ps-work-titlelink { color: inherit; text-decoration: none }
+html.flip-2027 [data-research-panel="power-search"] .ps-work-titlelink:hover { text-decoration: underline; text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px }
+html.flip-2027 [data-research-panel="power-search"] .ps-work-by { margin: 2px 0 0; font-size: var(--t-s); color: var(--t-fg-2) }
+html.flip-2027 [data-research-panel="power-search"] .ps-work-toggle { margin: 8px 0 0; height: 34px; padding: 0 12px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff; color: var(--t-ink); font: 600 13.5px/1 var(--t-ss); box-shadow: none; cursor: pointer }
+html.flip-2027 [data-research-panel="power-search"] .ps-work-toggle[aria-expanded="true"] { background: var(--t-ink); border-color: var(--t-ink); color: var(--t-page) }
+html.flip-2027 [data-research-panel="power-search"] :is(.ps-passages, .ps-writer-list) { margin: 10px 0 0; padding: 0 0 0 16px; border-left: 2px solid var(--t-ochre); list-style: none }
+html.flip-2027 [data-research-panel="power-search"] .ps-passage-list { list-style: none; margin: 0; padding: 0 }
+html.flip-2027 [data-research-panel="power-search"] .ps-passage { margin: 0; padding: 8px 0; border: 0 }
+html.flip-2027 [data-research-panel="power-search"] .ps-passage + .ps-passage { border-top: 1px solid var(--t-rule) }
+html.flip-2027 [data-research-panel="power-search"] .ps-passage-link { display: block; color: inherit; text-decoration: none }
+html.flip-2027 [data-research-panel="power-search"] .ps-passage-locus { display: block; font: 600 var(--t-xs)/1.4 var(--t-ss); color: var(--t-ink) }
+html.flip-2027 [data-research-panel="power-search"] .ps-passage-text { display: block; font: 400 var(--t-s)/1.5 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 [data-research-panel="power-search"] .ps-passage-link:hover .ps-passage-text { color: var(--t-ink); text-decoration: underline; text-decoration-color: var(--t-ochre); text-underline-offset: 3px }
+html.flip-2027 [data-research-panel="power-search"] :is(.ps-noresults, .ps-nomatch) { padding: clamp(20px, 3vw, 36px) 0 0; border: 0; background: none }
+html.flip-2027 [data-research-panel="power-search"] .ps-noresults-lede { margin: 0 0 6px; font: 600 var(--t-l)/1.4 var(--t-ss) }
+html.flip-2027 [data-research-panel="power-search"] .ps-noresults-note { margin: 0; max-width: 40em; color: var(--t-fg-2) }
+html.flip-2027 [data-research-panel="power-search"] .ps-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 16px 0 0; padding: 16px 0 0; border-top: 2px solid var(--t-ink); font-size: var(--t-s); color: var(--t-fg-2) }
+html.flip-2027 [data-research-panel="power-search"] .ps-pager[hidden] { display: none }
+html.flip-2027 [data-research-panel="power-search"] .ps-pager-btn { height: 38px; margin: 0; padding: 0 14px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff; color: var(--t-ink); font: 600 14px/1 var(--t-ss); box-shadow: none; cursor: pointer }
+html.flip-2027 [data-research-panel="power-search"] .ps-pager-btn:disabled { opacity: .4; cursor: default }
+html.flip-2027 [data-research-panel="power-search"] .ps-ceiling { margin: 14px 0 0; font-size: var(--t-xs); color: var(--t-fg-2) }
+@media (max-width: 560px) {
+  html.flip-2027 main [data-research-panel="power-search"] .ps-controls .ps-form input.ps-input { padding: 0 14px; font-size: 17px }
+  html.flip-2027 [data-research-panel="power-search"] .ps-submit { margin: 6px; padding: 0 16px }
+}

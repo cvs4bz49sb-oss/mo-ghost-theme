@@ -1,10 +1,10 @@
 /*
- * Mere Fidelity and Christians Reading Classics pages, 2027 design
- * (partials/flip/mere-fidelity.hbs, partials/flip/christians-reading-classics.hbs).
+ * Mere Fidelity, Christians Reading Classics and Passages: Nicaea pages, 2027 design
+ * (partials/flip/mere-fidelity.hbs, christians-reading-classics.hbs, passages-nicaea.hbs).
  * Ported from the approved mockups' own scripts. Episodes come from the
  * mo-podcast-feed Worker (newest 20, Most played) and assets/data/podcast-wiki.json
  * (the whole archive, topics and guests), merged by episode id. If the Worker
- * fails the wiki alone fills the page; it is rebuilt daily.
+ * fails the wiki alone fills the page; it is rebuilt daily. Passages is on Libsyn and has neither.
  * Every node is built with textContent: titles and notes are feed text.
  */
 (function () {
@@ -13,7 +13,8 @@
 
   const SHOW = root.dataset.podPage;
   const MF = SHOW === "mere-fidelity";
-  const PRE = MF ? "mf-" : "crc-";
+  const PN = SHOW === "passages-nicaea";
+  const PRE = MF ? "mf-" : PN ? "pn-" : "crc-";
   const BZ = root.dataset.podBz;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   root.classList.add(`${PRE}js`);
@@ -60,7 +61,7 @@
   const FEED = document.body.getAttribute("data-podcast-feed-url");
   const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(`${url} ${r.status}`); return r.json(); });
   const feedP = FEED ? getJSON(`${FEED + (FEED.includes("?") ? "&" : "?")}limit=20&top=true`).then((d) => d[SHOW]) : Promise.reject(new Error("podcast_feed_url is not set"));
-  const wikiP = getJSON(root.dataset.podWikiUrl).then((d) => d[SHOW]);
+  const wikiP = PN ? Promise.resolve(null) : getJSON(root.dataset.podWikiUrl).then((d) => d[SHOW]);
 
   Promise.allSettled([feedP, wikiP]).then(([feed, wiki]) => {
     if (feed.status === "rejected") console.warn("Podcast feed unavailable, using the archive index:", feed.reason);
@@ -76,9 +77,9 @@
     if (!eps.length) { showFailure(); return; }
     const top = feed.status === "fulfilled" && feed.value && feed.value.topEpisodes && feed.value.topEpisodes.length
       ? Promise.resolve(feed.value.topEpisodes)
-      : getJSON(root.dataset.podTopUrl).then((d) => d[SHOW] || []);
+      : PN ? Promise.resolve([]) : getJSON(root.dataset.podTopUrl).then((d) => d[SHOW] || []);
     const topEps = top.then((list) => list.map((t) => byId.get(String(t.id)) || Object.assign(norm(t), { audio: `${BZ + t.id}-${t.slug}.mp3` })));
-    (MF ? mereFidelity : crc)(eps, topEps, archive.length > 0);
+    (MF ? mereFidelity : PN ? passages : crc)(eps, topEps, archive.length > 0);
   });
 
   function showFailure() {
@@ -296,7 +297,7 @@
   }
 
   /* ---------------- Christians Reading Classics ---------------- */
-  const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path class="crc-i-play" d="M4 2.5v11l9.5-5.5z"/><path class="crc-i-pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>';
+  const PLAY = `<svg viewBox="0 0 16 16" aria-hidden="true"><path class="${PRE}i-play" d="M4 2.5v11l9.5-5.5z"/><path class="${PRE}i-pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>`;
   const crcRow = (e) => {
     const li = make("li", "ep");
     li.dataset.id = e.id;
@@ -401,6 +402,31 @@
     crcPlayer(eps, byId, meta);
   }
 
+  /* ---------------- Passages: Nicaea ---------------- */
+  // Libsyn titles read "Chapter 4 - …" or "Introduction - …": the chapter number goes in the number column.
+  const curly = (t) => t.replace(/(^|[\s(])"/g, "$1“").replace(/"/g, "”").replace(/(^|[\s(])'/g, "$1‘").replace(/'/g, "’");
+  function passages(newest) {
+    const eps = newest.slice().reverse().map((e) => {
+      const m = e.title.match(/^(?:Chapter (\d+)|(Introduction|Conclusion))\s+-\s+(.+)$/);
+      if (!m) return { ...e, title: curly(e.title) };
+      return { ...e, episode: Number(m[1]) || 0, title: curly(m[1] ? m[3] : `${m[2]}: ${m[3]}`) };
+    });
+    const f = (k) => $(`[data-pod-f="${k}"]`);
+    const meta = (e) => f("meta").replaceChildren(`${(e.episode ? `Chapter ${e.episode} · ` : "") + LONG.format(e.date)} · ${mins(e.dur)}`);
+    f("title").textContent = eps[0].title;
+    meta(eps[0]);
+    f("desc").textContent = lede(eps[0].desc, 2);
+    $(".pn-player .pn-time").textContent = `0:00 / ${clock(eps[0].dur)}`;
+    const ol = make("ol", "eps");
+    ol.append(...eps.map(crcRow));
+    $("[data-pod-tocs]").replaceChildren(ol);
+    const run = () => { fitWords(); root.classList.add("pn-fitted"); };
+    let lastW = innerWidth;
+    addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; run(); } });
+    fontsIn.then(run);
+    crcPlayer(eps, new Map(eps.map((e) => [e.id, e])), meta);
+  }
+
   let syncRows = () => {};
 
   function crcShelf() {
@@ -436,24 +462,25 @@
   /* One audio element: the hero player and the bar at the foot share it. */
   function crcPlayer(eps, byId, meta) {
     const au = new Audio(); au.preload = "none";
-    const hero = $(".crc-player"), np = $(".crc-np");
+    const hero = $(`.${PRE}player`), np = $(`.${PRE}np`);
     let cur = eps[0];
+    const firstLab = hero.querySelector(`.${PRE}lab`).textContent;
     const load = (e) => {
       cur = e; au.src = e.audio;
-      hero.querySelector(".crc-lab").textContent = e === eps[0] ? "Latest episode" : "Now playing";
+      hero.querySelector(`.${PRE}lab`).textContent = e === eps[0] ? firstLab : "Now playing";
       hero.querySelector("h2").textContent = e.title;
       meta(e);
-      hero.querySelector(".crc-desc").hidden = e !== eps[0];
-      np.querySelector(".crc-nt").textContent = e.title;
+      hero.querySelector(`.${PRE}desc`).hidden = e !== eps[0];
+      np.querySelector(`.${PRE}nt`).textContent = e.title;
     };
-    const go = () => { const p = au.play(); if (p && p.catch) p.catch((err) => console.warn("Christians Reading Classics audio:", err)); };
+    const go = () => { const p = au.play(); if (p && p.catch) p.catch((err) => console.warn(`${SHOW} audio:`, err)); };
     // A source that failed to load leaves the element unpaused: count it as stopped, and reload it on the next press.
     const sync = () => {
       const on = !au.paused && !au.error;
-      $$(".crc-tog").forEach((b) => { b.classList.toggle("crc-is-playing", on); b.setAttribute("aria-label", on ? "Pause" : "Play"); });
-      $$(".crc-tog .crc-tx").forEach((t) => { t.textContent = on ? "Pause" : "Play episode"; });
-      $$(".crc-ep").forEach((li) => li.classList.toggle("crc-on", li.dataset.id === cur.id && on));
-      $$("[data-play]").forEach((b) => b.classList.toggle("crc-is-playing", b.dataset.play === cur.id && on));
+      $$(`.${PRE}tog`).forEach((b) => { b.classList.toggle(`${PRE}is-playing`, on); b.setAttribute("aria-label", on ? "Pause" : "Play"); });
+      $$(`.${PRE}tog .${PRE}tx`).forEach((t) => { t.textContent = on ? "Pause" : "Play episode"; });
+      $$(`.${PRE}ep`).forEach((li) => li.classList.toggle(`${PRE}on`, li.dataset.id === cur.id && on));
+      $$("[data-play]").forEach((b) => b.classList.toggle(`${PRE}is-playing`, b.dataset.play === cur.id && on));
     };
     syncRows = sync;
     const play = (id) => {
@@ -463,25 +490,25 @@
       else if (!au.paused) { au.pause(); return; }
       go();
     };
-    $$(".crc-tog").forEach((b) => b.addEventListener("click", () => { if (!au.src) load(cur); if (au.error) { au.load(); go(); } else if (au.paused) go(); else au.pause(); }));
+    $$(`.${PRE}tog`).forEach((b) => b.addEventListener("click", () => { if (!au.src) load(cur); if (au.error) { au.load(); go(); } else if (au.paused) go(); else au.pause(); }));
     root.addEventListener("click", (ev) => { const b = ev.target.closest("[data-play]"); if (b) play(b.dataset.play); });
     $$("[data-skip]").forEach((b) => b.addEventListener("click", () => { au.currentTime = Math.max(0, au.currentTime + Number(b.dataset.skip)); }));
     const RATES = [1, 1.25, 1.5, 2];
-    $$(".crc-rate").forEach((b) => b.addEventListener("click", () => { au.playbackRate = RATES[(RATES.indexOf(au.playbackRate) + 1) % RATES.length]; $$(".crc-rate").forEach((r) => { r.textContent = `${au.playbackRate}×`; }); }));
-    const seeks = $$(".crc-seek"), times = $$(".crc-time");
+    $$(`.${PRE}rate`).forEach((b) => b.addEventListener("click", () => { au.playbackRate = RATES[(RATES.indexOf(au.playbackRate) + 1) % RATES.length]; $$(`.${PRE}rate`).forEach((r) => { r.textContent = `${au.playbackRate}×`; }); }));
+    const seeks = $$(`.${PRE}seek`), times = $$(`.${PRE}time`);
     seeks.forEach((s) => s.addEventListener("input", () => { const d = au.duration || cur.dur; au.currentTime = s.value / 1000 * d; }));
     au.addEventListener("timeupdate", () => { const d = au.duration || cur.dur; seeks.forEach((s) => { s.value = Math.round(au.currentTime / d * 1000); }); times.forEach((t) => { t.textContent = `${fmt(au.currentTime)} / ${fmt(d)}`; }); });
     let heroIn = true;
-    const showBar = () => { np.classList.toggle("crc-show", !heroIn && !!au.src && !au.error && (!au.paused || au.currentTime > 0)); np.setAttribute("aria-hidden", !np.classList.contains("crc-show")); np.inert = !np.classList.contains("crc-show"); };
+    const showBar = () => { np.classList.toggle(`${PRE}show`, !heroIn && !!au.src && !au.error && (!au.paused || au.currentTime > 0)); np.setAttribute("aria-hidden", !np.classList.contains(`${PRE}show`)); np.inert = !np.classList.contains(`${PRE}show`); };
     ["play", "pause", "ended", "error"].forEach((t) => au.addEventListener(t, () => { sync(); showBar(); }));
     new IntersectionObserver((es) => { heroIn = es[0].isIntersecting; showBar(); }).observe(hero);
 
     // RSS: copy the feed address instead of opening raw XML.
-    const toast = $(".crc-copied");
+    const toast = $(`.${PRE}copied`);
     $$("[data-copy]").forEach((a) => a.addEventListener("click", (ev) => {
       if (!navigator.clipboard) return;
       ev.preventDefault();
-      navigator.clipboard.writeText(a.dataset.copy).then(() => { toast.classList.add("crc-show"); setTimeout(() => toast.classList.remove("crc-show"), 1800); }, () => window.open(a.href, "_blank", "noopener"));
+      navigator.clipboard.writeText(a.dataset.copy).then(() => { toast.classList.add(`${PRE}show`); setTimeout(() => toast.classList.remove(`${PRE}show`), 1800); }, () => window.open(a.href, "_blank", "noopener"));
     }));
   }
 })();
