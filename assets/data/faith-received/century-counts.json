@@ -2,20 +2,16 @@
  "generated": "2026-12-05",
  "source": "All Works catalogue: pg, pld, po, tfr, eebo, mo; shelved; MOCentury.of",
  "total": 17937,
- "undated": 742,
+ "undated": 734,
  "centuries": [
   {
    "c": 1,
-   "works": 16,
-   "authors": 5,
+   "works": 12,
+   "authors": 4,
    "names": [
     [
      "Clement of Rome",
      "clement-of-rome"
-    ],
-    [
-     "Ulger of Angers",
-     "ulger-of-angers"
     ],
     [
      "Ignatius of Antioch",
@@ -33,8 +29,8 @@
   },
   {
    "c": 2,
-   "works": 129,
-   "authors": 36,
+   "works": 118,
+   "authors": 35,
    "names": [
     [
      "Clement of Alexandria",
@@ -43,10 +39,6 @@
     [
      "Irenaeus of Lyon",
      "irenaeus-of-lyon"
-    ],
-    [
-     "Pseudo-Isidore",
-     "pseudo-isidore"
     ],
     [
      "Pseudo-Clement of Rome",
@@ -67,6 +59,10 @@
     [
      "Polycrates of Ephesus",
      "polycrates-of-ephesus"
+    ],
+    [
+     "Pseudo-Justin Martyr",
+     "pseudo-justin-martyr"
     ]
    ]
   },
@@ -306,7 +302,7 @@
   },
   {
    "c": 9,
-   "works": 985,
+   "works": 996,
    "authors": 209,
    "names": [
     [
@@ -423,8 +419,8 @@
   },
   {
    "c": 12,
-   "works": 1621,
-   "authors": 410,
+   "works": 1625,
+   "authors": 411,
    "names": [
     [
      "Bernard of Clairvaux",
@@ -462,8 +458,8 @@
   },
   {
    "c": 13,
-   "works": 471,
-   "authors": 103,
+   "works": 472,
+   "authors": 104,
    "names": [
     [
      "Thomas Aquinas",
@@ -501,8 +497,8 @@
   },
   {
    "c": 14,
-   "works": 162,
-   "authors": 56,
+   "works": 156,
+   "authors": 48,
    "names": [
     [
      "John Duns Scotus",
@@ -521,10 +517,6 @@
      "john-vi-kantakouzenos-emperor-of-constantinople"
     ],
     [
-     "George of Trebizond",
-     "george-of-trebizond"
-    ],
-    [
      "Johannes Andreae",
      "johannes-andreae"
     ],
@@ -535,17 +527,25 @@
     [
      "Gregory Palamas, Metropolitan of Thessalonica",
      "gregory-palamas-metropolitan-of-thessalonica"
+    ],
+    [
+     "William of Ockham",
+     "william-of-ockham"
     ]
    ]
   },
   {
    "c": 15,
-   "works": 220,
-   "authors": 64,
+   "works": 265,
+   "authors": 62,
    "names": [
     [
      "Symeon of Thessalonica",
      "symeon-of-thessalonica"
+    ],
+    [
+     "Denys the Carthusian",
+     "denys-the-carthusian"
     ],
     [
      "Bessarion of Nicaea",
@@ -564,23 +564,19 @@
      "johannes-capreolus"
     ],
     [
+     "George of Trebizond",
+     "george-of-trebizond"
+    ],
+    [
      "George Codinus",
      "george-codinus"
-    ],
-    [
-     "Philotheus Coccinus",
-     "philotheus-coccinus"
-    ],
-    [
-     "Franciscus Zabarella",
-     "franciscus-zabarella"
     ]
    ]
   },
   {
    "c": 16,
-   "works": 734,
-   "authors": 162,
+   "works": 812,
+   "authors": 116,
    "names": [
     [
      "Martin Luther",
@@ -595,6 +591,10 @@
      "philipp-melanchthon"
     ],
     [
+     "William Perkins",
+     "william-perkins"
+    ],
+    [
      "Francisco Suárez",
      "francisco-suarez"
     ],
@@ -607,19 +607,15 @@
      "martin-bucer"
     ],
     [
-     "Matthias Flacius Illyricus",
-     "matthias-flacius-illyricus"
-    ],
-    [
-     "John Jewel",
-     "john-jewel"
+     "Thomas Cajetan",
+     "thomas-cajetan"
     ]
    ]
   },
   {
    "c": 17,
-   "works": 5248,
-   "authors": 602,
+   "works": 5209,
+   "authors": 505,
    "names": [
     [
      "William Prynne",
@@ -638,6 +634,10 @@
      "joseph-hall"
     ],
     [
+     "John Owen",
+     "john-owen"
+    ],
+    [
      "William Sherlock",
      "william-sherlock"
     ],
@@ -648,17 +648,13 @@
     [
      "Edward Stillingfleet",
      "edward-stillingfleet"
-    ],
-    [
-     "John Owen",
-     "john-owen"
     ]
    ]
   },
   {
    "c": 18,
-   "works": 624,
-   "authors": 141,
+   "works": 630,
+   "authors": 54,
    "names": [
     [
      "George Whitefield",
@@ -673,51 +669,39 @@
      "daniel-williams"
     ],
     [
-     "Andrea Gallandi",
-     "andrea-gallandi"
-    ],
-    [
-     "Gaetano Cenni",
-     "gaetano-cenni"
-    ],
-    [
-     "Michelangelo Luchius",
-     "michelangelo-luchius"
-    ],
-    [
      "Honoré Tournély",
      "honore-tournely"
     ],
     [
-     "Étienne Baluze",
-     "etienne-baluze"
+     "Vitringa Sr.",
+     "vitringa-sr"
+    ],
+    [
+     "Bénédict Pictet",
+     "benedict-pictet"
+    ],
+    [
+     "Samuel Wesley the Elder",
+     "samuel-wesley-the-elder"
+    ],
+    [
+     "Thomas Olivers",
+     "thomas-olivers"
     ]
    ]
   },
   {
    "c": 19,
-   "works": 452,
-   "authors": 71,
+   "works": 402,
+   "authors": 33,
    "names": [
     [
      "Edward Bouverie Pusey",
      "edward-bouverie-pusey"
     ],
     [
-     "Faustinus Arevalus",
-     "faustinus-arevalus"
-    ],
-    [
-     "Joannes Allen Gillesius",
-     "joannes-allen-gillesius"
-    ],
-    [
      "Adam Clarke",
      "adam-clarke"
-    ],
-    [
-     "Fredericus G. Schoenemannus",
-     "fredericus-g-schoenemannus"
     ],
     [
      "Thomas Coke",
@@ -728,23 +712,31 @@
      "joseph-benson"
     ],
     [
-     "Denys the Carthusian",
-     "denys-the-carthusian"
+     "René-François Guettée",
+     "rene-francois-guettee"
+    ],
+    [
+     "Giovanni Perrone",
+     "giovanni-perrone"
+    ],
+    [
+     "John Colquhoun",
+     "john-colquhoun"
+    ],
+    [
+     "Juan José Urráburu",
+     "juan-jose-urraburu"
     ]
    ]
   },
   {
    "c": 20,
-   "works": 82,
-   "authors": 22,
+   "works": 55,
+   "authors": 13,
    "names": [
     [
      "Emmanuel Doronzo",
      "emmanuel-doronzo"
-    ],
-    [
-     "Huldrych Zwingli",
-     "huldrych-zwingli"
     ],
     [
      "Christian Pesch",
@@ -769,6 +761,10 @@
     [
      "Aldo Landi",
      "aldo-landi"
+    ],
+    [
+     "Hans Emil Weber",
+     "hans-emil-weber"
     ]
    ]
   }

@@ -10,7 +10,8 @@
  *      works under a printing year rather than a volume number.
  *   3. Migne's own arrangement. He ordered both Patrologiae by date, so
  *      a volume number places a work to within a generation or two.
- *   4. The author. Where a name is known, the man dates the work.
+ *   4. The author. Where a name is known, the man dates the work, and
+ *      a name in the AUTHORS table outranks rules 1-3 (Dec 5, 2026).
  *
  * A work that answers none of the four gets no century and drops out of
  * a century view rather than being guessed at.
@@ -123,6 +124,34 @@
     "camillo mazzella": 19,
     "tommaso zigliara": 19,
     "emmanuel doronzo": 20,
+    // Pre-modern authors the library holds in modern editions (Zwingli's
+    // Sämtliche Werke, 1905-; Denys's Opera omnia, 1896-1935; the
+    // fifteenth-century councils in their twentieth-century editions).
+    // A printed year would file them under the edition's century.
+    "pseudo-isidore": 9,
+    "ulger of angers": 12,
+    "george of trebizond": 15,
+    "raymundus martini": 13,
+    "denys the carthusian": 15,
+    "juan de torquemada": 15,
+    "fantino vallaresso": 15,
+    "andreas de santacroce": 15,
+    "sylvester syropoulos": 15,
+    "council of ferrara–florence": 15,
+    "council of pisa (acta)": 15,
+    "the council of constance, collected by heinrich finke": 15,
+    "the council of constance, collected by hermann von der hardt": 15,
+    "john jewel": 16,
+    "diego laínez": 16,
+    "caspar peucer": 16,
+    "benedict aretius": 16,
+    "johannes altenstaig; johannes tytz": 16,
+    "john davenant": 17,
+    "jacques-bénigne bossuet": 17,
+    "antoine arnauld": 17,
+    "françois turretin": 17,
+    "charles wesley": 18,
+    "john wesley; charles wesley": 18,
   };
 
   function fromAuthor(name) {
@@ -170,6 +199,12 @@
 
   // A normalized work, plus whatever raw row it came from.
   function centuryOf(w, raw) {
+    // The man dates the work. A name in AUTHORS beats a printed year and the
+    // floruit table, so a modern edition cannot file a Reformer under the
+    // century it was reprinted in. Early English Books keep their printed
+    // year: those printings are the works' own.
+    const own = w && w.corpus !== "eebo" ? fromAuthor(w.author) : 0;
+    if (own) return own;
     const fixed = OVERRIDES && w && OVERRIDES[slugOf(w)];
     if (fixed) return fixed;
     const r = raw || w || {};

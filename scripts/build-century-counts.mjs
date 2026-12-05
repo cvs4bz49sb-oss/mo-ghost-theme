@@ -76,6 +76,9 @@ for (const w of works) {
   row.works += 1;
   const name = String(w.author || '').trim();
   if (!name || cat.authorGroup(name).kind !== 'author') continue;
+  // Migne's sets end with the 13th (PL) and 15th (PG) centuries; a later date there is an editor's preface or note,
+  // dated by the editor. It still counts as a work, but the editor is not named as one of the century's authors.
+  if ((w.corpus === 'pld' && c > 13) || (w.corpus === 'pg' && c > 15)) continue;
   const key = cat.authorKey(name);
   const a = row.authors.get(key) || { name, n: 0 };
   a.n += 1;
@@ -83,7 +86,7 @@ for (const w of works) {
 }
 // An author is named under the century most of his works are filed in, so a stray date (a modern edition, an
 // editor's note) does not put a Reformer in the twentieth century. Editors and "Various authors" are not authors.
-const NOT_NAMES = /^(editors?|various authors|anonymous|the |acts of )|\(ed\.\)|;|^maurines$/i;
+const NOT_NAMES = /^(editors?|various authors|anonymous|the |acts of )|\((ed|eds|hrsg)\.\)|;|^maurines$/i;
 const home = new Map();
 for (const [c, row] of byCentury) for (const [key, a] of row.authors) {
   const h = home.get(key);
