@@ -158,7 +158,7 @@
       "flip_2027": {
         "type": "select",
         "options": ["Off", "Staff preview", "On"],
-        "default": "Staff preview",
+        "default": "Off",
         "description": "January 1, 2027 redesign. Staff preview: five staff see it, with an Old/New toggle. On: everyone."
       }
     }
