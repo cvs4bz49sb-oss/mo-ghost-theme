@@ -1,0 +1,194 @@
+/* TFR core pages, 2027 design: the pieces the Reader, All Works, Ask,
+   Scripture, the Verse Desk and Author share. Loaded inside {{#> flip/new}}
+   by those templates only, and every rule is scoped under html.flip-2027.
+
+   Private tokens (--fx-*). The reader, Author and the Desk already set
+   --bg, --fg, --ink and --rule for their own themes (port CSS and the
+   Mere O skins), so this file never writes those names. The values are
+   the eight Vermeer colors of the TFR system (Brand Family, Dec 4).
+
+   Mockups: website/previews/tfr-pages-2026-12/ (MOCA), system/tfr.css. */
+
+html.flip-2027 {
+  --fx-linen: #EDE5D2;
+  --fx-ink: #211912;
+  --fx-ultra: #1E2D47;
+  --fx-madder: #A3312A;
+  --fx-ochre: #C4983F;
+  --fx-mauve: #5C4352;
+  --fx-slate: #56625E;
+  --fx-umber: #5A3F27;
+  --fx-page: #FBFAF7;
+  --fx-linen-hi: #F6F1E6;
+  --fx-fg-2: rgba(33, 25, 18, .74);
+  --fx-fg-3: rgba(33, 25, 18, .64);
+  --fx-rule: rgba(33, 25, 18, .16);
+  --fx-rule-2: rgba(33, 25, 18, .36);
+  --fx-leader: rgba(33, 25, 18, .36);
+  --fx-hov: rgba(33, 25, 18, .045);
+  --fx-shadow: 0 18px 40px -22px rgba(33, 25, 18, .45);
+  --fx-fell: "IM Fell Great Primer", "Iowan Old Style", Georgia, serif;
+  --fx-ss: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  --fx-grk: "Gentium Book Plus", "Source Serif 4", "Palatino Linotype", serif;
+  --fx-d1: clamp(64px, 10vw, 160px);
+  --fx-d2: clamp(44px, 5.8vw, 92px);
+  --fx-d3: clamp(32px, 3.4vw, 52px);
+  --fx-h1: clamp(21px, 1.8vw, 27px);
+  --fx-h2: clamp(18px, 1.35vw, 21px);
+  --fx-r: 3px;
+  --fx-g: max(16px, 4vw);
+  --fx-ease: cubic-bezier(.2, .7, .2, 1);
+  --fx-dur: .22s;
+}
+
+/* ── Plate header: a flat ground, the page word in IM Fell, one work of
+   art on an offset block. The ground is set by data-fx-ground. ───────── */
+html.flip-2027 .fx-plate {
+  --fx-pfg: var(--fx-linen);
+  --fx-pfg-2: rgba(237, 229, 210, .82);
+  --fx-prule: rgba(237, 229, 210, .42);
+  position: relative;
+  z-index: 2;
+  padding-top: clamp(36px, 5vw, 76px);
+  background: var(--fx-ultra);
+  color: var(--fx-pfg);
+  font-family: var(--fx-ss);
+  -webkit-font-smoothing: antialiased;
+}
+html.flip-2027 .fx-plate[data-fx-ground="mauve"] { background: var(--fx-mauve); }
+html.flip-2027 .fx-plate[data-fx-ground="umber"] { background: var(--fx-umber); }
+html.flip-2027 .fx-plate[data-fx-ground="madder"] { background: var(--fx-madder); }
+html.flip-2027 .fx-plate[data-fx-ground="slate"] { background: var(--fx-slate); }
+html.flip-2027 .fx-plate *, html.flip-2027 .fx-plate *::before, html.flip-2027 .fx-plate *::after { box-sizing: border-box; }
+html.flip-2027 .fx-plate > .fx-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: clamp(24px, 4vw, 72px);
+  align-items: end;
+}
+html.flip-2027 .fx-wrap {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: max(var(--fx-g), env(safe-area-inset-left, 0px)) max(var(--fx-g), env(safe-area-inset-right, 0px));
+}
+html.flip-2027 .fx-crumb {
+  margin: 0 0 clamp(14px, 2vw, 26px);
+  font: 600 12px/1.3 var(--fx-ss);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--fx-pfg-2);
+}
+html.flip-2027 .fx-crumb a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--fx-prule); }
+html.flip-2027 .fx-crumb a:hover { border-bottom-color: currentColor; }
+html.flip-2027 .fx-plate h1 {
+  margin: 0;
+  padding-bottom: clamp(14px, 2vw, 26px);
+  font: 400 var(--fx-d1)/.82 var(--fx-fell);
+  letter-spacing: -.012em;
+  color: var(--fx-pfg);
+  text-transform: none;
+}
+html.flip-2027 .fx-plate h1.fx-h1-sm { font-size: clamp(48px, 7vw, 112px); line-height: .88; }
+html.flip-2027 .fx-lede {
+  max-width: 34em;
+  margin: 0 0 clamp(18px, 2.4vw, 30px);
+  font: 400 18px/1.55 var(--fx-ss);
+  color: var(--fx-pfg-2);
+}
+html.flip-2027 .fx-plate .fx-alt { margin: 14px 0 0; font-size: 15px; color: var(--fx-pfg-2); }
+html.flip-2027 .fx-plate .fx-alt a,
+html.flip-2027 .fx-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--fx-ochre);
+}
+html.flip-2027 .fx-plate .fx-alt a:hover, html.flip-2027 .fx-link:hover { text-decoration-color: currentColor; }
+html.flip-2027 .fx-plate-body { padding-bottom: clamp(36px, 4.6vw, 64px); min-width: 0; }
+
+/* The art: a real work on an offset ochre block, standing on the band below. */
+html.flip-2027 .fx-art { position: relative; margin: 0 0 -1px; align-self: end; justify-self: end; width: min(100%, 330px); }
+html.flip-2027 .fx-art .fx-artimg { position: relative; }
+html.flip-2027 .fx-art .fx-blk { position: absolute; left: -10%; top: 8%; width: 100%; height: 100%; z-index: 0; background: var(--fx-ochre); }
+html.flip-2027 .fx-art img { position: relative; z-index: 1; display: block; width: 100%; height: auto; box-shadow: var(--fx-shadow); }
+html.flip-2027 .fx-art figcaption { position: relative; z-index: 1; margin: 12px 0 clamp(20px, 2.6vw, 36px); font-size: 12.5px; line-height: 1.4; color: var(--fx-pfg-2); }
+
+/* The big search field (the landing hero's), white on the plate. */
+html.flip-2027 .fx-search {
+  display: flex;
+  max-width: 760px;
+  background: #fff;
+  border-radius: var(--fx-r);
+  box-shadow: var(--fx-shadow);
+  color: var(--fx-ink);
+}
+html.flip-2027 .fx-search:focus-within { outline: 3px solid var(--fx-ochre); outline-offset: 3px; }
+html.flip-2027 .fx-search input {
+  flex: 1;
+  min-width: 0;
+  height: clamp(56px, 4.6vw, 64px);
+  margin: 0;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--fx-r) 0 0 var(--fx-r);
+  background: transparent;
+  color: var(--fx-ink);
+  font: 400 clamp(17px, 1.5vw, 20px) var(--fx-ss);
+  box-shadow: none;
+}
+html.flip-2027 .fx-search input::placeholder { color: #6f6152; }
+html.flip-2027 .fx-search input:focus { outline: none; }
+html.flip-2027 .fx-search button {
+  flex: none;
+  margin: 7px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--fx-r);
+  background: var(--fx-ink);
+  color: var(--fx-linen);
+  font: 600 15px var(--fx-ss);
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+html.flip-2027 .fx-search button:hover { background: var(--fx-ultra); }
+
+/* Buttons on a plate: boxed, square-cornered, never a pill. */
+html.flip-2027 .fx-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+html.flip-2027 .fx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid currentColor;
+  border-radius: var(--fx-r);
+  background: none;
+  color: inherit;
+  font: 600 15px/1 var(--fx-ss);
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--fx-dur) var(--fx-ease), color var(--fx-dur) var(--fx-ease), border-color var(--fx-dur) var(--fx-ease);
+}
+html.flip-2027 .fx-btn:hover { background: var(--fx-ochre); border-color: var(--fx-ochre); color: var(--fx-ink); }
+html.flip-2027 .fx-btn--solid { background: var(--fx-linen); border-color: var(--fx-linen); color: var(--fx-ink); }
+
+html.flip-2027 .fx-plate :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+@media (max-width: 820px) {
+  html.flip-2027 .fx-plate > .fx-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 36%); }
+}
+@media (max-width: 560px) {
+  html.flip-2027 .fx-plate > .fx-wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  html.flip-2027 .fx-plate-body { padding-bottom: 28px; }
+  html.flip-2027 .fx-art { width: 58%; }
+  html.flip-2027 .fx-search input { padding: 0 14px; }
+  html.flip-2027 .fx-search button { padding: 0 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.flip-2027 .fx-btn { transition: none; }
+}
