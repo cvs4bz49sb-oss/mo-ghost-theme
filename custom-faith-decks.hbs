@@ -957,19 +957,34 @@ body:has(>.site-header.is-hidden) .tfr-tool{--sticky:calc(var(--tfr-rail-h,46px)
 .tfr-tool .bsheet .bb{padding-bottom:calc(2rem + 80px + env(safe-area-inset-bottom,0px))}
 @media (min-width:981px){.tfr-tool .scroll{padding-bottom:calc(2.5rem + 80px)}}
 </style>
-{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-tools.css"}}">{{/flip/new}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-tools.css"}}">{{> "flip/tfr-rtools-head"}}{{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/commentary-decks/: Commentary decks, as The Faith Received has it (tools/prdl_reader_prototype/decks.html), in this site's
      shell: the hero is the theme's, the body and its script (faith-decks.js) the library's, reading the library worker. --}}
 <script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
 {{#if @member}}
-<section class="bhero bhero--tool bhero--desk">
+{{#> flip/old}}
+<section class="bhero bhero--tool bhero--desk flip-old">
   <div class="bhero-inner container">
     <p class="bhero-kicker"><a href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> Commentary decks</p>
     <h1>Commentary decks</h1>
     <p class="bhero-sub">Pick a text and open any place to read it beside the commentators the library holds. Put a second commentator in the other pane to compare.</p>
   </div>
 </section>
+{{/flip/old}}
+{{!-- 2027: the plate (FLIP-PREP; tool pages take Ask's plate). The deck below keeps every hook; tfr-reading-tools.css restyles it. --}}
+{{#> flip/new}}
+<header class="fx-plate flip-new fx-rt-plate" data-fx-ground="umber" data-hm-section="plate">
+  <div class="fx-wrap">
+    <div class="fx-plate-body">
+      <p class="fx-crumb"><a href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> <a href="/the-faith-received/research/">Research</a></p>
+      <h1 class="fx-h1-sm">Commentary decks</h1>
+      <p class="fx-lede">Pick a text and open any place to read it beside the commentators the library holds. Put a second commentator in the other pane to compare.</p>
+    </div>
+    <figure class="fx-art"><div class="fx-artimg"><i class="fx-blk" aria-hidden="true"></i><span class="fx-frame"><img src="{{asset "images/flip/tfr-core/durer-erasmus.webp"}}" width="843" height="1086" alt="Albrecht Dürer's engraving of Erasmus writing at a standing desk. Open books lie on the table before him." loading="eager" decoding="async"></span></div><figcaption>Albrecht Dürer, Erasmus of Rotterdam, 1526. Public domain.</figcaption></figure>
+  </div>
+</header>
+{{/flip/new}}
 <main class="tfr-tool tfr-decks"><div class="wrap">
   <div class="tabs" role="tablist" aria-label="Commented text">
     <div class="tgrp" role="presentation"><span class="tgk" aria-hidden="true">Scholastic</span><div class="tgb" role="presentation">

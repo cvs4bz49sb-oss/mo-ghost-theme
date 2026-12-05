@@ -8,18 +8,34 @@
 <script src="{{asset "js/page/scripture-view-boot.js"}}&amp;frv=b619c4b13b360add"></script>
 <link rel="stylesheet" href="{{asset "css/faith-tool-skin.css"}}&amp;frv=1043b5a28dd79041">
 <link rel="stylesheet" href="{{asset "css/faith-lexicon.css"}}&amp;frv=7ce12603ee212118">
-{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-tools.css"}}">{{/flip/new}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-tools.css"}}">{{> "flip/tfr-rtools-head"}}{{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/lexicon/: the Lexicon, in this site's shell. The hero is the theme's; the body and its script (faith-lexicon.js)
      read the library worker's v1/lexicon files. Styles: css/faith-lexicon.css (scoped under main.tfr-lexicon). --}}
 <script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
 {{#if @member}}
+{{!-- 2027: the plate is #lx-hd, so faith-lexicon.js hides it on a term's page as it hides the old header. Both copies are
+     marked data-flip-prune; flip/prune.js (below, before the tool's script) removes the one not showing. --}}
+{{#> flip/new}}
+<header class="fx-plate flip-new fx-rt-plate" data-fx-ground="slate" data-hm-section="plate" id="lx-hd" data-flip-prune>
+  <div class="fx-wrap">
+    <div class="fx-plate-body">
+      <p class="fx-crumb"><a href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> <a href="/the-faith-received/research/">Research</a></p>
+      <h1>Lexicon</h1>
+      <p class="fx-lede">Every term in the library, as its authors define it.</p>
+    </div>
+    <figure class="fx-art"><div class="fx-artimg"><i class="fx-blk" aria-hidden="true"></i><span class="fx-frame"><img src="{{asset "images/flip/tfr-core/author-met-477499-jaharis-lectionary.webp"}}" width="600" height="450" alt="A Byzantine Gospel lectionary lying open. Two columns of Greek script fill the left page and a small painted scene heads the right." loading="eager" decoding="async"></span></div><figcaption>Byzantine, Jaharis Byzantine Lectionary, about 1100. The Metropolitan Museum of Art, public domain.</figcaption></figure>
+  </div>
+</header>
+{{/flip/new}}
 <main class="tfr-tool tfr-lexicon"><div class="wrap">
-  <header class="lx-hd" id="lx-hd">
+  {{#> flip/old}}
+  <header class="lx-hd flip-old" id="lx-hd" data-flip-prune>
     <p class="lx-eyebrow"><a href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> Lexicon</p>
     <h1>Lexicon</h1>
     <p class="lx-sub">Every term in the library, as its authors define it.</p>
   </header>
+  {{/flip/old}}
   <p class="sr" id="lx-live" role="status" aria-live="polite"></p>
   <div id="lx-boot" hidden></div>
   <div id="lx-listview">
@@ -36,6 +52,7 @@
   <article class="lx-entry" id="lx-entry" hidden></article>
   {{#> tfr-method}}<p>Terms, senses and the pages that define them were gathered by machine from the library&rsquo;s texts. A quote is the sentence on that page where the term or one of its forms appears. Where none does, the first lines of the page are shown. English lines of some works are machine translations.</p>{{/tfr-method}}
 </div></main>
+{{#> flip/new}}<script src="{{asset "js/flip/prune.js"}}"></script>{{/flip/new}}
 <script src="{{asset "js/faith-lexicon.js"}}&amp;frv=3dfddb7f649fe08d"></script>
 {{else}}
 {{> "faith-received/_research-gate" feature="tfr-lexicon" kicker="Lexicon" title="Lexicon" sub="Every term in the library, as its authors define it."}}
