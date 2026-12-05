@@ -1,0 +1,403 @@
+{{!-- The 2027 member dashboard (FLIP-PREP row 26, approved by Ian Dec 4).
+     Mockup: MOCA website/previews/mo-pages-2026-12/dashboard/ (index.html,
+     NOTES.md). Included by custom-dashboard.hbs inside {{#> flip/new}} for
+     signed-in members only. Styles: assets/css/flip/dashboard.css. Script:
+     assets/js/flip/dashboard.js, which sets data-state on the root.
+
+     Member data. Nothing here prints more than the page already did (the
+     first name). Billing, renewal, card, address and labels are read in the
+     browser from Ghost's uncached /members/api/member/ and the member's own
+     Worker calls, so no personal detail sits in the HTML.
+
+     State. data-state starts as the server's best guess from @member.status
+     and dashboard.js refines it: annual, monthly, lifetime, gift,
+     institution, comped (student, Substack, Patreon, staff, previous
+     system), free, lapsed. [data-s~="state"] shows an element only in the
+     states it lists.
+
+     Live hooks reused here (the old copy is pruned by flip/prune.js, so
+     each script finds this copy): data-greeting, data-migration-banner,
+     data-renewal-banner and data-engagement-module (dashboard.js),
+     data-reading-tracker, data-institution-admin-link,
+     data-dashboard-institutions (dashboard.js), data-dash-new
+     (dashboard-whats-new.js), data-mo-referral-widget (referral.js),
+     data-liturgical-select (liturgical-calendar.js), data-dashboard-address
+     (dashboard-address.js), data-journal-issue and data-journal-stage
+     (site-settings.js), data-app-push and data-app-push-ask (app-push.js). --}}
+<main class="flip-new fd" data-fd data-flip-prune data-state="{{#match @member.status "free"}}free{{else match @member.status "comped"}}comped{{else match @member.status "gift"}}gift{{else}}annual{{/match}}" data-corpora-src="{{asset "js/faith-corpora.js"}}">
+  {{!-- The notifications ask: a direct child of main, as on the live
+       page, so the sheet can stand in for the rest of the page. --}}
+  {{> "app-push-ask"}}
+
+  <section class="fd-hd" aria-labelledby="fd-hd-h">
+    <div class="fd-wrap">
+      <div>
+        <p class="fd-hd-date"><span data-fd-today>{{date format="dddd, MMMM D"}}</span><button class="fd-hd-week" type="button" aria-expanded="false" aria-controls="fd-hd-collect" data-fd-week hidden><span data-fd-week-label></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5l4 4 4-4"/></svg></button></p>
+        <h1 id="fd-hd-h"><span data-greeting>Good morning</span>, {{#if @member.firstname}}{{@member.firstname}}{{else}}friend{{/if}}.</h1>
+        <div class="fd-hd-collect" id="fd-hd-collect" hidden>
+          <p data-fd-collect></p>
+          <p class="fd-src">The Collect for the week. The Book of Common Prayer (1979).</p>
+        </div>
+      </div>
+      <div class="fd-hd-r">
+        <nav class="fd-td" aria-label="Today">
+          <a href="/daily-liturgy/read/"><span class="fd-k">The Daily Liturgy</span><span class="fd-t">Today&rsquo;s devotional</span><svg class="fd-ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          <a href="/dashboard/prayer/" data-s="annual monthly lifetime gift institution comped"><span class="fd-k">The Daily Office &middot; 1928 Book of Common Prayer</span><span class="fd-t" data-fd-office>Morning Prayer</span><svg class="fd-ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          <a href="/the-faith-received/" data-fd-continue><span class="fd-k" data-fd-continue-k>The Faith Received</span><span class="fd-t" data-fd-continue-t>Open the library</span><svg class="fd-ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  {{!-- The organization's shelf: one band per organization that has pushed
+       something. dashboard.js (flip) builds it from window.MOOrgFeed
+       (org-feed.js), the same data the live box reads. --}}
+  <section class="fd-og" aria-labelledby="fd-og-h" data-fd-org hidden>
+    <div class="fd-wrap">
+      <div class="fd-og-head"><h2 id="fd-og-h">From <span data-fd-org-name></span></h2><p class="fd-og-sub">Picked for you by your organization.<span data-fd-org-new hidden> <b></b> since your last visit.</span></p></div>
+      <ol data-fd-org-list></ol>
+      <a class="fd-all fd-og-all" href="/dashboard/institution/"><span data-fd-org-all>See everything from your organization</span><svg class="fd-ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </section>
+
+  <div class="fd-bd"><div class="fd-wrap">
+    <div class="fd-mn">
+
+      <div class="fd-nt" data-migration-banner hidden><div data-migration-banner-inner><p data-migration-banner-text></p><a class="fd-btn fd-btn-solid" href="/migrate/" data-migration-banner-btn hidden>Migrate your membership</a></div></div>
+      <div class="fd-nt" data-renewal-banner hidden><div data-renewal-banner-inner><p data-renewal-banner-text></p><a class="fd-btn fd-btn-solid" href="/student/" data-renewal-banner-btn>Renew membership</a></div></div>
+      <div class="fd-nt" data-s="lapsed"><p>Your membership ended<span data-fd-ended></span>. Your bookmarks, your Commonplace Book and your reading history are kept. Rejoin and they open again.</p></div>
+
+      <section class="fd-sec" aria-labelledby="fd-nw-h" data-dash-new>
+        <div class="fd-sec-h"><h2 id="fd-nw-h">New on Mere Orthodoxy</h2><span class="fd-aside" data-fd-today>{{date format="dddd, MMMM D"}}</span></div>
+        <ul class="fd-nw-list" data-dash-new-rail data-today="{{date format="YYYY-MM-DD"}}">
+          <li class="fd-nw dash-new-item" data-dash-new-slot="daily-liturgy">
+            <a class="fd-nw-a" href="/daily-liturgy/read/">
+              <span class="fd-nw-pl"><img src="{{asset "images/flip/dashboard/cover-daily-liturgy.webp"}}" width="400" height="400" alt="The Daily Liturgy" loading="lazy"></span>
+              <span class="fd-nw-tx"><span class="fd-nw-k">Devotional</span><span class="fd-nw-t dash-new-item-title">Today&rsquo;s devotional</span><span class="fd-nw-m">The Daily Liturgy</span></span>
+            </a>
+            {{#if @custom.kit_worker_url}}<button class="fd-bm" type="button" data-dash-new-bookmark data-item-type="devotional" data-item-label="The Daily Liturgy" data-item-url="/daily-liturgy/read/" data-item-image="https://storage.ghost.io/c/7b/0b/7b0bd699-d78f-4472-8d29-233bd333f048/content/images/2026/12/daily-liturgy-podcast-cover.jpg" aria-label="Save for later" aria-pressed="false" hidden><svg class="fd-bm-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v17l-5-4-5 4z"/></svg><span class="fd-bm-l"><span class="fd-bm-off">Save</span><span class="fd-bm-on">Saved</span></span></button>{{/if}}
+          </li>
+          {{#get "posts" filter="tag:-hash-event+tag:-hash-podcast-transcript" limit="4" include="authors"}}
+            {{#foreach posts}}
+          <li class="fd-nw dash-new-item" data-dash-new-post data-date="{{date format="YYYY-MM-DD"}}" hidden>
+            <a class="fd-nw-a" href="{{url}}">
+              {{#if feature_image}}<span class="fd-nw-pl fd-ph"><img src="{{img_url feature_image size="m"}}" width="480" height="480" alt="" loading="lazy"></span>{{else}}<span class="fd-nw-pl fd-nw-pl--empty" aria-hidden="true">&para;</span>{{/if}}
+              <span class="fd-nw-tx"><span class="fd-nw-k">Essay</span><span class="fd-nw-t dash-new-item-title">{{title}}</span><span class="fd-nw-m">{{#if primary_author}}{{primary_author.name}} &middot; {{/if}}{{reading_time minute="1 min" minutes="% min"}}</span></span>
+            </a>
+            {{#if @custom.kit_worker_url}}<button class="fd-bm" type="button" data-dash-new-bookmark data-post-id="{{id}}" aria-label="Save for later" aria-pressed="false"><svg class="fd-bm-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v17l-5-4-5 4z"/></svg><span class="fd-bm-l"><span class="fd-bm-off">Save</span><span class="fd-bm-on">Saved</span></span></button>{{/if}}
+          </li>
+            {{/foreach}}
+          {{/get}}
+          <li class="fd-nw dash-new-item" data-dash-new-slot="mere-fidelity">
+            <a class="fd-nw-a" href="/podcasts/mere-fidelity/" data-dash-new-link>
+              <span class="fd-nw-pl"><img src="{{asset "images/flip/dashboard/cover-mere-fidelity.webp"}}" width="400" height="400" alt="Mere Fidelity" loading="lazy"></span>
+              <span class="fd-nw-tx"><span class="fd-nw-k">Mere Fidelity</span><span class="fd-nw-t dash-new-item-title" data-dash-new-title>Latest episode</span><span class="fd-nw-m" data-fd-ep-meta></span></span>
+            </a>
+            {{#if @custom.kit_worker_url}}<button class="fd-bm" type="button" data-dash-new-bookmark data-item-type="podcast" data-item-label="Mere Fidelity" data-item-image="{{asset "images/mere-fidelity.jpg"}}" aria-label="Save for later" aria-pressed="false" hidden><svg class="fd-bm-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v17l-5-4-5 4z"/></svg><span class="fd-bm-l"><span class="fd-bm-off">Save</span><span class="fd-bm-on">Saved</span></span></button>{{/if}}
+          </li>
+          <li class="fd-nw dash-new-item" data-dash-new-slot="christians-reading-classics">
+            <a class="fd-nw-a" href="/podcasts/christians-reading-classics/" data-dash-new-link>
+              <span class="fd-nw-pl"><img src="{{asset "images/flip/dashboard/cover-crc.webp"}}" width="400" height="400" alt="Christians Reading Classics" loading="lazy"></span>
+              <span class="fd-nw-tx"><span class="fd-nw-k">Christians Reading Classics</span><span class="fd-nw-t dash-new-item-title" data-dash-new-title>Latest episode</span><span class="fd-nw-m" data-fd-ep-meta></span></span>
+            </a>
+            {{#if @custom.kit_worker_url}}<button class="fd-bm" type="button" data-dash-new-bookmark data-item-type="podcast" data-item-label="Christians Reading Classics" data-item-image="{{asset "images/christians-reading-classics.jpg"}}" aria-label="Save for later" aria-pressed="false" hidden><svg class="fd-bm-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v17l-5-4-5 4z"/></svg><span class="fd-bm-l"><span class="fd-bm-off">Save</span><span class="fd-bm-on">Saved</span></span></button>{{/if}}
+          </li>
+        </ul>
+        <div class="fd-qs" data-s="annual monthly lifetime gift institution comped" data-engagement-module hidden>
+          <h3 data-engagement-title></h3>
+          <p data-engagement-body></p>
+          <div data-engagement-content></div>
+        </div>
+      </section>
+
+      <section class="fd-sec" aria-labelledby="fd-lb-h">
+        <div class="fd-sec-h"><h2 id="fd-lb-h">Your library</h2></div>
+        <div data-s="annual monthly lifetime gift institution comped lapsed" data-fd-library>
+          <div class="fd-tabs" role="tablist" aria-label="Your library">
+            <button type="button" role="tab" id="fd-tab-bookmarks" aria-controls="fd-pn-bookmarks" aria-selected="true" data-fd-tab="bookmarks">Bookmarks <span class="fd-ct" data-fd-count="bookmarks"></span></button>
+            <button type="button" role="tab" id="fd-tab-commonplace" aria-controls="fd-pn-commonplace" aria-selected="false" tabindex="-1" data-fd-tab="commonplace">Commonplace Book <span class="fd-ct" data-fd-count="commonplace"></span></button>
+            <button type="button" role="tab" id="fd-tab-history" aria-controls="fd-pn-history" aria-selected="false" tabindex="-1" data-fd-tab="history">Reading history <span class="fd-ct" data-fd-count="history"></span></button>
+            <button type="button" role="tab" id="fd-tab-tfr" aria-controls="fd-pn-tfr" aria-selected="false" tabindex="-1" data-fd-tab="tfr">The Faith Received <span class="fd-ct" data-fd-count="tfr"></span></button>
+          </div>
+          <div class="fd-pn" role="tabpanel" id="fd-pn-bookmarks" aria-labelledby="fd-tab-bookmarks" tabindex="0">
+            <ol class="fd-ro-list" data-fd-list="bookmarks"></ol>
+            <p class="fd-empty" data-fd-empty="bookmarks" hidden></p>
+            <a class="fd-all" href="/dashboard/bookmarks/" data-fd-all="bookmarks" hidden><span>See all <span data-fd-count="bookmarks"></span> bookmarks</span><svg class="fd-ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          </div>
+          <div class="fd-pn" role="tabpanel" id="fd-pn-commonplace" aria-labelledby="fd-tab-commonplace" tabindex="0" hidden>
+            <ol class="fd-cp-list" data-fd-list="commonplace"></ol>
+            <p class="fd-empty" data-fd-empty="commonplace" hidden></p>
+            <a class="fd-all" href="/dashboard/commonplace/" data-fd-all="commonplace" hidden><span>See all <span data-fd-count="commonplace"></span> passages</span><svg class="fd-ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          </div>
+          <div class="fd-pn" role="tabpanel" id="fd-pn-history" aria-labelledby="fd-tab-history" tabindex="0" hidden>
+            <ol class="fd-ro-list fd-ro-list--tight" data-fd-list="history"></ol>
+            <p class="fd-empty" data-fd-empty="history" hidden></p>
+            <a class="fd-all" href="/dashboard/history/" data-fd-all="history" hidden><span>See all <span data-fd-count="history"></span> essays read</span><svg class="fd-ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          </div>
+          <div class="fd-pn" role="tabpanel" id="fd-pn-tfr" aria-labelledby="fd-tab-tfr" tabindex="0" hidden>
+            <ol class="fd-tf-list" data-fd-list="tfr"></ol>
+            <p class="fd-empty" data-fd-empty="tfr" hidden></p>
+            <p class="fd-tf-note" data-fd-notebook hidden>You also kept <span data-fd-notebook-n></span> in the library on this device. Passages and your places inside a work stay in this browser.</p>
+            <a class="fd-all" href="/dashboard/faith-received/" data-fd-all="tfr" hidden><span>See all <span data-fd-count="tfr"></span> works</span><svg class="fd-ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+          </div>
+        </div>
+        <div class="fd-lock" data-s="free">
+          <div><p>Members save essays to Bookmarks and keep passages in a Commonplace Book. Your reading history builds as you read.</p><p class="fd-ct-line">Your library starts the day you join.</p></div>
+          <a class="fd-btn fd-btn-solid" href="#fd-join">Become a Member</a>
+        </div>
+      </section>
+
+      <section class="fd-sec" aria-labelledby="fd-jn-h" data-s="annual monthly lifetime gift institution comped lapsed">
+        <div class="fd-sec-h"><h2 id="fd-jn-h">The Journal</h2><span class="fd-aside" data-s="annual monthly lifetime gift comped">Four times a year, in print and online</span><span class="fd-aside" data-s="institution">Every issue, online</span></div>
+        <div class="fd-jn">
+          <a href="/journal-archive/issue-11/"><img src="{{asset "images/flip/dashboard/journal-011.webp"}}" width="640" height="828" alt="Issue 011, Fall 2026" class="fd-jn-cv"></a>
+          <div>
+            <h3>Issue 011</h3>
+            <p class="fd-jn-s">Fall 2026<span data-s="annual monthly lifetime gift comped"> &middot; Mailed this fall</span></p>
+            <p class="fd-jn-d">On attention, delight, and the goods God has set around us.</p>
+            <div class="fd-jn-act" data-s="annual monthly lifetime gift institution comped"><a class="fd-btn fd-btn-solid" href="/journal-archive/issue-11/">Read this issue</a><a class="fd-btn" href="{{asset "journals/Journal-Issue11.pdf"}}" download>PDF</a></div>
+            <ol class="fd-st" aria-label="Next issue"><li class="fd-st-l"><span>Issue 012, <span data-journal-issue>Winter 2027</span></span></li><li><span data-journal-stage="Drafting">Drafting</span></li><li><span data-journal-stage="In Production">In production</span></li><li><span data-journal-stage="Arriving">Arriving</span></li></ol>
+            {{!-- Shipping address: the live editor (dashboard-address.js, the
+                 same one /manage/ uses), so every field it saves is still
+                 sent. The worker overwrites the whole row, so a field left
+                 out of this form would be erased on save. --}}
+            <div class="fd-ad" data-s="annual monthly lifetime gift comped">
+              <div class="dashboard-address" data-dashboard-address data-member-email="{{@member.email}}" data-member-name="{{@member.name}}" data-api-base="{{@custom.membership_api_base}}">
+                <div class="fd-ad-h"><h4>Shipping address</h4><button class="fd-ad-edit" type="button" data-address-edit>Edit</button></div>
+                <p class="fd-ad-v" data-address-placeholder>Loading your address.</p>
+                <div data-address-view hidden>
+                  <p class="fd-ad-v" data-address-display></p>
+                </div>
+                <div data-address-empty hidden>
+                  <p class="fd-ad-v">No address on file yet. Add one so the next issue reaches you.</p>
+                  <button class="fd-ad-edit" type="button" data-address-edit>Add your address</button>
+                </div>
+                <form class="fd-ad-f" data-address-form hidden novalidate>
+                  <label>Name on the label<input type="text" name="name" autocomplete="name" required></label>
+                  <label>Organization <span class="fd-opt">(optional)</span><input type="text" name="organization" autocomplete="organization"></label>
+                  <label>Street address<input type="text" name="line1" autocomplete="address-line1" required></label>
+                  <label>Apartment or suite <span class="fd-opt">(optional)</span><input type="text" name="line2" autocomplete="address-line2"></label>
+                  <label class="fd-h2">City<input type="text" name="city" autocomplete="address-level2" required></label>
+                  <label class="fd-h2">State<input type="text" name="state" autocomplete="address-level1" maxlength="100"></label>
+                  <label class="fd-h2">Postal code<input type="text" name="postal_code" autocomplete="postal-code" required></label>
+                  <label>Country<select name="country" autocomplete="country" required>{{> "country-options"}}</select></label>
+                  <details><summary>About you (optional)</summary><div class="fd-ab">
+                    <fieldset><legend>Age range</legend><div class="fd-opts"><label><input type="radio" name="age_range" value="Under 18"> Under 18</label><label><input type="radio" name="age_range" value="18-24"> 18&ndash;24</label><label><input type="radio" name="age_range" value="25-34"> 25&ndash;34</label><label><input type="radio" name="age_range" value="35-44"> 35&ndash;44</label><label><input type="radio" name="age_range" value="45-54"> 45&ndash;54</label><label><input type="radio" name="age_range" value="55-64"> 55&ndash;64</label><label><input type="radio" name="age_range" value="65-74"> 65&ndash;74</label><label><input type="radio" name="age_range" value="75+"> 75+</label></div></fieldset>
+                    <fieldset><legend>Gender</legend><div class="fd-opts"><label><input type="radio" name="gender" value="Male"> Male</label><label><input type="radio" name="gender" value="Female"> Female</label></div></fieldset>
+                    <fieldset class="fd-wide"><legend>Your role at church</legend><div class="fd-opts"><label><input type="checkbox" name="church_role" value="Pastor"> Pastor</label><label><input type="checkbox" name="church_role" value="Academic"> Academic</label><label><input type="checkbox" name="church_role" value="Elder/Deacon"> Elder or deacon</label><label><input type="checkbox" name="church_role" value="Member/Lay Person"> Lay member</label><label><input type="checkbox" name="church_role" value="Parachurch Ministry"> Parachurch ministry</label><label><input type="checkbox" name="church_role" value="Not currently attending church"> Not attending church now</label></div></fieldset>
+                    <label>Your church<input type="text" name="church"></label>
+                    <label>Denomination<input type="text" name="denomination" placeholder="Presbyterian, Anglican, Baptist"></label>
+                  </div></details>
+                  <div class="fd-fa"><button class="fd-btn fd-btn-solid" type="submit" data-address-submit>Save address</button><button type="button" data-address-cancel>Cancel</button></div>
+                  <p class="fd-err" data-address-error role="alert"></p>
+                </form>
+                <p class="fd-ad-saved" data-address-success role="status" hidden>Saved. Issue 012 will go to this address.</p>
+              </div>
+            </div>
+            <p class="fd-ad" data-s="lapsed">Rejoin and the print journal starts again with Issue 012.</p>
+          </div>
+        </div>
+        <h3 class="fd-pi-h" data-s="annual monthly lifetime gift institution comped">Past issues</h3>
+        <ol class="fd-pi" data-s="annual monthly lifetime gift institution comped">
+          <li><a href="/journal-archive/issue-10/" title="On attention, dignity, and the work of seeing a person."><img src="{{asset "images/flip/dashboard/journal-010.webp"}}" width="260" height="337" alt="Issue 010, Summer 2026" loading="lazy"><span class="fd-pi-n">Issue 010</span><span class="fd-pi-s">Summer 2026</span></a></li>
+          <li><a href="/journal-archive/issue-09/" title="On home, culture, and faithfulness."><img src="{{asset "images/flip/dashboard/journal-009.webp"}}" width="260" height="337" alt="Issue 009, Winter 2026" loading="lazy"><span class="fd-pi-n">Issue 009</span><span class="fd-pi-s">Winter 2026</span></a></li>
+          <li><a href="/journal-archive/issue-08/" title="On dependence, mission, and the machine."><img src="{{asset "images/flip/dashboard/journal-008.webp"}}" width="260" height="337" alt="Issue 008, Fall 2025" loading="lazy"><span class="fd-pi-n">Issue 008</span><span class="fd-pi-s">Fall 2025</span></a></li>
+          <li><a href="/journal-archive/issue-07/" title="On fidelity, authority, and perseverance."><img src="{{asset "images/flip/dashboard/journal-007.webp"}}" width="260" height="337" alt="Issue 007, Spring 2025" loading="lazy"><span class="fd-pi-n">Issue 007</span><span class="fd-pi-s">Spring 2025</span></a></li>
+          <li><a href="/journal-archive/issue-06/" title="On repair, institutions, and enchantment."><img src="{{asset "images/flip/dashboard/journal-006.webp"}}" width="260" height="337" alt="Issue 006, Winter 2025" loading="lazy"><span class="fd-pi-n">Issue 006</span><span class="fd-pi-s">Winter 2025</span></a></li>
+          <li><a href="/journal-archive/issue-05/" title="On despair, authority, and civic life."><img src="{{asset "images/flip/dashboard/journal-005.webp"}}" width="260" height="337" alt="Issue 005, Fall 2024" loading="lazy"><span class="fd-pi-n">Issue 005</span><span class="fd-pi-s">Fall 2024</span></a></li>
+          <li><a href="/journal-archive/issue-04/" title="On culture, technology, and renewal."><img src="{{asset "images/flip/dashboard/journal-004.webp"}}" width="260" height="337" alt="Issue 004, Winter 2023" loading="lazy"><span class="fd-pi-n">Issue 004</span><span class="fd-pi-s">Winter 2023</span></a></li>
+          <li><a href="/journal-archive/issue-03/" title="On work, economics, and vocation."><img src="{{asset "images/flip/dashboard/journal-003.webp"}}" width="260" height="337" alt="Issue 003, Summer 2022" loading="lazy"><span class="fd-pi-n">Issue 003</span><span class="fd-pi-s">Summer 2022</span></a></li>
+          <li><a href="/journal-archive/issue-02/" title="On place, belonging, and the liberal arts."><img src="{{asset "images/flip/dashboard/journal-002.webp"}}" width="260" height="337" alt="Issue 002, Winter 2022" loading="lazy"><span class="fd-pi-n">Issue 002</span><span class="fd-pi-s">Winter 2022</span></a></li>
+          <li><a href="/journal-archive/issue-01/" title="The inaugural issue."><img src="{{asset "images/flip/dashboard/journal-001.webp"}}" width="260" height="337" alt="Issue 001, Fall 2021" loading="lazy"><span class="fd-pi-n">Issue 001</span><span class="fd-pi-s">Fall 2021</span></a></li>
+        </ol>
+      </section>
+
+      <section class="fd-sec fd-mm" aria-labelledby="fd-mm-h" data-s="annual monthly lifetime gift institution comped">
+        <div class="fd-sec-h"><h2 id="fd-mm-h">More for members</h2></div>
+        <ul>
+          <li class="fd-mr"><div><h3>Ebooks</h3><p class="fd-mr-d">Collections of Mere Orthodoxy essays to read online or as a PDF.</p></div>
+            <ol class="fd-eb">
+              <li><b>Christians and Artificial Intelligence<span>14 essays</span></b><span class="fd-ln"><a href="/ebook/ai-and-the-church/read/">Read online</a> &middot; <a href="{{asset "files/ebooks/ai-and-the-church.pdf"}}" download>PDF</a></span></li>
+              <li><b>Christian Formation in the Modern World<span>11 essays</span></b><span class="fd-ln"><a href="/ebook/formation/read/">Read online</a> &middot; <a href="{{asset "files/ebooks/formation.pdf"}}" download>PDF</a></span></li>
+              <li><b>Spiritual Formation for the Family<span>9 essays</span></b><span class="fd-ln"><a href="/ebook/spiritual-formation-for-the-family/read/">Read online</a> &middot; <a href="{{asset "files/ebooks/spiritual-formation-for-the-family.pdf"}}" download>PDF</a></span></li>
+              <li><b>Navigating the Evangelical Fracture<span>6 essays</span></b><span class="fd-ln"><a href="/ebook/navigating-the-fracture/read/">Read online</a> &middot; <a href="{{asset "files/ebooks/navigating-the-fracture.pdf"}}" download>PDF</a></span></li>
+            </ol></li>
+          <li class="fd-mr"><div><h3>Event library</h3><p class="fd-mr-d">Every past online event, on demand.</p></div>
+            <div class="fd-rp">
+              <p data-fd-replay hidden><span data-fd-replay-t></span><small data-fd-replay-d></small></p>
+              <a class="fd-btn" href="/dashboard/replays/" data-fd-replay-watch hidden>Watch the replay</a><a class="fd-lk" href="/dashboard/replays/">All replays</a>
+            </div>
+            {{!-- The newest #event posts, inert (a <template> loads no
+                 embed). dashboard.js (flip) takes the first one whose body
+                 carries a YouTube or Vimeo player, the same test
+                 dashboard-replays.js uses. --}}
+            <template data-fd-replays>
+              {{#get "posts" filter="tag:hash-event" order="published_at desc" limit="6"}}{{#foreach posts}}<article data-slug="{{slug}}" data-title="{{title}}" data-published-at="{{published_at}}">{{content}}</article>{{/foreach}}{{/get}}
+            </template></li>
+          <li class="fd-mr"><div><h3>Society of St. Anne&rsquo;s</h3><p class="fd-mr-d">Our Discord server for readers and contributors.</p></div>
+            <div class="fd-rp"><p>Talk with fellow Mere Orthodoxy readers between issues.</p><a class="fd-btn" href="https://discord.gg/ANU4jmAyjB" target="_blank" rel="noopener">Join the conversation</a></div></li>
+        </ul>
+      </section>
+
+    </div>
+
+    <aside class="fd-rl" aria-label="Membership tools">
+
+      <div data-dashboard-institutions hidden></div>
+      <section data-institution-admin-link hidden>
+        <h2>Organization admin</h2>
+        <p class="fd-d">Manage members, view sign-ups and pick what <span data-institution-admin-name>your organization</span> shares.</p>
+        <a class="fd-btn" href="/institution-manage/">Open the admin dashboard</a>
+      </section>
+
+      <section data-s="lifetime" aria-labelledby="fd-gf-h" data-fd-gift hidden>
+        <h2 id="fd-gf-h">Two memberships to give</h2>
+        <p class="fd-d">Give a year of Mere Orthodoxy to a friend at no cost. You have <b data-fd-gift-left></b> left.<span data-fd-gift-address hidden> We ask each recipient for a mailing address so the print journal reaches them.</span></p>
+        <form class="fd-gf" data-fd-gift-form>
+          <label class="fd-vh" for="fd-gf-n">Their name</label><input id="fd-gf-n" name="recipient_name" placeholder="Their name" autocomplete="off">
+          <label class="fd-vh" for="fd-gf-e">Their email</label><input id="fd-gf-e" name="recipient_email" type="email" placeholder="Their email" required autocomplete="off">
+          <button class="fd-btn fd-btn-solid" type="submit">Send a year, free</button>
+          <p class="fd-err" data-fd-gift-error role="alert" hidden></p>
+        </form>
+        <p class="fd-gf-done" data-fd-gift-done role="status" hidden>Sent. We emailed them a link to start reading.</p>
+        <ol class="fd-gl" data-fd-gift-list></ol>
+      </section>
+
+      <section data-s="annual monthly gift institution comped lapsed free" aria-labelledby="fd-gv-h">
+        <h2 id="fd-gv-h">Give a membership</h2>
+        <p class="fd-d">Every gift includes the print journal. Your recipient adds a mailing address when they claim it.</p>
+        <a class="fd-btn" href="/give/">Give from $10</a>
+      </section>
+
+      <section data-s="annual monthly lifetime gift comped" aria-labelledby="fd-rf-h" data-mo-referral-widget hidden>
+        <h2 id="fd-rf-h">Refer a friend</h2>
+        <p class="fd-d" data-referral-blurb>When a friend becomes a paying member, you earn a reward and they get 20% off their first year.</p>
+        <div class="fd-rf"><label class="fd-vh" for="fd-rf-l">Your referral link</label><input id="fd-rf-l" data-referral-link readonly><button type="button" data-referral-copy aria-live="polite">Copy</button></div>
+        <div class="fd-rs"><div><b data-referral-joined>0</b><span>Friends joined</span></div><div><b data-referral-reward-num>0</b><span data-referral-reward-label>Rewards earned</span></div><div data-referral-progress-stat hidden><b data-referral-progress>0 of 5</b><span>To your next reward</span></div></div>
+      </section>
+
+      <section data-s="annual monthly lifetime gift institution comped" aria-labelledby="fd-wk-h" data-reading-tracker>
+        <h2 id="fd-wk-h">This week</h2>
+        <ol class="fd-wk" aria-label="Days you read this week" data-reading-dots><li class="dot"><span class="fd-bar"></span>Mon</li><li class="dot"><span class="fd-bar"></span>Tue</li><li class="dot"><span class="fd-bar"></span>Wed</li><li class="dot"><span class="fd-bar"></span>Thu</li><li class="dot"><span class="fd-bar"></span>Fri</li></ol>
+        <p class="fd-wk-t"><b data-reading-count>0</b> essays read since you joined</p>
+      </section>
+
+      <section class="fd-ts" data-s="annual monthly lifetime gift institution comped" aria-labelledby="fd-ts-h">
+        <h2 id="fd-ts-h">Site theme</h2>
+        <p class="fd-d">Follow the church year with seasonal header colors.</p>
+        <label class="fd-vh" for="fd-ts-s">Site theme</label>
+        <select id="fd-ts-s" data-liturgical-select><option value="off">Standard</option><option value="auto">Liturgical calendar (follows the church year)</option><option value="advent">Advent</option><option value="christmas">Christmas</option><option value="epiphany">Epiphany</option><option value="lent">Lent</option><option value="easter">Easter</option><option value="pentecost">Pentecost</option><option value="ordinary">Ordinary Time</option></select>
+        <p class="fd-ts-sw"><span class="fd-sw" aria-hidden="true"></span><span data-fd-theme-label>Standard colors</span></p>
+      </section>
+
+      <div class="fd-pu">{{> "app-push"}}</div>
+
+    </aside>
+  </div></div>
+
+  <section class="fd-jo" id="fd-join" data-s="free lapsed" aria-labelledby="fd-jo-h">
+    <div class="fd-wrap">
+      <div class="fd-jo-l">
+        <h2 id="fd-jo-h"><span data-s="free">Want more Mere Orthodoxy?</span><span data-s="lapsed">Rejoin Mere Orthodoxy.</span></h2>
+        <p data-s="free">You&rsquo;re on our free list. Members get everything here and our full print journal. It comes to your door four times a year.</p>
+        <p data-s="lapsed">Everything you kept is waiting. Rejoin and your bookmarks, your Commonplace Book and the print journal come back.</p>
+        <div class="fd-jo-ph fd-ph"><img src="{{asset "images/flip/dashboard/studio-issues-light-wood.webp"}}" width="1100" height="610" alt="Three issues of the Mere Orthodoxy Journal on a wooden table" loading="lazy"></div>
+        <blockquote class="fd-jo-rq"><p>&ldquo;I love Mere Orthodoxy! One of the best protestant publications out there!&rdquo;</p><footer>From our readers</footer></blockquote>
+      </div>
+      <div>
+        <div class="fd-tg" role="group" aria-label="Billing"><button type="button" aria-pressed="true" data-fd-bill="annual">Annual<small>Save 17%</small></button><button type="button" aria-pressed="false" data-fd-bill="monthly">Monthly</button></div>
+        <div class="fd-pl">
+          <div><h3>Member</h3><p class="fd-pr"><span data-annual="$100" data-monthly="$10">$100</span><small data-annual="/yr" data-monthly="/mo">/yr</small></p><p class="fd-sb" data-annual="Just 27&cent;/day" data-monthly="Billed monthly">Just 27&cent;/day</p><p class="fd-fo">For readers who want serious Christian thought and the quarterly print journal.</p><a class="fd-btn fd-btn-solid" href="/membership/"><span data-s="free">Become a Member</span><span data-s="lapsed">Rejoin as a Member</span></a><p class="fd-sb">Cancel anytime</p></div>
+          <div><h3>Lifetime</h3><p class="fd-pr">$995</p><p class="fd-sb">One-time. No renewal.</p><p class="fd-fo">Everything in Member. Plus a copy of Trevin Wax&rsquo;s The Lord Is My Light and two annual memberships to give away.</p><a class="fd-btn" href="/membership/">Become a Lifetime Member</a></div>
+        </div>
+        <div class="fd-in">
+          <div><h4>In print</h4><ul><li>The quarterly print journal, mailed to your door</li><li>Digital archive of every past journal issue</li></ul></div>
+          <div><h4>To read and hear</h4><ul><li>The full archive, including 20+ years of essays</li><li>Audio versions of every essay</li><li>Ebook and online event library</li><li>Monthly Mailbag from Jake Meador</li><li>Ad-free experience</li></ul></div>
+          <div><h4>Kept for you</h4><ul><li>Save essays to Bookmarks</li><li>Save quotes to Commonplace Book</li><li>Member Dashboard</li><li>Church calendar site themes</li></ul></div>
+          <div><h4>Among readers</h4><ul><li>Private Discord community of serious readers</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{!-- Your membership. One ledger per state; dashboard.js (flip) fills the
+       rows from Ghost's /members/api/member/ and hides a row it has no
+       value for. aria-busy keeps the ledger out of sight until the state
+       is known. --}}
+  <section class="fd-ms" aria-labelledby="fd-ms-h" data-fd-ledger aria-busy="true">
+    <div class="fd-wrap">
+      <div><h2 id="fd-ms-h">Your membership</h2><p class="fd-ms-d">Billing, renewal and where the Journal goes.</p></div>
+      <div>
+        <div class="fd-lg" data-s="annual">
+          <div>
+            <p class="fd-lg-h">Annual member</p>
+            <p class="fd-lg-sub" data-fd-since hidden></p>
+            <div class="fd-lg-act"><a class="fd-btn" href="#/portal/account">Manage billing</a><a class="fd-lg-link" href="/email-preferences/">Email preferences</a><a class="fd-lg-link" href="/manage/">More settings</a></div>
+          </div>
+          <dl class="fd-lg-rows"><div data-fd-row="renews" hidden><dt>Renews</dt><dd></dd></div><div data-fd-row="card" hidden><dt>Payment</dt><dd></dd></div><div data-fd-row="ships" hidden><dt>Journal ships to</dt><dd></dd></div></dl>
+        </div>
+        <div class="fd-lg" data-s="monthly">
+          <div>
+            <p class="fd-lg-h">Monthly member</p>
+            <p class="fd-lg-sub" data-fd-since hidden></p>
+            <p class="fd-lg-note">Annual billing is $100 a year. You would save $20.</p>
+            <div class="fd-lg-act"><a class="fd-btn fd-btn-solid" href="#/portal/account/plans">Switch to annual</a><a class="fd-btn" href="#/portal/account">Manage billing</a><a class="fd-lg-link" href="/email-preferences/">Email preferences</a><a class="fd-lg-link" href="/manage/">More settings</a></div>
+          </div>
+          <dl class="fd-lg-rows"><div data-fd-row="renews" hidden><dt>Renews</dt><dd></dd></div><div data-fd-row="card" hidden><dt>Payment</dt><dd></dd></div><div data-fd-row="ships" hidden><dt>Journal ships to</dt><dd></dd></div></dl>
+        </div>
+        <div class="fd-lg" data-s="lifetime">
+          <div>
+            <p class="fd-lg-h">Lifetime member</p>
+            <p class="fd-lg-sub" data-fd-since hidden></p>
+            <div class="fd-lg-act"><a class="fd-lg-link" href="/email-preferences/">Email preferences</a><a class="fd-lg-link" href="/manage/">More settings</a></div>
+          </div>
+          <dl class="fd-lg-rows"><div><dt>Renews</dt><dd>Never. Your membership does not expire.</dd></div><div data-fd-row="ships" hidden><dt>Journal ships to</dt><dd></dd></div><div data-fd-row="gifts" hidden><dt>Gifts to give</dt><dd></dd></div></dl>
+        </div>
+        <div class="fd-lg" data-s="free">
+          <div>
+            <p class="fd-lg-h">Free subscriber</p>
+            <p class="fd-lg-sub" data-fd-subscribed hidden></p>
+            <div class="fd-lg-act"><a class="fd-btn fd-btn-solid" href="#fd-join">Become a Member</a><a class="fd-lg-link" href="/email-preferences/">Email preferences</a></div>
+          </div>
+          <dl class="fd-lg-rows"><div data-fd-row="emails" hidden><dt>Your emails</dt><dd></dd></div><div><dt>Membership</dt><dd>Not a member yet</dd></div></dl>
+        </div>
+        <div class="fd-lg" data-s="lapsed">
+          <div>
+            <p class="fd-lg-h">Your membership has ended</p>
+            <p class="fd-lg-sub" data-fd-span hidden></p>
+            <div class="fd-lg-act"><a class="fd-btn fd-btn-solid" href="#fd-join">Rejoin</a><a class="fd-lg-link" href="/email-preferences/">Email preferences</a></div>
+          </div>
+          <dl class="fd-lg-rows"><div data-fd-row="ended" hidden><dt>Ended</dt><dd></dd></div><div data-fd-row="kept" hidden><dt>Kept for you</dt><dd></dd></div></dl>
+        </div>
+        <div class="fd-lg" data-s="gift">
+          <div>
+            <p class="fd-lg-h">Gift membership</p>
+            <p class="fd-lg-sub">Someone gave you this membership as a gift.</p>
+            <div class="fd-lg-act"><a class="fd-btn" href="/membership/">Keep your membership</a><a class="fd-lg-link" href="/email-preferences/">Email preferences</a><a class="fd-lg-link" href="/manage/">More settings</a></div>
+          </div>
+          <dl class="fd-lg-rows"><div data-fd-row="through" hidden><dt>Runs through</dt><dd></dd></div><div><dt>Billing</dt><dd>None. Your gift is paid in full.</dd></div><div data-fd-row="ships" hidden><dt>Journal ships to</dt><dd></dd></div></dl>
+        </div>
+        <div class="fd-lg" data-s="institution">
+          <div>
+            <p class="fd-lg-h">Organizational member</p>
+            <p class="fd-lg-sub" data-fd-provided>Provided by your organization</p>
+            <div class="fd-lg-act"><a class="fd-lg-link" href="/email-preferences/">Email preferences</a></div>
+          </div>
+          <dl class="fd-lg-rows"><div><dt>Your seat</dt><dd>Managed by your organization</dd></div><div><dt>Billing</dt><dd>None for you</dd></div></dl>
+        </div>
+        {{!-- Complimentary for any other reason (NOTES.md: student,
+             Substack, Patreon and staff need a ledger of the same shape).
+             The reason sentences are the live dashboard's. --}}
+        <div class="fd-lg" data-s="comped">
+          <div>
+            <p class="fd-lg-h">Complimentary membership</p>
+            <p class="fd-lg-sub" data-fd-since hidden></p>
+            <p class="fd-lg-note" data-fd-why hidden></p>
+            <div class="fd-lg-act"><a class="fd-lg-link" href="/email-preferences/">Email preferences</a><a class="fd-lg-link" href="/manage/">More settings</a></div>
+          </div>
+          <dl class="fd-lg-rows"><div data-fd-row="through" hidden><dt>Runs through</dt><dd></dd></div><div data-fd-row="ships" hidden><dt>Journal ships to</dt><dd></dd></div></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
