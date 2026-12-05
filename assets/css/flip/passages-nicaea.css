@@ -112,9 +112,9 @@ html.flip-2027 .pn-page .pn-btn:hover { background: var(--wax) }
 html.flip-2027 .pn-page .pn-members .pn-ph { position: absolute; z-index: 1; --fi: clamp(20px, 2.6vw, 40px); top: var(--fi); bottom: var(--fi); right: var(--fi); width: calc(46% - var(--fi)); margin: 0 }
 html.flip-2027 .pn-page .pn-members .pn-ph img { object-position: 30% 50% }
 
-/* Close: the cover, whole. */
+/* Close: the series lockup. */
 html.flip-2027 .pn-page .pn-close { background: var(--soot); color: var(--wax); text-align: center; padding-block: clamp(56px, 7vw, 110px) clamp(40px, 5vw, 72px) }
-html.flip-2027 .pn-page .pn-cover { display: block; width: min(64%, 360px); margin: 0 auto }
+html.flip-2027 .pn-page .pn-lo { display: block; width: min(72%, 420px); margin: 0 auto }
 html.flip-2027 .pn-page .pn-tg { margin: clamp(22px, 3vw, 40px) 0 0; font: 400 clamp(26px, 3vw, 44px)/1.1 var(--cg); color: #fff }
 html.flip-2027 .pn-page .pn-tg em { font-style: italic }
 html.flip-2027 .pn-page .pn-close .pn-subs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; border: 0; margin-top: 28px }
