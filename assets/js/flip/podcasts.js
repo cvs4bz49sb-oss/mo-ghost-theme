@@ -155,7 +155,7 @@
         else extra.forEach((li) => { li.hidden = !li.hidden; });
         const open = !extra[0].hidden;
         all.setAttribute("aria-expanded", open);
-        all.textContent = open ? "Show fewer" : "Every episode since 2014";
+        all.textContent = open ? "Show fewer" : "Every episode since 2017";
       });
     }
 

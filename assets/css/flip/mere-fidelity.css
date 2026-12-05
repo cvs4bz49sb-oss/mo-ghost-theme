@@ -83,11 +83,12 @@ html.flip-2027 .mf-page .mf-globe .mf-blk { position: absolute; left: 4%; right:
 html.flip-2027 .mf-page .mf-globe figcaption { margin-top: calc(5% + 12px); font-size: 13px; color: #6b625c; text-align: right }
 html.flip-2027 .mf-page .mf-eps { background: var(--olive); padding-block: clamp(56px, 7vw, 120px) clamp(64px, 8vw, 120px) }
 html.flip-2027 .mf-page .mf-eps-head { position: relative; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); align-items: end; gap: clamp(12px, 2vw, 32px) }
-html.flip-2027 .mf-page .mf-ap { position: relative; margin: 0; aspect-ratio: 542 / 1100; width: 100%; max-width: 260px }
+html.flip-2027 .mf-page .mf-ap { position: relative; margin: 0; width: 100%; max-width: 260px }
 html.flip-2027 .mf-page .mf-ap .mf-blk { position: absolute; left: -8%; right: 18%; top: 14%; bottom: -3%; background: var(--ivory) }
-html.flip-2027 .mf-page .mf-ap--paul { justify-self: end }
-html.flip-2027 .mf-page .mf-ap--paul .mf-blk { left: 18%; right: -8%; background: var(--slate) }
-html.flip-2027 .mf-page .mf-ap img { position: relative; display: block; width: 100%; height: 100% }
+html.flip-2027 .mf-page .mf-ap--r { justify-self: end }
+html.flip-2027 .mf-page .mf-ap--r .mf-blk { left: 18%; right: -8%; background: var(--slate) }
+html.flip-2027 .mf-page .mf-ap .mf-mo-ph { position: relative; display: block }
+html.flip-2027 .mf-page .mf-ap img { display: block; width: 100%; height: auto }
 html.flip-2027 .mf-page .mf-eps h2 { margin: 0 0 .35em; text-align: center; font: 400 clamp(54px, 8vw, 128px)/.86 var(--fell) }
 html.flip-2027 .mf-page .mf-eps h2 span { display: block }
 html.flip-2027 .mf-page .mf-eps-lede { margin: 0 auto; max-width: 30em; text-align: center; font-size: 18px; line-height: 1.55 }
@@ -148,7 +149,7 @@ html.flip-2027 .mf-page .mf-btn:hover { background: #a94a30 }
 html.flip-2027 .mf-page .mf-cta a:not(.mf-btn) { font-weight: 600; font-size: 16px; text-decoration: underline; text-decoration-color: var(--terra); text-decoration-thickness: 2px; text-underline-offset: 5px }
 html.flip-2027 .mf-page .mf-src { max-width: 1440px; margin: 0 auto; padding: 28px var(--g) 0; font-size: 13px; line-height: 1.6; color: #6b625c }
 html.flip-2027 .mf-page .mf-src p { margin: 0; max-width: 70em }
-html.flip-2027 .mf-page .mf-dock { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; background: var(--slate2); color: var(--ivory); transform: translateY(105%); transition: transform .35s ease; box-shadow: 0 -10px 30px rgba(0,0,0,.25); font-family: var(--ss) }
+html.flip-2027 .mf-page .mf-dock { position: fixed; z-index: 50; /* over-head: bottom-anchored */ left: 0; right: 0; bottom: 0; background: var(--slate2); color: var(--ivory); transform: translateY(105%); transition: transform .35s ease; box-shadow: 0 -10px 30px rgba(0,0,0,.25); font-family: var(--ss) }
 html.flip-2027 .mf-page .mf-dock.mf-on { transform: none }
 html.flip-2027 .mf-page .mf-dock .mf-pw { display: flex; align-items: center; gap: 16px; padding-block: 10px; padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)) }
 html.flip-2027 .mf-page .mf-dock .mf-pl-b { width: 44px; height: 44px }
@@ -224,5 +225,8 @@ html.flip-2027 .mf-page .mf-tp a[aria-current] { background-size: 100% 2px }
 @media (max-width: 840px) {
   html.flip-2027 .mf-page .mf-dock { bottom: calc(53px + env(safe-area-inset-bottom, 0px)) }
 }
+/* Host names link to their contributor pages, as on the live page. */
+html.flip-2027 .mf-page .mf-host h3 a, html.flip-2027 .mf-page .mf-with b a { font-weight: inherit; text-decoration: none }
+html.flip-2027 .mf-page .mf-host h3 a:hover, html.flip-2027 .mf-page .mf-with b a:hover { text-decoration: underline; text-decoration-color: var(--olive); text-decoration-thickness: 2px; text-underline-offset: 6px }
 /* The reset above also drops the browser's [hidden] rule; put it back last so it wins ties. */
 html.flip-2027 .mf-page [hidden] { display: none }

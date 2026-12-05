@@ -125,7 +125,7 @@ html.flip-2027 .t-num { font-variant-numeric: tabular-nums lining-nums }
 
 /* Grain. Overlay version for plates and grounds (as on the landing); under-text version for reading surfaces. */
 html.flip-2027 .t-grain { position: relative; isolation: isolate }
-html.flip-2027 .t-grain::after { content: ""; position: absolute; inset: 0; background: url("../../images/flip/tfr/grain.webp") 0 0/1000px 500px; mix-blend-mode: multiply; opacity: .3; pointer-events: none; z-index: 30 }
+html.flip-2027 .t-grain::after { content: ""; position: absolute; inset: 0; background: url("../../images/flip/tfr/grain.webp") 0 0/1000px 500px; mix-blend-mode: multiply; opacity: .3; pointer-events: none; z-index: 30 } /* over-head: inside the isolated .t-grain plate, never above the menu */
 html.flip-2027 .t-grain.t-dark::after, html.flip-2027 [data-ground]:not([data-ground="linen"]):not([data-ground="ochre"]).t-grain::after { mix-blend-mode: screen; opacity: .09 }
 html.flip-2027 .t-paper { background-image: url("../../images/flip/tfr/grain.webp"); background-size: 1000px 500px; background-blend-mode: multiply }
 html.flip-2027 .t-dark.t-paper { background-blend-mode: screen }
@@ -361,7 +361,7 @@ html.flip-2027 .t-col a:hover { color: var(--t-hot) }
 /* Parallel lanes: each row pairs one source block with its English so the tops line up. */
 html.flip-2027 .t-lanes { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(24px, 3vw, 48px) }
 html.flip-2027 .t-lanes > .t-lh:first-child { border-color: transparent }
-html.flip-2027 .t-lanes > .t-lh { position: sticky; top: var(--t-sticky-top, 0px); z-index: 2; background: var(--t-bg); padding: 10px 0 8px; border-bottom: 1px solid var(--t-rule); margin-bottom: 18px }
+html.flip-2027 .t-lanes > .t-lh { position: sticky; top: var(--t-sticky-top, var(--flip-head, 80px)); z-index: 2; background: var(--t-bg); padding: 10px 0 8px; border-bottom: 1px solid var(--t-rule); margin-bottom: 18px }
 html.flip-2027 .t-lanes > .t-gut { grid-column: 1; padding-top: .45em }
 html.flip-2027 .t-lanes[data-lanes="en"], html.flip-2027 .t-lanes[data-lanes="src"] { grid-template-columns: 64px minmax(0, var(--t-measure)) }
 html.flip-2027 .t-lanes[data-lanes="en"] [data-lane="src"], html.flip-2027 .t-lanes[data-lanes="src"] [data-lane="en"] { display: none }
@@ -410,13 +410,13 @@ html.flip-2027 .t-hl--slate { background: rgba(86,98,94,.22) } html.flip-2027 .t
 html.flip-2027 .t-swatch { display: inline-block; width: 16px; height: 16px; border-radius: 2px; border: 1px solid rgba(0,0,0,.25); flex: none }
 
 /* Popover card (Scripture preview, cited page, definition). */
-html.flip-2027 .t-pop { position: absolute; z-index: 60; width: min(380px, calc(100vw - 32px)); background: #fff; color: var(--t-ink); border: 1px solid rgba(33,25,18,.42); border-radius: var(--t-r); box-shadow: 0 24px 50px -20px rgba(33,25,18,.55); padding: 16px 18px 14px; font-size: 15px; line-height: 1.5; text-align: left }
+html.flip-2027 .t-pop { position: absolute; z-index: 19; width: min(380px, calc(100vw - 32px)); background: #fff; color: var(--t-ink); border: 1px solid rgba(33,25,18,.42); border-radius: var(--t-r); box-shadow: 0 24px 50px -20px rgba(33,25,18,.55); padding: 16px 18px 14px; font-size: 15px; line-height: 1.5; text-align: left }
 html.flip-2027 .t-pop .t-caps { color: var(--t-madder) }
 html.flip-2027 .t-pop blockquote { margin: 8px 0 10px; font-size: 17px; line-height: 1.5 }
 html.flip-2027 .t-pop .t-pa { display: flex; flex-wrap: wrap; gap: 6px 18px; padding-top: 10px; border-top: 1px solid rgba(33,25,18,.2); font-weight: 600; font-size: 14px }
 
 /* Selection bar: ink, above the selected words. */
-html.flip-2027 .t-selbar { position: absolute; z-index: 70; display: flex; align-items: center; gap: 2px; padding: 5px; background: var(--t-ink); color: var(--t-linen); border-radius: var(--t-r); box-shadow: 0 16px 34px -14px rgba(0,0,0,.6); font: 600 13.5px/1 var(--t-ss); white-space: nowrap }
+html.flip-2027 .t-selbar { position: absolute; z-index: 19; display: flex; align-items: center; gap: 2px; padding: 5px; background: var(--t-ink); color: var(--t-linen); border-radius: var(--t-r); box-shadow: 0 16px 34px -14px rgba(0,0,0,.6); font: 600 13.5px/1 var(--t-ss); white-space: nowrap }
 html.flip-2027 .t-selbar button { border: 0; background: none; color: inherit; height: 32px; padding: 0 9px; border-radius: 2px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px }
 html.flip-2027 .t-selbar button:hover { background: rgba(237,229,210,.14) }
 html.flip-2027 .t-selbar .t-sw { display: flex; gap: 5px; padding: 0 8px 0 4px; border-right: 1px solid rgba(237,229,210,.25); margin-right: 2px }
