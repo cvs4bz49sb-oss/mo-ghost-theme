@@ -415,3 +415,4 @@ html.flip-2027 main.tfr-research .desk-panel *, html.flip-2027 .faith-port-desk-
 html.flip-2027 main.tfr-research .desk-panel-note a { color: var(--t-fg); text-decoration-color: var(--t-ul); text-underline-offset: 4px }
 html.flip-2027 main.tfr-research .desk-tool { min-width: 40px; min-height: 40px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: var(--t-page); font: 600 14px/1 var(--t-ss); color: var(--t-fg) }
 html.flip-2027 main.tfr-research .desk-tool:hover { border-color: var(--t-fg) }
+html.flip-2027 main.tfr-research :is(.bookmarks-sort, .notebook-groupby) { margin: 0 }
