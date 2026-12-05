@@ -8,8 +8,9 @@
  *   - the Psalm transition without its comma ("The word of the Lord from the Psalms")
  *   - the player's label and date ("Today’s episode  December 5"), and the plan note in Bible in 2 Years
  *   - the speed button (1×, 1.25×, 1.5×, 2×)
- *   - phones open with the readings folded unless the reader chose Expand
- *     (app-liturgy.js does this for the old header, which this design drops)
+ *   - the header's painting and the season color, from today's church season
+ *     (church-season.js, the same rules as the landing page and the social kit)
+ * Readings open on phones too (Ian, Dec 5); the old design still folds them.
  */
 (function () {
   "use strict";
@@ -35,6 +36,38 @@
   };
   restyle($("[data-fdlr-heading]"), heading);
   restyle($("[data-fdlr-ps-tr]"), (t) => t.replace("The word of the Lord, from", "The word of the Lord from"));
+
+  // ── The season: its color and one painting per season (Ian, Dec 5) ──
+  // Paintings whole and in real color: file, width, height, caption, alt.
+  const ART = {
+    advent: ["tanner-annunciation", 1100, 889, "Henry Ossawa Tanner, The Annunciation, 1898.", "Mary sits on her bed at night and looks up at the angel Gabriel, a column of light."],
+    christmas: ["honthorst-adoration-shepherds", 1100, 904, "Gerard van Honthorst, The Adoration of the Shepherds, 1622.", "Shepherds lean in by lamplight around the Christ child in the manger as Mary lifts the cloth."],
+    epiphany: ["angelico-lippi-adoration-magi", 1100, 1100, "Fra Angelico and Filippo Lippi, The Adoration of the Magi, about 1440–60.", "A round painting crowded with the kings and their train coming to the Christ child at the stable."],
+    afterEpiphany: ["piero-baptism", 754, 1100, "Piero della Francesca, The Baptism of Christ, 1450s.", "John pours water over Christ in the Jordan as the dove descends. Three angels stand by a tree."],
+    lent: ["kramskoi-christ-wilderness", 1100, 965, "Ivan Kramskoi, Christ in the Wilderness, 1872.", "Christ sits alone on a stone in a rocky desert at dawn with his hands clasped."],
+    holyWeek: ["mantegna-agony-garden", 1100, 852, "Andrea Mantegna, The Agony in the Garden, about 1458–60.", "Christ kneels in prayer on a rock while three disciples sleep below. Soldiers come from the city."],
+    easter: ["caravaggio-emmaus", 1100, 783, "Caravaggio, The Supper at Emmaus, 1601.", "The risen Christ blesses the bread at table as two disciples recognize him."],
+    pentecost: ["giotto-pentecost", 1020, 1100, "Giotto and workshop, Pentecost, about 1320–25.", "The apostles sit in an upper room with the Spirit's rays on their heads. Two men outside look in."],
+    ordinary: ["bruegel-harvesters", 1100, 802, "Pieter Bruegel the Elder, The Harvesters, 1565.", "Farm workers cut and stack wheat in a golden field. Others rest and eat under a pear tree."],
+  };
+  const KEY = { Advent: "advent", Christmas: "christmas", Lent: "lent", "Holy Week": "holyWeek", Easter: "easter", Pentecost: "pentecost", "Ordinary Time": "ordinary" };
+  const fig = $("[data-fdlr-art]");
+  if (window.MOChurchSeason && fig) {
+    const d = new Date();
+    const S = window.MOChurchSeason.churchSeason(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`);
+    page.style.setProperty("--sc", S.hex);
+    page.dataset.season = S.color;
+    // The Epiphany (Jan 6) has its own painting; the weeks after it another.
+    const key = S.season === "Epiphany" ? (S.day ? "epiphany" : "afterEpiphany") : KEY[S.season];
+    const [file, w, h, cap, alt] = ART[key];
+    const img = fig.querySelector("img");
+    img.width = w;
+    img.height = h;
+    img.alt = alt;
+    img.src = fig.getAttribute("data-src").replace("tanner-annunciation", file);
+    fig.querySelector("figcaption").textContent = cap;
+    fig.hidden = false;
+  }
 
   // ── Signed out: the gate needs nothing else ──
   const audio = $("[data-dlr-audio]");
@@ -70,19 +103,4 @@
     speed.textContent = `${RATES[rate]}×`;
     speed.setAttribute("aria-label", `Playback speed ${RATES[rate]} times`);
   });
-
-  // ── Phones open with the readings folded, unless the reader chose ──
-  // daily-liturgy-reader.js saves "expand" or "collapse" only when one is pressed.
-  let choice = null;
-  try { choice = localStorage.getItem("mo-liturgy-scripture"); } catch (e) { /* private mode: fold, do not save */ }
-  if (!choice && window.matchMedia("(max-width: 840px)").matches) {
-    page.querySelectorAll(".dlr-scripture").forEach((block) => {
-      block.classList.add("is-collapsed");
-      const ref = block.querySelector(".dlr-scripture-ref");
-      if (ref) ref.setAttribute("aria-expanded", "false");
-    });
-    page.querySelectorAll("[data-dlr-expand]").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.getAttribute("data-dlr-expand") === "collapse");
-    });
-  }
 })();

@@ -19,15 +19,24 @@ html.flip-2027 .fdlr :is(a, button, select, summary):focus-visible { outline: 2p
 html.flip-2027 .fdlr .fdlr-src { display: none !important }
 html.flip-2027 .fdlr .fdlr-col { max-width: 680px; margin: 0 auto; padding-inline: max(var(--g), env(safe-area-inset-left, 0px)) }
 
-/* header: the Advent candle fading into near-black, the day, its episode */
-html.flip-2027 .fdlr .fdlr-hero { color: #fff; background: linear-gradient(to bottom, rgb(28 25 23 / 0) 0%, rgb(28 25 23 / .6) 30%, rgb(28 25 23) 54%), url("../../images/daily-liturgy-advent-hero-m-900.jpg") center -40px / 100% auto no-repeat, var(--night); padding-top: 150px }
-@media (min-width: 600px) { html.flip-2027 .fdlr .fdlr-hero { background: linear-gradient(to bottom, rgb(28 25 23 / .1) 0%, rgb(28 25 23 / .65) 40%, rgb(28 25 23) 72%), url("../../images/daily-liturgy-advent-hero-1600.jpg") center 30% / cover no-repeat, var(--night) } }
-@media (min-width: 841px) { html.flip-2027 .fdlr .fdlr-hero { padding-top: 190px } }
+/* header: near-black, the season's painting whole in the house hairline frame on
+   an offset block of the season color, then the day and its episode. --sc is set
+   by flip/daily-liturgy-reader.js from church-season.js; violet is the default. */
+html.flip-2027 .fdlr { --sc: #4A3D5C; --scl: color-mix(in srgb, var(--sc) 45%, var(--pale)) }
+html.flip-2027 .fdlr .fdlr-hero { color: #fff; background: var(--night); padding-top: 28px }
+@media (min-width: 841px) { html.flip-2027 .fdlr .fdlr-hero { padding-top: 44px } }
 html.flip-2027 .fdlr .fdlr-hero .fdlr-col { padding-bottom: 22px }
+html.flip-2027 .fdlr .fdlr-art { margin: 0 0 26px; display: grid; justify-items: start }
+html.flip-2027 .fdlr .fdlr-art[hidden] { display: none }
+html.flip-2027 .fdlr .fdlr-artbk { position: relative; display: block; max-width: calc(100% - 12px) }
+html.flip-2027 .fdlr .fdlr-slab { position: absolute; left: 14%; right: -12px; top: 36%; bottom: -12px; background: var(--sc) }
+html.flip-2027 .fdlr .fdlr-frame { position: relative; display: block; width: fit-content; max-width: 100%; padding: 6px; background: var(--night); border: 1px solid rgba(255,255,255,.18); border-radius: 6px }
+html.flip-2027 .fdlr .fdlr-frame img { display: block; width: auto; max-width: 100%; height: clamp(200px, 52vw, 300px); object-fit: contain; border-radius: 6px }
+html.flip-2027 .fdlr .fdlr-art figcaption { margin-top: 22px; font-size: 13px; line-height: 1.45; color: rgba(255,255,255,.62) }
 html.flip-2027 .fdlr .fdlr-hlogo { display: block; width: 150px; height: auto; margin: 0 0 10px }
 html.flip-2027 .fdlr .fdlr-title { margin: 0; padding: 0; font: 400 34px/1.1 var(--gar); color: #fff; letter-spacing: 0; text-transform: none }
 html.flip-2027 .fdlr .fdlr-title[hidden], html.flip-2027 .fdlr .fdlr-season[hidden] { display: none }
-html.flip-2027 .fdlr .fdlr-season { margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.8) }
+html.flip-2027 .fdlr .fdlr-season { margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: var(--scl) }
 
 /* the slim player: play, the episode and its progress, then −15, +15 and speed */
 html.flip-2027 .fdlr .fdlr-player { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; gap: 0 14px; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.18) }
