@@ -581,6 +581,10 @@ html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) :fo
   html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile)::before { margin-bottom: -32px; }
   html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-jump { margin-top: 32px; }
   html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .rx-work-row { grid-template-columns: minmax(0, 1fr); }
+  /* The room's tabs stay one line that scrolls sideways, as the live phone strip does. */
+  html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .pseg { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .pseg::-webkit-scrollbar { display: none; }
+  html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .pseg button { flex: none; white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .ar-links a { transition: none; }
