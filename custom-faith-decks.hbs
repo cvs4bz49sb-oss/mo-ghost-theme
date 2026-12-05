@@ -1011,3 +1011,5 @@ body:has(>.site-header.is-hidden) .tfr-tool{--sticky:calc(var(--tfr-rail-h,46px)
 {{else}}
 {{> "faith-received/_research-gate" feature="tfr-decks" kicker="Commentary decks" title="Commentary decks" sub="Pick a text and open any place to read it beside the commentators the library holds."}}
 {{/if}}
+{{!-- The 2027 design's support band and beta strip, as _beta-band renders them. Only the new half: the old page never had the band. --}}
+{{#> flip/new}}{{> "flip/tfr-support"}}{{/flip/new}}

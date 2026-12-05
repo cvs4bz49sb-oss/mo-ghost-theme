@@ -64,11 +64,8 @@
       root.dataset.flipOk = '1';
       document.dispatchEvent(new Event('flip:verified'));
     })
-    .catch(() => {
-      // Ghost unreachable: a trusted device keeps its view; any other stays on today's page.
-      if (trusted) {
-        root.dataset.flipOk = '1';
-        document.dispatchEvent(new Event('flip:verified'));
-      }
-    });
+    // Ghost unreachable: the viewer cannot be confirmed, so today's page,
+    // even on a trusted device (a cached staff page may be in front of
+    // someone else). The next confirmed load reloads once into the new design.
+    .catch(strip);
 })();
