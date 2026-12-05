@@ -1,13 +1,14 @@
 {{!-- TFR home, 2027 design (FLIP-PREP §1 row 6; mockup
-     website/previews/brand-landing-2026-12/the-faith-received/). Desktop
-     and tablet only: under 841px the app Library screen above still shows
-     (app-desk-only), with Continue reading and Saved books.
+     website/previews/brand-landing-2026-12/the-faith-received/). Every
+     width, phones included: it replaces the app Library screen, whose
+     search and Continue reading hooks it carries (app-library.js), so both
+     copies are marked data-flip-prune.
      Live hooks kept: [data-landing-total] (faith-landing-counts.js), the
      search goes to All Works' own box, today's reading binds to
      faith-received.js ([data-faith-today-*]), research links keep their
      data-feature-gate keys. Left out until its data exists: the library
      by century (needs century counts from the All Works catalogue). --}}
-<div class="flip-new tfrh app-desk-only">
+<div class="flip-new tfrh" data-flip-prune>
 <section class="tfrh-hero tfrh-grain" aria-labelledby="tfrh-h1">
   <div class="tfrh-w">
     <div class="tfrh-top">
@@ -35,12 +36,24 @@
         <p class="tfrh-tag">The Christian tradition is the Christian&rsquo;s inheritance.</p>
         <p class="tfrh-count"><b data-landing-total>19,943</b> works of Christian theology from the early church to the early modern period. All of them are free to read.</p>
       </div>
-      <form class="tfrh-search" action="/the-faith-received/all-works/" method="get" role="search">
+      <form class="tfrh-search" action="/the-faith-received/all-works/" method="get" role="search" data-tfr-app-search>
         <input type="hidden" name="collection" value="all">
         <label class="tfrh-caps" for="tfrhQ">Search the library</label>
         <div class="tfrh-row"><input id="tfrhQ" name="q" type="search" placeholder="Search a work, an author or a verse" autocomplete="off" spellcheck="false" enterkeyhint="search" required><button type="submit">Search</button></div>
         <p class="tfrh-try"><span>Try</span><a href="/the-faith-received/author/?a=augustine-of-hippo">Augustine of Hippo</a><a href="/the-faith-received/read/?w=pg-2880&amp;p=95#b95-5">On the Incarnation</a><a href="/the-faith-received/scripture/?ref=romans.8.1">Romans 8</a><a href="/the-faith-received/read/?w=rc-061-heidelberg-catechism-1563">The Heidelberg Catechism</a></p>
       </form>
+    </div>
+    {{!-- Phones only: the reader's last work (app-library.js fills it from fr_lastread). --}}
+    <div class="tfrh-w">
+      <a class="tfrh-cont" href="/the-faith-received/curated/" data-tfr-app-cont hidden>
+        <span class="tfrh-cont-cover" data-tfr-app-cover aria-hidden="true"></span>
+        <span class="tfrh-cont-text">
+          <span class="tfrh-caps">Continue reading</span>
+          <span class="tfrh-cont-t" data-tfr-app-cont-t></span>
+          <span class="tfrh-cont-m" data-tfr-app-cont-m></span>
+        </span>
+        <span class="tfrh-cont-go" aria-hidden="true">&rarr;</span>
+      </a>
     </div>
     <div class="tfrh-w">
       <ul class="tfrh-doors" aria-label="Go to">

@@ -2,8 +2,8 @@
    html.flip-2027. Mockup: website/previews/brand-landing-2026-12/the-faith-received/.
    The new sections are .tfrh; the live blocks kept from today's page
    (account options, membership, give once, beta band, transparency) are
-   restyled here in the same palette. Phones keep the app Library screen
-   (app-library.css), so most of this applies above 840px. */
+   restyled here in the same palette. Phones get the same page, stacked
+   (the phone rules at the end follow the approved mockup's). */
 
 html.flip-2027 .faith-landing {
   background: var(--t-linen);
@@ -289,4 +289,63 @@ html.flip-2027 .faith-landing .lp-transparency .btn { background: var(--t-ink); 
 }
 @media (prefers-reduced-motion: reduce) {
   html.flip-2027 .tfrh-doors a span { transition: none }
+}
+
+/* Continue reading: phones only, a ruled row in the band. app-library.js
+   writes a letter into the cover box, then swaps in the title-page scan when
+   the catalogue has one; only a real scan shows. */
+html.flip-2027 .tfrh-cont { display: none }
+@media (max-width: 840px) {
+  html.flip-2027 .tfrh-cont:not([hidden]) { display: flex; align-items: center; gap: 14px; margin-top: 26px; padding: 14px 0; border-top: 1px solid rgba(237,229,210,.4); border-bottom: 1px solid rgba(237,229,210,.4); color: var(--t-linen); text-decoration: none }
+  html.flip-2027 .tfrh-cont-cover { flex: none; width: 44px; font-size: 0 }
+  html.flip-2027 .tfrh-cont-cover:not(:has(img)) { display: none }
+  html.flip-2027 .tfrh-cont-cover img { width: 44px; height: auto; border-radius: 3px; box-shadow: 0 0 0 1px rgba(237,229,210,.5) }
+  html.flip-2027 .tfrh-cont-text { flex: 1; min-width: 0; display: grid; gap: 4px }
+  html.flip-2027 .tfrh-cont-t { font: 600 18px/1.3 var(--t-ss) }
+  html.flip-2027 .tfrh-cont-m { font-size: 15px; opacity: .85 }
+  html.flip-2027 .tfrh-cont-go { flex: none; font-size: 18px }
+  /* The phone tab bar covers the foot of the screen, so the pinned century stage ends above it. */
+  html.flip-2027 .tfrh-stage { height: calc(100svh - var(--flip-head, 80px) - var(--t-rail-stick, 0px) - var(--app-tabbar-h, 0px)) }
+  html.flip-2027 .tfrh-art { --stage: calc(100svh - var(--flip-head, 80px) - var(--t-rail-stick, 0px) - var(--app-tabbar-h, 0px)) }
+}
+@media (max-width: 700px) {
+  html.flip-2027 .tfrh-doors { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  html.flip-2027 .tfrh-doors li:last-child { grid-column: 1 / -1 }
+  html.flip-2027 .tfrh-today { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 .tfrh-fld { padding: 40px 0 0 }
+  html.flip-2027 .tfrh-leaf { margin: 0 auto; translate: 0 18%; width: min(56%, 360px) }
+  html.flip-2027 .tfrh-txt { padding: 80px var(--t-g) 64px }
+}
+@media (max-width: 640px) {
+  html.flip-2027 .tfrh-nb { grid-template-columns: 104px minmax(0, 1fr); grid-template-areas: "q q" "ph cap"; column-gap: 22px; align-items: center }
+  html.flip-2027 .tfrh-ph { margin-top: 26px }
+  html.flip-2027 .tfrh-ph canvas { width: 104px; height: 130px }
+  html.flip-2027 .tfrh-nb figcaption { border-top: 0; padding-top: 18px; margin-top: 18px; display: grid; gap: 4px }
+}
+@media (max-width: 600px) {
+  html.flip-2027 .tfrh-nav { font-size: 13px; gap: 12px; white-space: nowrap }
+  html.flip-2027 .tfrh-nav a:nth-child(3) { display: none }
+  html.flip-2027 .tfrh-seal { --t-seal: 64px }
+  html.flip-2027 .tfrh-mark { gap: 10px }
+  html.flip-2027 .tfrh-beta { padding: 5px 7px 4px; font-size: 10.5px; letter-spacing: .16em }
+  html.flip-2027 .tfrh-saint--andrew { left: 1%; --w: 19% }
+  html.flip-2027 .tfrh-saint--james { left: 27%; --w: 18% }
+  html.flip-2027 .tfrh-saint--john { left: 53%; --w: 18% }
+  html.flip-2027 .tfrh-saint--bartholomew { left: 79%; --w: 18% }
+  html.flip-2027 .tfrh-word { margin-bottom: 30vw }
+  html.flip-2027 .tfrh-row input { font-size: 16px; padding: 0 14px; height: 56px }
+  html.flip-2027 .tfrh-row button { padding: 0 16px }
+  html.flip-2027 .tfrh-cent { height: calc(var(--n, 20) * 26vh + 100vh) }
+  html.flip-2027 .tfrh-art { width: min(46%, calc(36vh * var(--r))); top: 17%; right: 12px }
+  html.flip-2027 .tfrh-art--wide { width: min(70%, calc(36vh * var(--r))); top: 20% }
+  html.flip-2027 .tfrh-grp { gap: 18px; padding-right: 36px }
+  html.flip-2027 .tfrh-ruler button span { font-size: 9px }
+  html.flip-2027 .tfrh-ruler button:nth-child(even) span { visibility: hidden }
+}
+@media (max-width: 380px) {
+  html.flip-2027 .tfrh-top { gap: 10px }
+  html.flip-2027 .tfrh-seal { --t-seal: 54px }
+  html.flip-2027 .tfrh-mark { gap: 8px }
+  html.flip-2027 .tfrh-beta { padding: 4px 6px 3px; font-size: 9.5px; letter-spacing: .14em }
+  html.flip-2027 .tfrh-nav { font-size: 12.5px; gap: 10px }
 }
