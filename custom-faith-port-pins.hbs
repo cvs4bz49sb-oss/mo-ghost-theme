@@ -134,3 +134,5 @@
 <script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
 {{> "faith-received/_beta-gate"}}</main>
 {{/if}}
+{{!-- The 2027 design's support band and beta strip, as _beta-band renders them. Only the new half: the old page never had the band. --}}
+{{#> flip/new}}{{> "flip/tfr-support"}}{{/flip/new}}

@@ -65,3 +65,5 @@
 {{!-- The use counter (2026-10-22): counts verses or topics opened and reports the count to Plausible. Nothing on the page changes. --}}
 <script src="{{asset "js/page/tfr-use-counter.js"}}&amp;frv=2d3e6840512c1692" defer></script>
 <script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
+{{!-- The 2027 design's support band and beta strip, as _beta-band renders them. Only the new half: the old page never had the band. --}}
+{{#> flip/new}}{{> "flip/tfr-support"}}{{/flip/new}}
