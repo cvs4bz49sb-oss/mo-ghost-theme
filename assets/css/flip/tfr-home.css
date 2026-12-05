@@ -21,7 +21,7 @@ html.flip-2027 .tfrh-ul { text-decoration: underline; text-decoration-thickness:
 html.flip-2027 .tfrh-ul:hover { text-decoration-color: currentColor }
 html.flip-2027 .tfrh-dark { color: var(--t-linen) }
 html.flip-2027 .tfrh-grain { position: relative; isolation: isolate }
-html.flip-2027 .tfrh-grain::after { content: ""; position: absolute; inset: 0; background: url("../../images/flip/tfr/grain.webp") 0 0/1000px 500px; mix-blend-mode: multiply; opacity: .3; pointer-events: none; z-index: 30 }
+html.flip-2027 .tfrh-grain::after { content: ""; position: absolute; inset: 0; background: url("../../images/flip/tfr/grain.webp") 0 0/1000px 500px; mix-blend-mode: multiply; opacity: .3; pointer-events: none; z-index: 30 } /* over-head: grain overlay confined inside the isolated .tfrh-grain section */
 html.flip-2027 .tfrh-grain.tfrh-dark::after { mix-blend-mode: screen; opacity: .09 }
 html.flip-2027 [data-tfrh-fit] { display: inline-block; white-space: nowrap }
 html.flip-2027:not(.tfrh-fitted) [data-tfrh-fit] { visibility: hidden }
@@ -72,7 +72,7 @@ html.flip-2027 .tfrh-doors a:hover span { transform: translateX(4px) }
 /* One thing is needful */
 html.flip-2027 .tfrh-recv { background: var(--t-ink); padding-block: clamp(72px, 9vw, 150px) }
 html.flip-2027 .tfrh-recv > .tfrh-w { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 5vw, 90px); align-items: start }
-html.flip-2027 .tfrh-recv-fig { margin: 0; position: sticky; top: 120px; padding: 0 clamp(18px, 2.4vw, 36px) clamp(18px, 2.4vw, 36px) 0 }
+html.flip-2027 .tfrh-recv-fig { margin: 0; position: sticky; top: calc(var(--flip-head, 80px) + 40px); padding: 0 clamp(18px, 2.4vw, 36px) clamp(18px, 2.4vw, 36px) 0 }
 html.flip-2027 .tfrh-recv-fig .tfrh-blk { position: absolute; left: clamp(28px, 4vw, 60px); right: 0; top: clamp(40px, 6vw, 90px); bottom: 0; background: var(--t-ultra) }
 html.flip-2027 .tfrh-recv-fig img { position: relative; width: 100%; box-shadow: 0 40px 70px -30px rgba(0,0,0,.7) }
 html.flip-2027 .tfrh-recv-fig figcaption { position: relative; margin-top: 18px; font-size: 13px; line-height: 1.5; opacity: .75; max-width: 40em }
@@ -113,6 +113,52 @@ html.flip-2027 .tfrh-by { margin: .7em 0 0; font-size: 17px; opacity: .85 }
 html.flip-2027 .tfrh-passage { margin: 1.4em 0 0; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.6; max-width: 34em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden }
 html.flip-2027 .tfrh-passage p { margin: 0 0 .8em }
 html.flip-2027 .tfrh-links { margin: 1.6em 0 0; display: flex; flex-wrap: wrap; gap: 10px 28px; font-weight: 600; font-size: 16px }
+
+/* The library by century (js/flip/tfr-home.js draws it from century-counts.json) */
+html.flip-2027 .tfrh-cent { position: relative; height: calc(var(--n, 20) * 30vh + 100vh); background: var(--t-ultra) }
+html.flip-2027 .tfrh-stage { position: sticky; top: var(--flip-head, 80px); height: calc(100vh - var(--flip-head, 80px)); height: calc(100svh - var(--flip-head, 80px)); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding-block: clamp(22px, 3.4vw, 46px) clamp(18px, 2.6vw, 34px) }
+html.flip-2027 .tfrh-cent-head { position: relative; z-index: 4; display: flex; justify-content: space-between; align-items: baseline; gap: 16px }
+html.flip-2027 .tfrh-cent-head h2 { margin: 0; font: 400 clamp(32px, 2.6vw, 38px)/1.1 var(--t-fell); color: var(--t-linen) }
+html.flip-2027 .tfrh-era { color: var(--t-ochre) }
+html.flip-2027 .tfrh-hr { display: flex; align-items: baseline; gap: clamp(14px, 2vw, 28px) }
+html.flip-2027 .tfrh-skip { font: 600 13px/1 var(--t-ss); letter-spacing: .04em; color: var(--t-linen); border: 1px solid rgba(237,229,210,.55); border-radius: var(--t-r); padding: 8px 12px; text-decoration: none; white-space: nowrap }
+html.flip-2027 .tfrh-skip:hover { background: var(--t-linen); color: var(--t-ink) }
+html.flip-2027 .tfrh-drum-wrap { position: relative; z-index: 2; margin-top: auto }
+html.flip-2027 .tfrh-drum { height: 1em; overflow: hidden; font: 400 100px/1 var(--t-fell); letter-spacing: -.012em; color: var(--t-linen) }
+html.flip-2027 .tfrh-drum ol { list-style: none; margin: 0; padding: 0; will-change: transform }
+html.flip-2027 .tfrh-drum li { height: 1em; margin: 0; line-height: .98; white-space: nowrap }
+html.flip-2027 .tfrh-meta { position: relative; z-index: 4; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: baseline; margin-top: clamp(6px, 1vw, 14px) }
+html.flip-2027 .tfrh-n { font-size: 17px; opacity: .85 }
+html.flip-2027 .tfrh-meta a { font-weight: 600; font-size: 16px }
+html.flip-2027 .tfrh-names { position: relative; z-index: 4; margin-top: clamp(16px, 2.6vw, 34px); border-top: 1px solid rgba(237,229,210,.35); border-bottom: 1px solid rgba(237,229,210,.35); padding-block: 14px; overflow: hidden }
+html.flip-2027 .tfrh-track { display: flex; width: max-content; will-change: transform }
+html.flip-2027 .tfrh-grp { display: flex; align-items: baseline; gap: 26px; padding-right: 56px; transition: opacity .4s }
+html.flip-2027 .tfrh-grp b { font: 600 13px var(--t-ss); letter-spacing: .1em; text-transform: uppercase; color: var(--t-ochre) }
+html.flip-2027 .tfrh-grp a { font-size: clamp(16px, 1.4vw, 20px); text-decoration: none; white-space: nowrap }
+html.flip-2027 .tfrh-grp a:hover { text-decoration: underline; text-underline-offset: 4px }
+html.flip-2027 .tfrh-ruler { position: relative; z-index: 4; margin-top: clamp(14px, 2vw, 26px); display: grid; grid-template-columns: repeat(var(--n, 20), minmax(0, 1fr)); gap: clamp(3px, .5vw, 8px); align-items: end }
+html.flip-2027 .tfrh-ruler button { appearance: none; border: 0; background: none; color: inherit; padding: 0; cursor: pointer; display: grid; gap: 6px; justify-items: center; font: 600 11px var(--t-ss); letter-spacing: .04em; text-transform: none }
+html.flip-2027 .tfrh-ruler i { display: block; width: 100%; background: rgba(237,229,210,.32); transition: background .3s }
+html.flip-2027 .tfrh-ruler button.on i, html.flip-2027 .tfrh-ruler button:hover i { background: var(--t-ochre) }
+html.flip-2027 .tfrh-ruler button span { opacity: .7 }
+html.flip-2027 .tfrh-ruler button.on span { opacity: 1 }
+html.flip-2027 .tfrh-art { position: absolute; z-index: 3; right: var(--t-g); top: 12%; width: min(30%, calc(50vh * var(--r))); max-width: 420px; margin: 0; opacity: 0; transition: opacity .5s; pointer-events: none }
+html.flip-2027 .tfrh-art.on { opacity: 1 }
+html.flip-2027 .tfrh-art .tfrh-blk { position: absolute; inset: 9% -10% -6% 12%; z-index: -1 }
+html.flip-2027 .tfrh-art img { box-shadow: 0 30px 50px -22px rgba(0,0,0,.55) }
+html.flip-2027 .tfrh-art--cut img { box-shadow: none; filter: drop-shadow(0 30px 30px rgba(0,0,0,.45)) }
+html.flip-2027 .tfrh-art--cut .tfrh-blk { inset: 30% 4% 8% 22% }
+html.flip-2027 .tfrh-art--wide { width: min(44%, calc(50vh * var(--r))); max-width: 640px; top: 16% }
+html.flip-2027 .tfrh-art--wide .tfrh-blk { inset: 18% -6% -14% 8% }
+html.flip-2027 .tfrh-art figcaption { position: absolute; left: 0; top: 106%; margin-top: 10px; font-size: 12.5px; opacity: .7; white-space: nowrap }
+html.flip-2027 .tfrh-art--cut figcaption { left: 16%; top: 100% }
+html.flip-2027 .tfrh-art--wide figcaption { top: 116% }
+/* Reduced motion: no pinned scroll; the ruler picks the century. */
+html.flip-2027.tfrh-still .tfrh-cent { height: auto }
+html.flip-2027.tfrh-still .tfrh-stage { position: relative; height: auto; min-height: 760px }
+html.flip-2027.tfrh-still .tfrh-art, html.flip-2027.tfrh-still .tfrh-grp, html.flip-2027.tfrh-still .tfrh-ruler i { transition: none }
+@media (max-width: 1100px) { html.flip-2027 .tfrh-ruler button:nth-child(even) span { visibility: hidden } }
+@media (max-width: 900px) { html.flip-2027 .tfrh-art figcaption { display: none } html.flip-2027 .tfrh-art { width: min(40%, calc(42vh * var(--r))); top: 15% } html.flip-2027 .tfrh-art--wide { width: min(56%, calc(42vh * var(--r))); top: 18% } }
 
 /* Browse the library */
 html.flip-2027 .tfrh-idx { background: var(--t-linen); padding-block: clamp(64px, 8vw, 130px) }

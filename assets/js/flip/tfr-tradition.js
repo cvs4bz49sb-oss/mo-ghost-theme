@@ -38,9 +38,6 @@
     nav.appendChild(row);
     const band = host.closest('.bband');
     band.insertBefore(nav, band.firstChild);
-    const rail = document.querySelector('.tfr-rail, .faith-tfr-rail, [data-tfr-rail]');
-    const setTop = () => { const r = rail && getComputedStyle(rail).position === 'sticky' ? rail.getBoundingClientRect().height : 0; nav.style.setProperty('--tfrt-top', r + 'px'); };
-    setTop();
     if ('IntersectionObserver' in window) {
       const links = [...row.querySelectorAll('a')];
       const io = new IntersectionObserver((es) => es.forEach((e) => {

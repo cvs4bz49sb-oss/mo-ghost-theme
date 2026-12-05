@@ -103,6 +103,25 @@
   </div>
 </section>
 
+{{!-- The library by century: every work All Works lists, counted by the
+     century All Works files it under (assets/data/faith-received/
+     century-counts.json, from scripts/build-century-counts.mjs), so each
+     "Browse the Nth century" link lands on the same number. Drawn by
+     js/flip/tfr-home.js; hidden if the file does not load. --}}
+<section class="tfrh-cent tfrh-grain tfrh-dark" aria-labelledby="tfrh-cent-h" data-tfrh-cent="{{asset "data/faith-received/century-counts.json"}}" hidden>
+  <div class="tfrh-stage tfrh-w">
+    <div class="tfrh-cent-head"><h2 id="tfrh-cent-h">The library by century</h2><div class="tfrh-hr"><p class="tfrh-caps tfrh-era" data-tfrh-era aria-live="polite"></p><a class="tfrh-skip" href="#browse" data-tfrh-skip>Skip down</a></div></div>
+    <figure class="tfrh-art tfrh-art--plate" style="--r:.896" aria-hidden="true"><i class="tfrh-blk" style="background:var(--t-madder)"></i><img src="{{asset "images/flip/tfr-home/matham-ambrose.webp"}}" width="760" height="848" alt="" loading="lazy"><figcaption>Jacob Matham, Saint Ambrose, 1600</figcaption></figure>
+    <figure class="tfrh-art tfrh-art--cut" style="--r:.611" aria-hidden="true"><i class="tfrh-blk" style="background:var(--t-ochre)"></i><img src="{{asset "images/flip/tfr-home/head-apostle.webp"}}" width="800" height="1309" alt="" loading="lazy"><figcaption>Head of an Apostle, France, c. 1210</figcaption></figure>
+    <figure class="tfrh-art tfrh-art--plate" style="--r:.746" aria-hidden="true"><i class="tfrh-blk" style="background:var(--t-ultra)"></i><img src="{{asset "images/flip/tfr-home/durer-melanchthon.webp"}}" width="900" height="1206" alt="" loading="lazy"><figcaption>Albrecht D&uuml;rer, Philip Melanchthon, 1526</figcaption></figure>
+    <figure class="tfrh-art tfrh-art--wide" style="--r:1.824" aria-hidden="true"><i class="tfrh-blk" style="background:var(--t-ochre)"></i><img src="{{asset "images/flip/tfr-home/hollar-lambeth.webp"}}" width="810" height="444" alt="" loading="lazy"><figcaption>Wenceslaus Hollar, Lambeth from Whitehall Stairs, 1643/44</figcaption></figure>
+    <div class="tfrh-drum-wrap"><div class="tfrh-drum" aria-hidden="true"><ol data-tfrh-drum></ol></div></div>
+    <div class="tfrh-meta"><span class="tfrh-caps">Century</span><span class="tfrh-n" data-tfrh-n></span><a class="tfrh-ul" data-tfrh-go href="/the-faith-received/all-works/?collection=all"></a></div>
+    <div class="tfrh-names"><div class="tfrh-track" data-tfrh-track></div></div>
+    <div class="tfrh-ruler" role="group" aria-label="Choose a century" data-tfrh-ruler></div>
+  </div>
+</section>
+
 <section class="tfrh-idx tfrh-grain" id="browse" aria-labelledby="tfrh-idx-h">
   <div class="tfrh-w">
     <h2 class="tfrh-sr" id="tfrh-idx-h">Browse the library</h2>
