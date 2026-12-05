@@ -1305,10 +1305,15 @@
     const sets = setsOn(S.list, S.verse || 1);
     // (10-22, owner: "quickly go to landmark whole bible and book commentaries organized on the bar") two rows, each named once:
     // the landmark commentaries on this book, then the landmark sets on the whole Bible in their curated order
-    const btn = (c) => `<button type="button" class="cp-key" data-slug="${esc(c.slug)}" aria-pressed="${isCur(c)}" title="${esc(`${c.t}${volShort(c.vol) ? ` (${volShort(c.vol)})` : ''}, ${c.a}`)}">${esc(short(c.a))}</button>`;
+    // the 2027 design's commentator picker (js/flip/tfr-scripture.js) lists these keys by their author's year, century and work
+    const keyData = (c, work) => { const cen = S.cen[c.slug] || cenOf(c); return `data-year="${Math.round(whenDir(c))}" data-cen="${cen < 99 ? cen : ''}" data-work="${esc(work)}"`; };
+    const btn = (c) => {
+      const work = `${c.t}${volShort(c.vol) ? ` (${volShort(c.vol)})` : ''}`;
+      return `<button type="button" class="cp-key" data-slug="${esc(c.slug)}" ${keyData(c, work)} aria-pressed="${isCur(c)}" title="${esc(`${work}, ${c.a}`)}">${esc(short(c.a))}</button>`;
+    };
     const row = (label, xs) => xs.length ? `<div class="cp-keys-row" role="group" aria-label="${esc(label)}"><span class="cp-keys-lab" aria-hidden="true">${esc(label)}</span>${xs.map(btn).join('')}</div>` : '';
     const setVol = (c) => volShort(c.vol) || catVol(c.slug);
-    const setBtn = ({ s, c }) => `<button type="button" class="cp-key" data-slug="${esc(c.slug)}" data-set="${esc(s.id)}" aria-pressed="${isCur(c)}" title="${esc(`${s.title}, ${s.author}${setVol(c) ? ` (${setVol(c)})` : ''}`)}">${esc(s.label)}</button>`;
+    const setBtn = ({ s, c }) => `<button type="button" class="cp-key" data-slug="${esc(c.slug)}" data-set="${esc(s.id)}" ${keyData(c, s.title)} aria-pressed="${isCur(c)}" title="${esc(`${s.title}, ${s.author}${setVol(c) ? ` (${setVol(c)})` : ''}`)}">${esc(s.label)}</button>`;
     /* THE LANDMARK SETS IN SIGHT (10-31, owner on Hebrews 12: "in the scrolling of whole bible and chapter i cant see poole synopsis,
      * and the sacred critics, the order is messed up"): no key row scrolls sideways, so nothing stands past the edge. "Whole Bible"
      * holds the sets the curated standing puts first (rank.json, 94 and over: the Glossa, Lapide, the English Annotations, the Critici
