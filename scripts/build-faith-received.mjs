@@ -1647,7 +1647,11 @@ for (const item of manifest) {
   const moOn = MO_DOC_PAGES.has(item.slug);
   const moCss = moOn ? `<link rel="stylesheet" href="{{asset "css/mo-articles-module.css"}}&amp;frv=800f6abb7a47f7d6" />\n` : "";
   const moJs = moOn ? `<script src="{{asset "js/lib/mo-articles-dv.js"}}"></script>\n<script src="{{asset "js/lib/mo-articles.js"}}"></script>\n<script src="{{asset "js/lib/mo-articles-module.js"}}&amp;frv=dabe2e796ee4fc92"></script>\n<script src="{{asset "js/page/mo-articles-placements.js"}}&amp;frv=8d52438d4ffa6bed"></script>\n` : "";
-  const flipHead = FLIP_DOCS.has(item.slug) ? FLIP_HEAD : "";
+  // 2027 design (FLIP-PREP §1 rows 17 to 20). Creeds, confessions and the BCP load tfr-docs.css (FLIP_DOCS); the
+  // single-work landings load the browse doc head. One stylesheet per wrapper, inside flip/new.
+  const FLIP_WORKS = new Set(["athanasius-incarnation", "augustine-confessions", "calvin-institutes", "charnock-attributes", "didache", "diognetus", "edwards-resolutions", "imitation-of-christ", "ninety-five-theses", "polanus-syntagma", "rerum-novarum"]);
+  const flipHead = FLIP_DOCS.has(item.slug) ? FLIP_HEAD
+    : (FLIP_WORKS.has(item.slug) || item.slug.startsWith("anf-")) ? `{{#> flip/new}}{{> "flip/tfr-browse/doc-head"}}{{/flip/new}}\n` : "";
   const meta = metaBlock(tfrTitle(item.title), item.description).replace("{{/contentFor}}", `${retired}${moCss}${flipHead}{{/contentFor}}`);
   const tmpl = `{{!< default}}\n${meta}{{!-- Generated wrapper for /the-faith-received/${item.slug}/. Edit\n     scripts/build-faith-received.mjs (or the underlying partial) and\n     re-run \`node scripts/build-faith-received.mjs\` to regenerate. --}}\n{{> "faith-received/${item.slug}"}}\n<script src="{{asset "js/faith-modernize.js"}}"></script>\n<script src="{{asset "js/faith-received.js"}}"></script>\n${memorizeScript}${moJs}`;
   await writeFile(path.join(TEMPLATE_DIR, `custom-faith-${item.slug}.hbs`), tmpl);
@@ -2039,7 +2043,7 @@ ${topicSynthesisMount(slug)}
     );
 
     // Wrapper template
-    const topicMeta = metaBlock(tfrTitle(meta.label), meta.description);
+    const topicMeta = metaBlock(tfrTitle(meta.label), meta.description).replace("{{/contentFor}}", `{{#> flip/new}}{{> "flip/tfr-browse/doc-head"}}{{/flip/new}}\n{{/contentFor}}`);
     const tmpl = `{{!< default}}\n${topicMeta}{{!-- /the-faith-received/topics/${slug}/. Auto-generated; edit\n     scripts/build-faith-received.mjs (or the underlying partial). --}}\n{{> "faith-received/_topic-${slug}"}}\n`;
     await writeFile(path.join(TEMPLATE_DIR, `custom-faith-topic-${slug}.hbs`), tmpl);
   }

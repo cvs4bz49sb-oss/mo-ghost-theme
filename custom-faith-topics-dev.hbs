@@ -9,6 +9,9 @@
 <link rel="stylesheet" href="{{asset "css/tfr-portrait.css"}}&amp;frv=d4ff8b388d554c3d" />
 <link rel="stylesheet" href="{{asset "css/topic-desk.css"}}&amp;frv=09233e26cf8efca6" />
 <link rel="stylesheet" href="{{asset "css/mo-articles-module.css"}}&amp;frv=2625886e3c465b55" />
+{{#> flip/new}}{{> "flip/tfr-browse/head"}}
+<link rel="stylesheet" href="{{asset "css/flip/tfr-topics.css"}}">
+<script src="{{asset "js/flip/tfr-topics.js"}}" defer></script>{{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/topics/ — Topics rebuilt as a systematic
      theology from the primary sources (Ian, 2026-09-22). Replaced the ported Topics index on 2026-09-22.
@@ -27,6 +30,7 @@
   <div class="bhero-inner container">
     <p class="bhero-kicker"><a href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> Topics</p>
     <h1>Topics</h1>
+    {{#> flip/new}}<figure class="flip-new tfrb-art" data-tfrtp-art style="--blk:#C4983F"><span class="tfrb-artimg"><i class="tfrb-blk" aria-hidden="true"></i><img src="{{asset "images/flip/tfr-browse/durer-landauer-trinity.webp"}}" width="900" height="985" alt="Dürer's altarpiece of the Trinity adored by the saints, the Father holding the crucified Son beneath the dove" loading="lazy"></span><figcaption>Albrecht D&uuml;rer, The Adoration of the Trinity (the Landauer Altarpiece), 1511. Kunsthistorisches Museum, Vienna. Public domain.</figcaption></figure>{{/flip/new}}
     <p class="bhero-sub">Christian doctrine in the classic order of the loci, from Scripture and God to the Last Things, told in the words of the creeds, the confessions, and the church's teachers across twenty centuries.</p>
   </div>
 </section>
