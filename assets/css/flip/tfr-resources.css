@@ -1,0 +1,105 @@
+/* The Faith Received: Resources (/the-faith-received/resources/), 2027 design.
+
+   The plate is new markup (flip/new): a mauve ground, the display title, Dürer's Jerome whole on an ochre block.
+   The working body below is the live markup, shared with the old page, so every hook stays where
+   assets/js/page/faith-resources.js looks for it. Here it becomes a working index on the near-white ground:
+   system tabs, one search field with no label over it, quiet filter and sort words, and the cards the script
+   draws (li.fr-res-card) set as ruled rows with the image at the right. tfr-tools.css still re-points the
+   theme tokens and the band for main.fr-res; this file is loaded after it. Every rule is under html.flip-2027. */
+
+/* ============ Plate ============ */
+html.flip-2027 .res-plate { padding-bottom: clamp(36px, 4.6vw, 64px) }
+html.flip-2027 .res-plate > .t-wrap { align-items: center }
+html.flip-2027 .res-plate h1 { padding-bottom: clamp(16px, 2vw, 26px) }
+html.flip-2027 .res-plate .t-lede { margin: 0; color: var(--t-fg-2) }
+html.flip-2027 .res-art { width: clamp(200px, 21vw, 320px); margin-right: 2% }
+html.flip-2027 .res-art .t-blk { height: 92%; background: var(--t-ochre) }
+html.flip-2027 .res-art .res-frame { position: relative; z-index: 1; display: block; padding: 6px; border: 1px solid var(--t-rule-2); border-radius: 6px }
+html.flip-2027 .res-art img { border-radius: 6px }
+html.flip-2027 .res-art figcaption { color: var(--t-fg-2) }
+
+/* ============ The working surface ============ */
+html.flip-2027 main.fr-res > .bband { padding-block: clamp(24px, 3vw, 40px) clamp(40px, 5vw, 72px) }
+html.flip-2027 .fr-res .fr-res-body { max-width: 1080px; padding: 0; font-family: var(--t-ss); color: var(--t-ink) }
+
+/* What the old page printed as labels: the intro, the label over the field, the word "Sort", the running count.
+   The label and the count stay for screen readers. A failed load puts a retry button in the count, so it shows then. */
+html.flip-2027 .fr-res :is(.fr-res-intro, .fr-res-grouplabel) { display: none }
+html.flip-2027 .fr-res :is(.fr-res-label, .fr-res-count:not(:has([data-retry]))) {
+  position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+html.flip-2027 .fr-res .fr-res-count:has([data-retry]) { margin: 18px 0 0; padding: 0; border: 0; font-size: var(--t-m); color: var(--t-ink) }
+
+/* Tabs: the system's tabs at working-heading size */
+html.flip-2027 .fr-res .fr-res-tabs { gap: 0 clamp(20px, 2.6vw, 36px); margin: 0 0 clamp(20px, 2.4vw, 28px); border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 .fr-res .fr-res-tab {
+  min-height: 44px; padding: 10px 0 9px; font: 600 var(--t-h-2)/1.2 var(--t-ss); letter-spacing: -.003em; text-transform: none;
+  color: var(--t-fg-2); border-bottom: 3px solid transparent;
+}
+html.flip-2027 .fr-res .fr-res-tab:hover { color: var(--t-ink); border-bottom-color: transparent }
+html.flip-2027 .fr-res .fr-res-tab[aria-selected="true"] { color: var(--t-ink); border-bottom-color: var(--t-ochre) }
+html.flip-2027 .fr-res :is(.fr-res-tab, .fr-res-panel, .fr-res-opt, .fr-res-link, .fr-res-clear, .fr-res-cardlink):focus-visible { outline: 2px solid var(--t-ink); outline-offset: 3px }
+
+/* Search: the system's flat field */
+html.flip-2027 .fr-res .fr-res-field { max-width: 640px }
+html.flip-2027 .fr-res .fr-res-input {
+  max-width: none; min-height: 48px; height: 48px; padding: 0 84px 0 14px; font: 400 var(--t-m) var(--t-ss);
+  color: var(--t-ink); background: #fff; border: 1px solid var(--t-rule-2); border-radius: var(--t-r);
+}
+html.flip-2027 .fr-res .fr-res-input::placeholder { color: var(--t-fg-3) }
+html.flip-2027 .fr-res .fr-res-clear { top: 2px; right: 4px; min-height: 44px; font: 600 14px var(--t-ss); color: var(--t-fg-2); text-decoration-color: var(--t-ochre); text-underline-offset: 4px }
+html.flip-2027 .fr-res .fr-res-clear:hover { color: var(--t-ink) }
+
+/* Filters and sort: one quiet line of words. The chosen one is ink with an ochre rule under it. */
+html.flip-2027 .fr-res .fr-res-controls { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 32px; margin: 10px 0 0; padding-bottom: 6px }
+html.flip-2027 .fr-res .fr-res-group { gap: 0 18px }
+html.flip-2027 .fr-res .fr-res-opt { min-height: 40px; padding: 8px 0; font: 400 var(--t-s)/1.2 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 .fr-res .fr-res-group--sort .fr-res-opt { font-size: 14px; color: var(--t-fg-3) }
+html.flip-2027 .fr-res .fr-res-opt:hover { color: var(--t-ink); text-decoration: underline; text-decoration-color: var(--t-rule-2); text-underline-offset: 6px }
+html.flip-2027 .fr-res .fr-res-opt[aria-pressed="true"] { color: var(--t-ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--t-ochre) }
+
+/* Sections (the unfiltered list, grouped by kind or show): a working heading on an ink rule, its count at the right */
+html.flip-2027 .fr-res .fr-res-section + .fr-res-section { margin-top: clamp(36px, 4vw, 56px) }
+html.flip-2027 .fr-res .fr-res-h {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 22px 0 0; padding: 12px 0 10px;
+  border-top: 2px solid var(--t-rule-3); border-bottom: 0; font: 600 var(--t-h-1)/1.2 var(--t-ss); letter-spacing: -.005em; color: var(--t-ink);
+}
+html.flip-2027 .fr-res .fr-res-n { margin: 0; font: 400 var(--t-s)/1 var(--t-ss); color: var(--t-fg-3); font-variant-numeric: tabular-nums lining-nums }
+
+/* Rows: title, author and date, the line on why it is here, and the image at the right where there is one */
+html.flip-2027 .fr-res .fr-res-grid { display: block; margin: 8px 0 0; border-top: 2px solid var(--t-rule-3) }
+html.flip-2027 .fr-res .fr-res-h + .fr-res-grid { margin-top: 0; border-top: 1px solid var(--t-rule) }
+html.flip-2027 .fr-res .fr-res-card { border-bottom: 1px solid var(--t-rule); contain-intrinsic-size: auto 150px }
+html.flip-2027 .fr-res .fr-res-cardlink {
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(132px, 13vw, 168px); column-gap: clamp(20px, 3vw, 40px);
+  grid-template-rows: repeat(5, auto) 1fr; align-content: start; padding: 18px 0 20px; color: var(--t-ink);
+}
+html.flip-2027 .fr-res .fr-res-cardlink > * { grid-column: 1 }
+html.flip-2027 .fr-res .fr-res-img { grid-column: 2; grid-row: 1 / -1; align-self: start; aspect-ratio: auto; overflow: visible; background: none; border-radius: 6px; padding: 5px; border: 1px solid var(--t-rule) }
+html.flip-2027 .fr-res .fr-res-img:has(.fr-res-ph) { display: none }
+html.flip-2027 .fr-res .fr-res-photo { aspect-ratio: 3 / 2; height: auto; border-radius: 4px }
+html.flip-2027 .fr-res .fr-res-ctitle { margin: 0 0 6px; font: 600 var(--t-h-2)/1.3 var(--t-ss); letter-spacing: -.003em; text-wrap: pretty }
+html.flip-2027 .fr-res .fr-res-cardlink:hover .fr-res-ctitle { color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: var(--t-ochre) }
+html.flip-2027 .fr-res .fr-res-ctitle mark { color: inherit; background: rgba(196,152,63,.32); border-radius: 2px; padding: 0 1px }
+html.flip-2027 .fr-res .fr-res-cmeta { font: 400 var(--t-xs)/1.45 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 .fr-res .fr-res-cwhy { margin-top: 8px; max-width: 40em; font: 400 var(--t-m)/1.5 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 .fr-res .fr-res-cmore { margin-top: 6px; font: 400 var(--t-xs)/1.45 var(--t-ss); font-style: normal; color: var(--t-fg-3) }
+html.flip-2027 .fr-res .fr-res-ckind { margin-top: 8px; font: 600 11.5px/1.4 var(--t-ss); letter-spacing: .14em; text-transform: uppercase; color: var(--t-fg-3) }
+html.flip-2027 .fr-res .fr-res-ckind--first { margin: 0 0 6px; color: var(--t-madder) }
+html.flip-2027 .fr-res .fr-res-ckind--first + .fr-res-ctitle { margin-top: 0 }
+/* Under a section heading the kind or show is the heading, so the row does not repeat it */
+html.flip-2027 .fr-res .fr-res-section .fr-res-ckind { display: none }
+
+html.flip-2027 .fr-res .fr-res-empty { margin: 20px 0 0; font-size: var(--t-m); color: var(--t-fg-2) }
+html.flip-2027 .fr-res .fr-res-link { font: 600 var(--t-m) var(--t-ss); color: var(--t-ink); text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px }
+html.flip-2027 .fr-res .fr-res-link:hover { color: var(--t-madder) }
+
+@media (max-width: 640px) {
+  html.flip-2027 .res-plate .t-art { width: 44%; margin-top: 20px }
+  html.flip-2027 .fr-res .fr-res-controls { flex-direction: column; align-items: start; gap: 0 }
+  html.flip-2027 .fr-res .fr-res-group { gap: 0 16px }
+  html.flip-2027 .fr-res .fr-res-cardlink { grid-template-columns: minmax(0, 1fr) 104px; column-gap: 16px; padding: 14px 0 16px }
+  html.flip-2027 .fr-res .fr-res-img { padding: 3px }
+  html.flip-2027 .fr-res .fr-res-photo { border-radius: 3px }
+  html.flip-2027 .fr-res .fr-res-cwhy { font-size: var(--t-s) }
+}
