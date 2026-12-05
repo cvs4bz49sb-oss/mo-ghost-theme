@@ -10,6 +10,12 @@
 <link rel="stylesheet" href="{{asset "css/tfr-account.css"}}" />
 {{!-- Phones and tablets: the Library screen of the approved app mockup. --}}
 <link rel="stylesheet" href="{{asset "css/app-library.css"}}" />
+{{#> flip/new}}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&amp;family=IM+Fell+Great+Primer&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap">
+<link rel="stylesheet" href="{{asset "css/flip/tfr-home.css"}}">
+<script src="{{asset "js/flip/tfr-home.js"}}" defer></script>
+<script src="{{asset "js/engraved-portrait.js"}}" defer></script>
+{{/flip/new}}
 <meta name="description" content="The creeds, confessions, catechisms, and classic works of the Christian tradition, free to read in a reader built for study." />
 <meta property="og:title" content="The Faith Received" />
 <meta property="og:description" content="The creeds, confessions, catechisms, and classic works of the Christian tradition, free to read in a reader built for study." />
@@ -85,6 +91,9 @@
     </li>
   </ul>
 </section>
+{{#> flip/new}}{{> "flip/tfr-browse/home-top"}}{{/flip/new}}
+{{#> flip/old}}
+<div class="flip-old">
 <!-- ── Hero ─────────────────────────────────────────────────────── -->
 <section class="lp-hero app-desk-only">
   <div class="container">
@@ -147,8 +156,11 @@
 
 
 
+</div>
+{{/flip/old}}
 <div class="app-desk-only">{{> "faith-received/_account-options"}}</div>
-
+{{#> flip/old}}
+<div class="flip-old">
 <!-- ── II. Devotional ────────────────────────────────────────────── -->
 <section class="lp-band lp-band--cream app-desk-only">
   <div class="container">
@@ -441,7 +453,8 @@
   </div>
 </section>
 
-
+</div>
+{{/flip/old}}
 {{!-- #support: where every Support the Work link on this page lands,
      and the header's Support button too (faith-support-scroll.js).
      Readers who aren't members see membership first; everyone sees the
@@ -509,6 +522,7 @@
     </p>
   </div>
 </section>
+{{#> flip/new}}{{> "flip/tfr-browse/home-close"}}{{/flip/new}}
 </main>
 
 
