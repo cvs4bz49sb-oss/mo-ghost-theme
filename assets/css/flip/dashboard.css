@@ -1,0 +1,398 @@
+/* The member dashboard, 2027 design (custom-dashboard.hbs, partials/flip/dashboard-new.hbs).
+   Port of the approved mockup, MOCA website/previews/mo-pages-2026-12/dashboard/ (Ian, Dec 4).
+   Every rule sits under html.flip-2027 (STAFF-SWITCH.md rule 2) and every class carries the
+   fd- prefix, because the mockup's bare names (.btn, .hd, .lk, .pl, .in) already exist in
+   screen.css. The masthead takes the member's church-year colors from body.lc-<season>
+   (--lc-bg, --lc-dot), the same palette liturgical-calendar.js sets for the live header. */
+
+html.flip-2027 .fd { --ink: #2D2927; --page: #F6F3F2; --work: #FBFAF7; --tan: #F1E0C9; --paper: #EFE6D4; --terra: #EE7D51; --deep: #C1593C; --acc: #A8492E; --muted: #6B6660; --rule: #D9C6A7; --rule2: #E6DCCB;
+  --fell: "IM Fell Great Primer", Georgia, serif; --ss: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  --g: clamp(16px, 4vw, 58px); --max: 1440px; --mh-bg: var(--lc-bg, #2D2927); --mh-dot: var(--lc-dot, #EE7D51);
+  /* app-push.hbs and app-push-ask.hbs read these (css/app-dashboard.css). */
+  --ad-ink: #2d2927; --ad-muted: #6b6660; --ad-hair: #d9c6a7; --ad-deep: #c1593c; --ad-accent: #ee7d51;
+  display: block; background: var(--work); color: var(--ink); font: 400 17px/1.6 var(--ss); -webkit-font-smoothing: antialiased; overflow-x: hidden }
+html.flip-2027 .fd *, html.flip-2027 .fd *::before, html.flip-2027 .fd *::after { box-sizing: border-box }
+html.flip-2027 .fd :where(em, i, cite, blockquote, q) { font-style: normal }
+html.flip-2027 .fd a { color: inherit }
+html.flip-2027 .fd img { display: block; max-width: 100%; height: auto }
+html.flip-2027 .fd :where(button, input, select, textarea) { font: inherit; color: inherit; letter-spacing: normal; text-transform: none }
+html.flip-2027 .fd :where(h1, h2, h3, h4, p, ul, ol, dl, dd, blockquote, figure, fieldset) { margin: 0 }
+html.flip-2027 .fd :where(h1, h2, h3, h4) { color: inherit; letter-spacing: normal; text-transform: none }
+html.flip-2027 .fd :where(ul, ol) { padding: 0; list-style: none }
+html.flip-2027 .fd :where(li) { margin: 0 }
+html.flip-2027 .fd :focus-visible { outline: 2px solid var(--terra); outline-offset: 3px }
+html.flip-2027 .fd [hidden] { display: none !important }
+html.flip-2027 .fd .fd-vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+html.flip-2027 .fd .fd-wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--g) }
+
+/* states: [data-s] shows an element only in the states it names */
+html.flip-2027 .fd[data-state="annual"] [data-s]:not([data-s~="annual"]),
+html.flip-2027 .fd[data-state="monthly"] [data-s]:not([data-s~="monthly"]),
+html.flip-2027 .fd[data-state="lifetime"] [data-s]:not([data-s~="lifetime"]),
+html.flip-2027 .fd[data-state="free"] [data-s]:not([data-s~="free"]),
+html.flip-2027 .fd[data-state="lapsed"] [data-s]:not([data-s~="lapsed"]),
+html.flip-2027 .fd[data-state="gift"] [data-s]:not([data-s~="gift"]),
+html.flip-2027 .fd[data-state="institution"] [data-s]:not([data-s~="institution"]),
+html.flip-2027 .fd[data-state="comped"] [data-s]:not([data-s~="comped"]) { display: none !important }
+html.flip-2027 .fd[data-state="lapsed"] .fd-ro-x { visibility: hidden }
+
+/* buttons: the site's outline button with the terracotta sweep, and the one solid */
+html.flip-2027 .fd .fd-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 11px 20px; border: 1px solid var(--ink); border-radius: 3px; font: 600 15px/1.2 var(--ss); text-decoration: none; white-space: nowrap; cursor: pointer; color: var(--ink); background: linear-gradient(var(--deep), var(--deep)) 0 0/0 100% no-repeat; transition: background-size .28s cubic-bezier(.4, 0, .2, 1), color .2s, border-color .2s }
+html.flip-2027 .fd .fd-btn:hover, html.flip-2027 .fd .fd-btn:focus-visible { background-size: 100% 100%; color: #fff; border-color: var(--deep) }
+html.flip-2027 .fd .fd-btn-solid { background: var(--deep); border-color: var(--deep); color: #fff }
+html.flip-2027 .fd .fd-btn-solid:hover { background: #a64a31; border-color: #a64a31 }
+html.flip-2027 .fd .fd-btn:disabled { opacity: .6; cursor: default }
+html.flip-2027 .fd .fd-lk { font-weight: 600; text-decoration: underline; text-decoration-color: var(--terra); text-decoration-thickness: 2px; text-underline-offset: 5px }
+html.flip-2027 .fd .fd-ar { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+
+/* masthead: flat ink, recolored by the member's church-year theme */
+html.flip-2027 .fd .fd-hd { background: var(--mh-bg); color: #F3ECE0; border-bottom: 3px solid var(--mh-dot); transition: background-color .4s }
+html.flip-2027 .fd .fd-hd .fd-wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: center; padding-top: clamp(36px, 4.6vw, 64px); padding-bottom: clamp(36px, 4.6vw, 60px) }
+html.flip-2027 .fd .fd-hd-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; font-size: 15px; color: rgba(243, 236, 224, .78) }
+html.flip-2027 .fd .fd-hd-week { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer; color: #F3ECE0; font-weight: 600; text-decoration: underline; text-decoration-color: var(--mh-dot); text-decoration-thickness: 2px; text-underline-offset: 5px }
+html.flip-2027 .fd .fd-hd-week svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .2s }
+html.flip-2027 .fd .fd-hd-week[aria-expanded="true"] svg { transform: rotate(180deg) }
+html.flip-2027 .fd .fd-hd h1 { margin-top: 14px; font: 400 clamp(40px, 4.4vw, 62px)/1.04 var(--fell); letter-spacing: -.01em; color: #F3ECE0 }
+html.flip-2027 .fd .fd-hd-collect { margin-top: 18px; max-width: 60ch; padding-left: 18px; border-left: 2px solid var(--mh-dot) }
+html.flip-2027 .fd .fd-hd-collect p { font-size: 16.5px; line-height: 1.65; color: #F3ECE0 }
+html.flip-2027 .fd .fd-hd-collect .fd-src { margin-top: 8px; font-size: 13.5px; color: rgba(243, 236, 224, .7) }
+html.flip-2027 .fd .fd-td { border-top: 1px solid rgba(243, 236, 224, .22) }
+html.flip-2027 .fd .fd-td a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 13px 0; border-bottom: 1px solid rgba(243, 236, 224, .22); text-decoration: none; color: #F3ECE0 }
+html.flip-2027 .fd .fd-td .fd-k { font-size: 14px; color: rgba(243, 236, 224, .72) }
+html.flip-2027 .fd .fd-td .fd-t { grid-column: 1; font-weight: 600; font-size: 19px; line-height: 1.3 }
+html.flip-2027 .fd .fd-td .fd-ar { grid-row: 1 / span 2; grid-column: 2; width: 18px; height: 18px; color: var(--mh-dot) }
+html.flip-2027 .fd .fd-td a:hover .fd-t { text-decoration: underline; text-decoration-color: var(--mh-dot); text-underline-offset: 5px }
+@media (max-width: 900px) { html.flip-2027 .fd .fd-hd .fd-wrap { grid-template-columns: minmax(0, 1fr); gap: 28px } }
+
+/* Your membership: the last band on the page */
+html.flip-2027 .fd .fd-ms { background: var(--page); border-top: 1px solid var(--rule); padding: clamp(48px, 5.4vw, 80px) 0 }
+html.flip-2027 .fd .fd-ms[aria-busy="true"] .fd-lg { visibility: hidden }
+html.flip-2027 .fd .fd-ms .fd-wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 5vw, 80px); align-items: start }
+html.flip-2027 .fd .fd-ms h2 { font: 400 clamp(32px, 3vw, 42px)/1.05 var(--fell) }
+html.flip-2027 .fd .fd-ms-d { margin-top: 10px; font-size: 15.5px; color: var(--muted); max-width: 32ch }
+html.flip-2027 .fd .fd-lg { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(24px, 4vw, 56px); border-top: 3px solid var(--ink); padding-top: 18px }
+html.flip-2027 .fd .fd-lg-h { font: 600 24px/1.2 var(--ss) }
+html.flip-2027 .fd .fd-lg-sub { margin-top: 4px; font-size: 15.5px; color: var(--muted) }
+html.flip-2027 .fd .fd-lg-rows { border-top: 1px solid var(--rule) }
+html.flip-2027 .fd .fd-lg-rows > div { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 16px }
+html.flip-2027 .fd .fd-lg-rows dt { color: var(--muted) }
+html.flip-2027 .fd .fd-lg-note { margin-top: 14px; font-size: 15.5px }
+html.flip-2027 .fd .fd-lg-act { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px }
+html.flip-2027 .fd .fd-lg-link { font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--terra); text-decoration-thickness: 2px; text-underline-offset: 5px }
+@media (max-width: 1000px) { html.flip-2027 .fd .fd-ms .fd-wrap, html.flip-2027 .fd .fd-lg { grid-template-columns: minmax(0, 1fr) } }
+
+/* notices (the migration and student banners are dashboard.js's hooks) */
+html.flip-2027 .fd .fd-nt { padding: 16px 18px; border: 1px solid var(--rule); border-left: 3px solid var(--deep); background: #fff; border-radius: 3px }
+html.flip-2027 .fd .fd-nt p { font-size: 16px }
+html.flip-2027 .fd .fd-nt .fd-btn { margin-top: 12px }
+
+/* body grid */
+html.flip-2027 .fd .fd-bd { padding-top: clamp(40px, 5vw, 72px); padding-bottom: clamp(56px, 6vw, 96px) }
+html.flip-2027 .fd .fd-bd > .fd-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(40px, 5vw, 80px); align-items: start }
+@media (max-width: 1100px) { html.flip-2027 .fd .fd-bd > .fd-wrap { grid-template-columns: minmax(0, 1fr) } }
+html.flip-2027 .fd .fd-mn { display: flex; flex-direction: column; gap: clamp(48px, 5.4vw, 80px); min-width: 0 }
+html.flip-2027 .fd .fd-mn > .fd-nt { margin-bottom: calc(-1 * clamp(16px, 2.4vw, 40px)) }
+html.flip-2027 .fd .fd-sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 3px solid var(--ink) }
+html.flip-2027 .fd .fd-sec-h h2 { font: 400 clamp(32px, 3vw, 42px)/1.05 var(--fell) }
+html.flip-2027 .fd .fd-aside { font-size: 15px; color: var(--muted) }
+html.flip-2027 .fd .fd-all { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; font-size: 15.5px; text-decoration: none }
+html.flip-2027 .fd .fd-all > span { text-decoration: underline; text-decoration-color: var(--terra); text-decoration-thickness: 2px; text-underline-offset: 5px }
+html.flip-2027 .fd .fd-empty { padding: 18px 0; border-bottom: 1px solid var(--rule2); font-size: 16px; color: var(--muted) }
+html.flip-2027 .fd .fd-err { margin-top: 8px; font-size: 14.5px; font-weight: 600; color: var(--acc) }
+html.flip-2027 .fd .fd-err:empty { display: none }
+
+/* the organization's shelf */
+html.flip-2027 .fd .fd-og { background: var(--tan); border-bottom: 1px solid var(--rule); padding: clamp(40px, 5vw, 72px) 0 clamp(36px, 4.4vw, 64px) }
+html.flip-2027 .fd .fd-og-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-bottom: 14px; border-bottom: 3px solid var(--ink) }
+html.flip-2027 .fd .fd-og-head h2 { font: 400 clamp(36px, 3.8vw, 54px)/1.02 var(--fell) }
+html.flip-2027 .fd .fd-og-sub { font-size: 16px; color: #4f4843 }
+html.flip-2027 .fd .fd-og-sub b { color: var(--acc); font-weight: 600 }
+html.flip-2027 .fd .fd-og-i { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); padding: 28px 0; border-bottom: 1px solid rgba(45, 41, 39, .18); align-items: start }
+html.flip-2027 .fd .fd-og-pl { display: block }
+html.flip-2027 .fd .fd-og-pl img { width: 100%; height: auto }
+html.flip-2027 .fd .fd-og-m { font-size: 14.5px; color: #5c544e }
+html.flip-2027 .fd .fd-og-new { display: inline-block; margin-right: 8px; font-weight: 600; color: var(--acc) }
+html.flip-2027 .fd .fd-og-tx h3 { margin-top: 6px; font: 600 clamp(21px, 1.8vw, 25px)/1.25 var(--ss) }
+html.flip-2027 .fd .fd-og-tx h3 a { text-decoration: none }
+html.flip-2027 .fd .fd-og-tx h3 a:hover { color: var(--deep) }
+html.flip-2027 .fd .fd-og-by { margin-top: 4px; font-size: 15.5px; color: #5c544e }
+html.flip-2027 .fd .fd-og-note { margin-top: 14px; padding: 2px 0 2px 16px; border-left: 2px solid var(--deep); max-width: 62ch }
+html.flip-2027 .fd .fd-og-note p { font-size: 17px; line-height: 1.55 }
+html.flip-2027 .fd .fd-og-note footer { margin-top: 6px; font-size: 14px; color: #5c544e }
+html.flip-2027 .fd .fd-og-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 18px }
+html.flip-2027 .fd .fd-og-act .fd-bm { margin-top: 0; height: 44px; padding: 0 14px; font-size: 15px; border-color: var(--ink) }
+html.flip-2027 .fd .fd-og-all { margin-top: 22px }
+@media (max-width: 760px) { html.flip-2027 .fd .fd-og-i { grid-template-columns: minmax(0, 1fr); gap: 16px } html.flip-2027 .fd .fd-og-pl { max-width: 420px } }
+
+/* New on Mere Orthodoxy. .dash-new-item and .dash-new-item-title are the
+   hooks dashboard-whats-new.js reads; their screen.css rail styles are reset. */
+html.flip-2027 .fd .fd-nw-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; margin-top: 20px }
+html.flip-2027 .fd .fd-nw { position: static; display: flex; flex-direction: column; flex: initial; min-width: 0; filter: none; opacity: 1; transition: none; scroll-snap-align: none }
+html.flip-2027 .fd .fd-nw-a { display: flex; flex-direction: column; text-decoration: none }
+html.flip-2027 .fd .fd-nw-pl { display: block; aspect-ratio: 1; overflow: hidden; border: 1px solid var(--rule2); background: var(--paper) }
+html.flip-2027 .fd .fd-nw-pl img { width: 100%; height: 100%; object-fit: cover }
+html.flip-2027 .fd .fd-nw-pl--empty { display: flex; align-items: center; justify-content: center; font: 400 34px/1 var(--fell); color: var(--deep) }
+html.flip-2027 .fd .fd-nw-tx { display: flex; flex-direction: column; gap: 3px; margin: 10px 0 12px }
+html.flip-2027 .fd .fd-nw-k { font-size: 13.5px; color: var(--acc); font-weight: 600 }
+html.flip-2027 .fd .fd-nw-t { margin: 0; font: 600 16.5px/1.3 var(--ss); color: var(--ink); transition: none }
+html.flip-2027 .fd .fd-nw-a:hover .fd-nw-t { color: var(--deep) }
+html.flip-2027 .fd .fd-nw-m { font-size: 14px; color: var(--muted) }
+html.flip-2027 .fd .fd-nw-m:empty { display: none }
+html.flip-2027 .fd .fd-bm { position: static; align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; gap: 6px; width: auto; height: 34px; padding: 0 9px; border: 1px solid rgba(45, 41, 39, .25); border-radius: 3px; background: transparent; color: var(--ink); cursor: pointer; font: 600 13px/1 var(--ss) }
+html.flip-2027 .fd .fd-bm:hover { border-color: var(--ink) }
+/* The mockup draws Save and remove smaller than a finger; the hit area is 44px. */
+html.flip-2027 .fd :is(.fd-bm, .fd-ro-x) { position: relative }
+html.flip-2027 .fd :is(.fd-bm, .fd-ro-x)::after { content: ""; position: absolute; inset: -5px }
+html.flip-2027 .fd .fd-bm-i { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round }
+html.flip-2027 .fd .fd-bm[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink) }
+html.flip-2027 .fd .fd-bm[aria-pressed="true"] .fd-bm-i { fill: currentColor }
+html.flip-2027 .fd .fd-bm .fd-bm-on, html.flip-2027 .fd .fd-bm[aria-pressed="true"] .fd-bm-off { display: none }
+html.flip-2027 .fd .fd-bm[aria-pressed="true"] .fd-bm-on { display: inline }
+@media (max-width: 900px) {
+  html.flip-2027 .fd .fd-nw-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px }
+  html.flip-2027 .fd .fd-nw { flex-direction: row; align-items: flex-start; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--rule2) }
+  html.flip-2027 .fd .fd-nw-a { flex-direction: row; gap: 14px; flex: 1; min-width: 0 }
+  html.flip-2027 .fd .fd-nw-pl { width: 84px; flex: none }
+  html.flip-2027 .fd .fd-nw-tx { margin: 0 }
+  html.flip-2027 .fd .fd-bm { flex: none; margin-top: 0; width: 34px; padding: 0; justify-content: center }
+  html.flip-2027 .fd .fd-og-act .fd-bm { width: auto; padding: 0 14px }
+  html.flip-2027 .fd .fd-nw .fd-bm .fd-bm-l { display: none }
+}
+@media (max-width: 640px) { html.flip-2027 .fd .fd-nw-list { grid-template-columns: minmax(0, 1fr) } }
+
+/* the editors' question (dashboard.js renders the poll, the open response or the link) */
+html.flip-2027 .fd .fd-qs { margin-top: 28px; padding: 20px 22px; background: var(--tan); border-radius: 3px }
+html.flip-2027 .fd .fd-qs h3 { font: 600 19px/1.3 var(--ss) }
+html.flip-2027 .fd .fd-qs > p { margin-top: 4px; font-size: 15.5px; color: #4f4843 }
+html.flip-2027 .fd .fd-qs p:empty { display: none }
+html.flip-2027 .fd .fd-qs textarea { display: block; width: 100%; margin-top: 12px; min-height: 84px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; font-size: 16px; resize: vertical }
+html.flip-2027 .fd .fd-qs .engagement-respond { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 12px }
+html.flip-2027 .fd .fd-qs .engagement-respond textarea { flex: 1 1 100%; margin-top: 0; font-family: var(--ss); line-height: 1.5 }
+html.flip-2027 .fd .fd-qs .engagement-respond-anon { order: 2; flex: 0 1 auto; display: inline-flex; gap: 8px; align-items: center; min-height: 44px; margin: 0; font: 400 15px/1.4 var(--ss); color: var(--ink); text-align: left }
+html.flip-2027 .fd .fd-qs .engagement-respond-status { flex: 1 1 100%; order: 3; margin-top: 0; font: 600 16px/1.4 var(--ss); color: var(--ink) }
+html.flip-2027 .fd .fd-qs :is(.engagement-respond-btn, .engagement-link-btn) { order: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin: 0; padding: 11px 20px; border: 1px solid var(--ink); border-radius: 3px; background: transparent; box-shadow: none; color: var(--ink); font: 600 15px/1.2 var(--ss); letter-spacing: normal; text-transform: none; text-decoration: none; cursor: pointer }
+html.flip-2027 .fd .fd-qs :is(.engagement-respond-btn, .engagement-link-btn):hover { background: var(--deep); border-color: var(--deep); color: #fff }
+html.flip-2027 .fd .fd-qs .engagement-link-btn { margin-top: 12px }
+html.flip-2027 .fd .fd-qs .engagement-poll { display: grid; gap: 8px; margin-top: 12px }
+html.flip-2027 .fd .fd-qs .engagement-poll-option { position: relative; display: flex; justify-content: space-between; gap: 12px; min-height: 44px; padding: 10px 14px; overflow: hidden; border: 1px solid var(--rule); border-radius: 3px; background: #fff; color: var(--ink); font: 400 16px/1.4 var(--ss); text-align: left; cursor: pointer }
+html.flip-2027 .fd .fd-qs .engagement-poll-option:hover { border-color: var(--ink) }
+html.flip-2027 .fd .fd-qs .engagement-poll-option:disabled { cursor: default }
+html.flip-2027 .fd .fd-qs .engagement-poll-option-bar { position: absolute; inset: 0 auto 0 0; background: rgba(193, 89, 60, .14); pointer-events: none }
+html.flip-2027 .fd .fd-qs :is(.engagement-poll-option-label, .engagement-poll-option-pct) { position: relative }
+html.flip-2027 .fd .fd-qs .engagement-poll-option-pct { font-weight: 600 }
+
+/* Your library: tabs on a quiet tool bar */
+html.flip-2027 .fd .fd-tabs { display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 2.4vw, 32px); border-bottom: 1px solid var(--rule) }
+html.flip-2027 .fd .fd-tabs button { min-height: 44px; border: 0; background: none; padding: 14px 0 11px; margin-bottom: -1px; border-bottom: 3px solid transparent; font: 600 16px/1.2 var(--ss); color: var(--muted); cursor: pointer; white-space: nowrap }
+html.flip-2027 .fd .fd-tabs .fd-ct { font-weight: 400; color: var(--muted) }
+html.flip-2027 .fd .fd-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--deep) }
+html.flip-2027 .fd .fd-tabs button:hover { color: var(--ink) }
+html.flip-2027 .fd .fd-pn { padding-top: 6px }
+html.flip-2027 .fd .fd-pn:focus-visible { outline-offset: 6px }
+html.flip-2027 .fd .fd-ro-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto 36px; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--rule2) }
+html.flip-2027 .fd .fd-ro-a { display: flex; align-items: center; gap: 16px; text-decoration: none; min-width: 0 }
+html.flip-2027 .fd .fd-ro-pl { width: 96px; aspect-ratio: 3 / 2; flex: none; overflow: hidden; border: 1px solid var(--rule2); background: var(--paper) }
+html.flip-2027 .fd .fd-ro-pl img { width: 100%; height: 100%; object-fit: cover }
+html.flip-2027 .fd .fd-ro-pl.fd-sq img { object-fit: contain; background: #2d404f }
+html.flip-2027 .fd .fd-ro-tx { display: flex; flex-direction: column; gap: 2px; min-width: 0 }
+html.flip-2027 .fd .fd-ro-t { font-weight: 600; font-size: 17.5px; line-height: 1.3 }
+html.flip-2027 .fd .fd-ro-a:hover .fd-ro-t { color: var(--deep) }
+html.flip-2027 .fd .fd-ro-m { font-size: 14.5px; color: var(--muted) }
+html.flip-2027 .fd .fd-ro-m:empty { display: none }
+html.flip-2027 .fd .fd-ro-side { font-size: 14px; color: var(--muted); white-space: nowrap }
+html.flip-2027 .fd .fd-ro-x { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 1px solid transparent; border-radius: 3px; background: none; cursor: pointer; color: var(--muted) }
+html.flip-2027 .fd .fd-ro-x:hover { border-color: var(--rule); color: var(--ink) }
+html.flip-2027 .fd .fd-ro-x svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round }
+html.flip-2027 .fd .fd-ro-x.is-confirming { width: auto; padding: 0 10px; border-color: var(--deep); color: var(--acc); font-size: 14px; font-weight: 600; white-space: nowrap }
+html.flip-2027 .fd .fd-ro-list--tight .fd-ro-pl { width: 72px }
+html.flip-2027 .fd .fd-cp { position: relative; padding: 20px 0 16px 40px; border-bottom: 1px solid var(--rule2) }
+html.flip-2027 .fd .fd-cp::before { content: "\201C"; position: absolute; left: 0; top: 8px; font: 400 44px/1 var(--fell); color: var(--terra) }
+html.flip-2027 .fd .fd-cp blockquote { margin: 0; padding: 0; border: 0 }
+html.flip-2027 .fd .fd-cp blockquote p { font-size: 19px; line-height: 1.55 }
+html.flip-2027 .fd .fd-cp-src { margin-top: 8px; font-size: 14.5px; color: var(--muted) }
+html.flip-2027 .fd .fd-cp-src a { color: var(--ink); font-weight: 600; text-decoration: none }
+html.flip-2027 .fd .fd-cp-src a:hover { color: var(--deep) }
+html.flip-2027 .fd .fd-cp-side { display: flex; align-items: center; gap: 16px; margin-top: 6px; font-size: 14px; color: var(--muted) }
+html.flip-2027 .fd .fd-cp-act { min-height: 44px; border: 0; background: none; padding: 0; font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--terra); text-underline-offset: 4px; cursor: pointer }
+html.flip-2027 .fd .fd-cp-side .fd-ro-x { margin-left: auto }
+html.flip-2027 .fd .fd-tf-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto 36px; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--rule2) }
+html.flip-2027 .fd .fd-tf-list a { display: flex; flex-direction: column; text-decoration: none; min-width: 0 }
+html.flip-2027 .fd .fd-tf-t { font-weight: 600; font-size: 17.5px }
+html.flip-2027 .fd .fd-tf-list a:hover .fd-tf-t { color: var(--deep) }
+html.flip-2027 .fd .fd-tf-a { font-size: 14.5px; color: var(--muted) }
+html.flip-2027 .fd .fd-tf-a:empty { display: none }
+html.flip-2027 .fd .fd-tf-note { margin-top: 14px; font-size: 15px; color: var(--muted) }
+html.flip-2027 .fd .fd-lock { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 28px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--rule2) }
+html.flip-2027 .fd .fd-lock p { font-size: 17px }
+html.flip-2027 .fd .fd-lock .fd-ct-line { margin-top: 4px; font-size: 15px; color: var(--muted) }
+@media (max-width: 640px) {
+  html.flip-2027 .fd .fd-ro-list li, html.flip-2027 .fd .fd-tf-list li { grid-template-columns: minmax(0, 1fr) 36px; gap: 4px 10px }
+  html.flip-2027 .fd .fd-ro-side { grid-column: 1; grid-row: 2; padding-left: 96px; font-size: 13.5px }
+  html.flip-2027 .fd .fd-ro-list--tight .fd-ro-side { padding-left: 84px }
+  html.flip-2027 .fd .fd-tf-list .fd-ro-side { padding-left: 0 }
+  html.flip-2027 .fd .fd-ro-x { grid-column: 2; grid-row: 1 }
+  html.flip-2027 .fd .fd-ro-pl { width: 80px } html.flip-2027 .fd .fd-ro-list--tight .fd-ro-pl { width: 68px }
+  html.flip-2027 .fd .fd-ro-a { gap: 14px }
+  html.flip-2027 .fd .fd-ro-t, html.flip-2027 .fd .fd-tf-t { font-size: 16.5px }
+  html.flip-2027 .fd .fd-cp { padding-left: 30px } html.flip-2027 .fd .fd-cp::before { font-size: 36px } html.flip-2027 .fd .fd-cp blockquote p { font-size: 17.5px }
+  html.flip-2027 .fd .fd-lock { grid-template-columns: minmax(0, 1fr) }
+}
+
+/* The Journal */
+html.flip-2027 .fd .fd-jn { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: clamp(24px, 3.4vw, 44px); margin-top: 24px; align-items: start }
+html.flip-2027 .fd .fd-jn-cv { box-shadow: 0 1px 2px rgba(45, 41, 39, .06), 0 10px 26px rgba(45, 41, 39, .14) }
+html.flip-2027 .fd .fd-jn h3 { font: 400 clamp(32px, 2.8vw, 40px)/1.05 var(--fell) }
+html.flip-2027 .fd .fd-jn-s { margin-top: 4px; font-size: 16px; color: var(--muted) }
+html.flip-2027 .fd .fd-jn-d { margin-top: 12px; font-size: 17px }
+html.flip-2027 .fd .fd-jn-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px }
+html.flip-2027 .fd .fd-st { display: flex; flex-wrap: wrap; gap: 4px 0; margin-top: 22px; font-size: 14.5px; color: var(--muted) }
+html.flip-2027 .fd .fd-st li { display: flex; align-items: center }
+html.flip-2027 .fd .fd-st li + li::before { content: ""; width: 28px; height: 1px; background: var(--rule); margin: 0 10px }
+html.flip-2027 .fd .fd-st li[aria-current] { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--deep); text-decoration-thickness: 2px; text-underline-offset: 5px }
+html.flip-2027 .fd .fd-st .fd-st-l { width: 100%; margin-bottom: 4px; color: var(--ink) }
+html.flip-2027 .fd .fd-st li.fd-st-l + li::before { display: none }
+html.flip-2027 .fd .fd-ad { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule) }
+html.flip-2027 .fd .fd-ad-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px }
+html.flip-2027 .fd .fd-ad-h h4 { font: 600 16px/1.3 var(--ss) }
+html.flip-2027 .fd .fd-ad-v { margin-top: 6px; font-size: 16.5px; line-height: 1.55; white-space: pre-line }
+html.flip-2027 .fd [data-address-empty] { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 16px }
+/* The heading's Edit shows only beside an address on file, as in the mockup. */
+html.flip-2027 .fd .dashboard-address:has([data-address-view][hidden]) .fd-ad-h .fd-ad-edit { display: none }
+html.flip-2027 .fd .fd-ad-edit { min-height: 32px; border: 0; background: none; padding: 0; cursor: pointer; font-weight: 600; font-size: 15px; text-decoration: underline; text-decoration-color: var(--terra); text-decoration-thickness: 2px; text-underline-offset: 5px }
+html.flip-2027 .fd .fd-ad-f { margin-top: 14px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px }
+html.flip-2027 .fd .fd-ad-f label { display: flex; flex-direction: column; gap: 5px; grid-column: span 6; font-size: 14px; font-weight: 600 }
+html.flip-2027 .fd .fd-ad-f label.fd-h2 { grid-column: span 2 }
+html.flip-2027 .fd .fd-opt { font-weight: 400; color: var(--muted) }
+html.flip-2027 .fd :is(.fd-ad-f input:not([type="radio"], [type="checkbox"]), .fd-ad-f select, .fd-gf input, .fd-rf input, .fd-ts select) { width: 100%; min-width: 0; min-height: 44px; padding: 11px 13px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; font-weight: 400; font-size: 16px; box-shadow: none }
+html.flip-2027 .fd .fd-ad-f details { grid-column: span 6; font-size: 15px }
+html.flip-2027 .fd .fd-ad-f summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600 }
+html.flip-2027 .fd .fd-ab { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 16px; margin-top: 10px }
+html.flip-2027 .fd .fd-ab label { grid-column: auto }
+html.flip-2027 .fd .fd-ab fieldset { min-width: 0; padding: 0; border: 0 }
+html.flip-2027 .fd .fd-ab .fd-wide { grid-column: 1 / -1 }
+html.flip-2027 .fd .fd-ab legend { padding: 0; margin-bottom: 5px; font-size: 14px; font-weight: 600 }
+html.flip-2027 .fd .fd-opts { display: flex; flex-wrap: wrap; gap: 0 16px }
+html.flip-2027 .fd .fd-ab .fd-opts label { flex-direction: row; align-items: center; gap: 8px; min-height: 40px; font-size: 15px; font-weight: 400 }
+html.flip-2027 .fd .fd-ab .fd-opts input { width: 18px; height: 18px; margin: 0; accent-color: var(--deep) }
+html.flip-2027 .fd .fd-fa { grid-column: span 6; display: flex; gap: 12px; align-items: center }
+html.flip-2027 .fd .fd-fa button[type="button"] { min-height: 44px; border: 0; background: none; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 4px }
+html.flip-2027 .fd .fd-ad-f .fd-err { grid-column: span 6; margin: 0 }
+html.flip-2027 .fd .fd-ad-saved { margin-top: 8px; font-size: 14.5px; color: #2f6b3a; font-weight: 600 }
+html.flip-2027 .fd p.fd-ad { font-size: 16px }
+html.flip-2027 .fd .fd-pi-h { margin-top: 36px; font: 600 16px/1.3 var(--ss) }
+html.flip-2027 .fd .fd-pi { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 14px; margin-top: 12px }
+html.flip-2027 .fd .fd-pi a { display: flex; flex-direction: column; text-decoration: none }
+html.flip-2027 .fd .fd-pi img { border: 1px solid var(--rule2) }
+html.flip-2027 .fd .fd-pi a:hover img { border-color: var(--deep) }
+html.flip-2027 .fd .fd-pi-n { margin-top: 7px; font-weight: 600; font-size: 13.5px; line-height: 1.25 }
+html.flip-2027 .fd .fd-pi-s { font-size: 12.5px; color: var(--muted); line-height: 1.3 }
+@media (max-width: 1240px) and (min-width: 1101px) { html.flip-2027 .fd .fd-pi { grid-template-columns: repeat(5, minmax(0, 1fr)) } }
+@media (max-width: 760px) { html.flip-2027 .fd .fd-pi { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 10px } }
+@media (max-width: 640px) {
+  html.flip-2027 .fd .fd-jn { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 .fd .fd-jn-cv { width: min(62%, 240px) }
+  html.flip-2027 .fd .fd-ad-f label.fd-h2 { grid-column: span 6 }
+  html.flip-2027 .fd .fd-ab { grid-template-columns: minmax(0, 1fr) }
+}
+
+/* More for members */
+html.flip-2027 .fd .fd-mm .fd-mr { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 10px 32px; padding: 22px 0; border-bottom: 1px solid var(--rule2) }
+html.flip-2027 .fd .fd-mm h3 { font: 600 20px/1.3 var(--ss) }
+html.flip-2027 .fd .fd-mr-d { margin-top: 4px; font-size: 15px; color: var(--muted) }
+html.flip-2027 .fd .fd-eb li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--rule2); font-size: 16px }
+html.flip-2027 .fd .fd-eb li:last-child { border-bottom: 0 }
+html.flip-2027 .fd .fd-eb b { font-weight: 600 }
+html.flip-2027 .fd .fd-eb b span { display: block; color: var(--muted); font-size: 14.5px; font-weight: 400 }
+html.flip-2027 .fd .fd-ln { font-size: 14.5px; white-space: nowrap; color: var(--muted) }
+html.flip-2027 .fd .fd-ln a { display: inline-block; padding: 10px 0; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--terra); text-decoration-thickness: 2px; text-underline-offset: 4px }
+html.flip-2027 .fd .fd-rp { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px }
+html.flip-2027 .fd .fd-rp p { flex: 1 1 100%; font-size: 17px; font-weight: 600 }
+html.flip-2027 .fd .fd-rp small { display: block; font-weight: 400; font-size: 14.5px; color: var(--muted) }
+@media (max-width: 640px) { html.flip-2027 .fd .fd-mm .fd-mr { grid-template-columns: minmax(0, 1fr) } html.flip-2027 .fd .fd-eb li { grid-template-columns: minmax(0, 1fr); gap: 0 } }
+
+/* rail */
+html.flip-2027 .fd .fd-rl > section { padding: 22px 0 24px; border-top: 3px solid var(--ink) }
+html.flip-2027 .fd .fd-rl > section + section { margin-top: 12px }
+html.flip-2027 .fd .fd-rl h2 { font: 600 19px/1.3 var(--ss) }
+html.flip-2027 .fd .fd-rl p { font-size: 15.5px }
+html.flip-2027 .fd .fd-d { margin-top: 6px; color: #4f4843 }
+html.flip-2027 .fd .fd-d b { font-weight: 600 }
+html.flip-2027 .fd .fd-rl > section > .fd-btn { margin-top: 14px }
+html.flip-2027 .fd .fd-rf { display: flex; margin-top: 14px }
+html.flip-2027 .fd .fd-rf input { border-radius: 3px 0 0 3px; font-size: 14.5px; color: var(--muted) }
+html.flip-2027 .fd .fd-rf button { flex: none; min-height: 44px; border: 1px solid var(--ink); border-radius: 0 3px 3px 0; background: var(--ink); color: #fff; font-weight: 600; font-size: 14.5px; padding: 0 16px; cursor: pointer }
+html.flip-2027 .fd .fd-rs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px }
+html.flip-2027 .fd .fd-rs b { display: block; font: 600 24px/1.1 var(--ss) }
+html.flip-2027 .fd .fd-rs span { font-size: 13.5px; color: var(--muted); line-height: 1.3; display: block; margin-top: 2px }
+html.flip-2027 .fd .fd-gl { margin-top: 14px; border-top: 1px solid var(--rule2) }
+html.flip-2027 .fd .fd-gl:empty { display: none }
+html.flip-2027 .fd .fd-gl li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--rule2); font-size: 15px }
+html.flip-2027 .fd .fd-gl b { font-weight: 600; overflow-wrap: anywhere }
+html.flip-2027 .fd .fd-gl li span { color: var(--muted); font-size: 14px }
+html.flip-2027 .fd .fd-gl .fd-ok { color: #2f6b3a; font-weight: 600 }
+html.flip-2027 .fd .fd-gf { display: grid; gap: 10px; margin-top: 14px }
+html.flip-2027 .fd .fd-gf .fd-btn { margin-top: 2px; justify-self: start }
+html.flip-2027 .fd .fd-gf-done { margin-top: 10px; font-weight: 600; font-size: 15px }
+html.flip-2027 .fd .fd-wk { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 14px }
+html.flip-2027 .fd .fd-wk li { display: flex; flex-direction: column; align-items: center; gap: 6px; width: auto; height: auto; margin: 0; border: 0; border-radius: 0; background: none; font-size: 13px; color: var(--muted) }
+html.flip-2027 .fd .fd-wk .fd-bar { display: block; width: 100%; height: 8px; border: 1px solid var(--ink); border-radius: 2px }
+html.flip-2027 .fd .fd-wk li.is-filled .fd-bar { background: var(--deep); border-color: var(--deep) }
+html.flip-2027 .fd .fd-wk li[aria-current] { color: var(--ink); font-weight: 600 }
+html.flip-2027 .fd .fd-wk-t { margin-top: 14px; font-size: 15.5px }
+html.flip-2027 .fd .fd-wk-t b { font: 600 24px/1 var(--ss) }
+html.flip-2027 .fd .fd-ts select { margin-top: 12px; height: 44px; padding: 0 10px }
+html.flip-2027 .fd .fd-ts-sw { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 14.5px; color: var(--muted) }
+html.flip-2027 .fd .fd-ts-sw .fd-sw { width: 22px; height: 22px; border-radius: 3px; background: var(--mh-bg); box-shadow: inset 0 -4px 0 var(--mh-dot) }
+@media (max-width: 1100px) and (min-width: 641px) { html.flip-2027 .fd .fd-rl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; align-items: start } html.flip-2027 .fd .fd-rl > section + section { margin-top: 0 } html.flip-2027 .fd .fd-rl > section { margin-bottom: 12px } }
+
+/* Notifications: app-push.hbs (app-push.js), phones and tablets only, as live */
+html.flip-2027 .fd .fd-pu { display: none }
+@media (max-width: 840px) {
+  html.flip-2027 .fd .fd-pu:has(> .app-push:not([hidden])) { display: block; padding: 22px 0 24px; border-top: 3px solid var(--ink); margin-bottom: 12px }
+  html.flip-2027 .fd .fd-pu .app-dash-label { margin: 0; padding: 0; border: 0; font: 600 19px/1.3 var(--ss); letter-spacing: normal; text-transform: none; color: var(--ink) }
+  html.flip-2027 .fd .fd-pu .app-push-tg-t { font: 600 15.5px/1.4 var(--ss) }
+  html.flip-2027 .fd .fd-pu .app-push-tg-d { font-size: 14px }
+  html.flip-2027 .fd .fd-pu .app-push-toggles { border-top-color: var(--rule2) }
+  html.flip-2027 .fd .fd-pu .app-push-tg { border-bottom-color: var(--rule2) }
+  html.flip-2027 .fd .app-push-switch { position: relative; flex: none; width: 46px; height: 26px; padding: 0; border: 1px solid var(--ink); border-radius: 4px; background: #fff }
+  html.flip-2027 .fd .app-push-switch span { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 2px; background: var(--ink); transition: left .18s }
+  html.flip-2027 .fd .app-push-switch[aria-checked="true"] { background: var(--deep); border-color: var(--deep) }
+  html.flip-2027 .fd .app-push-switch[aria-checked="true"] span { left: 23px; background: #fff }
+  /* The ask sheet stands in for the page, as it does on the live dashboard. */
+  html.flip-2027 .fd:has(> .app-push-ask:not([hidden])) > :not(.app-push-ask) { display: none }
+}
+
+/* Join (free and lapsed): the approved homepage Join section, at dashboard scale */
+html.flip-2027 .fd .fd-jo { background: var(--paper); padding: clamp(48px, 6vw, 88px) 0 }
+html.flip-2027 .fd .fd-jo .fd-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: start }
+html.flip-2027 .fd .fd-jo h2 { font: 400 clamp(42px, 4.4vw, 66px)/.98 var(--fell) }
+html.flip-2027 .fd .fd-jo-l > p { margin-top: 18px; font-size: 17.5px; max-width: 44ch }
+html.flip-2027 .fd .fd-jo-ph { margin-top: 28px }
+html.flip-2027 .fd .fd-jo-ph img { width: 100% }
+html.flip-2027 .fd .fd-jo-rq { margin-top: 26px; padding: 18px 0 0; border: 0; border-top: 1px solid rgba(45, 41, 39, .25) }
+html.flip-2027 .fd .fd-jo-rq p { font: 500 20px/1.4 var(--ss) }
+html.flip-2027 .fd .fd-jo-rq footer { margin-top: 8px; font-size: 14px; color: var(--muted) }
+html.flip-2027 .fd .fd-tg { display: inline-grid; grid-template-columns: auto auto; border: 1px solid var(--ink); border-radius: 3px; overflow: hidden }
+html.flip-2027 .fd .fd-tg button { min-height: 44px; border: 0; background: none; padding: 10px 18px; font-weight: 600; font-size: 15px; cursor: pointer }
+html.flip-2027 .fd .fd-tg button small { margin-left: 8px; font-weight: 400; font-size: 13px; color: var(--acc) }
+html.flip-2027 .fd .fd-tg button[aria-pressed="true"] { background: var(--ink); color: var(--paper) }
+html.flip-2027 .fd .fd-tg button[aria-pressed="true"] small { color: #f2b79e }
+html.flip-2027 .fd .fd-pl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 22px; border-top: 3px solid var(--ink) }
+html.flip-2027 .fd .fd-pl > div { padding: 22px 28px 26px 0 }
+html.flip-2027 .fd .fd-pl > div + div { padding: 22px 0 26px 28px; border-left: 1px solid rgba(45, 41, 39, .25) }
+html.flip-2027 .fd .fd-pl h3 { font: 400 32px/1 var(--fell) }
+html.flip-2027 .fd .fd-pr { margin-top: 14px; font: 600 48px/1 var(--ss); letter-spacing: -.02em }
+html.flip-2027 .fd .fd-pr small { font: 400 17px var(--ss); color: var(--muted); margin-left: 4px; letter-spacing: 0 }
+html.flip-2027 .fd .fd-pl .fd-sb { margin-top: 6px; font-size: 14.5px; color: var(--muted) }
+html.flip-2027 .fd .fd-pl .fd-fo { margin-top: 12px; font-size: 15.5px }
+html.flip-2027 .fd .fd-pl .fd-btn { margin-top: 18px }
+html.flip-2027 .fd .fd-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 28px; padding-top: 22px; border-top: 1px solid rgba(45, 41, 39, .25) }
+html.flip-2027 .fd .fd-in h4 { margin-bottom: 8px; font: 600 12px/1.3 var(--ss); letter-spacing: .18em; text-transform: uppercase; color: var(--acc) }
+html.flip-2027 .fd .fd-in li { padding: 5px 0; font-size: 15.5px; border-bottom: 1px solid rgba(45, 41, 39, .12) }
+@media (max-width: 900px) { html.flip-2027 .fd .fd-jo .fd-wrap { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 640px) { html.flip-2027 .fd .fd-pl { grid-template-columns: minmax(0, 1fr) } html.flip-2027 .fd .fd-pl > div { padding-right: 0 } html.flip-2027 .fd .fd-pl > div + div { padding: 22px 0 26px; border-left: 0; border-top: 1px solid rgba(45, 41, 39, .25) } html.flip-2027 .fd .fd-in { grid-template-columns: minmax(0, 1fr) } html.flip-2027 .fd .fd-pr { font-size: 42px } }
+
+/* House photo frame (Ian, Dec 4): a 1px hairline, a 6px open gap, 6px corners. */
+html.flip-2027 .fd .fd-ph { padding: 6px; background: transparent; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 6px }
+html.flip-2027 .fd .fd-ph img { display: block; border-radius: 6px }
+@media (prefers-reduced-motion: reduce) { html.flip-2027 .fd *, html.flip-2027 .fd *::before, html.flip-2027 .fd *::after { transition: none !important } }
