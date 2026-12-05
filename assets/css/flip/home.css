@@ -34,14 +34,16 @@ html.flip-2027 .hy .i-pause { display:none } html.flip-2027 .hy .is-playing .i-p
 
 /* 1. Listen: each show in its own brand */
 html.flip-2027 .hy-listen { background:var(--slate2) }
-html.flip-2027 .hy-shows { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)) }
+html.flip-2027 .hy-shows { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) }
 html.flip-2027 .hy-show { padding-block:clamp(52px, 5.6vw, 84px) }
 html.flip-2027 .hy-mf { background:var(--slate2); color:var(--ivory) }
 html.flip-2027 .hy-crc { background:var(--navy); color:var(--cream) }
 html.flip-2027 .hy-pn { background:var(--ox); color:var(--wax) }
 html.flip-2027 .hy-mf .hy-show-in { padding-left:var(--gx); padding-right:clamp(28px, 3.6vw, 60px) }
-html.flip-2027 .hy-crc .hy-show-in { padding-inline:clamp(28px, 3.6vw, 60px) }
-html.flip-2027 .hy-pn .hy-show-in { padding-left:clamp(28px, 3.6vw, 60px); padding-right:var(--gx) }
+html.flip-2027 .hy-crc .hy-show-in { padding-left:clamp(28px, 3.6vw, 60px); padding-right:var(--gx) }
+/* Passages: a full-width second row under Mere Fidelity and CRC (Ian, Dec 5: "two rows") */
+html.flip-2027 .hy-pn { grid-column:1 / -1 }
+html.flip-2027 .hy-pn .hy-show-in { padding-inline:var(--gx) }
 html.flip-2027 .hy-show-hd { display:grid; grid-template-columns:clamp(124px, 11.4vw, 164px) minmax(0, 1fr); gap:clamp(20px, 2.2vw, 32px); align-items:end }
 html.flip-2027 .hy-cover { display:block; align-self:start }
 html.flip-2027 .hy-mf .hy-cover img { box-shadow:8px 8px 0 var(--olive) }
@@ -219,14 +221,12 @@ html.flip-2027 .hy-np .rate { font-size:13px; font-weight:600; border:1.5px soli
   html.flip-2027 .hy-shelf { grid-template-columns:repeat(4, minmax(0, 110px)) }
   html.flip-2027 .hy-incl { grid-template-columns:1fr 1fr }
 }
-/* Three shows side by side: the cover sits beside the name and tagline, the line runs full width under both. */
+/* Passages row: name and line on the left, the episode on the right */
 @media (min-width: 1024px) {
-  html.flip-2027 .hy-show-hd { grid-template-columns:clamp(92px, 8vw, 120px) minmax(0, 1fr); align-items:start; row-gap:0 }
-  html.flip-2027 .hy-show-hd > div { display:contents }
-  html.flip-2027 .hy-show-hd .hy-cover { grid-row:1 / span 2 }
-  html.flip-2027 .hy-show-hd .hy-lab, html.flip-2027 .hy-show-hd .hy-tagline { grid-column:2 }
-  html.flip-2027 .hy-show .hy-tagline { font-size:clamp(23px, 2vw, 30px) }
-  html.flip-2027 .hy-show-hd .hy-line { grid-column:1 / -1; margin-top:18px !important }
+  html.flip-2027 .hy-pn .hy-show-in { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); column-gap:calc(2 * clamp(28px, 3.6vw, 60px)); align-items:start }
+  html.flip-2027 .hy-pn .hy-show-hd { grid-column:1 }
+  html.flip-2027 .hy-pn .hy-subs { grid-column:1; grid-row:2 }
+  html.flip-2027 .hy-pn .hy-ep { grid-column:2; grid-row:1 / span 2; margin-top:0 }
 }
 @media (max-width: 1023px) {
   html.flip-2027 .hy-shows { grid-template-columns:minmax(0, 1fr) }
