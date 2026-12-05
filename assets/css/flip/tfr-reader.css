@@ -254,6 +254,9 @@ html.flip-2027.g-mobile #app .frm-head .frm-meta a { color: var(--muted); }
 html.flip-2027.g-mobile #app .frm-head .frm-ai { border-radius: 3px; font-family: inherit; text-decoration: underline; text-decoration-color: var(--t-ochre); text-underline-offset: 4px; }
 html.flip-2027.g-mobile .frm-dock { background: var(--bg); border-top: 1px solid var(--border); font-family: var(--t-ss, "Source Serif 4", Georgia, serif); }
 html.flip-2027.g-mobile .frm-dock button { color: var(--muted); border-radius: 3px; font-family: inherit; }
+/* Language hides on an English-only work (app-reader.js); the rest share the row. */
+html.flip-2027.g-mobile .frm-dock { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+html.flip-2027.g-mobile .frm-head .frm-dock button[hidden] { display: none; }
 html.flip-2027.g-mobile .frm-dock button[aria-expanded="true"],
 html.flip-2027.g-mobile .frm-dock button[aria-pressed="true"] { color: var(--fg); box-shadow: inset 0 -2px var(--t-ochre); }
 html.flip-2027.g-mobile .frm-sheet { background: var(--bg); color: var(--fg); border-top: 2px solid var(--fg); border-radius: 0; font-family: var(--t-ss, "Source Serif 4", Georgia, serif); }

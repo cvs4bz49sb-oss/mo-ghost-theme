@@ -246,6 +246,12 @@
     q("[data-frm-next]").disabled = !!n && n === total;
     if (n !== shownPage) { shownPage = n; q("[data-frm-saved]").hidden = true; }
     paintSaved();
+    /* 2027: an English-only work has no other language. The drawer hides
+       its own Language tool then, as the desktop bar hides its button. */
+    if (flip) {
+      var lx = tool("x-lang");
+      q('[data-frm-open="lang"]').hidden = !lx || lx.hidden;
+    }
   }
 
   /* THE PAGE IN VIEW. The engine's own count looks at a line measured from
@@ -635,6 +641,7 @@
     if (el) new MutationObserver(refresh).observe(el, { childList: true, characterData: true, subtree: true, attributes: true });
   });
   document.addEventListener("click", function () { setTimeout(refresh, 120); }, true);
+  if (flip && tool("x-lang")) new MutationObserver(refresh).observe(tool("x-lang"), { attributes: true, attributeFilter: ["hidden"] });
   paintHead();
 
   if (!paintAi()) {
