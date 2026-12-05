@@ -149,7 +149,7 @@ html.flip-2027 .mf-page .mf-btn:hover { background: #a94a30 }
 html.flip-2027 .mf-page .mf-cta a:not(.mf-btn) { font-weight: 600; font-size: 16px; text-decoration: underline; text-decoration-color: var(--terra); text-decoration-thickness: 2px; text-underline-offset: 5px }
 html.flip-2027 .mf-page .mf-src { max-width: 1440px; margin: 0 auto; padding: 28px var(--g) 0; font-size: 13px; line-height: 1.6; color: #6b625c }
 html.flip-2027 .mf-page .mf-src p { margin: 0; max-width: 70em }
-html.flip-2027 .mf-page .mf-dock { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; background: var(--slate2); color: var(--ivory); transform: translateY(105%); transition: transform .35s ease; box-shadow: 0 -10px 30px rgba(0,0,0,.25); font-family: var(--ss) }
+html.flip-2027 .mf-page .mf-dock { position: fixed; z-index: 50; /* over-head: bottom-anchored */ left: 0; right: 0; bottom: 0; background: var(--slate2); color: var(--ivory); transform: translateY(105%); transition: transform .35s ease; box-shadow: 0 -10px 30px rgba(0,0,0,.25); font-family: var(--ss) }
 html.flip-2027 .mf-page .mf-dock.mf-on { transform: none }
 html.flip-2027 .mf-page .mf-dock .mf-pw { display: flex; align-items: center; gap: 16px; padding-block: 10px; padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)) }
 html.flip-2027 .mf-page .mf-dock .mf-pl-b { width: 44px; height: 44px }
