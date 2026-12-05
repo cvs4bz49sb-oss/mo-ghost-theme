@@ -62,6 +62,7 @@
   const getJSON = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(`${url} ${r.status}`); return r.json(); });
   const feedP = FEED ? getJSON(`${FEED + (FEED.includes("?") ? "&" : "?")}limit=20&top=true`).then((d) => d[SHOW]) : Promise.reject(new Error("podcast_feed_url is not set"));
   const wikiP = PN ? Promise.resolve(null) : getJSON(root.dataset.podWikiUrl).then((d) => d[SHOW]);
+  if (!MF && !PN) crcBooks();
 
   Promise.allSettled([feedP, wikiP]).then(([feed, wiki]) => {
     if (feed.status === "rejected") console.warn("Podcast feed unavailable, using the archive index:", feed.reason);
@@ -428,6 +429,31 @@
   }
 
   let syncRows = () => {};
+
+  /* Every book the show has read, newest first: assets/data/crc-books.json, kept by scripts/build-crc-books.mjs.
+     A cover plays its episode through the page's one player (crcPlayer listens for [data-play]). */
+  function crcBooks() {
+    const box = $("[data-crc-books]");
+    const url = new URL(box.dataset.crcBooks, location.href);
+    getJSON(url).then(({ books }) => {
+      const ol = box.querySelector("ol"), all = box.querySelector(".crc-all");
+      books.forEach((b) => {
+        const li = make("li"), cvr = make("button", "scv"), img = document.createElement("img"), a = make("a", "", "Get the book"), get = make("p", "sl");
+        cvr.type = "button"; cvr.dataset.play = b.id; cvr.setAttribute("aria-label", `Play the episode on ${b.title}`);
+        Object.assign(img, { src: new URL(`../${b.cover}`, url).href, width: b.w, height: b.h, alt: "", loading: "lazy" });
+        a.href = b.bookshop; a.rel = "noopener";
+        cvr.append(img); get.append(a);
+        li.append(cvr, make("p", "st", b.title), make("p", "sa", b.author), get);
+        ol.append(li);
+      });
+      all.addEventListener("click", () => {
+        const opened = box.classList.toggle("crc-open");
+        all.setAttribute("aria-expanded", opened);
+        all.textContent = opened ? "Show fewer" : "All the books";
+      });
+      box.hidden = false;
+    }, (err) => console.warn("Book shelves unavailable:", err));
+  }
 
   function crcShelf() {
     const caseEl = $(".crc-case");
