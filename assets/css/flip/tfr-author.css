@@ -218,6 +218,9 @@ html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .
   margin: 0 0 24px 24px;
 }
 html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-portrait:not(:has(img:not([hidden]))) { display: none; }
+/* Rule-chosen art for an author with no portrait (assets/js/flip/tfr-author.js): the whole work, never cropped to the square. */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-portrait .tfr-por.fx-author-art { aspect-ratio: auto; background: none; overflow: visible; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-portrait .fx-author-art img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; border-radius: 0; }
 html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-portrait .tfr-por-credit {
   max-width: none;
   margin: 0 0 0 24px;

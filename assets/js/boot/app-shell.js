@@ -25,8 +25,13 @@
     "ask-workspace", "scripture/desk", "connections", "constellations", "web", "dictionary",
     "dtc", "commentary-decks", "fathers", "authors", "author",
   ];
+  // The 2027 design shows the tab bar on Ask, the Verse Desk and Author, as
+  // the mockups do (Ian, Dec 5). Only under html.flip-2027, which the theme
+  // or the staff switch (assets/js/flip/boot.js) sets before this runs.
+  const FLIP_TABBAR = ["ask", "ask-workspace", "scripture/desk", "author", "authors", "fathers"];
+  const flip = root.classList.contains("flip-2027");
   const NO_TABBAR = ["/admin/", "/digest-gen/", "/welcome/", "/complete-membership/", "/give/"]
-    .concat(TFR_TOOLS.map((name) => `/the-faith-received/${name}/`));
+    .concat(TFR_TOOLS.filter((name) => !(flip && FLIP_TABBAR.includes(name))).map((name) => `/the-faith-received/${name}/`));
   // Checkout and sign-up pages carry their own ask; the strip would compete. The Scripture reader opens on the chapter's text, which the
   // strip pushed below the first screen.
   const NO_STRIP = ["/membership/", "/give/", "/year-end/", "/donate/", "/join/", "/manage/", "/success/", "/offer/", "/student/",

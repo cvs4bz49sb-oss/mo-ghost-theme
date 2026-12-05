@@ -156,7 +156,7 @@ html.flip-2027:not(.g-mobile) #app .ph #reader-volumes select { height: 30px; bo
 /* ── Menus: Language and Tools ───────────────────────────────────── */
 html.flip-2027 .fx-rmenu {
   position: fixed;
-  z-index: 9000;
+  z-index: 19;
   box-sizing: border-box;
   background: var(--bg, #FBFAF7);
   color: var(--fg, #211912);
@@ -258,6 +258,14 @@ html.flip-2027.g-mobile .frm-dock button[aria-expanded="true"],
 html.flip-2027.g-mobile .frm-dock button[aria-pressed="true"] { color: var(--fg); box-shadow: inset 0 -2px var(--t-ochre); }
 html.flip-2027.g-mobile .frm-sheet { background: var(--bg); color: var(--fg); border-top: 2px solid var(--fg); border-radius: 0; font-family: var(--t-ss, "Source Serif 4", Georgia, serif); }
 html.flip-2027.g-mobile .frm-sheet :is(button, input, select) { font-family: inherit; border-radius: 3px; }
+
+/* Phone Tools: tabs over one panel; Language: three choices. */
+html.flip-2027.g-mobile .frm-sheet .frm-tabs { display: flex; gap: 0 18px; margin: 0 0 6px; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+html.flip-2027.g-mobile .frm-sheet .frm-tabs button { flex: none; min-height: 44px; padding: 0; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--muted); font: 600 15px/1.2 var(--t-ss, Georgia, serif); white-space: nowrap; }
+html.flip-2027.g-mobile .frm-sheet .frm-tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--t-ochre); }
+html.flip-2027.g-mobile .frm-sheet .frm-langs { display: grid; }
+html.flip-2027.g-mobile .frm-sheet .frm-langs button { min-height: 52px; padding: 0 2px; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: none; color: var(--muted); font: 400 17px/1.2 var(--t-ss, Georgia, serif); text-align: left; }
+html.flip-2027.g-mobile .frm-sheet .frm-langs button[aria-checked="true"] { color: var(--fg); font-weight: 600; text-decoration: underline 2px var(--t-ochre); text-underline-offset: 6px; }
 
 @media (max-width: 1180px) {
   html.flip-2027:not(.g-mobile) #app .ph .reader-reference { display: none; }

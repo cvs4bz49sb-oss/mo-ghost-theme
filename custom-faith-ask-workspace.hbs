@@ -14,7 +14,8 @@
 {{!-- The 2027 design (FLIP-PREP 3.9): the engine's own workspace in the TFR system. After the workspace bundle. --}}
 {{#> flip/new}}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&display=swap">
-<link rel="stylesheet" href="{{asset "css/flip/tfr-ask.css"}}&amp;frv=a05a6ac7b75bcd02">
+<link rel="stylesheet" href="{{asset "css/flip/tfr-core.css"}}&amp;frv=149525c72e38da31">
+<link rel="stylesheet" href="{{asset "css/flip/tfr-ask.css"}}&amp;frv=2b5dccf91473ac11">
 {{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/ask/ — the Ask workspace.
@@ -72,7 +73,10 @@
 
 <script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
 {{#if @member}}
+{{!-- 2027: the plate above the workspace, and the workspace beside the right-hand column (FLIP-PREP 3.9; Ian, Dec 5). --}}
+{{#> flip/new}}{{> "flip/tfr-ask-plate"}}{{/flip/new}}
 <main class="faith-received faith-ask-page">
+  {{#> flip/new}}<div class="fx-ask flip-new" data-fx-ask><div class="fx-ask-ws" data-fx-ask-ws></div>{{> "flip/tfr-ask-side"}}</div>{{/flip/new}}
   <noscript>
     <div class="container" style="padding:64px 0">
       <h1>Ask the Library</h1>
@@ -100,5 +104,6 @@
 <script src="{{asset "js/port/ask-jobs.js"}}&amp;frv=408f593670c4a344"></script>
 <script src="{{asset "js/page/faith-ask-config.js"}}&amp;frv=ccd1c7702c51c000"></script><script src="{{asset "js/port/ask-workspace.js"}}&amp;frv=67e0b6b13fd005ad"></script>
 <script src="{{asset "js/page/faith-ask-open.js"}}&amp;frv=babd9a79d9ab16f9"></script>
+{{#> flip/new}}<script defer src="{{asset "js/flip/tfr-ask.js"}}&amp;frv=16f519c4528532e1"></script>{{/flip/new}}
 
 {{/if}}

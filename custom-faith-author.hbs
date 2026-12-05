@@ -43,7 +43,8 @@
 {{#> flip/new}}
 <link rel=stylesheet href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&display=swap">
 <link rel="stylesheet" href="{{asset "css/flip/tfr-core.css"}}&amp;frv=149525c72e38da31">
-<link rel="stylesheet" href="{{asset "css/flip/tfr-author.css"}}&amp;frv=9a4f5623bdcb36ac">
+<link rel="stylesheet" href="{{asset "css/flip/tfr-author.css"}}&amp;frv=54f12a16ce4bfb25">
+<script defer src="{{asset "js/flip/tfr-author.js"}}&amp;frv=010a138143871f20"></script>
 {{/flip/new}}
 {{/contentFor}}
 
@@ -111,6 +112,8 @@
     </div>
   </div>
 </header>
+{{!-- The art for authors with no portrait (assets/js/flip/tfr-author.js), each by its versioned address. --}}
+<span hidden data-fx-author-art data-art-gregory-author="{{asset "images/flip/tfr-author/gregory-author.webp"}}" data-art-hours-leaf="{{asset "images/flip/tfr-author/hours-leaf.webp"}}" data-art-durer-landauer-trinity="{{asset "images/flip/tfr-author/durer-landauer-trinity.webp"}}"></span>
 {{/flip/new}}
 <script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
 <script src="{{asset "js/port/scripture-tools.js"}}&amp;frv=2bc199fc13bb8f71"></script>
