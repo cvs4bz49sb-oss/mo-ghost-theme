@@ -172,6 +172,7 @@ html.flip-2027:not([data-theme="dark"]) :is(main.research-compare, body.web-page
   --border: var(--t-rule-2); --border2: var(--t-rule-2); --line: var(--t-rule); --rule-soft: var(--t-rule);
   --highlight: var(--t-linen-hi); --hl: var(--t-linen); --display: var(--t-ss); --body: var(--t-ss);
 }
+html.flip-2027 main.research-compare { max-width: none; padding-inline: 0 }
 html.flip-2027 main.research-compare > .cd { padding-inline: 0 }
 
 /* Connections: the explorer and the map take the system's titles and fields */
@@ -263,3 +264,20 @@ html.flip-2027 main.faith-feature :is(.tfr-review-btn, .bsearch-more) {
 }
 html.flip-2027 main.faith-feature :is(.tfr-review-btn, .bsearch-more):hover { background: var(--t-ochre); border-color: var(--t-ochre); color: var(--t-ink) }
 html.flip-2027 main.faith-feature .faith-tp > p, html.flip-2027 main.faith-feature .faith-tp-lede { font-family: var(--t-ss) }
+
+/* ================= Commentary Decks (and the other tool-skin pages): system tabs and every corner 3px */
+html.flip-2027 main.tfr-tool .tabs [role="tab"] { font: 600 var(--t-h-2)/1.2 var(--t-ss); border-bottom-width: 3px }
+html.flip-2027 main.tfr-tool .tabs [role="tab"][aria-selected="true"] { color: var(--t-ink); border-bottom-color: var(--t-ochre) }
+html.flip-2027 main.tfr-tool :is(.stepper button, .gq, .grid, .grid button, .pane, .pane select, .find, .c-read, .toc li button, .morebar button, .vn, .tip, .bb .np-c, .bb .pw-lanes, .bb .pw-page h4 span, .ptog, .pfind, .ob) { border-radius: var(--t-r) }
+html.flip-2027 main.tfr-tool .bsheet { border-radius: 0 }
+html.flip-2027 main.tfr-tool :is(.grp > summary, .trad) { font-family: var(--t-ss) }
+
+/* ================= Glossary (and every faith-feature tool): the working column starts on the plate's edge */
+html.flip-2027 main.faith-feature > section.bband > .container > * { margin-left: 0 }
+html.flip-2027 main.faith-feature .faith-glossary-term { font: 400 var(--t-d-3)/1 var(--t-fell); font-style: normal; letter-spacing: -.012em; margin: 0 0 14px; padding-top: 14px; border-top: 2px solid var(--t-rule-3) }
+html.flip-2027 main.faith-feature .faith-glossary-def { padding: 10px 0; border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 main.faith-feature .faith-glossary-def-text { font: 400 var(--t-l)/1.55 var(--t-ss); color: var(--t-ink); margin: 0 0 4px }
+html.flip-2027 main.faith-feature .faith-glossary-def-source { font-size: var(--t-xs); color: var(--t-fg-2) }
+html.flip-2027 main.faith-feature :is(.faith-glossary-cite, .faith-glossary-term-btn) { color: var(--t-ink); text-decoration: underline; text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px }
+html.flip-2027 main.tfr-lexicon > .wrap { padding-top: 0 }
+html.flip-2027 main.tfr-lexicon .lx-hd { margin-top: 0 }
