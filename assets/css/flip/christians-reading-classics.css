@@ -254,5 +254,8 @@ html.flip-2027 .crc-page .crc-back { margin: 0 0 14px }
 @media (max-width: 840px) {
   html.flip-2027 .crc-page .crc-np { bottom: calc(53px + env(safe-area-inset-bottom, 0px)) }
 }
+/* Nadya's name links to her contributor page, as on the live page. */
+html.flip-2027 .crc-page .crc-host .crc-word a { text-decoration: none }
+html.flip-2027 .crc-page .crc-host .crc-word a:hover { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 12px }
 /* The reset above also drops the browser's [hidden] rule; put it back last so it wins ties. */
 html.flip-2027 .crc-page [hidden] { display: none }
