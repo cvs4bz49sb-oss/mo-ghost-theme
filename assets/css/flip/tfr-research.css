@@ -416,3 +416,5 @@ html.flip-2027 main.tfr-research .desk-panel-note a { color: var(--t-fg); text-d
 html.flip-2027 main.tfr-research .desk-tool { min-width: 40px; min-height: 40px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: var(--t-page); font: 600 14px/1 var(--t-ss); color: var(--t-fg) }
 html.flip-2027 main.tfr-research .desk-tool:hover { border-color: var(--t-fg) }
 html.flip-2027 main.tfr-research :is(.bookmarks-sort, .notebook-groupby) { margin: 0 }
+html.flip-2027 main.tfr-research .faith-research-band .ps-scope { margin-top: 12px; padding: 0; border: 0; border-bottom: 1px solid var(--t-rule); border-radius: 0; background: none }
+html.flip-2027 main.tfr-research .ps-scope-summary { min-height: 48px }
