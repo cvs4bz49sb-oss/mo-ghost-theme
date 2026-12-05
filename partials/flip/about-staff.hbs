@@ -1,0 +1,8 @@
+{{!-- One staff member on the 2027 About page. href is the person's Ghost author-* tag page; when the
+     tag is missing the name shows without a link. Params: key, name, role, bio, href, src, w, h. --}}
+<li>
+  {{#if href}}<a class="ab-face-link" href="{{href}}" tabindex="-1" aria-hidden="true">{{> "flip/about-face" cls="ab-face"}}</a>{{else}}<span class="ab-face-link">{{> "flip/about-face" cls="ab-face"}}</span>{{/if}}
+  <p class="ab-role">{{role}}</p>
+  <h3>{{#if href}}<a href="{{href}}">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+  <p class="ab-bio">{{bio}}</p>
+</li>
