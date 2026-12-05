@@ -1,6 +1,10 @@
 {{!< default}}
 {{#contentFor "moHead"}}<title>{{meta_title}}</title>
-<link rel="stylesheet" href="{{asset "css/app-essays.css"}}">{{/contentFor}}
+<link rel="stylesheet" href="{{asset "css/app-essays.css"}}">
+{{~#> flip/new}}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap">
+<link rel="stylesheet" href="{{asset "css/flip/home.css"}}">
+{{/flip/new}}{{/contentFor}}
 
 {{!-- PHONE AND TABLET HOMEPAGE (840px and below): the Essays tab of the app
      mockup (website/previews/pwa-install-mockup.html, essays() and digest()).
@@ -331,7 +335,7 @@
      built by scripts/build-tfr-spotlight.mjs: two from the authors the
      library cites 10,000 times or more, one from below that. The bands
      are the rule for choosing, never a label on screen. --}}
-<section class="mo-tfr-band app-desk-only" data-tfr-band{{#if @custom.tfr_home_band}} data-tfr-live{{else}} hidden{{/if}} data-tfr-src="{{asset "data/tfr-spotlight.json"}}" aria-labelledby="mo-tfr-head">
+{{#> flip/old}}<section class="mo-tfr-band app-desk-only flip-old" data-flip-prune data-tfr-band{{#if @custom.tfr_home_band}} data-tfr-live{{else}} hidden{{/if}} data-tfr-src="{{asset "data/tfr-spotlight.json"}}" aria-labelledby="mo-tfr-head">
     <div class="container mo-tfr-inner">
       <div class="mo-tfr-copy">
         <h2 class="mo-tfr-head" id="mo-tfr-head">The Faith Received</h2>
@@ -345,7 +349,7 @@
         <div class="mo-tfr-works" data-tfr-works hidden></div>
       </div>
     </div>
-</section>
+</section>{{/flip/old}}{{#> flip/new}}{{> "flip/home/tfr"}}{{/flip/new}}
 
 {{!-- DAILY LITURGY BAND: thin dark section for the Daily Liturgy
      podcast + newsletter, sitting between the TFR band and "This Week"
@@ -423,7 +427,7 @@
 
 {{!-- PODCASTS: only rendered if a feed worker URL is configured --}}
 {{#if @custom.podcast_feed_url}}
-<section class="listen app-desk-only" id="listen" data-hm-section="listen">
+{{#> flip/old}}<section class="listen app-desk-only flip-old" id="listen" data-flip-prune data-hm-section="listen">
     <div class="container">
         <div class="section-intro">
             <p class="eyebrow">Listen</p>
@@ -448,7 +452,7 @@
             </div>
         </div>
     </div>
-</section>
+</section>{{/flip/old}}{{#> flip/new}}{{> "flip/home/listen"}}{{/flip/new}}
 {{/if}}
 
 {{!-- JOURNAL BAND --}}
@@ -529,6 +533,7 @@
                 </div>
             </div>
         </div>
+        {{~#> flip/new}}{{> "flip/home/past-issues"}}{{/flip/new}}
     </div>
 </section>
 
@@ -560,13 +565,31 @@
     </div>
 </section>
 
+{{!-- 2027 design (flip/new): More from Mere Orthodoxy, then Join. Join reuses the live checkout hooks, and
+     membership-body.hbs below runs its scripts as soon as it is parsed, so the order matters under Staff preview,
+     where the five staff get both copies: the new Join comes first, prune.js then drops whichever copy is not
+     showing (the new one, for staff who chose Old), membership-body's scripts bind the first copy left, and the
+     second prune.js drops the old copy (for New). Under On the old copy is never sent, so its scripts load here. --}}
+{{#> flip/new}}{{> "flip/home/more"}}{{> "flip/home/join"}}
+<script src="{{asset "js/flip/prune.js"}}"></script>
+{{/flip/new}}
 {{!-- Full membership page content at the bottom of the homepage —
      shares partials/membership-body.hbs with /membership/. Wrapped in
      a div instead of <main> so it doesn't conflict with any main
      element used elsewhere on the page. --}}
-<div class="membership homepage-membership app-desk-only" id="join" data-hm-section="join">
+{{#> flip/old}}<div class="membership homepage-membership app-desk-only flip-old" id="join" data-flip-prune data-hm-section="join">
   {{> "membership-body"}}
-</div>
+</div>{{/flip/old}}
+{{#> flip/new}}
+<script src="{{asset "js/flip/prune.js"}}"></script>
+{{#match @custom.flip_2027 "On"}}
+<script src="{{asset "js/page/membership-toggle.js"}}"></script>
+<script src="{{asset "js/lib/safe-redirect.js"}}"></script>
+<script src="{{asset "js/lifetime-checkout.js"}}"></script>
+{{/match}}
+{{> "flip/home/player"}}
+<script src="{{asset "js/flip/home.js"}}" defer></script>
+{{/flip/new}}
 
 {{!-- Populates the .pod-show-latest containers in the "Patient
      conversations" section with each show's latest episode via the

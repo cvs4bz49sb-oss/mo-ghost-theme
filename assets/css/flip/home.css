@@ -1,0 +1,251 @@
+/* Homepage, 2027 design (FLIP-PREP §1 row 1, §3.1). Loaded only inside {{#> flip/new}} by index.hbs.
+   Mockup (the spec): website/previews/mo-home-2026-12/hybrid/ in MOCA, build.mjs CSS, ported rule for rule with
+   every selector under html.flip-2027. The five sections: Listen (partials/flip/home/listen.hbs), Past issues
+   inside the live Journal band (home/past-issues.hbs), The Faith Received (home/tfr.hbs), More from Mere
+   Orthodoxy (home/more.hbs) and Join (home/join.hbs), plus the shared player (home/player.hbs).
+   Script: assets/js/flip/home.js. Contract: STAFF-SWITCH.md in MOCA. */
+
+html.flip-2027 .hy { --ink:#2D2927; --paper:#EFE6D4; --page:#F6F3F2; --terra:#EE7D51; --deep:#C1593C; --acc:#A8492E; --muted:#6B6660; --rule:#D9C6A7;
+  --slate:#293038; --slate2:#20262C; --ivory:#ECE9E1; --olive:#B5B08A;
+  --navy:#2D404F; --cream:#F5E7CC; --gold:#DDB637; --red:#ED4E28; --redd:#C63B1A;
+  --linen:#EDE5D2; --ultra:#1E2D47; --ochre:#C4983F; --madder:#A3312A;
+  --fell:var(--font-display); --ss:var(--font-body); --gar:"EB Garamond", Garamond, Georgia, serif;
+  --gx:max(28px, calc(50vw - 562px)); font-family:var(--ss) }
+html.flip-2027 .hy :where(h2, h3, h4, p, ul, ol, figure, blockquote) { margin:0 }
+html.flip-2027 .hy :where(ul, ol) { padding:0; list-style:none }
+html.flip-2027 .hy :where(ul, html.flip-2027 ol) { padding:0; list-style:none }
+html.flip-2027 .hy a { color:inherit }
+html.flip-2027 .hy button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer }
+html.flip-2027 .hy img { max-width:100%; height:auto; display:block }
+html.flip-2027 .hy :focus-visible { outline:2px solid currentColor; outline-offset:3px }
+html.flip-2027 .hy [hidden] { display:none !important }
+html.flip-2027 .hy-vh { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap }
+html.flip-2027 .hy .hy-lab { margin:0; font:600 12px/1.3 var(--ss); letter-spacing:.2em; text-transform:uppercase }
+html.flip-2027 .hy .hy-btn { display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border:1px solid currentColor; border-radius:3px; font:600 15px/1.2 var(--ss); text-decoration:none; white-space:nowrap;
+  background:linear-gradient(var(--deep), var(--deep)) 0 0/0 100% no-repeat; transition:background-size .28s cubic-bezier(.4,0,.2,1), color .28s }
+html.flip-2027 .hy .hy-btn:hover, html.flip-2027 .hy .hy-btn:focus-visible { background-size:100% 100%; color:#fff; border-color:var(--deep) }
+html.flip-2027 .hy .hy-btn.solid { background:var(--deep); border-color:var(--deep); color:#fff }
+html.flip-2027 .hy .hy-btn.solid:hover { background:#a64a31 }
+html.flip-2027 .hy .hy-more { font-weight:600; font-size:15px; text-decoration:underline; text-decoration-color:var(--terra); text-decoration-thickness:2px; text-underline-offset:5px }
+html.flip-2027 .hy .hy-more::after { content:" →" }
+html.flip-2027 .hy svg { width:15px; height:15px; fill:currentColor; flex:none }
+html.flip-2027 .hy .i-pause { display:none } html.flip-2027 .hy .is-playing .i-pause { display:block } html.flip-2027 .hy .is-playing .i-play { display:none }
+
+/* 1. Listen: each show in its own brand */
+html.flip-2027 .hy-listen { background:var(--slate2) }
+html.flip-2027 .hy-shows { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) }
+html.flip-2027 .hy-show { padding-block:clamp(52px, 5.6vw, 84px) }
+html.flip-2027 .hy-mf { background:var(--slate2); color:var(--ivory) }
+html.flip-2027 .hy-crc { background:var(--navy); color:var(--cream) }
+html.flip-2027 .hy-mf .hy-show-in { padding-left:var(--gx); padding-right:clamp(28px, 3.6vw, 60px) }
+html.flip-2027 .hy-crc .hy-show-in { padding-left:clamp(28px, 3.6vw, 60px); padding-right:var(--gx) }
+html.flip-2027 .hy-show-hd { display:grid; grid-template-columns:clamp(124px, 11.4vw, 164px) minmax(0, 1fr); gap:clamp(20px, 2.2vw, 32px); align-items:end }
+html.flip-2027 .hy-cover { display:block; align-self:start }
+html.flip-2027 .hy-mf .hy-cover img { box-shadow:8px 8px 0 var(--olive) }
+html.flip-2027 .hy-crc .hy-cover::after { content:""; display:block; height:9px; margin:0 -7px; background:var(--red); border-radius:2px }
+html.flip-2027 .hy-mf .hy-lab { color:var(--olive) }
+html.flip-2027 .hy-crc .hy-lab { color:var(--gold) }
+html.flip-2027 .hy-tagline { margin-top:10px !important }
+html.flip-2027 .hy-mf .hy-tagline { font:400 clamp(26px, 2.25vw, 33px)/1.1 var(--fell) }
+html.flip-2027 .hy-crc .hy-tagline { font:400 clamp(28px, 2.5vw, 37px)/1.06 var(--gar) }
+html.flip-2027 .hy-line { margin-top:10px !important; font-size:15px; line-height:1.5; opacity:.84; max-width:34em }
+html.flip-2027 .hy-ep { margin-top:clamp(30px, 3vw, 42px); padding-top:16px; border-top:3px solid }
+html.flip-2027 .hy-mf .hy-ep { border-color:var(--olive) }
+html.flip-2027 .hy-crc .hy-ep { border-color:var(--red) }
+html.flip-2027 .hy-mf .hy-ep h4 { margin-top:10px; font:400 clamp(28px, 2.5vw, 38px)/1.08 var(--fell) }
+html.flip-2027 .hy-crc .hy-ep h4 { margin-top:10px; font:500 clamp(29px, 2.6vw, 40px)/1.08 var(--gar) }
+html.flip-2027 .hy-ds { margin-top:12px !important; font-size:16px; line-height:1.55; opacity:.9; max-width:36em }
+html.flip-2027 .hy-ctl { display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px; margin-top:20px !important }
+html.flip-2027 .hy-ctl a { font-weight:600; font-size:15px; text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:5px }
+html.flip-2027 .hy-mf .hy-ctl a { text-decoration-color:var(--olive) } html.flip-2027 .hy-crc .hy-ctl a { text-decoration-color:var(--gold) }
+html.flip-2027 .hy .hy-play { display:inline-flex; align-items:center; gap:10px; padding:12px 18px 12px 14px; border-radius:3px; font-weight:600; font-size:15px }
+html.flip-2027 .hy .hy-mf .hy-play { background:var(--olive); color:var(--slate) } html.flip-2027 .hy .hy-mf .hy-play:hover { background:#c6c19c }
+html.flip-2027 .hy .hy-crc .hy-play { background:var(--red); color:#fff } html.flip-2027 .hy .hy-crc .hy-play:hover { background:var(--redd) }
+html.flip-2027 .hy-prev { display:flex; gap:12px; align-items:center; margin-top:18px !important; padding-top:14px; border-top:1px solid rgba(255,255,255,.18); font-size:14.5px; line-height:1.4 }
+html.flip-2027 .hy-prev small { font-size:inherit; opacity:.7; white-space:nowrap }
+html.flip-2027 .hy .hy-mini { flex:none; width:36px; height:36px; display:grid; place-items:center; border:1.5px solid currentColor; border-radius:3px }
+/* Touch targets reach 44px without changing the drawing (MOBILE M4). */
+html.flip-2027 .hy .hy-mini, html.flip-2027 .hy-np .rate { position:relative }
+html.flip-2027 .hy .hy-mini::before, html.flip-2027 .hy-np .rate::before { content:""; position:absolute; inset:-7px }
+html.flip-2027 .hy-mf .hy-mini:hover { background:var(--olive); border-color:var(--olive); color:var(--slate) }
+html.flip-2027 .hy-crc .hy-mini:hover { background:var(--red); border-color:var(--red); color:#fff }
+html.flip-2027 .hy-subs { display:flex; flex-wrap:wrap; gap:8px 24px; margin-top:24px !important; font-size:14.5px; font-weight:600 }
+html.flip-2027 .hy-subs a { text-decoration:none }
+html.flip-2027 .hy-subs a::after { content:" →"; font-weight:400 }
+html.flip-2027 .hy-mf .hy-subs a::after { color:var(--olive) } html.flip-2027 .hy-crc .hy-subs a::after { color:var(--gold) }
+html.flip-2027 .hy-subs a:hover { text-decoration:underline; text-underline-offset:4px }
+html.flip-2027 .hy-alsolisten { background:var(--ink); color:#efe6d4 }
+html.flip-2027 .hy-alsolisten .container { display:flex; flex-wrap:wrap; gap:8px 36px; align-items:center; padding-block:16px; font-size:15px }
+html.flip-2027 .hy-alsolisten a { font-weight:600; text-decoration:underline; text-decoration-color:var(--terra); text-underline-offset:5px }
+html.flip-2027 .hy-alsolisten span { color:#c9bfb3 }
+
+/* 2. Journal: past issues under the live band */
+html.flip-2027 .hy-past { position:relative; display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:24px clamp(32px, 5vw, 72px); align-items:end; margin-top:clamp(56px, 6vw, 80px); padding-top:28px; border-top:1px solid rgba(255,255,255,.18) }
+html.flip-2027 .hy-past h3 { font:400 clamp(30px, 2.6vw, 38px)/1 var(--fell); color:#fff }
+html.flip-2027 .hy-past h3 + p { margin-top:10px; font-size:16px; line-height:1.5; color:rgba(255,255,255,.74); max-width:22em }
+html.flip-2027 .hy-covers { display:grid; grid-template-columns:repeat(4, minmax(0, 132px)); gap:clamp(14px, 2vw, 28px) }
+html.flip-2027 .hy-covers a { display:block; text-decoration:none; color:rgba(255,255,255,.72) }
+html.flip-2027 .hy-covers img { width:100%; box-shadow:0 14px 26px -14px rgba(0,0,0,.8) }
+html.flip-2027 .hy-covers a:hover img { outline:2px solid var(--terra); outline-offset:3px }
+html.flip-2027 .hy-covers span { display:block; margin-top:10px; font-size:13px; line-height:1.35 }
+html.flip-2027 .hy-covers b { font-weight:600; color:#fff }
+
+/* 3. The Faith Received, compact */
+html.flip-2027 .hy-tfr { background:var(--ultra); color:var(--linen); padding-block:clamp(44px, 4.4vw, 64px) }
+html.flip-2027 .hy-tfr-in { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); gap:clamp(28px, 3.4vw, 52px); align-items:start }
+html.flip-2027 .hy-seal { display:flex; align-items:center; gap:12px }
+html.flip-2027 .hy-seal img { width:52px; height:52px }
+html.flip-2027 .hy-beta { background:var(--madder); color:var(--linen); font:600 11px/1 var(--ss); letter-spacing:.16em; text-transform:uppercase; padding:6px 8px }
+html.flip-2027 .hy-tfr h2 { margin-top:16px; font:400 clamp(42px, 4.2vw, 60px)/.94 var(--fell); letter-spacing:-.015em; color:var(--linen) }
+html.flip-2027 .hy-lede { margin-top:14px !important; font-size:16.5px; line-height:1.55; color:#e2d9c4; max-width:30em }
+html.flip-2027 .hy-tsearch { display:flex; margin-top:20px; max-width:520px }
+html.flip-2027 .hy-tsearch input { flex:1; min-width:0; padding:12px 14px; border:0; border-radius:3px 0 0 3px; background:var(--linen); font:400 15.5px var(--ss); color:#211912 }
+html.flip-2027 .hy-tsearch input:focus { outline:2px solid var(--ochre); outline-offset:0 }
+html.flip-2027 .hy .hy-tsearch button { padding:0 20px; background:var(--madder); color:var(--linen); font-weight:600; font-size:15px; border-radius:0 3px 3px 0 }
+html.flip-2027 .hy-try { margin-top:10px !important; font-size:13.5px; color:#c8c0ad }
+html.flip-2027 .hy-try a { display:inline-block; white-space:nowrap; color:var(--linen); margin-left:10px; text-underline-offset:4px; text-decoration-color:var(--ochre) }
+html.flip-2027 .hy-tlists > div + div { margin-top:24px }
+html.flip-2027 .hy-tlists h3 { padding-bottom:8px; border-bottom:2px solid var(--linen); font:600 12px/1.3 var(--ss); letter-spacing:.2em; text-transform:uppercase; color:var(--ochre) }
+html.flip-2027 .hy-tlists li { padding:7px 0; border-bottom:1px solid rgba(237,229,210,.2); font-size:15px; line-height:1.3 }
+html.flip-2027 .hy-tlists li a { text-decoration:none } html.flip-2027 .hy-tlists li a:hover { text-decoration:underline; text-decoration-color:var(--ochre); text-underline-offset:3px }
+html.flip-2027 .hy-tlists li small { display:block; margin-top:2px; font-size:12.5px; color:#b8b09d }
+html.flip-2027 .hy-plate .hy-fr { position:relative; margin-right:5% }
+html.flip-2027 .hy-plate i { position:absolute; left:10%; right:-5%; top:12%; bottom:-7%; background:var(--ochre) }
+html.flip-2027 .hy-mat { position:relative; background:var(--linen); padding:4% }
+html.flip-2027 .hy-plate figcaption { position:relative; margin-top:calc(7% + 12px); font-size:12.5px; line-height:1.4; color:#c8c0ad }
+html.flip-2027 .hy-tfr .hy-btn { margin-top:18px; color:var(--linen) }
+html.flip-2027 .hy-tfr .hy-btn:hover { border-color:var(--madder); background-image:linear-gradient(var(--madder), var(--madder)) }
+
+/* 4. More from Mere Orthodoxy */
+html.flip-2027 .hy-house { background:var(--page); color:var(--ink); padding-block:clamp(56px, 6.4vw, 96px) }
+html.flip-2027 .hy-house h2 { margin:0 0 24px; font:400 clamp(36px, 3.4vw, 50px)/1 var(--fell) }
+html.flip-2027 .hy-hrow { display:grid; grid-template-columns:minmax(0, 3fr) minmax(0, 9fr); gap:14px clamp(24px, 4vw, 64px); padding:22px 0; border-top:1px solid rgba(45,41,39,.2) }
+html.flip-2027 .hy-hrow:first-of-type { border-top:3px solid var(--ink) }
+html.flip-2027 .hy-hrow h3 { font:400 clamp(34px, 3.3vw, 50px)/.95 var(--fell) }
+html.flip-2027 .hy-hrow h3 a { text-decoration:none } html.flip-2027 .hy-hrow h3 a:hover { color:var(--deep) }
+html.flip-2027 .hy-hx > p { font-size:16px; line-height:1.55; color:#3a3431; max-width:40em }
+html.flip-2027 .hy-elist { margin-top:12px !important; display:grid; grid-template-columns:1fr 1fr; column-gap:32px }
+html.flip-2027 .hy-elist li { padding:9px 0; border-bottom:1px solid rgba(45,41,39,.12); font-size:15.5px; display:flex; justify-content:space-between; gap:12px }
+html.flip-2027 .hy-elist a { text-decoration:none; font-weight:600 } html.flip-2027 .hy-elist a:hover { color:var(--deep) }
+html.flip-2027 .hy-elist span { color:var(--muted); white-space:nowrap; font-size:14px }
+html.flip-2027 .hy-shelf { margin-top:16px !important; display:grid; grid-template-columns:repeat(8, minmax(0, 1fr)); gap:clamp(10px, 1.4vw, 20px); align-items:end }
+html.flip-2027 .hy-shelf a { display:block; text-decoration:none }
+html.flip-2027 .hy-shelf img { width:100%; box-shadow:0 1px 2px rgba(45,41,39,.2), 0 10px 20px -12px rgba(45,41,39,.5) }
+html.flip-2027 .hy-links { display:flex; flex-wrap:wrap; gap:8px 26px; margin-top:12px !important; font-size:15.5px }
+html.flip-2027 .hy-links a { font-weight:600; text-decoration:underline; text-decoration-color:var(--terra); text-underline-offset:5px; text-decoration-thickness:2px }
+
+/* 5. Join */
+html.flip-2027 .hy-join { background:var(--paper); color:var(--ink); padding-block:clamp(56px, 6.4vw, 96px) }
+html.flip-2027 .hy-join-in { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:clamp(32px, 5vw, 80px); align-items:start }
+html.flip-2027 .hy-join h2 { font:400 clamp(46px, 4.8vw, 76px)/.95 var(--fell) }
+html.flip-2027 .hy-jx > p { margin-top:20px !important; font-size:17px; line-height:1.6; color:#3a3431; max-width:30em }
+html.flip-2027 .hy-rq { margin-top:34px !important; padding-top:22px; border-top:1px solid rgba(45,41,39,.25) }
+html.flip-2027 .hy-rq p { font:400 clamp(24px, 2.1vw, 30px)/1.22 var(--fell) }
+html.flip-2027 .hy-rq footer { margin-top:10px; font-size:13.5px; color:var(--muted) }
+html.flip-2027 .hy-tog { display:inline-grid; grid-template-columns:auto auto; border:1px solid var(--ink); border-radius:3px; overflow:hidden }
+html.flip-2027 .hy .hy-tog button { padding:9px 16px; font-size:14px; font-weight:600 }
+/* The live billing toggle (assets/js/page/membership-toggle.js) marks the chosen interval .is-active. */
+html.flip-2027 .hy .hy-tog button.is-active { background:var(--ink); color:var(--paper) }
+html.flip-2027 .hy-tog small { font-size:inherit; font-weight:400; margin-left:6px; color:var(--deep) } html.flip-2027 .hy-tog .is-active small { color:var(--terra) }
+html.flip-2027 .hy-plans { display:grid; grid-template-columns:1fr 1fr; margin-top:22px; border-top:3px solid var(--ink) }
+html.flip-2027 .hy-plan { padding:22px 28px 26px 0 }
+html.flip-2027 .hy-plan + .hy-plan { padding:22px 0 26px 28px; border-left:1px solid rgba(45,41,39,.25) }
+html.flip-2027 .hy-plan h3 { font:400 32px/1 var(--fell) }
+html.flip-2027 .hy-price { margin-top:14px !important; font:600 50px/1 var(--ss); letter-spacing:-.02em } html.flip-2027 .hy-price small { font:400 17px var(--ss); color:var(--muted); margin-left:4px }
+html.flip-2027 .hy-sub { margin-top:6px !important; font-size:14px; color:var(--muted) }
+html.flip-2027 .hy-for { margin-top:14px !important; font-size:15.5px; line-height:1.5; color:#3a3431 }
+html.flip-2027 .hy-plan .hy-btn { margin-top:18px }
+html.flip-2027 .hy-incl { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:24px; padding-top:18px; border-top:1px solid rgba(45,41,39,.25) }
+html.flip-2027 .hy-incl h4 { margin:0 0 8px; font:600 12px/1.3 var(--ss); letter-spacing:.18em; text-transform:uppercase; color:var(--acc) }
+html.flip-2027 .hy-incl ul { font-size:14.5px; line-height:1.4 }
+html.flip-2027 .hy-incl li { padding:5px 0 }
+html.flip-2027 .hy-others { margin-top:34px !important; border-top:3px solid var(--ink) }
+html.flip-2027 .hy-others li a { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:4px 20px; padding:15px 0; border-bottom:1px solid rgba(45,41,39,.2); text-decoration:none }
+html.flip-2027 .hy-others b { font:400 26px/1.1 var(--fell) }
+html.flip-2027 .hy-others span { grid-column:1; font-size:14.5px; color:#4a4340 }
+html.flip-2027 .hy-others .hy-pr { grid-column:2; grid-row:1 / span 2; align-self:center; font-size:14.5px; font-weight:600; white-space:nowrap }
+html.flip-2027 .hy-others .hy-pr::after { content:" →" }
+html.flip-2027 .hy-others a:hover b { color:var(--deep) }
+html.flip-2027 .hy-thanks h2 { max-width:12ch }
+
+/* The seal: the shared TFR sprite (partials/flip/tfr-seal.hbs) in the mockup's linen-on-ultramarine colors. */
+html.flip-2027 .hy-seal .t-seal { display:block; width:52px; height:52px; flex:none; overflow:visible;
+  --t-seal-ring:var(--linen); --t-seal-disc:var(--linen); --t-seal-legend:var(--linen); --t-seal-mono:var(--ultra) }
+
+/* Join: the Lifetime button posts to the mo-membership Worker (assets/js/lifetime-checkout.js), which marks it .is-loading. */
+html.flip-2027 .hy-join .btn-spinner { display:none; width:14px; height:14px; border:2px solid currentColor; border-top-color:transparent; border-radius:50%; animation:mo-spin .6s linear infinite }
+html.flip-2027 .hy-join .is-loading .btn-spinner { display:inline-block }
+html.flip-2027 .hy-join .hy-btn:disabled, html.flip-2027 .hy-join .hy-btn.is-loading { cursor:wait; opacity:.85 }
+html.flip-2027 .hy-join .btn-error { margin-top:10px; font-size:14px; color:var(--acc); max-width:34ch }
+html.flip-2027 .hy-join .btn-error:empty { display:none }
+
+/* Shared player: fixed to the bottom of the screen, above the phone tab bar and the year-end bar. */
+html.flip-2027 .hy-np { position:fixed; z-index:60; /* over-head: bottom-anchored */ left:0; right:0; bottom:var(--app-tabbar-h, 0px); background:#2D2927; color:#EFE6D4; transform:translateY(calc(100% + 80px)); visibility:hidden; transition:transform .35s ease, visibility 0s .35s; box-shadow:0 -10px 30px rgba(0,0,0,.25); font-family:var(--font-body) }
+html.flip-2027.has-eoy-bar .hy-np { bottom:calc(var(--app-tabbar-h, 0px) + var(--eoy-bar-h, 0px)) }
+html.flip-2027 .hy-np.show { transform:none; visibility:visible; transition:transform .35s ease }
+html.flip-2027 .hy-np .container { display:grid; grid-template-columns:auto minmax(0, 1.3fr) minmax(0, 2fr) auto; gap:18px; align-items:center; padding-block:11px }
+html.flip-2027 .hy-np button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer }
+html.flip-2027 .hy-np .tg { width:44px; height:44px; display:grid; place-items:center; background:#C1593C; border-radius:3px; color:#fff }
+html.flip-2027 .hy-np svg { width:15px; height:15px; fill:currentColor }
+html.flip-2027 .hy-np .i-pause { display:none } html.flip-2027 .hy-np .is-playing .i-pause { display:block } html.flip-2027 .hy-np .is-playing .i-play { display:none }
+html.flip-2027 .hy-np .nt { margin:0; min-width:0 } html.flip-2027 .hy-np .nt b { display:block; font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:#c9bfb3 }
+html.flip-2027 .hy-np .nt span { display:block; font-weight:600; font-size:16px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+html.flip-2027 .hy-np .bar { display:flex; align-items:center; gap:12px; font-size:13px; font-variant-numeric:tabular-nums; color:#c9bfb3 }
+html.flip-2027 .hy-np .bar input { flex:1; min-width:0; accent-color:#EE7D51 }
+html.flip-2027 .hy-np .rate { font-size:13px; font-weight:600; border:1.5px solid rgba(239,230,212,.45); border-radius:3px; padding:6px 9px; min-width:50px }
+
+/* Staff preview only: the Old/New toggle (css/flip/base.css) sits on the bar's right end (on phones, its seek row). */
+@media (min-width: 641px) { html.flip-2027.flip-staff .hy-np .container { padding-right:max(28px, min(136px, calc(728px - 50vw))) } }
+@media (max-width: 640px) { html.flip-2027.flip-staff .hy-np .bar { padding-right:116px } }
+
+/* Phones: the Journal band shows below 840px too (the live page keeps it desktop only). */
+@media (max-width: 840px) {
+  html.flip-2027 .journal-band.app-desk-only { display:block !important }
+}
+
+@media (max-width: 1180px) {
+  html.flip-2027 .hy-tfr-in { grid-template-columns:minmax(0, 7fr) minmax(0, 5fr) }
+  html.flip-2027 .hy-tfr-copy { grid-column:1 } html.flip-2027 .hy-tfr-side { grid-column:2; grid-row:1 }
+  html.flip-2027 .hy-tlists { grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; gap:24px 40px } html.flip-2027 .hy-tlists > div + div { margin-top:0 }
+  html.flip-2027 .hy-shelf { grid-template-columns:repeat(4, minmax(0, 110px)) }
+  html.flip-2027 .hy-incl { grid-template-columns:1fr 1fr }
+}
+@media (max-width: 1023px) {
+  html.flip-2027 .hy-shows { grid-template-columns:minmax(0, 1fr) }
+  html.flip-2027 .hy-mf .hy-show-in, html.flip-2027 .hy-crc .hy-show-in { max-width:760px; margin:0 auto; padding-inline:28px }
+  html.flip-2027 .hy-join-in { grid-template-columns:minmax(0, 1fr) }
+  html.flip-2027 .hy-past { grid-template-columns:minmax(0, 1fr) }
+}
+@media (max-width: 840px) {
+  html.flip-2027 .hy-np .container { padding-block:10px }
+}
+@media (max-width: 640px) {
+  html.flip-2027 .hy { --gx:20px }
+  html.flip-2027 .hy-mf .hy-show-in, html.flip-2027 .hy-crc .hy-show-in { padding-inline:20px }
+  html.flip-2027 .hy-show { padding-block:44px 48px }
+  html.flip-2027 .hy-show-hd { grid-template-columns:96px minmax(0, 1fr); gap:18px; align-items:start }
+  html.flip-2027 .hy-mf .hy-tagline { font-size:23px } html.flip-2027 .hy-crc .hy-tagline { font-size:25px }
+  html.flip-2027 .hy-line { grid-column:1 / -1 }
+  html.flip-2027 .hy-mf .hy-ep h4, html.flip-2027 .hy-crc .hy-ep h4 { font-size:27px }
+  html.flip-2027 .hy-tfr-in { grid-template-columns:minmax(0, 1fr) }
+  html.flip-2027 .hy-tfr-side { grid-column:1; grid-row:auto; display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:16px; align-items:end }
+  html.flip-2027 .hy-plate { max-width:260px }
+  html.flip-2027 .hy-tfr .hy-btn { margin-top:0 }
+  html.flip-2027 .hy-tlists { grid-template-columns:minmax(0, 1fr) } html.flip-2027 .hy-tlists > div + div { margin-top:4px }
+  html.flip-2027 .hy-covers { grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px }
+  html.flip-2027 .hy-covers span { font-size:12px }
+  html.flip-2027 .hy-hrow { grid-template-columns:minmax(0, 1fr); padding:20px 0 }
+  html.flip-2027 .hy-elist { grid-template-columns:minmax(0, 1fr) }
+  html.flip-2027 .hy-shelf { grid-template-columns:repeat(4, minmax(0, 1fr)) }
+  html.flip-2027 .hy-plans { grid-template-columns:minmax(0, 1fr) } html.flip-2027 .hy-plan { padding-right:0 } html.flip-2027 .hy-plan + .hy-plan { padding:22px 0 26px; border-left:0; border-top:1px solid rgba(45,41,39,.25) }
+  html.flip-2027 .hy-incl { grid-template-columns:minmax(0, 1fr) 1fr; gap:16px 20px }
+  html.flip-2027 .hy-others b { font-size:24px }
+  html.flip-2027 .hy-others li a { grid-template-columns:minmax(0, 1fr) } html.flip-2027 .hy-others .hy-pr { grid-column:1; grid-row:auto; margin-top:4px }
+  html.flip-2027 .hy-np .container { grid-template-columns:auto minmax(0, 1fr) auto; gap:12px } html.flip-2027 .hy-np .bar { grid-column:1 / -1; grid-row:2 }
+}
+@media (max-width: 420px) {
+  html.flip-2027 .hy-tfr-side { grid-template-columns:minmax(0, 1fr) }
+  html.flip-2027 .hy-incl { grid-template-columns:minmax(0, 1fr) }
+  html.flip-2027 .hy-tsearch input { font-size:14px; padding-inline:12px } html.flip-2027 .hy .hy-tsearch button { padding:0 14px }
+}
+@media (prefers-reduced-motion: reduce) { html.flip-2027 .hy .hy-btn, html.flip-2027 .hy-np { transition:none } }

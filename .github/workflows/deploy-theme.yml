@@ -33,6 +33,11 @@ jobs:
         # slim file, not the 1.6MB devotionals.json. verify.py edits the
         # devotionals unattended, so rebuild it on every deploy, dated today.
         run: node scripts/build-liturgy-landing.mjs
+      - name: Homepage Faith Received total from the library
+        # The 2027 homepage band prints the TFR home's headline count, which
+        # takes all seven catalogues to count, so it is counted here on every
+        # deploy. If the library does not answer, the committed figure ships.
+        run: node scripts/build-home-tfr.mjs || echo "The library did not answer; keeping the committed assets/data/flip/home-tfr.json."
 
       - name: Use the podcast wiki index from the data branch
         # Podcast Wiki publishes assets/data/podcast-wiki.json to the
