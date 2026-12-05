@@ -13,41 +13,41 @@
 
 /* ── Tokens ─────────────────────────────────────────────────────────── */
 html.flip-2027.flip-2027 {
-  --cp-ink: var(--fx-ink);
+  --cp-ink: var(--t-ink);
   --cp-muted: rgba(33, 25, 18, .74);
   --cp-faint: rgba(33, 25, 18, .64);
-  --cp-paper: var(--fx-page);
-  --cp-ground: var(--fx-page);
+  --cp-paper: var(--t-page);
+  --cp-ground: var(--t-page);
   --cp-rule: rgba(33, 25, 18, .16);
   --cp-mark: rgba(196, 152, 63, .26);
   --cp-hit: rgba(196, 152, 63, .3);
 }
 html.flip-2027 main.sd {
-  --font-body: var(--fx-ss);
-  --font-display: var(--fx-ss);
-  --color-dark: var(--fx-ink);
+  --font-body: var(--t-ss);
+  --font-display: var(--t-ss);
+  --color-dark: var(--t-ink);
   --color-muted: rgba(33, 25, 18, .74);
   --color-rule: rgba(33, 25, 18, .16);
   --color-card-border: rgba(33, 25, 18, .16);
-  --color-secondary: var(--fx-madder);
-  --color-primary: var(--fx-ink);
-  --color-page: var(--fx-page);
-  --color-cream: var(--fx-page);
+  --color-secondary: var(--t-madder);
+  --color-primary: var(--t-ink);
+  --color-page: var(--t-page);
+  --color-cream: var(--t-page);
   --color-white: #fff;
-  --sd-accent: var(--fx-madder);
+  --sd-accent: var(--t-madder);
   --sd-faint: rgba(33, 25, 18, .64);
-  --sd-card: var(--fx-page);
-  --sd-panel: var(--fx-page);
-  --sd-ink: var(--fx-ink);
+  --sd-card: var(--t-page);
+  --sd-panel: var(--t-page);
+  --sd-ink: var(--t-ink);
   --sd-muted: rgba(33, 25, 18, .74);
-  --tfr-btn: var(--fx-ink);
-  --tfr-btn-ink: var(--fx-page);
-  background: var(--fx-page);
-  color: var(--fx-ink);
-  font-family: var(--fx-ss);
+  --tfr-btn: var(--t-ink);
+  --tfr-btn-ink: var(--t-page);
+  background: var(--t-page);
+  color: var(--t-ink);
+  font-family: var(--t-ss);
   -webkit-font-smoothing: antialiased;
 }
-html.flip-2027 main.sd .sd-desk { --font-body: var(--fx-ss); --font-display: var(--fx-ss); --sd-card: var(--fx-page); --sd-panel: var(--fx-page); }
+html.flip-2027 main.sd .sd-desk { --font-body: var(--t-ss); --font-display: var(--t-ss); --sd-card: var(--t-page); --sd-panel: var(--t-page); }
 
 /* The dark: lamp black and linen (system/tfr.css .t-dark). */
 html.flip-2027[data-sd-theme="dark"] {
@@ -79,7 +79,7 @@ html.flip-2027[data-sd-theme="dark"] .fx-scr-plate { border-bottom: 1px solid #4
 
 /* ── The passage bar ────────────────────────────────────────────────── */
 html.flip-2027 .sd .sd-bar {
-  background: var(--fx-page);
+  background: var(--t-page);
   border-bottom: 1px solid var(--color-rule);
   padding: 0;
   margin: 0;
@@ -117,14 +117,14 @@ html.flip-2027 .sd .sd-canon-tabs .faith-view-toggle-tab {
   border-left: 1px solid rgba(33, 25, 18, .36);
   border-radius: 0;
   background: none;
-  color: var(--fx-ink);
-  font: 600 14px/1 var(--fx-ss);
+  color: var(--t-ink);
+  font: 600 14px/1 var(--t-ss);
   letter-spacing: 0;
   text-transform: none;
 }
 html.flip-2027 .sd .sd-canon-tabs .faith-view-toggle-tab:first-child { border-left: 0; }
 html.flip-2027 .sd .sd-canon-tabs .faith-view-toggle-tab:hover { background: rgba(33, 25, 18, .045); }
-html.flip-2027 .sd .sd-canon-tabs .faith-view-toggle-tab[aria-selected="true"] { background: var(--fx-ink); color: var(--fx-page); }
+html.flip-2027 .sd .sd-canon-tabs .faith-view-toggle-tab[aria-selected="true"] { background: var(--t-ink); color: var(--t-page); }
 html.flip-2027 .sd .sd-canon-tabs .faith-view-toggle-tab::after { display: none; }
 html.flip-2027[data-sd-theme="dark"] .sd .sd-canon-tabs,
 html.flip-2027[data-sd-theme="dark"] .sd .sd-canon-tabs .faith-view-toggle-tab { border-color: rgba(237, 229, 210, .42); color: #EDE5D2; }
@@ -140,7 +140,7 @@ html.flip-2027 .sd .sd-bar-inner {
 html.flip-2027 .sd .bible-control { margin: 0; min-width: 0; }
 /* The selects name themselves (John, 1, ESV) as in the mockup; the labels stay for screen readers. */
 html.flip-2027 .sd .sd-bar .bible-control-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-html.flip-2027 .sd .sd-fixed-text-name { font: 600 15px/38px var(--fx-ss); }
+html.flip-2027 .sd .sd-fixed-text-name { font: 600 15px/38px var(--t-ss); }
 html.flip-2027 .sd .bible-control select {
   height: 38px;
   min-height: 38px;
@@ -148,8 +148,8 @@ html.flip-2027 .sd .bible-control select {
   border: 1px solid rgba(33, 25, 18, .36);
   border-radius: 3px;
   background-color: #fff;
-  color: var(--fx-ink);
-  font: 600 15px/1 var(--fx-ss);
+  color: var(--t-ink);
+  font: 600 15px/1 var(--t-ss);
   appearance: none;
   -webkit-appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23211912' stroke-width='1.6'/%3E%3C/svg%3E");
@@ -159,7 +159,7 @@ html.flip-2027 .sd .bible-control select {
   cursor: pointer;
 }
 html.flip-2027 .sd .bible-control--chapter select { min-width: 72px; }
-html.flip-2027 .sd .bible-control select:focus { outline: 3px solid var(--fx-ochre); outline-offset: 2px; border-color: var(--fx-ink); }
+html.flip-2027 .sd .bible-control select:focus { outline: 3px solid var(--t-ochre); outline-offset: 2px; border-color: var(--t-ink); }
 html.flip-2027[data-sd-theme="dark"] .sd .bible-control select {
   background-color: rgba(237, 229, 210, .08);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23EDE5D2' stroke-width='1.6'/%3E%3C/svg%3E");
@@ -180,17 +180,17 @@ html.flip-2027 .sd .sd-comm-toggle {
   padding: 0 11px;
   border: 1px solid rgba(33, 25, 18, .36);
   border-radius: 3px;
-  background: var(--fx-page);
-  color: var(--fx-ink);
-  font: 600 14px/1 var(--fx-ss);
+  background: var(--t-page);
+  color: var(--t-ink);
+  font: 600 14px/1 var(--t-ss);
   letter-spacing: 0;
   text-transform: none;
   box-shadow: none;
 }
 html.flip-2027 .sd .bible-nav-btn { width: 38px; padding: 0; }
 html.flip-2027 .sd .bible-nav-btn:hover,
-html.flip-2027 .sd .sd-comm-toggle:hover { border-color: var(--fx-ink); background: var(--fx-page); color: var(--fx-ink); }
-html.flip-2027 .sd .sd-comm-toggle[aria-expanded="true"] { background: var(--fx-ink); border-color: var(--fx-ink); color: var(--fx-page); }
+html.flip-2027 .sd .sd-comm-toggle:hover { border-color: var(--t-ink); background: var(--t-page); color: var(--t-ink); }
+html.flip-2027 .sd .sd-comm-toggle[aria-expanded="true"] { background: var(--t-ink); border-color: var(--t-ink); color: var(--t-page); }
 html.flip-2027 .sd .sd-comm-toggle span { font-weight: 400; letter-spacing: 0; }
 html.flip-2027 .sd .sd-comm-toggle { order: 2; align-self: center; margin-left: auto; }
 html.flip-2027[data-sd-theme="dark"] .sd .bible-nav-btn,
@@ -198,16 +198,16 @@ html.flip-2027[data-sd-theme="dark"] .sd .sd-comm-toggle { background: #211912; 
 html.flip-2027[data-sd-theme="dark"] .sd .sd-comm-toggle[aria-expanded="true"] { background: #EDE5D2; color: #211912; }
 
 /* The commentaries drop-down under the bar. */
-html.flip-2027 .sd .sd-comm-panel { background: var(--fx-page); border-bottom: 2px solid var(--fx-ink); }
+html.flip-2027 .sd .sd-comm-panel { background: var(--t-page); border-bottom: 2px solid var(--t-ink); }
 html.flip-2027[data-sd-theme="dark"] .sd .sd-comm-panel { background: #211912; border-bottom-color: #EDE5D2; }
 
 /* ── The view bar: layout split and Dark ────────────────────────────── */
 html.flip-2027 .sd .sd-viewbar { max-width: 1440px; padding-inline: max(16px, 4vw); }
-html.flip-2027 .sd .sd-seg { border: 1px solid rgba(33, 25, 18, .36); border-radius: 3px; overflow: hidden; background: var(--fx-page); }
-html.flip-2027 .sd .sd-seg button { width: 40px; height: 38px; border: 0; border-left: 1px solid rgba(33, 25, 18, .36); border-radius: 0; background: none; color: var(--fx-ink); }
+html.flip-2027 .sd .sd-seg { border: 1px solid rgba(33, 25, 18, .36); border-radius: 3px; overflow: hidden; background: var(--t-page); }
+html.flip-2027 .sd .sd-seg button { width: 40px; height: 38px; border: 0; border-left: 1px solid rgba(33, 25, 18, .36); border-radius: 0; background: none; color: var(--t-ink); }
 html.flip-2027 .sd .sd-seg button:first-child { border-left: 0; }
-html.flip-2027 .sd .sd-seg button[aria-checked="true"] { background: var(--fx-ink); color: var(--fx-page); }
-html.flip-2027 .sd .sd-theme-btn { width: 38px; height: 38px; border: 1px solid rgba(33, 25, 18, .36); border-radius: 3px; background: var(--fx-page); color: var(--fx-ink); }
+html.flip-2027 .sd .sd-seg button[aria-checked="true"] { background: var(--t-ink); color: var(--t-page); }
+html.flip-2027 .sd .sd-theme-btn { width: 38px; height: 38px; border: 1px solid rgba(33, 25, 18, .36); border-radius: 3px; background: var(--t-page); color: var(--t-ink); }
 html.flip-2027[data-sd-theme="dark"] .sd .sd-seg,
 html.flip-2027[data-sd-theme="dark"] .sd .sd-theme-btn { background: #211912; border-color: rgba(237, 229, 210, .42); color: #EDE5D2; }
 html.flip-2027[data-sd-theme="dark"] .sd .sd-seg button { border-color: rgba(237, 229, 210, .42); color: #EDE5D2; }
@@ -226,19 +226,19 @@ html.flip-2027[data-sd-theme="dark"] .sd .sd-text { background: transparent; }
 html.flip-2027 .sd .bible-chapter-header { text-align: left; margin-bottom: 18px; }
 html.flip-2027 .sd .sd-chapter-h1 .bible-chapter-eyebrow {
   margin: 0 0 6px;
-  font: 600 12px/1.3 var(--fx-ss);
+  font: 600 12px/1.3 var(--t-ss);
   letter-spacing: .2em;
   text-transform: uppercase;
-  color: var(--fx-madder);
+  color: var(--t-madder);
 }
-html.flip-2027[data-sd-theme="dark"] .sd .sd-chapter-h1 .bible-chapter-eyebrow { color: var(--fx-ochre); }
+html.flip-2027[data-sd-theme="dark"] .sd .sd-chapter-h1 .bible-chapter-eyebrow { color: var(--t-ochre); }
 html.flip-2027 .sd .sd-chapter-h1 .bible-chapter-heading {
-  font: 400 var(--fx-d3)/.98 var(--fx-fell);
+  font: 400 var(--t-d-3)/.98 var(--t-fell);
   letter-spacing: -.012em;
 }
 html.flip-2027 .sd .sd-hint { text-align: left; margin: 0 0 22px; font-size: 15px; color: var(--sd-muted); }
 html.flip-2027 .sd .sd-chapter-content {
-  font-family: var(--fx-ss);
+  font-family: var(--t-ss);
   font-size: 20px;
   line-height: 1.65;
   font-variant-numeric: oldstyle-nums proportional-nums;
@@ -254,19 +254,19 @@ html.flip-2027 .sd .sd-chapter-content .bible-verse.is-active {
 html.flip-2027[data-sd-theme="dark"] .sd .sd-chapter-content .bible-verse.is-active { background: rgba(196, 152, 63, .24); }
 html.flip-2027 .sd .sd-chapter-content .bible-verse > sup,
 html.flip-2027 .sd .sd-chapter-content sup {
-  font: 600 .6em/0 var(--fx-ss);
+  font: 600 .6em/0 var(--t-ss);
   color: rgba(33, 25, 18, .64);
   font-variant-numeric: lining-nums;
 }
-html.flip-2027 .sd .sd-chapter-content .bible-verse.is-active > sup { color: var(--fx-madder); }
+html.flip-2027 .sd .sd-chapter-content .bible-verse.is-active > sup { color: var(--t-madder); }
 html.flip-2027[data-sd-theme="dark"] .sd .sd-chapter-content sup { color: #B4AB98; }
-html.flip-2027[data-sd-theme="dark"] .sd .sd-chapter-content .bible-verse.is-active > sup { color: var(--fx-ochre); }
+html.flip-2027[data-sd-theme="dark"] .sd .sd-chapter-content .bible-verse.is-active > sup { color: var(--t-ochre); }
 html.flip-2027 .sd .sd-attribution { max-width: 1440px; padding-inline: max(16px, 4vw); font-size: 13.5px; color: rgba(33, 25, 18, .64); }
 
 /* ── The verse panel ────────────────────────────────────────────────── */
 html.flip-2027 .sd .sd-side {
   border: 0;
-  border-top: 2px solid var(--fx-ink);
+  border-top: 2px solid var(--t-ink);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
@@ -275,13 +275,13 @@ html.flip-2027[data-sd-theme="dark"] .sd .sd-side { border-top-color: #EDE5D2; }
 html.flip-2027 .sd .sd-side .sd-panel-head { padding: 16px 0 14px; border-bottom: 1px solid var(--color-rule); }
 html.flip-2027 .sd .sd-eyebrow,
 html.flip-2027 .sd .sd-panel .sd-eyebrow {
-  font: 600 12px/1.3 var(--fx-ss);
+  font: 600 12px/1.3 var(--t-ss);
   letter-spacing: .2em;
   text-transform: uppercase;
-  color: var(--fx-madder);
+  color: var(--t-madder);
 }
-html.flip-2027[data-sd-theme="dark"] .sd .sd-eyebrow { color: var(--fx-ochre); }
-html.flip-2027 .sd .sd-panel-ref { font: 400 var(--fx-d3)/1 var(--fx-fell); letter-spacing: -.012em; }
+html.flip-2027[data-sd-theme="dark"] .sd .sd-eyebrow { color: var(--t-ochre); }
+html.flip-2027 .sd .sd-panel-ref { font: 400 var(--t-d-3)/1 var(--t-fell); letter-spacing: -.012em; }
 html.flip-2027 .sd .sd-desk-link,
 html.flip-2027 .sd .cp-desk.btn,
 html.flip-2027 .sd .cp-tabs .cp-desk {
@@ -289,18 +289,18 @@ html.flip-2027 .sd .cp-tabs .cp-desk {
   align-items: center;
   min-height: 38px;
   padding: 0 12px;
-  border: 1.5px solid var(--fx-ink);
+  border: 1.5px solid var(--t-ink);
   border-radius: 3px;
-  background: var(--fx-ink);
-  color: var(--fx-page);
-  font: 600 14px/1 var(--fx-ss);
+  background: var(--t-ink);
+  color: var(--t-page);
+  font: 600 14px/1 var(--t-ss);
   letter-spacing: 0;
   text-transform: none;
   text-decoration: none;
 }
 html.flip-2027 .sd .sd-desk-link::after { content: none; }
 html.flip-2027 .sd .sd-desk-link:hover,
-html.flip-2027 .sd .cp-tabs .cp-desk:hover { background: var(--fx-ultra); border-color: var(--fx-ultra); color: var(--fx-linen); }
+html.flip-2027 .sd .cp-tabs .cp-desk:hover { background: var(--t-ultra); border-color: var(--t-ultra); color: var(--t-linen); }
 html.flip-2027[data-sd-theme="dark"] .sd .sd-desk-link,
 html.flip-2027[data-sd-theme="dark"] .sd .cp-tabs .cp-desk { background: #EDE5D2; border-color: #EDE5D2; color: #211912; }
 html.flip-2027[data-sd-theme="dark"] .sd .sd-close { border-color: rgba(237, 229, 210, .42); }
@@ -311,7 +311,7 @@ html.flip-2027 .sd .sd-close {
   border-radius: 3px;
   background: none;
   color: inherit;
-  font: 600 14px/1 var(--fx-ss);
+  font: 600 14px/1 var(--t-ss);
   letter-spacing: 0;
   text-transform: none;
 }
@@ -320,9 +320,9 @@ html.flip-2027 .sd .sd-count { font-size: 15px; color: var(--sd-muted); line-hei
 html.flip-2027 .sd .sd-count strong {
   display: block;
   margin-bottom: 4px;
-  font: 400 clamp(44px, 4.6vw, 72px)/.9 var(--fx-fell);
+  font: 400 clamp(44px, 4.6vw, 72px)/.9 var(--t-fell);
   letter-spacing: -.012em;
-  color: var(--fx-ink);
+  color: var(--t-ink);
   font-variant-numeric: lining-nums tabular-nums;
 }
 html.flip-2027[data-sd-theme="dark"] .sd .sd-count strong { color: #EDE5D2; }
@@ -345,42 +345,42 @@ html.flip-2027.flip-2027 .sd .cp-tabs > button:not(.cp-desk) {
   margin-bottom: -1px;
   background: none;
   color: var(--cp-muted);
-  font: 600 15px/1.2 var(--fx-ss);
+  font: 600 15px/1.2 var(--t-ss);
   letter-spacing: 0;
   text-transform: none;
   box-shadow: none;
 }
 html.flip-2027.flip-2027 .sd .cp-tabs > button:not(.cp-desk):hover { color: var(--cp-ink); background: none; }
 html.flip-2027.flip-2027 .sd .cp-tabs > button[aria-pressed="true"],
-html.flip-2027.flip-2027 .sd .cp-tabs > button[aria-selected="true"] { color: var(--cp-ink); border-bottom-color: var(--fx-ochre); background: none; }
+html.flip-2027.flip-2027 .sd .cp-tabs > button[aria-selected="true"] { color: var(--cp-ink); border-bottom-color: var(--t-ochre); background: none; }
 
 /* Folds in the panel: a ruled index entry with a dotted leader, not a card. */
 html.flip-2027 .sd .sd-panel-fold { border: 0; border-bottom: 1px solid var(--color-rule); border-radius: 0; background: none; }
-html.flip-2027 .sd .sd-panel-fold > summary { padding: 13px 0 12px; font: 600 clamp(18px, 1.35vw, 21px)/1.25 var(--fx-ss); }
+html.flip-2027 .sd .sd-panel-fold > summary { padding: 13px 0 12px; font: 600 clamp(18px, 1.35vw, 21px)/1.25 var(--t-ss); }
 html.flip-2027 .sd .sd-panel-fold > summary span { font-weight: 400; font-size: 15px; color: var(--sd-muted); }
 
 /* Small boxed controls drawn by the rail and the commentary pane: square, thin rules. */
 html.flip-2027 .sd :is(.sd-side, .cp-pane, .sd-comm-panel) :is(button, .btn):not(.cp-tabs > *):not(.sd-close):not(.sd-desk-link) {
   border-radius: 3px;
-  font-family: var(--fx-ss);
+  font-family: var(--t-ss);
   letter-spacing: 0;
   text-transform: none;
 }
 html.flip-2027 .sd :is(.sd-side, .cp-pane, .sd-comm-panel) a:not(.btn):not(.sd-desk-link):not(.cp-desk) {
   color: var(--cp-ink);
-  text-decoration-color: var(--fx-ochre);
+  text-decoration-color: var(--t-ochre);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
 }
 html.flip-2027 .sd :is(.sd-side, .cp-pane, .sd-comm-panel) :is(input[type="search"], input[type="text"], select) {
   border-radius: 3px;
-  font-family: var(--fx-ss);
+  font-family: var(--t-ss);
 }
-html.flip-2027.flip-2027 .sd .cp-pane { border: 0; border-radius: 0; box-shadow: none; background: transparent; font-family: var(--fx-ss); }
+html.flip-2027.flip-2027 .sd .cp-pane { border: 0; border-radius: 0; box-shadow: none; background: transparent; font-family: var(--t-ss); }
 /* A chosen commentary, set or language: ink, as the mockup's pressed segments, never the old accent fill. */
 html.flip-2027.flip-2027 .sd :is(.sd-side, .cp-pane, .sd-comm-panel) button[aria-pressed="true"]:not(.cp-tabs > *),
 html.flip-2027.flip-2027 .sd :is(.sd-side, .cp-pane, .sd-comm-panel) button[aria-checked="true"],
-html.flip-2027.flip-2027 .sd :is(.sd-side, .cp-pane, .sd-comm-panel) button.is-active:not(.cp-tabs > *) { background: var(--fx-ink); border-color: var(--fx-ink); color: var(--fx-page); }
+html.flip-2027.flip-2027 .sd :is(.sd-side, .cp-pane, .sd-comm-panel) button.is-active:not(.cp-tabs > *) { background: var(--t-ink); border-color: var(--t-ink); color: var(--t-page); }
 html.flip-2027.flip-2027[data-sd-theme="dark"] .sd :is(.sd-side, .cp-pane, .sd-comm-panel) button[aria-pressed="true"]:not(.cp-tabs > *),
 html.flip-2027.flip-2027[data-sd-theme="dark"] .sd :is(.sd-side, .cp-pane, .sd-comm-panel) button[aria-checked="true"],
 html.flip-2027.flip-2027[data-sd-theme="dark"] .sd :is(.sd-side, .cp-pane, .sd-comm-panel) button.is-active:not(.cp-tabs > *) { background: #EDE5D2; border-color: #EDE5D2; color: #211912; }
@@ -390,19 +390,19 @@ html.flip-2027 .sd .sd-desk { max-width: 1440px; padding-inline: max(16px, 4vw);
 html.flip-2027 .sd .sd-desk .sd-desk-head {
   padding: 0 0 22px;
   border: 0;
-  border-bottom: 2px solid var(--fx-ink);
+  border-bottom: 2px solid var(--t-ink);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
 }
 html.flip-2027[data-sd-theme="dark"] .sd .sd-desk .sd-desk-head { border-bottom-color: #EDE5D2; }
 /* Pressed and hovered states on the desk read --sd-accent: ink here (linen in the dark), as the mockup's segments. */
-html.flip-2027 main.sd .sd-desk { --sd-accent: var(--fx-ink); --vds-on: var(--fx-page); }
+html.flip-2027 main.sd .sd-desk { --sd-accent: var(--t-ink); --vds-on: var(--t-page); }
 html.flip-2027[data-sd-theme="dark"] main.sd .sd-desk { --sd-accent: #EDE5D2; --vds-on: #211912; }
-html.flip-2027 .sd .sd-desk .vdb { --vdb-display: var(--fx-fell); --vdb-body: var(--fx-ss); }
+html.flip-2027 .sd .sd-desk .vdb { --vdb-display: var(--t-fell); --vdb-body: var(--t-ss); }
 html.flip-2027 .sd .sd-desk .vdb-title {
   margin: 0;
-  font: 400 clamp(44px, 5.8vw, 80px)/.9 var(--fx-fell);
+  font: 400 clamp(44px, 5.8vw, 80px)/.9 var(--t-fell);
   letter-spacing: -.012em;
   color: var(--sd-ink);
 }
@@ -410,7 +410,7 @@ html.flip-2027 .sd .sd-desk .vdb-verse { margin: 18px 0 22px; padding: 0; border
 html.flip-2027 .sd .sd-desk .vdb-verse p {
   max-width: 24em;
   margin: 0;
-  font: 400 clamp(24px, 2.7vw, 40px)/1.25 var(--fx-ss);
+  font: 400 clamp(24px, 2.7vw, 40px)/1.25 var(--t-ss);
   letter-spacing: -.01em;
   color: var(--sd-ink);
 }
@@ -424,18 +424,18 @@ html.flip-2027 .sd .sd-desk :is(.vdb-tools .vdb-tool, .vdb-sha .vdb-tool) {
   border-radius: 3px;
   background: transparent;
   color: var(--sd-ink);
-  font: 600 14px/1 var(--fx-ss);
+  font: 600 14px/1 var(--t-ss);
   text-decoration: none;
 }
 html.flip-2027 .sd .sd-desk :is(.vdb-tools .vdb-tool, .vdb-sha .vdb-tool):hover { border-color: var(--sd-ink); }
-html.flip-2027 .sd .sd-desk :is(.vdb-kind, .vdb-pv, .vdb-nt, .vdb-lane, .vdb-more, .vdb-skb, .pw-lanes button, .pw-more button) { border-color: rgba(33, 25, 18, .36); font-family: var(--fx-ss); font-weight: 600; }
+html.flip-2027 .sd .sd-desk :is(.vdb-kind, .vdb-pv, .vdb-nt, .vdb-lane, .vdb-more, .vdb-skb, .pw-lanes button, .pw-more button) { border-color: rgba(33, 25, 18, .36); font-family: var(--t-ss); font-weight: 600; }
 html.flip-2027 .sd .sd-desk :is(.vdb-vsel select, .vdb-tr select, .vdb-cmpsel select) {
   height: 38px;
   padding: 0 34px 0 12px;
   border: 1px solid rgba(33, 25, 18, .36);
   border-radius: 3px;
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23211912' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center / 12px 8px;
-  font: 600 15px/1 var(--fx-ss);
+  font: 600 15px/1 var(--t-ss);
   appearance: none;
   -webkit-appearance: none;
 }
@@ -445,51 +445,51 @@ html.flip-2027[data-sd-theme="dark"] .sd .sd-desk :is(.vdb-vsel select, .vdb-tr 
   border-color: rgba(237, 229, 210, .42);
   color: #EDE5D2;
 }
-html.flip-2027 .sd .sd-desk .vdb-gh { font-family: var(--fx-ss); }
+html.flip-2027 .sd .sd-desk .vdb-gh { font-family: var(--t-ss); }
 html.flip-2027 .sd .sd-desk .vdb-band { border-top: 2px solid var(--sd-ink); }
-html.flip-2027 .sd .sd-desk a:not(.vdb-tool):not(.vdb-arrow):not(.btn) { text-decoration-color: var(--fx-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+html.flip-2027 .sd .sd-desk a:not(.vdb-tool):not(.vdb-arrow):not(.btn) { text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 
 /* ── The account gate (signed out) ─────────────────────────────────── */
 html.flip-2027 .tfr-account-overlay { background: rgba(33, 25, 18, .55); }
 html.flip-2027 .tfr-account-dialog {
   border: 0;
   border-radius: 3px;
-  background: var(--fx-linen);
-  color: var(--fx-ink);
-  font-family: var(--fx-ss);
+  background: var(--t-linen);
+  color: var(--t-ink);
+  font-family: var(--t-ss);
   box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .7);
 }
-html.flip-2027 .tfr-account-dialog h2 { font: 400 clamp(32px, 3.4vw, 44px)/1 var(--fx-fell); letter-spacing: -.012em; }
+html.flip-2027 .tfr-account-dialog h2 { font: 400 clamp(32px, 3.4vw, 44px)/1 var(--t-fell); letter-spacing: -.012em; }
 html.flip-2027 .tfr-account-dialog .tfr-account-eyebrow {
-  font: 600 12px/1.3 var(--fx-ss);
+  font: 600 12px/1.3 var(--t-ss);
   letter-spacing: .2em;
   text-transform: uppercase;
-  color: var(--fx-madder);
+  color: var(--t-madder);
 }
 html.flip-2027 .tfr-account-dialog input {
   height: 44px;
   padding: 0 12px;
   border: 1px solid rgba(33, 25, 18, .42);
   border-radius: 3px;
-  background: var(--fx-linen-hi);
-  font: 400 16px var(--fx-ss);
+  background: var(--t-linen-hi);
+  font: 400 16px var(--t-ss);
 }
 html.flip-2027 :is(#page, body) .tfr-account-dialog .tfr-account-form .digest-submit {
   min-height: 44px;
   border: 0;
   border-radius: 3px;
-  background: var(--fx-ink);
-  color: var(--fx-linen);
+  background: var(--t-ink);
+  color: var(--t-linen);
   padding: 0 20px;
-  font: 600 15px/1 var(--fx-ss);
+  font: 600 15px/1 var(--t-ss);
   letter-spacing: 0;
   text-transform: none;
 }
-html.flip-2027 :is(#page, body) .tfr-account-dialog .tfr-account-form .digest-submit:hover { background: var(--fx-ultra); color: var(--fx-linen); }
+html.flip-2027 :is(#page, body) .tfr-account-dialog .tfr-account-form .digest-submit:hover { background: var(--t-ultra); color: var(--t-linen); }
 html.flip-2027 .tfr-account-dialog a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: var(--fx-ochre);
+  text-decoration-color: var(--t-ochre);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 4px;
 }
