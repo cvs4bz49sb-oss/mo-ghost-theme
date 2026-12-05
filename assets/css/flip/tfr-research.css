@@ -14,14 +14,14 @@ html.flip-2027 .fxr-plate .fxr-art { width: min(100%, 340px) }
 html.flip-2027 .fxr-plate .fxr-art .t-blk { background: var(--t-ochre) }
 html.flip-2027 .fxr-plate .fxr-art img { border-radius: var(--t-r) }
 html.flip-2027 .fxr-plate .fxr-art figcaption { margin: calc(5.2% + 10px) 0 clamp(20px, 2.6vw, 36px); color: var(--t-fg-2) }
-/* The block shows 8% of the image's height below it; the caption starts under the block, not on it */
-html.flip-2027 .fxr-plate--tall .fxr-art { width: min(100%, 260px) }
-html.flip-2027 .fxr-plate--tall .fxr-art figcaption { margin-top: calc(11.5% + 10px) }
 @media (max-width: 560px) {
   html.flip-2027 .fxr-plate .fxr-plate-body { padding-bottom: 26px }
   html.flip-2027 .fxr-plate .fxr-art { width: 62%; margin-top: 0 }
-  html.flip-2027 .fxr-plate--tall .fxr-art { width: 46% }
 }
+/* A working tool's plate (no img): the ground and its title in one column, as short as the reading tools' plate. */
+html.flip-2027 .t-plate.fxr-plate--bare { padding-top: clamp(28px, 3.6vw, 56px) }
+html.flip-2027 .t-plate.fxr-plate--bare > .t-wrap { grid-template-columns: minmax(0, 1fr) }
+html.flip-2027 .t-plate.fxr-plate--bare .fxr-plate-body { padding-bottom: clamp(28px, 3.6vw, 52px) }
 
 /* ============ 2. The directory of tools (partials/flip/tfr-research-index.hbs) ============ */
 html.flip-2027 .fxr-dir { padding-block: clamp(36px, 4.6vw, 64px) clamp(28px, 3.6vw, 48px); background: var(--t-page) }
@@ -315,18 +315,9 @@ html.flip-2027 body.web-page .fxr-cn-plate .t-crumb { margin: 0 0 14px; color: v
 html.flip-2027 body.web-page .fxr-cn-plate .t-crumb a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--t-rule-2) }
 html.flip-2027 body.web-page #explorer .fxr-cn-plate h1 { margin: 0 0 12px; max-width: none; font: 400 44px/.92 var(--t-fell); letter-spacing: -.012em; color: var(--t-fg) }
 html.flip-2027 body.web-page #explorer .fxr-cn-plate .t-lede { margin: 0 0 22px; font: 400 15px/1.55 var(--t-ss); color: var(--t-fg-2) }
-html.flip-2027 body.web-page .fxr-cn-plate .fxr-art { width: 86%; margin: 0 0 0 auto }
-html.flip-2027 body.web-page .fxr-cn-plate .fxr-art .t-blk { background: var(--t-ochre) }
-html.flip-2027 body.web-page .fxr-cn-plate .fxr-art img { border-radius: var(--t-r) }
-html.flip-2027 body.web-page .fxr-cn-plate .fxr-art figcaption { margin: calc(5.2% + 10px) 0 18px; font-size: 12px; color: var(--t-fg-2) }
 @media (max-width: 760px) {
   html.flip-2027 body.web-page .fxr-cn-plate { margin: 0 -16px 16px; padding: 20px 16px 0 }
   html.flip-2027 body.web-page #explorer .fxr-cn-plate h1 { font-size: 40px }
-  html.flip-2027 body.web-page .fxr-cn-plate > :is(.t-crumb, h1, .t-lede) { max-width: 60% }
-  html.flip-2027 body.web-page .fxr-cn-plate { display: grid; grid-template-columns: minmax(0, 1fr) 38%; column-gap: 16px; align-items: end }
-  html.flip-2027 body.web-page .fxr-cn-plate > :is(.t-crumb, h1, .t-lede) { grid-column: 1; max-width: none }
-  html.flip-2027 body.web-page .fxr-cn-plate .fxr-art { grid-column: 2; grid-row: 1 / span 3; width: 100% }
-  html.flip-2027 body.web-page .fxr-cn-plate .fxr-art figcaption { display: none }
 }
 html.flip-2027 body.web-page .fxr-cn-plate .t-crumb { letter-spacing: .14em }
 /* The atlas's own controls: system tabs for its views and layouts, ruled examples, quiet method text */
@@ -362,6 +353,8 @@ html.flip-2027:not([data-theme="dark"]):not([data-theme="sepia"]) .faith-port-de
 html.flip-2027 .faith-port-desk-page { --sans: var(--t-ss); --serif: var(--t-ss); height: calc(100dvh - var(--flip-head, 80px)); border-top: 2px solid var(--t-rule-3) }
 /* The bars scroll with the page now that a plate sits above them, so they stay under the site menu (rule 12) */
 html.flip-2027 .faith-port-desk-page > header { position: relative; z-index: 2; padding: 10px var(--t-g) }
+/* fr-reading-system.css pads every body > header to 4px 8px on phones when #dTitle is on the page; the plate keeps its own */
+html.flip-2027 body:has(#dTitle) > .fxr-plate { padding: clamp(28px, 3.6vw, 56px) 0 0 }
 html.flip-2027 .faith-port-desk-page .desk-workspace-bar { z-index: 3; padding: 8px var(--t-g); font-family: var(--t-ss) }
 html.flip-2027 .faith-port-desk-page #dTitle { font: 600 var(--t-h-1)/1.25 var(--t-ss) }
 html.flip-2027 .faith-port-desk-page #wc { font: 400 13px var(--t-ss); color: var(--t-fg-2) }
