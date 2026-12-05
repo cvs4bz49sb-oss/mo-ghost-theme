@@ -39,6 +39,11 @@
 
   <header class="fdlr-hero">
     <div class="fdlr-col">
+      {{!-- The season's painting, chosen by flip/daily-liturgy-reader.js from today's church season. --}}
+      <figure class="fdlr-art" data-fdlr-art data-src="{{asset "images/flip/daily-liturgy/reader/tanner-annunciation.webp"}}" hidden>
+        <span class="fdlr-artbk"><i class="fdlr-slab" aria-hidden="true"></i><span class="fdlr-frame"><img alt="" /></span></span>
+        <figcaption></figcaption>
+      </figure>
       <img class="fdlr-hlogo" src="{{asset "images/flip/daily-liturgy/daily-liturgy-logo-light.svg"}}" width="1065" height="324" alt="The Daily Liturgy" />
       <h1 class="fdlr-title" data-dlr-title data-fdlr-heading>Loading&hellip;</h1>
       <p class="fdlr-season" data-dlr-season></p>
@@ -93,15 +98,14 @@
           <button type="button" class="is-active" data-dlr-expand="expand">Expand Scripture</button>
           <button type="button" data-dlr-expand="collapse">Collapse</button>
         </div>
-        {{!-- Translations stay a paid-member feature, as live. --}}
-        {{#if @member.paid}}
+        {{!-- Every member gets translations in this design (Ian, Dec 5). The
+             old design keeps them paid-only. mo-bible rate-limits by IP. --}}
         <select class="fdlr-select" data-dlr-translation-select aria-label="Translation">
           <option value="ESV">ESV</option>
           <option value="CSB">CSB</option>
           <option value="NASB">NASB</option>
           <option value="KJV">KJV</option>
         </select>
-        {{/if}}
       </div>
     </details>
 
@@ -528,11 +532,14 @@
 
 {{#> flip/new}}<script src="{{asset "js/flip/dl-prune.js"}}"></script>{{/flip/new}}
 <script src="{{asset "js/lib/dl-scripture.js"}}&amp;frv=1a4b4027e5db272e"></script>
-<script src="{{asset "js/daily-liturgy-reader.js"}}&amp;frv=829c5ca1f47aab62"></script>
+<script src="{{asset "js/daily-liturgy-reader.js"}}&amp;frv=c9390a62dd47fb70"></script>
 <script src="{{asset "js/app-liturgy.js"}}" defer></script>
 <script src="{{asset "js/dl-follow.js"}}" defer></script>
 <script src="{{asset "js/app-player.js"}}" defer></script>
-{{#> flip/new}}<script src="{{asset "js/flip/daily-liturgy-reader.js"}}" defer></script>{{/flip/new}}
+{{#> flip/new}}
+<script src="{{asset "js/flip/church-season.js"}}" defer></script>
+<script src="{{asset "js/flip/daily-liturgy-reader.js"}}" defer></script>
+{{/flip/new}}
 
 {{else}}
 {{!-- Not signed in: show gate --}}
@@ -542,6 +549,11 @@
 <main class="flip-new fdlr fdlr-gated" data-flip-prune data-fdlr>
   <header class="fdlr-hero" data-dlm-gate>
     <div class="fdlr-col">
+      {{!-- The season's painting, chosen by flip/daily-liturgy-reader.js from today's church season. --}}
+      <figure class="fdlr-art" data-fdlr-art data-src="{{asset "images/flip/daily-liturgy/reader/tanner-annunciation.webp"}}" hidden>
+        <span class="fdlr-artbk"><i class="fdlr-slab" aria-hidden="true"></i><span class="fdlr-frame"><img alt="" /></span></span>
+        <figcaption></figcaption>
+      </figure>
       <img class="fdlr-hlogo" src="{{asset "images/flip/daily-liturgy/daily-liturgy-logo-light.svg"}}" width="1065" height="324" alt="The Daily Liturgy" />
       <h1 class="fdlr-title" data-dlm-hero-title data-fdlr-heading hidden></h1>
       <p class="fdlr-season" data-dlm-hero-season hidden></p>
@@ -581,5 +593,8 @@
 {{/flip/old}}
 {{#> flip/new}}<script src="{{asset "js/flip/dl-prune.js"}}"></script>{{/flip/new}}
 <script src="{{asset "js/app-liturgy.js"}}" defer></script>
-{{#> flip/new}}<script src="{{asset "js/flip/daily-liturgy-reader.js"}}" defer></script>{{/flip/new}}
+{{#> flip/new}}
+<script src="{{asset "js/flip/church-season.js"}}" defer></script>
+<script src="{{asset "js/flip/daily-liturgy-reader.js"}}" defer></script>
+{{/flip/new}}
 {{/if}}
