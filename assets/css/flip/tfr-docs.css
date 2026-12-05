@@ -53,7 +53,7 @@ html.flip-2027 main.faith-doc .faith-doc-header .faith-doc-description {
   text-align: left; margin: clamp(16px, 2vw, 24px) 0 0; max-width: 34em; color: rgba(237,229,210,.82);
   font: 400 18px/1.55 var(--t-ss);
 }
-html.flip-2027 main.faith-doc .faith-doc-header .faith-doc-actions { justify-content: flex-start; margin-top: 22px }
+html.flip-2027 main.faith-doc .faith-doc-header .faith-doc-actions { justify-content: flex-start; align-items: flex-start; margin-top: 22px }
 html.flip-2027 main.faith-doc .faith-doc-header .faith-doc-actions:empty { display: none }
 
 /* The introduction, folded */
@@ -316,3 +316,15 @@ html.flip-2027 main.faith-memorize .faith-memorize-back a {
   html.flip-2027 main.faith-doc .faith-section-summary-inner { grid-template-columns: minmax(0, 1fr) }
   html.flip-2027 :is(main.faith-doc, main.faith-memorize) { --t-read: 18px }
 }
+
+/* The Contents button on the plate: the system's outline button, in linen on ink */
+html.flip-2027 main.faith-doc .faith-doc-header .faith-doc-actions::before,
+html.flip-2027 main.faith-doc .faith-doc-header .faith-doc-actions::after { display: none }
+html.flip-2027 main.faith-doc .faith-doc-header .faith-doc-toc-toggle {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; margin: 0;
+  border: 2px solid var(--t-linen); border-radius: var(--t-r); background: none; color: var(--t-linen); box-shadow: none;
+  font: 600 var(--t-s)/1 var(--t-ss); letter-spacing: 0; text-transform: none; cursor: pointer;
+}
+html.flip-2027 main.faith-doc .faith-doc-header .faith-doc-toc-toggle:hover { background: var(--t-ochre); border-color: var(--t-ochre); color: var(--t-ink) }
+html.flip-2027 main.faith-doc .faith-doc-header .faith-doc-toc-toggle-icon span { background: currentColor }
+html.flip-2027 main.faith-doc .faith-doc-header .faith-doc-rule { display: none }
