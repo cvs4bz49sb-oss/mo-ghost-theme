@@ -1,0 +1,654 @@
+/* TFR Author, 2027 design (FLIP-PREP row 11). Loaded inside {{#> flip/new}}
+   by custom-faith-author.hbs only; every rule is under html.flip-2027.
+
+   A restyle of the room the port and faith-author-redesign.js draw, not a
+   new renderer. Nothing here moves a node: the room's head (crumbs, name,
+   dates, links, portrait) is laid onto an umber plate by the grid it
+   already sits in, and the rest takes the TFR system's type and color
+   through the tokens the port and the redesign already read.
+
+   The prefix R below is the redesign's own, with html.flip-2027 in front:
+     html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile)
+   so every rule outranks faith-author-redesign.css and the port's sheets
+   without !important, and covers authors with and without a room.
+
+   Mockup: website/previews/tfr-pages-2026-12/author/ (MOCA). */
+
+/* ── The room's working tokens ─────────────────────────────────────────── */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) {
+  --ax-fg: var(--fx-ink);
+  --ax-fg-2: var(--fx-fg-2);
+  --ax-fg-3: var(--fx-fg-3);
+  --ax-rule: var(--fx-rule);
+  --ax-rule-2: var(--fx-rule-2);
+  --ax-rule-3: var(--fx-ink);
+  --ax-leader: var(--fx-leader);
+  --ax-hot: var(--fx-madder);
+  --ax-ul: var(--fx-ochre);
+  --ax-well: #fff;
+  --ax-hov: var(--fx-hov);
+  --ah-body: var(--fx-ss);
+  --font-body: var(--fx-ss);
+  font-family: var(--fx-ss);
+  -webkit-font-smoothing: antialiased;
+}
+/* Light: the port's and the redesign's own tokens, repointed to the page ground. */
+html.flip-2027:not([data-sd-theme="dark"]) main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) {
+  --bg: var(--fx-page); --bg-warm: var(--fx-page); --card: #fff; --card-bg: #fff; --panel: var(--fx-page); --paper: #fff;
+  --fg: var(--fx-ink); --head: var(--fx-ink); --muted: var(--fx-fg-3); --faint: var(--fx-fg-3);
+  --border: var(--fx-rule); --line: var(--fx-rule); --accent: var(--fx-madder); --accent-soft: var(--fx-linen-hi);
+  --color-dark: var(--fx-ink); --color-page: var(--fx-page); --color-muted: var(--fx-fg-3);
+  --color-rule: var(--fx-rule); --color-card-border: var(--fx-rule); --color-secondary: var(--fx-madder);
+  --ah-ink: var(--fx-ink); --ah-muted: var(--fx-fg-3); --ah-rule: var(--fx-rule); --ah-card: #fff;
+  --ah-brand: var(--fx-madder); --ah-accent: var(--fx-madder);
+  --por-ground: var(--fx-linen); --por-rule: var(--fx-rule-2); --por-ink: var(--fx-umber);
+  background: var(--fx-page);
+  color: var(--fx-ink);
+  box-shadow: 0 0 0 100vmax var(--fx-page);
+  clip-path: inset(0 -100vmax);
+}
+/* Dark keeps the room's own dark ground (shared with Scripture and the Desk); only the accents change. */
+html.flip-2027[data-sd-theme="dark"] main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) {
+  --ax-fg: #e9e9e5;
+  --ax-fg-2: rgba(233, 233, 229, .82);
+  --ax-fg-3: rgba(233, 233, 229, .66);
+  --ax-rule: #454740;
+  --ax-rule-2: #6b6d65;
+  --ax-rule-3: #e9e9e5;
+  --ax-leader: rgba(233, 233, 229, .4);
+  --ax-hot: var(--fx-ochre);
+  --ax-well: #2b2c29;
+  --ax-hov: rgba(233, 233, 229, .08);
+}
+
+/* The section plate steps aside on a room: the room's own head is the plate. */
+html.flip-2027 body:has(main:is(#page, #frAuthorOwn).research-room > .rx-profile) .fx-author-plate { display: none; }
+html.flip-2027 body.research-page { background: var(--fx-page); }
+
+/* ── The plate: the room's head on umber ───────────────────────────────── */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  column-gap: clamp(24px, 4vw, 72px);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile)::before {
+  content: "";
+  grid-column: 1 / -1;
+  grid-row: 1 / 6;
+  /* Up through the room's top padding, and down past the last head row. */
+  margin: -42px 0 -44px;
+  background: var(--fx-umber);
+  box-shadow: 0 0 0 100vmax var(--fx-umber);
+  clip-path: inset(0 -100vmax);
+  z-index: 0;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > :is(.crumbs, .ridbar, .rx-profile, .rx-note, .ah-portrait) {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  color: var(--fx-linen);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > * { grid-row: 11; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .crumbs { grid-row: 1; padding-top: clamp(4px, 2vw, 30px); }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ridbar { grid-row: 2; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .rx-profile { grid-row: 4; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .rx-profile ~ .rx-note { grid-row: 5; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-portrait { grid-column: 2; grid-row: 1 / 6; align-self: end; justify-self: end; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-jump { grid-column: 1 / -1; grid-row: 6; margin-top: 44px; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-about { grid-column: 1 / -1; grid-row: 7; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > #rnNotes { grid-column: 1 / -1; grid-row: 8; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-about-more { grid-column: 1 / -1; grid-row: 9; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .rgrid { grid-column: 1 / -1; grid-row: 10; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > * { grid-column: 1 / -1; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > :is(.crumbs, .ridbar, .rx-profile, .rx-note) { grid-column: 1; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .moa-host { grid-row: 12; }
+
+/* Crumbs: caps, linen, quiet underlines. */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .crumbs {
+  margin: 0 0 clamp(14px, 2vw, 24px);
+  font: 600 12px/1.6 var(--fx-ss);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(237, 229, 210, .82);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .crumbs a {
+  padding: 0;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(237, 229, 210, .42);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .crumbs a:hover { border-bottom-color: currentColor; }
+
+/* The name: the page word, IM Fell at display size. */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ridbar {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ridbar h1 {
+  margin: 0 0 clamp(14px, 2vw, 24px);
+  font: 400 clamp(52px, 8vw, 128px)/.88 var(--fx-fell);
+  letter-spacing: -.012em;
+  color: var(--fx-linen);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* Dates and office (the port's deck), then the room's two links as plate buttons. */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .rx-profile {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fx-linen);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .rx-profile > summary { color: rgba(237, 229, 210, .82); }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .rx-profile .deck {
+  margin: 0 0 clamp(20px, 2.4vw, 30px);
+  max-width: 24em;
+  font: 400 clamp(32px, 2.9vw, 42px)/1.08 var(--fx-fell);
+  color: var(--fx-linen);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .rx-profile .ar-stat b { color: var(--fx-linen); }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .rx-profile :is(.ar-stat, .ar-stat span) {
+  border-color: rgba(237, 229, 210, .3);
+  background: none;
+  color: rgba(237, 229, 210, .82);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .rx-profile .ar-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 18px;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .rx-profile .ar-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid var(--fx-linen);
+  border-radius: var(--fx-r);
+  background: none;
+  color: var(--fx-linen);
+  font: 600 15px/1 var(--fx-ss);
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  transition: background var(--fx-dur) var(--fx-ease), border-color var(--fx-dur) var(--fx-ease), color var(--fx-dur) var(--fx-ease);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .rx-profile .ar-links a:first-child { background: var(--fx-linen); color: var(--fx-ink); }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .rx-profile .ar-links a:is(:hover, :focus-visible) {
+  background: var(--fx-ochre);
+  border-color: var(--fx-ochre);
+  color: var(--fx-ink);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .rx-profile .rx-author-bio { color: rgba(237, 229, 210, .82); }
+
+/* Shelves line. */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .rx-profile ~ .rx-note {
+  margin: 0;
+  font: 400 15px/1.5 var(--fx-ss);
+  color: rgba(237, 229, 210, .82);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .rx-profile ~ .rx-note :not(a) { color: inherit; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .rx-profile ~ .rx-note a {
+  color: var(--fx-linen);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--fx-ochre);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .rx-profile ~ .rx-note a:hover { text-decoration-color: currentColor; }
+
+/* The portrait as the plate's art: square, on an offset slate block. An
+   author with no portrait has no art (the initials mark is not shown). */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-portrait {
+  width: min(100%, 300px);
+  margin: 0 0 4px;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-portrait .tfr-por {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: var(--fx-r);
+  background: var(--fx-linen);
+  box-shadow: -24px 24px 0 var(--fx-slate), -24px 24px 40px -10px rgba(0, 0, 0, .35);
+  width: calc(100% - 24px);
+  margin: 0 0 24px 24px;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-portrait:not(:has(img:not([hidden]))) { display: none; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-portrait .tfr-por-credit {
+  max-width: none;
+  margin: 0 0 0 24px;
+  font-size: 12.5px;
+  color: rgba(237, 229, 210, .82);
+}
+
+/* ── The jump line: tabs over the page, Light / Dark at the end ────────── */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-jump {
+  gap: clamp(14px, 2vw, 28px);
+  border-bottom: 1px solid var(--ax-rule);
+  background: var(--bg, var(--fx-page));
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-jump button:not(.ah-theme) {
+  padding: 12px 0 10px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--ax-fg-2);
+  font: 600 15px/1.2 var(--fx-ss);
+  letter-spacing: 0;
+  text-transform: none;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-jump button:not(.ah-theme):hover {
+  color: var(--ax-fg);
+  border-bottom-color: var(--fx-ochre);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .ah-theme {
+  border: 1px solid var(--ax-rule-2);
+  border-radius: var(--fx-r);
+  background: transparent;
+  color: var(--ax-fg);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .ah-theme:hover { border-color: var(--ax-fg); }
+
+/* ── Headings: section heads in IM Fell at display size, small heads in caps ── */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) :is(.pane-topic, #rnHead, .moa-h) {
+  margin: 0 0 .3em;
+  font: 400 clamp(32px, 3.4vw, 52px)/1 var(--fx-fell);
+  letter-spacing: -.012em;
+  text-transform: none;
+  color: var(--ax-fg);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .ah-h3 {
+  margin: 0 0 4px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--ax-rule-3);
+  font: 600 12px/1.3 var(--fx-ss);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ax-fg);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) :is(.pane-meta, .ah-lede, .rgrid .rx-note) { color: var(--ax-fg-2); }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) #room-work-count { color: var(--ax-fg-2); }
+
+/* About: the facts as a ruled list, not a card. */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .ah-facts {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .ah-fact { border-bottom: 1px solid var(--ax-rule); }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .ah-fact dt {
+  font: 600 12px/1.3 var(--fx-ss);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ax-fg-3);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .ah-life { font-size: 18px; line-height: 1.6; }
+
+/* Name lists (Cites most, Cited by, Related): dotted leaders to the count. */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .ah-names li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1px solid var(--ax-rule);
+  border-top: 0;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .ah-names:not(.ah-related) li::after {
+  content: "";
+  order: 1;
+  flex: 1 1 24px;
+  min-width: 24px;
+  border-bottom: 2px dotted var(--ax-leader);
+  transform: translateY(-.28em);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .ah-names li > a { order: 0; font-weight: 600; color: var(--ax-fg); text-decoration: none; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .ah-names li > a:hover { color: var(--ax-hot); }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .ah-names li > span { order: 2; flex: none; color: var(--ax-fg-2); font-variant-numeric: tabular-nums lining-nums; }
+
+/* The era bar: ochre on the rule, square corners. */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .ah-era-bar { border-color: var(--ax-rule-2); border-radius: var(--fx-r); background: transparent; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .ah-era-mark { background: var(--fx-madder); border-radius: 2px; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) :is(.ah-era-seg, .ah-era-swatch) { background: var(--ax-hov); }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) :is(.ah-era-seg, .ah-era-swatch):nth-child(even) { background: transparent; }
+
+/* ── From the library: underlined tabs and ruled rows ─────────────────── */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) #rnNotes .rn-head { border-bottom: 2px solid var(--ax-rule-3); }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) #rnNotes .rn-tabs button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--ax-fg-2);
+  font: 600 15px/1.2 var(--fx-ss);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) #rnNotes .rn-tabs button:is([aria-selected="true"], .on, .is-on) {
+  color: var(--ax-fg);
+  border-bottom-color: var(--fx-ochre);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) #rnNotes .rn-rows > li { border-color: var(--ax-rule); }
+/* Start reading: numbered entries on a rule, not cards; the number is a madder numeral, not a disc. */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) #rnNotes .rn-start li {
+  padding: 14px 0 12px;
+  border: 0;
+  border-top: 2px solid var(--ax-rule-3);
+  border-radius: 0;
+  background: none;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) #rnNotes .rn-n {
+  width: auto;
+  height: auto;
+  min-width: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ax-hot);
+  font: 600 var(--fx-h2)/1 var(--fx-ss);
+  font-variant-numeric: lining-nums;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) #rnNotes .rn-start a { color: var(--ax-fg); font-weight: 600; text-decoration-color: var(--ax-ul); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+
+/* ── The room's tabs (Works, Positions, Scripture, Topics, Reception,
+   Connections, Search): Source Serif 600, ochre under the current one. ── */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .pseg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(14px, 2vw, 28px);
+  border: 0;
+  border-bottom: 1px solid var(--ax-rule);
+  background: none;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .pseg button {
+  margin: 0 0 -1px;
+  padding: 10px 0 9px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--ax-fg-2);
+  font: 600 15px/1.2 var(--fx-ss);
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .pseg button:hover { color: var(--ax-fg); }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .pseg button.on {
+  color: var(--ax-fg);
+  background: none;
+  border-bottom-color: var(--fx-ochre);
+}
+
+/* ── Fields: square, white well, 44px; labels in caps ─────────────────── */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .rx-filters {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) :is(.rx-filters label, .rx-search, .rn-find, .rx-search-in) {
+  font: 600 12px/1.3 var(--fx-ss);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ax-fg-2);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) :is(input[type="search"], input[type="text"], input:not([type]), select) {
+  min-height: 44px;
+  border: 1px solid var(--ax-rule-2);
+  border-radius: var(--fx-r);
+  background-color: var(--ax-well);
+  color: var(--ax-fg);
+  font: 400 16.5px var(--fx-ss);
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) :is(input, select):focus {
+  outline: 3px solid var(--fx-ochre);
+  outline-offset: 2px;
+  border-color: var(--ax-fg);
+}
+
+/* Buttons and chips: boxed, square, never pills. */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) :is(.chip, .rx-button, .rn-all, #sgo, #sask, .moa-btn) {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--ax-rule-2);
+  border-radius: var(--fx-r);
+  background: transparent;
+  color: var(--ax-fg);
+  font: 600 14px/1 var(--fx-ss);
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  box-shadow: none;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) :is(.chip, .rx-button, .rn-all, #sgo, #sask, .moa-btn):hover { border-color: var(--ax-fg); }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) :is(.chip.on, #rin.on, #rout.on) {
+  background: var(--ax-fg);
+  border-color: var(--ax-fg);
+  color: var(--bg, var(--fx-page));
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .rx-text-link {
+  color: var(--ax-fg);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--ax-ul);
+}
+
+/* ── Works: rows, not cards. Title and volume left, Read and Save right. ── */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .rx-work-list {
+  display: block;
+  border-top: 2px solid var(--ax-rule-3);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .rx-work-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 24px;
+  align-items: baseline;
+  min-height: 0;
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--ax-rule);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .rx-work-row h3 {
+  margin: 0;
+  font: 600 16.5px/1.3 var(--fx-ss);
+  letter-spacing: 0;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .rx-work-row h3 a { color: var(--ax-fg); text-decoration: none; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .rx-work-row h3 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--ax-ul);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .rx-work-row :is(.rx-work-reference, p) {
+  margin: 2px 0 0;
+  font-size: 15px;
+  color: var(--ax-fg-2);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .rx-work-actions {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+  white-space: nowrap;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .rx-work-actions .rx-text-link { font: 600 14px var(--fx-ss); }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .rx-work-actions .pinb {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--ax-fg-2);
+  font: 600 14px var(--fx-ss);
+  text-decoration: underline;
+  text-decoration-color: var(--ax-rule-2);
+  text-underline-offset: 4px;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .rx-work-actions .pinb[aria-pressed="true"] { color: var(--ax-hot); }
+/* Text kind marks ("Digital text", "Facsimile"): small caps in madder, no box. */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .rx-work-row h3 :is(span, small) {
+  border: 0;
+  padding: 0 0 0 8px;
+  background: none;
+  color: var(--ax-hot);
+  font: 600 11px/1 var(--fx-ss);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  vertical-align: .15em;
+}
+
+/* ── Scripture: book bars in ochre ─────────────────────────────────────── */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .bkrow {
+  border: 0;
+  border-bottom: 1px solid var(--ax-rule);
+  border-radius: 0;
+  background: none;
+  color: var(--ax-fg);
+  font-family: var(--fx-ss);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .bkrow:hover { background: var(--ax-hov); }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .bkrow i { background: var(--fx-ochre); border-radius: 0; }
+
+/* ── Topics, connections, reception: ruled rows with leaders ───────────── */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) :is(.rx-topic-button, .rx-md-item, .topiclist button) {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--ax-rule);
+  border-radius: 0;
+  background: none;
+  color: var(--ax-fg);
+  font: 400 16.5px/1.35 var(--fx-ss);
+  text-align: left;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) :is(.rx-topic-button, .rx-md-item)::after {
+  content: "";
+  order: 1;
+  flex: 1 1 24px;
+  min-width: 24px;
+  border-bottom: 2px dotted var(--ax-leader);
+  transform: translateY(-.28em);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) :is(.rx-topic-button, .rx-md-item) > small {
+  order: 2;
+  flex: none;
+  font-size: 14px;
+  color: var(--ax-fg-2);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) :is(.rx-topic-button, .rx-md-item, .topiclist button):hover > :first-child { color: var(--ax-hot); }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .rx-md-item.on > :first-child { color: var(--ax-hot); font-weight: 600; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) :is(.rrow, .cd-work, .rn-rows details) { border-color: var(--ax-rule); border-radius: 0; background: none; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .rrow .rera {
+  font: 600 11px/1 var(--fx-ss);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ax-fg-3);
+}
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) :is(.rx-pane, .rx-md-list, .rx-md-detail, .rx-conn-pane) { border-radius: 0; }
+
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .rrow .nm,
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .rrow .nm a { color: var(--ax-fg); font-weight: 600; }
+
+/* Methodology folds stay, quiet. */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .tfr-method-s { color: var(--ax-fg-2); font-size: 14px; }
+
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* ── Tablet and phone ──────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) { grid-template-columns: minmax(0, 1fr) minmax(0, 34%); }
+}
+@media (max-width: 640px) {
+  html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) { grid-template-columns: minmax(0, 1fr); }
+  html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-portrait { grid-column: 1; grid-row: 3; justify-self: end; width: 46%; margin: 0 0 8px; }
+  html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-portrait .tfr-por { box-shadow: -14px 14px 0 var(--fx-slate); width: calc(100% - 14px); margin: 0 0 14px 14px; }
+  html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-portrait .tfr-por-credit { margin-left: 14px; }
+  html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile)::before { margin-bottom: -32px; }
+  html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .ah-jump { margin-top: 32px; }
+  html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .rx-work-row { grid-template-columns: minmax(0, 1fr); }
+  /* The room's tabs stay one line that scrolls sideways, as the live phone strip does. */
+  html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .pseg { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .pseg::-webkit-scrollbar { display: none; }
+  html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .pseg button { flex: none; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) .ar-links a { transition: none; }
+}
+
+/* ── The plate lines up with the room under it ─────────────────────────── */
+html.flip-2027 .fx-author-plate > .fx-wrap { max-width: 1320px; padding-inline: max(24px, env(safe-area-inset-left, 0px)) max(24px, env(safe-area-inset-right, 0px)); }
+html.flip-2027 .fx-author-plate .fx-plate-body { padding-bottom: clamp(40px, 5vw, 72px); }
+
+/* ── The directory (/author/ with no room): not mocked, so a light pass.
+   The port's fields, folds and counts take the system's type and rules. ── */
+html.flip-2027 main#page:not(.research-room) {
+  --bg: var(--fx-page); --card: #fff; --fg: var(--fx-ink); --muted: var(--fx-fg-3);
+  --border: var(--fx-rule); --line: var(--fx-rule); --accent: var(--fx-madder);
+  font-family: var(--fx-ss);
+  color: var(--fx-ink);
+}
+html.flip-2027 main#page:not(.research-room) .rx-filters {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+html.flip-2027 main#page:not(.research-room) :is(.rx-filters label, .rx-search) {
+  font: 600 12px/1.3 var(--fx-ss);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--fx-fg-2);
+}
+html.flip-2027 main#page:not(.research-room) :is(input[type="search"], input[type="text"], select) {
+  min-height: 44px;
+  border: 1px solid var(--fx-rule-2);
+  border-radius: var(--fx-r);
+  background-color: #fff;
+  color: var(--fx-ink);
+  font: 400 16.5px var(--fx-ss);
+  letter-spacing: 0;
+  text-transform: none;
+}
+html.flip-2027 main#page:not(.research-room) :is(input, select):focus { outline: 3px solid var(--fx-ochre); outline-offset: 2px; border-color: var(--fx-ink); }
+html.flip-2027 main#page:not(.research-room) .rx-fold-list { border-top: 2px solid var(--fx-ink); }
+html.flip-2027 main#page:not(.research-room) .rx-fold {
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--fx-rule);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+html.flip-2027 main#page:not(.research-room) .rx-fold > summary { padding-inline: 0; }
+html.flip-2027 main#page:not(.research-room) .rx-fold > summary strong { font: 600 var(--fx-h1)/1.2 var(--fx-ss); letter-spacing: -.005em; color: var(--fx-ink); }
+html.flip-2027 main#page:not(.research-room) .rx-fold > summary:hover strong { color: var(--fx-madder); }
+html.flip-2027 main#page:not(.research-room) :is(.rx-fold-count, #dircount) { color: var(--fx-fg-2); }
+html.flip-2027 main#page:not(.research-room) .rx-fold-preview { font-style: normal; color: var(--fx-fg-3); }
+html.flip-2027 main#page:not(.research-room) .rx-text-link { color: var(--fx-ink); text-decoration-color: var(--fx-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+html.flip-2027 main#page:not(.research-room) .rx-button {
+  min-height: 38px;
+  border: 1px solid var(--fx-rule-2);
+  border-radius: var(--fx-r);
+  background: transparent;
+  color: var(--fx-ink);
+  font: 600 14px/1 var(--fx-ss);
+  letter-spacing: 0;
+  text-transform: none;
+}
+html.flip-2027 main#page:not(.research-room) .rx-button:hover { border-color: var(--fx-ink); }
