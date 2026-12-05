@@ -361,7 +361,7 @@ html.flip-2027 .t-col a:hover { color: var(--t-hot) }
 /* Parallel lanes: each row pairs one source block with its English so the tops line up. */
 html.flip-2027 .t-lanes { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(24px, 3vw, 48px) }
 html.flip-2027 .t-lanes > .t-lh:first-child { border-color: transparent }
-html.flip-2027 .t-lanes > .t-lh { position: sticky; top: var(--t-sticky-top, var(--flip-head, 80px)); z-index: 2; background: var(--t-bg); padding: 10px 0 8px; border-bottom: 1px solid var(--t-rule); margin-bottom: 18px }
+html.flip-2027 .t-lanes > .t-lh { position: sticky; top: var(--t-sticky-top, calc(var(--flip-head, 80px) + var(--t-rail-stick, 0px))); z-index: 2; background: var(--t-bg); padding: 10px 0 8px; border-bottom: 1px solid var(--t-rule); margin-bottom: 18px }
 html.flip-2027 .t-lanes > .t-gut { grid-column: 1; padding-top: .45em }
 html.flip-2027 .t-lanes[data-lanes="en"], html.flip-2027 .t-lanes[data-lanes="src"] { grid-template-columns: 64px minmax(0, var(--t-measure)) }
 html.flip-2027 .t-lanes[data-lanes="en"] [data-lane="src"], html.flip-2027 .t-lanes[data-lanes="src"] [data-lane="en"] { display: none }
@@ -457,6 +457,15 @@ html.flip-2027 .t-ease { transition: opacity var(--t-dur) var(--t-ease), transfo
    first .tfr-rail only, so the rail is one DOM restyled, not two). Under the flip it reads as the mockup's .t-rail:
    seal, name and Beta on the left, flat Source Serif links on the right, the current section underlined in ochre.
    Read, Research and About still open their panels. More (flip only) holds what a narrower screen hides. */
+/* The rail sticks under the site menu and rises with it (faith-received.css, "THE RAIL, FIRST AND PINNED"), and
+   header-behaviors.js publishes its height as --tfr-rail-h. A flip piece that sticks parks under the menu and the rail:
+   top: calc(var(--flip-head, 80px) + var(--t-rail-stick, 0px)). Where the rail does not stick (the reader, Connections)
+   or is absent, --t-rail-stick stays unset and adds nothing. */
+html.flip-2027 body:has(> .tfr-rail):not(:has(#app.faith-port-read-page)):not(.web-page) { --t-rail-stick: var(--tfr-rail-h, 65px) }
+/* The room letters on phones (faith-received.css) park under the old 43px rail; the 2027 rail is taller. Same two
+   states as the old rule (menu shown, menu slid away), measured from the rail itself. */
+html.flip-2027 body:has(> .tfr-rail) [data-room-shell] > [data-room-rail] { top: calc(var(--mo-mast, 61px) + var(--tfr-rail-h, 65px)) }
+html.flip-2027 body:has(> .site-header.is-hidden):has(> .tfr-rail) [data-room-shell] > [data-room-rail] { top: var(--tfr-rail-h, 65px) }
 html.flip-2027 .tfr-rail { background: var(--t-page); color: var(--t-ink); border-top: 0; border-bottom: 1px solid var(--t-rule); font-family: var(--t-ss); -webkit-font-smoothing: antialiased }
 html.flip-2027 .tfr-rail::after { content: none }
 html.flip-2027 .tfr-rail .tfr-rail-inner { width: auto; max-width: 1440px; min-height: 64px; margin-inline: auto; padding: 0 max(var(--t-g), env(safe-area-inset-right, 0px)) 0 max(var(--t-g), env(safe-area-inset-left, 0px)); gap: 0 clamp(14px, 2vw, 28px); flex-wrap: nowrap; overflow: visible }
