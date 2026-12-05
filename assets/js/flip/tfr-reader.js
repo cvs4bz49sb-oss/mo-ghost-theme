@@ -211,6 +211,8 @@
     });
   });
 
+  const read = (k) => { try { return window.localStorage.getItem(k); } catch (e) { return "0"; } };
+  const store = (k, v) => { try { window.localStorage.setItem(k, v); } catch (e) { /* not remembered */ } };
   const isOn = (el) => !!el && (el.getAttribute("aria-pressed") === "true" || el.classList.contains("on") || el.classList.contains("active"));
   const gone = (el) => !el || el.hidden || el.closest("[hidden]:not(.aapop):not(.fr-tools-drawer):not(#reader-volumes)") !== null;
 
@@ -224,6 +226,7 @@
       if (b.classList.contains("fx-ri")) close();
     } else if (b.dataset.fxToggle) {
       const target = $(b.dataset.fxToggle);
+      if (b.dataset.fxToggle === "#m-modern") store(MODERN_KEY, b.dataset.v === "on" ? "1" : "0");
       if (target && isOn(target) !== (b.dataset.v === "on")) target.click();
     } else if (b.closest("[data-fx-theme]")) {
       const want = b.dataset.v;
@@ -290,9 +293,30 @@
     if (label && pj) label.textContent = /col/i.test((document.getElementById("reader-location") || {}).textContent || "") ? "Go to column" : "Go to page";
   }
 
+  /* DEFAULTS (Ian, Dec 5): the Modernizer and the paragraph split start on; both stay in Tools, and a reader who
+     turns one off keeps it off. The split remembers itself (fr_para_split, written only when someone toggles it);
+     the Modernizer does not, so Tools records the reader's choice in fx_modernize. The Modernizer needs an account
+     (feature gate tfr-modernize): it is pressed only when the gate allows it, so a signed-out reader never meets the
+     account prompt on arrival. Presses go through the engines' own buttons, as every Tools control does. */
+  const MODERN_KEY = "fx_modernize";
+  const done = { paras: false, modern: false };
+  function applyDefaults() {
+    const paras = $(".fr-tb-paras");
+    if (!done.paras && paras) {
+      done.paras = true;
+      if (read("fr_para_split") === null && !isOn(paras)) paras.click();
+    }
+    const modern = document.getElementById("m-modern");
+    const gate = window.MOFeatureGate;
+    if (!done.modern && modern && gate) {
+      done.modern = true;
+      if (read(MODERN_KEY) !== "0" && gate.allowed("tfr-modernize") && !isOn(modern)) modern.click();
+    }
+  }
+
   // The engine, the drawer and read-tools.js build and relabel their
   // controls over the first seconds; repaint as they settle.
-  [400, 1500, 3500].forEach((ms) => window.setTimeout(paintAll, ms));
+  [400, 1500, 3500].forEach((ms) => window.setTimeout(() => { applyDefaults(); paintAll(); }, ms));
   const keep = document.getElementById("rdKeep");
   if (keep) new MutationObserver(paintAll).observe(keep, { attributes: true, attributeFilter: ["aria-pressed", "class"] });
   paintAll();
