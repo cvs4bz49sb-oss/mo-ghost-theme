@@ -323,6 +323,9 @@ html.flip-2027 .tfrh-cont { display: none }
   html.flip-2027 .tfrh-nb figcaption { border-top: 0; padding-top: 18px; margin-top: 18px; display: grid; gap: 4px }
 }
 @media (max-width: 600px) {
+  /* One bar on phones (Ian, Dec 5): the TFR rail above already carries the seal, the name and Beta, so the hero's own seal-and-links row goes. Begin reading stays in the hero below; Today's reading has its own section. */
+  html.flip-2027 .tfrh-top { display: none }
+  html.flip-2027 .tfrh-hero { padding-top: 26px }
   html.flip-2027 .tfrh-nav { font-size: 13px; gap: 12px; white-space: nowrap }
   html.flip-2027 .tfrh-nav a:nth-child(3) { display: none }
   html.flip-2027 .tfrh-seal { --t-seal: 64px }
