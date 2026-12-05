@@ -5,7 +5,7 @@
     {
       "id": "introduction",
       "label": "Introduction to Mere Orthodoxy",
-      "listUrl": "https://bookshop.org/lists/introduction-to-mere-orthodoxy",
+      "listUrl": "https://bookshop.org/lists/introduction-to-mere-orthodoxy?affiliate=13748",
       "totalCount": 12,
       "books": [
         { "title": "Mere Christianity", "author": "C. S. Lewis", "price": "$16.73" },
@@ -21,7 +21,7 @@
     {
       "id": "contributors",
       "label": "Mere Orthodoxy Contributors",
-      "listUrl": "https://bookshop.org/lists/mere-orthodoxy-contributors",
+      "listUrl": "https://bookshop.org/lists/mere-orthodoxy-contributors?affiliate=13748",
       "totalCount": 61,
       "books": [
         { "title": "Christians Reading Classics", "author": "Nadya Williams", "price": "$30.68" },
@@ -37,7 +37,7 @@
     {
       "id": "featured",
       "label": "Featured on Mere O",
-      "listUrl": "https://bookshop.org/lists/featured-on-mere-o",
+      "listUrl": "https://bookshop.org/lists/featured-on-mere-o?affiliate=13748",
       "totalCount": 146,
       "books": [
         { "title": "Forty Acres Deep", "author": "Michael Perry", "price": "$12.04" },
