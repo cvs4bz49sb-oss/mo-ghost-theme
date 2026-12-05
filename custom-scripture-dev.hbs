@@ -10,6 +10,14 @@
 <script src="{{asset "js/page/scripture-view-boot.js"}}&amp;frv=b619c4b13b360add"></script>
 {{!-- Phones and tablets (under 900px): the commentary sheet starts shut and opens on a tapped verse; the first screen carries the text (app-scripture.css, app-scripture.js). --}}
 <link rel="stylesheet" href="{{asset "css/app-scripture.css"}}&amp;frv=1ff4b2cb48e05e4f" />
+{{!-- The 2027 design (Jan 1 flip, staff preview until then): the plate header and the Vermeer restyle of the bar, the text and the panel. --}}
+{{#> flip/new}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&display=swap">
+<link rel="stylesheet" href="{{asset "css/flip/tfr-core.css"}}&amp;frv=149525c72e38da31" />
+<link rel="stylesheet" href="{{asset "css/flip/tfr-scripture.css"}}&amp;frv=f1d177e2ab412422" />
+{{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/scripture/ — the Scripture reader, rebuilt (Ian, 2026-09-22). The whole chapter is typeset as the old
      /bible/ page set it, every verse is a button, and a verse opens a
@@ -25,13 +33,31 @@
 {{!-- The same hero as the live Topics and Scripture Index pages
      (Ian, 2026-09-22: "they both need headers"). It carries the page's
      one h1; the chapter, verse or topic below is an h2. --}}
-<section class="bhero bhero--tool">
+{{#> flip/old}}<section class="bhero bhero--tool flip-old">
   <div class="bhero-inner container">
     <p class="bhero-kicker"><a href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> Scripture</p>
     <h1>Scripture</h1>
     <p class="bhero-sub">Read any chapter of the Bible with the church's teachers beside it. Select a verse to see where they cite it, or open its Verse Desk for everything at once.</p>
   </div>
-</section>
+</section>{{/flip/old}}
+{{!-- The 2027 plate (mockup: website/previews/tfr-pages-2026-12/scripture/ in MOCA). The passage box is a plain GET:
+     scripture-dev.js already reads "John 3:16", "Rom 5:12" or "Psalm 23" from ?ref= and says so when nothing matches. --}}
+{{#> flip/new}}
+<header class="flip-new fx-plate fx-scr-plate" data-fx-ground="mauve">
+  <div class="fx-wrap">
+    <div class="fx-plate-body">
+      <p class="fx-crumb"><a href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> Scripture</p>
+      <h1>Scripture</h1>
+      <p class="fx-lede">Read any chapter of the Bible with the church&rsquo;s teachers beside it. Choose a verse to see who cites it, how often and where. Or open its Verse Desk for everything the library holds on it.</p>
+      <form class="fx-search" role="search" action="/the-faith-received/scripture/" method="get">
+        <label class="fx-sr" for="fx-scr-ref">Go to a passage</label><input id="fx-scr-ref" name="ref" type="search" placeholder="Go to a passage" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="submit">Go</button>
+      </form>
+      <p class="fx-scr-try"><span>Try</span> <a class="fx-link" href="/the-faith-received/scripture/?ref=john.1.1">John 1:1</a> <a class="fx-link" href="/the-faith-received/scripture/?ref=romans.8">Romans 8</a> <a class="fx-link" href="/the-faith-received/scripture/?ref=psalms.23">Psalm 23</a> <a class="fx-link" href="/the-faith-received/scripture/?ref=isaiah.53">Isaiah 53</a> <a class="fx-link" href="/the-faith-received/scripture/?ref=matthew.16.18">Matthew 16:18</a></p>
+    </div>
+    <figure class="fx-art"><div class="fx-artimg"><i class="fx-blk" aria-hidden="true"></i><img src="{{asset "images/flip/tfr-core/baldung-john-patmos.webp"}}" width="860" height="1000" alt="Saint John in a red robe sits on a rock on Patmos writing in a book on his knee. The Virgin and Child appear in a ring of clouds above. His eagle stands on a closed book at his side." fetchpriority="high"></div><figcaption>Hans Baldung, Saint John on Patmos, about 1511. The Metropolitan Museum of Art.</figcaption></figure>
+  </div>
+</header>
+{{/flip/new}}
 
 
   {{!-- The bar under the rail: where you are, and the way anywhere
@@ -114,7 +140,9 @@
   <p class="container bible-attribution sd-attribution" data-sd-attribution></p>
 </main>
 
-{{> "faith-received/_account-gate" source="feature-gate:tfr-scripture"}}
+{{#> flip/old}}{{> "faith-received/_account-gate" source="feature-gate:tfr-scripture"}}{{/flip/old}}
+{{!-- 2027: the mockup's gate copy, which names the Verse Desk because the Desk is gated too (Ian, Dec 5). --}}
+{{#> flip/new}}{{> "faith-received/_account-gate" source="feature-gate:tfr-scripture" description="Scripture, the Verse Desk and every citation are free to read with an account."}}{{/flip/new}}
 
 <script src="{{asset "js/port/scripture-kinds.js"}}&amp;frv=45c55191e1820ff3"></script>
 <script src="{{asset "js/page/scripture-source-groups.js"}}&amp;frv=18b4ac140cb9a1ae"></script>

@@ -1,0 +1,256 @@
+/* Ask, 2027 design (FLIP-PREP 3.9; mockup tfr-pages-2026-12/ask/).
+   Loaded inside {{#> flip/new}} on custom-faith-ask-workspace.hbs only. The
+   engine (assets/js/port/ask-workspace.js) builds the whole surface as a
+   fixed, full-window workspace (section.fra.fra-standalone), so the page
+   cannot carry the mockup's plate above it; this restyles the engine's own
+   markup in the TFR system instead. Every rule is scoped to
+   html.flip-2027 #fra-workspace.fra-standalone, so the Ask that runs inside the reader's
+   rail, Search, Author and the Dictionary (same engine, same class names,
+   faith-ask-workspace.min.css on 13 templates) is untouched.
+   The engine's Light and Dark (.fra[data-theme]) are kept and repainted. */
+
+html.flip-2027 #fra-workspace.fra-standalone {
+  --font-body: var(--t-ss);
+  --color-primary-text: var(--t-madder);
+  --fra-bg: var(--t-page);
+  --fra-card: #fff;
+  --fra-fg: var(--t-ink);
+  --fra-muted: rgba(33, 25, 18, .74);
+  --fra-border: rgba(33, 25, 18, .16);
+  --fra-hl: var(--t-linen-hi);
+  --fra-action: var(--t-ink);
+  --fra-action-ink: var(--t-page);
+  --fra-display: var(--t-fell);
+  background: var(--t-page);
+  color: var(--t-ink);
+  font-family: var(--t-ss);
+}
+html.flip-2027 #fra-workspace.fra-standalone[data-theme="dark"] {
+  --color-primary-text: var(--t-ochre);
+  --fra-bg: var(--t-ink);
+  --fra-card: #2B2219;
+  --fra-fg: var(--t-linen);
+  --fra-muted: rgba(237, 229, 210, .78);
+  --fra-border: rgba(237, 229, 210, .22);
+  --fra-hl: #2B2219;
+  --fra-action: var(--t-linen);
+  --fra-action-ink: var(--t-ink);
+  background: var(--t-ink);
+  color: var(--t-linen);
+}
+html.flip-2027 #fra-workspace.fra-standalone :is(button, input, textarea, select) { font-family: var(--t-ss); letter-spacing: 0; }
+
+/* ── Conversations: a ruled column on the page ground ───────────── */
+html.flip-2027 #fra-workspace.fra-standalone .fra-sidebar { background: var(--fra-bg); color: var(--fra-fg); border-right: 1px solid var(--fra-border); }
+html.flip-2027.fx-ask-in-page #fra-workspace.fra-standalone .fra-brand { display: none; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-brand a { font: 400 clamp(26px, 2.2vw, 32px)/1 var(--t-fell); letter-spacing: -.012em; text-decoration: none; color: var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-new { border: 1.5px solid var(--fra-fg); border-radius: var(--t-r); background: none; color: var(--fra-fg); font: 600 var(--t-s)/1 var(--t-ss); box-shadow: none; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-new:hover { background: var(--t-ochre); border-color: var(--t-ochre); color: var(--t-ink); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-history-search { border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: var(--fra-card); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-history-search input { color: var(--fra-fg); background: transparent; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-history-label { border-bottom: 2px solid var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-history-label span,
+html.flip-2027 #fra-workspace.fra-standalone #fra-show-archived { font: 600 11px/1.3 var(--t-ss); letter-spacing: .16em; text-transform: uppercase; color: var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone #fra-history-list :is(a, button) { border-radius: 0; border-bottom: 1px solid var(--fra-border); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-empty-history { font-style: normal; color: var(--fra-muted); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-sidebar-foot { border-top: 1px solid var(--fra-border); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-sidebar-foot a { color: var(--fra-fg); text-decoration: underline; text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+
+/* ── Header ─────────────────────────────────────────────────────── */
+html.flip-2027 #fra-workspace.fra-standalone .fra-header { border-bottom: 1px solid var(--fra-border); background: var(--fra-bg); }
+html.flip-2027 #fra-workspace.fra-standalone #fra-title { font: 600 var(--t-h-2)/1.2 var(--t-ss); color: var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone #fra-context { font-size: var(--t-xs); color: var(--fra-muted); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-header .fra-icon,
+html.flip-2027 #fra-workspace.fra-standalone .fra-home { border-radius: var(--t-r); color: var(--fra-muted); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-header .fra-icon:hover,
+html.flip-2027 #fra-workspace.fra-standalone .fra-home:hover { color: var(--fra-fg); background: var(--t-hov); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-menu { border: 1px solid var(--fra-border); border-top: 2px solid var(--fra-fg); border-radius: 0 0 var(--t-r) var(--t-r); background: var(--fra-bg); box-shadow: var(--t-shadow); }
+
+/* ── Empty state: the page word in IM Fell, examples as an index ── */
+html.flip-2027 #fra-workspace.fra-standalone .fra-welcome { text-align: left; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-welcome-mark { display: none; }
+html.flip-2027.fx-ask-in-page #fra-workspace.fra-standalone .fra-welcome h1 { display: none; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-welcome :is(h1, h2) {
+  margin: 0 0 .3em;
+  font: 400 var(--t-d-2)/.9 var(--t-fell);
+  letter-spacing: -.012em;
+  color: var(--fra-fg);
+}
+html.flip-2027 #fra-workspace.fra-standalone .fra-welcome > p { margin: 0 0 28px; max-width: 34em; font-size: var(--t-l); line-height: 1.55; color: var(--fra-muted); text-align: left; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-suggestions { display: block; width: 100%; max-width: none; margin: 0; border-top: 2px solid var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-suggestions button {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 14px 32px 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--fra-border);
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  position: relative;
+}
+html.flip-2027 #fra-workspace.fra-standalone .fra-suggestions button::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-right: 1.5px solid currentColor;
+  border-top: 1.5px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+}
+html.flip-2027 #fra-workspace.fra-standalone .fra-suggestions button > span { font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: var(--fra-muted); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-suggestions button > small { font: 600 var(--t-h-2)/1.3 var(--t-ss); color: var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-suggestions button:hover > small { color: var(--t-madder); }
+html.flip-2027 #fra-workspace.fra-standalone[data-theme="dark"] .fra-suggestions button:hover > small { color: var(--t-ochre); }
+
+/* ── Composer: square, ink Send, Ask/Deep and scope as boxed controls ── */
+html.flip-2027 #fra-workspace.fra-standalone .fra-composer {
+  border: 1px solid var(--t-rule-2);
+  border-radius: var(--t-r);
+  background: var(--fra-card);
+  box-shadow: var(--t-shadow);
+}
+html.flip-2027 #fra-workspace.fra-standalone .fra-composer:focus-within { outline: 3px solid var(--t-ochre); outline-offset: 3px; border-color: var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-compose-label { font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: var(--fra-muted); }
+html.flip-2027 #fra-workspace.fra-standalone #fra-input { font: 400 clamp(17px, 1.4vw, 20px)/1.5 var(--t-ss); color: var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone #fra-mode-toggle,
+html.flip-2027 #fra-workspace.fra-standalone #fra-scope-toggle { height: 36px; padding: 0 12px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: var(--fra-card); color: var(--fra-fg); font: 600 14px/1 var(--t-ss); }
+html.flip-2027 #fra-workspace.fra-standalone #fra-mode-toggle:hover,
+html.flip-2027 #fra-workspace.fra-standalone #fra-scope-toggle:hover { border-color: var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-send { width: auto; min-width: 44px; padding: 0 16px; border: 0; border-radius: var(--t-r); background: var(--t-ink); color: var(--t-linen); opacity: 1; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-send:disabled { opacity: .45; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-send:not(:disabled):hover { background: var(--t-ultra); }
+html.flip-2027 #fra-workspace.fra-standalone[data-theme="dark"] .fra-send { background: var(--t-linen); color: var(--t-ink); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-popover { border: 1px solid var(--fra-border); border-top: 2px solid var(--fra-fg); border-radius: 0 0 var(--t-r) var(--t-r); background: var(--fra-bg); box-shadow: var(--t-shadow); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-compose-area { background: var(--fra-bg); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-compose-foot { font-size: var(--t-xs); color: var(--fra-muted); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-usage-bar { border-radius: 0; background: var(--fra-border); }
+
+/* ── A conversation: question as a heading, cited answer, sources ── */
+html.flip-2027 #fra-workspace.fra-standalone .fra-turn { border-color: var(--fra-border); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-question { margin: 0 0 16px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; max-width: none; font: 400 var(--t-d-3)/1 var(--t-fell); letter-spacing: -.012em; text-align: left; color: var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-turn :is(h2, h3) { font-family: var(--t-ss); color: var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-cite { border-radius: 2px; background: rgba(196, 152, 63, .22); color: var(--fra-fg); text-decoration: none; font-variant-numeric: lining-nums; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-cite:hover { background: rgba(196, 152, 63, .45); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-activity,
+html.flip-2027 #fra-workspace.fra-standalone .fra-sources { border-top: 2px solid var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-source { border-radius: 0; border-color: var(--fra-border); background: none; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-source-name { font-weight: 600; color: var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-source-quote { border-left: 2px solid var(--t-ochre); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-reader { border-left: 1px solid var(--fra-border); background: var(--fra-bg); }
+html.flip-2027 #fra-workspace.fra-standalone a:not([class]) { text-decoration-color: var(--t-ochre); text-underline-offset: 3px; }
+html.flip-2027 #fra-workspace.fra-standalone :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+html.flip-2027 #fra-workspace.fra-standalone ::selection { background: rgba(196, 152, 63, .35); }
+
+/* ── In the page (tfr-ask.js moves the workspace into the page) ──
+   Today the engine is a fixed, full-window layer and locks the page's
+   scroll (html.fra-open). In the 2027 page the section is a grid in the
+   flow: the plate across the top, then Conversations, the conversation and
+   the right-hand column, each as tall as the window below the site menu.
+   The page scrolls. No z-index above 19 (rule 12). */
+html.flip-2027.fx-ask-in-page.fra-open,
+html.flip-2027.fx-ask-in-page.fra-open body { overflow: visible; }
+html.flip-2027.fx-ask-in-page #fra-workspace.fra-standalone {
+  --fx-ask-h: calc(100dvh - var(--flip-head, 80px) - 24px);
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  display: grid;
+  grid-template-columns: minmax(var(--t-g), 1fr) 252px minmax(0, 860px) minmax(260px, 300px) minmax(var(--t-g), 1fr);
+  grid-template-rows: auto auto;
+  /* The engine writes the window's height inline (visualViewport); in the page the section is as tall as its rows. */
+  height: auto !important;
+  padding-bottom: 56px;
+}
+html.flip-2027.fx-ask-in-page #fra-workspace.fra-standalone > .fx-ask-plate { grid-column: 1 / -1; grid-row: 1; margin-bottom: clamp(28px, 3.6vw, 48px); }
+html.flip-2027.fx-ask-in-page #fra-workspace.fra-standalone > .fra-sidebar { grid-column: 2; grid-row: 2; position: sticky; top: calc(var(--flip-head, 80px) + 12px); height: var(--fx-ask-h); min-height: 520px; border-top: 2px solid var(--fra-fg); }
+html.flip-2027.fx-ask-in-page #fra-workspace.fra-standalone > .fra-main { grid-column: 3; grid-row: 2; height: var(--fx-ask-h); min-height: 520px; border-top: 2px solid var(--fra-fg); border-right: 1px solid var(--fra-border); }
+html.flip-2027.fx-ask-in-page #fra-workspace.fra-standalone > .fx-ask-side { grid-column: 4; grid-row: 2; padding-left: clamp(24px, 3vw, 40px); }
+html.flip-2027.fx-ask-in-page #fra-workspace.fra-standalone > .fra-history-scrim { display: none; }
+html.flip-2027 .fx-ask { display: block; background: var(--t-page); color: var(--t-ink); font-family: var(--t-ss); }
+html.flip-2027.fx-ask-in-page .fx-ask-plate { padding-bottom: 0; }
+/* The plate's composer is the engine's own, moved in while nothing is open. */
+html.flip-2027 .fx-ask-compose:empty { display: none; }
+html.flip-2027 .fx-ask-compose { max-width: 720px; margin-bottom: clamp(28px, 3.6vw, 48px); color: var(--t-ink); }
+html.flip-2027 .fx-ask-compose .fra-composer { margin: 0; background: #fff; border: 0; box-shadow: var(--t-shadow); }
+html.flip-2027 .fx-ask-again { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: clamp(28px, 3.6vw, 48px); font-size: var(--t-xs); color: rgba(237, 229, 210, .82); }
+html.flip-2027 .fx-ask-again[hidden] { display: none; }
+html.flip-2027 .fx-ask-plate .fx-art { width: min(100%, 470px); }
+html.flip-2027.fx-ask-in-page:not(.fx-ask-active) #fra-workspace.fra-standalone .fra-compose-area { display: none; }
+
+/* ── The right column ──────────────────────────────────────────── */
+html.flip-2027 .fx-ask-side { min-width: 0; font-size: var(--t-s); line-height: 1.5; }
+html.flip-2027 .fx-ask-side [hidden] { display: none; }
+html.flip-2027 .fx-ask-h { margin: 0 0 12px; padding-bottom: 10px; border-bottom: 2px solid var(--t-ink); font: 600 var(--t-h-1)/1.2 var(--t-ss); letter-spacing: -.005em; }
+html.flip-2027 .fx-ask-h2 { margin: 0 0 6px; font: 600 var(--t-h-2)/1.25 var(--t-ss); }
+html.flip-2027 .fx-ask-th { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 36px; border-bottom: 2px solid var(--t-ink); margin-bottom: 12px; }
+html.flip-2027 .fx-ask-th .fx-ask-h { border: 0; margin: 0; padding-bottom: 10px; }
+html.flip-2027 .fx-ask-caps { font: 600 11.5px/1.3 var(--t-ss); letter-spacing: .18em; text-transform: uppercase; color: var(--t-madder); }
+html.flip-2027 .fx-ask-sub { display: block; margin: 18px 0 6px; color: var(--t-fg-2); }
+html.flip-2027 .fx-ask-steps { list-style: none; margin: 0; padding: 0; }
+html.flip-2027 .fx-ask-steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr); padding: 10px 0; border-bottom: 1px solid var(--t-rule); }
+html.flip-2027 .fx-ask-steps b { color: var(--t-madder); font-weight: 600; font-variant-numeric: lining-nums; }
+html.flip-2027 .fx-ask-trust { margin: 18px 0 0; }
+html.flip-2027 .fx-strong { font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+html.flip-2027 .fx-ask-side .fx-link { color: var(--t-ink); }
+html.flip-2027 .fx-ask-tools { margin: 0; }
+html.flip-2027 .fx-ask-tools > div { padding: 10px 0 12px; border-bottom: 1px solid var(--t-rule); }
+html.flip-2027 .fx-ask-tools dt { margin: 0 0 4px; }
+html.flip-2027 .fx-ask-tools dd { margin: 0; color: var(--t-fg-2); }
+html.flip-2027 .fx-ask-agent { margin-top: 28px; padding: 18px; background: var(--t-linen-hi); border-radius: var(--t-r); }
+html.flip-2027 .fx-ask-agent p { margin: 0 0 12px; color: var(--t-fg-2); }
+html.flip-2027 .fx-ask-btn { min-height: 36px; padding: 0 12px; border: 1.5px solid currentColor; border-radius: var(--t-r); background: none; color: var(--t-ink); font: 600 14px/1 var(--t-ss); cursor: pointer; }
+html.flip-2027 .fx-ask-btn:hover { background: var(--t-ochre); border-color: var(--t-ochre); }
+html.flip-2027 .fx-ask-use { margin: 16px 0 0; font-size: var(--t-xs); color: var(--t-fg-3); }
+html.flip-2027 .fx-ask-ix { list-style: none; margin: 0; padding: 0; }
+html.flip-2027 .fx-ask-ix li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 7px 0; border-bottom: 1px solid var(--t-rule); }
+html.flip-2027 .fx-ask-ix a { font-weight: 600; color: var(--t-ink); text-decoration: none; }
+html.flip-2027 .fx-ask-ix a:hover { text-decoration: underline; text-decoration-color: var(--t-ochre); text-underline-offset: 4px; }
+html.flip-2027 .fx-ask-ix span { font-size: var(--t-xs); color: var(--t-fg-2); }
+html.flip-2027 .fx-ask-side :focus-visible { outline: 2px solid var(--t-ink); outline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  html.flip-2027.fx-ask-in-page #fra-workspace.fra-standalone { grid-template-columns: minmax(var(--t-g), 1fr) 232px minmax(0, 860px) minmax(var(--t-g), 1fr); }
+  html.flip-2027.fx-ask-in-page #fra-workspace.fra-standalone > .fx-ask-side { grid-column: 2 / 4; grid-row: 3; padding: 40px 0 0; }
+}
+@media (max-width: 840px) {
+  html.flip-2027.fx-ask-in-page #fra-workspace.fra-standalone { --fx-ask-h: calc(100dvh - var(--flip-head, 64px) - var(--app-tabbar-h, 0px) - 16px); grid-template-columns: minmax(0, 1fr); }
+  html.flip-2027.fx-ask-in-page #fra-workspace.fra-standalone > .fx-ask-plate { grid-column: 1; }
+  html.flip-2027.fx-ask-in-page #fra-workspace.fra-standalone > .fra-main { grid-column: 1; border-right: 0; min-height: 480px; }
+  html.flip-2027.fx-ask-in-page #fra-workspace.fra-standalone > .fx-ask-side { grid-column: 1; padding: 40px var(--t-g) 0; }
+  /* Conversations is the engine's drawer on a phone; it opens below the site menu. */
+  html.flip-2027.fx-ask-in-page #fra-workspace.fra-standalone > .fra-sidebar { grid-column: 1; grid-row: 2; position: fixed; top: var(--flip-head, 64px); bottom: 0; height: auto; min-height: 0; z-index: 19; border-top: 0; }
+  html.flip-2027.fx-ask-in-page #fra-workspace.fra-standalone > .fra-history-scrim { display: revert; top: var(--flip-head, 64px); z-index: 18; }
+}
+
+/* The composer in the plate: out of #fra-workspace, so the workspace's own
+   composer rules no longer reach it. The same look, set here. The engine's
+   base rules (.fra-composer, .fra-scope, .fra-mode-menu) still apply. */
+html.flip-2027 .fx-ask-compose .fra-composer {
+  --fra-fg: var(--t-ink); --fra-muted: rgba(33, 25, 18, .74); --fra-border: rgba(33, 25, 18, .16);
+  --fra-card: #fff; --fra-bg: #fff; --fra-hl: var(--t-linen-hi);
+  padding: 14px 14px 10px;
+  border-radius: var(--t-r);
+  color: var(--t-ink);
+  font-family: var(--t-ss);
+  text-align: left;
+}
+html.flip-2027 .fx-ask-compose .fra-composer:focus-within { outline: 3px solid var(--t-ochre); outline-offset: 3px; }
+html.flip-2027 .fx-ask-compose .fra-compose-label { display: block; padding: 0 6px 3px; font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: rgba(33, 25, 18, .74); }
+html.flip-2027 .fx-ask-compose #fra-input { width: 100%; min-height: 52px; padding: 6px; border: 0; background: transparent; color: var(--t-ink); font: 400 clamp(17px, 1.4vw, 20px)/1.5 var(--t-ss); resize: vertical; }
+html.flip-2027 .fx-ask-compose #fra-input:focus-visible { outline: none; box-shadow: none; }
+html.flip-2027 .fx-ask-compose .fra-compose-tools { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+html.flip-2027 .fx-ask-compose .fra-grow { flex: 1; }
+html.flip-2027 .fx-ask-compose :is(#fra-mode-toggle, #fra-scope-toggle) { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff; color: var(--t-ink); font: 600 14px/1 var(--t-ss); cursor: pointer; }
+html.flip-2027 .fx-ask-compose :is(#fra-mode-toggle, #fra-scope-toggle):hover { border-color: var(--t-ink); }
+html.flip-2027 .fx-ask-compose :is(#fra-mode-toggle, #fra-scope-toggle) svg { width: 14px; height: 14px; }
+html.flip-2027 .fx-ask-compose .fra-send { display: inline-grid; place-items: center; min-width: 44px; height: 42px; padding: 0 16px; border: 0; border-radius: var(--t-r); background: var(--t-ink); color: var(--t-linen); cursor: pointer; }
+html.flip-2027 .fx-ask-compose .fra-send svg { width: 18px; height: 18px; }
+html.flip-2027 .fx-ask-compose .fra-send:disabled { opacity: .45; cursor: default; }
+html.flip-2027 .fx-ask-compose .fra-send:not(:disabled):hover { background: var(--t-ultra); }
+html.flip-2027 .fx-ask-compose .fra-popover { border: 1px solid rgba(33, 25, 18, .16); border-top: 2px solid var(--t-ink); border-radius: 0 0 var(--t-r) var(--t-r); padding: 10px; background: #fff; color: var(--t-ink); box-shadow: var(--t-shadow); }
+html.flip-2027 .fx-ask-compose .fra-mode-menu > button { padding: 12px; border: 0; border-radius: 2px; background: none; color: var(--t-ink); text-align: left; }
+html.flip-2027 .fx-ask-compose .fra-mode-menu > button[aria-pressed="true"] { background: var(--t-linen-hi); }

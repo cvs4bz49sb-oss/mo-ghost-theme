@@ -1149,6 +1149,7 @@ function renderMemorize(doc, entries) {
           Learn ${titleHighlight} by heart.
         </h1>
         <p class="hero-sub">One question at a time. Reveal the answer when you're ready, mark what you've memorized, and pick up where you left off.</p>
+        {{#> flip/new}}<figure class="flip-new mz-art"><div><i aria-hidden="true"></i><img src="{{asset "images/flip/tfr-creeds/dou-old-woman-reading.webp"}}" width="669" height="902" alt="An old woman in a fur-trimmed cloak and headscarf bends close over a large open book of Scripture. The book is illustrated with a woodcut. She sits in warm lamplight against a dark ground." loading="lazy"></div><figcaption>Gerrit Dou, Old Woman Reading, about 1631 to 1632. Rijksmuseum, Amsterdam.</figcaption></figure>{{/flip/new}}
       </div>
     </section>
 
@@ -1610,6 +1611,10 @@ const memorizeLabel = (title) => `Memorize ${title.replace(/^The /, "the ")}`;
 // for the reading controls (Expand all / Collapse all), the
 // auto-open-on-anchor handler, and the print handler.
 const TEMPLATE_DIR = path.join(ROOT);
+// The 2027 design (flip_2027 switch, STAFF-SWITCH.md in MOCA): these documents and their Memorize pages load
+// assets/css/flip/tfr-docs.css inside {{#> flip/new}} (the rail brings tfr-system.css and its fonts). The other generated pages are not in it.
+const FLIP_DOCS = new Set(["apostles-creed", "nicene-creed", "athanasian", "chalcedonian", "heidelberg", "belgic", "augsburg", "thirty-nine-articles", "1689", "westminster-shorter", "westminster-larger", "lausanne", "1928-bcp"]);
+const FLIP_HEAD = `{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-docs.css"}}">{{/flip/new}}\n`;
 const FORWARDS = JSON.parse(await readFile(path.join(ROOT, "assets/data/faith-received/work-forwards.json"), "utf8")).works || {};
 for (const m of MEMORIZE_TARGETS) {
   const meta = metaBlock(
@@ -1642,7 +1647,12 @@ for (const item of manifest) {
   const moOn = MO_DOC_PAGES.has(item.slug);
   const moCss = moOn ? `<link rel="stylesheet" href="{{asset "css/mo-articles-module.css"}}&amp;frv=800f6abb7a47f7d6" />\n` : "";
   const moJs = moOn ? `<script src="{{asset "js/lib/mo-articles-dv.js"}}"></script>\n<script src="{{asset "js/lib/mo-articles.js"}}"></script>\n<script src="{{asset "js/lib/mo-articles-module.js"}}&amp;frv=dabe2e796ee4fc92"></script>\n<script src="{{asset "js/page/mo-articles-placements.js"}}&amp;frv=8d52438d4ffa6bed"></script>\n` : "";
-  const meta = metaBlock(tfrTitle(item.title), item.description).replace("{{/contentFor}}", `${retired}${moCss}{{/contentFor}}`);
+  // 2027 design (FLIP-PREP §1 rows 17 to 20). Creeds, confessions and the BCP load tfr-docs.css (FLIP_DOCS); the
+  // single-work landings load the browse doc head. One stylesheet per wrapper, inside flip/new.
+  const FLIP_WORKS = new Set(["athanasius-incarnation", "augustine-confessions", "calvin-institutes", "charnock-attributes", "didache", "diognetus", "edwards-resolutions", "imitation-of-christ", "ninety-five-theses", "polanus-syntagma", "rerum-novarum"]);
+  const flipHead = FLIP_DOCS.has(item.slug) ? FLIP_HEAD
+    : (FLIP_WORKS.has(item.slug) || item.slug.startsWith("anf-")) ? `{{#> flip/new}}{{> "flip/tfr-browse/doc-head"}}{{/flip/new}}\n` : "";
+  const meta = metaBlock(tfrTitle(item.title), item.description).replace("{{/contentFor}}", `${retired}${moCss}${flipHead}{{/contentFor}}`);
   const tmpl = `{{!< default}}\n${meta}{{!-- Generated wrapper for /the-faith-received/${item.slug}/. Edit\n     scripts/build-faith-received.mjs (or the underlying partial) and\n     re-run \`node scripts/build-faith-received.mjs\` to regenerate. --}}\n{{> "faith-received/${item.slug}"}}\n<script src="{{asset "js/faith-modernize.js"}}"></script>\n<script src="{{asset "js/faith-received.js"}}"></script>\n${memorizeScript}${moJs}`;
   await writeFile(path.join(TEMPLATE_DIR, `custom-faith-${item.slug}.hbs`), tmpl);
 
@@ -1650,7 +1660,7 @@ for (const item of manifest) {
     const memMeta = metaBlock(
       tfrTitle(memorizeLabel(item.title)),
       `Learn ${item.title} by heart, one question and answer at a time.`
-    );
+    ).replace("{{/contentFor}}", `${FLIP_DOCS.has(item.slug) ? FLIP_HEAD : ""}{{/contentFor}}`);
     const memTmpl = `{{!< default}}\n${memMeta}{{!-- Generated wrapper for /the-faith-received/${item.slug}/memorize/. Edit\n     scripts/build-faith-received.mjs (or the underlying partial) and\n     re-run \`node scripts/build-faith-received.mjs\` to regenerate. --}}\n{{> "faith-received/${item.slug}-memorize"}}\n<script src="{{asset "js/faith-received.js"}}"></script>\n<script src="{{asset "js/faith-memorize.js"}}"></script>\n`;
     await writeFile(path.join(TEMPLATE_DIR, `custom-faith-${item.slug}-memorize.hbs`), memTmpl);
   }
@@ -2033,7 +2043,7 @@ ${topicSynthesisMount(slug)}
     );
 
     // Wrapper template
-    const topicMeta = metaBlock(tfrTitle(meta.label), meta.description);
+    const topicMeta = metaBlock(tfrTitle(meta.label), meta.description).replace("{{/contentFor}}", `{{#> flip/new}}{{> "flip/tfr-browse/doc-head"}}{{/flip/new}}\n{{/contentFor}}`);
     const tmpl = `{{!< default}}\n${topicMeta}{{!-- /the-faith-received/topics/${slug}/. Auto-generated; edit\n     scripts/build-faith-received.mjs (or the underlying partial). --}}\n{{> "faith-received/_topic-${slug}"}}\n`;
     await writeFile(path.join(TEMPLATE_DIR, `custom-faith-topic-${slug}.hbs`), tmpl);
   }

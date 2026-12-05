@@ -1,0 +1,602 @@
+/* The Faith Received: the shared 2027 system (FLIP-PREP 3.23).
+
+   Ported from website/previews/tfr-pages-2026-12/system/tfr.css (MOCA), the approved component sheet: flat Vermeer
+   grounds with grain, IM Fell display words, Source Serif working text, dotted-leader indexes, thin rules,
+   ochre-underlined links, real art on an offset flat block, and the seal as the one round thing. Sections 1 to 17 are
+   the mockup's, rule for rule. Sections 18 to 24 restyle the live shared pieces every TFR page carries.
+
+   LOADING. partials/flip/tfr-system-head.hbs puts this file and its fonts in <head> (the moHead block). The TFR rail
+   includes it, so every page with the rail gets it (146 of the 155 TFR templates). A TFR template without the rail
+   (Ask and the old reader) includes it itself:  {{#> flip/new}}{{> "flip/tfr-system-head"}}{{/flip/new}}
+   moHead prints BEFORE screen.min.css and faith-received.min.css, so every rule here is scoped under html.flip-2027
+   and wins by specificity, not by order.
+
+   TOKENS. Every custom property in the mockup is renamed with a t- prefix, so nothing here can shadow the variables the
+   reader, Author and the Desk already use for Sepia and Dark (--bg, --fg, --ink, --rule). The rule for porting a page
+   mockup: put "t-" after the two hyphens of every mockup custom property. Names that already begin with t- keep theirs.
+     --page -> --t-page   --fg-2 -> --t-fg-2   --d-3 -> --t-d-3   --ss -> --t-ss   --r -> --t-r   --t-s stays --t-s
+   Set on html.flip-2027 (so the rail and the live gates can use them too):
+     Palette     --t-linen #EDE5D2  --t-ink #211912  --t-ultra #1E2D47  --t-madder #A3312A
+                 --t-ochre #C4983F  --t-mauve #5C4352  --t-slate #56625E  --t-umber #5A3F27
+                 --t-page #FBFAF7 (the working ground)  --t-linen-hi #F6F1E6 (Linen reading theme wells only)
+     Faces       --t-fell (IM Fell Great Primer, 32px and up only)  --t-ss (Source Serif 4)  --t-grk (Gentium Book Plus,
+                 for [lang="grc"])  --t-cinzel (reserved; the seal is outlined, so Cinzel is not loaded)
+     Display     --t-d-1 64-160  --t-d-2 44-92  --t-d-3 32-52 (IM Fell 400)
+     Headings    --t-h-1 21-27  --t-h-2 18-21 (Source Serif 600)
+     Working     --t-cap 12  --t-xs 13.5  --t-s 15  --t-m 16.5  --t-l 18  --t-read 20
+     Shape       --t-r 3px (every corner)  --t-g max(16px, 4vw) (gutter)  --t-ease  --t-dur .22s
+   Theme, set on html.flip-2027, .tfr, .t-light and every [data-ground] (a ground recolors its whole region):
+     --t-bg --t-fg --t-fg-2 --t-fg-3 --t-rule --t-rule-2 --t-rule-3 --t-ul (link underline) --t-hot (chosen, notes)
+     --t-well (field fill) --t-hov (hover wash) --t-leader (dotted leaders) --t-btn-bg --t-btn-fg --t-shadow
+   Grounds: data-ground="linen|ochre" (light) and "ink|ultra|madder|mauve|slate|umber" (dark). Seal colors:
+     --t-seal-ring --t-seal-disc --t-seal-legend --t-seal-mono (set by .t-seal and .t-seal--dark; see section 5).
+
+   CLASSES. Everything is t- prefixed (none collide with the live theme). Wrap a page's new markup in
+   <main class="flip-new tfr ..."> to get the base face, ground and box sizing. Grain: assets/images/flip/tfr/grain.webp.
+
+   SHARED MARKUP (partials, owned with this file):
+     partials/flip/tfr-seal.hbs            {{> "flip/tfr-seal" class="t-seal--rail"}}  add tone="dark" off a ground
+     partials/flip/tfr-system-head.hbs     this file and its fonts, into moHead
+     partials/flip/tfr-support.hbs         the madder support band and the one-line beta strip (from _beta-band)
+     partials/faith-received/_tfr-rail.hbs the live rail, restyled here (section 18), plus seal, Beta and More
+   ========================================================================================================== */
+
+/* ============ 1. Tokens ============ */
+html.flip-2027 {
+  /* The eight colors of Vermeer's Christ in the House of Martha and Mary */
+  --t-linen: #EDE5D2; --t-ink: #211912; --t-ultra: #1E2D47; --t-madder: #A3312A;
+  --t-ochre: #C4983F; --t-mauve: #5C4352; --t-slate: #56625E; --t-umber: #5A3F27;
+  /* The working ground (Ian, Dec 4: "this background doesn't need to be paper tan"). A clean near-white with the
+     faintest warmth so linen accents and the lamp-black text sit right on it. Not a ninth color: the absence of one. */
+  --t-page: #FBFAF7;
+  /* One tint of linen, lifted halfway to white: the optional Linen reading theme's wells and nothing else */
+  --t-linen-hi: #F6F1E6;
+
+  --t-fell: "IM Fell Great Primer", "Iowan Old Style", Georgia, serif;
+  --t-ss: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  --t-grk: "Gentium Book Plus", "Source Serif 4", "Palatino Linotype", serif; /* Source Serif has no polytonic Greek */
+  --t-cinzel: Cinzel, serif;                                                  /* the TFR monogram in the seal, nothing else */
+
+  /* Display scale: IM Fell, 400 only, and only at 32px and up (Ian, Dec 4: "the little fonts definitely don't
+     need to be IM Fell"). Page titles, big counts, section heads. Nothing smaller is ever IM Fell. */
+  --t-d-1: clamp(64px, 10vw, 160px);   /* page word in a plate header */
+  --t-d-2: clamp(44px, 5.8vw, 92px);   /* section opener, count headline */
+  --t-d-3: clamp(32px, 3.4vw, 52px);   /* page title on a working page, book opener in the reader */
+  /* Working headings (Source Serif 600): everything below display size */
+  --t-h-1: clamp(21px, 1.8vw, 27px);   /* panel title, section head under 32px, next-chapter line */
+  --t-h-2: clamp(18px, 1.35vw, 21px);  /* toolbar title, index entry, author name in a list */
+  /* Working scale (Source Serif) */
+  --t-cap: 12px;    /* caps label */
+  --t-xs: 13.5px;   /* meta, citations, footnotes on phones */
+  --t-s: 15px;      /* UI, controls */
+  --t-m: 16.5px;    /* list rows, panel text */
+  --t-l: 18px;      /* lede */
+  --t-read: 20px;   /* reading default (user can set 14 to 34) */
+
+  --t-r: 3px;                       /* every corner */
+  --t-g: max(16px, 4vw);            /* page gutter, 16px floor on phones */
+  --t-ease: cubic-bezier(.2,.7,.2,1);
+  --t-dur: .22s;
+}
+
+/* Theme variables. Everything below reads these, so a ground or theme swap recolors a whole region.
+   Working surfaces (lists, filters, indexes, results, the reader) sit on --t-page. Linen is a ground for a header
+   band or plate, never the page itself. --t-well is a field's fill; --t-hov is the faint hover wash on a row or box. */
+html.flip-2027, html.flip-2027 .tfr, html.flip-2027 .t-light, html.flip-2027 [data-ground="linen"], html.flip-2027 [data-ground="ochre"] {
+  --t-bg: var(--t-page); --t-fg: var(--t-ink);
+  --t-fg-2: rgba(33,25,18,.74);       /* secondary text, 7.2:1 on page */
+  --t-fg-3: rgba(33,25,18,.64);       /* meta only, 5.1:1 on page */
+  --t-rule: rgba(33,25,18,.16); --t-rule-2: rgba(33,25,18,.36); --t-rule-3: var(--t-ink);
+  --t-ul: var(--t-ochre); --t-hot: var(--t-madder); --t-well: #fff; --t-hov: rgba(33,25,18,.045);
+  --t-leader: rgba(33,25,18,.36);
+  --t-btn-bg: var(--t-ink); --t-btn-fg: var(--t-page);
+  --t-shadow: 0 18px 40px -22px rgba(33,25,18,.45);
+}
+html.flip-2027 [data-ground="linen"] { --t-rule: rgba(33,25,18,.2); --t-rule-2: rgba(33,25,18,.42); --t-leader: rgba(33,25,18,.42); --t-well: var(--t-linen-hi); --t-hov: rgba(33,25,18,.06); --t-btn-fg: var(--t-linen) }
+html.flip-2027 [data-ground="ochre"] { --t-ul: var(--t-ink); --t-hot: var(--t-ink); --t-well: rgba(237,229,210,.5); --t-hov: rgba(33,25,18,.08); --t-rule: rgba(33,25,18,.3); --t-btn-fg: var(--t-linen) }
+html.flip-2027 .t-dark, html.flip-2027 [data-ground="ink"], html.flip-2027 [data-ground="ultra"], html.flip-2027 [data-ground="madder"], html.flip-2027 [data-ground="mauve"], html.flip-2027 [data-ground="slate"], html.flip-2027 [data-ground="umber"] {
+  --t-bg: var(--t-ink); --t-fg: var(--t-linen);
+  --t-fg-2: rgba(237,229,210,.82); --t-fg-3: rgba(237,229,210,.66);
+  --t-rule: rgba(237,229,210,.22); --t-rule-2: rgba(237,229,210,.42); --t-rule-3: var(--t-linen);
+  --t-ul: var(--t-ochre); --t-hot: var(--t-ochre); --t-well: rgba(237,229,210,.08); --t-hov: rgba(237,229,210,.08);
+  --t-leader: rgba(237,229,210,.4);
+  --t-btn-bg: var(--t-linen); --t-btn-fg: var(--t-ink);
+  --t-shadow: 0 24px 48px -24px rgba(0,0,0,.7);
+}
+html.flip-2027 [data-ground="madder"] { --t-ul: var(--t-linen); --t-hot: var(--t-linen) }
+html.flip-2027 [data-ground] { background: var(--t-bg); color: var(--t-fg) }
+html.flip-2027 [data-ground="linen"] { --t-bg: var(--t-linen) } html.flip-2027 [data-ground="ochre"] { --t-bg: var(--t-ochre) }
+html.flip-2027 [data-ground="ink"] { --t-bg: var(--t-ink) } html.flip-2027 [data-ground="ultra"] { --t-bg: var(--t-ultra) } html.flip-2027 [data-ground="madder"] { --t-bg: var(--t-madder) }
+html.flip-2027 [data-ground="mauve"] { --t-bg: var(--t-mauve) } html.flip-2027 [data-ground="slate"] { --t-bg: var(--t-slate) } html.flip-2027 [data-ground="umber"] { --t-bg: var(--t-umber) }
+
+/* ============ 2. Base ============ */
+html.flip-2027 .tfr { background: var(--t-bg); color: var(--t-fg); font: 400 var(--t-m)/1.55 var(--t-ss); overflow-x: clip;
+  font-optical-sizing: auto; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility }
+html.flip-2027 .tfr *, html.flip-2027 .tfr *::before, html.flip-2027 .tfr *::after { box-sizing: border-box }
+html.flip-2027 :where(.tfr) a { color: inherit }
+html.flip-2027 :where(.tfr) img { max-width: 100%; height: auto; display: block }
+html.flip-2027 .tfr :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 1px }
+html.flip-2027 :where(.tfr [lang="grc"]) { font-family: var(--t-grk) }
+html.flip-2027 :where(.tfr) button { font: inherit; color: inherit }
+html.flip-2027 .t-wrap { max-width: 1440px; margin-inline: auto; padding-inline: max(var(--t-g), env(safe-area-inset-left, 0px)) max(var(--t-g), env(safe-area-inset-right, 0px)) }
+html.flip-2027 :where(.tfr) [hidden] { display: none !important }
+html.flip-2027 .t-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+html.flip-2027 .t-num { font-variant-numeric: tabular-nums lining-nums }
+
+/* Grain. Overlay version for plates and grounds (as on the landing); under-text version for reading surfaces. */
+html.flip-2027 .t-grain { position: relative; isolation: isolate }
+html.flip-2027 .t-grain::after { content: ""; position: absolute; inset: 0; background: url("../../images/flip/tfr/grain.webp") 0 0/1000px 500px; mix-blend-mode: multiply; opacity: .3; pointer-events: none; z-index: 30 } /* over-head: inside the isolated .t-grain plate, never above the menu */
+html.flip-2027 .t-grain.t-dark::after, html.flip-2027 [data-ground]:not([data-ground="linen"]):not([data-ground="ochre"]).t-grain::after { mix-blend-mode: screen; opacity: .09 }
+html.flip-2027 .t-paper { background-image: url("../../images/flip/tfr/grain.webp"); background-size: 1000px 500px; background-blend-mode: multiply }
+html.flip-2027 .t-dark.t-paper { background-blend-mode: screen }
+
+/* ============ 3. Type ============ */
+html.flip-2027 .t-d1, html.flip-2027 .t-d2, html.flip-2027 .t-d3 { font-family: var(--t-fell); font-weight: 400; letter-spacing: -.012em; margin: 0; font-variant-numeric: lining-nums tabular-nums }
+html.flip-2027 .t-d1 { font-size: var(--t-d-1); line-height: .82 }
+html.flip-2027 .t-d2 { font-size: var(--t-d-2); line-height: .9 }
+html.flip-2027 .t-d3 { font-size: var(--t-d-3); line-height: .98 }
+/* Working headings: Source Serif 600. Panel titles, toolbar titles, small section heads, list entries. */
+html.flip-2027 .t-h1, html.flip-2027 .t-h2 { font-family: var(--t-ss); font-weight: 600; letter-spacing: -.005em; margin: 0 }
+html.flip-2027 .t-h1 { font-size: var(--t-h-1); line-height: 1.2 }
+html.flip-2027 .t-h2 { font-size: var(--t-h-2); line-height: 1.25 }
+html.flip-2027 .t-caps { font-family: var(--t-ss); font-size: var(--t-cap); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; line-height: 1.3 }
+html.flip-2027 .t-lede { font-size: var(--t-l); line-height: 1.55; max-width: 34em; color: var(--t-fg-2); margin: 0 }
+html.flip-2027 .t-meta { font-size: var(--t-xs); color: var(--t-fg-3); line-height: 1.45 }
+html.flip-2027 .t-h { font: 600 var(--t-l)/1.25 var(--t-ss); margin: 0 }          /* the smallest working heading */
+
+/* Links: underlined in ochre, the underline turns ink on hover. */
+html.flip-2027 .t-link, html.flip-2027 .t-prose a { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: var(--t-ul) }
+html.flip-2027 .t-link:hover, html.flip-2027 .t-prose a:hover { text-decoration-color: currentColor }
+html.flip-2027 .t-link--strong { font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 5px }
+html.flip-2027 .t-quiet { text-decoration: none; border-bottom: 1px solid var(--t-rule-2) }
+html.flip-2027 .t-quiet:hover { border-color: currentColor }
+
+/* ============ 4. Rules ============ */
+html.flip-2027 .t-rule { border: 0; border-top: 1px solid var(--t-rule); margin: 0 }
+html.flip-2027 .t-rule--ink { border-top: 2px solid var(--t-rule-3) }
+html.flip-2027 .t-rule--ochre { border-top: 2px solid var(--t-ochre) }
+html.flip-2027 .t-rule--short { width: 56px; border-top: 2px solid var(--t-ochre) }
+
+/* ============ 5. Seal ============ */
+/* partials/flip/tfr-seal.hbs draws it from assets/images/flip/tfr/tfr-seal.svg. The four colors are custom properties
+   that inherit into the SVG. Ultramarine disc and ring on light grounds; madder disc with a linen ring on dark ones. */
+html.flip-2027 .t-seal { display: block; width: var(--t-seal, 64px); height: auto; aspect-ratio: 1; flex: none; overflow: visible;
+  --t-seal-ring: var(--t-ultra); --t-seal-disc: var(--t-ultra); --t-seal-legend: var(--t-ink); --t-seal-mono: var(--t-linen) }
+html.flip-2027 .t-seal--dark,
+html.flip-2027 :is(.t-dark, [data-ground="ink"], [data-ground="ultra"], [data-ground="madder"], [data-ground="mauve"], [data-ground="slate"], [data-ground="umber"]) .t-seal {
+  --t-seal-ring: var(--t-linen); --t-seal-disc: var(--t-madder); --t-seal-legend: var(--t-linen); --t-seal-mono: var(--t-linen) }
+html.flip-2027 .t-seal--rail { --t-seal: 44px } html.flip-2027 .t-seal--foot { --t-seal: clamp(110px, 10vw, 150px) } html.flip-2027 .t-seal--mark { --t-seal: 28px }
+
+/* ============ 6. Beta tag ============ */
+/* A small square-cornered madder tag beside the name, as on the live landing. The rail carries it (section 18). */
+html.flip-2027 .t-beta { display: inline-block; margin-left: -2px; padding: 5px 7px 4px; background: var(--t-hot); color: #FBFAF7; border-radius: 2px; font: 600 10.5px/1 var(--t-ss); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap }
+
+/* ============ 7. Page headers ============ */
+/* 7a. Plate header: a ground, a huge word, one real work of art on an offset flat block. For hub and list pages. */
+html.flip-2027 .t-plate { padding-block: clamp(36px, 5vw, 76px) 0; overflow: hidden }
+html.flip-2027 .t-plate > .t-wrap { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: clamp(24px, 4vw, 72px); align-items: end }
+html.flip-2027 .t-plate .t-crumb { margin: 0 0 clamp(14px, 2vw, 26px); color: var(--t-fg-2) }
+html.flip-2027 .t-plate .t-crumb a { text-decoration: none; border-bottom: 1px solid var(--t-rule-2) }
+html.flip-2027 .t-plate h1 { padding-bottom: clamp(20px, 3vw, 44px) }
+html.flip-2027 .t-plate .t-lede { margin-bottom: clamp(28px, 3.6vw, 52px) }
+html.flip-2027 .t-art { position: relative; margin: 0; align-self: end; justify-self: end; width: min(100%, 360px) }
+html.flip-2027 .t-art .t-artimg { position: relative }
+html.flip-2027 .t-art .t-blk { position: absolute; left: -10%; top: 8%; width: 100%; height: 100%; z-index: 0 }
+html.flip-2027 .t-art img { position: relative; z-index: 1; box-shadow: var(--t-shadow) }
+html.flip-2027 .t-art--foot { margin-bottom: -1px }                 /* the plate stands on the band below it */
+html.flip-2027 .t-art figcaption { position: relative; z-index: 1; margin-top: 10px; font-size: 12.5px; line-height: 1.4; color: var(--t-fg-3); max-width: 28em }
+@media (max-width: 820px) {
+  html.flip-2027 .t-plate > .t-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 38%) }
+}
+@media (max-width: 560px) {
+  html.flip-2027 .t-plate > .t-wrap { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 .t-plate .t-art { width: 58%; justify-self: end; margin-top: -8px }
+}
+
+/* 7b. Title header: no art. For tools and single-purpose pages. */
+html.flip-2027 .t-title { padding-block: clamp(28px, 4vw, 56px) clamp(18px, 2.4vw, 32px); border-bottom: 2px solid var(--t-rule-3) }
+html.flip-2027 .t-title .t-crumb { margin: 0 0 12px }
+html.flip-2027 .t-title .t-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px }
+html.flip-2027 .t-title .t-meta { margin: 10px 0 0 }
+
+/* 7c. Band: a one-line strip (membership, beta, notice). */
+html.flip-2027 .t-band { padding-block: 14px; font-size: var(--t-s) }
+html.flip-2027 .t-band .t-wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between }
+
+/* ============ 8. Typographic index (dotted leaders) ============ */
+html.flip-2027 .t-ix { list-style: none; margin: 0; padding: 0 }
+html.flip-2027 .t-ix > li { border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 .t-ix--ruled > li:first-child { border-top: 2px solid var(--t-rule-3) }
+html.flip-2027 .t-ix .t-e { display: flex; align-items: last baseline; gap: 12px; padding-block: 10px; text-decoration: none; min-width: 0 }
+html.flip-2027 .t-ix .t-e > :first-child { min-width: 0; overflow-wrap: anywhere }
+html.flip-2027 .t-ix .t-e::after { content: ""; order: 1; flex: 1 1 24px; min-width: 24px; border-bottom: 2px dotted var(--t-leader); transform: translateY(-.28em) }
+html.flip-2027 .t-ix .t-e > .t-n { order: 2; flex: none; font-size: var(--t-s); color: var(--t-fg-2); font-variant-numeric: tabular-nums lining-nums }
+html.flip-2027 .t-ix .t-e > .t-n + .t-n { order: 3 }
+/* Larger entries for a short index (centuries, collections, next steps). Source Serif, never IM Fell. */
+html.flip-2027 .t-ix--lg .t-e { padding-block: 12px }
+html.flip-2027 .t-ix--lg .t-e > :first-child { font: 600 var(--t-h-1)/1.2 var(--t-ss); letter-spacing: -.005em }
+html.flip-2027 .t-ix--md .t-e > :first-child { font: 600 var(--t-h-2)/1.25 var(--t-ss) }
+html.flip-2027 .t-ix--ui .t-e { padding-block: 6px; font-size: var(--t-s) }
+html.flip-2027 .t-ix--ui > li { border-bottom: 0 }
+html.flip-2027 .t-ix a.t-e:hover > :first-child, html.flip-2027 .t-ix button.t-e:hover > :first-child { color: var(--t-hot) }
+html.flip-2027 .t-ix .t-e[aria-current] > :first-child, html.flip-2027 .t-ix .t-e[aria-pressed="true"] > :first-child { color: var(--t-hot) }
+html.flip-2027 .t-ix button.t-e { width: 100%; border: 0; background: none; padding-inline: 0; text-align: left; cursor: pointer }
+html.flip-2027 .t-ix .t-e[aria-expanded]::before { content: ""; order: 4; flex: none; width: 9px; height: 9px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-.15em) rotate(45deg); transition: transform var(--t-dur) var(--t-ease); margin-left: 4px }
+html.flip-2027 .t-ix .t-e[aria-expanded="true"]::before { transform: translateY(.1em) rotate(225deg) }
+
+/* Work rows: the result row everywhere a list of works appears. */
+html.flip-2027 .t-works { list-style: none; margin: 0; padding: 0 }
+html.flip-2027 .t-work { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 20px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 .t-work .t-wt { font: 600 var(--t-m)/1.3 var(--t-ss); text-decoration: none; overflow-wrap: anywhere }
+html.flip-2027 .t-work .t-wt:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: var(--t-ul) }
+html.flip-2027 .t-work .t-wo { display: block; font-size: var(--t-s); color: var(--t-fg-2); margin-top: 2px; overflow-wrap: anywhere }
+html.flip-2027 .t-work .t-wc { font-size: var(--t-xs); color: var(--t-fg-2); white-space: nowrap; font-variant-numeric: tabular-nums lining-nums; text-align: right }
+html.flip-2027 .t-work .t-wf { font-size: var(--t-xs); color: var(--t-fg-3); grid-column: 1 / -1 }
+html.flip-2027 .t-mark { font: 600 11px/1 var(--t-ss); letter-spacing: .16em; text-transform: uppercase; color: var(--t-hot); white-space: nowrap }
+@media (max-width: 640px) {
+  html.flip-2027 .t-work { grid-template-columns: minmax(0, 1fr) auto }
+  html.flip-2027 .t-work .t-wc { grid-column: 1; text-align: left }
+}
+
+/* ============ 9. Buttons ============ */
+html.flip-2027 .t-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 2px solid currentColor; border-radius: var(--t-r); background: none; font: 600 var(--t-s)/1 var(--t-ss); text-decoration: none; cursor: pointer; transition: background var(--t-dur) var(--t-ease), color var(--t-dur) var(--t-ease), border-color var(--t-dur) var(--t-ease) }
+html.flip-2027 .t-btn:hover { background: var(--t-ochre); border-color: var(--t-ochre); color: var(--t-ink) }
+html.flip-2027 .t-btn--solid { background: var(--t-btn-bg); border-color: var(--t-btn-bg); color: var(--t-btn-fg) }
+html.flip-2027 .t-btn--solid:hover { background: var(--t-ultra); border-color: var(--t-ultra); color: var(--t-linen) }
+html.flip-2027 .t-dark .t-btn--solid:hover, html.flip-2027 [data-ground]:not([data-ground="linen"]):not([data-ground="ochre"]) .t-btn--solid:hover { background: var(--t-ochre); border-color: var(--t-ochre); color: var(--t-ink) }
+html.flip-2027 .t-btn--sm { min-height: 36px; padding: 0 12px; font-size: 14px; border-width: 1.5px }
+html.flip-2027 .t-btn svg { width: 18px; height: 18px; flex: none }
+html.flip-2027 .t-btn[disabled], html.flip-2027 .t-btn[aria-disabled="true"] { opacity: .45; pointer-events: none }
+
+/* Tool buttons: the thin-line boxed controls of a toolbar (Ian, Sep 2026: "Box the toolbar buttons"). */
+html.flip-2027 .t-tool { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; min-width: 38px; padding: 0 11px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: var(--t-bg); font: 600 14px/1 var(--t-ss); cursor: pointer; text-decoration: none; white-space: nowrap; transition: border-color var(--t-dur) var(--t-ease), background var(--t-dur) var(--t-ease) }
+html.flip-2027 .t-tool:hover { border-color: var(--t-fg) }
+html.flip-2027 .t-tool[aria-pressed="true"], html.flip-2027 .t-tool[aria-expanded="true"] { background: var(--t-fg); color: var(--t-bg); border-color: var(--t-fg) }
+html.flip-2027 .t-tool svg { width: 18px; height: 18px; flex: none }
+html.flip-2027 .t-tool--icon { padding: 0 }
+
+/* Segmented control: joined boxes, one chosen (language, theme, layout). Never rounded into a pill. */
+html.flip-2027 .t-seg { display: inline-flex; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); overflow: hidden; background: var(--t-bg) }
+html.flip-2027 .t-seg button { border: 0; border-left: 1px solid var(--t-rule-2); background: none; height: 36px; padding: 0 12px; font: 600 14px/1 var(--t-ss); cursor: pointer; white-space: nowrap }
+html.flip-2027 .t-seg button:first-child { border-left: 0 }
+html.flip-2027 .t-seg button:hover { background: var(--t-hov) }
+html.flip-2027 .t-seg button[aria-pressed="true"] { background: var(--t-fg); color: var(--t-bg) }
+html.flip-2027 .t-seg--wide { display: flex } html.flip-2027 .t-seg--wide button { flex: 1 }
+
+/* ============ 10. Tabs and filters ============ */
+html.flip-2027 .t-tabs { display: flex; gap: clamp(14px, 2vw, 28px); border-bottom: 1px solid var(--t-rule); overflow: hidden; flex-wrap: wrap; row-gap: 0 }
+html.flip-2027 .t-tabs button, html.flip-2027 .t-tabs a { border: 0; background: none; padding: 10px 0 9px; font: 600 var(--t-s)/1.2 var(--t-ss); text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1px; cursor: pointer; color: var(--t-fg-2); white-space: nowrap }
+html.flip-2027 .t-tabs button:hover, html.flip-2027 .t-tabs a:hover { color: var(--t-fg) }
+html.flip-2027 .t-tabs [aria-selected="true"], html.flip-2027 .t-tabs [aria-current] { color: var(--t-fg); border-bottom-color: var(--t-ochre) }
+
+/* A facet: a typographic index you choose from. The chosen row turns madder and carries a remove control. */
+html.flip-2027 .t-facet { border: 0; margin: 0 0 26px; padding: 0; min-width: 0 }
+html.flip-2027 .t-facet legend, html.flip-2027 .t-facet > h3 { padding: 0 0 8px; margin: 0; width: 100%; border-bottom: 2px solid var(--t-rule-3) }
+html.flip-2027 .t-facet .t-ix .t-e { padding-block: 5px; font-size: var(--t-s) }
+html.flip-2027 .t-facet .t-ix > li { border-bottom: 0 }
+html.flip-2027 .t-facet .t-ix .t-e > .t-n { font-size: 13.5px }
+html.flip-2027 .t-facet .t-ix .t-e[aria-pressed="true"] { font-weight: 600 }
+html.flip-2027 .t-facet .t-ix .t-e[aria-pressed="true"] > .t-n { color: var(--t-hot) }
+html.flip-2027 .t-facet .t-more { margin-top: 6px; border: 0; background: none; padding: 0; font: 600 14px var(--t-ss); text-decoration: underline; text-decoration-color: var(--t-ul); text-underline-offset: 4px; cursor: pointer }
+
+/* Applied filters: plain words with a remove mark, separated by thin rules. No pills. */
+html.flip-2027 .t-applied { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 0; font-size: var(--t-s); margin: 0; padding: 0; list-style: none }
+html.flip-2027 .t-applied li { display: inline-flex; align-items: baseline; gap: 8px; padding: 0 14px; border-left: 1px solid var(--t-rule-2) }
+html.flip-2027 .t-applied li:first-child { padding-left: 0; border-left: 0 }
+html.flip-2027 .t-applied button { border: 0; background: none; padding: 0; cursor: pointer; font: 600 var(--t-s) var(--t-ss); text-decoration: underline; text-decoration-color: var(--t-ul); text-underline-offset: 4px }
+html.flip-2027 .t-applied .t-x { font-size: 18px; line-height: 1; text-decoration: none; color: var(--t-hot) }
+
+/* Letter rail: A to Z with counts; letters with nothing are shown but dimmed. */
+html.flip-2027 .t-letters { display: grid; grid-template-columns: repeat(auto-fill, minmax(31px, 1fr)); gap: 0; border-top: 1px solid var(--t-rule); border-bottom: 1px solid var(--t-rule); margin: 0; padding: 0; list-style: none }
+html.flip-2027 .t-letters a, html.flip-2027 .t-letters span { display: grid; justify-items: center; gap: 4px; padding: 9px 2px 8px; min-width: 0; text-decoration: none; font: 600 16px/1 var(--t-ss) }
+html.flip-2027 .t-letters small { font: 400 11.5px/1 var(--t-ss); color: var(--t-fg-3); font-variant-numeric: tabular-nums lining-nums }
+html.flip-2027 .t-letters a:hover, html.flip-2027 .t-letters a[aria-current] { color: var(--t-hot) }
+html.flip-2027 .t-letters a[aria-current] { box-shadow: inset 0 -3px 0 var(--t-ochre) }
+html.flip-2027 .t-letters span { color: var(--t-fg-3); opacity: .5; font-weight: 400 }
+
+/* ============ 11. Form controls ============ */
+html.flip-2027 .t-label { display: block; margin-bottom: 8px }
+html.flip-2027 .t-input, html.flip-2027 .t-select { width: 100%; height: 44px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: var(--t-well); color: var(--t-fg); font: 400 var(--t-m) var(--t-ss); padding: 0 14px }
+html.flip-2027 .t-input::placeholder { color: var(--t-fg-3) }
+html.flip-2027 .t-input:focus, html.flip-2027 .t-select:focus { outline: 3px solid var(--t-ochre); outline-offset: 2px; border-color: var(--t-fg) }
+html.flip-2027 .t-select { appearance: none; padding-right: 38px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23211912' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 8px; cursor: pointer }
+html.flip-2027 .t-dark .t-select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23EDE5D2' stroke-width='1.6'/%3E%3C/svg%3E") }
+html.flip-2027 .t-check { display: inline-flex; align-items: center; gap: 10px; font-size: var(--t-s); cursor: pointer; min-height: 32px }
+html.flip-2027 .t-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--t-ink); flex: none }
+html.flip-2027 .t-dark .t-check input { accent-color: var(--t-ochre) }
+html.flip-2027 .t-range { width: 100%; accent-color: var(--t-madder) }
+
+/* The big search field (from the landing hero), and its compact working size. */
+html.flip-2027 .t-search { display: flex; background: #fff; border-radius: var(--t-r); box-shadow: var(--t-shadow); color: var(--t-ink) }
+html.flip-2027 .t-search:focus-within { outline: 3px solid var(--t-ochre); outline-offset: 3px }
+html.flip-2027 .t-search input { flex: 1; min-width: 0; border: 0; background: transparent; font: 400 clamp(17px, 1.5vw, 21px) var(--t-ss); color: var(--t-ink); padding: 0 20px; height: clamp(56px, 4.6vw, 68px) }
+html.flip-2027 .t-search input::placeholder { color: #6f6152 }
+html.flip-2027 .t-search input:focus { outline: none }
+html.flip-2027 .t-search button { flex: none; border: 0; margin: 7px; padding: 0 22px; border-radius: var(--t-r); background: var(--t-ink); color: var(--t-linen); font: 600 15px var(--t-ss); cursor: pointer }
+html.flip-2027 .t-search button:hover { background: var(--t-ultra) }
+html.flip-2027 .t-search--flat { box-shadow: none; border: 1px solid var(--t-rule-2); background: var(--t-well) }
+html.flip-2027 .t-search--flat input { height: 48px; font-size: var(--t-m); padding: 0 14px }
+html.flip-2027 .t-search--flat button { margin: 5px; padding: 0 14px; font-size: 14px }
+
+/* ============ 12. Pagination ============ */
+html.flip-2027 .t-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 18px; border-top: 2px solid var(--t-rule-3); font-size: var(--t-s) }
+html.flip-2027 .t-pager ol { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0 }
+html.flip-2027 .t-pager ol a, html.flip-2027 .t-pager ol span { display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 8px; border-radius: var(--t-r); text-decoration: none; font-variant-numeric: tabular-nums; font-weight: 600 }
+html.flip-2027 .t-pager ol a:hover { background: var(--t-hov) }
+html.flip-2027 .t-pager ol [aria-current] { background: var(--t-fg); color: var(--t-bg) }
+html.flip-2027 .t-pager .t-pn { font-weight: 600; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; min-height: 40px }
+html.flip-2027 .t-pager .t-pn:hover { color: var(--t-hot) }
+html.flip-2027 .t-pager .t-pn[aria-disabled="true"] { opacity: .4; pointer-events: none }
+
+/* ============ 13. Tables ============ */
+html.flip-2027 .t-tbl { width: 100%; border-collapse: collapse; font-size: var(--t-s) }
+html.flip-2027 .t-tbl caption { text-align: left; padding-bottom: 10px }
+html.flip-2027 .t-tbl th { text-align: left; font: 600 11.5px/1.3 var(--t-ss); letter-spacing: .16em; text-transform: uppercase; padding: 0 12px 8px 0; border-bottom: 2px solid var(--t-rule-3); vertical-align: bottom }
+html.flip-2027 .t-tbl td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--t-rule); vertical-align: baseline }
+html.flip-2027 .t-tbl td.t-n, html.flip-2027 .t-tbl th.t-n { text-align: right; font-variant-numeric: tabular-nums lining-nums; padding-right: 0 }
+html.flip-2027 .t-tbl tr:hover td { background: var(--t-hov) }
+html.flip-2027 .t-tblw { max-width: 100%; overflow-x: auto }  /* the one allowed horizontal overflow: a wide table on a phone, inside its own box */
+
+/* ============ 14. Reader typography ============ */
+html.flip-2027 .t-read { --t-rs: var(--t-read); --t-rlh: 1.65; --t-measure: 34em; font-size: var(--t-rs); line-height: var(--t-rlh); font-variant-numeric: oldstyle-nums proportional-nums; hyphens: auto; -webkit-hyphens: auto; font-kerning: normal }
+html.flip-2027 .t-read p { margin: 0 0 .85em; overflow-wrap: break-word }
+html.flip-2027 .t-read [lang="grc"] { line-height: calc(var(--t-rlh) + .07); font-size: 1.04em; hyphens: manual }
+html.flip-2027 .t-read .t-pno { font-variant-numeric: lining-nums; font-weight: 600; margin-right: .15em }
+
+/* Openers and headings inside a work. One hierarchy: eyebrow (caps), title (working serif), book openers in IM Fell. */
+html.flip-2027 .t-opener { margin: 1.6em 0 1.2em; padding-top: 1.1em; border-top: 2px solid var(--t-rule-3) }
+html.flip-2027 .t-opener .t-caps { color: var(--t-hot) }
+html.flip-2027 .t-opener h2 { font: 400 var(--t-d-3)/1 var(--t-fell); letter-spacing: -.012em; margin: .2em 0 .35em }
+html.flip-2027 .t-lanes > :nth-child(5) .t-opener, html.flip-2027 .t-lanes > :nth-child(6) .t-opener { margin-top: 0; border-top: 0; padding-top: .4em }
+html.flip-2027 .t-opener p { font-size: .86em; color: var(--t-fg-2); line-height: 1.55; max-width: 40em; margin: 0 }
+html.flip-2027 .t-chap { margin: 1.5em 0 .8em }
+html.flip-2027 .t-chap .t-caps { color: var(--t-hot); display: block; margin-bottom: 4px }
+html.flip-2027 .t-chap h3 { font: 600 1.12em/1.3 var(--t-ss); margin: 0; max-width: 30em }
+
+/* Column and page markers in the margin. */
+html.flip-2027 .t-col { font: 600 11.5px/1 var(--t-ss); letter-spacing: .12em; text-transform: uppercase; color: var(--t-fg-3); white-space: nowrap; font-variant-numeric: tabular-nums lining-nums }
+html.flip-2027 .t-col a { text-decoration: none }
+html.flip-2027 .t-col a:hover { color: var(--t-hot) }
+
+/* Parallel lanes: each row pairs one source block with its English so the tops line up. */
+html.flip-2027 .t-lanes { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(24px, 3vw, 48px) }
+html.flip-2027 .t-lanes > .t-lh:first-child { border-color: transparent }
+html.flip-2027 .t-lanes > .t-lh { position: sticky; top: var(--t-sticky-top, var(--flip-head, 80px)); z-index: 2; background: var(--t-bg); padding: 10px 0 8px; border-bottom: 1px solid var(--t-rule); margin-bottom: 18px }
+html.flip-2027 .t-lanes > .t-gut { grid-column: 1; padding-top: .45em }
+html.flip-2027 .t-lanes[data-lanes="en"], html.flip-2027 .t-lanes[data-lanes="src"] { grid-template-columns: 64px minmax(0, var(--t-measure)) }
+html.flip-2027 .t-lanes[data-lanes="en"] [data-lane="src"], html.flip-2027 .t-lanes[data-lanes="src"] [data-lane="en"] { display: none }
+@media (max-width: 960px) {
+  /* Both lanes stack: source paragraph, then its English, each labeled. */
+  html.flip-2027 .t-lanes, html.flip-2027 .t-lanes[data-lanes] { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 .t-lanes > * { max-width: 36em }
+  html.flip-2027 .t-lanes > .t-gut { padding: 0; margin: 1em 0 .3em }
+  html.flip-2027 .t-lanes > .t-gut:empty { display: none }
+  html.flip-2027 .t-lanes > .t-lh { display: none }
+  /* Both, stacked: the source sits on a thin ochre rule and its English follows. Only the first pair is labeled. */
+  html.flip-2027 .t-lanes[data-lanes="both"] > [data-lane="src"] { padding-left: 14px; border-left: 2px solid var(--t-ochre); margin-bottom: .7em }
+  html.flip-2027 .t-lanes[data-lanes="both"] > [data-lane="src"] > :last-child { margin-bottom: 0 }
+  html.flip-2027 .t-lanes[data-lanes="both"] > [data-lane]:nth-child(5)::before, html.flip-2027 .t-lanes[data-lanes="both"] > [data-lane]:nth-child(6)::before { content: attr(data-label); display: block; font: 600 10.5px/1 var(--t-ss); letter-spacing: .18em; text-transform: uppercase; color: var(--t-fg-3); margin-bottom: 10px }
+  html.flip-2027 .t-lanes[data-lanes="both"] .t-opener { border-top: 0; padding-top: 0; margin: .4em 0 .6em }
+}
+
+/* Notes: madder numerals in the text, notes set small under the block they belong to. */
+html.flip-2027 .t-fn { font: 600 .66em/0 var(--t-ss); vertical-align: baseline; position: relative; top: -.62em; color: var(--t-hot); text-decoration: none; padding: 0 .12em; font-variant-numeric: lining-nums }
+html.flip-2027 .t-fn:hover { text-decoration: underline }
+html.flip-2027 .t-notes { margin: .2em 0 1.2em; padding-top: .7em; border-top: 2px solid var(--t-ochre); width: min(100%, 22em); font-size: 14.5px; line-height: 1.5; color: var(--t-fg-2) }
+html.flip-2027 .t-notes ol { list-style: none; margin: 0; padding: 0 }
+html.flip-2027 .t-notes li { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); margin-bottom: .45em }
+html.flip-2027 .t-notes li b { color: var(--t-hot); font-weight: 600; font-variant-numeric: lining-nums }
+/* Editorial apparatus: folded, one line closed, never a scroll box. */
+html.flip-2027 .t-app { margin: .4em 0 1.4em; font-size: 14px; line-height: 1.5; color: var(--t-fg-2) }
+html.flip-2027 .t-app summary { cursor: pointer; list-style: none; display: inline-flex; gap: 10px; align-items: baseline; font-weight: 600; color: var(--t-fg) }
+html.flip-2027 .t-app summary::-webkit-details-marker { display: none }
+html.flip-2027 .t-app summary::before { content: "+"; display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); font-weight: 400; line-height: 1 }
+html.flip-2027 .t-app[open] summary::before { content: "\2212" }
+html.flip-2027 .t-app ol { list-style: none; margin: .6em 0 0; padding: 0; columns: 2 20em; column-gap: 32px }
+html.flip-2027 .t-app li { break-inside: avoid; margin-bottom: .5em }
+
+/* Scripture references and citations of other authors, tied to the page. */
+html.flip-2027 .t-scr { text-decoration: underline; text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: pointer; white-space: nowrap }
+html.flip-2027 .t-scr:hover, html.flip-2027 .t-scr[aria-expanded="true"] { background: rgba(196,152,63,.22); text-decoration-color: currentColor }
+html.flip-2027 .t-kind { font: 600 10.5px/1 var(--t-ss); letter-spacing: .16em; text-transform: uppercase }
+html.flip-2027 .t-kind--refutes { color: var(--t-madder) } html.flip-2027 .t-kind--approves { color: var(--t-slate) } html.flip-2027 .t-kind--quotes { color: var(--t-ultra) }
+html.flip-2027 .t-kind--reports { color: var(--t-umber) } html.flip-2027 .t-kind--cites { color: var(--t-fg-2) }
+html.flip-2027 .t-dark .t-kind--refutes { color: #E08A80 } html.flip-2027 .t-dark .t-kind--approves { color: #A9B6B1 } html.flip-2027 .t-dark .t-kind--quotes { color: #9FB2D3 } html.flip-2027 .t-dark .t-kind--reports { color: var(--t-ochre) }
+
+/* Highlights: five squares of the palette, laid under the words at low strength. */
+html.flip-2027 .t-hl { border-radius: 2px; padding: 0 .05em; box-decoration-break: clone; -webkit-box-decoration-break: clone }
+html.flip-2027 .t-hl--ochre { background: rgba(196,152,63,.38) } html.flip-2027 .t-hl--madder { background: rgba(163,49,42,.2) } html.flip-2027 .t-hl--ultra { background: rgba(30,45,71,.17) }
+html.flip-2027 .t-hl--slate { background: rgba(86,98,94,.22) } html.flip-2027 .t-hl--mauve { background: rgba(92,67,82,.2) }
+html.flip-2027 .t-swatch { display: inline-block; width: 16px; height: 16px; border-radius: 2px; border: 1px solid rgba(0,0,0,.25); flex: none }
+
+/* Popover card (Scripture preview, cited page, definition). */
+html.flip-2027 .t-pop { position: absolute; z-index: 19; width: min(380px, calc(100vw - 32px)); background: #fff; color: var(--t-ink); border: 1px solid rgba(33,25,18,.42); border-radius: var(--t-r); box-shadow: 0 24px 50px -20px rgba(33,25,18,.55); padding: 16px 18px 14px; font-size: 15px; line-height: 1.5; text-align: left }
+html.flip-2027 .t-pop .t-caps { color: var(--t-madder) }
+html.flip-2027 .t-pop blockquote { margin: 8px 0 10px; font-size: 17px; line-height: 1.5 }
+html.flip-2027 .t-pop .t-pa { display: flex; flex-wrap: wrap; gap: 6px 18px; padding-top: 10px; border-top: 1px solid rgba(33,25,18,.2); font-weight: 600; font-size: 14px }
+
+/* Selection bar: ink, above the selected words. */
+html.flip-2027 .t-selbar { position: absolute; z-index: 19; display: flex; align-items: center; gap: 2px; padding: 5px; background: var(--t-ink); color: var(--t-linen); border-radius: var(--t-r); box-shadow: 0 16px 34px -14px rgba(0,0,0,.6); font: 600 13.5px/1 var(--t-ss); white-space: nowrap }
+html.flip-2027 .t-selbar button { border: 0; background: none; color: inherit; height: 32px; padding: 0 9px; border-radius: 2px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px }
+html.flip-2027 .t-selbar button:hover { background: rgba(237,229,210,.14) }
+html.flip-2027 .t-selbar .t-sw { display: flex; gap: 5px; padding: 0 8px 0 4px; border-right: 1px solid rgba(237,229,210,.25); margin-right: 2px }
+html.flip-2027 .t-selbar .t-sw button { width: 22px; height: 22px; padding: 0; display: grid; place-items: center }
+html.flip-2027 .t-selbar::after { content: ""; position: absolute; left: var(--t-tip, 50%); bottom: -6px; width: 12px; height: 12px; background: var(--t-ink); transform: translateX(-50%) rotate(45deg) }
+
+/* Panels and drawers (contents, research rail, settings). No floating cards: a panel is a ruled region. */
+html.flip-2027 .t-panel { background: var(--t-bg); color: var(--t-fg) }
+html.flip-2027 .t-panel > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0 10px; border-bottom: 2px solid var(--t-rule-3) }
+html.flip-2027 .t-panel h2 { font: 600 var(--t-h-2)/1.25 var(--t-ss); margin: 0 }
+html.flip-2027 .t-close { border: 0; background: none; width: 36px; height: 36px; display: grid; place-items: center; cursor: pointer; border-radius: var(--t-r) }
+html.flip-2027 .t-close:hover { background: var(--t-hov) }
+html.flip-2027 .t-set { padding: 14px 0; border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 .t-set > .t-caps { display: block; margin-bottom: 10px; color: var(--t-fg-2) }
+
+/* Progress: a hairline in ochre along the bottom of a toolbar. */
+html.flip-2027 .t-progress { height: 3px; background: var(--t-rule) } html.flip-2027 .t-progress i { display: block; height: 100%; background: var(--t-ochre); width: var(--t-p, 0%) }
+
+/* ============ 15. Empty state ============ */
+html.flip-2027 .t-empty { padding: clamp(40px, 6vw, 88px) 0; border-top: 2px solid var(--t-rule-3); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: start }
+html.flip-2027 .t-empty h2 { font: 400 var(--t-d-3)/1 var(--t-fell); margin: 0 0 .5em; letter-spacing: -.012em }
+html.flip-2027 .t-empty p { margin: 0 0 1em; max-width: 32em; color: var(--t-fg-2) }
+@media (max-width: 760px) { html.flip-2027 .t-empty { grid-template-columns: minmax(0, 1fr) } }
+
+/* ============ 16. Footer of a TFR page ============ */
+html.flip-2027 .t-foot { padding-block: clamp(40px, 5vw, 72px) }
+html.flip-2027 .t-foot > .t-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; justify-content: space-between }
+html.flip-2027 .t-foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: var(--t-s); font-weight: 600 }
+
+/* ============ 17. Motion ============ */
+html.flip-2027 .t-ease { transition: opacity var(--t-dur) var(--t-ease), transform var(--t-dur) var(--t-ease) }
+@media (prefers-reduced-motion: reduce) {
+  html.flip-2027 .tfr *, html.flip-2027 .tfr *::before, html.flip-2027 .tfr *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important }
+}
+
+/* ============ 18. The TFR rail (partials/faith-received/_tfr-rail.hbs) ============ */
+/* The live rail keeps its markup, drop-down panels, gate keys, tour engine and script (faith-tfr-rail.js binds the
+   first .tfr-rail only, so the rail is one DOM restyled, not two). Under the flip it reads as the mockup's .t-rail:
+   seal, name and Beta on the left, flat Source Serif links on the right, the current section underlined in ochre.
+   Read, Research and About still open their panels. More (flip only) holds what a narrower screen hides. */
+html.flip-2027 .tfr-rail { background: var(--t-page); color: var(--t-ink); border-top: 0; border-bottom: 1px solid var(--t-rule); font-family: var(--t-ss); -webkit-font-smoothing: antialiased }
+html.flip-2027 .tfr-rail::after { content: none }
+html.flip-2027 .tfr-rail .tfr-rail-inner { width: auto; max-width: 1440px; min-height: 64px; margin-inline: auto; padding: 0 max(var(--t-g), env(safe-area-inset-right, 0px)) 0 max(var(--t-g), env(safe-area-inset-left, 0px)); gap: 0 clamp(14px, 2vw, 28px); flex-wrap: nowrap; overflow: visible }
+html.flip-2027 .tfr-rail .tfr-rail-inner > .tfr-rail-brand { margin: 0 }
+html.flip-2027 .tfr-rail .tfr-rail-brand { position: static; display: flex; align-items: center; gap: 12px; flex: none; padding: 0; background: none; color: var(--t-ink); font: 600 18px/1.1 var(--t-ss); letter-spacing: -.005em; text-transform: none; text-decoration: none; white-space: nowrap }
+html.flip-2027 .tfr-rail .tfr-rail-brand:hover { color: var(--t-ink) }
+html.flip-2027 .tfr-rail .tfr-rail-brand .t-beta { margin-left: -2px }
+html.flip-2027 .tfr-rail .tfr-rail-inner > .tfr-rail-items { margin: 0 0 0 auto; gap: 0 clamp(12px, 1.8vw, 26px); flex: 0 1 auto; min-width: 0 }
+html.flip-2027 .tfr-rail .tfr-rail-link { padding: 6px 0 3px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--t-ink); font: 600 var(--t-s)/1.3 var(--t-ss); letter-spacing: 0; text-transform: none; text-decoration: none; transition: border-color var(--t-dur) var(--t-ease) }
+html.flip-2027 .tfr-rail .tfr-rail-link:hover { color: var(--t-ink); border-bottom-color: var(--t-rule-2) }
+html.flip-2027 .tfr-rail .tfr-rail-link:focus-visible,
+html.flip-2027 .tfr-rail .tfr-rail-brand:focus-visible { color: var(--t-ink); outline: 2px solid currentColor; outline-offset: 3px }
+html.flip-2027 .tfr-rail .tfr-rail-link[aria-current="page"],
+html.flip-2027 .tfr-rail .tfr-rail-link.is-current,
+html.flip-2027 .tfr-rail .tfr-rail-toggle[aria-expanded="true"] { color: var(--t-ink); border-bottom-color: var(--t-ochre) }
+/* The mockup draws Read, Research and About as flat words. The open panel's ochre underline replaces the caret. */
+html.flip-2027 .tfr-rail .tfr-rail-toggle::after { content: none }
+html.flip-2027 .tfr-rail .tfr-rail-more { display: none }
+
+/* The drop-down panels: a ruled region under the rail, on the page ground, columns divided by hairlines. */
+html.flip-2027 .tfr-rail .tfr-rail-dd { padding: 26px 0 30px; background: var(--t-page); color: var(--t-ink); border-top: 1px solid var(--t-rule); border-bottom: 2px solid var(--t-rule-3); box-shadow: var(--t-shadow); font-family: var(--t-ss) }
+html.flip-2027 .tfr-rail .tfr-rail-dd .tfr-dd-grid { width: auto; max-width: 1440px; margin-inline: auto; padding-inline: var(--t-g) }
+html.flip-2027 .tfr-rail .tfr-dd-col { padding-right: 28px }
+html.flip-2027 .tfr-rail .tfr-dd-col + .tfr-dd-col { padding-left: 28px; border-left: 1px solid var(--t-rule); border-top: 0 }
+html.flip-2027 .tfr-rail .tfr-dd-title { margin: 0 0 6px; padding-bottom: 8px; border-bottom: 2px solid var(--t-rule-3); color: var(--t-ink); font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase }
+html.flip-2027 .tfr-rail .tfr-rail-dd a { padding: 8px 0; border: 0; color: var(--t-ink); font-family: var(--t-ss) }
+html.flip-2027 .tfr-rail .tfr-dd-name { font: 600 var(--t-m)/1.3 var(--t-ss) }
+html.flip-2027 .tfr-rail .tfr-dd-note { margin-top: 2px; color: var(--t-fg-3); font: 400 var(--t-xs)/1.4 var(--t-ss) }
+html.flip-2027 .tfr-rail .tfr-rail-dd a:hover .tfr-dd-name,
+html.flip-2027 .tfr-rail .tfr-rail-dd a[aria-current="page"] .tfr-dd-name { color: var(--t-hot) }
+html.flip-2027 .tfr-rail .tfr-rail-dd a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px }
+html.flip-2027 .tfr-rail .tfr-rail-dd--more .tfr-dd-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 260px) }
+/* The More panel's first two columns repeat what the row already shows above 640px. */
+@media (min-width: 641px) {
+  html.flip-2027 .tfr-rail .tfr-rail-dd--more .tfr-more-phone { display: none }
+  html.flip-2027 .tfr-rail .tfr-rail-dd--more .tfr-more-phone + .tfr-dd-col:not(.tfr-more-phone) { padding-left: 0; border-left: 0 }
+}
+@media (max-width: 1100px) {
+  html.flip-2027 .tfr-rail .tfr-rail-items > li:nth-child(n+5) { display: none }
+  html.flip-2027 .tfr-rail .tfr-rail-items > li.tfr-rail-more { display: flex }
+}
+@media (max-width: 640px) {
+  html.flip-2027 .tfr-rail .tfr-rail-inner { min-height: 56px; gap: 0 12px }
+  html.flip-2027 .tfr-rail .tfr-rail-brand { font-size: 16.5px }
+  html.flip-2027 .tfr-rail .tfr-rail-items > li:not(.tfr-rail-more) { display: none }
+  html.flip-2027 .tfr-rail .tfr-rail-more .tfr-rail-link { min-height: 44px; display: inline-flex; align-items: center; padding-block: 3px 0 }
+  html.flip-2027 .tfr-rail .tfr-rail-dd { padding: 2px 0 12px; max-height: calc(100dvh - var(--mo-head, 120px)); overflow-y: auto; overscroll-behavior: contain }
+  html.flip-2027 .tfr-rail .tfr-rail-dd .tfr-dd-grid,
+  html.flip-2027 .tfr-rail .tfr-rail-dd--more .tfr-dd-grid { grid-template-columns: minmax(0, 1fr); grid-auto-flow: row; row-gap: 0 }
+  html.flip-2027 .tfr-rail .tfr-dd-col,
+  html.flip-2027 .tfr-rail .tfr-dd-col + .tfr-dd-col { padding: 12px 0 4px; border-left: 0 }
+  html.flip-2027 .tfr-rail .tfr-dd-col + .tfr-dd-col { border-top: 1px solid var(--t-rule) }
+  html.flip-2027 .tfr-rail .tfr-rail-dd a { padding: 11px 0 }
+  html.flip-2027 .tfr-rail .tfr-dd-note { display: none }
+}
+@media (max-width: 380px) {
+  html.flip-2027 .tfr-rail .t-seal--rail { --t-seal: 36px }
+  html.flip-2027 .tfr-rail .tfr-rail-brand { gap: 9px; font-size: 15px }
+}
+
+/* ============ 19. Support band and beta strip (partials/flip/tfr-support.hbs, from _beta-band) ============ */
+/* "Free to read. Supported by readers." (Ian's copy) on madder with the seal, hidden from paid, comped and gift
+   members as _library-cta was. Then the one-line beta strip with Report a problem ([data-report-issue]). */
+html.flip-2027 .t-support { padding-block: clamp(34px, 4vw, 56px) }
+html.flip-2027 .t-support .t-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 40px }
+html.flip-2027 .t-support .t-seal { --t-seal: 96px }
+html.flip-2027 .t-support p { flex: 1 1 14em; margin: 0; font: 400 var(--t-d-3)/1 var(--t-fell); letter-spacing: -.012em }
+html.flip-2027 .t-support .t-support-acts { display: flex; flex-wrap: wrap; gap: 12px }
+html.flip-2027 .t-betastrip { border-top: 1px solid var(--t-rule); color: var(--t-fg-2); font-size: 14.5px }
+html.flip-2027 .t-betastrip .t-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; padding-block: 6px }
+html.flip-2027 .t-betastrip span { padding-block: 10px }
+html.flip-2027 .t-betastrip button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--t-fg); font: 600 14.5px/1.3 var(--t-ss); cursor: pointer }
+@media (max-width: 560px) { html.flip-2027 .t-support .t-seal { --t-seal: 72px } }
+
+/* ============ 20. Research gate (faith-received/_research-gate: a signed-out research tool) ============ */
+/* The tool's own title header, then the account panel the mockups draw for every gate: linen with grain, the seal,
+   the ask in IM Fell. The button and Sign in keep data-feature-gate and data-portal. */
+html.flip-2027 .t-title h1 + .t-lede { margin-top: 12px }
+html.flip-2027 .t-gate { padding-block: clamp(36px, 5vw, 72px) clamp(56px, 7vw, 104px) }
+html.flip-2027 .t-gatebox { width: min(560px, 100%); padding: clamp(26px, 4vw, 44px); border-radius: var(--t-r) }
+html.flip-2027 .t-gatebox .t-seal { --t-seal: 72px; margin-bottom: 16px }
+html.flip-2027 .t-gatebox h2 { margin: 0 0 12px }
+html.flip-2027 .t-gatebox p { margin: 0 0 18px; color: var(--t-fg-2) }
+html.flip-2027 .t-gatebox .t-gate-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 0 }
+
+/* ============ 21. Account gate (faith-received/_account-gate: the overlay over Topics, Scripture, Guides) ============ */
+/* Restyled in place: tfr-account-gate.js owns the overlay, focus and inert page. The eyebrow gives way to the seal. */
+html.flip-2027 .tfr-account-overlay { background: rgba(33,25,18,.55); padding: 16px }
+html.flip-2027 .tfr-account-dialog { position: relative; isolation: isolate; width: min(560px, 100%); max-width: none; padding: clamp(26px, 4vw, 44px); border: 0; border-radius: var(--t-r); background: var(--t-linen); color: var(--t-ink); box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); font-family: var(--t-ss);
+  --t-rule: rgba(33,25,18,.2); --t-rule-2: rgba(33,25,18,.42); --t-well: var(--t-linen-hi) }
+html.flip-2027 .tfr-account-dialog::after { content: ""; position: absolute; inset: 0; background: url("../../images/flip/tfr/grain.webp") 0 0/1000px 500px; mix-blend-mode: multiply; opacity: .3; pointer-events: none; z-index: -1 }
+html.flip-2027 .tfr-account-dialog .t-seal { --t-seal: 72px; margin-bottom: 16px }
+html.flip-2027 .tfr-account-dialog .tfr-account-eyebrow { display: none }
+html.flip-2027 .tfr-account-dialog h2 { margin: 0 0 12px; font: 400 var(--t-d-3)/1 var(--t-fell); letter-spacing: -.012em }
+html.flip-2027 .tfr-account-dialog > p:not(.tfr-account-eyebrow) { margin: 0 0 16px; color: var(--t-fg-2); font-size: var(--t-m); line-height: 1.55 }
+html.flip-2027 .tfr-account-dialog .tfr-account-form { margin: 8px 0 12px }
+html.flip-2027 .tfr-account-signin a,
+html.flip-2027 .tfr-account-back { color: var(--t-ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: var(--t-ochre); font-weight: 600 }
+html.flip-2027 .tfr-account-signin a:hover,
+html.flip-2027 .tfr-account-back:hover { text-decoration-color: currentColor }
+
+/* The free-account form, wherever it sits (account gate, beta gate): boxed fields and the solid TFR button. */
+html.flip-2027 .tfr-account-form .digest-field label,
+html.flip-2027 .tfr-gate-band .digest-field label { color: var(--t-fg-2); font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase }
+html.flip-2027 .tfr-account-form .digest-field input,
+html.flip-2027 #page .tfr-account-form .digest-field input,
+html.flip-2027 .tfr-gate-band .digest-field input { width: 100%; height: 44px; min-height: 44px; padding: 0 14px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: var(--t-well); color: var(--t-ink); font: 400 var(--t-m) var(--t-ss) }
+html.flip-2027 .tfr-account-form .digest-field input:focus-visible,
+html.flip-2027 #page .tfr-account-form .digest-field input:focus-visible,
+html.flip-2027 .tfr-gate-band .digest-field input:focus-visible { outline: 3px solid var(--t-ochre); outline-offset: 2px; border-color: var(--t-ink) }
+html.flip-2027 .tfr-account-form .digest-submit,
+html.flip-2027 #page .tfr-account-form .digest-submit,
+html.flip-2027 .tfr-gate-band .digest-submit { min-height: 44px; padding: 0 18px; border: 2px solid var(--t-ink); border-radius: var(--t-r); background: var(--t-ink); color: var(--t-linen); font: 600 var(--t-s)/1 var(--t-ss); letter-spacing: 0; text-transform: none; cursor: pointer }
+html.flip-2027 .tfr-account-form .digest-submit:hover,
+html.flip-2027 #page .tfr-account-form .digest-submit:hover,
+html.flip-2027 .tfr-gate-band .digest-submit:hover { background: var(--t-ultra); border-color: var(--t-ultra); color: var(--t-linen) }
+html.flip-2027 .tfr-account-form .digest-status.is-error { color: var(--t-madder) }
+html.flip-2027 :is(.tfr-account-form, .tfr-gate-band) .digest-field input::placeholder { color: var(--t-fg-3); font-style: normal }
+html.flip-2027 :is(.tfr-account-form, .tfr-gate-band) .digest-submit::after { content: none }
+
+/* ============ 22. Beta gate (faith-received/_beta-gate: the older signup band on port-pins and dead pages) ============ */
+html.flip-2027 .tfr-gate-band { background: var(--t-page); color: var(--t-ink); font-family: var(--t-ss); border-top: 2px solid var(--t-rule-3) }
+html.flip-2027 .tfr-gate-band :is(h2, h3, .bhead *) { font-family: var(--t-ss); color: var(--t-ink) }
+html.flip-2027 .tfr-gate-band .tfr-gate-lede { max-width: 34em; color: var(--t-fg-2); font-size: var(--t-l); line-height: 1.55 }
+html.flip-2027 .tfr-gate-band :is(.tfr-gate-note, .tfr-gate-signin) { color: var(--t-fg-3); font-size: var(--t-xs) }
+html.flip-2027 .tfr-gate-band .tfr-gate-signin-btn { padding: 0; border: 0; background: none; color: var(--t-ink); font-family: var(--t-ss); font-size: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: var(--t-ochre); text-underline-offset: 4px; cursor: pointer; min-height: 44px }
+
+/* ============ 23. Ask door (faith-received/_ask-door, on Research) ============ */
+/* A statement in IM Fell, two ruled columns (no cards), then the door. */
+html.flip-2027 .faith-ask-door { color: var(--t-ink); font-family: var(--t-ss) }
+html.flip-2027 .faith-ask-door .faith-ask-door-title { margin: 0 0 14px; font: 400 var(--t-d-3)/1 var(--t-fell); letter-spacing: -.012em }
+html.flip-2027 .faith-ask-door .faith-ask-door-body { max-width: 34em; margin: 0 0 clamp(22px, 3vw, 36px); color: var(--t-fg-2); font-size: var(--t-l); line-height: 1.55 }
+html.flip-2027 .faith-ask-door .faith-ask-door-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); margin-bottom: clamp(22px, 3vw, 36px) }
+html.flip-2027 .faith-ask-door .faith-ask-door-card { padding: 0; border: 0; border-top: 2px solid var(--t-rule-3); border-radius: 0; background: none; box-shadow: none }
+html.flip-2027 .faith-ask-door .faith-ask-door-card h3 { margin: 0; padding: 10px 0 8px; color: var(--t-ink); font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase }
+html.flip-2027 .faith-ask-door .faith-ask-door-card ul { margin: 0; padding: 0; list-style: none }
+html.flip-2027 .faith-ask-door .faith-ask-door-card li { margin: 0; padding: 10px 0; border: 0; border-bottom: 1px solid var(--t-rule); font-size: var(--t-m); line-height: 1.5 }
+html.flip-2027 .faith-ask-door .fr-plan-open { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid var(--t-ink); border-radius: var(--t-r); background: var(--t-ink); color: var(--t-page); font: 600 var(--t-s)/1 var(--t-ss); letter-spacing: 0; text-transform: none; text-decoration: none }
+html.flip-2027 .faith-ask-door .fr-plan-open:hover { background: var(--t-ultra); border-color: var(--t-ultra); color: var(--t-linen) }
+@media (max-width: 640px) { html.flip-2027 .faith-ask-door .faith-ask-door-cards { grid-template-columns: minmax(0, 1fr); row-gap: 24px } }
+
+/* ============ 24. The row chevron (faith-received/_app-chev) ============ */
+html.flip-2027 .t-chev { width: 20px; height: 20px; flex: none }

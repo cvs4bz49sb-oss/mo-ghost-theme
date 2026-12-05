@@ -24,6 +24,10 @@
   var mq = window.matchMedia("(max-width: 840px)");
 
   var byId = function (id) { return document.getElementById(id); };
+  /* The 2027 design (FLIP-PREP 3.7; Ian, Dec 5): Language takes Text's place
+     in the dock, Text settings move into Tools, and Tools is a tabbed sheet.
+     Only under html.flip-2027; everyone else gets today's dock and sheets. */
+  var flip = document.documentElement.classList.contains("flip-2027");
   var tool = function (key) { return document.querySelector('nav.frthumb [data-t="' + key + '"]'); };
   var press = function (el) { if (el) el.click(); };
   var pressed = function (el) { return !!el && el.getAttribute("aria-pressed") === "true"; };
@@ -197,7 +201,9 @@
       '<div class="frm-dock" role="group" aria-label="Reading controls">' +
         '<button type="button" data-frm-open="contents" aria-pressed="false">' + I.list + "Contents</button>" +
         '<button type="button" data-frm-search>' + I.search + "Search</button>" +
-        '<button type="button" data-frm-open="text" aria-pressed="false">' + I.aa + "Text</button>" +
+        (flip
+          ? '<button type="button" data-frm-open="lang" aria-pressed="false">' + I.both + "Language</button>"
+          : '<button type="button" data-frm-open="text" aria-pressed="false">' + I.aa + "Text</button>") +
         '<button type="button" data-frm-open="tools" aria-pressed="false">' + I.tools + "Tools</button>" +
       "</div>" +
       '<div class="frm-resume" data-frm-resume hidden role="status">' +
@@ -240,6 +246,12 @@
     q("[data-frm-next]").disabled = !!n && n === total;
     if (n !== shownPage) { shownPage = n; q("[data-frm-saved]").hidden = true; }
     paintSaved();
+    /* 2027: an English-only work has no other language. The drawer hides
+       its own Language tool then, as the desktop bar hides its button. */
+    if (flip) {
+      var lx = tool("x-lang");
+      q('[data-frm-open="lang"]').hidden = !lx || lx.hidden;
+    }
   }
 
   /* THE PAGE IN VIEW. The engine's own count looks at a line measured from
@@ -434,12 +446,14 @@
   }
 
   function textHtml() {
+    return panelHead("Text") + textSets();
+  }
+  function textSets() {
     var size = byId("tzs") ? byId("tzs").value : "";
     var layout = pressed(byId("readerPageView")) ? "Pages" : "Flow";
     var notes = pressed(byId("readerNotesAll")) ? "Show all" : "On demand";
     var font = pressed(byId("fSans")) ? "Sans" : pressed(byId("fEasy")) ? "Legible" : "Serif";
-    return panelHead("Text") +
-      '<div class="frm-set"><span>Text size</span><span class="frm-stp">' +
+    return '<div class="frm-set"><span>Text size</span><span class="frm-stp">' +
         '<button type="button" data-frm-size="-1" aria-label="Smaller">A−</button><span class="frm-stp-n">' + esc(size) + "</span>" +
         '<button type="button" data-frm-size="1" aria-label="Larger">A+</button></span></div>' +
       '<div class="frm-set"><span>Layout</span><button type="button" class="frm-val" data-frm-cycle="layout" aria-label="Layout: ' + layout + '. Change">' + layout + "</button></div>" +
@@ -447,7 +461,47 @@
       '<div class="frm-set"><span>Font</span><button type="button" class="frm-val" data-frm-cycle="font" aria-label="Font: ' + font + '. Change">' + font + "</button></div>";
   }
 
+  /* 2027: Language, one sheet, three choices. The drawer's own Language button
+     (tool "x-lang") cycles Both, English, source; it is pressed until the
+     lanes match, so its lane logic and place-keeping do the work. */
+  function laneKey() {
+    var en = pressed(byId("m-en")), src = pressed(byId("m-par"));
+    return en && src ? "both" : src ? "src" : "en";
+  }
+  function langHtml() {
+    var name = text(byId("source-size-name")) || "Latin";
+    var cur = laneKey();
+    var c = function (k, label) {
+      return '<button type="button" role="menuitemradio" data-frm-lane="' + k + '" aria-checked="' + (cur === k) + '">' + esc(label) + "</button>";
+    };
+    return panelHead("Language") + '<div class="frm-langs" role="menu" aria-label="Language">' +
+      c("en", "English") + c("src", name) + c("both", "Both") + "</div>";
+  }
+  var toolsTab = "text";
+  function flipToolsHtml() {
+    var theme = themeNow();
+    var keep = tool("x-keep");
+    var kept = pressed(keep) || pressed(byId("rdKeep"));
+    var flow = tool("x-flow");
+    var b = function (act, icon, label, isPressed) {
+      return '<button type="button" data-frm-tool="' + act + '"' + (isPressed !== undefined ? ' aria-pressed="' + isPressed + '"' : "") + ">" + icon + esc(label) + "</button>";
+    };
+    var tabs = [["text", "Text"], ["study", "Study"], ["share", "Save and share"], ["page", "This page"]];
+    var body = {
+      text: '<div class="frm-set"><span>Theme</span><button type="button" class="frm-val" data-frm-tool="x-theme" aria-label="Theme: ' + { light: "Light", sepia: "Linen", dark: "Dark" }[theme] + '. Change">' + { light: "Light", sepia: "Linen", dark: "Dark" }[theme] + "</button></div>" + textSets(),
+      study: '<div class="frm-tools">' + b("study", I.scan, "The printed page") + b("nb", I.search, "Research" + gateSuffix("tfr-research")) + b("x-ask", I.info, "Ask" + gateSuffix("ask")) + b("x-tt", I.info, "AI Transparency") + "</div>",
+      share: '<div class="frm-tools">' + b("x-keep", kept ? I.markF : I.mark, kept ? "Bookmarked" : "Bookmark", kept) + b("x-link", I.link, "Copy link") + "</div>",
+      page: '<div class="frm-tools">' + b("x-flow", I.pages, text(flow && flow.querySelector(".lb")) || "Pages") + (music.ok ? b("music", I.music, "Music") : "") + b("x-report", I.flag, "Report") + "</div>",
+    };
+    return panelHead("Tools") +
+      '<div class="frm-tabs" role="tablist" aria-label="Tools">' + tabs.map(function (t) {
+        return '<button type="button" role="tab" data-frm-tab="' + t[0] + '" aria-selected="' + (toolsTab === t[0]) + '">' + t[1] + "</button>";
+      }).join("") + "</div>" +
+      '<div class="frm-tabpanel" role="tabpanel">' + body[toolsTab] + "</div>";
+  }
+
   function toolsHtml() {
+    if (flip) return flipToolsHtml();
     var theme = themeNow();
     var keep = tool("x-keep");
     var kept = pressed(keep) || pressed(byId("rdKeep"));
@@ -471,7 +525,7 @@
   }
 
   function render() {
-    var html = openKey === "contents" ? contentsHtml() : openKey === "text" ? textHtml() : toolsHtml();
+    var html = openKey === "contents" ? contentsHtml() : openKey === "text" ? textHtml() : openKey === "lang" ? langHtml() : toolsHtml();
     panel.innerHTML = html;
   }
 
@@ -518,6 +572,20 @@
       press(n && n.querySelector("a.nn-t"));
       return;
     }
+    var tab = e.target.closest("[data-frm-tab]");
+    if (tab) {
+      toolsTab = tab.getAttribute("data-frm-tab");
+      render();
+      panel.querySelector('[data-frm-tab="' + toolsTab + '"]').focus();
+      return;
+    }
+    var lane = e.target.closest("[data-frm-lane]");
+    if (lane) {
+      var want = lane.getAttribute("data-frm-lane");
+      for (var i = 0; i < 3 && laneKey() !== want && tool("x-lang"); i++) press(tool("x-lang"));
+      shut();
+      return;
+    }
     var size = e.target.closest("[data-frm-size]");
     if (size) { press(byId(size.getAttribute("data-frm-size") === "1" ? "szUp" : "szDn")); render(); return; }
     var cyc = e.target.closest("[data-frm-cycle]");
@@ -536,7 +604,14 @@
     if (act === "music") { shut(); music.open(); return; }
     if (act === "lang") { press(tool("x-lang")); render(); panel.querySelector('[data-frm-tool="lang"]').focus(); return; }
     if (act === "x-theme" || act === "x-keep") {
+      var wasKept = pressed(tool("x-keep")) || pressed(byId("rdKeep"));
       press(tool(act));
+      /* 2027 (Ian, Dec 5): a bookmark is also the notebook's "Save this place". */
+      if (flip && act === "x-keep" && !wasKept) {
+        setTimeout(function () {
+          if (!document.querySelector(".feature-gate-modal.is-visible")) press(byId("nbSaveReadingPlace"));
+        }, 30);
+      }
       /* Bookmarking can open the sign-up box instead; then the sheet makes way. */
       setTimeout(function () {
         if (document.querySelector(".feature-gate-modal")) shut();
@@ -566,6 +641,7 @@
     if (el) new MutationObserver(refresh).observe(el, { childList: true, characterData: true, subtree: true, attributes: true });
   });
   document.addEventListener("click", function () { setTimeout(refresh, 120); }, true);
+  if (flip && tool("x-lang")) new MutationObserver(refresh).observe(tool("x-lang"), { attributes: true, attributeFilter: ["hidden"] });
   paintHead();
 
   if (!paintAi()) {

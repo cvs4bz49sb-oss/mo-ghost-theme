@@ -1,0 +1,171 @@
+{{!< default}}
+{{!-- The Mere Orthodoxy Book Awards, 2027 (the Jan 1 2027 flip, FLIP-PREP
+     §3.22). A Ghost Page, slug book-awards, with this template picked in its
+     settings. The page does not exist on the old design, so outside
+     {{#> flip/new}} it is a noindexed not-found message (STAFF-SWITCH.md
+     rule 8). Mockup: MOCA website/previews/book-awards-2027/v2/.
+
+     Ghost admin fills it:
+       This Page    Content = "How the books are chosen": a paragraph, then
+                    a bulleted list whose items start with a bold label
+                    (Judges, Eligible, Method, Submissions, Announced).
+       Honorees     one Public Page per book: Title = book, Excerpt =
+                    author, Feature image = whole cover (alt text, caption =
+                    publisher), Content = citation then two Button cards
+                    ("Read our review", "Buy from Bookshop.org"), and exactly
+                    one internal tag: #book-awards-2027-book-of-the-year or
+                    #book-awards-2027-<category>-<winner|commended>.
+     A slot with no Page draws nothing; a category with neither book, and
+     its index entry, drop out (assets/css/flip/book-awards.css). --}}
+{{#contentFor "moHead"}}<title>{{meta_title}}</title>
+{{#> flip/old}}<meta name="robots" content="noindex">{{/flip/old}}
+{{#> flip/new}}<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="{{asset "css/flip/book-awards.css"}}" />
+<script src="{{asset "js/flip/book-awards.js"}}" defer></script>{{/flip/new}}{{/contentFor}}
+
+{{#> flip/old}}
+<section class="error-section flip-old">
+    <div class="error-inner">
+        <p class="error-numeral">404</p>
+        <h1 class="error-title">The page you were looking for is not here.</h1>
+        <p class="error-message">Pages move, essays are retitled, and links grow old. The rest of the journal is still here.</p>
+        <div class="hero-ctas" style="justify-content: center;">
+            <a href="{{@site.url}}" class="btn btn-primary btn-lg">Return to the home page</a>
+        </div>
+    </div>
+</section>
+{{/flip/old}}
+
+{{#> flip/new}}
+<main class="ba flip-new">
+
+<section class="ba-hero ba-grain" aria-labelledby="ba-h-top">
+  <div class="ba-pw">
+    <div class="ba-laur" aria-hidden="true"><span></span><img src="{{asset "images/flip/book-awards/laureate.webp"}}" width="827" height="1215" alt=""></div>
+    <p class="ba-kick">The Mere Orthodoxy</p>
+    <h1 id="ba-h-top"><span class="ba-w1">Book</span><span class="ba-w2"><span data-fit>Awards</span></span></h1>
+    <div class="ba-hero-foot"><span class="ba-yr">2027</span><p>The books of 2026 the editors of Mere Orthodoxy want in every serious reader’s hands.</p></div>
+  </div>
+</section>
+
+<nav class="ba-idx" aria-label="The honors"><ol class="ba-pw">
+  <li><a href="#book-of-the-year"><img src="{{asset "images/flip/book-awards/seals/book-of-the-year.svg"}}" width="58" height="58" alt="">Book of the Year</a></li>
+  <li><a href="#theology"><img src="{{asset "images/flip/book-awards/seals/theology-winner.svg"}}" width="58" height="58" alt="">Theology</a></li>
+  <li><a href="#church"><img src="{{asset "images/flip/book-awards/seals/church-winner.svg"}}" width="58" height="58" alt="">Church</a></li>
+  <li><a href="#culture"><img src="{{asset "images/flip/book-awards/seals/culture-winner.svg"}}" width="58" height="58" alt="">Culture</a></li>
+  <li><a href="#family"><img src="{{asset "images/flip/book-awards/seals/family-winner.svg"}}" width="58" height="58" alt="">Family</a></li>
+  <li><a href="#formation"><img src="{{asset "images/flip/book-awards/seals/formation-winner.svg"}}" width="58" height="58" alt="">Formation</a></li>
+  <li><a href="#technology"><img src="{{asset "images/flip/book-awards/seals/technology-winner.svg"}}" width="58" height="58" alt="">Technology</a></li>
+</ol></nav>
+
+{{#get "pages" filter="tag:hash-book-awards-2027-book-of-the-year" limit="1"}}{{#foreach pages}}
+<section class="ba-boty ba-grain ba-dark" id="book-of-the-year" aria-labelledby="ba-h-boty">
+  <div class="ba-pw">
+    <div>
+      <h2 id="ba-h-boty"><span>The Book</span><span>of the Year</span></h2>
+      <h3>{{title}}</h3>
+      <p class="ba-by">{{custom_excerpt}}{{#if feature_image_caption}}<span>{{{feature_image_caption}}}</span>{{/if}}</p>
+      <div class="ba-ct">{{content}}</div>
+    </div>
+    {{#if feature_image}}
+    <div class="ba-stage">
+      <span class="ba-slab" aria-hidden="true"></span>
+      <img class="ba-crown" src="{{asset "images/flip/book-awards/crown.webp"}}" width="899" height="1100" alt="" aria-hidden="true">
+      <img class="ba-cv" src="{{img_url feature_image}}" width="1000" height="1500" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}, by {{custom_excerpt}}{{/if}}">
+      <img class="ba-sl" src="{{asset "images/flip/book-awards/seals/book-of-the-year.svg"}}" width="560" height="560" alt="Book of the Year seal">
+    </div>
+    {{/if}}
+  </div>
+</section>
+{{/foreach}}{{/get}}
+
+<section class="ba-plate ba-grain ba-plate--theology" id="theology" aria-labelledby="ba-h-theology">
+  <div class="ba-pw">
+    <p class="ba-def"><span class="ba-no">I</span>Scripture, doctrine and the knowledge of God.</p>
+    <h2 class="ba-word" id="ba-h-theology"><span data-fit>Theology</span></h2>
+    <div class="ba-shelf">
+      <div class="ba-line"><img class="ba-art ba-art--cherub" data-drift src="{{asset "images/flip/book-awards/cherub.webp"}}" width="912" height="1100" alt="" loading="lazy"></div>
+      {{#get "pages" filter="tag:hash-book-awards-2027-theology-winner" limit="1"}}{{#foreach pages}}{{> "flip/book-awards-honoree" kind="win" tier="Winner" seal=(asset "images/flip/book-awards/seals/theology-winner.svg")}}{{/foreach}}{{/get}}
+      {{#get "pages" filter="tag:hash-book-awards-2027-theology-commended" limit="1"}}{{#foreach pages}}{{> "flip/book-awards-honoree" kind="com" tier="Commended" seal=(asset "images/flip/book-awards/seals/theology-commended.svg")}}{{/foreach}}{{/get}}
+    </div>
+  </div>
+</section>
+
+<section class="ba-plate ba-grain ba-dark ba-plate--church" id="church" aria-labelledby="ba-h-church">
+  <div class="ba-pw">
+    <p class="ba-def"><span class="ba-no">II</span>The worship, life and witness of the Church.</p>
+    <h2 class="ba-word" id="ba-h-church"><span data-fit>Church</span></h2>
+    <div class="ba-shelf">
+      <div class="ba-line"></div>
+      {{#get "pages" filter="tag:hash-book-awards-2027-church-winner" limit="1"}}{{#foreach pages}}{{> "flip/book-awards-honoree" kind="win" tier="Winner" seal=(asset "images/flip/book-awards/seals/church-winner.svg")}}{{/foreach}}{{/get}}
+      {{#get "pages" filter="tag:hash-book-awards-2027-church-commended" limit="1"}}{{#foreach pages}}{{> "flip/book-awards-honoree" kind="com" tier="Commended" seal=(asset "images/flip/book-awards/seals/church-commended.svg")}}{{/foreach}}{{/get}}
+    </div>
+  </div>
+</section>
+
+<section class="ba-plate ba-grain ba-plate--culture" id="culture" aria-labelledby="ba-h-culture">
+  <div class="ba-pw">
+    <p class="ba-def"><span class="ba-no">III</span>Literature, history, the arts and public life.</p>
+    <h2 class="ba-word" id="ba-h-culture"><span data-fit>Culture</span></h2>
+    <div class="ba-shelf">
+      <div class="ba-line"><div class="ba-art ba-art--reader"><span></span><img src="{{asset "images/flip/book-awards/reader.webp"}}" width="1066" height="1200" alt="" loading="lazy"></div></div>
+      {{#get "pages" filter="tag:hash-book-awards-2027-culture-winner" limit="1"}}{{#foreach pages}}{{> "flip/book-awards-honoree" kind="win" tier="Winner" seal=(asset "images/flip/book-awards/seals/culture-winner.svg")}}{{/foreach}}{{/get}}
+      {{#get "pages" filter="tag:hash-book-awards-2027-culture-commended" limit="1"}}{{#foreach pages}}{{> "flip/book-awards-honoree" kind="com" tier="Commended" seal=(asset "images/flip/book-awards/seals/culture-commended.svg")}}{{/foreach}}{{/get}}
+    </div>
+  </div>
+</section>
+
+<section class="ba-plate ba-grain ba-plate--family" id="family" aria-labelledby="ba-h-family">
+  <div class="ba-pw">
+    <p class="ba-def"><span class="ba-no">IV</span>Marriage, children and the life of the home.</p>
+    <h2 class="ba-word" id="ba-h-family"><span data-fit>Family</span></h2>
+    <div class="ba-shelf">
+      <div class="ba-line"></div>
+      {{#get "pages" filter="tag:hash-book-awards-2027-family-winner" limit="1"}}{{#foreach pages}}{{> "flip/book-awards-honoree" kind="win" tier="Winner" seal=(asset "images/flip/book-awards/seals/family-winner.svg")}}{{/foreach}}{{/get}}
+      {{#get "pages" filter="tag:hash-book-awards-2027-family-commended" limit="1"}}{{#foreach pages}}{{> "flip/book-awards-honoree" kind="com" tier="Commended" seal=(asset "images/flip/book-awards/seals/family-commended.svg")}}{{/foreach}}{{/get}}
+    </div>
+  </div>
+</section>
+
+<section class="ba-plate ba-grain ba-dark ba-plate--formation" id="formation" aria-labelledby="ba-h-formation">
+  <div class="ba-pw">
+    <p class="ba-def"><span class="ba-no">V</span>How Christians grow in faith, wisdom and virtue.</p>
+    <h2 class="ba-word" id="ba-h-formation"><span data-fit>Formation</span></h2>
+    <div class="ba-shelf">
+      <div class="ba-line"></div>
+      {{#get "pages" filter="tag:hash-book-awards-2027-formation-winner" limit="1"}}{{#foreach pages}}{{> "flip/book-awards-honoree" kind="win" tier="Winner" seal=(asset "images/flip/book-awards/seals/formation-winner.svg") wreath=(asset "images/flip/book-awards/wreath.webp")}}{{/foreach}}{{/get}}
+      {{#get "pages" filter="tag:hash-book-awards-2027-formation-commended" limit="1"}}{{#foreach pages}}{{> "flip/book-awards-honoree" kind="com" tier="Commended" seal=(asset "images/flip/book-awards/seals/formation-commended.svg")}}{{/foreach}}{{/get}}
+    </div>
+  </div>
+</section>
+
+<section class="ba-plate ba-grain ba-plate--technology" id="technology" aria-labelledby="ba-h-technology">
+  <div class="ba-pw">
+    <p class="ba-def"><span class="ba-no">VI</span>Machines, media and the shape they give our lives.</p>
+    <h2 class="ba-word" id="ba-h-technology"><span data-fit>Technology</span></h2>
+    <div class="ba-shelf">
+      <div class="ba-line"></div>
+      {{#get "pages" filter="tag:hash-book-awards-2027-technology-winner" limit="1"}}{{#foreach pages}}{{> "flip/book-awards-honoree" kind="win" tier="Winner" seal=(asset "images/flip/book-awards/seals/technology-winner.svg")}}{{/foreach}}{{/get}}
+      {{#get "pages" filter="tag:hash-book-awards-2027-technology-commended" limit="1"}}{{#foreach pages}}{{> "flip/book-awards-honoree" kind="com" tier="Commended" seal=(asset "images/flip/book-awards/seals/technology-commended.svg")}}{{/foreach}}{{/get}}
+    </div>
+  </div>
+</section>
+
+<section class="ba-how ba-grain" aria-labelledby="ba-h-how">
+  <div class="ba-pw">
+    <div>
+      <h2 id="ba-h-how">How the books are chosen</h2>
+      <div class="ba-how-body">{{#post}}{{content}}{{/post}}</div>
+    </div>
+    <figure class="ba-plate-img"><img src="{{asset "images/flip/book-awards/loggan-bodleian.webp"}}" width="1400" height="1006" alt="Engraving of the Bodleian Library's reading room, with readers at the shelves" loading="lazy"><figcaption>David Loggan, the Bodleian Library from the east, 1675.</figcaption></figure>
+  </div>
+</section>
+
+<section class="ba-close ba-grain ba-dark" aria-label="Closing">
+  <img class="ba-lo" src="{{asset "images/flip/book-awards/laurel-oak.webp"}}" width="2000" height="826" alt="" loading="lazy">
+  <p>Named each year by the editors of Mere Orthodoxy.</p>
+  <img class="ba-mo" src="{{asset "images/flip/book-awards/mere-orthodoxy-white.svg"}}" width="119" height="52" alt="Mere Orthodoxy">
+</section>
+
+</main>
+{{/flip/new}}

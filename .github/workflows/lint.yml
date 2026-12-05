@@ -12,7 +12,7 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, flip-2027-01-01]
 
 jobs:
   lint:
@@ -78,6 +78,13 @@ jobs:
         # of that is visible on the page, so a refactor that drops it would
         # leave every count quietly at zero.
         run: npm run check:slide-ins
+
+      - name: Verify 2027 flip code stays behind the switch
+        # Under Staff preview only five staff may see the new design. Flip
+        # assets or flip-new markup outside {{#> flip/new}}, or a second copy
+        # of the staff test, would show it to everyone. Contract:
+        # website/launch/flip-2027-01-01/STAFF-SWITCH.md in MOCA.
+        run: npm run check:flip-gate
 
       # gscan is Ghost's own theme validator, the same one Ghost runs when a
       # theme is uploaded. A fatal error here means the deploy would be

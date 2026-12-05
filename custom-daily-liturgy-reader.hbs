@@ -6,7 +6,12 @@
 <meta property="og:description" content="Read today's Daily Liturgy: a Scripture meditation with opening prayer, confession, and reading, plus the full archive of past days." />
 <meta name="twitter:title" content="The Daily Liturgy Reader" />
 <meta name="twitter:description" content="Read today's Daily Liturgy: a Scripture meditation with opening prayer, confession, and reading, plus the full archive of past days." />
-<link rel="stylesheet" href="{{asset "css/app-liturgy.css"}}">
+{{#> flip/old}}<link rel="stylesheet" href="{{asset "css/app-liturgy.css"}}">{{/flip/old}}
+{{#> flip/new}}
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" />
+<link rel="stylesheet" href="{{asset "css/flip/daily-liturgy-reader.css"}}" />
+{{/flip/new}}
 {{/contentFor}}
 {{!-- /daily-liturgy/read/ — routed via routes.yaml with
      `data: page.daily-liturgy-reader`. Displays one devotional per
@@ -17,7 +22,212 @@
 {{!-- After screen.min.css: the follow-along line and the phone audio bar (dl-follow.js, app-player.js). --}}
 <link rel="stylesheet" href="{{asset "css/app-player.css"}}" />
 <link rel="stylesheet" href="{{asset "css/dl-follow.css"}}" />
-<main class="dlr-page" data-dlr-page>
+{{!-- Jan 1 2027 design (flip/new). Mockup: MOCA
+     website/previews/brand-landing-2026-12/daily-liturgy-reader/. The phone
+     reader at every width: the Advent candle header with the day and a slim
+     one-row player, then ← Options →, the office as plain sections with a
+     hairline under each, the Advent reading, the closing and the partners.
+     It keeps every live hook, so the live scripts drive it unchanged:
+     daily-liturgy-reader.js (data-dlr-*, .dlr-section/.dlr-label/.dlr-transition,
+     .dlr-scripture*, .dlr-line, .dlr-section--benediction), dl-follow.js
+     (the follow-along line and the bottom player), app-liturgy.js (Light/Dark,
+     music while you read). assets/js/flip/daily-liturgy-reader.js adds the
+     mockup's labels, the speed button and the phone default of folded readings. --}}
+{{#> flip/new}}
+<main class="flip-new fdlr" data-flip-prune data-dlr-page data-fdlr>
+  <meta name="mo-bible-base" content="{{@custom.bible_worker_url}}" />
+
+  <header class="fdlr-hero">
+    <div class="fdlr-col">
+      {{!-- The season's painting, chosen by flip/daily-liturgy-reader.js from today's church season. --}}
+      <figure class="fdlr-art" data-fdlr-art data-src="{{asset "images/flip/daily-liturgy/reader/tanner-annunciation.webp"}}" hidden>
+        <span class="fdlr-artbk"><i class="fdlr-slab" aria-hidden="true"></i><span class="fdlr-frame"><img alt="" /></span></span>
+        <figcaption></figcaption>
+      </figure>
+      <img class="fdlr-hlogo" src="{{asset "images/flip/daily-liturgy/daily-liturgy-logo-light.svg"}}" width="1065" height="324" alt="The Daily Liturgy" />
+      <h1 class="fdlr-title" data-dlr-title data-fdlr-heading>Loading&hellip;</h1>
+      <p class="fdlr-season" data-dlr-season></p>
+      <div class="fdlr-player" data-dlr-podcast hidden>
+        <button class="fdlr-pbtn" type="button" data-dlr-play aria-label="Play episode">
+          <svg class="dlr-play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          <svg class="dlr-pause-icon" viewBox="0 0 24 24" aria-hidden="true" hidden><rect x="7" y="5.5" width="3.5" height="13" rx=".5" fill="currentColor"/><rect x="13.5" y="5.5" width="3.5" height="13" rx=".5" fill="currentColor"/></svg>
+        </button>
+        <div>
+          <p class="fdlr-pk"><b data-fdlr-plabel>Today&rsquo;s episode</b> <span data-fdlr-pdate></span></p>
+          <span class="fdlr-src" data-dlr-player-title></span><span class="fdlr-src" data-dlr-player-note></span>
+          <div class="fdlr-scrub" data-dlr-progress role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 seconds"><i data-dlr-bar aria-hidden="true"></i></div>
+          <div class="fdlr-times"><span data-dlr-elapsed>0:00</span><span data-dlr-time></span></div>
+        </div>
+        <div class="fdlr-pc">
+          <button class="fdlr-tb" type="button" data-dlr-back aria-label="Back 15 seconds">&minus;15</button>
+          <button class="fdlr-tb" type="button" data-dlr-forward aria-label="Forward 15 seconds">+15</button>
+          <button class="fdlr-tb" type="button" data-fdlr-speed aria-label="Playback speed 1 times">1&times;</button>
+        </div>
+        <audio data-dlr-audio preload="metadata"></audio>
+      </div>
+      <p class="fdlr-pnote" data-fdlr-note hidden>The episode follows the Devotional Plan.</p>
+    </div>
+  </header>
+
+  <div class="fdlr-col">
+    <nav class="dlr-nav fdlr-navrow" data-dlr-nav aria-label="Days">
+      <button class="fdlr-nb" type="button" data-dlr-prev aria-label="Previous day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button class="fdlr-today" type="button" data-dlr-today hidden>Today</button>
+      <button class="fdlr-nb" type="button" data-dlr-next aria-label="Next day" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </nav>
+    <p class="fdlr-catch" data-dlr-catchup hidden>You&rsquo;re viewing a past devotional.</p>
+
+    <details class="dlr-options fdlr-opts" data-dlr-options>
+      <summary>Options</summary>
+      <div class="fdlr-ob">
+        <div class="fdlr-pick" data-dlr-mode-toggle role="group" aria-label="Reading plan">
+          <button type="button" class="is-active" data-dlr-mode="devotional">Devotional</button>
+          <button type="button" data-dlr-mode="bi2y">Bible in 2 Years</button>
+        </div>
+        {{!-- Light / Dark: the site's reading theme (mo-article-theme). app-liturgy.js. --}}
+        <div class="fdlr-pick" data-dlr-theme-row role="group" aria-label="Page color">
+          <button type="button" data-dlr-theme="light" aria-pressed="false">Light</button>
+          <button type="button" data-dlr-theme="dark" aria-pressed="false">Dark</button>
+        </div>
+        {{!-- Whether the page scrolls with the audio (dl-follow.js). --}}
+        <div class="fdlr-pick" data-dlr-scroll-row role="group" aria-label="Scroll with the audio">
+          <button type="button" class="is-active" data-dlr-scroll="on" aria-pressed="true">Auto-scroll on</button>
+          <button type="button" data-dlr-scroll="off" aria-pressed="false">Auto-scroll off</button>
+        </div>
+        <div class="fdlr-pick fdlr-exp" data-dlr-scripture-toggle role="group" aria-label="Scripture">
+          <button type="button" class="is-active" data-dlr-expand="expand">Expand Scripture</button>
+          <button type="button" data-dlr-expand="collapse">Collapse</button>
+        </div>
+        {{!-- Every member gets translations in this design (Ian, Dec 5). The
+             old design keeps them paid-only. mo-bible rate-limits by IP. --}}
+        <select class="fdlr-select" data-dlr-translation-select aria-label="Translation">
+          <option value="ESV">ESV</option>
+          <option value="CSB">CSB</option>
+          <option value="NASB">NASB</option>
+          <option value="KJV">KJV</option>
+        </select>
+      </div>
+    </details>
+
+    {{!-- Each part of the office is a heatmap section; the article is the block
+         whose depth the heatmap records (heatmap-collect.js). --}}
+    <article class="fdlr-body" data-dlr-body>
+      <section class="dlr-section fdlr-sec" data-hm-section="opening-prayer">
+        <h2 class="dlr-label">Opening Prayer</h2>
+        <div class="fdlr-verse" data-dlr-opening-prayer></div>
+      </section>
+      <section class="dlr-section fdlr-sec" data-hm-section="confession">
+        <p class="dlr-transition">A Prayer of Confession</p>
+        <h2 class="dlr-label">Confession of Sin &amp; Prayer for Grace</h2>
+        <div class="dlr-prayer-text fdlr-txt" data-dlr-confession></div>
+      </section>
+      <section class="dlr-section fdlr-sec" data-hm-section="ot-reading">
+        <p class="dlr-transition">The word of the Lord from the Old Testament</p>
+        <h2 class="dlr-label">Old Testament Reading</h2>
+        <div class="dlr-scripture fdlr-sc" data-dlr-ot-reading>
+          <button class="dlr-scripture-ref" type="button" data-dlr-ot-ref aria-expanded="true"></button>
+          <div class="dlr-scripture-text" data-dlr-ot-text>Loading Scripture&hellip;</div>
+        </div>
+      </section>
+      <section class="dlr-section fdlr-sec" data-hm-section="lords-prayer">
+        <p class="dlr-transition">And now we pray</p>
+        <h2 class="dlr-label">The Lord&rsquo;s Prayer</h2>
+        <div class="fdlr-verse">
+          <span class="dlr-line">Our Father who art in heaven,</span>
+          <span class="dlr-line">Hallowed be thy Name.</span>
+          <span class="dlr-line">Thy kingdom come.</span>
+          <span class="dlr-line">Thy will be done,</span>
+          <span class="dlr-line">On earth as it is in heaven.</span>
+          <span class="dlr-line">Give us this day our daily bread.</span>
+          <span class="dlr-line">And forgive us our debts, as we forgive our debtors.</span>
+          <span class="dlr-line">And lead us not into temptation,</span>
+          <span class="dlr-line">But deliver us from evil.</span>
+          <span class="dlr-line">For thine is the kingdom,</span>
+          <span class="dlr-line">and the power, and the glory,</span>
+          <span class="dlr-line">for ever.</span>
+          <span class="dlr-line">Amen.</span>
+        </div>
+      </section>
+      <section class="dlr-section fdlr-sec" data-hm-section="nt-reading">
+        <p class="dlr-transition">The word of the Lord from the New Testament</p>
+        <h2 class="dlr-label">New Testament Reading</h2>
+        <div class="dlr-scripture fdlr-sc" data-dlr-nt-reading>
+          <button class="dlr-scripture-ref" type="button" data-dlr-nt-ref aria-expanded="true"></button>
+          <div class="dlr-scripture-text" data-dlr-nt-text>Loading Scripture&hellip;</div>
+        </div>
+      </section>
+      <section class="dlr-section fdlr-sec" data-hm-section="adoration">
+        <h2 class="dlr-label">Prayer of Adoration</h2>
+        <div class="dlr-prayer-text fdlr-txt" data-dlr-adoration></div>
+      </section>
+      <section class="dlr-section fdlr-sec" data-hm-section="psalm-reading">
+        <p class="dlr-transition" data-fdlr-ps-tr>The word of the Lord from the Psalms</p>
+        <h2 class="dlr-label">Psalm Reading</h2>
+        <div class="dlr-scripture fdlr-sc" data-dlr-psalm-reading>
+          <button class="dlr-scripture-ref" type="button" data-dlr-psalm-ref aria-expanded="true"></button>
+          <div class="dlr-scripture-text" data-dlr-psalm-text>Loading Scripture&hellip;</div>
+        </div>
+      </section>
+      <section class="dlr-section fdlr-sec" data-hm-section="consecration">
+        <h2 class="dlr-label">Prayer of Consecration</h2>
+        <div class="dlr-prayer-text fdlr-txt" data-dlr-consecration></div>
+      </section>
+      <section class="dlr-section dlr-section--benediction fdlr-sec fdlr-bene" data-hm-section="benediction">
+        <p class="fdlr-orn" aria-hidden="true">&#10013;&#xFE0E;</p>
+        <h2 class="dlr-label">Benediction</h2>
+        <div class="dlr-prayer-text fdlr-txt" data-dlr-benediction></div>
+      </section>
+    </article>
+
+    {{!-- Advent reading from The Faith Received (Advent 2026), filled by
+         daily-liturgy-reader.js from data/daily-liturgy/advent-readings-2026.json --}}
+    <details class="fdlr-adv" data-dlr-advent hidden>
+      <summary>
+        <span class="dlr-label">Advent Readings from<br>The Faith Received</span>
+        <span class="fdlr-at" data-dlr-advent-title></span>
+        <span class="fdlr-aa" data-dlr-advent-author></span>
+        <svg class="fdlr-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </summary>
+      <div class="fdlr-ab">
+        {{!-- Music while you read: one licensed Epidemic Sound track (Like a Midnight Song, Rand Aldo), looped, off until tapped. app-liturgy.js. --}}
+        <div class="fdlr-amb" data-dlr-ambient>
+          <button type="button" data-dlr-ambient-toggle aria-pressed="false" aria-label="Play music while you read">
+            <svg class="fdlr-pl" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+            <svg class="fdlr-pa" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+          </button>
+          <span>Music while you read</span>
+          <audio data-dlr-ambient-audio src="{{asset "audio/dl-ambient-like-a-midnight-song.mp3"}}" preload="none" loop></audio>
+        </div>
+        <p class="fdlr-asc" data-dlr-advent-scripture></p>
+        <div class="fdlr-aq" data-dlr-advent-text></div>
+        <p class="fdlr-aw"><span data-dlr-advent-work></span><a data-dlr-advent-link href="/the-faith-received/" target="_blank" rel="noopener">Read the full passage in The Faith Received</a></p>
+      </div>
+    </details>
+
+    <div class="fdlr-loading" data-dlr-loading hidden><p>Loading today&rsquo;s devotional&hellip;</p></div>
+    <div class="fdlr-error" data-dlr-error hidden>
+      <p data-dlr-error-msg>Something went wrong loading today&rsquo;s devotional.</p>
+      <button class="fdlr-retry" type="button" data-dlr-retry>Try again</button>
+    </div>
+    <div class="fdlr-empty" data-dlr-empty hidden>
+      <p>Today is the Lord&rsquo;s Day. Rest and worship. We&rsquo;ll see you tomorrow.</p>
+      <a href="/daily-liturgy/">Back to the Daily Liturgy</a>
+    </div>
+
+    <footer class="fdlr-foot">
+      <p class="fdlr-closing" data-dlr-closing>We&rsquo;ll see you again tomorrow for another Daily Liturgy.</p>
+      <p class="fdlr-apps">Listen on <a href="https://podcasts.apple.com/us/podcast/the-daily-liturgy-podcast/id1177180357" target="_blank" rel="noopener">Apple Podcasts</a> or <a href="https://open.spotify.com/show/5QgbJ8qxN4W7ftSn7dyK6u" target="_blank" rel="noopener">Spotify</a></p>
+      <div class="fdlr-partners"><img class="mo" src="{{asset "images/flip/daily-liturgy/mo-logo.svg"}}" width="1200" height="301" alt="Mere Orthodoxy" /><i aria-hidden="true"></i><img class="cd" src="{{asset "images/flip/daily-liturgy/coram-deo.svg"}}" width="470" height="70" alt="Coram Deo Church" /></div>
+      <p class="fdlr-prod">All Daily Liturgy readers are members of Coram Deo Church in Omaha, Nebraska.</p>
+      <p class="fdlr-flinks"><a href="/daily-liturgy/">Subscribe</a><a href="/">Mere Orthodoxy</a></p>
+      <p class="fdlr-copy">Scripture quotations are from the ESV&reg; Bible (The Holy Bible, English Standard Version&reg;), &copy; 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</p>
+    </footer>
+  </div>
+</main>
+{{/flip/new}}
+
+{{#> flip/old}}
+<main class="dlr-page flip-old" data-flip-prune data-dlr-page>
   <meta name="mo-bible-base" content="{{@custom.bible_worker_url}}" />
 
   {{!-- Phone header (840px and below): the candle photo, the day, and the
@@ -318,16 +528,46 @@
   </div>
 
 </main>
+{{/flip/old}}
 
+{{#> flip/new}}<script src="{{asset "js/flip/dl-prune.js"}}"></script>{{/flip/new}}
 <script src="{{asset "js/lib/dl-scripture.js"}}&amp;frv=1a4b4027e5db272e"></script>
-<script src="{{asset "js/daily-liturgy-reader.js"}}&amp;frv=829c5ca1f47aab62"></script>
+<script src="{{asset "js/daily-liturgy-reader.js"}}&amp;frv=c9390a62dd47fb70"></script>
 <script src="{{asset "js/app-liturgy.js"}}" defer></script>
 <script src="{{asset "js/dl-follow.js"}}" defer></script>
 <script src="{{asset "js/app-player.js"}}" defer></script>
+{{#> flip/new}}
+<script src="{{asset "js/flip/church-season.js"}}" defer></script>
+<script src="{{asset "js/flip/daily-liturgy-reader.js"}}" defer></script>
+{{/flip/new}}
 
 {{else}}
 {{!-- Not signed in: show gate --}}
-<main class="dlr-gate">
+{{!-- Jan 1 2027 design (flip/new): the sign-up gate in the header, as in the
+     mockup's ?gate state. app-liturgy.js names the day from day-titles.json. --}}
+{{#> flip/new}}
+<main class="flip-new fdlr fdlr-gated" data-flip-prune data-fdlr>
+  <header class="fdlr-hero" data-dlm-gate>
+    <div class="fdlr-col">
+      {{!-- The season's painting, chosen by flip/daily-liturgy-reader.js from today's church season. --}}
+      <figure class="fdlr-art" data-fdlr-art data-src="{{asset "images/flip/daily-liturgy/reader/tanner-annunciation.webp"}}" hidden>
+        <span class="fdlr-artbk"><i class="fdlr-slab" aria-hidden="true"></i><span class="fdlr-frame"><img alt="" /></span></span>
+        <figcaption></figcaption>
+      </figure>
+      <img class="fdlr-hlogo" src="{{asset "images/flip/daily-liturgy/daily-liturgy-logo-light.svg"}}" width="1065" height="324" alt="The Daily Liturgy" />
+      <h1 class="fdlr-title" data-dlm-hero-title data-fdlr-heading hidden></h1>
+      <p class="fdlr-season" data-dlm-hero-season hidden></p>
+      <p class="fdlr-gate-t" role="heading" aria-level="2">Subscribe to read online.</p>
+      <p class="fdlr-gate-d">The online Daily Liturgy reader is available to Subscribers. Subscribe free to read today&rsquo;s devotional, Scripture readings, and the full archive.</p>
+      <a class="fdlr-gate-cta" href="/daily-liturgy/#subscribe">Subscribe free</a>
+      <p class="fdlr-gate-sign"><a href="#/portal/signin">Sign in</a></p>
+    </div>
+  </header>
+</main>
+{{/flip/new}}
+
+{{#> flip/old}}
+<main class="dlr-gate flip-old" data-flip-prune>
   {{!-- Phone header (840px and below). app-liturgy.js fills in the day from the calendar. --}}
   <header class="app-hero dlm-hero app-only" data-dlm-gate>
     <div class="app-hero-in">
@@ -350,5 +590,11 @@
     </div>
   </div>
 </main>
+{{/flip/old}}
+{{#> flip/new}}<script src="{{asset "js/flip/dl-prune.js"}}"></script>{{/flip/new}}
 <script src="{{asset "js/app-liturgy.js"}}" defer></script>
+{{#> flip/new}}
+<script src="{{asset "js/flip/church-season.js"}}" defer></script>
+<script src="{{asset "js/flip/daily-liturgy-reader.js"}}" defer></script>
+{{/flip/new}}
 {{/if}}

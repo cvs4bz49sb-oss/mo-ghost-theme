@@ -1,0 +1,184 @@
+{
+ "_about": "Art and logos for the Jan 1 2027 Daily Liturgy pages (custom-daily-liturgy.hbs, custom-daily-liturgy-reader.hbs). Copied from the approved mockups in MOCA website/previews/brand-landing-2026-12/daily-liturgy*/img; season art from communications/social/daily-liturgy-brand-suite/src/art/SOURCES-church-year.json. Nothing is tinted.",
+ "church-bell.webp": {
+  "work": "Master Marcus, church bell, North Italian, about 1411, bronze",
+  "holder": "The Metropolitan Museum of Art 1980.542",
+  "license": "Open Access (CC0)",
+  "treatment": "cut out with Apple Vision"
+ },
+ "bening-hours.webp": {
+  "work": "Simon Bening, Book of Hours, Bruges, about 1530-35",
+  "holder": "The Met, The Cloisters Collection 2015.706",
+  "license": "Open Access (CC0)",
+  "treatment": "cut out with Apple Vision"
+ },
+ "pricket-candlestick.webp": {
+  "work": "Pricket candlestick, northern European or British, 13th century, copper with traces of gilding",
+  "holder": "The Met, The Cloisters Collection 1982.481",
+  "license": "Open Access (CC0)",
+  "treatment": "cut out with Apple Vision"
+ },
+ "grain.webp": {
+  "work": "paper grain overlay made for the Dec 2026 mockups",
+  "license": "Mere Orthodoxy"
+ },
+ "dl-corner.webp": {
+  "work": "Daily Liturgy frame corner, from the brand suite (dl-corner.png), webp lossless",
+  "license": "Mere Orthodoxy"
+ },
+ "dl-edge-h.webp": {
+  "work": "Daily Liturgy frame edge (dl-edge-h.png), webp lossless",
+  "license": "Mere Orthodoxy"
+ },
+ "dl-edge-v.webp": {
+  "work": "Daily Liturgy frame edge (dl-edge-v.png), webp lossless",
+  "license": "Mere Orthodoxy"
+ },
+ "daily-liturgy-dl-pale.svg": {
+  "work": "Daily Liturgy stacked logo, pale, traced with potrace (brand/logos/monotone/src/trace-svg.mjs)",
+  "license": "Mere Orthodoxy"
+ },
+ "daily-liturgy-mono.svg": {
+  "work": "Daily Liturgy stacked logo, one color (currentColor), brand/logos/monotone/daily-liturgy/daily-liturgy-mono.svg",
+  "license": "Mere Orthodoxy"
+ },
+ "daily-liturgy-logo-light.svg": {
+  "work": "Daily Liturgy one-line logo, light, traced",
+  "license": "Mere Orthodoxy"
+ },
+ "mo-logo.svg": {
+  "work": "Mere Orthodoxy lockup, traced",
+  "license": "Mere Orthodoxy"
+ },
+ "season/memling-annunciation.webp": {
+  "artist": "Hans Memling",
+  "license": "CC0",
+  "commons": "File:The Annunciation MET DT712.jpg",
+  "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art. See the Image and Data Resources Open Access Policy"
+ },
+ "season/david-nativity.webp": {
+  "artist": "Gerard David",
+  "license": "CC0",
+  "commons": "File:The Nativity MET DT1477.jpg",
+  "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art. See the Image and Data Resources Open Access Policy"
+ },
+ "season/giotto-adoration-magi.webp": {
+  "artist": "Giotto",
+  "license": "CC0",
+  "commons": "File:The Adoration of the Magi MET DT3.jpg",
+  "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art. See the Image and Data Resources Open Access Policy"
+ },
+ "season/rembrandt-prodigal-son.webp": {
+  "artist": "Rembrandt van Rijn",
+  "license": "CC0",
+  "commons": "File:Rembrandt van Rijn, The Return of the Prodigal Son, 1636, NGA 72323.jpg",
+  "credit": "This file was donated to Wikimedia Commons as part of a project by the National Gallery of Art. Please see the Gallery's Open Access Policy."
+ },
+ "season/rembrandt-three-crosses.webp": {
+  "artist": "Rembrandt",
+  "license": "CC0",
+  "commons": "File:Christ Crucified Between the Two Thieves (The Three Crosses) MET DP815616.jpg",
+  "credit": "This file was donated to Wikimedia Commons as part of a project by the Metropolitan Museum of Art. See the Image and Data Resources Open Access Policy"
+ },
+ "season/angelico-noli-me-tangere.webp": {
+  "artist": "Fra Angelico",
+  "license": "Public domain",
+  "commons": "File:Angelico, noli me tangere.jpg"
+ },
+ "season/walters-hours-pentecost.webp": {
+  "artist": "Walters Art Museum Illuminated Manuscripts",
+  "license": "CC0",
+  "commons": "File:Book of Hours, Pentecost, Walters Manuscript W.194, fol. 18v.jpg",
+  "credit": "https://www.flickr.com/photos/39699193@N03/12102876025/"
+ },
+ "season/millet-angelus.webp": {
+  "artist": "Jean-François Millet",
+  "license": "Public domain",
+  "commons": "File:Jean-François Millet - The Angelus - Google Art Project.jpg",
+  "credit": "CgHjAgexUzNOOw at Google Cultural Institute maximum zoom level"
+ },
+ "season/friedrich-morning.webp": {
+  "artist": "Caspar David Friedrich",
+  "license": "Public domain",
+  "commons": "File:Caspar David Friedrich - Tageszeitenzyklus, Der Morgen (1821-22).jpg",
+  "credit": "https://kulturerbe.niedersachsen.de/objekt/record_kuniweb_675860/"
+ },
+ "coram-deo.svg": {
+  "work": "Coram Deo Church logo (partner), traced with potrace by MOCA brand/logos/monotone/src/trace-svg.mjs --file, mark and type as two layers",
+  "source": "MOCA brand/design-language/fixes/logos/kit/coram-deo-mark.png, 555x149, the largest PNG on hand (Coram Deo has no vector)",
+  "note": "The mark is a thin line drawing about 75px tall in the source, so the trace is heavier than the original. Replace with Coram Deo's own vector if they send one.",
+  "license": "Coram Deo Church, used as producing partner"
+ },
+ "reader/tanner-annunciation.webp": {
+  "reader_season": "Advent",
+  "work": "Henry Ossawa Tanner, The Annunciation, 1898. Philadelphia Museum of Art",
+  "artist": "Henry Ossawa Tanner",
+  "license": "Public domain",
+  "commons": "File:Henry Ossawa Tanner, American (active France) - The Annunciation - Google Art Project.jpg",
+  "treatment": "whole, real color, webp at 1100px from the brand suite copy (communications/social/daily-liturgy-brand-suite/src/art)"
+ },
+ "reader/honthorst-adoration-shepherds.webp": {
+  "reader_season": "Christmas",
+  "work": "Gerard van Honthorst, The Adoration of the Shepherds, 1622. Uffizi, Florence",
+  "artist": "Gerard van Honthorst",
+  "license": "Public domain",
+  "commons": "File:Gerard van Honthorst - Adoration of the Shepherds (1622).jpg",
+  "treatment": "whole, real color, webp at 1100px from the brand suite copy (communications/social/daily-liturgy-brand-suite/src/art)"
+ },
+ "reader/angelico-lippi-adoration-magi.webp": {
+  "reader_season": "The Epiphany (Jan 6)",
+  "work": "Fra Angelico and Filippo Lippi, The Adoration of the Magi, about 1440-60. National Gallery of Art, Washington. Tondo: the white corners outside the circle made transparent, the painting itself untouched",
+  "artist": "Fra Angelico and Fra Filippo Lippi (1395 - 1455) – painter (Italian) Born in Ita",
+  "license": "Public domain",
+  "commons": "File:Fra Angelico, Fra Filippo Lippi, The Adoration of the Magi.jpg",
+  "treatment": "whole, real color, webp at 1100px from the brand suite copy (communications/social/daily-liturgy-brand-suite/src/art)"
+ },
+ "reader/piero-baptism.webp": {
+  "reader_season": "Epiphany season (after Jan 6)",
+  "work": "Piero della Francesca, The Baptism of Christ, 1450s. National Gallery, London",
+  "artist": "Piero della Francesca",
+  "license": "Public domain",
+  "commons": "File:Piero, battesimo di cristo 04.jpg",
+  "treatment": "whole, real color, webp at 1100px from the brand suite copy (communications/social/daily-liturgy-brand-suite/src/art)"
+ },
+ "reader/kramskoi-christ-wilderness.webp": {
+  "reader_season": "Lent",
+  "work": "Ivan Kramskoi, Christ in the Wilderness, 1872. Tretyakov Gallery, Moscow",
+  "artist": "Ivan Kramskoi",
+  "license": "Public domain",
+  "commons": "File:Christ in the Wilderness - Ivan Kramskoy - Google Cultural Institute.jpg",
+  "treatment": "whole, real color, webp at 1100px from the brand suite copy (communications/social/daily-liturgy-brand-suite/src/art)"
+ },
+ "reader/mantegna-agony-garden.webp": {
+  "reader_season": "Holy Week",
+  "work": "Andrea Mantegna, The Agony in the Garden, about 1458-60. National Gallery, London",
+  "artist": "Andrea Mantegna",
+  "license": "Public domain",
+  "commons": "File:Mantegna, Andrea - Agony in the Garden - National Gallery, London.jpg",
+  "treatment": "whole, real color, webp at 1100px from the brand suite copy (communications/social/daily-liturgy-brand-suite/src/art)"
+ },
+ "reader/caravaggio-emmaus.webp": {
+  "reader_season": "Easter",
+  "work": "Caravaggio, The Supper at Emmaus, 1601. National Gallery, London",
+  "artist": "Caravaggio",
+  "license": "Public domain",
+  "commons": "File:Supper at Emmaus-Caravaggio (1601).jpg",
+  "treatment": "whole, real color, webp at 1100px from the brand suite copy (communications/social/daily-liturgy-brand-suite/src/art)"
+ },
+ "reader/giotto-pentecost.webp": {
+  "reader_season": "Pentecost",
+  "work": "Giotto and workshop, Pentecost, about 1320-25. National Gallery, London",
+  "artist": "Giotto and workshop",
+  "license": "Public domain",
+  "commons": "File:Giotto. Pentecost. 1320-25 National Gallery, London..jpg",
+  "treatment": "whole, real color, webp at 1100px from the brand suite copy (communications/social/daily-liturgy-brand-suite/src/art)"
+ },
+ "reader/bruegel-harvesters.webp": {
+  "reader_season": "Ordinary Time, Trinity Sunday",
+  "work": "Pieter Bruegel the Elder, The Harvesters, 1565. The Metropolitan Museum of Art",
+  "artist": "Pieter Bruegel the Elder",
+  "license": "Public domain",
+  "commons": "File:Pieter Bruegel the Elder- The Harvesters - Google Art Project.jpg",
+  "treatment": "whole, real color, webp at 1100px from the brand suite copy (communications/social/daily-liturgy-brand-suite/src/art)"
+ }
+}

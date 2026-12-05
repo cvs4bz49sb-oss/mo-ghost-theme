@@ -1,0 +1,43 @@
+/* The 2027 flip switch. Loaded only inside {{#> flip/new}}.
+   Contract: website/launch/flip-2027-01-01/STAFF-SWITCH.md in MOCA. */
+html:not(.flip-2027) .flip-new { display: none !important; }
+html.flip-2027 .flip-old { display: none !important; }
+
+/* Staff Old/New toggle. Clears the phone tab bar, whose height variable
+   already includes the bottom safe area. */
+.flip-toggle {
+  position: fixed;
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  bottom: max(calc(var(--app-tabbar-h, 0px) + 12px), calc(env(safe-area-inset-bottom, 0px) + 12px));
+  z-index: 10001; /* over-head: bottom-anchored, hidden while the menu is open */
+  display: flex;
+  border: 1px solid #c1593c;
+  border-radius: 3px;
+  background: #f6f3f2;
+  box-shadow: 0 1px 6px rgba(45, 41, 39, 0.25);
+  overflow: hidden;
+}
+.flip-toggle[hidden] { display: none; }
+/* Nothing sits above the site menu: hide the toggle while the menu is open. */
+html.mm-is-open .flip-toggle { display: none; }
+/* mm-is-open is the desktop mega menu only. The phone drawer (z-index 100)
+   shows by dropping [hidden] (assets/js/boot/header-behaviors.js). */
+html:has(#mobile-nav:not([hidden])) .flip-toggle { display: none; }
+.flip-toggle button {
+  min-width: 52px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #2d2927;
+  font: 600 14px/1 "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  font-style: normal;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+.flip-toggle button + button { border-left: 1px solid #c1593c; }
+.flip-toggle button[aria-pressed="true"] { background: #ee7d51; }
+.flip-toggle button:focus-visible { outline: 2px solid #2d2927; outline-offset: -4px; }
+@media print { .flip-toggle { display: none; } }

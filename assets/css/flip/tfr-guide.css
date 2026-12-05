@@ -1,0 +1,25 @@
+/* TFR guides, 2027 design (FLIP-PREP §1 row 21, wave 1). The guide engine
+   reads its colors and faces from tokens on [data-guide-root]; under the
+   flip they take the TFR system: the page ground, lamp black, madder for
+   the rubric, ochre for gilt, Source Serif 4 for working text, and the
+   eight Vermeer colors for the family (chart) colors. The scenes, GSAP,
+   d3, the account gate and the finder run as before. Loads after
+   tfr-browse.css, inside flip/new. */
+html.flip-2027 main.tfr-guide-page { background: var(--t-page) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] {
+  --paper: var(--t-page); --paper-2: var(--t-linen); --card: #fff; --land: var(--t-page);
+  --ink: var(--t-ink); --ink-2: rgba(33,25,18,.82); --muted: rgba(33,25,18,.68);
+  --rule: rgba(33,25,18,.18); --rule-2: rgba(33,25,18,.1);
+  --rubric: var(--t-madder); --button: var(--t-ink); --gilt: var(--t-ochre); --leather: var(--t-umber);
+  --sea: var(--t-linen); --coast: rgba(33,25,18,.3);
+  --body: var(--t-ss);
+  --display: var(--t-ss);
+  --f1: var(--t-ultra); --f2: var(--t-ochre); --f3: var(--t-madder); --f4: var(--t-slate); --f5: var(--t-mauve); --f6: var(--t-umber); --f7: var(--t-ink); --f8: #8E7B5F;
+  background: var(--t-page); color: var(--t-ink);
+}
+html.flip-2027 main.tfr-guide-page [data-guide-root] h2 { font-weight: 400; letter-spacing: -.012em }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .eyebrow { font-family: var(--body); letter-spacing: .2em; color: var(--muted) }
+html.flip-2027 main.tfr-guide-page [data-guide-root] a { color: var(--ink); text-decoration-color: var(--gilt); text-decoration-thickness: 1.5px }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .chip { border-radius: 3px }
+html.flip-2027 main.tfr-guide-page [data-guide-root] .card,
+html.flip-2027 main.tfr-guide-page [data-guide-root] .frame { border-radius: 3px; box-shadow: none; border-color: var(--rule) }

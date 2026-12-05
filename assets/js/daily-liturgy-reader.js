@@ -37,6 +37,11 @@
   const DEFAULT_TRANSLATION = "ESV";
 
   const { TRANSLATION_CODES } = window.MODailyScripture;
+  // The Jan 1 2027 design (html.flip-2027) opens Sunday on a Lord's Day
+  // screen (Ian, Dec 5): back reaches the week's devotionals and forward
+  // from Saturday returns to it. The current design keeps showing Saturday.
+  const FLIP = document.documentElement.classList.contains("flip-2027");
+  const LORDS_DAY = "lords-day";
 
   // ── DOM refs ──────────────────────────────────────────────────
   const page = document.querySelector("[data-dlr-page]");
@@ -183,6 +188,10 @@
     $next.disabled = !nextDate;
     $prev._date = prevDate;
     $next._date = nextDate;
+    if (FLIP && !nextDate && isSunday(todayStr()) && dateStr === findTodayOrLatest()) {
+      $next.disabled = false;
+      $next._date = LORDS_DAY;
+    }
     $today.hidden = isToday;
     $catchup.hidden = isToday;
 
@@ -233,12 +242,31 @@
 
     const $closing = $("[data-dlr-closing]");
     if ($closing) {
+      $closing.hidden = false;
       const dow = new Date(`${dateStr}T12:00:00`).getDay();
       $closing.textContent = dow === 6
         ? "We’ll see you again Monday for another Daily Liturgy."
         : "We’ll see you again tomorrow for another Daily Liturgy.";
     }
 
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function showLordsDay() {
+    const saturday = findTodayOrLatest();
+    currentDate = null;
+    $title.textContent = "The Lord\u2019s Day";
+    $season.textContent = saturday ? calendar[saturday].season : "";
+    $prev.disabled = !saturday;
+    $prev._date = saturday;
+    $next.disabled = true;
+    $next._date = null;
+    $today.hidden = true;
+    $catchup.hidden = true;
+    const $closing = $("[data-dlr-closing]");
+    if ($closing) $closing.hidden = true;
+    showState("empty");
+    if (restPodcast) restPodcast();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -416,9 +444,11 @@
     if ($prev._date) render($prev._date);
   });
   $next.addEventListener("click", () => {
-    if ($next._date) render($next._date);
+    if ($next._date === LORDS_DAY) showLordsDay();
+    else if ($next._date) render($next._date);
   });
   $today.addEventListener("click", () => {
+    if (FLIP && isSunday(todayStr())) { showLordsDay(); return; }
     const d = findTodayOrLatest();
     if (d) render(d);
   });
@@ -455,6 +485,10 @@
         if (results[2]) bi2yPlan = results[2];
 
         const startDate = findTodayOrLatest();
+        if (FLIP && startDate && isSunday(todayStr())) {
+          showLordsDay();
+          return;
+        }
         if (!startDate) {
           if (isSunday(todayStr())) {
             showState("empty");
@@ -531,6 +565,7 @@
 
   // ── Podcast player (date-aware) ────────────────────────────────
   let updatePodcastForDate = null;
+  let restPodcast = null; // the Lord's Day screen (2027 design): no episode, unless one is playing
 
   (function () {
     const $podcast = $("[data-dlr-podcast]");
@@ -787,6 +822,12 @@
     // Gate on "the feed answered", not on "some episode had a readable
     // date" — the old size check left the player waiting forever on a
     // feed whose titles it couldn't parse.
+    restPodcast = function () {
+      pendingDate = null;
+      viewEpisode = null;
+      if ($audio.paused) $podcast.hidden = true;
+    };
+
     updatePodcastForDate = function (dateStr) {
       if (!feedLoaded) {
         pendingDate = dateStr;

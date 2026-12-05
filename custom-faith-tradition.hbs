@@ -7,6 +7,9 @@
 <meta property="og:title" content="Traditions | The Faith Received" />
 <meta property="og:description" content="The churches whose creeds, confessions and writers The Faith Received holds. An overview of each tradition with its documents and its authors in chronological order." />
 <meta name="twitter:title" content="Traditions | The Faith Received" />
+{{#> flip/new}}{{> "flip/tfr-browse/head"}}
+<link rel="stylesheet" href="{{asset "css/flip/tfr-tradition.css"}}">
+<script src="{{asset "js/flip/tfr-tradition.js"}}" defer></script>{{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/tradition/ — the traditions, and one page per
      tradition at ?t=<slug>.
@@ -30,6 +33,7 @@
       <p class="bhero-kicker"><a href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> <a href="/the-faith-received/tradition/">Traditions</a></p>
       <h1 data-trad-name>Traditions</h1>
       <p class="bhero-sub" data-trad-dek>The churches whose creeds and confessions and writers the library holds. Each has an overview with its documents and its authors in the order they were written.</p>
+      {{#> flip/new}}{{> "flip/tfr-browse/trad-art"}}{{/flip/new}}
     </div>
   </section>
   <script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>

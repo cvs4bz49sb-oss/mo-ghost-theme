@@ -193,6 +193,7 @@
 /* a century's head stays in view on the theme's page colour, so the rows pass under it unseen */
 .tfr-tool .cg-h{background:var(--color-page,var(--bg))}
 </style>
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-tools.css"}}">{{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/shared-questions/: Shared questions, as The Faith Received has them (tools/prdl_reader_prototype/questions.html), in
      this site's shell: the hero is the theme's, the body and its script (faith-questions.js) the library's, reading the library worker. --}}
@@ -224,3 +225,5 @@
 <link rel="stylesheet" href="{{asset "css/port/work-hub.css"}}&amp;frv=0374a552e8452478"><script src="{{asset "js/port/page-window.js"}}&amp;frv=2023bacb69cf7ee4"></script>
 <link rel="stylesheet" href="{{asset "css/port/tradition-graphics.css"}}&amp;frv=cc8cf6f7c7831d99"><link rel="stylesheet" href="{{asset "css/port/tradition-graphics-mereo.css"}}&amp;frv=955e734d9c489647"><script src="{{asset "js/port/tradition-graphics.js"}}&amp;frv=3780efc0f7559ddf"></script>
 <script src="{{asset "js/faith-questions.js"}}&amp;frv=a8d21fdae4f73596"></script>
+{{!-- The 2027 design's support band and beta strip, as _beta-band renders them. Only the new half: the old page never had the band. --}}
+{{#> flip/new}}{{> "flip/tfr-support"}}{{/flip/new}}

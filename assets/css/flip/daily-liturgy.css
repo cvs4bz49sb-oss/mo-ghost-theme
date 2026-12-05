@@ -1,0 +1,246 @@
+/*
+ * /daily-liturgy/, the Jan 1 2027 design (flip/new). Ported from the mockup,
+ * MOCA website/previews/brand-landing-2026-12/daily-liturgy/build.mjs, with
+ * every rule scoped under html.flip-2027 .fdl. Class names carry fdl- so
+ * nothing here meets screen.css. --sc, --scf and --sct are today's church
+ * season (assets/js/flip/church-season.js), set on .fdl by daily-liturgy.js;
+ * violet is the default. No italics anywhere on the Daily Liturgy (Ian, Dec 4).
+ */
+html.flip-2027 .fdl *, html.flip-2027 .fdl *::before, html.flip-2027 .fdl *::after { box-sizing: border-box }
+html.flip-2027 .fdl :is(em, i, cite, blockquote, q, figcaption) { font-style: normal }
+html.flip-2027 .fdl blockquote { border: 0; padding: 0; background: none; quotes: none }
+html.flip-2027 .fdl blockquote::before, html.flip-2027 .fdl blockquote::after { content: none }
+html.flip-2027 .fdl { --night:#1c1f23; --sky:#232830; --night2:#111316; --pale:#ECE9E3; --copper:#9A6440; --copperL:#b8866a; --dawn:#e3c9a1; --gray:#e2e2e2; --ink:#1c1917; --ink2:#4a4540; --tan:#f1e0c9; --rule:#d9c6a7; --gar:"EB Garamond", "Iowan Old Style", Georgia, serif; --ss:"Source Serif 4", Georgia, serif; --g: max(20px, 4vw); --cw: calc(min(100vw, 1440px) - 2 * max(20px, 4vw)); --sc: #4A3D5C; --scf: #ECE9E3; --sct: #4A3D5C; --scl: color-mix(in srgb, var(--sc) 50%, var(--pale)); }
+html.flip-2027 .fdl { color: var(--ink); font-family: var(--ss); line-height: normal; overflow-x: clip }
+html.flip-2027 .fdl a { color: inherit }
+html.flip-2027 .fdl img { max-width: 100%; height: auto }
+html.flip-2027 .fdl .fdl-pw { max-width: 1440px; margin: 0 auto; padding-left: max(var(--g), env(safe-area-inset-left, 0px)); padding-right: max(var(--g), env(safe-area-inset-right, 0px)) }
+html.flip-2027 .fdl .fdl-grain { position: relative; isolation: isolate }
+html.flip-2027 .fdl .fdl-grain::after { content: ""; position: absolute; inset: 0; background: url("../../images/flip/daily-liturgy/grain.webp") 0 0/1000px 500px; mix-blend-mode: multiply; opacity: .26; pointer-events: none; z-index: 6 }
+html.flip-2027 .fdl .fdl-dark.fdl-grain::after { mix-blend-mode: screen; opacity: .08 }
+html.flip-2027 .fdl [data-fdl-fit], html.flip-2027 .fdl [data-fdl-fit-g] { display: inline-block; white-space: nowrap }
+html.flip-2027 .fdl .fdl-lab { margin: 0; font: 600 12px/1.3 var(--ss); letter-spacing: .2em; text-transform: uppercase }
+html.flip-2027 .fdl .fdl-btn { display: inline-flex; align-items: center; gap: 12px; padding: 15px 22px; border-radius: 3px; background: var(--sc); color: var(--scf) !important; font: 600 16px/1 var(--ss); text-decoration: none; transition: background .2s }
+html.flip-2027 .fdl .fdl-btn:hover { background: color-mix(in srgb, var(--sc) 84%, #000) }
+html.flip-2027 .fdl .fdl-btn .fdl-ar { width: 18px; height: 18px }
+html.flip-2027 .fdl a:focus-visible, html.flip-2027 .fdl button:focus-visible, html.flip-2027 .fdl input:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+html.flip-2027 .fdl .fdl-hero { --p: .4; --hz: clamp(110px, 14vw, 210px); background: var(--night); color: var(--pale) }
+html.flip-2027 .fdl .fdl-sky { position: relative; overflow: hidden; background: color-mix(in srgb, var(--sky), #3b2b23 calc(var(--p) * 100%)); padding-top: clamp(22px, 2.6vw, 38px) }
+html.flip-2027 .fdl .fdl-bands { position: absolute; left: 0; right: 0; bottom: 0; height: var(--hz); z-index: 0 }
+html.flip-2027 .fdl .fdl-bands i { position: absolute; left: 0; right: 0; bottom: 0 }
+html.flip-2027 .fdl .fdl-bands .b0 { background: #4f3426; height: calc(50% + 50% * var(--p)) }
+html.flip-2027 .fdl .fdl-bands .b1 { background: var(--copper); height: calc(32% + 44% * var(--p)) }
+html.flip-2027 .fdl .fdl-bands .b2 { background: var(--copperL); height: calc(17% + 34% * var(--p)) }
+html.flip-2027 .fdl .fdl-bands .b3 { background: var(--dawn); height: calc(6% + 22% * var(--p)) }
+html.flip-2027 .fdl .fdl-stars { position: absolute; inset: 0; z-index: 0; background-image: radial-gradient(1.2px 1.2px at 12% 18%, #fff8 99%, transparent), radial-gradient(1px 1px at 27% 9%, #fff7 99%, transparent), radial-gradient(1.4px 1.4px at 61% 14%, #fff9 99%, transparent), radial-gradient(1px 1px at 58% 42%, #fff6 99%, transparent), radial-gradient(1.2px 1.2px at 73% 30%, #fff8 99%, transparent), radial-gradient(1px 1px at 86% 8%, #fff7 99%, transparent), radial-gradient(1.3px 1.3px at 94% 22%, #fff8 99%, transparent), radial-gradient(1px 1px at 66% 52%, #fff5 99%, transparent); opacity: calc(1 - var(--p) * 1.4) }
+html.flip-2027 .fdl .fdl-sky-in { position: relative; z-index: 2; padding-bottom: calc(var(--hz) + clamp(8px, 1.4vw, 20px)) }
+html.flip-2027 .fdl .fdl-lg { display: block; width: clamp(96px, 9vw, 140px); height: auto }
+html.flip-2027 .fdl .fdl-today { max-width: min(62%, 860px); margin-top: clamp(22px, 2.6vw, 40px) }
+html.flip-2027 .fdl .fdl-hero .fdl-k { color: var(--scl) }
+html.flip-2027 .fdl .fdl-hero h1.fdl-t { margin: .35em 0 0; font: 400 clamp(32px, 3.6vw, 56px)/1.02 var(--gar) }
+html.flip-2027 .fdl .fdl-op { margin: .6em 0 0; font: 400 clamp(26px, 3.3vw, 52px)/1.2 var(--gar); color: var(--pale); letter-spacing: -.005em }
+html.flip-2027 .fdl .fdl-op span { display: block; padding-left: .9em; text-indent: -.9em }
+html.flip-2027 .fdl .fdl-sun { margin: .9em 0 0; font-size: 16px; line-height: 1.5; color: #c9c1b6; max-width: 34em }
+html.flip-2027 .fdl .fdl-bell { position: absolute; z-index: 3; right: var(--g); bottom: 0; width: 19%; filter: drop-shadow(0 18px 26px rgba(0,0,0,.35)) }
+html.flip-2027 .fdl .fdl-earth { border-top: 2px solid var(--pale); position: relative; z-index: 4; background: var(--night) }
+html.flip-2027 .fdl .fdl-earth-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 20px clamp(24px, 5vw, 88px); align-items: center; padding-block: clamp(22px, 2.6vw, 36px) clamp(28px, 3.4vw, 48px) }
+html.flip-2027 .fdl .fdl-earth-in .fdl-rd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 26px }
+html.flip-2027 .fdl .fdl-player { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 18px; align-items: center }
+html.flip-2027 .fdl .fdl-player[hidden] { display: none }
+html.flip-2027 .fdl .fdl-pbtn { grid-row: span 2; width: 64px; height: 64px; border: 0; border-radius: 3px; background: var(--copper); color: #fff; display: grid; place-items: center; cursor: pointer; transition: background .2s, transform .2s }
+html.flip-2027 .fdl .fdl-pbtn:hover { background: var(--copperL) }
+html.flip-2027 .fdl .fdl-pbtn:active { transform: scale(.96) }
+html.flip-2027 .fdl .fdl-pbtn svg { width: 26px; height: 26px }
+html.flip-2027 .fdl .i-pause { display: none }
+html.flip-2027 .fdl .playing .i-pause { display: block }
+html.flip-2027 .fdl .playing .i-play { display: none }
+html.flip-2027 .fdl .fdl-pmeta { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: #d6d0c6 }
+html.flip-2027 .fdl .fdl-pmeta b { font-weight: 600; color: var(--pale) }
+html.flip-2027 .fdl .fdl-bar { position: relative; height: 18px; cursor: pointer; touch-action: none }
+html.flip-2027 .fdl .fdl-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: rgba(236,233,227,.25) }
+html.flip-2027 .fdl .fdl-bar i { position: absolute; left: 0; top: 7px; height: 4px; width: 0; background: var(--copperL) }
+html.flip-2027 .fdl .fdl-read { display: inline-flex; align-items: center; gap: 10px; font: 400 clamp(22px, 2vw, 28px)/1.1 var(--gar); text-decoration: none; border-bottom: 1px solid rgba(236,233,227,.4); padding-bottom: 4px }
+html.flip-2027 .fdl .fdl-read:hover { border-bottom-color: var(--copperL) }
+html.flip-2027 .fdl .fdl-read .fdl-ar { width: 20px; height: 20px }
+html.flip-2027 .fdl .fdl-refs { margin: 0; font-size: 14px; letter-spacing: .02em; color: #a8a097 }
+html.flip-2027 .fdl .fdl-office { background: var(--pale); padding-block: clamp(56px, 7vw, 120px) clamp(64px, 8vw, 130px) }
+html.flip-2027 .fdl .fdl-og { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(14px, 2vw, 32px) }
+html.flip-2027 .fdl .fdl-vers { grid-column: 1 / -1; margin: 0; font: 400 calc(var(--cw) * .1951)/.86 var(--gar); letter-spacing: -.012em; position: relative; z-index: 1 }
+html.flip-2027 .fdl .fdl-vers > span { display: block }
+html.flip-2027 .fdl .fdl-vsrc { grid-column: 1 / span 5; grid-row: 2; margin: 18px 0 0; color: var(--sct) }
+html.flip-2027 .fdl .fdl-what { grid-column: 1 / span 5; grid-row: 3; margin-top: clamp(36px, 4vw, 64px) }
+html.flip-2027 .fdl .fdl-what p.fdl-lede { margin: 0; font: 400 clamp(24px, 2.2vw, 34px)/1.25 var(--gar) }
+html.flip-2027 .fdl .fdl-what p.fdl-lede + p.fdl-lede { margin-top: .6em }
+html.flip-2027 .fdl .fdl-what .fdl-btn { margin-top: 30px }
+html.flip-2027 .fdl .fdl-fine { margin: 14px 0 0; font-size: 15px; color: var(--ink2) }
+html.flip-2027 .fdl .fdl-hours { grid-column: 6 / -1; grid-row: 2 / span 2; position: relative; z-index: 2; margin: calc(-1 * clamp(6px, 1.6vw, 26px)) 0 0 }
+html.flip-2027 .fdl .fdl-hours .fdl-bk { position: relative }
+html.flip-2027 .fdl .fdl-hours .fdl-slab { position: absolute; left: 11%; right: -3%; top: 42%; bottom: -9%; background: var(--sc); transition: background .4s }
+html.flip-2027 .fdl .fdl-hours img { position: relative; display: block; width: 100%; filter: drop-shadow(0 34px 34px rgba(40,26,14,.38)); transform-origin: 50% 80% }
+html.flip-2027 .fdl .fdl-hours figcaption { position: relative; margin-top: calc(7% + 14px); font-size: 14px; color: var(--ink2); text-align: right }
+html.flip-2027 .fdl .fdl-order { grid-column: 1 / -1; grid-row: 4; list-style: none; margin: clamp(48px, 6vw, 96px) 0 0; padding: 0; columns: 3; column-gap: clamp(20px, 3vw, 48px); border-top: 2px solid var(--ink) }
+html.flip-2027 .fdl .fdl-order li { break-inside: avoid; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 2px 8px; padding: 16px 0 15px; border-bottom: 1px solid rgba(28,25,23,.16) }
+html.flip-2027 .fdl .fdl-order .n { grid-row: span 2; font-size: 13px; font-weight: 600; color: var(--sct); padding-top: 7px }
+html.flip-2027 .fdl .fdl-order .nm { font: 400 clamp(22px, 1.9vw, 28px)/1.15 var(--gar) }
+html.flip-2027 .fdl .fdl-order .rf { font-size: 15px; color: var(--ink2); min-height: 0 }
+html.flip-2027 .fdl .fdl-order .rf:empty { display: none }
+html.flip-2027 .fdl .fdl-year { background: var(--sc); color: var(--scf); padding-block: clamp(56px, 7vw, 112px) clamp(64px, 8vw, 120px); transition: background .4s }
+html.flip-2027 .fdl .fdl-year .fdl-yk { margin: 0; font-size: 17px }
+html.flip-2027 .fdl .fdl-year .fdl-yk b { font-weight: 600 }
+html.flip-2027 .fdl .fdl-year .fdl-word { margin: .04em 0 0; font: 400 calc(var(--cw) * .28)/.84 var(--gar); letter-spacing: -.012em }
+html.flip-2027 .fdl .fdl-yb { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px clamp(28px, 5vw, 88px); align-items: start; margin-top: clamp(36px, 4vw, 64px) }
+html.flip-2027 .fdl .fdl-year .fdl-yl { margin: 0; max-width: 30em; font: 400 clamp(22px, 2vw, 30px)/1.3 var(--gar) }
+html.flip-2027 .fdl .fdl-yart { margin: 0; display: grid; justify-items: end; max-width: 100% }
+html.flip-2027 .fdl .fdl-ph-frame { display: block; width: fit-content; max-width: 100%; padding: 6px; background: transparent; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 6px }
+html.flip-2027 .fdl .fdl-ph-frame img { display: block; border-radius: 6px; width: auto; max-width: 100%; height: auto; max-height: clamp(340px, 34vw, 500px) }
+html.flip-2027 .fdl .fdl-yart figcaption { margin-top: 12px; font-size: 14px; line-height: 1.45; opacity: .85; text-align: right }
+html.flip-2027 .fdl .fdl-strip-wrap { position: relative; z-index: 3; margin-top: clamp(14px, 2vw, 30px) }
+html.flip-2027 .fdl .fdl-strip { position: relative; display: flex; height: clamp(64px, 7vw, 104px); background: var(--pale); padding: 6px; gap: 4px }
+html.flip-2027 .fdl .fdl-strip i { position: relative; display: block; height: 100%; overflow: hidden; font-style: normal; padding: 9px 0 0; min-width: 0 }
+html.flip-2027 .fdl .fdl-strip i u { position: absolute; bottom: 0; height: 30%; min-width: 3px; text-decoration: none }
+html.flip-2027 .fdl .fdl-strip i b, html.flip-2027 .fdl .fdl-strip i small { position: relative }
+html.flip-2027 .fdl .fdl-strip i b { display: block; margin: 0 12px; font: 400 clamp(17px, 1.6vw, 24px)/1 var(--gar); white-space: nowrap }
+html.flip-2027 .fdl .fdl-strip i small { display: block; margin: 5px 12px 0; font-size: 12px; letter-spacing: .04em; white-space: nowrap; opacity: .85 }
+html.flip-2027 .fdl .fdl-strip i.tight b, html.flip-2027 .fdl .fdl-strip i.tight small { visibility: hidden }
+html.flip-2027 .fdl .fdl-strip i.now { outline: 3px solid var(--ink); outline-offset: 2px; z-index: 1 }
+html.flip-2027 .fdl .fdl-candle { position: absolute; z-index: 4; bottom: calc(100% - 6px); width: clamp(52px, 8vw, 130px); transform: translateX(-50%); filter: drop-shadow(0 16px 18px rgba(0,0,0,.35)); left: 0 }
+html.flip-2027 .fdl .fdl-year .fdl-word { position: relative; z-index: 1 }
+html.flip-2027 .fdl .fdl-yn { margin: clamp(22px, 2.4vw, 32px) 0 0; max-width: 38em; font-size: 17px; line-height: 1.6 }
+html.flip-2027 .fdl .fdl-yn + .fdl-yn { margin-top: 10px }
+html.flip-2027 .fdl .fdl-keep { display: grid; grid-template-columns: 1fr 1fr }
+html.flip-2027 .fdl .fdl-keep > div { padding-block: clamp(40px, 5vw, 80px) clamp(48px, 6vw, 90px) }
+html.flip-2027 .fdl .fdl-keep .fdl-in { max-width: 720px }
+html.flip-2027 .fdl .fdl-readit { background: var(--pale) }
+html.flip-2027 .fdl .fdl-readit .fdl-in { margin-left: auto; padding-inline: max(var(--g), env(safe-area-inset-left, 0px)) clamp(24px, 4vw, 64px) }
+html.flip-2027 .fdl .fdl-hear { background: var(--copper); color: var(--pale) }
+html.flip-2027 .fdl .fdl-hear .fdl-in { padding-inline: clamp(24px, 4vw, 64px) max(var(--g), env(safe-area-inset-right, 0px)) }
+html.flip-2027 .fdl .fdl-keep .fdl-word { margin: 0; font: 400 100px/.8 var(--gar); letter-spacing: -.015em; display: block }
+html.flip-2027 .fdl .fdl-hear .fdl-word { color: var(--pale) }
+html.flip-2027 .fdl .fdl-readit .fdl-word { color: var(--copper) }
+html.flip-2027 .fdl .fdl-keep p.fdl-d { margin: .9em 0 0; font: 400 clamp(22px, 1.9vw, 28px)/1.3 var(--gar) }
+html.flip-2027 .fdl .fdl-go { list-style: none; margin: 30px 0 0; padding: 0; border-top: 1px solid rgba(236,233,227,.45) }
+html.flip-2027 .fdl .fdl-go a { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 15px 0; border-bottom: 1px solid rgba(236,233,227,.45); text-decoration: none; font: 400 clamp(24px, 2.1vw, 32px)/1.1 var(--gar) }
+html.flip-2027 .fdl .fdl-go a:hover { color: #fff }
+html.flip-2027 .fdl .fdl-go a:hover .fdl-ar { transform: translate(2px, -2px) }
+html.flip-2027 .fdl .fdl-go .fdl-ar { width: 20px; height: 20px; transition: transform .2s }
+html.flip-2027 .fdl .fdl-form { margin-top: 30px; display: grid; gap: 14px }
+html.flip-2027 .fdl .fdl-form .fdl-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+html.flip-2027 .fdl .fdl-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink2) }
+html.flip-2027 .fdl .fdl-form input { font: 400 17px/1.2 var(--ss); padding: 13px 14px; border: 1px solid rgba(28,25,23,.35); border-radius: 3px; background: #fbfaf7; color: var(--ink); width: 100% }
+html.flip-2027 .fdl .fdl-form input:focus { border-color: var(--sct); outline: 2px solid var(--sct); outline-offset: 0 }
+html.flip-2027 .fdl .fdl-form .fdl-btn { justify-self: start; border: 0; cursor: pointer; margin-top: 4px }
+html.flip-2027 .fdl .fdl-past { background: var(--tan); padding-block: clamp(56px, 7vw, 110px) clamp(64px, 8vw, 120px) }
+html.flip-2027 .fdl .fdl-pg { max-width: 1100px }
+html.flip-2027 .fdl .fdl-past h2 { margin: 0; font: 400 clamp(36px, 3.6vw, 56px)/1 var(--gar) }
+html.flip-2027 .fdl .fdl-days { list-style: none; margin: 26px 0 0; padding: 0; border-top: 2px solid var(--ink) }
+html.flip-2027 .fdl .fdl-days li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: center; padding: 14px 0 16px; border-bottom: 1px solid rgba(28,25,23,.18) }
+html.flip-2027 .fdl .fdl-days .fdl-dn { font: 400 clamp(40px, 5.2vw, 84px)/1 var(--gar); letter-spacing: -.01em; padding-bottom: .06em }
+html.flip-2027 .fdl .fdl-days .fdl-dd { grid-column: 1; font-size: 15px; color: var(--ink2) }
+html.flip-2027 .fdl .fdl-days .fdl-dd b { font-weight: 600; color: var(--ink) }
+html.flip-2027 .fdl .fdl-mini { grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(28,25,23,.4); background: transparent; border-radius: 3px; padding: 11px 14px; font: 600 14px/1 var(--ss); color: var(--ink); cursor: pointer }
+html.flip-2027 .fdl .fdl-mini svg { width: 16px; height: 16px }
+html.flip-2027 .fdl .fdl-mini:hover { border-color: var(--sct); color: var(--sct) }
+html.flip-2027 .fdl .fdl-mini.playing { background: var(--sc); border-color: var(--sc); color: var(--scf) }
+html.flip-2027 .fdl .fdl-past .fdl-more { margin: 22px 0 0; font-size: 16px; line-height: 1.6 }
+html.flip-2027 .fdl .fdl-past .fdl-more a { text-decoration: underline; text-decoration-color: var(--sct); text-decoration-thickness: 2px; text-underline-offset: 4px; font-weight: 600 }
+html.flip-2027 .fdl .fdl-praise { background: var(--dawn); padding-block: clamp(84px, 10vw, 170px) clamp(64px, 8vw, 130px) }
+html.flip-2027 .fdl .fdl-praise::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: clamp(26px, 3vw, 44px); background: linear-gradient(#4f3426 0 22%, var(--copper) 22% 52%, var(--copperL) 52% 100%) }
+html.flip-2027 .fdl .fdl-nb { margin: 0 auto; display: grid; grid-template-columns: 200px minmax(0, 1fr); grid-template-areas: "ph q" "ph cap"; column-gap: clamp(32px, 5vw, 80px); align-items: start }
+html.flip-2027 .fdl .fdl-nb .fdl-ph { grid-area: ph; margin-top: 8px }
+html.flip-2027 .fdl .fdl-nb .fdl-ph canvas { display: block; width: 200px; height: 250px }
+html.flip-2027 .fdl .fdl-nb.fdl-no-por { grid-template-columns: minmax(0, 1fr) }
+html.flip-2027 .fdl .fdl-nb.fdl-no-por .fdl-ph { display: none }
+html.flip-2027 .fdl .fdl-nb blockquote { grid-area: q; margin: 0 }
+html.flip-2027 .fdl .fdl-nb figcaption { grid-area: cap }
+html.flip-2027 .fdl .fdl-nb blockquote p { margin: 0; max-width: 19em; font: 500 clamp(36px, 5.4vw, 88px)/1.06 var(--gar); letter-spacing: -.012em; color: var(--ink); text-indent: -.36em }
+html.flip-2027 .fdl .fdl-nb figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-top: clamp(28px, 3vw, 46px); padding-top: 18px; border-top: 2px solid var(--ink); max-width: 34em }
+html.flip-2027 .fdl .fdl-nb figcaption b { font: 400 clamp(24px, 2.2vw, 32px)/1.1 var(--gar) }
+html.flip-2027 .fdl .fdl-nb figcaption span { font-size: 16px; color: var(--ink2) }
+html.flip-2027 .fdl .fdl-close { background: var(--gray); padding: clamp(20px, 3vw, 44px) var(--g) clamp(20px, 3vw, 44px) }
+html.flip-2027 .fdl .fdl-frame { position: relative; max-width: 1180px; margin: 0 auto; padding: clamp(80px, 9vw, 150px) clamp(28px, 9vw, 150px); text-align: center; --c: clamp(84px, 11vw, 170px); --e: calc(var(--c) * .2927) }
+html.flip-2027 .fdl .fdl-frame > i { position: absolute; background-repeat: no-repeat; background-size: 100% 100%; pointer-events: none }
+html.flip-2027 .fdl .fdl-frame .c { width: var(--c); height: var(--c); background-image: url("../../images/flip/daily-liturgy/dl-corner.webp") }
+html.flip-2027 .fdl .fdl-frame .c1 { left: 0; top: 0 }
+html.flip-2027 .fdl .fdl-frame .c2 { right: 0; top: 0; transform: rotate(90deg) }
+html.flip-2027 .fdl .fdl-frame .c3 { right: 0; bottom: 0; transform: rotate(180deg) }
+html.flip-2027 .fdl .fdl-frame .c4 { left: 0; bottom: 0; transform: rotate(270deg) }
+html.flip-2027 .fdl .fdl-frame .eh { left: var(--c); right: var(--c); height: var(--e); background-image: url("../../images/flip/daily-liturgy/dl-edge-h.webp") }
+html.flip-2027 .fdl .fdl-frame .et { top: 0 }
+html.flip-2027 .fdl .fdl-frame .eb { bottom: 0; transform: scaleY(-1) }
+html.flip-2027 .fdl .fdl-frame .ev { top: var(--c); bottom: var(--c); width: var(--e); background-image: url("../../images/flip/daily-liturgy/dl-edge-v.webp") }
+html.flip-2027 .fdl .fdl-frame .el { left: 0 }
+html.flip-2027 .fdl .fdl-frame .er { right: 0; transform: scaleX(-1) }
+html.flip-2027 .fdl .fdl-dlw { display: block; width: clamp(120px, 13vw, 190px); aspect-ratio: 880 / 900; margin: 0 auto clamp(26px, 3vw, 40px); background: var(--sct); -webkit-mask: url("../../images/flip/daily-liturgy/daily-liturgy-mono.svg") center / contain no-repeat; mask: url("../../images/flip/daily-liturgy/daily-liturgy-mono.svg") center / contain no-repeat; transition: background .4s }
+html.flip-2027 .fdl .fdl-close .fdl-lab { color: var(--sct) }
+html.flip-2027 .fdl .fdl-ben { margin: 22px auto 0; max-width: 24em; font: 400 clamp(26px, 3.1vw, 46px)/1.22 var(--gar); color: var(--ink) }
+html.flip-2027 .fdl .fdl-partners { display: flex; justify-content: center; align-items: center; gap: 22px; margin-top: clamp(40px, 5vw, 70px) }
+html.flip-2027 .fdl .fdl-partners .mo { height: 34px; width: auto }
+html.flip-2027 .fdl .fdl-partners .cd { height: 22px; width: auto }
+html.flip-2027 .fdl .fdl-partners i { width: 1px; height: 28px; background: var(--ink2); opacity: .5 }
+html.flip-2027 .fdl .fdl-url { margin: 18px 0 0; color: var(--sct) }
+html.flip-2027 .fdl .fdl-dock { position: fixed; z-index: 50; left: 50%; bottom: max(14px, env(safe-area-inset-bottom, 0px)); width: min(560px, calc(100% - 24px)); transform: translate(-50%, 160%); transition: transform .35s cubic-bezier(.2,.7,.2,1); background: var(--night); color: var(--pale); border-radius: 3px; box-shadow: 0 16px 40px rgba(0,0,0,.35); padding: 10px 14px 10px 10px } /* over-head: bottom-anchored */
+html.flip-2027 .fdl .fdl-dock .fdl-player { gap: 2px 14px }
+html.flip-2027 .fdl .fdl-dock.fdl-on { transform: translate(-50%, 0) }
+html.flip-2027 .fdl .fdl-dock .fdl-pbtn { width: 46px; height: 46px }
+html.flip-2027 .fdl .fdl-dock .fdl-pbtn svg { width: 20px; height: 20px }
+html.flip-2027 .fdl .fdl-dock .fdl-pmeta { font-size: 14px }
+html.flip-2027 .fdl .fdl-dock .fdl-pmeta b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+html.flip-2027 .fdl.fdl-js [data-fdl-fit], html.flip-2027 .fdl.fdl-js [data-fdl-fit-g] { visibility: hidden }
+html.flip-2027 .fdl.fdl-fitted [data-fdl-fit], html.flip-2027 .fdl.fdl-fitted [data-fdl-fit-g] { visibility: visible }
+html.flip-2027 .fdl .fdl-bell, html.flip-2027 .fdl .fdl-hours img, html.flip-2027 .fdl .fdl-candle { will-change: transform }
+@media (prefers-reduced-motion: reduce) {
+html.flip-2027 .fdl .fdl-dock { transition: none }
+}
+@media (max-width: 900px) {
+html.flip-2027 .fdl .fdl-earth-in { grid-template-columns: minmax(0, 1fr); gap: 26px }
+html.flip-2027 .fdl .fdl-what { grid-column: 1 / -1; grid-row: 4 }
+html.flip-2027 .fdl .fdl-vsrc { grid-column: 1 / -1 }
+html.flip-2027 .fdl .fdl-hours { grid-column: 2 / -1; grid-row: 3; margin-top: 28px }
+html.flip-2027 .fdl .fdl-hours figcaption { text-align: left }
+html.flip-2027 .fdl .fdl-order { columns: 1; grid-row: 5 }
+html.flip-2027 .fdl .fdl-pg { grid-template-columns: minmax(0, 1fr) }
+html.flip-2027 .fdl .fdl-yb { grid-template-columns: minmax(0, 1fr); align-items: start }
+html.flip-2027 .fdl .fdl-yart { justify-items: start }
+html.flip-2027 .fdl .fdl-yart figcaption { text-align: left }
+html.flip-2027 .fdl .fdl-ph-frame img { max-height: min(560px, 120vw) }
+}
+@media (max-width: 640px) {
+html.flip-2027 .fdl .fdl-nb { grid-template-columns: 104px minmax(0, 1fr) }
+html.flip-2027 .fdl .fdl-nb .fdl-ph canvas { width: 104px; height: 130px }
+html.flip-2027 .fdl .fdl-keep { grid-template-columns: minmax(0, 1fr) }
+html.flip-2027 .fdl .fdl-hear .fdl-in, html.flip-2027 .fdl .fdl-readit .fdl-in { max-width: none; padding-inline: max(var(--g), env(safe-area-inset-left, 0px)) }
+}
+@media (max-width: 560px) {
+html.flip-2027 .fdl .fdl-nb { grid-template-columns: 104px minmax(0, 1fr); grid-template-areas: "q q" "ph cap"; column-gap: 22px; align-items: center }
+html.flip-2027 .fdl .fdl-nb .fdl-ph { margin-top: 26px }
+html.flip-2027 .fdl .fdl-nb figcaption { border-top: 0; padding-top: 18px; margin-top: 18px; display: grid; gap: 4px }
+html.flip-2027 .fdl .fdl-lg { width: 80px }
+html.flip-2027 .fdl .fdl-candle { width: 34px }
+html.flip-2027 .fdl .fdl-year .fdl-word { margin-top: 22px }
+html.flip-2027 .fdl .fdl-today { max-width: none }
+html.flip-2027 .fdl .fdl-hero .fdl-bell { width: auto; height: calc(var(--hz) + 6px) }
+html.flip-2027 .fdl .fdl-pbtn { width: 58px; height: 58px }
+html.flip-2027 .fdl .fdl-read { margin-top: 18px }
+html.flip-2027 .fdl .fdl-form .fdl-row { grid-template-columns: minmax(0, 1fr) }
+html.flip-2027 .fdl .fdl-days li { grid-template-columns: minmax(0, 1fr) auto }
+html.flip-2027 .fdl .fdl-partners { gap: 14px }
+html.flip-2027 .fdl .fdl-partners .mo { height: 26px }
+html.flip-2027 .fdl .fdl-partners .cd { height: 17px }
+}
+
+/* ---------- the live form's states (site-forms.js) ---------- */
+html.flip-2027 .fdl .fdl-turnstile:empty { display: none }
+html.flip-2027 .fdl .fdl-status { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink2) }
+html.flip-2027 .fdl .fdl-status:empty { display: none }
+html.flip-2027 .fdl .fdl-status.is-error { color: #8E3B2E }
+html.flip-2027 .fdl .site-form-success { margin-top: 30px; padding: 22px 0 0; border-top: 2px solid var(--ink) }
+html.flip-2027 .fdl .site-form-success .eyebrow { margin: 0; font: 600 12px/1.3 var(--ss); letter-spacing: .2em; text-transform: uppercase; color: var(--sct) }
+html.flip-2027 .fdl .site-form-success h3 { margin: 8px 0 0; font: 400 clamp(30px, 2.6vw, 40px)/1.1 var(--gar) }
+html.flip-2027 .fdl .site-form-success em { font-style: normal }
+html.flip-2027 .fdl .site-form-success p:last-child { margin: 10px 0 0; font-size: 17px; line-height: 1.5 }
+html.flip-2027 .fdl .site-form-success:focus { outline: none }
+
+/* the dock rides above the phone tab bar, as in the mockup */
+@media (max-width: 840px) {
+html.flip-2027 .fdl .fdl-dock { bottom: calc(53px + env(safe-area-inset-bottom, 0px)) }
+}

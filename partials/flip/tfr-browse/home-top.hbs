@@ -1,0 +1,190 @@
+{{!-- TFR home, 2027 design (FLIP-PREP §1 row 6; mockup
+     website/previews/brand-landing-2026-12/the-faith-received/). Desktop
+     and tablet only: under 841px the app Library screen above still shows
+     (app-desk-only), with Continue reading and Saved books.
+     Live hooks kept: [data-landing-total] (faith-landing-counts.js), the
+     search goes to All Works' own box, today's reading binds to
+     faith-received.js ([data-faith-today-*]), research links keep their
+     data-feature-gate keys. Left out until its data exists: the library
+     by century (needs century counts from the All Works catalogue). --}}
+<div class="flip-new tfrh app-desk-only">
+<section class="tfrh-hero tfrh-grain" aria-labelledby="tfrh-h1">
+  <div class="tfrh-w">
+    <div class="tfrh-top">
+      <div class="tfrh-mark">
+        {{> "flip/tfr-seal" class="tfrh-seal" label="The Faith Received"}}
+        <span class="tfrh-beta">Beta</span>
+      </div>
+      <nav class="tfrh-nav" aria-label="Start here">
+        <a href="/the-faith-received/curated/">Begin reading</a>
+        <a href="/the-faith-received/today/">Today&rsquo;s reading</a>
+        <a href="/the-faith-received/tutorial/" data-hm-goal="tour-hero">Take a tour</a>
+      </nav>
+    </div>
+    <h1 class="tfrh-word" id="tfrh-h1"><span class="tfrh-the">The Faith</span><span class="tfrh-rec"><span data-tfrh-fit>Received</span></span></h1>
+  </div>
+  <div class="tfrh-w tfrh-saints" aria-hidden="true">
+    <div class="tfrh-saint tfrh-saint--andrew"><img src="{{asset "images/flip/tfr-home/apostle-andrew.webp"}}" width="700" height="1298" alt=""></div>
+    <div class="tfrh-saint tfrh-saint--james"><img src="{{asset "images/flip/tfr-home/apostle-james.webp"}}" width="700" height="1297" alt=""></div>
+    <div class="tfrh-saint tfrh-saint--john"><img src="{{asset "images/flip/tfr-home/apostle-john.webp"}}" width="700" height="1190" alt=""></div>
+    <div class="tfrh-saint tfrh-saint--bartholomew"><img src="{{asset "images/flip/tfr-home/apostle-bartholomew.webp"}}" width="700" height="1150" alt=""></div>
+  </div>
+  <div class="tfrh-band tfrh-grain tfrh-dark">
+    <div class="tfrh-w tfrh-band-grid">
+      <div>
+        <p class="tfrh-tag">The Christian tradition is the Christian&rsquo;s inheritance.</p>
+        <p class="tfrh-count"><b data-landing-total>19,943</b> works of Christian theology from the early church to the early modern period. All of them are free to read.</p>
+      </div>
+      <form class="tfrh-search" action="/the-faith-received/all-works/" method="get" role="search">
+        <input type="hidden" name="collection" value="all">
+        <label class="tfrh-caps" for="tfrhQ">Search the library</label>
+        <div class="tfrh-row"><input id="tfrhQ" name="q" type="search" placeholder="Search a work, an author or a verse" autocomplete="off" spellcheck="false" enterkeyhint="search" required><button type="submit">Search</button></div>
+        <p class="tfrh-try"><span>Try</span><a href="/the-faith-received/author/?a=augustine-of-hippo">Augustine of Hippo</a><a href="/the-faith-received/read/?w=pg-2880&amp;p=95#b95-5">On the Incarnation</a><a href="/the-faith-received/scripture/?ref=romans.8.1">Romans 8</a><a href="/the-faith-received/read/?w=rc-061-heidelberg-catechism-1563">The Heidelberg Catechism</a></p>
+      </form>
+    </div>
+    <div class="tfrh-w">
+      <ul class="tfrh-doors" aria-label="Go to">
+        <li><a href="/the-faith-received/curated/">Library<span aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/the-faith-received/scripture/">Scripture<span aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/the-faith-received/topics/">Topics<span aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/the-faith-received/research/">Research<span aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/the-faith-received/resources/">Resources<span aria-hidden="true">&rarr;</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="tfrh-recv tfrh-grain tfrh-dark" aria-labelledby="tfrh-recv">
+  <div class="tfrh-w">
+    <figure class="tfrh-recv-fig"><i class="tfrh-blk" aria-hidden="true"></i><img src="{{asset "images/flip/tfr-home/vermeer-martha-mary.webp"}}" width="1296" height="1500" alt="Vermeer's painting of Christ seated in the house of Martha and Mary. Mary sits at his feet listening while Martha stands over them holding a basket of bread." loading="lazy">
+      <figcaption>Johannes Vermeer, Christ in the House of Martha and Mary, about 1655. Scottish National Gallery, Edinburgh. The colors of The Faith Received are taken from this painting.</figcaption></figure>
+    <div>
+      <h2 class="tfrh-verse" id="tfrh-recv">One thing is needful.</h2>
+      <p class="tfrh-ref">&ldquo;But one thing is needful: and Mary hath chosen that good part, which shall not be taken away from her.&rdquo; <b>Luke 10:42</b></p>
+      <div class="tfrh-body">
+        <p>The Faith Received is Mere Orthodoxy&rsquo;s library of the church&rsquo;s own books. It holds <span data-landing-total>19,943</span> works of Christian theology in Latin, Greek and English. They run from the Fathers and the medieval doctors to the Reformers and their heirs. Every one of them is free to read.</p>
+        <p>These are the books the church was formed by. Most of them have been hard to reach. They sat in rare-book rooms, in expensive sets, or in scans no one could search. Here they sit together. Each page shows the authors and the Scripture it draws on. You can follow a conversation from one century to the next.</p>
+        <p>The tradition is not a museum. It is the church sitting at the Lord&rsquo;s feet generation after generation. It has kept a place for us.</p>
+        <h3>It is for</h3>
+        <ul>
+          <li>Pastors who want to know how the church preached a text before them.</li>
+          <li>Students who have read about the Fathers and want to read the Fathers.</li>
+          <li>Readers who want to think and pray with the whole church and not only the church of the last fifty years.</li>
+          <li>Scholars who need the Latin and the Greek beside the English.</li>
+        </ul>
+        <p class="tfrh-go"><a class="tfrh-ul" href="/the-faith-received/curated/">Begin reading</a><a class="tfrh-ul" href="/the-faith-received/manifesto/" data-hm-goal="manifesto-hero">About The Faith Received</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tfrh-praise tfrh-grain" aria-label="From a reader">
+  <figure class="tfrh-w tfrh-nb">
+    <div class="tfrh-ph"><canvas data-engrave="{{asset "images/flip/tfr-home/sanders-engrave.webp"}}" width="200" height="250" aria-hidden="true"></canvas></div>
+    <blockquote cite="https://www.thegospelcoalition.org/article/tools-ai-translation-opportunities/"><p><span class="tfrh-qm">&ldquo;</span>A moon shot for theological retrieval, a giant leap for evangelicalkind.<span class="tfrh-qm">&rdquo;</span></p></blockquote>
+    <figcaption><b>Fred Sanders</b><span>Research Professor of Theology, Torrey Honors College, Biola&nbsp;University</span></figcaption>
+  </figure>
+</section>
+
+{{!-- Today's reading: the same picker as /today/ and the dashboard
+     (faith-received.js initToday, assets/data/faith-received/today.json). --}}
+<section class="tfrh-today" aria-labelledby="tfrh-today-h">
+  <div class="tfrh-fld"><figure class="tfrh-leaf"><img src="{{asset "images/flip/tfr-home/hours-leaf.webp"}}" width="900" height="1279" alt="A text leaf with painted borders from a fifteenth-century Book of Hours" loading="lazy"></figure></div>
+  <div class="tfrh-txt">
+    <h2 class="tfrh-caps tfrh-k" id="tfrh-today-h">Today&rsquo;s reading</h2>
+    <p class="tfrh-date" data-faith-today-date></p>
+    <p class="tfrh-status" data-faith-today-status role="status">Finding today&rsquo;s reading.</p>
+    <div data-faith-today-card hidden>
+      <p class="tfrh-today-t" data-faith-today-source></p>
+      <p class="tfrh-by" data-faith-today-title></p>
+      <div class="tfrh-passage" data-faith-today-content></div>
+      <p class="tfrh-links"><a class="tfrh-ul" href="/the-faith-received/today/">Read today&rsquo;s passage</a><a class="tfrh-ul" href="/the-faith-received/today/" data-faith-today-link>Open it in the reader</a></p>
+    </div>
+  </div>
+</section>
+
+{{!-- The library by century: every work All Works lists, counted by the
+     century All Works files it under (assets/data/faith-received/
+     century-counts.json, from scripts/build-century-counts.mjs), so each
+     "Browse the Nth century" link lands on the same number. Drawn by
+     js/flip/tfr-home.js; hidden if the file does not load. --}}
+<section class="tfrh-cent tfrh-grain tfrh-dark" aria-labelledby="tfrh-cent-h" data-tfrh-cent="{{asset "data/faith-received/century-counts.json"}}" hidden>
+  <div class="tfrh-stage tfrh-w">
+    <div class="tfrh-cent-head"><h2 id="tfrh-cent-h">The library by century</h2><div class="tfrh-hr"><p class="tfrh-caps tfrh-era" data-tfrh-era aria-live="polite"></p><a class="tfrh-skip" href="#browse" data-tfrh-skip>Skip down</a></div></div>
+    <figure class="tfrh-art tfrh-art--plate" style="--r:.896" aria-hidden="true"><i class="tfrh-blk" style="background:var(--t-madder)"></i><img src="{{asset "images/flip/tfr-home/matham-ambrose.webp"}}" width="760" height="848" alt="" loading="lazy"><figcaption>Jacob Matham, Saint Ambrose, 1600</figcaption></figure>
+    <figure class="tfrh-art tfrh-art--cut" style="--r:.611" aria-hidden="true"><i class="tfrh-blk" style="background:var(--t-ochre)"></i><img src="{{asset "images/flip/tfr-home/head-apostle.webp"}}" width="800" height="1309" alt="" loading="lazy"><figcaption>Head of an Apostle, France, c. 1210</figcaption></figure>
+    <figure class="tfrh-art tfrh-art--plate" style="--r:.746" aria-hidden="true"><i class="tfrh-blk" style="background:var(--t-ultra)"></i><img src="{{asset "images/flip/tfr-home/durer-melanchthon.webp"}}" width="900" height="1206" alt="" loading="lazy"><figcaption>Albrecht D&uuml;rer, Philip Melanchthon, 1526</figcaption></figure>
+    <figure class="tfrh-art tfrh-art--wide" style="--r:1.824" aria-hidden="true"><i class="tfrh-blk" style="background:var(--t-ochre)"></i><img src="{{asset "images/flip/tfr-home/hollar-lambeth.webp"}}" width="810" height="444" alt="" loading="lazy"><figcaption>Wenceslaus Hollar, Lambeth from Whitehall Stairs, 1643/44</figcaption></figure>
+    <div class="tfrh-drum-wrap"><div class="tfrh-drum" aria-hidden="true"><ol data-tfrh-drum></ol></div></div>
+    <div class="tfrh-meta"><span class="tfrh-caps">Century</span><span class="tfrh-n" data-tfrh-n></span><a class="tfrh-ul" data-tfrh-go href="/the-faith-received/all-works/?collection=all"></a></div>
+    <div class="tfrh-names"><div class="tfrh-track" data-tfrh-track></div></div>
+    <div class="tfrh-ruler" role="group" aria-label="Choose a century" data-tfrh-ruler></div>
+  </div>
+</section>
+
+<section class="tfrh-idx tfrh-grain" id="browse" aria-labelledby="tfrh-idx-h">
+  <div class="tfrh-w">
+    <h2 class="tfrh-sr" id="tfrh-idx-h">Browse the library</h2>
+    <ol>
+      <li class="tfrh-ixrow"><h3><a href="/the-faith-received/authors/">Authors</a></h3><div class="tfrh-ls"><ul><li><a href="/the-faith-received/author/?a=augustine-of-hippo">Augustine of Hippo</a></li><li><a href="/the-faith-received/author/?a=john-chrysostom">John Chrysostom</a></li><li><a href="/the-faith-received/author/?a=thomas-aquinas">Thomas Aquinas</a></li><li><a href="/the-faith-received/author/?a=martin-luther">Martin Luther</a></li><li><a href="/the-faith-received/author/?a=john-calvin">John Calvin</a></li><li><a href="/the-faith-received/author/?a=john-owen">John Owen</a></li></ul><a class="tfrh-all tfrh-ul" href="/the-faith-received/authors/">Every author</a></div></li>
+      <li class="tfrh-ixrow"><h3><a href="/the-faith-received/traditions/">Traditions</a></h3><div class="tfrh-ls"><ul><li><a href="/the-faith-received/tradition/?t=the-whole-church">The Whole Church</a></li><li><a href="/the-faith-received/tradition/?t=eastern-orthodox">Eastern Orthodox</a></li><li><a href="/the-faith-received/tradition/?t=medieval-church">The Medieval Church</a></li><li><a href="/the-faith-received/tradition/?t=roman-catholic">Roman Catholic</a></li><li><a href="/the-faith-received/tradition/?t=lutheran">Lutheran</a></li><li><a href="/the-faith-received/tradition/?t=reformed">Reformed</a></li><li><a href="/the-faith-received/tradition/?t=anglican">Anglican</a></li><li><a href="/the-faith-received/tradition/?t=baptist">Baptist</a></li><li><a href="/the-faith-received/tradition/?t=methodist">Methodist</a></li></ul><a class="tfrh-all tfrh-ul" href="/the-faith-received/traditions/">Every tradition</a></div></li>
+      <li class="tfrh-ixrow"><h3><a href="/the-faith-received/topics/">Topics</a></h3><div class="tfrh-ls"><ul><li><a href="/the-faith-received/topics/god-and-trinity/">God and the Trinity</a></li><li><a href="/the-faith-received/topics/scripture-and-revelation/">Scripture and Revelation</a></li><li><a href="/the-faith-received/topics/christ-and-the-incarnation/">Christ and the Incarnation</a></li><li><a href="/the-faith-received/topics/salvation-and-justification/">Salvation and Justification</a></li><li><a href="/the-faith-received/topics/the-holy-spirit/">The Holy Spirit</a></li><li><a href="/the-faith-received/topics/the-church/">The Church</a></li><li><a href="/the-faith-received/topics/sacraments-and-ordinances/">Sacraments and Ordinances</a></li><li><a href="/the-faith-received/topics/prayer/">Prayer</a></li><li><a href="/the-faith-received/topics/last-things/">Last Things</a></li></ul><a class="tfrh-all tfrh-ul" href="/the-faith-received/topics/">Every topic</a></div></li>
+      <li class="tfrh-ixrow"><h3><a href="/the-faith-received/scripture/">Scripture</a></h3><div class="tfrh-ls"><p>Read any chapter of the Bible and see where the church&rsquo;s teachers cite each verse.</p><ul><li><a href="/the-faith-received/scripture/?ref=john.1.1">John 1:1</a></li><li><a href="/the-faith-received/scripture/?ref=psalms.23.1">Psalm 23:1</a></li><li><a href="/the-faith-received/scripture/?ref=romans.8.1">Romans 8:1</a></li><li><a href="/the-faith-received/scripture/desk/">The Verse Desk</a></li></ul><a class="tfrh-all tfrh-ul" href="/the-faith-received/scripture/">Open the Bible</a></div></li>
+      <li class="tfrh-ixrow"><h3><a href="/the-faith-received/confessions/">Creeds</a></h3><div class="tfrh-ls"><ul><li><a href="/the-faith-received/read/?w=apostles-creed">The Apostles&rsquo; Creed</a></li><li><a href="/the-faith-received/read/?w=nicene-creed">The Nicene Creed</a></li><li><a href="/the-faith-received/chalcedonian/">The Chalcedonian Definition</a></li><li><a href="/the-faith-received/athanasian/">The Athanasian Creed</a></li><li><a href="/the-faith-received/augsburg/">The Augsburg Confession</a></li><li><a href="/the-faith-received/thirty-nine-articles/">The Thirty-Nine Articles</a></li><li><a href="/the-faith-received/read/?w=rc-061-heidelberg-catechism-1563">The Heidelberg Catechism</a></li><li><a href="/the-faith-received/read/?w=rc-115-westminster-shorter-catechism-1647">The Westminster Shorter Catechism</a></li><li><a href="/the-faith-received/1689/">The 1689 Confession</a></li></ul><a class="tfrh-all tfrh-ul" href="/the-faith-received/confessions/">Every creed and confession</a></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="tfrh-shelf tfrh-grain" aria-labelledby="tfrh-shelf-h">
+  <div class="tfrh-w">
+    <div class="tfrh-shelf-head"><h2 id="tfrh-shelf-h">Twelve works to begin with</h2><a class="tfrh-ul" href="/the-faith-received/curated/">The whole shelf</a></div>
+    <ol class="tfrh-works">
+      <li><span class="tfrh-no">1</span><div><a class="tfrh-t" href="/the-faith-received/read/?w=didache">The Didache</a><p class="tfrh-wby">The early church <span>&middot; c. 50&ndash;120</span></p><p class="tfrh-x">Sixteen chapters of early Christian teaching on ethics, worship and church life.</p></div></li>
+      <li><span class="tfrh-no">2</span><div><a class="tfrh-t" href="/the-faith-received/read/?w=apostles-creed">The Apostles&rsquo; Creed</a><p class="tfrh-wby">The whole church <span>&middot; 2nd&ndash;4th c.</span></p><p class="tfrh-x">The ancient baptismal confession of the Christian faith in three articles.</p></div></li>
+      <li><span class="tfrh-no">3</span><div><a class="tfrh-t" href="/the-faith-received/read/?w=pg-2880&amp;p=95#b95-5">On the Incarnation</a><p class="tfrh-wby">Athanasius of Alexandria <span>&middot; c. 318</span></p><p class="tfrh-x">Why the eternal Word took flesh to restore fallen humanity and conquer death.</p></div></li>
+      <li><span class="tfrh-no">4</span><div><a class="tfrh-t" href="/the-faith-received/read/?w=nicene-creed">The Nicene Creed</a><p class="tfrh-wby">The whole church <span>&middot; 325 / 381</span></p><p class="tfrh-x">The creed of the universal church on the Trinity and the Incarnation.</p></div></li>
+      <li><span class="tfrh-no">5</span><div><a class="tfrh-t" href="/the-faith-received/read/?w=pld-2722">Confessions</a><p class="tfrh-wby">Augustine of Hippo <span>&middot; c. 397&ndash;400</span></p><p class="tfrh-x">Augustine speaks to God about sin, grace, memory and time.</p></div></li>
+      <li><span class="tfrh-no">6</span><div><a class="tfrh-t" href="/the-faith-received/read/?w=imitation-of-christ">The Imitation of Christ</a><p class="tfrh-wby">Thomas &agrave; Kempis <span>&middot; c. 1418&ndash;1427</span></p><p class="tfrh-x">A guide to the interior life of prayer, humility and union with God.</p></div></li>
+      <li><span class="tfrh-no">7</span><div><a class="tfrh-t" href="/the-faith-received/read/?w=calvin-institutes-of-the-christian-religion">Institutes of the Christian Religion</a><p class="tfrh-wby">John Calvin <span>&middot; 1536 / 1559</span></p><p class="tfrh-x">Calvin&rsquo;s four books on God, Scripture, Christ, salvation and the Church.</p></div></li>
+      <li><span class="tfrh-no">8</span><div><a class="tfrh-t" href="/the-faith-received/read/?w=rc-057-belgic-confession-1561">The Belgic Confession</a><p class="tfrh-wby">Reformed <span>&middot; 1561</span></p><p class="tfrh-x">Thirty-seven articles confessing the core doctrines of the Christian faith.</p></div></li>
+      <li><span class="tfrh-no">9</span><div><a class="tfrh-t" href="/the-faith-received/read/?w=rc-061-heidelberg-catechism-1563">The Heidelberg Catechism</a><p class="tfrh-wby">Reformed <span>&middot; 1563</span></p><p class="tfrh-x">129 questions and answers for the Christian life in 52 Lord&rsquo;s Days.</p></div></li>
+      <li><span class="tfrh-no">10</span><div><a class="tfrh-t" href="/the-faith-received/read/?w=polanus-amandus-polanus-syntagma-theologiae-christianae-liber-i-de-the">Syntagma Theologiae Christianae</a><p class="tfrh-wby">Amandus Polanus <span>&middot; 1615</span></p><p class="tfrh-x">Polanus&rsquo;s systematic account of Reformed theology. Begin with Book I on Scripture and the foundations of theology.</p></div></li>
+      <li><span class="tfrh-no">11</span><div><a class="tfrh-t" href="/the-faith-received/read/?w=rc-115-westminster-shorter-catechism-1647">Westminster Shorter Catechism</a><p class="tfrh-wby">Reformed <span>&middot; 1647</span></p><p class="tfrh-x">107 questions and answers on the essentials of Reformed doctrine.</p></div></li>
+      <li><span class="tfrh-no">12</span><div><a class="tfrh-t" href="/the-faith-received/read/?w=edwards-resolutions">Resolutions</a><p class="tfrh-wby">Jonathan Edwards <span>&middot; 1722&ndash;1723</span></p><p class="tfrh-x">Seventy resolutions for holy living that Edwards wrote between the ages of 18 and 20.</p></div></li>
+    </ol>
+    <p class="tfrh-more"><a class="tfrh-ul" href="/the-faith-received/all-works/?collection=all">Browse the whole library</a></p>
+  </div>
+</section>
+
+{{!-- Ask: the form goes to the Ask workspace, which reads ?q= and sends
+     it (signed out it shows the research gate). The tool links keep
+     their live gate keys. --}}
+<section class="tfrh-ask tfrh-grain tfrh-dark" aria-labelledby="tfrh-ask-h">
+  <div class="tfrh-w tfrh-ask-grid">
+    <div>
+      <h2 id="tfrh-ask-h">Ask the library a question.</h2>
+      <p class="tfrh-lede">Ask answers from the works in The Faith Received and from nothing else. Every answer names the passages it drew on and links to each one in the reader.</p>
+      <form class="tfrh-asker" action="/the-faith-received/ask/" method="get"><label class="tfrh-sr" for="tfrhAsk">Your question</label><input id="tfrhAsk" name="q" type="text" placeholder="Ask the library a question&hellip;" autocomplete="off" required><button type="submit">Ask</button></form>
+      <ul class="tfrh-qs">
+        <li><a href="/the-faith-received/ask/?q=What%20does%20the%20tradition%20teach%20about%20justification%3F">What does the tradition teach about justification?</a></li>
+        <li><a href="/the-faith-received/ask/?q=Where%20do%20the%20Fathers%20and%20the%20Reformers%20divide%20on%20the%20Lord%E2%80%99s%20Supper%3F">Where do the Fathers and the Reformers divide on the Lord&rsquo;s Supper?</a></li>
+        <li><a href="/the-faith-received/ask/?q=How%20did%20Augustine%20read%20the%20seventh%20chapter%20of%20Romans%3F">How did Augustine read the seventh chapter of Romans?</a></li>
+      </ul>
+      <p class="tfrh-trust"><a href="/the-faith-received/transparency/">Our commitment to transparency<span aria-hidden="true">&rarr;</span></a></p>
+    </div>
+    <div>
+      <figure class="tfrh-plaque"><i aria-hidden="true"></i><img src="{{asset "images/flip/tfr-home/plaque-james-john.webp"}}" width="1000" height="715" alt="Twelfth-century enamel plaque of Saints James and John in gilt copper" loading="lazy"><figcaption>Plaque with Saints James and John the Evangelist, Limoges, 1160&ndash;80</figcaption></figure>
+      <div class="tfrh-tools">
+        <h3>Research{{#if @member.paid}}{{else}} <span class="tfrh-caps">For members</span>{{/if}}</h3>
+        <dl>
+          <dt><a href="/the-faith-received/search/?m=title" data-feature-gate="tfr-search">Search everything</a></dt><dd>Search primary sources, compare authors and check translations against original texts and scans.</dd>
+          <dt><a href="/the-faith-received/compare/" data-feature-gate="tfr-compare">Compare</a></dt><dd>Read authors side by side on a topic.</dd>
+          <dt><a href="/the-faith-received/scripture/desk/">Verse Desk</a></dt><dd>Open one verse with every citation and commentary the library holds on it.</dd>
+          <dt><a href="/the-faith-received/connections/" data-feature-gate="tfr-connections">Connections</a></dt><dd>The entire library mapped by citation.</dd>
+          <dt><a href="/the-faith-received/research/#bookmarks" data-feature-gate="tfr-bookmarks">Bookmarks and notebook</a></dt><dd>Keep works and passages, write notes and gather them into collections.</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+</div>

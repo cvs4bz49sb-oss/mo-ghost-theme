@@ -1,11 +1,23 @@
 {{!< default}}
 {{#contentFor "moHead"}}
 <title>Mere Fidelity | Mere Orthodoxy</title>
+{{#> flip/old}}
 <meta name="description" content="Thinking deeply about the Word of God and the world we live in. Episodes, show notes, and where to listen." />
 <meta property="og:title" content="Mere Fidelity" />
 <meta property="og:description" content="Thinking deeply about the Word of God and the world we live in. Episodes, show notes, and where to listen." />
 <meta name="twitter:title" content="Mere Fidelity" />
 <meta name="twitter:description" content="Thinking deeply about the Word of God and the world we live in. Episodes, show notes, and where to listen." />
+{{/flip/old}}
+{{#> flip/new}}
+<meta name="description" content="Thinking About The Word of God and the World We Live In. Episodes, show notes, and where to listen." />
+<meta property="og:title" content="Mere Fidelity" />
+<meta property="og:description" content="Thinking About The Word of God and the World We Live In. Episodes, show notes, and where to listen." />
+<meta name="twitter:title" content="Mere Fidelity" />
+<meta name="twitter:description" content="Thinking About The Word of God and the World We Live In. Episodes, show notes, and where to listen." />
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="{{asset "css/flip/mere-fidelity.css"}}">
+{{/flip/new}}
 {{/contentFor}}
 {{!-- /podcasts/mere-fidelity/ — routed via routes.yaml.
      Hero: header left, artwork right. Body: episode feed left
@@ -13,7 +25,8 @@
      list right (pulled from each host's author-* contributor tag
      so bios + headshots stay in one place). --}}
 
-<main class="podcast-page podcast-page--roman">
+{{#> flip/old}}
+<main class="podcast-page podcast-page--roman flip-old">
 
   <section class="hero podcast-hero">
     <div class="container">
@@ -109,6 +122,9 @@
 </main>
 
 <script src="{{asset "js/podcast-feed.js"}}"></script>
+{{/flip/old}}
+
+{{#> flip/new}}{{> "flip/mere-fidelity"}}{{/flip/new}}
 {{#if @custom.membership_api_base}}
     <script src="{{asset "js/institution-push.js"}}"></script>
 {{/if}}

@@ -1,0 +1,776 @@
+{
+ "generated": "2026-12-05",
+ "source": "All Works catalogue: pg, pld, po, tfr, eebo, mo; shelved; MOCentury.of",
+ "total": 17937,
+ "undated": 742,
+ "centuries": [
+  {
+   "c": 1,
+   "works": 16,
+   "authors": 5,
+   "names": [
+    [
+     "Clement of Rome",
+     "clement-of-rome"
+    ],
+    [
+     "Ulger of Angers",
+     "ulger-of-angers"
+    ],
+    [
+     "Ignatius of Antioch",
+     "ignatius-of-antioch"
+    ],
+    [
+     "Marcus Valerius Probus",
+     "marcus-valerius-probus"
+    ],
+    [
+     "Matthias",
+     "matthias"
+    ]
+   ]
+  },
+  {
+   "c": 2,
+   "works": 129,
+   "authors": 36,
+   "names": [
+    [
+     "Clement of Alexandria",
+     "clement-of-alexandria"
+    ],
+    [
+     "Irenaeus of Lyon",
+     "irenaeus-of-lyon"
+    ],
+    [
+     "Pseudo-Isidore",
+     "pseudo-isidore"
+    ],
+    [
+     "Pseudo-Clement of Rome",
+     "pseudo-clement-of-rome"
+    ],
+    [
+     "Pseudo-Ignatius",
+     "pseudo-ignatius"
+    ],
+    [
+     "Barnabas",
+     "barnabas"
+    ],
+    [
+     "Hermas",
+     "hermas"
+    ],
+    [
+     "Polycrates of Ephesus",
+     "polycrates-of-ephesus"
+    ]
+   ]
+  },
+  {
+   "c": 3,
+   "works": 386,
+   "authors": 61,
+   "names": [
+    [
+     "Origen",
+     "origen"
+    ],
+    [
+     "Tertullian",
+     "tertullian"
+    ],
+    [
+     "Hippolytus of Rome",
+     "hippolytus-of-rome"
+    ],
+    [
+     "Cyprian of Carthage",
+     "cyprian-of-carthage"
+    ],
+    [
+     "Gregory Thaumaturgus",
+     "gregory-thaumaturgus"
+    ],
+    [
+     "Dionysius of Alexandria",
+     "dionysius-of-alexandria"
+    ],
+    [
+     "Novatian",
+     "novatian"
+    ],
+    [
+     "Pamphilus of Caesarea",
+     "pamphilus-of-caesarea"
+    ]
+   ]
+  },
+  {
+   "c": 4,
+   "works": 1514,
+   "authors": 151,
+   "names": [
+    [
+     "John Chrysostom",
+     "john-chrysostom"
+    ],
+    [
+     "Basil the Great",
+     "basil-the-great"
+    ],
+    [
+     "Athanasius of Alexandria",
+     "athanasius-of-alexandria"
+    ],
+    [
+     "Gregory of Nyssa",
+     "gregory-of-nyssa"
+    ],
+    [
+     "Eusebius of Caesarea",
+     "eusebius-of-caesarea"
+    ],
+    [
+     "Gregory of Nazianzus",
+     "gregory-of-nazianzus"
+    ],
+    [
+     "Ambrose of Milan",
+     "ambrose-of-milan"
+    ],
+    [
+     "Pseudo-Athanasius",
+     "pseudo-athanasius"
+    ]
+   ]
+  },
+  {
+   "c": 5,
+   "works": 1161,
+   "authors": 153,
+   "names": [
+    [
+     "Augustine of Hippo",
+     "augustine-of-hippo"
+    ],
+    [
+     "Cyril of Alexandria",
+     "cyril-of-alexandria"
+    ],
+    [
+     "Jerome",
+     "jerome"
+    ],
+    [
+     "Pseudo-John Chrysostom",
+     "pseudo-john-chrysostom"
+    ],
+    [
+     "Theodoret of Cyrus",
+     "theodoret-of-cyrus"
+    ],
+    [
+     "Nilus of Sinai",
+     "nilus-of-sinai"
+    ],
+    [
+     "Prosper of Aquitaine",
+     "prosper-of-aquitaine"
+    ],
+    [
+     "Dionysius the Areopagite",
+     "dionysius-the-areopagite"
+    ]
+   ]
+  },
+  {
+   "c": 6,
+   "works": 705,
+   "authors": 173,
+   "names": [
+    [
+     "Procopius of Gaza",
+     "procopius-of-gaza"
+    ],
+    [
+     "Gregory I",
+     "gregory-i"
+    ],
+    [
+     "Venantius Fortunatus",
+     "venantius-fortunatus"
+    ],
+    [
+     "Boethius",
+     "boethius"
+    ],
+    [
+     "Justinian I",
+     "justinian-i"
+    ],
+    [
+     "Ennodius of Pavia",
+     "ennodius-of-pavia"
+    ],
+    [
+     "Fulgentius of Ruspe",
+     "fulgentius-of-ruspe"
+    ],
+    [
+     "Isidore and Zosimas",
+     "isidore-and-zosimas"
+    ]
+   ]
+  },
+  {
+   "c": 7,
+   "works": 459,
+   "authors": 138,
+   "names": [
+    [
+     "Maximus Confessor",
+     "maximus-confessor"
+    ],
+    [
+     "Isidore of Seville",
+     "isidore-of-seville"
+    ],
+    [
+     "Sophronius of Jerusalem",
+     "sophronius-of-jerusalem"
+    ],
+    [
+     "Aldhelm of Sherborne",
+     "aldhelm-of-sherborne"
+    ],
+    [
+     "Anastasius of Sinai",
+     "anastasius-of-sinai"
+    ],
+    [
+     "Julian of Toledo",
+     "julian-of-toledo"
+    ],
+    [
+     "Ildefonsus of Toledo",
+     "ildefonsus-of-toledo"
+    ],
+    [
+     "Theodore of Canterbury",
+     "theodore-of-canterbury"
+    ]
+   ]
+  },
+  {
+   "c": 8,
+   "works": 584,
+   "authors": 115,
+   "names": [
+    [
+     "John of Damascus",
+     "john-of-damascus"
+    ],
+    [
+     "Bede the Venerable",
+     "bede-the-venerable"
+    ],
+    [
+     "Alcuin",
+     "alcuin"
+    ],
+    [
+     "Paulinus of Aquileia",
+     "paulinus-of-aquileia"
+    ],
+    [
+     "Paul Winfrid",
+     "paul-winfrid"
+    ],
+    [
+     "Adrian I",
+     "adrian-i"
+    ],
+    [
+     "Ambrose Autpert",
+     "ambrose-autpert"
+    ],
+    [
+     "Boniface of Mainz",
+     "boniface-of-mainz"
+    ]
+   ]
+  },
+  {
+   "c": 9,
+   "works": 985,
+   "authors": 209,
+   "names": [
+    [
+     "Walahfrid Strabo",
+     "walahfrid-strabo"
+    ],
+    [
+     "Rabanus Maurus",
+     "rabanus-maurus"
+    ],
+    [
+     "Hincmar of Reims",
+     "hincmar-of-reims"
+    ],
+    [
+     "Photius of Constantinople",
+     "photius-of-constantinople"
+    ],
+    [
+     "Theodore the Studite",
+     "theodore-the-studite"
+    ],
+    [
+     "Agobard of Lyon",
+     "agobard-of-lyon"
+    ],
+    [
+     "Florus of Lyon",
+     "florus-of-lyon"
+    ],
+    [
+     "Charles II the Bald",
+     "charles-ii-the-bald"
+    ]
+   ]
+  },
+  {
+   "c": 10,
+   "works": 414,
+   "authors": 131,
+   "names": [
+    [
+     "Symeon Metaphrastes",
+     "symeon-metaphrastes"
+    ],
+    [
+     "Oecumenius, Bishop of Trikka",
+     "oecumenius-bishop-of-trikka"
+    ],
+    [
+     "Ratherius of Verona",
+     "ratherius-of-verona"
+    ],
+    [
+     "Hrotsvitha of Gandersheim",
+     "hrotsvitha-of-gandersheim"
+    ],
+    [
+     "Hucbald of Saint-Amand",
+     "hucbald-of-saint-amand"
+    ],
+    [
+     "Gerbert of Aurillac",
+     "gerbert-of-aurillac"
+    ],
+    [
+     "Constantine Porphyrogenitus",
+     "constantine-porphyrogenitus"
+    ],
+    [
+     "Prudentius of Troyes",
+     "prudentius-of-troyes"
+    ]
+   ]
+  },
+  {
+   "c": 11,
+   "works": 1228,
+   "authors": 361,
+   "names": [
+    [
+     "Peter Damian",
+     "peter-damian"
+    ],
+    [
+     "Theophylact, Archbishop of Bulgaria",
+     "theophylact-archbishop-of-bulgaria"
+    ],
+    [
+     "Anselm of Canterbury",
+     "anselm-of-canterbury"
+    ],
+    [
+     "Michael Psellos",
+     "michael-psellos"
+    ],
+    [
+     "Bernold of Constance",
+     "bernold-of-constance"
+    ],
+    [
+     "Othloh of Saint Emmeram in Regensburg",
+     "othloh-of-saint-emmeram-in-regensburg"
+    ],
+    [
+     "Sigebert of Gembloux",
+     "sigebert-of-gembloux"
+    ],
+    [
+     "Berno of Reichenau",
+     "berno-of-reichenau"
+    ]
+   ]
+  },
+  {
+   "c": 12,
+   "works": 1621,
+   "authors": 410,
+   "names": [
+    [
+     "Bernard of Clairvaux",
+     "bernard-of-clairvaux"
+    ],
+    [
+     "Hildebert of Le Mans",
+     "hildebert-of-le-mans"
+    ],
+    [
+     "Hugh of Saint Victor",
+     "hugh-of-saint-victor"
+    ],
+    [
+     "Richard of Saint Victor",
+     "richard-of-saint-victor"
+    ],
+    [
+     "Euthymius Zigabenus",
+     "euthymius-zigabenus"
+    ],
+    [
+     "Honorius of Autun",
+     "honorius-of-autun"
+    ],
+    [
+     "Rupert of Deutz",
+     "rupert-of-deutz"
+    ],
+    [
+     "Marbod of Rennes",
+     "marbod-of-rennes"
+    ]
+   ]
+  },
+  {
+   "c": 13,
+   "works": 471,
+   "authors": 103,
+   "names": [
+    [
+     "Thomas Aquinas",
+     "thomas-aquinas"
+    ],
+    [
+     "Albert the Great",
+     "albert-the-great"
+    ],
+    [
+     "Innocent III",
+     "innocent-iii"
+    ],
+    [
+     "Bonaventure",
+     "bonaventure"
+    ],
+    [
+     "George Pachymeres",
+     "george-pachymeres"
+    ],
+    [
+     "Helinand of Froidmont",
+     "helinand-of-froidmont"
+    ],
+    [
+     "Hostiensis (Henry of Segusio)",
+     "hostiensis-henry-of-segusio"
+    ],
+    [
+     "Bandino",
+     "bandino"
+    ]
+   ]
+  },
+  {
+   "c": 14,
+   "works": 162,
+   "authors": 56,
+   "names": [
+    [
+     "John Duns Scotus",
+     "john-duns-scotus"
+    ],
+    [
+     "Nicephorus Gregoras",
+     "nicephorus-gregoras"
+    ],
+    [
+     "Nicephorus Callistus Xanthopulus",
+     "nicephorus-callistus-xanthopulus"
+    ],
+    [
+     "John VI Kantakouzenos, Emperor of Constantinople",
+     "john-vi-kantakouzenos-emperor-of-constantinople"
+    ],
+    [
+     "George of Trebizond",
+     "george-of-trebizond"
+    ],
+    [
+     "Johannes Andreae",
+     "johannes-andreae"
+    ],
+    [
+     "Demetrios Kydones",
+     "demetrios-kydones"
+    ],
+    [
+     "Gregory Palamas, Metropolitan of Thessalonica",
+     "gregory-palamas-metropolitan-of-thessalonica"
+    ]
+   ]
+  },
+  {
+   "c": 15,
+   "works": 220,
+   "authors": 64,
+   "names": [
+    [
+     "Symeon of Thessalonica",
+     "symeon-of-thessalonica"
+    ],
+    [
+     "Bessarion of Nicaea",
+     "bessarion-of-nicaea"
+    ],
+    [
+     "Gennadius Scholarios, Patriarch of Constantinople",
+     "gennadius-scholarios-patriarch-of-constantinople"
+    ],
+    [
+     "Manuel II Palaiologos",
+     "manuel-ii-palaiologos"
+    ],
+    [
+     "Johannes Capreolus",
+     "johannes-capreolus"
+    ],
+    [
+     "George Codinus",
+     "george-codinus"
+    ],
+    [
+     "Philotheus Coccinus",
+     "philotheus-coccinus"
+    ],
+    [
+     "Franciscus Zabarella",
+     "franciscus-zabarella"
+    ]
+   ]
+  },
+  {
+   "c": 16,
+   "works": 734,
+   "authors": 162,
+   "names": [
+    [
+     "Martin Luther",
+     "martin-luther"
+    ],
+    [
+     "John Calvin",
+     "john-calvin"
+    ],
+    [
+     "Philipp Melanchthon",
+     "philipp-melanchthon"
+    ],
+    [
+     "Francisco Suárez",
+     "francisco-suarez"
+    ],
+    [
+     "Henry Smith",
+     "henry-smith"
+    ],
+    [
+     "Martin Bucer",
+     "martin-bucer"
+    ],
+    [
+     "Matthias Flacius Illyricus",
+     "matthias-flacius-illyricus"
+    ],
+    [
+     "John Jewel",
+     "john-jewel"
+    ]
+   ]
+  },
+  {
+   "c": 17,
+   "works": 5248,
+   "authors": 602,
+   "names": [
+    [
+     "William Prynne",
+     "william-prynne"
+    ],
+    [
+     "Richard Baxter",
+     "richard-baxter"
+    ],
+    [
+     "Gilbert Burnet",
+     "gilbert-burnet"
+    ],
+    [
+     "Joseph Hall",
+     "joseph-hall"
+    ],
+    [
+     "William Sherlock",
+     "william-sherlock"
+    ],
+    [
+     "Simon Patrick",
+     "simon-patrick"
+    ],
+    [
+     "Edward Stillingfleet",
+     "edward-stillingfleet"
+    ],
+    [
+     "John Owen",
+     "john-owen"
+    ]
+   ]
+  },
+  {
+   "c": 18,
+   "works": 624,
+   "authors": 141,
+   "names": [
+    [
+     "George Whitefield",
+     "george-whitefield"
+    ],
+    [
+     "John Wesley",
+     "john-wesley"
+    ],
+    [
+     "Daniel Williams",
+     "daniel-williams"
+    ],
+    [
+     "Andrea Gallandi",
+     "andrea-gallandi"
+    ],
+    [
+     "Gaetano Cenni",
+     "gaetano-cenni"
+    ],
+    [
+     "Michelangelo Luchius",
+     "michelangelo-luchius"
+    ],
+    [
+     "Honoré Tournély",
+     "honore-tournely"
+    ],
+    [
+     "Étienne Baluze",
+     "etienne-baluze"
+    ]
+   ]
+  },
+  {
+   "c": 19,
+   "works": 452,
+   "authors": 71,
+   "names": [
+    [
+     "Edward Bouverie Pusey",
+     "edward-bouverie-pusey"
+    ],
+    [
+     "Faustinus Arevalus",
+     "faustinus-arevalus"
+    ],
+    [
+     "Joannes Allen Gillesius",
+     "joannes-allen-gillesius"
+    ],
+    [
+     "Adam Clarke",
+     "adam-clarke"
+    ],
+    [
+     "Fredericus G. Schoenemannus",
+     "fredericus-g-schoenemannus"
+    ],
+    [
+     "Thomas Coke",
+     "thomas-coke"
+    ],
+    [
+     "Joseph Benson",
+     "joseph-benson"
+    ],
+    [
+     "Denys the Carthusian",
+     "denys-the-carthusian"
+    ]
+   ]
+  },
+  {
+   "c": 20,
+   "works": 82,
+   "authors": 22,
+   "names": [
+    [
+     "Emmanuel Doronzo",
+     "emmanuel-doronzo"
+    ],
+    [
+     "Huldrych Zwingli",
+     "huldrych-zwingli"
+    ],
+    [
+     "Christian Pesch",
+     "christian-pesch"
+    ],
+    [
+     "Martin Jugie",
+     "martin-jugie"
+    ],
+    [
+     "Norberto del Prado",
+     "norberto-del-prado"
+    ],
+    [
+     "Charles Journet",
+     "charles-journet"
+    ],
+    [
+     "Wilhelm Geesink",
+     "wilhelm-geesink"
+    ],
+    [
+     "Aldo Landi",
+     "aldo-landi"
+    ]
+   ]
+  }
+ ]
+}

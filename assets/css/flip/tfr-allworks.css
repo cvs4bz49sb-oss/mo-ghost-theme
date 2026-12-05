@@ -1,0 +1,246 @@
+/* All Works, 2027 design (FLIP-PREP 3.8; mockup tfr-pages-2026-12/all-works/).
+   Loaded inside {{#> flip/new}} on custom-faith-centuries.hbs only, so the
+   nine other templates faith-room.js draws are untouched. Every rule is
+   scoped under html.flip-2027. The room's markup is faith-room.js's own;
+   this restyles it: filters become a left column ("Refine"), the count a
+   headline, author rows dotted-leader index rows, work rows ruled. */
+
+html.flip-2027 .faith-room { background: var(--t-page); color: var(--t-ink); }
+html.flip-2027 .fx-aw-plate { overflow: visible; }
+html.flip-2027 .fx-aw-plate .fx-art { margin-bottom: -84px; z-index: 5; }
+html.flip-2027 .fx-aw-plate .fx-art .fx-blk { height: calc(100% + 40px); }
+html.flip-2027 .fx-aw-plate .fx-art figcaption { color: rgba(33, 25, 18, .84); padding-right: 12%; margin-bottom: 0; }
+
+/* The room band: page ground, the system gutter. */
+html.flip-2027 .faith-room-body { padding: 0 0 56px; background: var(--t-page); }
+html.flip-2027 .faith-room-body > .container {
+  max-width: 1440px;
+  padding-inline: max(var(--t-g), env(safe-area-inset-left, 0px)) max(var(--t-g), env(safe-area-inset-right, 0px));
+  font-family: var(--t-ss);
+}
+
+/* Continue reading and the shelves: one line under the plate. */
+html.flip-2027 .faith-room-openers { margin: 0; padding: 16px calc(330px + 24px) 16px 0; border-bottom: 1px solid var(--t-rule); font-size: var(--t-s); }
+html.flip-2027 .faith-room-openers:empty { display: none; }
+html.flip-2027 .faith-room-openers :is(h2, h3) { font: 600 var(--t-s)/1.3 var(--t-ss); letter-spacing: 0; text-transform: none; margin: 0; }
+html.flip-2027 .faith-room-openers a { color: var(--t-ink); text-decoration: underline; text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+html.flip-2027 .faith-room-openers .fro-block { border: 0; border-radius: 0; background: none; box-shadow: none; padding: 0; margin: 6px 0 0; }
+html.flip-2027 .faith-room-openers .fr-btn { border-radius: var(--t-r); }
+
+/* ── Layout: Refine on the left, the list on the right ─────────── */
+html.flip-2027 [data-room-shell] {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  grid-template-areas:
+    "filters head"
+    "filters views"
+    "filters rail"
+    "filters list"
+    "filters pager";
+  grid-template-rows: auto auto auto 1fr auto;
+  column-gap: clamp(28px, 4vw, 64px);
+  padding-top: clamp(40px, 5vw, 72px);
+  align-items: start;
+}
+html.flip-2027 [data-room-shell] .faith-room-panel { display: contents; }
+html.flip-2027 [data-room-shell] .faith-room-head { grid-area: head; }
+html.flip-2027 [data-room-shell] > .faith-room-views { grid-area: views; }
+html.flip-2027 [data-room-shell] [data-room-controls] { grid-area: filters; position: sticky; top: calc(var(--flip-head, 80px) + 16px); }
+html.flip-2027 [data-room-shell] [data-room-rail] { grid-area: rail; min-width: 0; }
+html.flip-2027 [data-room-shell] [data-room-list] { grid-area: list; min-width: 0; }
+html.flip-2027 [data-room-shell] [data-room-pager] { grid-area: pager; }
+html.flip-2027 [data-room-shell] .faith-room-panel,
+html.flip-2027 [data-room-shell] .faith-room-head { border: 0; background: none; box-shadow: none; padding: 0; margin: 0; }
+
+/* The plate holds the search; the room's own box stays for the script. */
+html.flip-2027 [data-room-shell] .faith-room-searchbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+html.flip-2027 [data-room-shell] .faith-room-count {
+  margin: 0 0 18px;
+  font: 400 var(--t-d-3)/1 var(--t-fell);
+  letter-spacing: -.012em;
+  color: var(--t-ink);
+  text-transform: none;
+  font-variant-numeric: lining-nums;
+}
+
+/* ── Refine ─────────────────────────────────────────────────────── */
+html.flip-2027 [data-room-controls]::before { content: "Refine"; display: block; margin-bottom: 18px; font: 600 var(--t-h-2)/1.25 var(--t-ss); }
+html.flip-2027 .faith-room-filters { display: flex; flex-direction: column; align-items: stretch; gap: 22px; padding: 0; border: 0; background: none; }
+html.flip-2027 .faith-room-select { display: block; width: 100%; margin: 0; }
+html.flip-2027 .faith-room-select[hidden] { display: none; }
+html.flip-2027 .faith-room-select > span {
+  display: block;
+  margin: 0 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--t-ink);
+  font: 600 var(--t-cap)/1.3 var(--t-ss);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--t-ink);
+}
+html.flip-2027 .faith-room-select select {
+  width: 100%;
+  height: 44px;
+  padding: 0 38px 0 12px;
+  border: 1px solid var(--t-rule-2);
+  border-radius: var(--t-r);
+  background-color: #fff;
+  color: var(--t-ink);
+  font: 400 var(--t-s) var(--t-ss);
+  box-shadow: none;
+}
+html.flip-2027 .faith-room-select select:focus { outline: 3px solid var(--t-ochre); outline-offset: 2px; border-color: var(--t-ink); }
+html.flip-2027 .faith-room-select select:disabled { opacity: .5; }
+html.flip-2027 .faith-room-check { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; font: 400 var(--t-s) var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-ink); }
+html.flip-2027 .faith-room-check span { font: inherit; letter-spacing: 0; text-transform: none; color: inherit; }
+html.flip-2027 .faith-room-check input { width: 18px; height: 18px; margin: 0; accent-color: var(--t-ink); }
+html.flip-2027 .faith-room-undated { margin: 0; font-size: var(--t-xs); letter-spacing: 0; text-transform: none; color: var(--t-fg-3); }
+
+/* ── Views: underlined tabs ─────────────────────────────────────── */
+html.flip-2027 .faith-room-views { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 2vw, 28px); margin: 0 0 14px; padding: 0; border: 0; border-bottom: 1px solid var(--t-rule); background: none; }
+html.flip-2027 .faith-room-views .faith-view-toggle-tab {
+  margin: 0 0 -1px;
+  padding: 10px 0 9px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--t-fg-2);
+  font: 600 var(--t-s)/1.2 var(--t-ss);
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+html.flip-2027 .faith-room-views .faith-view-toggle-tab:hover { color: var(--t-ink); }
+html.flip-2027 .faith-room-views .faith-view-toggle-tab.is-active { color: var(--t-ink); border-bottom-color: var(--t-ochre); background: none; }
+
+/* ── Letters: A to Z with counts, empty letters dimmed ──────────── */
+html.flip-2027 .faith-room-letters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));
+  gap: 0;
+  width: auto;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--t-rule);
+  background: none;
+}
+html.flip-2027 .faith-room-letters button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 9px 2px 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--t-ink);
+  font: 600 16px/1 var(--t-ss);
+  letter-spacing: 0;
+  cursor: pointer;
+}
+html.flip-2027 .faith-room-letters button:hover,
+html.flip-2027 .faith-room-letters button.is-active { color: var(--t-madder); }
+html.flip-2027 .faith-room-letters button.is-active { box-shadow: inset 0 -3px var(--t-ochre); }
+html.flip-2027 .faith-room-letters button:disabled { color: var(--t-fg-3); opacity: .5; font-weight: 400; cursor: default; }
+html.flip-2027 .faith-room-letter-n { display: block; margin: 0; font: 400 11.5px/1 var(--t-ss); color: var(--t-fg-3); font-variant-numeric: tabular-nums lining-nums; }
+
+/* ── The list ──────────────────────────────────────────────────── */
+html.flip-2027 .faith-room-section { margin: 0 0 6px; font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: var(--t-fg-2); }
+html.flip-2027 [data-room-list] .btrads { display: block; columns: auto; border-top: 2px solid var(--t-ink); }
+html.flip-2027 [data-room-list] .btrads-col { width: auto; margin: 0; padding: 0; }
+html.flip-2027 [data-room-list] .btrad { margin: 0; padding: 0; border: 0; border-bottom: 1px solid var(--t-rule); border-radius: 0; background: none; box-shadow: none; }
+html.flip-2027 [data-room-list] .btrad-sum { display: block; padding: 0; list-style: none; cursor: pointer; }
+html.flip-2027 [data-room-list] .btrad-sum::-webkit-details-marker { display: none; }
+html.flip-2027 [data-room-list] .btrad-sum::before,
+html.flip-2027 [data-room-list] .btrad-sum::after { content: none; }
+html.flip-2027 [data-room-list] .btrad-sum h3 {
+  display: flex;
+  align-items: last baseline;
+  gap: 12px;
+  margin: 0;
+  padding: 11px 0;
+  font: 600 var(--t-h-2)/1.25 var(--t-ss);
+  letter-spacing: -.005em;
+  text-transform: none;
+  color: var(--t-ink);
+}
+html.flip-2027 [data-room-list] .btrad-sum h3::after {
+  content: "";
+  order: 1;
+  flex: 1 1 24px;
+  min-width: 24px;
+  border-bottom: 2px dotted var(--t-leader);
+  transform: translateY(-.28em);
+}
+html.flip-2027 [data-room-list] .btrad-n { order: 2; flex: none; margin: 0; font: 400 var(--t-s)/1 var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-fg-2); font-variant-numeric: tabular-nums lining-nums; }
+html.flip-2027 [data-room-list] .btrad-sum h3::before {
+  content: "";
+  position: static;
+  inset: auto;
+  order: 3;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-left: 4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-.15em) rotate(45deg);
+  transition: transform var(--t-dur) var(--t-ease);
+}
+html.flip-2027 [data-room-list] .btrad[open] > .btrad-sum h3::before { transform: translateY(.1em) rotate(225deg); }
+html.flip-2027 [data-room-list] .btrad-sum:hover h3 { color: var(--t-madder); }
+html.flip-2027 [data-room-list] .btrad-all { display: inline-block; margin: 0 0 6px; font: 600 14px var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-ink); text-decoration: underline; text-decoration-color: var(--t-ochre); text-underline-offset: 4px; }
+
+/* Work rows: title, place, the bookmark pennant. */
+html.flip-2027 [data-room-list] .blist { margin: 0 0 14px; padding: 0; list-style: none; border: 0; }
+html.flip-2027 [data-room-list] .blist > li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 4px 16px; align-items: baseline; margin: 0; padding: 10px 0; border: 0; border-top: 1px solid var(--t-rule); background: none; }
+html.flip-2027 [data-room-list] .blist > li > a { display: block; padding: 0; color: var(--t-ink); text-decoration: none; background: none; }
+html.flip-2027 [data-room-list] .blist .brow-t { display: block; font: 600 var(--t-m)/1.3 var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-ink); overflow-wrap: anywhere; }
+html.flip-2027 [data-room-list] .blist > li > a:hover .brow-t { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: var(--t-ochre); }
+html.flip-2027 [data-room-list] .blist .brow-m { display: block; margin-top: 2px; font: 400 var(--t-xs)/1.4 var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-fg-2); }
+html.flip-2027 [data-room-list] .blist .fr-ed { font-size: var(--t-xs); color: var(--t-fg-2); }
+html.flip-2027 [data-room-list] .frb-mark { width: 36px; height: 36px; border: 0; border-radius: var(--t-r); background: none; color: var(--t-fg-2); }
+html.flip-2027 [data-room-list] .frb-mark:hover { color: var(--t-ink); background: var(--t-hov); }
+html.flip-2027 [data-room-list] .frb-mark[aria-pressed="true"] { color: var(--t-madder); }
+html.flip-2027 [data-room-list] .frb-mark[aria-pressed="true"] svg { fill: currentColor; }
+
+/* ── Pager ─────────────────────────────────────────────────────── */
+html.flip-2027 .faith-room-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 24px; padding-top: 18px; border-top: 2px solid var(--t-ink); font: 600 var(--t-s) var(--t-ss); }
+html.flip-2027 .faith-room-pager button { border: 0; border-radius: var(--t-r); background: none; color: var(--t-ink); font: inherit; letter-spacing: 0; text-transform: none; cursor: pointer; min-height: 40px; }
+html.flip-2027 .faith-room-pager button:disabled { opacity: .4; cursor: default; }
+html.flip-2027 .faith-room-pager .faith-pager-num { min-width: 40px; height: 40px; padding: 0 8px; }
+html.flip-2027 .faith-room-pager .faith-pager-num:hover { background: var(--t-hov); }
+html.flip-2027 .faith-room-pager .faith-pager-num.is-current { background: var(--t-ink); color: var(--t-page); }
+
+html.flip-2027 [data-faith-room] :focus-visible { outline: 2px solid var(--t-ink); outline-offset: 3px; }
+
+/* ── Tablet and phone ─────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  html.flip-2027 .fx-aw-plate .fx-art { margin-bottom: -1px; }
+  html.flip-2027 .fx-aw-plate .fx-art .fx-blk { height: 100%; }
+  html.flip-2027 .fx-aw-plate .fx-art figcaption { color: rgba(237, 229, 210, .82); margin-bottom: 20px; }
+  html.flip-2027 .faith-room-openers { padding-right: 0; }
+}
+@media (max-width: 900px) {
+  html.flip-2027 [data-room-shell] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "filters" "views" "rail" "list" "pager";
+    grid-template-rows: none;
+  }
+  html.flip-2027 [data-room-shell] [data-room-controls] { position: static; margin-bottom: 24px; }
+  html.flip-2027 [data-room-controls]::before { display: none; }
+  html.flip-2027 .faith-room-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  html.flip-2027 .faith-room-letters { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  html.flip-2027 .faith-room-letters button { flex: 0 0 34px; }
+}
+@media (max-width: 560px) {
+  html.flip-2027 .fx-aw-plate .fx-art { width: 52%; }
+  html.flip-2027 .faith-room-filters { grid-template-columns: minmax(0, 1fr); }
+  html.flip-2027 [data-room-list] .blist > li { grid-template-columns: minmax(0, 1fr) auto; }
+  html.flip-2027 [data-room-list] .blist .fr-ed { grid-column: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.flip-2027 [data-room-list] .btrad-sum h3::before { transition: none; }
+}

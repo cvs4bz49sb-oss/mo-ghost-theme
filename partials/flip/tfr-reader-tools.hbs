@@ -1,0 +1,66 @@
+{{!-- The 2027 reader's Language menu and Tools dialog (FLIP-PREP 3.7, Ian's
+     Dec 4 toolbar: Contents, title, Language, Search, Bookmark, Tools).
+     Include only inside {{#> flip/new}}. Every control here is a proxy:
+     assets/js/flip/tfr-reader.js presses the engine's own control named in
+     data-fx-click (or sets the input named in data-fx-range), so the
+     engine's handlers, gates (data-feature-gate on the original), stores
+     and pressed states do the work. A row whose original is missing or
+     hidden on this work is hidden with it. --}}
+<div class="fx-rmenu fx-rlang flip-new" id="fxLang" role="menu" aria-label="Language" hidden>
+  <button type="button" role="menuitemradio" data-fx-lane="en" aria-checked="false"><span>English</span></button>
+  <button type="button" role="menuitemradio" data-fx-lane="la" aria-checked="false"><span data-fx-src-name>Latin</span></button>
+  <button type="button" role="menuitemradio" data-fx-lane="both" aria-checked="false"><span>Both</span><small>Side by side</small></button>
+</div>
+<div class="fx-rmenu fx-rtools flip-new" id="fxTools" role="dialog" aria-label="Tools" data-g="text" hidden data-hm-section="tools">
+  <div class="fx-rsheet-head"><span>Tools</span><button type="button" class="fx-rclose" data-fx-close aria-label="Close tools"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="fx-rtabs" role="tablist" aria-label="Tools">
+    <button type="button" role="tab" data-g="text" aria-selected="true">Text</button>
+    <button type="button" role="tab" data-g="study" aria-selected="false">Study</button>
+    <button type="button" role="tab" data-g="share" aria-selected="false">Save and share</button>
+    <button type="button" role="tab" data-g="page" aria-selected="false">This page</button>
+  </div>
+  <div class="fx-rtools-in">
+    <div class="fx-rcol">
+      <section class="fx-rg" data-g="study" aria-labelledby="fxhStudy"><h3 class="fx-rh" id="fxhStudy">Study</h3><ul class="fx-rl">
+        <li><button type="button" class="fx-ri" data-fx-click="#nbCount">Research<span class="fx-rkey">W</span></button></li>
+        <li><button type="button" class="fx-ri" data-fx-click="#m-study" data-fx-show=".fr-td-scan">The printed page</button></li>
+        <li><button type="button" class="fx-ri" data-fx-click="#rdRel">Related passages</button></li>
+        <li><button type="button" class="fx-ri" data-fx-click=".fr-td-ask">Ask about this work</button></li>
+        <li><button type="button" class="fx-ri" data-fx-click="#rdAbout">About this work</button></li>
+        <li><button type="button" class="fx-ri" data-fx-click=".fr-tb-tt">How this text was made</button></li>
+      </ul></section>
+      <section class="fx-rg" data-g="study" aria-labelledby="fxhReading"><h3 class="fx-rh" id="fxhReading">Reading</h3><ul class="fx-rl">
+        <li class="fx-rcolgo"><form data-fx-jump><label for="fxJump">Go to column</label><span><button type="button" class="fx-rcb" data-fx-click="#pPrev" aria-label="Previous page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><input id="fxJump" type="text" inputmode="text" autocomplete="off"><button type="button" class="fx-rcb" data-fx-click="#pNext" aria-label="Next page"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></span></form></li>
+      </ul></section>
+    </div>
+    <div class="fx-rcol">
+      <section class="fx-rg fx-rtext" data-g="text" aria-labelledby="fxhText"><h3 class="fx-rh" id="fxhText">Text</h3>
+        <div class="fx-rset"><span class="fx-rcap">Theme</span><div class="fx-rseg" data-fx-theme><button type="button" data-v="light">Light</button><button type="button" data-v="sepia">Linen</button><button type="button" data-v="dark">Dark</button></div></div>
+        <div class="fx-rset"><span class="fx-rcap">Text size</span><div class="fx-rsize"><button type="button" class="fx-rcb" data-fx-click="#szDn" aria-label="Smaller text">A</button><input type="range" data-fx-range="#tzs" min="14" max="34" step="1" aria-label="Text size"><button type="button" class="fx-rcb fx-rbig" data-fx-click="#szUp" aria-label="Larger text">A</button></div></div>
+        <div class="fx-rset"><span class="fx-rcap">Line spacing</span><div class="fx-rseg"><button type="button" data-fx-click="#lhC" data-fx-on="#lhC">Compact</button><button type="button" data-fx-click="#lhN" data-fx-on="#lhN">Normal</button><button type="button" data-fx-click="#lhR" data-fx-on="#lhR">Relaxed</button></div></div>
+        <div class="fx-rset"><span class="fx-rcap">Font</span><div class="fx-rseg"><button type="button" data-fx-click="#fSerif" data-fx-on="#fSerif">Serif</button><button type="button" data-fx-click="#fSans" data-fx-on="#fSans">Sans</button><button type="button" data-fx-click="#fEasy" data-fx-on="#fEasy">Legible</button></div></div>
+        <div class="fx-rset"><span class="fx-rcap">Layout</span><div class="fx-rseg"><button type="button" data-fx-click="#readerFlowView" data-fx-on="#readerFlowView">Flow</button><button type="button" data-fx-click="#readerPageView" data-fx-on="#readerPageView">Pages</button></div></div>
+        <div class="fx-rset"><span class="fx-rcap">Footnotes</span><div class="fx-rseg"><button type="button" data-fx-click="#readerNotesDemand" data-fx-on="#readerNotesDemand">On demand</button><button type="button" data-fx-click="#readerNotesAll" data-fx-on="#readerNotesAll">Show all</button></div></div>
+        <div class="fx-rset" data-fx-show="#m-modern"><span class="fx-rcap">English</span><div class="fx-rseg"><button type="button" data-fx-toggle="#m-modern" data-v="off">Original</button><button type="button" data-fx-toggle="#m-modern" data-v="on">Modern</button></div></div>
+        <div class="fx-rset" data-fx-show=".fr-tb-paras"><span class="fx-rcap">Paragraphs</span><div class="fx-rseg"><button type="button" data-fx-toggle=".fr-tb-paras" data-v="off">As printed</button><button type="button" data-fx-toggle=".fr-tb-paras" data-v="on">Split long</button></div></div>
+      </section>
+    </div>
+    <div class="fx-rcol">
+      <section class="fx-rg" data-g="share" aria-labelledby="fxhShare"><h3 class="fx-rh" id="fxhShare">Save and share</h3><ul class="fx-rl">
+        <li><button type="button" class="fx-ri" data-fx-click="#rdNote">Save to notebook</button></li>
+        <li><button type="button" class="fx-ri" data-fx-click="#rdCopyLink">Copy link</button></li>
+        <li><button type="button" class="fx-ri" data-fx-click="#rdCopyText">Copy text</button></li>
+        <li><button type="button" class="fx-ri" data-fx-click="#nbPages">Export pages</button></li>
+        <li><button type="button" class="fx-ri" data-fx-click="#nbWork">Export this work</button></li>
+      </ul></section>
+      <section class="fx-rg" data-g="page" aria-labelledby="fxhPage"><h3 class="fx-rh" id="fxhPage">This page</h3><ul class="fx-rl">
+        <li><button type="button" class="fx-ri" data-fx-click="#frRestart">Start at the beginning</button></li>
+        <li><button type="button" class="fx-ri" data-fx-click=".fr-tb-folds" data-fx-label>Fold every heading</button></li>
+        <li><button type="button" class="fx-ri" data-fx-click=".fr-tb-ednotes" data-fx-label>Hide editorial notes</button></li>
+        <li><button type="button" class="fx-ri" data-fx-click=".fr-tb-top">Back to the top</button></li>
+        <li><button type="button" class="fx-ri" data-fx-click=".fr-tb-focus">Hide the toolbar</button></li>
+        <li><button type="button" class="fx-ri" data-fx-click=".fr-tb-report">Report a problem</button></li>
+      </ul></section>
+    </div>
+  </div>
+</div>

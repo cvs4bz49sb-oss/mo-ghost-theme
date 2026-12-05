@@ -1,0 +1,286 @@
+/* The 2027 reader (FLIP-PREP 3.7): the TFR system over the ported engine.
+   Loaded inside {{#> flip/new}} on custom-faith-port-read.hbs, after the
+   Mere O skins. Every rule is scoped under html.flip-2027.
+
+   The engine's own toolbar (header.ph.fr-reader-head) stays the bar, so its
+   measured height (--mo-head, --phh, coach placement) stays true. Its page
+   controls, lane toggles, Aa and the Tools drawer are taken out of sight;
+   assets/js/flip/tfr-reader.js adds Language, Bookmark and Tools beside the
+   engine's Search and drives the originals. Phones (html.g-mobile) keep
+   app-reader.js's header, dock and sheets, restyled here.
+
+   Themes keep their stored values (fr_theme: light, sepia, dark). Sepia is
+   painted as Linen. Highlight keys (amber, sage, slate, rose, lilac) are
+   kept, because saved highlights carry them, and repainted ochre, slate,
+   ultra, madder and mauve. */
+
+/* ── Theme tokens: the engine's own names, repainted ─────────────── */
+html.flip-2027:not(#fx-r):not([data-theme="sepia"]):not([data-theme="dark"]) {
+  color-scheme: light;
+  --bg: #FBFAF7; --bg-warm: #F6F1E6; --card: #FFFFFF; --card-bg: #FBFAF7; --panel: #FFFFFF; --paper: #FBFAF7;
+  --sidebar: #FBFAF7; --sidebar-bg: #FBFAF7; --masthead: #FBFAF7; --masthead-ink: #211912;
+  --fg: #211912; --head: #211912; --ink: #211912; --muted: rgba(33, 25, 18, .74); --latin: #211912; --english: #211912;
+  --border: rgba(33, 25, 18, .16); --line: rgba(33, 25, 18, .16); --rule-soft: rgba(33, 25, 18, .12);
+  --accent: #A3312A; --accent2: #A3312A; --accent-soft: rgba(196, 152, 63, .55);
+  --hl: #F6F1E6; --highlight: rgba(196, 152, 63, .3);
+  --fr-ink-hot: #A3312A; --fr-fill: #211912; --fr-fill-ink: #FBFAF7;
+}
+html.flip-2027[data-theme="sepia"]:not(#fx-r) {
+  --bg: #EDE5D2; --bg-warm: #F6F1E6; --card: #F6F1E6; --card-bg: #EDE5D2; --panel: #F6F1E6; --paper: #EDE5D2;
+  --sidebar: #EDE5D2; --sidebar-bg: #EDE5D2; --masthead: #EDE5D2; --masthead-ink: #211912;
+  --fg: #211912; --head: #211912; --ink: #211912; --muted: rgba(33, 25, 18, .76); --latin: #211912; --english: #211912;
+  --border: rgba(33, 25, 18, .2); --line: rgba(33, 25, 18, .2); --rule-soft: rgba(33, 25, 18, .14);
+  --accent: #A3312A; --accent2: #A3312A; --accent-soft: rgba(33, 25, 18, .42);
+  --hl: #F6F1E6; --highlight: rgba(196, 152, 63, .34); --facs-mat: #E4DAC2;
+  --fr-ink-hot: #A3312A; --fr-fill: #211912; --fr-fill-ink: #EDE5D2;
+}
+html.flip-2027[data-theme="dark"]:not(#fx-r) {
+  --bg: #211912; --bg-warm: #2B2219; --card: #2B2219; --card-bg: #211912; --panel: #2B2219; --paper: #211912;
+  --sidebar: #211912; --sidebar-bg: #211912; --masthead: #211912; --masthead-ink: #EDE5D2;
+  --fg: #EDE5D2; --head: #EDE5D2; --ink: #EDE5D2; --muted: rgba(237, 229, 210, .78); --latin: #EDE5D2; --english: #EDE5D2;
+  --border: rgba(237, 229, 210, .22); --line: rgba(237, 229, 210, .22); --rule-soft: rgba(237, 229, 210, .14);
+  --accent: var(--t-ochre); --accent2: #D9B46A; --accent-soft: rgba(196, 152, 63, .5);
+  --hl: #2B2219; --highlight: rgba(196, 152, 63, .3);
+  --fr-ink-hot: #D9B46A; --fr-fill: #EDE5D2; --fr-fill-ink: #211912;
+}
+/* Body face: Source Serif 4 for Serif; Sans and Legible keep theirs. */
+html.flip-2027:not(#fx-r):not([data-font="sans"]):not([data-font="easy"]) {
+  --font-body: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+}
+html.flip-2027:not(#fx-r) {
+  --sans: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  --hlx-amber: rgba(196, 152, 63, .38);
+  --hlx-sage: rgba(86, 98, 94, .22);
+  --hlx-slate: rgba(30, 45, 71, .17);
+  --hlx-rose: rgba(163, 49, 42, .2);
+  --hlx-lilac: rgba(92, 67, 82, .2);
+}
+html.flip-2027[data-theme="dark"]:not(#fx-r) {
+  --hlx-amber: rgba(196, 152, 63, .4);
+  --hlx-sage: rgba(169, 182, 177, .3);
+  --hlx-slate: rgba(159, 178, 211, .3);
+  --hlx-rose: rgba(224, 138, 128, .3);
+  --hlx-lilac: rgba(185, 150, 172, .3);
+}
+html.flip-2027 #app.faith-port-read-page,
+html.flip-2027 #app.faith-port-read-page #scroll { background: var(--bg); }
+
+/* ── Desktop bar ──────────────────────────────────────────────────── */
+html.flip-2027:not(.g-mobile) #app.faith-port-read-page .ph.fr-reader-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 56px;
+  padding: 6px clamp(16px, 2.4vw, 32px);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: none;
+  font: 400 15px/1 var(--t-ss, "Source Serif 4", Georgia, serif);
+}
+html.flip-2027:not(.g-mobile) #app.faith-port-read-page .ph .phl { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; }
+/* Out of sight, still in the DOM and still clickable by the proxies. */
+html.flip-2027:not(.g-mobile) #app.faith-port-read-page .ph .ctr > :not(.fr-tb-tt),
+html.flip-2027:not(.g-mobile) #app.faith-port-read-page .ph #rdAbout,
+html.flip-2027:not(.g-mobile) #app.faith-port-read-page .ph #mhHome,
+html.flip-2027:not(.g-mobile) #app.faith-port-read-page .ph #frRestart { display: none !important; }
+html.flip-2027:not(.g-mobile) #app.faith-port-read-page .ph .ctr { display: flex; flex: none; order: 2; margin: 0; gap: 0; }
+html.flip-2027:not(.g-mobile) #app.faith-port-read-page .ph .fx-rgroup { order: 3; }
+html.flip-2027:not(.g-mobile) #app.faith-port-read-page .ph > :not(.phl):not(.ctr):not(.fx-rgroup) { order: 4; flex-basis: 100%; }
+
+html.flip-2027 #app .ph #sbT,
+html.flip-2027 .fx-rgroup .fx-rbtn,
+html.flip-2027 .fx-rgroup #rsBtn,
+html.flip-2027:not(.g-mobile) #app .ph .fr-tb-tt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 40px;
+  min-width: 40px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
+  font: 400 15px/1 var(--t-ss, "Source Serif 4", Georgia, serif);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .22s cubic-bezier(.2, .7, .2, 1), background .22s cubic-bezier(.2, .7, .2, 1);
+}
+html.flip-2027 #app .ph #sbT { font-size: 20px; color: var(--fg); }
+html.flip-2027 #app .ph #sbT:hover,
+html.flip-2027 .fx-rgroup .fx-rbtn:hover,
+html.flip-2027 .fx-rgroup #rsBtn:hover,
+html.flip-2027:not(.g-mobile) #app .ph .fr-tb-tt:hover { color: var(--fg); background: rgba(127, 110, 90, .1); }
+html.flip-2027 .fx-rgroup .fx-rbtn[aria-expanded="true"] { color: var(--fg); background: none; box-shadow: inset 0 -2px var(--t-ochre); border-radius: 0; }
+html.flip-2027 .fx-rgroup .fx-rmark[aria-pressed="true"] { color: var(--accent); }
+html.flip-2027 .fx-rgroup .fx-rmark[aria-pressed="true"] svg path { fill: currentColor; }
+html.flip-2027 .fx-rgroup { display: flex; align-items: center; gap: 2px; flex: none; }
+html.flip-2027 #app .ph .fx-rgroup > * { order: 0; position: static; }
+html.flip-2027 .fx-rgroup svg { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+html.flip-2027 .fx-rgroup .fx-rchev { width: 13px; height: 13px; opacity: .7; }
+html.flip-2027 .fx-rgroup .fx-rbtn:focus-visible,
+html.flip-2027 .fx-rgroup #rsBtn:focus-visible,
+html.flip-2027 #app .ph #sbT:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+/* AI Transparency stays on the bar (Ian, 2026-09-21: a reader should meet the fact before the translation). */
+html.flip-2027:not(.g-mobile) #app.faith-port-read-page .ph .ctr .fr-tb-tt { border: 0; box-shadow: none; background: none; font-size: 14px; text-decoration: underline; text-decoration-color: var(--t-ochre); text-underline-offset: 4px; text-decoration-thickness: 1.5px; margin-right: 6px; }
+
+/* Title and author on one line. */
+html.flip-2027:not(.g-mobile) #app .ph .reader-identity { display: flex; align-items: baseline; gap: 14px; min-width: 0; margin: 0 0 0 4px; }
+html.flip-2027:not(.g-mobile) #app .ph #h1 {
+  margin: 0;
+  font: 600 clamp(18px, 1.35vw, 21px)/1.2 var(--t-ss, "Source Serif 4", Georgia, serif);
+  letter-spacing: -.005em;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+html.flip-2027:not(.g-mobile) #app .ph .reader-reference { display: flex; align-items: baseline; gap: 12px; margin: 0; font-size: 14px; white-space: nowrap; min-width: 0; overflow: hidden; }
+html.flip-2027:not(.g-mobile) #app .ph .reader-reference a { color: var(--muted); text-decoration: none; }
+html.flip-2027:not(.g-mobile) #app .ph .reader-reference a:hover { color: var(--fg); text-decoration: underline; text-decoration-color: var(--t-ochre); text-underline-offset: 4px; }
+
+/* The volume row under the bar: a quiet line, not a second toolbar. */
+html.flip-2027:not(.g-mobile) #app .ph #reader-volumes { display: flex; align-items: center; gap: 14px; padding: 2px 0 6px 52px; font-size: 13.5px; color: var(--muted); }
+html.flip-2027:not(.g-mobile) #app .ph #reader-volumes[hidden] { display: none; }
+html.flip-2027:not(.g-mobile) #app .ph #reader-volumes a { color: var(--muted); text-decoration: none; font-weight: 600; }
+html.flip-2027:not(.g-mobile) #app .ph #reader-volumes a:hover { color: var(--fg); }
+html.flip-2027:not(.g-mobile) #app .ph #reader-volumes select { height: 30px; border: 1px solid var(--border); border-radius: 3px; background: var(--bg); color: var(--fg); font: 400 13.5px var(--t-ss, Georgia, serif); }
+
+/* ── Menus: Language and Tools ───────────────────────────────────── */
+html.flip-2027 .fx-rmenu {
+  position: fixed;
+  z-index: 19;
+  box-sizing: border-box;
+  background: var(--bg, #FBFAF7);
+  color: var(--fg, #211912);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--fg);
+  border-radius: 0 0 3px 3px;
+  box-shadow: 0 24px 50px -20px rgba(33, 25, 18, .45);
+  font: 400 15px/1.35 var(--t-ss, "Source Serif 4", Georgia, serif);
+}
+html.flip-2027 .fx-rmenu[hidden] { display: none; }
+html.flip-2027 .fx-rmenu *, html.flip-2027 .fx-rmenu *::before { box-sizing: border-box; }
+html.flip-2027 .fx-rmenu button { font: inherit; color: inherit; letter-spacing: 0; text-transform: none; }
+html.flip-2027 .fx-rmenu :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+html.flip-2027 .fx-rlang { width: 260px; padding: 8px 18px; }
+html.flip-2027 .fx-rlang button { display: flex; width: 100%; align-items: baseline; gap: 12px; min-height: 40px; padding: 8px 2px; border: 0; background: none; color: var(--muted); text-align: left; cursor: pointer; }
+html.flip-2027 .fx-rlang button:hover { color: var(--fg); }
+html.flip-2027 .fx-rlang button small { margin-left: auto; font-size: 13px; color: var(--muted); }
+html.flip-2027 .fx-rlang button[aria-checked="true"] { color: var(--fg); font-weight: 600; }
+html.flip-2027 .fx-rlang button[aria-checked="true"] > span { text-decoration: underline 2px var(--t-ochre); text-underline-offset: 6px; }
+
+html.flip-2027 .fx-rtools { width: min(1040px, calc(100vw - 32px)); max-height: calc(100vh - 140px); overflow: auto; padding: 4px 24px 18px; }
+html.flip-2027 .fx-rsheet-head, html.flip-2027 .fx-rtabs { display: none; }
+html.flip-2027 .fx-rtools-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); column-gap: 36px; }
+html.flip-2027 .fx-rtools-in > .fx-rcol:nth-child(2) { padding-left: 36px; margin-left: -18px; border-left: 1px solid var(--border); }
+html.flip-2027 .fx-rh { margin: 14px 0 6px; padding-bottom: 8px; border-bottom: 2px solid var(--fg); font: 600 12px/1.3 var(--t-ss, Georgia, serif); letter-spacing: .2em; text-transform: uppercase; color: var(--fg); }
+html.flip-2027 .fx-rl { list-style: none; margin: 0; padding: 0; }
+html.flip-2027 .fx-rl > li { border-bottom: 1px solid var(--border); }
+html.flip-2027 .fx-rl > li[hidden] { display: none; }
+html.flip-2027 .fx-ri { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 6px 2px; border: 0; background: none; text-align: left; cursor: pointer; }
+html.flip-2027 .fx-ri:hover { color: var(--accent); }
+html.flip-2027 .fx-rkey { margin-left: auto; min-width: 22px; padding: 2px 6px; border: 1px solid var(--border); border-radius: 3px; font-size: 12px; text-align: center; color: var(--muted); }
+html.flip-2027 .fx-rcolgo form { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin: 0; }
+html.flip-2027 .fx-rcolgo span { display: inline-flex; align-items: center; gap: 4px; }
+html.flip-2027 .fx-rcolgo input { width: 72px; height: 34px; padding: 0 8px; border: 1px solid var(--border); border-radius: 3px; background: var(--card); color: var(--fg); font: 400 15px var(--t-ss, Georgia, serif); text-align: center; }
+html.flip-2027 .fx-rcb { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--border); border-radius: 3px; background: none; cursor: pointer; }
+html.flip-2027 .fx-rcb:hover { border-color: var(--fg); }
+html.flip-2027 .fx-rcb svg { fill: none; }
+/* Text settings: quiet rows, label then choices; the chosen one is ink with an ochre underline. */
+html.flip-2027 .fx-rset { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 10px; padding: 5px 0; }
+html.flip-2027 .fx-rset[hidden] { display: none; }
+html.flip-2027 .fx-rcap { font: 600 11px/1.3 var(--t-ss, Georgia, serif); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+html.flip-2027 .fx-rseg { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+html.flip-2027 .fx-rseg button { height: 32px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
+html.flip-2027 .fx-rseg button:hover { color: var(--fg); }
+html.flip-2027 .fx-rseg button[aria-pressed="true"] { color: var(--fg); font-weight: 600; text-decoration: underline 2px var(--t-ochre); text-underline-offset: 7px; }
+html.flip-2027 .fx-rsize { display: flex; align-items: center; gap: 10px; }
+html.flip-2027 .fx-rsize input { flex: 1; min-width: 0; accent-color: #A3312A; }
+html.flip-2027 .fx-rsize .fx-rbig { font-size: 20px; }
+
+/* ── The text ────────────────────────────────────────────────────── */
+html.flip-2027 #app.faith-port-read-page #reading { color: var(--fg); }
+html.flip-2027 #app.faith-port-read-page #reading :is(h2, h3, h4) { font-family: var(--t-ss, "Source Serif 4", Georgia, serif); color: var(--fg); }
+html.flip-2027 #app.faith-port-read-page #reading a:not([class*="btn"]) { text-decoration-color: var(--t-ochre); }
+html.flip-2027 #app.faith-port-read-page #reading [lang="grc"],
+html.flip-2027 #app.faith-port-read-page #reading [lang="el"] { font-family: var(--t-grk, "Gentium Book Plus", Georgia, serif); }
+html.flip-2027 #app.faith-port-read-page .prog i { background: var(--t-ochre); }
+
+/* ── Contents ─────────────────────────────────────────────────────── */
+html.flip-2027 #app.faith-port-read-page .sidebar { background: var(--bg); border-right: 1px solid var(--border); font-family: var(--t-ss, "Source Serif 4", Georgia, serif); }
+html.flip-2027 #app.faith-port-read-page .sidebar :is(button, input) { font-family: inherit; border-radius: 3px; letter-spacing: 0; text-transform: none; }
+html.flip-2027 #app.faith-port-read-page .sidebar .cc-count { letter-spacing: .2em; text-transform: uppercase; font-size: 11px; color: var(--muted); }
+html.flip-2027 #app.faith-port-read-page #nav a { color: var(--fg); }
+html.flip-2027 #app.faith-port-read-page #nav :is(.cur, .active, [aria-current]) > a,
+html.flip-2027 #app.faith-port-read-page #nav a:is(.cur, .active, [aria-current]) { color: var(--accent); }
+
+/* ── Selection bar: ink, square ──────────────────────────────────── */
+html.flip-2027 #selpop { background: #211912; color: #EDE5D2; border: 0; border-radius: 3px; box-shadow: 0 16px 34px -14px rgba(0, 0, 0, .6); font: 600 13.5px/1 var(--t-ss, Georgia, serif); }
+html.flip-2027 #selpop .pb { color: inherit; background: none; border: 0; border-radius: 2px; font: inherit; letter-spacing: 0; text-transform: none; }
+html.flip-2027 #selpop .pb:hover { background: rgba(237, 229, 210, .14); }
+html.flip-2027 #selpop .sw { border-radius: 2px; border: 1px solid rgba(237, 229, 210, .35); }
+html.flip-2027 #selpop .sw.amber { background: var(--t-ochre); }
+html.flip-2027 #selpop .sw.sage { background: #56625E; }
+html.flip-2027 #selpop .sw.slate { background: #1E2D47; }
+html.flip-2027 #selpop .sw.rose { background: #A3312A; }
+html.flip-2027 #selpop .sw.lilac { background: #5C4352; }
+
+/* ── Research rail: a ruled panel ────────────────────────────────── */
+html.flip-2027 #notebook { background: var(--bg); color: var(--fg); border-left: 1px solid var(--border); font-family: var(--t-ss, "Source Serif 4", Georgia, serif); }
+html.flip-2027 #notebook .nb-head { border-bottom: 2px solid var(--fg); font-weight: 600; }
+html.flip-2027 #notebook .nb-tabs [role="tab"] { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--muted); font: 600 15px/1.2 var(--t-ss, Georgia, serif); letter-spacing: 0; text-transform: none; }
+html.flip-2027 #notebook .nb-tabs [role="tab"][aria-selected="true"] { color: var(--fg); border-bottom-color: var(--t-ochre); }
+html.flip-2027 #notebook :is(button, input, select) { border-radius: 3px; font-family: inherit; }
+
+/* ── The disclosure panel and About: same type ───────────────────── */
+html.flip-2027 #app.faith-port-read-page .faith-reader-status,
+html.flip-2027 #aboutOv { font-family: var(--t-ss, "Source Serif 4", Georgia, serif); }
+
+/* ── Phones and tablets: app-reader.js's header, dock and sheets ── */
+html.flip-2027.g-mobile .fx-rgroup,
+html.flip-2027.g-mobile .fx-rmenu { display: none !important; }
+html.flip-2027.g-mobile #app .frm-head { background: var(--bg); color: var(--fg); border-bottom: 1px solid var(--border); font-family: var(--t-ss, "Source Serif 4", Georgia, serif); }
+html.flip-2027.g-mobile #app .frm-head .frm-h1 { font: 600 19px/1.2 var(--t-ss, "Source Serif 4", Georgia, serif); color: var(--fg); }
+html.flip-2027.g-mobile #app .frm-head .frm-meta,
+html.flip-2027.g-mobile #app .frm-head .frm-meta a { color: var(--muted); }
+html.flip-2027.g-mobile #app .frm-head .frm-ai { border-radius: 3px; font-family: inherit; text-decoration: underline; text-decoration-color: var(--t-ochre); text-underline-offset: 4px; }
+html.flip-2027.g-mobile .frm-dock { background: var(--bg); border-top: 1px solid var(--border); font-family: var(--t-ss, "Source Serif 4", Georgia, serif); }
+html.flip-2027.g-mobile .frm-dock button { color: var(--muted); border-radius: 3px; font-family: inherit; }
+/* Language hides on an English-only work (app-reader.js); the rest share the row. */
+html.flip-2027.g-mobile .frm-dock { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+html.flip-2027.g-mobile .frm-head .frm-dock button[hidden] { display: none; }
+html.flip-2027.g-mobile .frm-dock button[aria-expanded="true"],
+html.flip-2027.g-mobile .frm-dock button[aria-pressed="true"] { color: var(--fg); box-shadow: inset 0 -2px var(--t-ochre); }
+html.flip-2027.g-mobile .frm-sheet { background: var(--bg); color: var(--fg); border-top: 2px solid var(--fg); border-radius: 0; font-family: var(--t-ss, "Source Serif 4", Georgia, serif); }
+html.flip-2027.g-mobile .frm-sheet :is(button, input, select) { font-family: inherit; border-radius: 3px; }
+
+/* Phone Tools: tabs over one panel; Language: three choices. */
+html.flip-2027.g-mobile .frm-sheet .frm-tabs { display: flex; gap: 0 18px; margin: 0 0 6px; border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+html.flip-2027.g-mobile .frm-sheet .frm-tabs button { flex: none; min-height: 44px; padding: 0; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; color: var(--muted); font: 600 15px/1.2 var(--t-ss, Georgia, serif); white-space: nowrap; }
+html.flip-2027.g-mobile .frm-sheet .frm-tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--t-ochre); }
+html.flip-2027.g-mobile .frm-sheet .frm-langs { display: grid; }
+html.flip-2027.g-mobile .frm-sheet .frm-langs button { min-height: 52px; padding: 0 2px; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: none; color: var(--muted); font: 400 17px/1.2 var(--t-ss, Georgia, serif); text-align: left; }
+html.flip-2027.g-mobile .frm-sheet .frm-langs button[aria-checked="true"] { color: var(--fg); font-weight: 600; text-decoration: underline 2px var(--t-ochre); text-underline-offset: 6px; }
+
+@media (max-width: 1180px) {
+  html.flip-2027:not(.g-mobile) #app .ph .reader-reference { display: none; }
+  html.flip-2027:not(.g-mobile) .fx-rgroup .fx-rlang-btn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+@media (max-width: 1100px) {
+  html.flip-2027 .fx-rtools-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  html.flip-2027 .fx-rtools-in > .fx-rcol:nth-child(2) { order: -1; grid-row: span 2; }
+}
+@media print {
+  html.flip-2027 .fx-rgroup, html.flip-2027 .fx-rmenu { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.flip-2027 .fx-rgroup .fx-rbtn, html.flip-2027 .fx-rgroup #rsBtn { transition: none; }
+}

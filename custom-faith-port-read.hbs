@@ -78,6 +78,8 @@
 <link rel="stylesheet" href="{{asset "css/faith-port-reader-notes-skin.css"}}&amp;frv=f6673b110cb4c5a1">  {{!-- MereO skin over the notes toggle, margin folio and folded notes (deslop 2026-11-18): last, after the reader skin --}}
 {{!-- Phones and tablets: the reader screen of the approved app mockup (assets/js/app-reader.js builds it). Last, so it follows the reader's own sheets. --}}
 <link rel="stylesheet" href="{{asset "css/app-reader.css"}}">
+{{!-- The 2027 design (FLIP-PREP 3.7), after every skin. tfr-system.css comes through the rail. --}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-reader.css"}}&amp;frv=b5a590d32effd6ce">{{/flip/new}}
 {{/contentFor}}
 
 {{!-- /the-faith-received/read/ — the ported page-native reader.
@@ -394,4 +396,6 @@
 {{!-- Music while you read (Tools > Music, app-reader.js): the four licensed ambient tracks, versioned by Ghost. --}}
 <div hidden data-frm-music data-song1="{{asset "audio/dl-ambient-like-a-midnight-song.mp3"}}" data-song2="{{asset "audio/dl-ambient-on-a-knee.mp3"}}" data-song3="{{asset "audio/dl-ambient-beyond-dreams.mp3"}}" data-song4="{{asset "audio/dl-ambient-velvet-uniform.mp3"}}"></div>
 <script src="{{asset "js/app-reader.js"}}" defer></script>
+{{!-- The 2027 toolbar: Language, Bookmark and the Tools dialog over the engine's own controls (assets/js/flip/tfr-reader.js). --}}
+{{#> flip/new}}{{> "flip/tfr-reader-tools"}}<script defer src="{{asset "js/flip/tfr-reader.js"}}&amp;frv=e1292f8fb18628ef"></script>{{/flip/new}}
 {{ghost_foot}}

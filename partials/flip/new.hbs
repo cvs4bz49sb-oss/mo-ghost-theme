@@ -1,0 +1,9 @@
+{{!-- The 2027 design: {{#> flip/new}}new markup{{/flip/new}}. Renders for
+     everyone when flip_2027 is On, for the five staff below under Staff
+     preview, and for nobody when it is Off. The staff list lives here and
+     nowhere else (scripts/check-flip-gate.mjs enforces it). The match is
+     exact and case-sensitive, and Ghost keeps the case a member record was
+     created with, so the five records must be stored in lowercase. A member
+     cannot take one of these addresses without the link Ghost sends to it.
+     Contract: website/launch/flip-2027-01-01/STAFF-SWITCH.md in MOCA. --~}}
+{{#match @custom.flip_2027 "On"}}{{> @partial-block}}{{else match @custom.flip_2027 "Staff preview"}}{{#if @member}}{{#match @member.email "ian@mereorthodoxy.com"}}{{> @partial-block}}{{else match @member.email "mark@mereorthodoxy.com"}}{{> @partial-block}}{{else match @member.email "jake@mereorthodoxy.com"}}{{> @partial-block}}{{else match @member.email "nadya@mereorthodoxy.com"}}{{> @partial-block}}{{else match @member.email "leith@mereorthodoxy.com"}}{{> @partial-block}}{{/match}}{{/if}}{{/match~}}

@@ -16,9 +16,12 @@
 
      Not to be used under a post. The sitewide partial is still correct
      there and is untouched. --}}
+{{!-- 2027 design: nothing here. The support band in flip/tfr-support (rendered by _beta-band, which every template
+     with this partial also includes) carries the same ask and the same member test. --}}
+{{#> flip/old}}
 {{#match @member.status "paid"}}{{else}}
 {{#match @member.status "comped"}}{{else}}{{#match @member.status "gift"}}{{else}}
-<section class="membership-cta">
+<section class="membership-cta flip-old">
     <div class="cta-inner">
         <p class="eyebrow">The Faith Received</p>
         <h2><em>Free to read, and paid for by readers.</em></h2>
@@ -32,3 +35,4 @@
 </section>
 {{/match}}{{/match}}
 {{/match}}
+{{/flip/old}}

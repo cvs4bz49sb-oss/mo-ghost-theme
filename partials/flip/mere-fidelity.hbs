@@ -1,0 +1,133 @@
+{{!-- Mere Fidelity, 2027 design. Approved mockup: MOCA website/previews/brand-landing-2026-12/mere-fidelity/
+     (header option C). Episodes, Most played, topics and guests are filled by assets/js/flip/podcasts.js
+     from the mo-podcast-feed Worker, with assets/data/podcast-wiki.json for the full archive. --}}
+<main class="flip-new mf-page" data-pod-page="mere-fidelity" data-pod-wiki-url="{{asset "data/podcast-wiki.json"}}" data-pod-top-url="{{asset "data/top-episodes.json"}}" data-pod-bz="https://www.buzzsprout.com/2612792/episodes/" data-hm-section="podcast">
+
+<section class="mf-hero mf-grain mf-dark" aria-labelledby="h-top">
+  <div class="mf-etch-bg" aria-hidden="true"></div><div class="mf-fade" aria-hidden="true"></div>
+  <div class="mf-pw">
+    <p class="mf-credit">Rembrandt, Christ Disputing with the Doctors, 1652</p>
+    <div class="mf-mast"><img class="mf-win" src="{{asset "images/flip/podcasts/mf-windows.webp"}}" width="1000" height="774" alt=""><h1 id="h-top"><span data-fit><span class="mf-w1">Mere</span> <span class="mf-w2">Fidelity</span></span></h1></div>
+    <div class="mf-sill" aria-hidden="true"></div>
+    <p class="mf-tag">Thinking About The Word of God and the World We Live In.</p>
+    <div class="mf-hero-foot">
+      <article class="mf-now" id="newest" aria-labelledby="h-now" data-pod-newest>
+        <p class="mf-now-meta"><span>Newest episode</span> <time data-pod-f="date"></time> <span class="mf-nw" data-pod-f="mins"></span></p>
+        <h2 id="h-now"><a data-pod-f="title" target="_blank" rel="noopener"></a></h2>
+        <p class="mf-voices"><a data-pod-f="transcript" hidden>Read the transcript</a></p>
+        <p class="mf-desc" data-pod-f="desc"></p>
+        <div class="mf-pl" data-pod-f="pl">
+          <button type="button" class="mf-pl-b" data-pod-f="play" aria-label="Play"><svg class="mf-i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="mf-i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg></button>
+          <div class="mf-pl-t"><div class="mf-pl-bar" role="presentation"><span class="mf-blk"></span></div><div class="mf-pl-time"><span class="mf-cur">0:00</span><span data-pod-f="clock"></span></div></div>
+          <button type="button" class="mf-pl-s" aria-label="Playback speed">1×</button>
+        </div>
+      </article>
+      <div class="mf-side">
+        <p class="mf-side-h">Subscribe</p>
+        <ul class="mf-subs">
+          <li><a href="https://podcasts.apple.com/us/podcast/mere-fidelity/id885758537" target="_blank" rel="noopener" data-hm-goal="podcast">Apple Podcasts</a></li>
+          <li><a href="https://open.spotify.com/show/2MO8K1HMGp9Y0PTZ7c07Tz" target="_blank" rel="noopener" data-hm-goal="podcast">Spotify</a></li>
+          <li><a href="https://www.youtube.com/@MereOrthodoxy" target="_blank" rel="noopener" data-hm-goal="podcast">YouTube</a></li>
+          <li><a href="https://rss.buzzsprout.com/2612792.rss" target="_blank" rel="noopener" data-hm-goal="podcast">RSS feed</a></li>
+        </ul>
+        <p class="mf-when">A new episode every Wednesday from Mere Orthodoxy since 2017.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="mf-idx" aria-label="On this page"><ol class="mf-pw">
+  <li><a href="#newest">Newest episode</a></li>
+  <li><a href="#episodes">Recent episodes</a></li>
+  <li><a href="#topics">Topics</a></li>
+  <li><a href="#hosts">Hosts</a></li>
+  {{#unless @member.paid}}<li><a href="#membership">Membership</a></li>{{/unless}}
+</ol></nav>
+
+<section class="mf-ww mf-grain" id="about" aria-labelledby="h-ww">
+  <div class="mf-pw">
+    <p class="mf-ww-pre" aria-hidden="true">Thinking About The Word of God and the</p>
+    <h2 class="mf-ww-word" id="h-ww" aria-label="World"><span data-fit aria-hidden="true"><span>W</span><span>o</span><span>r</span><span class="mf-lt-l">l</span><span class="mf-lt-d">d</span></span></h2>
+    <div class="mf-ww-grid">
+      <div class="mf-ww-copy">
+        <p class="mf-ww-post" aria-hidden="true">We Live In.</p>
+        <p class="mf-lead">Scripture first. Then the world it speaks to.</p>
+        <p>Since 2017 Mere Fidelity has talked through the Bible and the questions it raises one week at a time. Derek Rishmawy and Alastair Roberts host. One week it’s the Gospel of John. The next it’s therapy culture or nostalgia for the early church.</p>
+        <p>Often a guest joins them who has just written the book on the subject.</p>
+      </div>
+      <figure class="mf-globe"><div class="mf-gw"><span class="mf-blk" aria-hidden="true"></span><img src="{{asset "images/flip/podcasts/ortelius-world.webp"}}" width="1500" height="747" alt="Abraham Ortelius’s hand-colored 1570 map of the world cut to its oval" loading="lazy"></div><figcaption>Abraham Ortelius, Typus Orbis Terrarum, 1570</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="mf-eps mf-grain" id="episodes" aria-labelledby="h-eps">
+  <div class="mf-pw">
+    <div class="mf-eps-head">
+      <figure class="mf-ap mf-ap--l mf-rv"><span class="mf-blk" aria-hidden="true"></span><span class="mf-mo-ph"><img src="{{asset "images/flip/podcasts/beham-matthew.webp"}}" width="560" height="818" alt="Hans Sebald Beham’s engraving of Saint Matthew holding his gospel, with the angel at his feet" loading="lazy"></span></figure>
+      <div>
+        <h2 id="h-eps"><span>Every</span><span>Wednesday</span></h2>
+        <p class="mf-eps-lede">A new conversation each week. Now and then a favorite from the archive. Each episode stands on its own.</p>
+      </div>
+      <figure class="mf-ap mf-ap--r mf-rv"><span class="mf-blk" aria-hidden="true"></span><span class="mf-mo-ph"><img src="{{asset "images/flip/podcasts/beham-john.webp"}}" width="560" height="829" alt="Hans Sebald Beham’s engraving of Saint John reading an open book, with the eagle at his side" loading="lazy"></span></figure>
+    </div>
+    <div class="mf-eps-body">
+      <div>
+        <ol data-pod-recent></ol>
+        <button type="button" class="mf-more" data-pod-all aria-expanded="false" hidden>Every episode since 2017</button>
+      </div>
+      <aside class="mf-top" aria-labelledby="h-top5" data-pod-top-box hidden>
+        <h3 id="h-top5">Most played</h3>
+        <ol data-pod-top></ol>
+      </aside>
+    </div>
+    <div class="mf-tp" id="topics">
+      <h2>By topic</h2>
+      <p class="mf-tp-lede">Every episode in the archive filed by subject.</p>
+      <ul data-pod-topics></ul>
+      <h3 class="mf-tp-sub" data-pod-guests-h hidden>By guest</h3>
+      <ul class="mf-tp-guests" data-pod-guests></ul>
+      <div class="mf-tv" data-pod-view hidden>
+        <div class="mf-tv-head"><h3 data-pod-view-title tabindex="-1"></h3><button type="button" class="mf-tv-x" data-pod-view-close>Close</button></div>
+        <ol data-pod-view-list></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mf-hosts mf-grain mf-dark" id="hosts" aria-labelledby="h-hosts">
+  <div class="mf-pw">
+    <figure class="mf-etch"><img src="{{asset "images/flip/podcasts/rembrandt-disputing.webp"}}" width="2000" height="1136" alt="Rembrandt’s etching of the boy Jesus talking with the teachers in the temple. It is printed light on dark." loading="lazy"><figcaption>Rembrandt, Christ Disputing with the Doctors, 1652</figcaption></figure>
+    <h2 id="h-hosts">Who you’ll hear</h2>
+    <div class="mf-duo">
+      <article class="mf-host mf-rv"><span class="mf-mo-ph"><img src="{{asset "images/flip/podcasts/host-derek.webp"}}" width="433" height="433" alt="Derek Rishmawy" loading="lazy"></span><div><h3><a href="/tag/author-derek-rishmawy/">Derek Rishmawy</a></h3><p>Derek is the RUF campus minister at the University of California, Irvine. He holds a PhD from Trinity Evangelical Divinity School and wrote <a href="https://bookshop.org/p/books/the-fire-of-glory-a-biblical-and-dogmatic-account-of-god-s-holiness-and-divine-judgment-derek-rishmawy/15ecedd718ac5cc4">The Fire of Glory</a>.</p></div></article>
+      <article class="mf-host mf-rv"><span class="mf-mo-ph"><img src="{{asset "images/flip/podcasts/host-alastair.webp"}}" width="276" height="276" alt="Alastair Roberts" loading="lazy"></span><div><h3><a href="/tag/author-alastair-roberts/">Alastair Roberts</a></h3><p>Alastair writes on biblical theology and ethics. He holds a PhD from Durham University and blogs at Alastair’s Adversaria.</p></div></article>
+    </div>
+    <div class="mf-with">
+      <p>Often with</p>
+      <div><span class="mf-mo-ph"><img src="{{asset "images/flip/podcasts/host-brad.webp"}}" width="200" height="200" alt="" loading="lazy"></span><p><b><a href="/tag/author-brad-east/">Brad East</a></b><span>Abilene Christian University</span></p></div>
+      <div><span class="mf-mo-ph"><img src="{{asset "images/flip/podcasts/host-james.webp"}}" width="600" height="600" alt="" loading="lazy"></span><p><b><a href="/tag/author-james-wood/">James Wood</a></b><span>Redeemer University</span></p></div>
+      <div><span class="mf-mo-ph"><img src="{{asset "images/flip/podcasts/host-joseph.webp"}}" width="240" height="240" alt="" loading="lazy"></span><p><b><a href="/tag/author-joseph-minich/">Joseph Minich</a></b><span>The Davenant Institute</span></p></div>
+    </div>
+  </div>
+</section>
+
+{{!-- Members (paid and comped: Ghost sets @member.paid for both) do not see the membership band. --}}
+{{#unless @member.paid}}
+<section class="mf-mem mf-grain" id="membership" aria-labelledby="h-mem">
+  <div class="mf-pw">
+    <figure class="mf-ph mf-rv"><span class="mf-blk" aria-hidden="true"></span><span class="mf-mo-ph"><img src="{{asset "images/flip/podcasts/journal-window.webp"}}" width="1400" height="932" alt="An issue of the Mere Orthodoxy Journal on a wooden stool in window light" loading="lazy"></span></figure>
+    <div>
+      <h2 id="h-mem">Shaping the conversations that shape the Church and culture.</h2>
+      <p>Mere Fidelity is free to everyone because readers support Mere Orthodoxy. Members also get the quarterly print Journal, audio versions of every essay and the full archive.</p>
+      <p class="mf-price">$100 a year</p>
+      <div class="mf-cta"><a class="mf-btn" href="/membership/" data-hm-goal="member-cta">Become a Member</a><a href="/give/" data-hm-goal="gift">Give a membership</a></div>
+    </div>
+  </div>
+</section>
+{{/unless}}
+
+<div class="mf-src"><p>Art: Abraham Ortelius, Typus Orbis Terrarum (Antwerp, 1570), public domain, via Wikimedia Commons. Hans Sebald Beham, Saint Matthew and Saint John, from The Four Evangelists, engravings, 1541, The Art Institute of Chicago, public domain (CC0). Rembrandt van Rijn, Christ Disputing with the Doctors: a Sketch, etching, 1652, The Metropolitan Museum of Art, Open Access (CC0). Host photos from their Mere Orthodoxy contributor pages.</p></div>
+
+<div class="mf-dock" role="region" aria-label="Now playing"><div class="mf-pw"><button type="button" class="mf-pl-b" aria-label="Play or pause"><svg class="mf-i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="mf-i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg></button><div class="mf-dock-t"><b></b><div class="mf-pl-bar"><span class="mf-blk"></span></div></div><span class="mf-dock-time"></span><button type="button" class="mf-dock-x" aria-label="Close player">×</button></div></div>
+</main>
+<script src="{{asset "js/flip/podcasts.js"}}" defer></script>
