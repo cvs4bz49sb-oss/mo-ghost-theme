@@ -18,5 +18,7 @@
   measure();
   window.addEventListener('scroll', queue, { passive: true });
   window.addEventListener('resize', queue);
+  // The menu slides in and out on scroll: measure again when the slide ends.
+  head.addEventListener('transitionend', queue);
   if ('ResizeObserver' in window) new ResizeObserver(queue).observe(head);
 })();
