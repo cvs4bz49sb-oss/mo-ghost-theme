@@ -1,0 +1,176 @@
+/* The Mere Orthodoxy Book Awards page (custom-book-awards.hbs), 2027 design.
+   Port of the approved mockup, MOCA website/previews/book-awards-2027/v2/.
+   Every rule sits under html.flip-2027 (STAFF-SWITCH.md rule 2) and every
+   class carries the ba- prefix, because the mockup's bare names (.hero,
+   .plate, .close, .word) already exist in screen.css. */
+
+html.flip-2027 .ba { --ink: #2D2927; --ink2: #221F1D; --paper: #EFE6D4; --tan: #F1E0C9; --stone: #D7D0C3; --sage: #CDD6C6; --gilt: #C9A24A; --giltd: #9C7A2E; --terra: #C1593C;
+  --fell: "IM Fell Great Primer", "Iowan Old Style", Georgia, serif; --ss: "Source Serif 4", Georgia, serif; --g: max(20px, 4vw);
+  color: var(--ink); font-family: var(--ss); overflow: hidden; -webkit-font-smoothing: antialiased }
+html.flip-2027 .ba *, html.flip-2027 .ba *::before, html.flip-2027 .ba *::after { box-sizing: border-box }
+html.flip-2027 .ba :where(h1, h2, h3, p) { color: inherit; letter-spacing: normal; text-transform: none }
+html.flip-2027 .ba a { color: inherit }
+html.flip-2027 .ba img { max-width: 100%; height: auto; border-radius: 0 }
+html.flip-2027 .ba [id] { scroll-margin-top: var(--mo-mast, 0px) }
+html.flip-2027 .ba-pw { max-width: 1440px; margin: 0 auto; padding-left: max(var(--g), env(safe-area-inset-left, 0px)); padding-right: max(var(--g), env(safe-area-inset-right, 0px)) }
+html.flip-2027 .ba-grain { position: relative; isolation: isolate }
+html.flip-2027 .ba-grain::after { content: ""; position: absolute; inset: 0; background: url("../../images/flip/book-awards/grain.webp") 0 0/1000px 500px; mix-blend-mode: multiply; opacity: .28; pointer-events: none; z-index: 5 }
+html.flip-2027 .ba-dark.ba-grain::after { mix-blend-mode: screen; opacity: .08 }
+html.flip-2027 .ba [data-fit] { display: inline-block; white-space: nowrap }
+
+/* hero */
+html.flip-2027 .ba-hero { background: var(--paper); padding-block: clamp(28px, 4vw, 56px) clamp(36px, 5vw, 72px) }
+html.flip-2027 .ba-hero .ba-pw { position: relative }
+html.flip-2027 .ba-kick { position: relative; z-index: 4; margin: 0; font: 400 clamp(22px, 2.6vw, 40px)/1 var(--fell) }
+html.flip-2027 .ba-hero h1 { position: relative; z-index: 4; margin: .06em 0 0; font: 400 100px/.8 var(--fell); letter-spacing: -.01em }
+html.flip-2027 .ba-hero h1 > span { display: block }
+html.flip-2027 .ba-w1 { width: max-content }
+html.flip-2027 .ba-w2 { width: 100% }
+html.flip-2027 .ba-laur { position: absolute; z-index: 2; right: calc(var(--g) + 1vw); top: clamp(10px, 1vw, 20px); width: 33%; aspect-ratio: 827 / 1215 }
+html.flip-2027 .ba-laur > span { position: absolute; left: 16%; right: -6%; top: 12%; bottom: 8%; background: var(--terra) }
+html.flip-2027 .ba .ba-laur img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(45,41,39,.25)) }
+html.flip-2027 .ba-hero-foot { position: relative; z-index: 4; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(20px, 4vw, 64px); align-items: end; margin-top: clamp(18px, 2.4vw, 36px); border-top: 2px solid var(--ink); padding-top: clamp(14px, 1.6vw, 24px) }
+html.flip-2027 .ba-yr { font: 400 clamp(56px, 8.4vw, 132px)/.8 var(--fell); color: var(--giltd) }
+html.flip-2027 .ba-hero-foot p { margin: 0; max-width: 34ch; font: 400 clamp(20px, 2vw, 30px)/1.3 var(--fell) }
+
+/* honors index: an entry hides when its section is not on the page */
+html.flip-2027 .ba-idx { background: var(--ink); color: var(--paper) }
+html.flip-2027 .ba-idx ol { list-style: none; margin: 0 auto; padding-block: 22px; display: flex; gap: clamp(14px, 2.4vw, 40px); justify-content: space-between; overflow-x: auto; scrollbar-width: none }
+html.flip-2027 .ba-idx li { margin: 0; padding: 0 }
+html.flip-2027 .ba-idx a { display: grid; justify-items: center; gap: 8px; text-decoration: none; min-width: 84px; font-size: 13px; line-height: normal; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #e6dccb }
+html.flip-2027 .ba .ba-idx img { width: 58px; height: 58px; transition: transform .3s }
+html.flip-2027 .ba-idx a:hover img, html.flip-2027 .ba-idx a:focus-visible img { transform: rotate(-12deg) scale(1.08) }
+html.flip-2027 .ba .ba-idx a:focus-visible { outline: 2px solid var(--gilt); outline-offset: 6px }
+html.flip-2027 .ba:not(:has(.ba-nt)) .ba-idx,
+html.flip-2027 .ba:not(:has(#book-of-the-year)) .ba-idx li:has(a[href="#book-of-the-year"]),
+html.flip-2027 .ba:not(:has(#theology .ba-nt)) .ba-idx li:has(a[href="#theology"]),
+html.flip-2027 .ba:not(:has(#church .ba-nt)) .ba-idx li:has(a[href="#church"]),
+html.flip-2027 .ba:not(:has(#culture .ba-nt)) .ba-idx li:has(a[href="#culture"]),
+html.flip-2027 .ba:not(:has(#family .ba-nt)) .ba-idx li:has(a[href="#family"]),
+html.flip-2027 .ba:not(:has(#formation .ba-nt)) .ba-idx li:has(a[href="#formation"]),
+html.flip-2027 .ba:not(:has(#technology .ba-nt)) .ba-idx li:has(a[href="#technology"]) { display: none }
+
+/* citation and links: the honoree Page's content, then two Button cards drawn as text links */
+html.flip-2027 .ba-ct { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 22px }
+html.flip-2027 .ba-ct > * { flex: 0 0 100% }
+html.flip-2027 .ba-ct p { margin: 1em 0 0 }
+html.flip-2027 .ba .ba-ct .kg-button-card { display: block; flex: none; width: auto; margin: 6px 0 0; padding: 0; font-size: 15px; font-weight: 600; line-height: normal }
+html.flip-2027 .ba .ba-ct > p + .kg-button-card { margin-top: 1.1em }
+html.flip-2027 .ba .ba-ct .kg-btn { display: inline; height: auto; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; opacity: 1; text-decoration: underline; text-decoration-color: var(--gilt); text-decoration-thickness: 2px; text-underline-offset: 5px }
+html.flip-2027 .ba .ba-ct .kg-btn:hover { opacity: 1; text-decoration-color: currentColor }
+
+/* book of the year */
+html.flip-2027 .ba-boty { background: var(--terra); color: var(--paper); padding-block: clamp(64px, 9vw, 150px) clamp(72px, 9vw, 150px) }
+html.flip-2027 .ba-boty .ba-pw { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 96px); align-items: center }
+html.flip-2027 .ba-boty h2 { margin: 0 0 .5em; font: 400 clamp(52px, 8.4vw, 136px)/.86 var(--fell) }
+html.flip-2027 .ba-boty h2 span { display: block } html.flip-2027 .ba-boty h2 span + span { color: var(--ink) }
+html.flip-2027 .ba-boty h3 { margin: 0; font: 400 clamp(30px, 3vw, 46px)/1.05 var(--fell) }
+html.flip-2027 .ba-boty .ba-by { margin: .5em 0 0; font-size: 18px; line-height: normal } html.flip-2027 .ba-boty .ba-by span { display: block; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; opacity: .8; margin-top: 2px }
+html.flip-2027 .ba-boty .ba-ct { max-width: 36em; font-size: 19px; line-height: 1.6 }
+html.flip-2027 .ba-boty .ba-ct p { margin: 1.4em 0 0 }
+html.flip-2027 .ba .ba-boty .ba-ct .kg-btn { text-decoration-color: var(--ink) }
+html.flip-2027 .ba-stage { position: relative; padding-top: 58%; justify-self: center; width: min(100%, 500px) }
+html.flip-2027 .ba-slab { position: absolute; left: 14%; right: -8%; top: 46%; bottom: -6%; background: var(--gilt) }
+html.flip-2027 .ba .ba-stage .ba-cv { position: relative; z-index: 2; display: block; width: 100%; box-shadow: 0 2px 0 rgba(0,0,0,.12), 0 40px 60px -20px rgba(34,20,12,.55) }
+html.flip-2027 .ba .ba-crown { position: absolute; z-index: 3; left: 24%; width: 52%; top: 0; transform-origin: 50% 100%; filter: drop-shadow(0 24px 24px rgba(34,20,12,.45)) }
+html.flip-2027 .ba .ba-stage .ba-sl { position: absolute; z-index: 4; right: -12%; bottom: -9%; width: 34% }
+
+/* category plates. Each shelf is one grid: row 1 holds the shelf line and the
+   covers, row 2 the notes, so each honoree's {{#get}} runs once. */
+html.flip-2027 .ba-plate { padding-block: clamp(56px, 7vw, 120px) clamp(64px, 8vw, 130px) }
+html.flip-2027 .ba-plate:not(:has(.ba-nt)) { display: none }
+html.flip-2027 .ba-plate--theology { background: var(--paper) }
+html.flip-2027 .ba-plate--church { background: var(--ink); color: var(--paper) }
+html.flip-2027 .ba-plate--culture { background: var(--tan) }
+html.flip-2027 .ba-plate--family { background: var(--sage) }
+html.flip-2027 .ba-plate--formation { background: var(--ink2); color: var(--paper) }
+html.flip-2027 .ba-plate--technology { background: var(--stone) }
+html.flip-2027 .ba-def { display: flex; gap: 14px; align-items: baseline; margin: 0; font-size: 17px; line-height: normal }
+html.flip-2027 .ba-no { font: 400 22px/1 var(--fell); color: var(--giltd) }
+html.flip-2027 :is(.ba-plate--church, .ba-plate--formation) .ba-no { color: var(--gilt) }
+html.flip-2027 .ba-word { position: relative; z-index: 1; margin: .02em 0 0; font: 400 100px/.84 var(--fell); letter-spacing: -.012em }
+html.flip-2027 .ba-plate--church .ba-word { color: var(--gilt) }
+html.flip-2027 .ba-plate--formation .ba-word { color: #e9dfcc }
+html.flip-2027 .ba-shelf { --win: 2 / span 4; --com: 8 / span 3; position: relative; z-index: 2; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(14px, 2vw, 32px); margin-top: calc(-1 * clamp(22px, 4.4vw, 66px)) }
+html.flip-2027 .ba-plate--theology .ba-shelf { --win: 5 / span 4; --com: 10 / span 3 }
+html.flip-2027 .ba-plate--church .ba-shelf { --win: 1 / span 4; --com: 6 / span 3 }
+html.flip-2027 .ba-plate--culture .ba-shelf { --win: 6 / span 4; --com: 10 / span 3 }
+html.flip-2027 .ba-plate--family .ba-shelf { --win: 6 / span 4; --com: 2 / span 3 }
+html.flip-2027 .ba-plate--formation .ba-shelf { --win: 4 / span 4; --com: 9 / span 3 }
+html.flip-2027 :is(.ba-plate--church, .ba-plate--technology) .ba-shelf { margin-top: calc(-1 * clamp(18px, 3.4vw, 52px)) }
+html.flip-2027 .ba-plate--formation .ba-shelf { margin-top: clamp(60px, 13vw, 200px) }
+html.flip-2027 .ba-line { position: relative; grid-column: 1 / -1; grid-row: 1; margin-bottom: -3px; border-bottom: 3px solid currentColor }
+html.flip-2027 .ba-bk { position: relative; grid-row: 1; align-self: end; margin: 0 0 -1px }
+html.flip-2027 .ba-bk--win { grid-column: var(--win) }
+html.flip-2027 .ba-bk--com { grid-column: var(--com); width: 82% }
+html.flip-2027 .ba .ba-bk .ba-cv { display: block; width: 100%; box-shadow: 0 1px 0 rgba(0,0,0,.1), 0 30px 50px -22px rgba(30,20,12,.55) }
+html.flip-2027 .ba .ba-bk .ba-sl { position: absolute; right: -14%; bottom: 7%; width: 34%; filter: drop-shadow(0 6px 10px rgba(0,0,0,.25)); transition: transform .4s }
+html.flip-2027 .ba .ba-bk--com .ba-sl { width: 38% }
+html.flip-2027 .ba-bk:hover .ba-sl { transform: rotate(-10deg) }
+html.flip-2027 .ba-nt { grid-row: 2; align-self: start; margin-top: calc(clamp(40px, 5vw, 72px) + 3px) }
+html.flip-2027 .ba-nt--win { grid-column: var(--win) } html.flip-2027 .ba-nt--com { grid-column: var(--com) }
+html.flip-2027 .ba-tier { margin: 0 0 .7em; font-size: 12px; line-height: normal; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--giltd) }
+html.flip-2027 :is(.ba-plate--church, .ba-plate--formation) .ba-tier { color: var(--gilt) }
+html.flip-2027 .ba-nt--com .ba-tier { color: inherit; opacity: .7 }
+html.flip-2027 .ba-nt h3 { margin: 0; font: 400 clamp(28px, 2.6vw, 40px)/1.05 var(--fell) }
+html.flip-2027 .ba-nt--com h3 { font-size: clamp(24px, 2vw, 30px) }
+html.flip-2027 .ba-nt .ba-by { margin: .5em 0 0; font-size: 17px; line-height: normal } html.flip-2027 .ba-nt .ba-by span { display: block; margin-top: 2px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .75 }
+html.flip-2027 .ba-nt .ba-ct { font-size: 17px; line-height: 1.6 }
+html.flip-2027 .ba a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+
+/* art */
+html.flip-2027 .ba .ba-art { position: absolute; z-index: 3; pointer-events: none }
+html.flip-2027 .ba .ba-art--cherub { left: -2%; bottom: 18%; width: 30% }
+html.flip-2027 .ba .ba-art--reader { left: 0; bottom: 0; width: 38%; aspect-ratio: 1066 / 1200 }
+html.flip-2027 .ba-art--reader > span { position: absolute; left: 10%; right: 6%; top: 22%; bottom: 0; background: var(--gilt) }
+html.flip-2027 .ba .ba-art--reader img { position: absolute; inset: 0; width: 100%; height: 100% }
+html.flip-2027 .ba .ba-art--wreath { width: 150%; left: -25%; top: 0; transform: translateY(-58%); z-index: 2; max-width: none; filter: drop-shadow(0 20px 24px rgba(0,0,0,.4)) }
+
+/* how the books are chosen: the awards Page's own content. A bulleted list
+   whose items start with a bold label draws as the label grid. */
+html.flip-2027 .ba-how { background: var(--paper); padding-block: clamp(64px, 8vw, 130px) }
+html.flip-2027 .ba-how .ba-pw { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 110px); align-items: start }
+html.flip-2027 .ba-how h2 { margin: 0; font: 400 clamp(44px, 5.6vw, 88px)/.92 var(--fell) }
+html.flip-2027 .ba-how-body > p { margin: .8em 0 0; max-width: 32em; font-size: 20px; line-height: 1.55 }
+html.flip-2027 .ba-how-body ul { margin: 2em 0 0; padding: 20px 0 0; list-style: none; border-top: 1px solid rgba(45,41,39,.3); font-size: 16px; line-height: normal }
+html.flip-2027 .ba-how-body li { position: relative; margin: 0 0 14px; padding: 0 0 0 130px }
+html.flip-2027 .ba-how-body li:last-child { margin-bottom: 0 }
+html.flip-2027 .ba-how-body li::before { content: none }
+html.flip-2027 .ba-how-body li > strong:first-child { position: absolute; left: 0; top: 0; padding-top: 3px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase }
+html.flip-2027 .ba-plate-img { position: relative; margin: 0 }
+html.flip-2027 .ba .ba-plate-img img { display: block; width: 100%; border: 2px solid var(--ink); box-shadow: 18px 18px 0 var(--ink) }
+html.flip-2027 .ba-plate-img figcaption { margin-top: 30px; font-size: 13px; line-height: normal; opacity: .75 }
+
+/* close */
+html.flip-2027 .ba-close { background: var(--ink); color: var(--paper); text-align: center; padding-block: clamp(56px, 7vw, 110px) clamp(64px, 8vw, 120px) }
+html.flip-2027 .ba .ba-lo { display: block; width: min(86%, 1100px); margin: 0 auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,.45)) }
+html.flip-2027 .ba-close p { margin: clamp(10px, 2vw, 28px) auto 0; font: 400 clamp(26px, 3.2vw, 50px)/1.1 var(--fell); max-width: 22ch }
+html.flip-2027 .ba .ba-mo { display: block; height: 52px; width: auto; margin: clamp(32px, 4vw, 56px) auto 0 }
+
+/* motion: ba-js and ba-fitted are set by assets/js/flip/book-awards.js, so
+   with no script the words show at their CSS size and nothing is hidden */
+html.flip-2027 .ba-js .ba-rv { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1) }
+html.flip-2027 .ba-js [data-fit] { visibility: hidden } html.flip-2027 .ba-fitted [data-fit] { visibility: visible }
+html.flip-2027 .ba .ba-crown, html.flip-2027 .ba .ba-art--cherub { will-change: transform }
+html.flip-2027 .ba-js .ba-rv.ba-in { opacity: 1; transform: none }
+html.flip-2027 .ba-js .ba-bk--com.ba-rv { transition-delay: .15s }
+@media (prefers-reduced-motion: reduce) { html.flip-2027 .ba-js .ba-rv { opacity: 1; transform: none; transition: none } }
+
+@media (max-width: 760px) {
+  html.flip-2027 .ba-laur { width: 38%; top: 12%; right: var(--g) }
+  html.flip-2027 .ba-hero-foot { margin-top: 34px; grid-template-columns: 1fr; gap: 12px }
+  html.flip-2027 :is(.ba-boty, .ba-how) .ba-pw { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 .ba-boty .ba-stage { order: -1; width: 80%; margin-bottom: 30px }
+  html.flip-2027 .ba-boty .ba-ct { font-size: 17px }
+  html.flip-2027 .ba-plate .ba-shelf { --win: 1 / span 7; --com: 9 / span 4; margin-top: -10px }
+  html.flip-2027 .ba-plate--family .ba-shelf { --win: 6 / span 7; --com: 1 / span 4 }
+  html.flip-2027 .ba-plate--formation .ba-shelf { margin-top: 24vw }
+  html.flip-2027 .ba-nt { grid-column: 1 / -1; grid-row: auto }
+  html.flip-2027 .ba-nt ~ .ba-nt { margin-top: 36px }
+  html.flip-2027 .ba-bk--com { width: 100% }
+  html.flip-2027 .ba .ba-art--cherub { width: 26%; left: auto; right: -2%; bottom: 46% }
+  html.flip-2027 .ba .ba-art--reader { display: none }
+  html.flip-2027 .ba-how-body li { margin-bottom: 16px; padding-left: 0 }
+  html.flip-2027 .ba-how-body ul { padding-bottom: 12px }
+  html.flip-2027 .ba-how-body li > strong:first-child { position: static; display: block; margin-bottom: 4px }
+}
