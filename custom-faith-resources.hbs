@@ -9,7 +9,7 @@
 <meta name="twitter:title" content="Resources | The Faith Received" />
 <meta name="twitter:description" content="Essays from Mere Orthodoxy that serve the library: on its works, authors, creeds and confessions, and on theological retrieval." />
 <link rel="stylesheet" href="{{asset "css/faith-resources.css"}}&amp;frv=resources-podcasts-20261020" />
-{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-tools.css"}}">{{/flip/new}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-tools.css"}}"><link rel="stylesheet" href="{{asset "css/flip/tfr-resources.css"}}">{{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/resources/ (Ian, 2026-10-20): the Resources page. One tab today, Articles: the Mere Orthodoxy
      essays that serve the library (assets/data/faith-received/mo-articles.json, built by scripts/build-mo-articles.mjs),
@@ -19,13 +19,26 @@
 
 <main class="faith-received faith-feature fr-res">
 
-  <section class="bhero bhero--tool">
+  {{#> flip/old}}
+  <section class="bhero bhero--tool flip-old">
     <div class="bhero-inner container">
       <p class="bhero-kicker"><a href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> Resources</p>
       <h1>Resources</h1>
       <p class="bhero-sub">Essays and other material that serve the library.</p>
     </div>
   </section>
+  {{/flip/old}}
+  {{#> flip/new}}
+  <header class="flip-new tfr t-plate t-grain res-plate" data-ground="mauve">
+    <div class="t-wrap">
+      <div>
+        <h1 class="t-d1">Resources</h1>
+        <p class="t-lede">Essays and other material that serve the library.</p>
+      </div>
+      <figure class="t-art res-art"><div class="t-artimg"><i class="t-blk" aria-hidden="true"></i><span class="res-frame"><img src="{{asset "images/flip/tfr-resources/durer-jerome-study.webp"}}" width="760" height="993" alt="Albrecht Dürer's engraving of Saint Jerome writing at a table in his study. Sunlight comes through the bullseye windows, and a lion and a dog sleep on the floor."></span></div><figcaption>Albrecht Dürer, Saint Jerome in His Study, 1514. Public domain.</figcaption></figure>
+    </div>
+  </header>
+  {{/flip/new}}
   <script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
 
   <section class="bband faith-feature-body">
