@@ -1,0 +1,6 @@
+{{!-- The Faith Received seal, the TFR logo (Ian, Dec 3). One file, cached once: assets/images/flip/tfr/tfr-seal.svg
+     (outlined, no fonts). Colors follow the ground through CSS (tfr-system.css section 5); tone="dark" forces the
+     madder disc with a linen ring. Decorative wherever the name is also written beside it, so aria-hidden by
+     default; pass label="The Faith Received" where the seal stands alone.
+     {{> "flip/tfr-seal" class="t-seal--rail"}}   {{> "flip/tfr-seal" tone="dark"}} --}}
+<svg class="t-seal{{#if class}} {{class}}{{/if}}{{#match tone "dark"}} t-seal--dark{{/match}}" viewBox="0 0 560 560" width="560" height="560" focusable="false" {{#if label}}role="img" aria-label="{{label}}"{{else}}aria-hidden="true"{{/if}}><use href="{{asset "images/flip/tfr/tfr-seal.svg"}}#tfr-seal"/></svg>
