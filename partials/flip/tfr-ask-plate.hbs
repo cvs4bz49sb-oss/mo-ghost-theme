@@ -1,0 +1,17 @@
+{{!-- Ask, 2027 plate (FLIP-PREP 3.9; mockup tfr-pages-2026-12/ask/). Include only
+     inside {{#> flip/new}}. The composer slot is filled by assets/js/flip/tfr-ask.js
+     with the engine's own composer (.fra-composer, moved, not copied) while no
+     conversation is open, so the plate's question box is the engine's: its mode,
+     scope, notebook and Send all work as they do today. --}}
+<header class="fx-plate flip-new fx-ask-plate" data-fx-ground="ultra" data-hm-section="plate">
+  <div class="fx-wrap">
+    <div class="fx-plate-body">
+      <p class="fx-crumb"><a href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> <a href="/the-faith-received/research/">Research</a></p>
+      <h1>Ask</h1>
+      <p class="fx-lede">Ask answers from the works in The Faith Received and from nothing else. Every answer names the passages it drew on and links to each one in the reader.</p>
+      <div class="fx-ask-compose" data-fx-ask-compose></div>
+      <div class="fx-ask-again" data-fx-ask-again hidden><button type="button" class="fx-btn fx-btn--solid" data-fx-ask-new>New question</button><span>This conversation is saved in this browser.</span></div>
+    </div>
+    <figure class="fx-art"><div class="fx-artimg"><i class="fx-blk" aria-hidden="true"></i><img src="{{asset "images/flip/tfr-core/rembrandt-doctors.webp"}}" width="900" height="604" alt="Rembrandt’s etching of the boy Jesus seated among the teachers in the temple. His hands are raised as he speaks. The elders lean in to listen and question him." loading="eager" decoding="async"></div><figcaption>Rembrandt van Rijn, Christ Seated Disputing with the Doctors, 1654. Art Institute of Chicago, public domain.</figcaption></figure>
+  </div>
+</header>

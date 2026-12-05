@@ -1,0 +1,38 @@
+{{!-- Ask, 2027 right-hand column (mockup tfr-pages-2026-12/ask/). Include only inside
+     {{#> flip/new}}. Before a question: how Ask answers, the research tools (each
+     link carries its gate key from scripts/data/research-tools.json), and the
+     agent key (the button presses the engine's own Connect an AI agent). After an
+     answer: Take it further, filled by assets/js/flip/tfr-ask.js from the answer's
+     own sources. --}}
+<aside class="fx-ask-side" aria-label="About Ask" data-hm-section="ask-side">
+  <div class="fx-ask-empty">
+    <h2 class="fx-ask-h">How Ask answers</h2>
+    <ol class="fx-ask-steps">
+      <li><b>1</b><span>It searches the whole library or the shelves, authors and works you choose. It searches by meaning and by exact words.</span></li>
+      <li><b>2</b><span>It reads the pages it finds and answers from them alone. It names each passage it drew on.</span></li>
+      <li><b>3</b><span>Each cited statement is checked against its page and each quotation word for word. A citation that fails the check is removed.</span></li>
+    </ol>
+    <p class="fx-ask-trust"><a class="fx-link fx-strong" href="/the-faith-received/transparency/">Our commitment to transparency</a></p>
+    <div class="fx-ask-th"><h2 class="fx-ask-h">Research tools</h2><span class="fx-ask-caps">For members</span></div>
+    <dl class="fx-ask-tools">
+      <div><dt><a class="fx-link fx-strong" href="/the-faith-received/search/#power" data-feature-gate="tfr-search">Search everything</a></dt><dd>Search primary sources by meaning, compare authors and check translations against original texts and scans.</dd></div>
+      <div><dt><a class="fx-link fx-strong" href="/the-faith-received/research/#compare" data-feature-gate="tfr-compare">Compare</a></dt><dd>Read two to four authors side by side on a topic.</dd></div>
+      <div><dt><a class="fx-link fx-strong" href="/the-faith-received/scripture/desk/">Verse Desk</a></dt><dd>Open one verse with every citation and commentary the library holds on it.</dd></div>
+      <div><dt><a class="fx-link fx-strong" href="/the-faith-received/connections/" data-feature-gate="tfr-connections">Connections</a></dt><dd>The entire library mapped by citation.</dd></div>
+      <div><dt><a class="fx-link fx-strong" href="/the-faith-received/research/#bookmarks" data-feature-gate="tfr-bookmarks">Bookmarks and notebook</a></dt><dd>Keep works and passages, write notes and gather them into collections.</dd></div>
+    </dl>
+    <div class="fx-ask-agent"><h2 class="fx-ask-h2">Connect an AI agent</h2><p>Use the library from Claude, ChatGPT or another agent with the same tools Ask uses. Every member gets a key.</p><button type="button" class="fx-ask-btn" data-fx-ask-connect>Get your key</button></div>
+    <p class="fx-ask-use" data-fx-ask-usage hidden></p>
+  </div>
+  <section class="fx-ask-more" data-fx-ask-more hidden aria-labelledby="fxAskMoreH">
+    <div class="fx-ask-th"><h2 class="fx-ask-h" id="fxAskMoreH">Take it further</h2><span class="fx-ask-caps">For members</span></div>
+    <div data-fx-ask-works hidden><p class="fx-ask-caps fx-ask-sub">Read the sources</p><ol class="fx-ask-ix" data-fx-ask-works-list></ol></div>
+    <div data-fx-ask-authors hidden><p class="fx-ask-caps fx-ask-sub">The authors in this answer</p><ol class="fx-ask-ix" data-fx-ask-authors-list></ol></div>
+    <dl class="fx-ask-tools">
+      <div><dt><a class="fx-link fx-strong" data-fx-ask-search href="/the-faith-received/search/?m=full">Every page on this question</a></dt><dd>Search the whole library in Greek, Latin and English.</dd></div>
+      <div><dt><a class="fx-link fx-strong" href="/the-faith-received/research/#compare" data-feature-gate="tfr-compare">Compare authors</a></dt><dd>Read two to four authors side by side on a topic.</dd></div>
+      <div><dt><a class="fx-link fx-strong" href="/the-faith-received/connections/" data-feature-gate="tfr-connections">Who cites whom</a></dt><dd>The entire library mapped by citation.</dd></div>
+    </dl>
+    <p class="fx-ask-trust"><a class="fx-link fx-strong" href="/the-faith-received/transparency/">Our commitment to transparency</a></p>
+  </section>
+</aside>
