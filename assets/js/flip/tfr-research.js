@@ -1,0 +1,10 @@
+/* Research, 2027 design. The plate and the tool directory sit above the workspace, so an address that names a
+   workspace (/research/#bookmarks, #notebook, #compare…) arrives with that workspace in view rather than under the
+   directory. faith-research.js has already opened the tab; this only scrolls. Does nothing outside the new design. */
+(function () {
+  if (!document.documentElement.classList.contains("flip-2027")) return;
+  const mode = window.location.hash.replace(/^#/, "").split("&")[0];
+  const title = document.getElementById("rx-desk-title");
+  if (!mode || !title || !document.querySelector('[data-research-mode="' + CSS.escape(mode) + '"]')) return;
+  window.addEventListener("load", () => title.scrollIntoView({ block: "start" }), { once: true });
+})();

@@ -1,0 +1,420 @@
+/* Research, 2027 design: the hub and its workspaces (Bookmarks, Notebook, Compare, Power Search, the Desk panel),
+   Compare (/compare/), Connections and the Desk (/desk/). Loaded inside {{#> flip/new}} after tfr-tools.css, which
+   re-points each tool's own tokens at the system; this file draws the plate, the directory and the working UI.
+   Every rule is under html.flip-2027. Tokens are tfr-system.css's (--t-*). Gates, hooks and stores are untouched.
+   Ask (tfr-ask.css) is the model: a colored plate with one work of art, then a near-white working surface in
+   Source Serif, ruled rather than boxed, ink buttons with 3px corners, madder for what is chosen. */
+
+/* ============ 1. The plate (partials/flip/tfr-research-plate.hbs) ============ */
+html.flip-2027 .fxr-plate > .t-wrap { align-items: end }
+html.flip-2027 .fxr-plate .fxr-plate-body { min-width: 0; padding-bottom: clamp(36px, 4.6vw, 64px) }
+html.flip-2027 .fxr-plate h1 { padding-bottom: clamp(16px, 2.4vw, 30px); line-height: .84 }
+html.flip-2027 .fxr-plate .t-lede { margin: 0 }
+html.flip-2027 .fxr-plate .fxr-art { width: min(100%, 340px) }
+html.flip-2027 .fxr-plate .fxr-art .t-blk { background: var(--t-ochre) }
+html.flip-2027 .fxr-plate .fxr-art img { border-radius: var(--t-r) }
+html.flip-2027 .fxr-plate .fxr-art figcaption { margin: calc(5.2% + 10px) 0 clamp(20px, 2.6vw, 36px); color: var(--t-fg-2) }
+/* The block shows 8% of the image's height below it; the caption starts under the block, not on it */
+html.flip-2027 .fxr-plate--tall .fxr-art { width: min(100%, 260px) }
+html.flip-2027 .fxr-plate--tall .fxr-art figcaption { margin-top: calc(11.5% + 10px) }
+@media (max-width: 560px) {
+  html.flip-2027 .fxr-plate .fxr-plate-body { padding-bottom: 26px }
+  html.flip-2027 .fxr-plate .fxr-art { width: 62%; margin-top: 0 }
+  html.flip-2027 .fxr-plate--tall .fxr-art { width: 46% }
+}
+
+/* ============ 2. The directory of tools (partials/flip/tfr-research-index.hbs) ============ */
+html.flip-2027 .fxr-dir { padding-block: clamp(36px, 4.6vw, 64px) clamp(28px, 3.6vw, 48px); background: var(--t-page) }
+html.flip-2027 .fxr-groups { columns: 3 280px; column-gap: clamp(28px, 3.4vw, 56px) }
+html.flip-2027 .fxr-group { break-inside: avoid; margin: 0 0 clamp(28px, 3vw, 40px) }
+html.flip-2027 .fxr-group h3 { margin: 0; padding: 0 0 10px; border-bottom: 2px solid var(--t-rule-3); font: 600 var(--t-h-1)/1.2 var(--t-ss); letter-spacing: -.005em; color: var(--t-fg) }
+html.flip-2027 .fxr-group ul { margin: 0; padding: 0; list-style: none }
+html.flip-2027 .fxr-group li { margin: 0; padding: 0; border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 .fxr-group li::before { content: none }
+html.flip-2027 main.tfr-research .fxr-dir .fxr-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) 12px; column-gap: 16px; align-items: center; min-height: 0;
+  padding: 14px 0 15px; border: 0; border-radius: 0; background: none; color: var(--t-fg); text-decoration: none; font: inherit;
+}
+html.flip-2027 main.tfr-research .fxr-dir .fxr-row::after {
+  content: ""; grid-column: 2; grid-row: 1 / span 2; width: 8px; height: 8px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor;
+  transform: rotate(45deg); opacity: .55; transition: transform var(--t-dur) var(--t-ease), opacity var(--t-dur) var(--t-ease);
+}
+html.flip-2027 main.tfr-research .fxr-dir .fxr-row:is(:hover, :focus-visible) { background: none; color: var(--t-fg) }
+html.flip-2027 main.tfr-research .fxr-dir .fxr-row:hover::after { opacity: 1; transform: translateX(3px) rotate(45deg) }
+html.flip-2027 .fxr-name { grid-column: 1; font: 600 var(--t-h-2)/1.25 var(--t-ss); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: text-decoration-color var(--t-dur) var(--t-ease), color var(--t-dur) var(--t-ease) }
+html.flip-2027 .fxr-row:hover .fxr-name { color: var(--t-hot); text-decoration-color: var(--t-ul) }
+html.flip-2027 .fxr-what { grid-column: 1; margin-top: 3px; font: 400 var(--t-s)/1.45 var(--t-ss); color: var(--t-fg-2) }
+
+/* The account panel for a signed-out reader, as _research-gate draws it */
+html.flip-2027 .fxr-gate { padding-block: clamp(32px, 4vw, 56px) 0; background: var(--t-page) }
+
+/* ============ 3. The workspace on the hub: tabs, then one panel on the working surface ============ */
+html.flip-2027 main.tfr-research .faith-research-band { padding-block: clamp(20px, 2.4vw, 32px) 0; border-top: 2px solid var(--t-rule-3) }
+html.flip-2027 main.tfr-research .rx-desk-title { scroll-margin-top: calc(var(--flip-head, 80px) + 64px) }
+html.flip-2027 main.tfr-research .faith-research-tabs { margin: 0; border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 main.tfr-research .faith-research-tabs .faith-view-toggle-tab { font-size: var(--t-m); padding: 12px 0 11px }
+@media (max-width: 640px) {
+  html.flip-2027 main.tfr-research .faith-research-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; column-gap: 20px }
+  html.flip-2027 main.tfr-research .faith-research-tabs::-webkit-scrollbar { display: none }
+}
+
+/* Every panel shell sits on the working surface, on the page's left edge, not centered in a white breakout */
+html.flip-2027 main.tfr-research :is(.research-workspace, .bookmarks-workspace, .notebook-workspace) {
+  margin-inline: 0; background: none; border: 0;
+}
+html.flip-2027 main.tfr-research :is(.research-workspace-inner, .bookmarks-workspace-inner, .notebook-workspace-inner) {
+  max-width: none; margin: 0; padding: clamp(24px, 2.6vw, 36px) 0 clamp(40px, 5vw, 72px);
+}
+html.flip-2027 main.tfr-research .research-workspace .research-workspace { padding: 0 }
+html.flip-2027 main.tfr-research .research-column { max-width: 860px; margin: 0 }
+html.flip-2027 main.tfr-research .faith-research-band [data-research-panel] > .faith-ask-door { padding-block: clamp(28px, 3.4vw, 48px) clamp(40px, 5vw, 72px) }
+
+/* Panel heads: the panel's name in IM Fell (32px and up), its line in Source Serif */
+html.flip-2027 main.tfr-research :is(.rpanel-head, .bookmarks-head, .notebook-head) {
+  display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 32px;
+  max-width: none; margin: 0 0 clamp(20px, 2.4vw, 30px); padding: 0 0 16px; border-bottom: 2px solid var(--t-rule-3);
+}
+html.flip-2027 main.tfr-research .rpanel-head { display: block }
+html.flip-2027 main.tfr-research :is(.rpanel-title, .bookmarks-title, .notebook-title) {
+  margin: 0; font: 400 var(--t-d-3)/1 var(--t-fell); letter-spacing: -.012em; color: var(--t-fg);
+}
+html.flip-2027 main.tfr-research .rpanel-lede { max-width: 40em; margin: 12px 0 0; font: 400 var(--t-l)/1.55 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 main.tfr-research :is(.bookmarks-count, .notebook-count) { margin: 10px 0 0; font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: var(--t-fg-2) }
+html.flip-2027 main.tfr-research :is(.bookmarks-status, .notebook-status) { max-width: none; margin: 0 0 18px; font: 400 var(--t-s)/1.5 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 main.tfr-research :is(.bookmarks-list, .notebook-list) { max-width: 920px; margin: 0 }
+html.flip-2027 main.tfr-research :is(.bookmarks-foot-note, .notebook-foot) { max-width: 920px; margin-inline: 0 }
+
+/* Shared controls in the panels.
+   Order and group switches: the system's segmented control. */
+html.flip-2027 main.tfr-research :is(.bookmarks-sort, .notebook-groupby) { gap: 0; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); overflow: hidden; background: var(--t-page) }
+html.flip-2027 main.tfr-research :is(.bookmarks-sort-btn, .notebook-groupby-btn) {
+  min-height: 40px; padding: 0 14px; border: 0; border-left: 1px solid var(--t-rule-2); border-radius: 0; background: none;
+  font: 600 14px/1 var(--t-ss); color: var(--t-fg);
+}
+html.flip-2027 main.tfr-research :is(.bookmarks-sort-btn, .notebook-groupby-btn):not([hidden]):first-child,
+html.flip-2027 main.tfr-research :is(.bookmarks-sort-btn, .notebook-groupby-btn)[hidden] + :is(.bookmarks-sort-btn, .notebook-groupby-btn) { border-left: 0 }
+html.flip-2027 main.tfr-research :is(.bookmarks-sort-btn, .notebook-groupby-btn):hover { background: var(--t-hov); color: var(--t-fg) }
+html.flip-2027 main.tfr-research :is(.bookmarks-sort-btn, .notebook-groupby-btn):is(.is-active, [aria-pressed="true"]) { background: var(--t-fg); color: var(--t-bg); font-weight: 600 }
+
+/* Actions: the system's boxed tool button; the one primary action is solid ink */
+html.flip-2027 main.tfr-research :is(.bookmarks-remove, .bookmarks-retry, .notebook-act, .pins-act, .cmp-act, .cmp-add-submit, .desk-act, .desk-toggle, .desk-panel-close, .ps-pager-btn, .ps-clear) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: var(--t-page); box-shadow: none;
+  font: 600 14px/1 var(--t-ss); letter-spacing: 0; text-transform: none; text-decoration: none; color: var(--t-fg); cursor: pointer;
+  transition: border-color var(--t-dur) var(--t-ease), background var(--t-dur) var(--t-ease), color var(--t-dur) var(--t-ease);
+}
+html.flip-2027 main.tfr-research :is(.bookmarks-remove, .bookmarks-retry, .notebook-act, .pins-act, .cmp-act, .cmp-add-submit, .desk-act, .desk-toggle, .desk-panel-close, .ps-pager-btn, .ps-clear):hover { border-color: var(--t-fg); background: var(--t-page); color: var(--t-fg) }
+html.flip-2027 main.tfr-research :is(.cmp-act-primary, .pins-act-primary, .desk-act-primary, .cmp-add-submit) { background: var(--t-ink); border-color: var(--t-ink); color: var(--t-page) }
+html.flip-2027 main.tfr-research :is(.cmp-act-primary, .pins-act-primary, .desk-act-primary, .cmp-add-submit):hover { background: var(--t-ultra); border-color: var(--t-ultra); color: var(--t-linen) }
+html.flip-2027 main.tfr-research :is(.bookmarks-remove.is-armed, .pins-act-danger:hover, .desk-act-danger:hover) { border-color: var(--t-madder); color: var(--t-madder) }
+html.flip-2027 main.tfr-research :is(.pins-act[aria-pressed="true"], .desk-toggle[aria-expanded="true"]) { background: var(--t-fg); border-color: var(--t-fg); color: var(--t-bg) }
+
+/* Fields: 44px, white, square-cornered, the ochre focus ring (tfr-tools.css sets border and focus) */
+html.flip-2027 main.tfr-research :is(.notebook-filter, .pins-name-input, .cmp-add, .cmp-input, .cmp-select, .desk-input, .desk-select, .ps-narrow) {
+  min-height: 44px; padding: 0 14px; font: 400 var(--t-m) var(--t-ss); color: var(--t-fg); background-color: #fff;
+}
+html.flip-2027 main.tfr-research :is(.pins-memo-text) { padding: 12px 14px; font: 400 var(--t-m)/1.55 var(--t-ss); background: #fff; border: 1px solid var(--t-rule-2); border-radius: var(--t-r) }
+
+/* Empty and error states: a statement in IM Fell, a line, one action */
+html.flip-2027 main.tfr-research :is(.bookmarks-empty, .notebook-empty, .cmp-empty) { max-width: 40em; padding: clamp(8px, 1.2vw, 16px) 0 8px }
+html.flip-2027 main.tfr-research :is(.bookmarks-empty-lede, .notebook-empty-lede, .cmp-empty-lede) { margin: 0 0 10px; font: 400 var(--t-d-3)/1.02 var(--t-fell); letter-spacing: -.012em; color: var(--t-fg) }
+html.flip-2027 main.tfr-research :is(.bookmarks-empty-note, .notebook-empty-note, .cmp-empty-note) { margin: 0; font: 400 var(--t-l)/1.55 var(--t-ss); font-style: normal; color: var(--t-fg-2) }
+html.flip-2027 main.tfr-research :is(.bookmarks-empty-act, .notebook-empty-act) { margin: 22px 0 0 }
+html.flip-2027 main.tfr-research :is(.bookmarks-empty-link, .notebook-empty-link) {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid var(--t-ink); border-radius: var(--t-r);
+  background: var(--t-ink); color: var(--t-page); font: 600 var(--t-s)/1 var(--t-ss); letter-spacing: 0; text-transform: none; text-decoration: none;
+}
+html.flip-2027 main.tfr-research :is(.bookmarks-empty-link, .notebook-empty-link):hover { background: var(--t-ultra); border-color: var(--t-ultra); color: var(--t-linen) }
+html.flip-2027 main.tfr-research :is(.bookmarks-empty-link, .notebook-empty-link)::after { content: none }
+
+/* ============ 4. Bookmarks ============ */
+html.flip-2027 main.tfr-research .bookmarks-rows { margin: 0; padding: 0; list-style: none; border-top: 0 }
+html.flip-2027 main.tfr-research .bookmarks-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 28px; align-items: start; margin: 0; padding: 16px 0 17px; border: 0; border-bottom: 1px solid var(--t-rule); background: none;
+}
+html.flip-2027 main.tfr-research .bookmarks-row::before { content: none }
+html.flip-2027 main.tfr-research .bookmarks-row-main { display: block; min-width: 0; padding: 0; color: var(--t-fg); text-decoration: none; background: none }
+html.flip-2027 main.tfr-research .bookmarks-row-title { display: block; font: 600 var(--t-h-2)/1.3 var(--t-ss); font-style: normal; color: var(--t-fg); overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1.5px; text-underline-offset: 4px }
+html.flip-2027 main.tfr-research .bookmarks-row-main:hover .bookmarks-row-title { color: var(--t-hot); text-decoration-color: var(--t-ul) }
+html.flip-2027 main.tfr-research .bookmarks-row-meta { display: block; margin-top: 3px; font: 400 var(--t-s)/1.45 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 main.tfr-research .bookmarks-row-note { display: block; margin-top: 4px; font: 400 var(--t-xs)/1.45 var(--t-ss); font-style: normal; color: var(--t-fg-3) }
+html.flip-2027 main.tfr-research .bookmarks-row-side { display: flex; flex-direction: column; align-items: end; gap: 10px; margin: 0; padding-top: 2px }
+html.flip-2027 main.tfr-research .bookmarks-row-shelf { font: 600 11.5px/1.3 var(--t-ss); letter-spacing: .16em; text-transform: uppercase; color: var(--t-fg-3); white-space: nowrap; text-align: right; background: none; border: 0; padding: 0 }
+html.flip-2027 main.tfr-research .bookmarks-places { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; padding: 0; list-style: none; grid-column: 1 }
+html.flip-2027 main.tfr-research .bookmarks-place::before { content: none }
+html.flip-2027 main.tfr-research .bookmarks-place-link { display: inline-flex; align-items: center; min-height: 32px; padding: 0; border: 0; background: none; font: 600 var(--t-xs)/1.3 var(--t-ss); font-style: normal; color: var(--t-fg); text-decoration: underline; text-decoration-color: var(--t-ul); text-decoration-thickness: 1.5px; text-underline-offset: 4px }
+html.flip-2027 main.tfr-research .bookmarks-place-link:hover { text-decoration-color: currentColor }
+html.flip-2027 main.tfr-research .bookmarks-group { margin: 0 0 clamp(28px, 3vw, 40px) }
+html.flip-2027 main.tfr-research .bookmarks-group-title { margin: 0; padding: 0 0 8px; border-bottom: 2px solid var(--t-rule-3); font: 600 var(--t-h-1)/1.2 var(--t-ss); letter-spacing: -.005em; text-transform: none; color: var(--t-fg) }
+html.flip-2027 main.tfr-research .bookmarks-group .bookmarks-rows { border-top: 0 }
+html.flip-2027 main.tfr-research .bookmarks-foot-note { margin-top: 22px; font: 400 var(--t-xs)/1.5 var(--t-ss); color: var(--t-fg-3) }
+@media (max-width: 640px) {
+  html.flip-2027 main.tfr-research .bookmarks-row { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 main.tfr-research .bookmarks-row-side { flex-direction: row; align-items: center; justify-content: space-between }
+  html.flip-2027 main.tfr-research :is(.bookmarks-head, .notebook-head) { flex-direction: column; align-items: start }
+}
+
+/* ============ 5. Notebook (and its collections, the old Pins) ============ */
+html.flip-2027 main.tfr-research .notebook-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px }
+html.flip-2027 main.tfr-research .notebook-filter { width: min(320px, 100%) }
+html.flip-2027 main.tfr-research .pins-tabs { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 2vw, 26px); margin: 0 0 14px; padding: 0; border-bottom: 1px solid var(--t-rule); background: none }
+html.flip-2027 main.tfr-research .pins-tabs:empty { display: none }
+html.flip-2027 main.tfr-research .pins-tabs :is(button, [role="tab"]) {
+  margin: 0 0 -1px; padding: 10px 0 9px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; box-shadow: none;
+  font: 600 var(--t-s)/1.2 var(--t-ss); color: var(--t-fg-2); cursor: pointer;
+}
+html.flip-2027 main.tfr-research .pins-tabs :is(button, [role="tab"]):hover { color: var(--t-fg) }
+html.flip-2027 main.tfr-research .pins-tabs :is(button, [role="tab"]):is([aria-selected="true"], .is-active) { color: var(--t-fg); border-bottom-color: var(--t-ochre); background: none }
+html.flip-2027 main.tfr-research .pins-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 18px }
+html.flip-2027 main.tfr-research .pins-name-form { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 10px; margin: 0 0 18px }
+html.flip-2027 main.tfr-research .pins-name-label { display: grid; gap: 8px; font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: var(--t-fg-2) }
+html.flip-2027 main.tfr-research .pins-memo { max-width: 920px; margin: 0 0 18px }
+html.flip-2027 main.tfr-research .pins-memo-label { display: block; margin: 0 0 8px; font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: var(--t-fg-2) }
+html.flip-2027 main.tfr-research .notebook-entries { margin: 0; padding: 0; list-style: none }
+html.flip-2027 main.tfr-research .notebook-entry { margin: 0; padding: 18px 0 20px; border: 0; border-bottom: 1px solid var(--t-rule); background: none; border-radius: 0; box-shadow: none }
+html.flip-2027 main.tfr-research .notebook-entry::before { content: none }
+html.flip-2027 main.tfr-research .notebook-entry-cite { margin: 0 0 8px; font: 600 var(--t-cap)/1.35 var(--t-ss); letter-spacing: .16em; text-transform: uppercase; font-style: normal; color: var(--t-fg-2) }
+html.flip-2027 main.tfr-research .notebook-entry-source { font: 600 var(--t-m)/1.35 var(--t-ss); font-style: normal; color: var(--t-fg); text-decoration: underline; text-decoration-color: var(--t-ul); text-decoration-thickness: 1.5px; text-underline-offset: 4px }
+html.flip-2027 main.tfr-research .notebook-entry-source:hover { text-decoration-color: currentColor }
+html.flip-2027 main.tfr-research .notebook-entry-text {
+  margin: 10px 0 0; padding: 2px 0 2px 18px; border: 0; border-left: 3px solid var(--t-ochre); background: none; border-radius: 0;
+  font: 400 var(--t-l)/1.6 var(--t-ss); font-style: normal; color: var(--t-fg);
+}
+html.flip-2027 main.tfr-research .notebook-entry-note { margin: 12px 0 0; padding: 0; border: 0; background: none; font: 400 var(--t-m)/1.55 var(--t-ss); font-style: normal; color: var(--t-fg-2) }
+html.flip-2027 main.tfr-research .notebook-entry-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0 0 }
+html.flip-2027 main.tfr-research .notebook-act--quiet { border-color: transparent; padding-inline: 4px; text-decoration: underline; text-decoration-color: var(--t-ul); text-underline-offset: 4px }
+html.flip-2027 main.tfr-research .notebook-act--quiet:hover { border-color: transparent; text-decoration-color: currentColor }
+html.flip-2027 main.tfr-research .notebook-entry-filed { font: 400 var(--t-xs)/1.4 var(--t-ss); color: var(--t-fg-3) }
+html.flip-2027 main.tfr-research .notebook-group { margin: 0 0 clamp(28px, 3vw, 40px) }
+html.flip-2027 main.tfr-research .notebook-group-title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0; padding: 0 0 8px; border-bottom: 2px solid var(--t-rule-3); font: 600 var(--t-h-1)/1.2 var(--t-ss); font-style: normal; text-transform: none; letter-spacing: -.005em; color: var(--t-fg) }
+html.flip-2027 main.tfr-research .notebook-group-title a { color: inherit; text-decoration: none }
+html.flip-2027 main.tfr-research .notebook-group-title a:hover { color: var(--t-hot) }
+html.flip-2027 main.tfr-research .notebook-group-count { font: 400 var(--t-s)/1.3 var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-fg-2); font-variant-numeric: tabular-nums lining-nums }
+html.flip-2027 main.tfr-research .notebook-edges { margin: 10px 0 0; padding: 0; list-style: none }
+html.flip-2027 main.tfr-research .notebook-edge { font: 400 var(--t-xs)/1.45 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 main.tfr-research .notebook-edge a { color: var(--t-fg); text-decoration-color: var(--t-ul) }
+html.flip-2027 main.tfr-research .notebook-foot { margin-top: 24px; padding-top: 18px; border-top: 2px solid var(--t-rule-3) }
+html.flip-2027 main.tfr-research .notebook-foot-acts { display: flex; flex-wrap: wrap; gap: 8px }
+html.flip-2027 main.tfr-research .notebook-foot-note { margin: 12px 0 0; font: 400 var(--t-xs)/1.5 var(--t-ss); color: var(--t-fg-3) }
+
+/* ============ 6. Compare on the hub (_compare-panel) ============ */
+html.flip-2027 main.tfr-research .cmp-authorbar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 18px; margin: 0 0 18px; padding: 0; border: 0; background: none }
+html.flip-2027 main.tfr-research .cmp-add-form { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin: 0 }
+html.flip-2027 main.tfr-research .cmp-add-label { flex-basis: 100%; font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: var(--t-fg-2) }
+html.flip-2027 main.tfr-research .cmp-add { width: min(340px, 100%) }
+html.flip-2027 main.tfr-research .cmp-add-submit { min-height: 44px; padding: 0 18px }
+html.flip-2027 main.tfr-research .cmp-examples { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 16px 0 0; padding: 0; list-style: none }
+html.flip-2027 main.tfr-research .cmp-examples li::before { content: none }
+html.flip-2027 main.tfr-research .cmp-examples a { display: inline-flex; align-items: center; min-height: 40px; font: 600 var(--t-m)/1.3 var(--t-ss); color: var(--t-fg); text-decoration: underline; text-decoration-color: var(--t-ul); text-decoration-thickness: 1.5px; text-underline-offset: 4px }
+html.flip-2027 main.tfr-research .cmp-examples a:hover { text-decoration-color: currentColor }
+html.flip-2027 main.tfr-research .cmp-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; margin: 0 0 20px; padding: 16px 0; border: 0; border-block: 1px solid var(--t-rule); background: none }
+html.flip-2027 main.tfr-research .cmp-field { display: grid; gap: 8px }
+html.flip-2027 main.tfr-research .cmp-field-label { font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: var(--t-fg-2) }
+html.flip-2027 main.tfr-research .cmp-tool-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto }
+html.flip-2027 main.tfr-research .cmp-topics-summary { font: 600 var(--t-h-2)/1.25 var(--t-ss); cursor: pointer }
+html.flip-2027 main.tfr-research :is(.cmp-caveat, .cmp-note) { max-width: 46em; font: 400 var(--t-xs)/1.5 var(--t-ss); color: var(--t-fg-3) }
+html.flip-2027 main.tfr-research .cmp-status { font: 400 var(--t-s)/1.5 var(--t-ss); color: var(--t-fg-2) }
+
+/* ============ 7. Power Search on the hub ============ */
+html.flip-2027 main.tfr-research .ps-form { display: flex; max-width: 760px; background: #fff; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); box-shadow: none }
+html.flip-2027 main.tfr-research .ps-form:focus-within { outline: 3px solid var(--t-ochre); outline-offset: 2px; border-color: var(--t-ink) }
+html.flip-2027 main.tfr-research .ps-form .ps-input { flex: 1; min-width: 0; height: 52px; padding: 0 16px; border: 0; outline: 0; background: transparent; font: 400 var(--t-l) var(--t-ss) }
+html.flip-2027 main.tfr-research .ps-form .ps-input:focus { outline: none }
+html.flip-2027 main.tfr-research .ps-submit { flex: none; margin: 5px; padding: 0 18px; border: 0; border-radius: var(--t-r); background: var(--t-ink); color: var(--t-page); font: 600 15px var(--t-ss); cursor: pointer }
+html.flip-2027 main.tfr-research .ps-submit:hover { background: var(--t-ultra); color: var(--t-linen) }
+html.flip-2027 main.tfr-research .ps-empty-lede { font: 400 var(--t-d-3)/1.02 var(--t-fell); letter-spacing: -.012em }
+html.flip-2027 main.tfr-research .ps-example { min-height: 40px; padding: 0; border: 0; background: none; font: 600 var(--t-m)/1.3 var(--t-ss); color: var(--t-fg); text-decoration: underline; text-decoration-color: var(--t-ul); text-decoration-thickness: 1.5px; text-underline-offset: 4px; cursor: pointer }
+
+/* The card grids the old band laid these lists out in become one ruled column */
+html.flip-2027 main.tfr-research .faith-research-band :is(.bookmarks-rows, .notebook-entries) { display: block; border-top: 0 }
+html.flip-2027 main.tfr-research .faith-research-band :is(.bookmarks-row, .notebook-entry) { border: 0; border-bottom: 1px solid var(--t-rule); border-radius: 0; background: none; padding-inline: 0 }
+html.flip-2027 main.tfr-research .faith-research-band .bookmarks-row { display: grid; flex-direction: initial }
+html.flip-2027 main.tfr-research .faith-research-band :is(.cmp-empty, .ps-empty, .bookmarks-empty, .notebook-empty) { border: 0; border-radius: 0; background: none; padding-inline: 0; margin: 0 0 16px }
+/* Count strips go (Ian, Dec 5): the list says how many by being the list */
+html.flip-2027 main.tfr-research :is(.bookmarks-count, .notebook-count) { display: none !important }
+/* What the panel scripts hide stays hidden: the display rules above must not reveal a [hidden] control */
+html.flip-2027 main.tfr-research .faith-research-band [hidden] { display: none !important }
+html.flip-2027 main.tfr-research .faith-research-band :is(.pins-bar, .cmp-authorbar, .cmp-tools, .cn-controls, .ps-controls, .pins-name-form) { padding: 0; border: 0; border-radius: 0; background: none }
+html.flip-2027 main.tfr-research .faith-research-band .pins-name-form { padding: 16px 0; border-block: 1px solid var(--t-rule) }
+html.flip-2027 main.tfr-research textarea.notebook-entry-note { display: block; width: 100%; max-width: 640px; min-height: 64px; padding: 10px 14px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff; color: var(--t-fg) }
+
+/* Compare (hub): chips, the topic index and the columns, ruled rather than boxed */
+html.flip-2027 main.tfr-research .cmp-authors { display: flex; flex-wrap: wrap; gap: 8px }
+html.flip-2027 main.tfr-research .cmp-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px 0 14px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff }
+html.flip-2027 main.tfr-research .cmp-chip-name { font: 600 var(--t-s)/1.2 var(--t-ss); color: var(--t-fg); text-decoration: none }
+html.flip-2027 main.tfr-research .cmp-chip-when { font: 400 13px/1.2 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 main.tfr-research .cmp-chip-remove { width: 32px; height: 32px; border: 0; border-radius: var(--t-r); background: none; color: var(--t-fg-2); cursor: pointer }
+html.flip-2027 main.tfr-research .cmp-chip-remove:hover { color: var(--t-madder); background: var(--t-hov) }
+html.flip-2027 main.tfr-research .cmp-topics-wrap { margin: 0 0 24px }
+html.flip-2027 main.tfr-research .faith-research-band .cmp-topics-fold { padding: 0; border: 0; border-radius: 0; background: none }
+html.flip-2027 main.tfr-research .cmp-topics-summary { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 0 8px; border-bottom: 2px solid var(--t-rule-3); list-style: none }
+html.flip-2027 main.tfr-research .cmp-topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 clamp(16px, 2vw, 32px); padding: 0 }
+html.flip-2027 main.tfr-research .faith-research-band .cmp-topic {
+  display: grid; gap: 2px; min-height: 0; padding: 10px 0 11px; border: 0; border-bottom: 1px solid var(--t-rule); border-radius: 0; background: none; box-shadow: none; text-align: left; color: var(--t-fg); cursor: pointer;
+}
+html.flip-2027 main.tfr-research .cmp-topic-label { font: 600 var(--t-s)/1.3 var(--t-ss) }
+html.flip-2027 main.tfr-research :is(.cmp-topic-counts, .cmp-topic-count) { font: 400 12.5px/1.4 var(--t-ss); color: var(--t-fg-2); font-variant-numeric: tabular-nums lining-nums }
+html.flip-2027 main.tfr-research .cmp-topic:hover .cmp-topic-label { color: var(--t-hot) }
+html.flip-2027 main.tfr-research .cmp-topic.is-active { box-shadow: inset 3px 0 0 var(--t-madder); padding-left: 12px }
+html.flip-2027 main.tfr-research .cmp-topic.is-active .cmp-topic-label { color: var(--t-hot) }
+html.flip-2027 main.tfr-research .cmp-topic-partial { opacity: .72 }
+html.flip-2027 main.tfr-research .faith-research-band .cmp-topic-head { margin: 0 0 18px; padding: 0; border: 0; border-radius: 0; background: none }
+html.flip-2027 main.tfr-research .cmp-topic-title { margin: 0 0 6px; font: 400 var(--t-d-3)/1 var(--t-fell); letter-spacing: -.012em }
+html.flip-2027 main.tfr-research .cmp-columns { gap: clamp(20px, 3vw, 48px) }
+html.flip-2027 main.tfr-research .faith-research-band .cmp-col { padding: 0; border: 0; border-top: 2px solid var(--t-rule-3); border-radius: 0; background: none }
+html.flip-2027 main.tfr-research .faith-research-band .cmp-col-head { padding: 12px 0 10px; border: 0; border-bottom: 1px solid var(--t-rule); border-radius: 0; background: none }
+html.flip-2027 main.tfr-research .faith-research-band .cmp-col-body { padding: 0 }
+html.flip-2027 main.tfr-research .cmp-col-name { margin: 0; font: 600 var(--t-h-1)/1.2 var(--t-ss); letter-spacing: -.005em }
+html.flip-2027 main.tfr-research .cmp-work-head { font: 600 var(--t-m)/1.35 var(--t-ss) }
+html.flip-2027 main.tfr-research .cmp-quote { margin: 12px 0 6px; padding: 0 0 0 16px; border-left: 3px solid var(--t-ochre); font: 400 var(--t-m)/1.6 var(--t-ss); font-style: normal; color: var(--t-fg) }
+html.flip-2027 main.tfr-research :is(.cmp-cite, .cmp-provenance, .cmp-progress, .cmp-notext) { font: 400 var(--t-xs)/1.45 var(--t-ss); font-style: normal; color: var(--t-fg-3) }
+html.flip-2027 main.tfr-research .cmp-gloss { font: 400 var(--t-s)/1.5 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 main.tfr-research .cmp-gloss-label { font: 600 11px/1.3 var(--t-ss); letter-spacing: .16em; text-transform: uppercase; color: var(--t-fg-2) }
+html.flip-2027 main.tfr-research .cmp-stance { padding: 2px 7px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); font: 600 12px/1.3 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 main.tfr-research :is(.cmp-read, .cmp-open-work) { font: 600 var(--t-xs)/1.3 var(--t-ss); color: var(--t-fg); text-decoration: underline; text-decoration-color: var(--t-ul); text-decoration-thickness: 1.5px; text-underline-offset: 4px }
+html.flip-2027 main.tfr-research .cmp-more { min-height: 40px; padding: 0 14px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: var(--t-page); color: var(--t-fg); font: 600 14px/1 var(--t-ss); cursor: pointer }
+html.flip-2027 main.tfr-research .cmp-more:hover { border-color: var(--t-fg) }
+html.flip-2027 main.tfr-research .faith-research-band .cmp-saved { margin-top: 24px; padding: 0; border: 0; border-top: 1px solid var(--t-rule); border-radius: 0; background: none }
+html.flip-2027 main.tfr-research .cmp-saved-summary { min-height: 48px; display: flex; align-items: center; gap: 10px; font: 600 var(--t-h-2)/1.25 var(--t-ss); cursor: pointer }
+html.flip-2027 main.tfr-research .cmp-saved-count { font: 400 var(--t-s) var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 :is(main.tfr-research [data-cmp-root], main.research-compare) :is(em, i, cite, .cmp-cite-work) { font-style: normal }
+
+/* ============ 8. Compare (/compare/, the ported page) ============ */
+html.flip-2027 main#page.research-compare { background: var(--t-page); padding-inline: 0 }
+html.flip-2027 main.research-compare > .cd { padding-top: clamp(28px, 3.4vw, 48px) }
+html.flip-2027 main.research-compare .cd { font-family: var(--t-ss) }
+html.flip-2027 main.research-compare :is(.cd-authors, .cd-topic-picker, .cd-topic-head, .rx-filters.cd-tools, .cd-col-head, .cd-pane.rx-pane) {
+  border: 0; border-radius: 0; background: none; box-shadow: none; padding-inline: 0;
+}
+html.flip-2027 main.research-compare .cd-authors { padding-block: 0 18px; border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 main.research-compare .cd-chip { min-height: 44px; border: 1px solid var(--t-rule-2); background: #fff; font-family: var(--t-ss) }
+html.flip-2027 main.research-compare .cd-topic-picker { border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 main.research-compare .cd-topic-picker > summary { padding-inline: 0; font: 600 var(--t-h-2)/1.25 var(--t-ss) }
+html.flip-2027 main.research-compare .cd-topic-head { padding-block: 22px 18px }
+html.flip-2027 main.research-compare .cd-topic-head :is(h2, h3) { margin: 0 0 8px; font: 400 var(--t-d-3)/1 var(--t-fell); letter-spacing: -.012em }
+html.flip-2027 main.research-compare .rx-filters.cd-tools { padding-block: 16px; border-block: 1px solid var(--t-rule) }
+html.flip-2027 main.research-compare .cd-columns { gap: clamp(20px, 3vw, 48px) }
+html.flip-2027 main.research-compare .cd-col-head { padding-block: 12px 10px; border-top: 2px solid var(--t-rule-3); border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 main.research-compare .cd-col-head :is(h2, h3) { font: 600 var(--t-h-1)/1.2 var(--t-ss); letter-spacing: -.005em }
+html.flip-2027 main.research-compare .cd-bar { background: var(--t-rule) }
+html.flip-2027 main.research-compare .cd-bar > * { background: var(--t-madder) }
+html.flip-2027 main.research-compare .cd-work { border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 main.research-compare .cd-work > summary { font-family: var(--t-ss) }
+html.flip-2027 main.research-compare .rx-excerpt blockquote, html.flip-2027 main.research-compare .cn-quote { border-left: 3px solid var(--t-ochre); font-style: normal }
+html.flip-2027 main.research-compare :is(.rx-button, .cd-export, .cd-savebtn) { min-height: 40px; padding: 0 14px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: var(--t-page); color: var(--t-fg); font: 600 14px/1 var(--t-ss); box-shadow: none }
+html.flip-2027 main.research-compare :is(.rx-button, .cd-export, .cd-savebtn):hover { border-color: var(--t-fg); background: var(--t-page) }
+html.flip-2027 main.research-compare .cd-export { background: var(--t-ink); border-color: var(--t-ink); color: var(--t-page) }
+html.flip-2027 main.research-compare .cd-export:hover { background: var(--t-ultra); border-color: var(--t-ultra); color: var(--t-linen) }
+html.flip-2027 main.research-compare .rx-text-link { text-decoration-color: var(--t-ul); text-decoration-thickness: 1.5px; text-underline-offset: 4px }
+html.flip-2027 main.research-compare :is(.tg-eras, .tg-ax, .cd-when) * { font-style: normal }
+
+/* ============ 9. Connections (custom-faith-port-web): the atlas keeps the screen, the plate heads its explorer ============ */
+html.flip-2027 body.web-page .explorer-head { padding-top: 0 }
+html.flip-2027 body.web-page .fxr-cn-plate { margin: 0 -22px 22px; padding: 26px 22px 0; overflow: hidden }
+html.flip-2027 body.web-page .fxr-cn-plate .t-crumb { margin: 0 0 14px; color: var(--t-fg-2) }
+html.flip-2027 body.web-page .fxr-cn-plate .t-crumb a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--t-rule-2) }
+html.flip-2027 body.web-page #explorer .fxr-cn-plate h1 { margin: 0 0 12px; max-width: none; font: 400 44px/.92 var(--t-fell); letter-spacing: -.012em; color: var(--t-fg) }
+html.flip-2027 body.web-page #explorer .fxr-cn-plate .t-lede { margin: 0 0 22px; font: 400 15px/1.55 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 body.web-page .fxr-cn-plate .fxr-art { width: 86%; margin: 0 0 0 auto }
+html.flip-2027 body.web-page .fxr-cn-plate .fxr-art .t-blk { background: var(--t-ochre) }
+html.flip-2027 body.web-page .fxr-cn-plate .fxr-art img { border-radius: var(--t-r) }
+html.flip-2027 body.web-page .fxr-cn-plate .fxr-art figcaption { margin: calc(5.2% + 10px) 0 18px; font-size: 12px; color: var(--t-fg-2) }
+@media (max-width: 760px) {
+  html.flip-2027 body.web-page .fxr-cn-plate { margin: 0 -16px 16px; padding: 20px 16px 0 }
+  html.flip-2027 body.web-page #explorer .fxr-cn-plate h1 { font-size: 40px }
+  html.flip-2027 body.web-page .fxr-cn-plate > :is(.t-crumb, h1, .t-lede) { max-width: 60% }
+  html.flip-2027 body.web-page .fxr-cn-plate { display: grid; grid-template-columns: minmax(0, 1fr) 38%; column-gap: 16px; align-items: end }
+  html.flip-2027 body.web-page .fxr-cn-plate > :is(.t-crumb, h1, .t-lede) { grid-column: 1; max-width: none }
+  html.flip-2027 body.web-page .fxr-cn-plate .fxr-art { grid-column: 2; grid-row: 1 / span 3; width: 100% }
+  html.flip-2027 body.web-page .fxr-cn-plate .fxr-art figcaption { display: none }
+}
+html.flip-2027 body.web-page .fxr-cn-plate .t-crumb { letter-spacing: .14em }
+/* The atlas's own controls: system tabs for its views and layouts, ruled examples, quiet method text */
+html.flip-2027 body.web-page .explorer-head #mnav { gap: 0 18px; margin: 0 0 14px; border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 body.web-page .explorer-head #mnav a { margin-bottom: -1px; padding: 10px 0 9px; border-bottom: 3px solid transparent; box-shadow: none; font: 600 14px/1.2 var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-fg-2); text-decoration: none }
+html.flip-2027 body.web-page .explorer-head #mnav a:hover { color: var(--t-fg) }
+html.flip-2027 body.web-page .explorer-head #mnav a.on { color: var(--t-fg); border-bottom-color: var(--t-ochre) }
+html.flip-2027 body.web-page #find label, html.flip-2027 body.web-page #lens > label, html.flip-2027 body.web-page .year-filter label { font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: var(--t-fg-2) }
+html.flip-2027 body.web-page #map-filters > summary { font: 600 var(--t-s)/1.2 var(--t-ss) }
+html.flip-2027 body.web-page .author-entry strong { font: 600 var(--t-m)/1.3 var(--t-ss) }
+html.flip-2027 body.web-page .author-entry:hover strong { color: var(--t-hot) }
+html.flip-2027 body.web-page #network-layouts { background: var(--t-page); border-bottom-color: var(--t-rule) }
+html.flip-2027 body.web-page #network-layouts button { font: 600 var(--t-s)/1.2 var(--t-ss); color: var(--t-fg-2); border-bottom-width: 3px }
+html.flip-2027 body.web-page #network-layouts button[aria-pressed="true"] { color: var(--t-fg); border-bottom-color: var(--t-ochre) }
+html.flip-2027 body.web-page #mobile-view button { font: 600 14px/1.2 var(--t-ss) }
+html.flip-2027 body.web-page #mobile-view button[aria-pressed="true"] { box-shadow: inset 0 -3px var(--t-ochre) }
+html.flip-2027 body.web-page #map-help { font-size: var(--t-s); line-height: 1.55; color: var(--t-fg-2); max-width: 60em }
+html.flip-2027 body.web-page #connection-discovery h3 { font: 600 var(--t-h-1)/1.2 var(--t-ss) }
+html.flip-2027 body.web-page #connection-examples > button { padding: 12px 0 0; border: 0; border-top: 2px solid var(--t-rule-3); border-radius: 0; background: none; font: 600 var(--t-m)/1.4 var(--t-ss) }
+html.flip-2027 body.web-page #connection-examples > button:hover { border-color: var(--t-madder); color: var(--t-hot) }
+html.flip-2027 body.web-page #web-zoom { border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: var(--t-page) }
+html.flip-2027 body.web-page :is(#index-more, .pbtn, .ce-next-actions button, #apply-years, #clear-map-filters) { border-radius: var(--t-r); font-family: var(--t-ss); font-weight: 600 }
+html.flip-2027 body.web-page #panel { background: var(--t-page); font-family: var(--t-ss) }
+html.flip-2027 body.web-page #panel .ph h2 { font: 400 var(--t-d-3)/1 var(--t-fell); letter-spacing: -.012em }
+html.flip-2027 body.web-page :is(.psect, .ce-connections-heading h3, #pbody .ce-journey h3) { font-family: var(--t-ss); font-weight: 600 }
+html.flip-2027 body.web-page #panel :is(em, i, cite) { font-style: normal }
+
+/* ============ 10. The Desk (custom-faith-port-desk): the plate, then the desk at the screen's height ============ */
+html.flip-2027:not([data-theme="dark"]):not([data-theme="sepia"]) .faith-port-desk-page {
+  --bg: var(--t-page); --panel: var(--t-page); --fg: var(--t-ink); --muted: var(--t-fg-2); --line: var(--t-rule-2);
+  --accent: var(--t-ink); --highlight: var(--t-linen-hi); --hl: var(--t-linen-hi);
+}
+html.flip-2027 .faith-port-desk-page { --sans: var(--t-ss); --serif: var(--t-ss); height: calc(100dvh - var(--flip-head, 80px)); border-top: 2px solid var(--t-rule-3) }
+/* The bars scroll with the page now that a plate sits above them, so they stay under the site menu (rule 12) */
+html.flip-2027 .faith-port-desk-page > header { position: relative; z-index: 2; padding: 10px var(--t-g) }
+html.flip-2027 .faith-port-desk-page .desk-workspace-bar { z-index: 3; padding: 8px var(--t-g); font-family: var(--t-ss) }
+html.flip-2027 .faith-port-desk-page #dTitle { font: 600 var(--t-h-1)/1.25 var(--t-ss) }
+html.flip-2027 .faith-port-desk-page #wc { font: 400 13px var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 .faith-port-desk-page :is(.hbtn, #newDoc, .rl-ins, .ak-ins, #railMore, #deskSaveNote, .desk-personal-entry) {
+  min-height: 40px; padding: 0 14px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: var(--t-page); color: var(--t-fg);
+  font: 600 14px/1 var(--t-ss); box-shadow: none; cursor: pointer;
+}
+html.flip-2027 .faith-port-desk-page :is(.hbtn, #newDoc, .rl-ins, .ak-ins, #railMore, #deskSaveNote, .desk-personal-entry):hover { border-color: var(--t-fg) }
+html.flip-2027 .faith-port-desk-page #newDoc { width: 100%; border-style: solid; background: var(--t-ink); border-color: var(--t-ink); color: var(--t-page) }
+html.flip-2027 .faith-port-desk-page #newDoc:hover { background: var(--t-ultra); border-color: var(--t-ultra); color: var(--t-linen) }
+html.flip-2027 .faith-port-desk-page .desk-modes { gap: 0; padding: 0; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); overflow: hidden }
+html.flip-2027 .faith-port-desk-page .desk-modes button { min-height: 38px; padding: 0 14px; border-radius: 0; font: 600 14px/1 var(--t-ss); color: var(--t-fg) }
+html.flip-2027 .faith-port-desk-page .desk-modes button[aria-pressed="true"] { background: var(--t-fg); color: var(--t-page) }
+html.flip-2027 .faith-port-desk-page :is(.desk-workspace-bar select, .desk-workspace-bar input, #deskCollection, #railSearch, #deskNoteText) { border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background-color: #fff; color: var(--t-fg); font: 400 15px var(--t-ss) }
+html.flip-2027 .faith-port-desk-page :is(select, input, textarea):focus-visible { outline: 3px solid var(--t-ochre); outline-offset: 2px }
+html.flip-2027 .faith-port-desk-page .ds-h { font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; color: var(--t-fg-2) }
+html.flip-2027 .faith-port-desk-page :is(#docs, #rail) { background: var(--t-page); padding: 16px }
+html.flip-2027 .faith-port-desk-page .doc-row { border-radius: 0; border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 .faith-port-desk-page .doc-row.on { background: none; box-shadow: inset 3px 0 0 var(--t-madder) }
+html.flip-2027 .faith-port-desk-page .doc-row.on .doc-open { color: var(--t-hot); font-weight: 600 }
+html.flip-2027 .faith-port-desk-page #edwrap { background: var(--t-linen-hi) }
+html.flip-2027 .faith-port-desk-page #toolbar { border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: var(--t-page); box-shadow: none }
+html.flip-2027 .faith-port-desk-page #toolbar button { border-radius: var(--t-r); font: 600 14px/1 var(--t-ss) }
+html.flip-2027 .faith-port-desk-page #toolbar button:hover { background: var(--t-hov) }
+html.flip-2027 .faith-port-desk-page #ed { border: 1px solid var(--t-rule); border-radius: var(--t-r); box-shadow: none; background: #fff; font: 400 var(--t-read)/1.7 var(--t-ss) }
+html.flip-2027 .faith-port-desk-page #ed:empty::before { font-style: normal; color: var(--t-fg-3) }
+html.flip-2027 .faith-port-desk-page #ed :is(h2, h3) { font-family: var(--t-ss) }
+html.flip-2027 .faith-port-desk-page #ed blockquote { padding: 2px 0 2px 18px; border-left: 3px solid var(--t-ochre); border-radius: 0; background: none }
+html.flip-2027 .faith-port-desk-page #deskSaveState { font: 400 13px var(--t-ss); color: var(--t-fg-3) }
+html.flip-2027 .faith-port-desk-page .rl-tabs { gap: 0 14px; margin: 0 0 12px; border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 .faith-port-desk-page .rl-tabs button { flex: none; margin-bottom: -1px; padding: 10px 0 9px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: none; font: 600 14px/1.2 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 .faith-port-desk-page .rl-tabs button.on { background: none; color: var(--t-fg); border-bottom-color: var(--t-ochre) }
+html.flip-2027 .faith-port-desk-page #rail .rl-tabs { display: flex; grid-template-columns: none }
+html.flip-2027 .faith-port-desk-page .rl-item { padding: 12px 0; font: 400 14.5px/1.5 var(--t-ss) }
+html.flip-2027 .faith-port-desk-page :is(.rl-empty, .rl-hint, .ak-prog) { font-style: normal }
+html.flip-2027 .faith-port-desk-page .rl-state { border-radius: var(--t-r) }
+html.flip-2027 .faith-port-desk-page .desk-research-links a { text-decoration-color: var(--t-ul); text-underline-offset: 4px }
+@media (max-width: 940px) {
+  html.flip-2027 .faith-port-desk-page :is(#docs, #rail) { top: var(--flip-head, 80px) }
+}
+html.flip-2027 .faith-port-desk-page .ds-h { text-transform: uppercase }
+html.flip-2027 .faith-port-desk-page #toolbar { z-index: 1 }
+
+/* The Desk panel on the hub (_desk-panel): on the page's edge, its side panels ruled rather than boxed */
+html.flip-2027 main.tfr-research .desk { padding-inline: 0 }
+html.flip-2027 main.tfr-research .desk-panel { border: 0; border-top: 2px solid var(--t-rule-3); border-radius: 0; background: none; padding: 14px 0 0 }
+html.flip-2027 main.tfr-research .desk-panel-title { font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: var(--t-fg-2) }
+html.flip-2027 main.tfr-research .desk-item { padding: 12px 0; border: 0; border-bottom: 1px solid var(--t-rule); border-radius: 0; background: none }
+html.flip-2027 main.tfr-research .desk-editor { font: 400 var(--t-read)/1.7 var(--t-ss) }
+html.flip-2027 main.tfr-research .desk-panel *, html.flip-2027 .faith-port-desk-page :is(#rail, #docs) * { font-style: normal }
+html.flip-2027 main.tfr-research .desk-panel-note a { color: var(--t-fg); text-decoration-color: var(--t-ul); text-underline-offset: 4px }
+html.flip-2027 main.tfr-research .desk-tool { min-width: 40px; min-height: 40px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: var(--t-page); font: 600 14px/1 var(--t-ss); color: var(--t-fg) }
+html.flip-2027 main.tfr-research .desk-tool:hover { border-color: var(--t-fg) }
+html.flip-2027 main.tfr-research :is(.bookmarks-sort, .notebook-groupby) { margin: 0 }
+html.flip-2027 main.tfr-research .faith-research-band .ps-scope { margin-top: 12px; padding: 0; border: 0; border-bottom: 1px solid var(--t-rule); border-radius: 0; background: none }
+html.flip-2027 main.tfr-research .ps-scope-summary { min-height: 48px }

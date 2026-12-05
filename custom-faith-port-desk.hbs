@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="{{asset "css/faith-port-reader-skin.css"}}&amp;frv=3a29abe96e9e253f">
 <link rel="stylesheet" href="{{asset "css/faith-port-surfaces.css"}}&amp;frv=7e958aba97002376">
 {{/if}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-research.css"}}">{{/flip/new}}
 {{/contentFor}}
 {{#if @member}}
 
@@ -50,6 +51,8 @@
      .faith-port-read-page. Ask inserts go to the ask-dev worker's
      /v1/ask, the route the site's own Ask already uses. --}}
 <script src="{{asset "js/page/faith-port-surface-boot.js"}}&amp;frv=c6ea6e388eea3f2a" data-body-class="desk-page"></script>
+{{!-- 2027: the plate above the desk (tfr-research-plate). The desk below keeps the screen's height and its own bar. --}}
+{{#> flip/new}}{{> "flip/tfr-research-plate" ground="umber" research=true shape="tall" title="Desk" lede="Write with your saved sources beside you, each linked to its text." img="images/flip/tfr-research/metsu-man-writing.webp" w="778" h="1000" alt="Metsu’s painting of a young man writing a letter at a table spread with a red carpet, by a leaded window, with a framed landscape on the wall behind him." cap="Gabriël Metsu, Man Writing a Letter, about 1664 to 1666. National Gallery of Ireland, public domain."}}{{/flip/new}}
 <div class="faith-port-desk-page">
 <header>
   <button class="hbtn" id="docsTog" aria-label="Your documents"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 5h14M5 12h14M5 19h14"/></svg></button>
