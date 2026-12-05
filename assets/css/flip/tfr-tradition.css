@@ -39,7 +39,7 @@ html.flip-2027 .tfr-trad .tix-band h2, html.flip-2027 .tfr-trad .tix-subhead { f
 html.flip-2027 .tfr-trad .tix-say { font: 400 17px/1.55 var(--t-ss); color: var(--t-fg-2) }
 html.flip-2027 .tfr-trad .tix-card { background: transparent; border: 0; border-top: 2px solid var(--t-ink); border-radius: 0; box-shadow: none; padding: 18px 0 26px }
 html.flip-2027 .tfr-trad .tix-card h3 { font: 400 clamp(32px, 2.8vw, 42px)/1 var(--t-fell); color: var(--t-ink) }
-html.flip-2027 .tfr-trad .tix-era { font: 600 12px/1.3 var(--t-ss); letter-spacing: .2em; color: var(--t-fg-3) }
+html.flip-2027 .tfr-trad .tix-era, html.flip-2027 .tfr-trad .tix-band:not(:has(.tix-tree)) .tix-say { display: none }
 html.flip-2027 .tfr-trad .tix-dek { font-style: normal; color: var(--t-fg-2) }
 html.flip-2027 .tfr-trad .tix-ov { font: 400 17px/1.6 var(--t-ss) }
 html.flip-2027 .tfr-trad .tix-go a, html.flip-2027 .tfr-trad .tix-go .main { border: 1.5px solid var(--t-ink); border-radius: 3px; background: transparent; color: var(--t-ink); font: 600 14.5px/1.2 var(--t-ss); letter-spacing: 0; text-transform: none }
