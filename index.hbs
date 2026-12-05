@@ -4,6 +4,7 @@
 {{~#> flip/new}}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=EB+Garamond:wght@400;500&display=swap">
 <link rel="stylesheet" href="{{asset "css/flip/home.css"}}">
+<link rel="stylesheet" href="{{asset "css/flip/home-dl.css"}}">
 {{/flip/new}}{{/contentFor}}
 
 {{!-- PHONE AND TABLET HOMEPAGE (840px and below): the Essays tab of the app
@@ -349,7 +350,7 @@
         <div class="mo-tfr-works" data-tfr-works hidden></div>
       </div>
     </div>
-</section>{{/flip/old}}{{#> flip/new}}{{> "flip/home/tfr"}}{{/flip/new}}
+</section>{{/flip/old}}{{#> flip/new}}{{> "flip/home/dl"}}{{> "flip/home/tfr"}}{{/flip/new}}
 
 {{!-- DAILY LITURGY BAND: thin dark section for the Daily Liturgy
      podcast + newsletter, sitting between the TFR band and "This Week"
@@ -360,7 +361,7 @@
      resolves the latest episode from the mo-podcast-feed worker, so the
      band degrades cleanly to cover + copy + CTA when the feed is unset
      or down. --}}
-<section class="dlp-band app-desk-only" aria-labelledby="dlp-band-heading" data-hm-section="dlp-band">
+{{#> flip/old}}<section class="dlp-band app-desk-only flip-old" data-flip-prune aria-labelledby="dlp-band-heading" data-hm-section="dlp-band">
     <div class="container">
         <div class="dlp-band-inner">
             <img src="https://storage.ghost.io/c/7b/0b/7b0bd699-d78f-4472-8d29-233bd333f048/content/images/2026/12/daily-liturgy-podcast-cover.jpg" alt="The Daily Liturgy Podcast" class="dlp-band-art" width="144" height="144" loading="lazy" />
@@ -399,7 +400,7 @@
             <a href="/daily-liturgy/" class="btn btn-ghost-light dlp-band-cta">Start Now</a>
         </div>
     </div>
-</section>
+</section>{{/flip/old}}
 
 {{!-- THIS WEEK: posts 3-8 --}}
 <section class="this-week app-desk-only" data-hm-section="this-week">
@@ -589,6 +590,8 @@
 {{/match}}
 {{> "flip/home/player"}}
 <script src="{{asset "js/flip/home.js"}}" defer></script>
+<script src="{{asset "js/flip/church-season.js"}}" defer></script>
+<script src="{{asset "js/flip/home-dl.js"}}" defer></script>
 {{/flip/new}}
 
 {{!-- Populates the .pod-show-latest containers in the "Patient

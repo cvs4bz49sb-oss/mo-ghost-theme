@@ -1,0 +1,54 @@
+/* Homepage Daily Liturgy band, 2027 design (partials/flip/home/dl.hbs). Loaded only inside {{#> flip/new}} by
+   index.hbs. The look is the Daily Liturgy page's hero (assets/css/flip/daily-liturgy.css): the night sky, the
+   pale logo, the copper dawn bands, the copper play button and the season-colored button. --sc, --scf and --scl
+   are today's church season, set on .hdl by assets/js/flip/home-dl.js; violet is the default. The height matches
+   the live band (204px above 1024px, 342px at 1024px with the player, hidden at 840px and below by app-desk-only). */
+html.flip-2027 .hdl { --sky:#232830; --pale:#ECE9E3; --copper:#9A6440; --copperL:#b8866a; --dawn:#e3c9a1;
+  --gar:"EB Garamond", "Iowan Old Style", Georgia, serif; --sc:#4A3D5C; --scf:#ECE9E3; --scl:color-mix(in srgb, var(--sc) 50%, var(--pale));
+  position:relative; isolation:isolate; background:color-mix(in srgb, var(--sky), #3b2b23 40%); color:var(--pale); font-family:var(--font-body) }
+html.flip-2027 .hdl::after { content:""; position:absolute; inset:0; background:url("../../images/flip/daily-liturgy/grain.webp") 0 0/1000px 500px; mix-blend-mode:screen; opacity:.08; pointer-events:none; z-index:6 }
+html.flip-2027 .hdl :where(p, h2) { margin:0 }
+html.flip-2027 .hdl a:focus-visible, html.flip-2027 .hdl button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+html.flip-2027 .hdl-in { display:flex; align-items:center; gap:36px; min-height:180px; padding-block:24px 12px }
+html.flip-2027 .hdl-lg { flex:none; display:block; width:auto; height:128px }
+html.flip-2027 .hdl-copy { flex:1; min-width:0 }
+html.flip-2027 .hdl-lab { font:600 12px/1.3 var(--font-body); letter-spacing:.2em; text-transform:uppercase; color:var(--scl) }
+html.flip-2027 .hdl-t { margin-top:10px; font:400 clamp(30px, 2.6vw, 38px)/1.08 var(--gar); letter-spacing:-.005em; color:var(--pale) }
+
+html.flip-2027 .hdl-player { flex:none; width:380px; display:grid; grid-template-columns:auto minmax(0, 1fr); gap:4px 18px; align-items:center }
+html.flip-2027 .hdl-player[hidden], html.flip-2027 .hdl svg[hidden] { display:none }
+html.flip-2027 .hdl-pbtn { grid-row:span 2; width:56px; height:56px; padding:0; border:0; border-radius:3px; background:var(--copper); color:#fff; display:grid; place-items:center; cursor:pointer; transition:background .2s }
+html.flip-2027 .hdl-pbtn:hover { background:var(--copperL) }
+html.flip-2027 .hdl-pbtn svg { width:24px; height:24px }
+html.flip-2027 .hdl-pmeta { display:flex; justify-content:space-between; gap:12px; font-size:15px; color:#d6d0c6 }
+html.flip-2027 .hdl-pmeta b { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; color:var(--pale) }
+html.flip-2027 .hdl-pmeta span { flex:none; font-variant-numeric:tabular-nums }
+html.flip-2027 .hdl-bar { position:relative; height:18px; cursor:pointer }
+html.flip-2027 .hdl-bar::before { content:""; position:absolute; left:0; right:0; top:8px; height:2px; background:rgba(236,233,227,.25) }
+html.flip-2027 .hdl-bar span { display:none }
+html.flip-2027 .hdl-fill { position:absolute; left:0; top:7px; height:4px; width:0; background:var(--copperL) }
+
+html.flip-2027 .hdl-btn { flex:none; display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 28px; box-sizing:border-box; border-radius:3px; background:var(--sc); color:var(--scf); font:600 16px/1 var(--font-body); text-decoration:none; transition:background .2s }
+html.flip-2027 .hdl-btn:hover { background:color-mix(in srgb, var(--sc) 84%, #000); color:var(--scf) }
+
+/* The dawn: the page hero's four bands, laid along the foot of the band. */
+html.flip-2027 .hdl-dawn { position:relative; height:24px }
+html.flip-2027 .hdl-dawn span { position:absolute; left:0; right:0; bottom:0 }
+html.flip-2027 .hdl-dawn span:nth-child(1) { height:100%; background:#4f3426 }
+html.flip-2027 .hdl-dawn span:nth-child(2) { height:70%; background:var(--copper) }
+html.flip-2027 .hdl-dawn span:nth-child(3) { height:40%; background:var(--copperL) }
+html.flip-2027 .hdl-dawn span:nth-child(4) { height:20%; background:var(--dawn) }
+
+@media (max-width: 1180px) {
+  html.flip-2027 .hdl-in { gap:24px }
+  html.flip-2027 .hdl-player { width:280px }
+  html.flip-2027 .hdl-pmeta span { display:none }
+}
+/* As the live band does below 1025px: logo and copy, then the player, then a full-width button. */
+@media (max-width: 1024px) {
+  html.flip-2027 .hdl-in { flex-wrap:wrap; gap:16px 24px; min-height:0; padding-block:20px 18px }
+  html.flip-2027 .hdl-lg { height:140px }
+  html.flip-2027 .hdl-player { order:3; flex:1 1 100%; width:auto }
+  html.flip-2027 .hdl-pmeta span { display:inline }
+  html.flip-2027 .hdl-btn { order:4; flex:1 0 100% }
+}
