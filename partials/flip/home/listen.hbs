@@ -1,0 +1,51 @@
+{{!-- Homepage Listen, 2027 design (FLIP-PREP §3.1 item 1): Mere Fidelity and Christians Reading Classics side by
+     side, each in its own brand, with one shared player (flip/home/player). The latest two episodes of each show
+     come from the mo-podcast-feed Worker (assets/js/flip/home.js); until they arrive, or if they never do, a panel
+     shows its cover, tagline, "Every episode" and the apps. Replaces section.listen, which keeps the live
+     podcast-feed.js hooks, so both copies carry data-flip-prune. --}}
+<section class="flip-new hy hy-listen" id="listen" data-flip-prune data-hm-section="listen" data-home-listen aria-labelledby="hy-h-listen">
+  <h2 class="hy-vh" id="hy-h-listen">Listen</h2>
+  <div class="hy-shows">
+    <section class="hy-show hy-mf" data-home-show="mere-fidelity" aria-labelledby="hy-h-mf">
+      <div class="hy-show-in">
+        <div class="hy-show-hd">
+          <a class="hy-cover" href="/podcasts/mere-fidelity/" data-hm-goal="podcast"><img src="{{asset "images/mere-fidelity.jpg"}}" width="1080" height="1080" alt="Mere Fidelity podcast cover" loading="lazy"></a>
+          <div>
+            <h3 class="hy-lab" id="hy-h-mf">Mere Fidelity</h3>
+            <p class="hy-tagline">Thinking About The Word of God and the World We Live In.</p>
+            <p class="hy-line">A new episode every Wednesday. Part of Mere Orthodoxy since 2017.</p>
+          </div>
+        </div>
+        <div class="hy-ep">
+          <p class="hy-lab" data-ep-meta hidden></p>
+          <h4 data-ep-title hidden></h4>
+          <p class="hy-ds" data-ep-desc hidden></p>
+          <p class="hy-ctl"><button class="hy-play" type="button" data-play="0" hidden>{{> "flip/home/play-icon"}}<span>Play episode</span></button><a href="/podcasts/mere-fidelity/" data-hm-goal="podcast">Every episode</a></p>
+          <p class="hy-prev" data-ep-prev hidden><button class="hy-mini" type="button" data-play="1">{{> "flip/home/play-icon"}}</button><span>Before that: <span data-prev-title></span> <small data-prev-dur></small></span></p>
+        </div>
+        <ul class="hy-subs" aria-label="Listen to Mere Fidelity"><li><a href="https://podcasts.apple.com/us/podcast/mere-fidelity/id885758537" rel="noopener">Apple Podcasts</a></li><li><a href="https://open.spotify.com/show/2MO8K1HMGp9Y0PTZ7c07Tz" rel="noopener">Spotify</a></li><li><a href="https://www.youtube.com/@MereOrthodoxy" rel="noopener">YouTube</a></li><li><a href="https://rss.buzzsprout.com/2612792.rss" rel="noopener">RSS</a></li></ul>
+      </div>
+    </section>
+    <section class="hy-show hy-crc" data-home-show="christians-reading-classics" aria-labelledby="hy-h-crc">
+      <div class="hy-show-in">
+        <div class="hy-show-hd">
+          <a class="hy-cover" href="/podcasts/christians-reading-classics/" data-hm-goal="podcast"><img src="{{asset "images/flip/home/crc-2027-cover.webp"}}" width="480" height="480" alt="Christians Reading Classics podcast cover" loading="lazy"></a>
+          <div>
+            <h3 class="hy-lab" id="hy-h-crc">Christians Reading Classics</h3>
+            <p class="hy-tagline">Reading Old Books for the New World.</p>
+            <p class="hy-line">Nadya Williams takes up one classic at a time with a guest who knows it well. They read it as Christians. New episodes come out on Thursdays during each season.</p>
+          </div>
+        </div>
+        <div class="hy-ep">
+          <p class="hy-lab" data-ep-meta hidden></p>
+          <h4 data-ep-title hidden></h4>
+          <p class="hy-ds" data-ep-desc hidden></p>
+          <p class="hy-ctl"><button class="hy-play" type="button" data-play="0" hidden>{{> "flip/home/play-icon"}}<span>Play episode</span></button><a href="/podcasts/christians-reading-classics/" data-hm-goal="podcast">Every episode</a></p>
+          <p class="hy-prev" data-ep-prev hidden><button class="hy-mini" type="button" data-play="1">{{> "flip/home/play-icon"}}</button><span>Before that: <span data-prev-title></span> <small data-prev-dur></small></span></p>
+        </div>
+        <ul class="hy-subs" aria-label="Listen to Christians Reading Classics"><li><a href="https://podcasts.apple.com/us/podcast/christians-reading-classics/id1832749498" rel="noopener">Apple Podcasts</a></li><li><a href="https://open.spotify.com/show/3h8zciESjSYUajDB9XJ9ni" rel="noopener">Spotify</a></li><li><a href="https://www.youtube.com/@MereOrthodoxy" rel="noopener">YouTube</a></li><li><a href="https://feeds.buzzsprout.com/2612793.rss" rel="noopener">RSS</a></li></ul>
+      </div>
+    </section>
+  </div>
+  <div class="hy-alsolisten"><div class="container"><a href="/podcasts/passages-nicaea/" data-hm-goal="podcast">Passages: Nicaea</a><span>A limited series on the council and the creed.</span><a href="/listen/" data-hm-goal="podcast">Every show</a></div></div>
+</section>

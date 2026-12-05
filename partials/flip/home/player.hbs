@@ -1,0 +1,11 @@
+{{!-- The homepage's shared player (2027 design): one bar for both shows' episodes, fixed to the bottom of the
+     screen above the phone tab bar. assets/js/flip/home.js shows it on the first Play and pauses it whenever the
+     Daily Liturgy band (or any other audio on the page) starts, and the other way round. --}}
+<div class="flip-new hy-np" role="region" aria-label="Now playing" aria-hidden="true" inert data-home-np>
+  <div class="container">
+    <button class="tg" type="button" aria-label="Play">{{> "flip/home/play-icon"}}</button>
+    <p class="nt"><b></b><span></span></p>
+    <div class="bar"><input class="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span class="time">0:00</span></div>
+    <button class="rate" type="button" aria-label="Playback speed">1×</button>
+  </div>
+</div>
