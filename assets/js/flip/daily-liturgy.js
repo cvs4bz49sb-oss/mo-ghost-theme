@@ -140,7 +140,7 @@
     $("[data-fdl-k]").textContent = `Today · ${longDate(today)}`;
     const t = $("[data-fdl-t]"), op = $("[data-fdl-op]"), sun = $("[data-fdl-sun]");
     const weeks = Math.floor((today - Y.cur.start) / 864e5 / 7) + 1;
-    t.textContent = dev && isToday ? titleOf(dev[0]) : (["Christmas", "Holy Week", "Pentecost"].includes(Y.cur.name) ? Y.cur.name : `Week ${weeks} of ${Y.cur.name}`);
+    t.textContent = dev && isToday ? titleOf(dev[0]) : S.day || (["Christmas", "Holy Week", "Pentecost"].includes(Y.cur.name) ? Y.cur.name : `Week ${weeks} of ${Y.cur.name}`);
     if (dev && dev[2]) {
       op.innerHTML = dev[2].split("\n").filter(Boolean).map((l) => `<span>${esc(curly(l))}</span>`).join("");
       op.hidden = false;
@@ -192,7 +192,7 @@
   const players = $$("[data-fdl-player]");
   function setEp(e) { if (curEp === e && audio.src) return; curEp = e; audio.src = e.u; }
   function paint() {
-    const playing = !audio.paused && !audio.ended;
+    const playing = !audio.paused && !audio.ended && !audio.error;
     players.forEach((p) => {
       p.classList.toggle("playing", playing);
       $(".fdl-pbtn", p).setAttribute("aria-label", `${playing ? "Pause" : "Play"} ${curEp ? curEp.t : "today’s episode"}`);
@@ -209,13 +209,14 @@
     $$(".fdl-mini").forEach((m) => m.classList.toggle("playing", playing && !!curEp && m.dataset.fdlEp === curEp.d));
     dock();
   }
-  ["play", "pause", "timeupdate", "loadedmetadata", "ended"].forEach((ev) => audio.addEventListener(ev, paint));
+  ["play", "pause", "timeupdate", "loadedmetadata", "ended", "error"].forEach((ev) => audio.addEventListener(ev, paint));
   function play() { const p = audio.play(); if (p && p.catch) p.catch((err) => console.warn("Daily Liturgy audio:", err)); }
   function toggle(e) {
     if (!curEp && !e) return;
     if (e && e !== curEp) { setEp(e); play(); return; }
     if (!audio.src) setEp(curEp);
-    if (audio.paused) play(); else audio.pause();
+    // A source that failed to load leaves the element unpaused: reload it and try again.
+    if (audio.error) { audio.load(); play(); } else if (audio.paused) play(); else audio.pause();
   }
   players.forEach((p) => {
     $(".fdl-pbtn", p).addEventListener("click", () => toggle());
@@ -244,7 +245,7 @@
   const heroPlayer = $(".fdl-hero [data-fdl-player]"), dockEl = $(".fdl-dock");
   let heroVisible = true;
   new IntersectionObserver((es) => { heroVisible = es[0].isIntersecting; dock(); }).observe(heroPlayer);
-  function dock() { dockEl.classList.toggle("fdl-on", !heroVisible && (!audio.paused || audio.currentTime > 0) && !audio.ended); }
+  function dock() { dockEl.classList.toggle("fdl-on", !heroVisible && !audio.error && (!audio.paused || audio.currentTime > 0) && !audio.ended); }
 
   // ── Load the data ─────────────────────────────────────────────
   // Either source can fail on its own. Without the office the hero keeps the

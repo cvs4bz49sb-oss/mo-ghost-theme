@@ -257,8 +257,11 @@
     const mainPl = $(".mf-now .mf-pl");
     const RATES = [1, 1.25, 1.5, 2];
     let cur = null, rate = 1;
+    const go = () => { const p = audio.play(); if (p && p.catch) p.catch((err) => console.warn("Mere Fidelity audio:", err)); };
+    // A source that failed to load leaves the element unpaused: count it as stopped, and reload it on the next press.
+    const toggle = () => { if (audio.error) { audio.load(); go(); } else if (audio.paused) go(); else audio.pause(); };
     const sync = () => {
-      const on = !audio.paused;
+      const on = !audio.paused && !audio.error;
       $$("button[data-src]").forEach((b) => b.classList.toggle("mf-playing", on && b.dataset.src === cur));
       dock.querySelector(".mf-pl-b").classList.toggle("mf-playing", on);
     };
@@ -272,8 +275,8 @@
     const play = (btn) => {
       const {src} = btn.dataset;
       if (!src) return;
-      if (cur === src) { if (audio.paused) audio.play(); else audio.pause(); return; }
-      cur = src; audio.src = src; audio.playbackRate = rate; audio.play();
+      if (cur === src) { toggle(); return; }
+      cur = src; audio.src = src; audio.playbackRate = rate; go();
       dockT.textContent = btn.dataset.title; dock.classList.add("mf-on");
     };
     root.addEventListener("click", (e) => {
@@ -285,10 +288,10 @@
         if (d) audio.currentTime = d * clamp((e.clientX - r.left) / r.width);
       }
     });
-    dock.querySelector(".mf-pl-b").addEventListener("click", () => { if (cur) { if (audio.paused) audio.play(); else audio.pause(); } });
+    dock.querySelector(".mf-pl-b").addEventListener("click", () => { if (cur) toggle(); });
     dock.querySelector(".mf-dock-x").addEventListener("click", () => { audio.pause(); dock.classList.remove("mf-on"); });
     $(".mf-pl-s").addEventListener("click", (e) => { rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length]; audio.playbackRate = rate; e.currentTarget.textContent = `${rate}×`; });
-    ["play", "pause", "ended"].forEach((t) => audio.addEventListener(t, sync));
+    ["play", "pause", "ended", "error"].forEach((t) => audio.addEventListener(t, sync));
     audio.addEventListener("timeupdate", progress);
   }
 
@@ -443,8 +446,10 @@
       hero.querySelector(".crc-desc").hidden = e !== eps[0];
       np.querySelector(".crc-nt").textContent = e.title;
     };
+    const go = () => { const p = au.play(); if (p && p.catch) p.catch((err) => console.warn("Christians Reading Classics audio:", err)); };
+    // A source that failed to load leaves the element unpaused: count it as stopped, and reload it on the next press.
     const sync = () => {
-      const on = !au.paused;
+      const on = !au.paused && !au.error;
       $$(".crc-tog").forEach((b) => { b.classList.toggle("crc-is-playing", on); b.setAttribute("aria-label", on ? "Pause" : "Play"); });
       $$(".crc-tog .crc-tx").forEach((t) => { t.textContent = on ? "Pause" : "Play episode"; });
       $$(".crc-ep").forEach((li) => li.classList.toggle("crc-on", li.dataset.id === cur.id && on));
@@ -454,10 +459,11 @@
     const play = (id) => {
       const e = byId.get(id); if (!e) return;
       if (cur !== e || !au.src) load(e);
+      else if (au.error) au.load();
       else if (!au.paused) { au.pause(); return; }
-      au.play();
+      go();
     };
-    $$(".crc-tog").forEach((b) => b.addEventListener("click", () => { if (!au.src) load(cur); if (au.paused) au.play(); else au.pause(); }));
+    $$(".crc-tog").forEach((b) => b.addEventListener("click", () => { if (!au.src) load(cur); if (au.error) { au.load(); go(); } else if (au.paused) go(); else au.pause(); }));
     root.addEventListener("click", (ev) => { const b = ev.target.closest("[data-play]"); if (b) play(b.dataset.play); });
     $$("[data-skip]").forEach((b) => b.addEventListener("click", () => { au.currentTime = Math.max(0, au.currentTime + Number(b.dataset.skip)); }));
     const RATES = [1, 1.25, 1.5, 2];
@@ -466,8 +472,8 @@
     seeks.forEach((s) => s.addEventListener("input", () => { const d = au.duration || cur.dur; au.currentTime = s.value / 1000 * d; }));
     au.addEventListener("timeupdate", () => { const d = au.duration || cur.dur; seeks.forEach((s) => { s.value = Math.round(au.currentTime / d * 1000); }); times.forEach((t) => { t.textContent = `${fmt(au.currentTime)} / ${fmt(d)}`; }); });
     let heroIn = true;
-    const showBar = () => { np.classList.toggle("crc-show", !heroIn && !!au.src && (!au.paused || au.currentTime > 0)); np.setAttribute("aria-hidden", !np.classList.contains("crc-show")); np.inert = !np.classList.contains("crc-show"); };
-    ["play", "pause", "ended"].forEach((t) => au.addEventListener(t, () => { sync(); showBar(); }));
+    const showBar = () => { np.classList.toggle("crc-show", !heroIn && !!au.src && !au.error && (!au.paused || au.currentTime > 0)); np.setAttribute("aria-hidden", !np.classList.contains("crc-show")); np.inert = !np.classList.contains("crc-show"); };
+    ["play", "pause", "ended", "error"].forEach((t) => au.addEventListener(t, () => { sync(); showBar(); }));
     new IntersectionObserver((es) => { heroIn = es[0].isIntersecting; showBar(); }).observe(hero);
 
     // RSS: copy the feed address instead of opening raw XML.

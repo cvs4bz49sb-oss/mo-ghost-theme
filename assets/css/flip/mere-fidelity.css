@@ -224,9 +224,14 @@ html.flip-2027 .mf-page .mf-tp a[aria-current] { background-size: 100% 2px }
 /* The site's phone tab bar (partials/app-tabbar.hbs) is 53px plus the safe area at 840px and below. */
 @media (max-width: 840px) {
   html.flip-2027 .mf-page .mf-dock { bottom: calc(53px + env(safe-area-inset-bottom, 0px)) }
+  html.flip-2027.has-eoy-bar .mf-page .mf-dock { bottom: calc(53px + env(safe-area-inset-bottom, 0px) + var(--eoy-bar-h, 0px)) }
 }
 /* Host names link to their contributor pages, as on the live page. */
 html.flip-2027 .mf-page .mf-host h3 a, html.flip-2027 .mf-page .mf-with b a { font-weight: inherit; text-decoration: none }
 html.flip-2027 .mf-page .mf-host h3 a:hover, html.flip-2027 .mf-page .mf-with b a:hover { text-decoration: underline; text-decoration-color: var(--olive); text-decoration-thickness: 2px; text-underline-offset: 6px }
 /* The reset above also drops the browser's [hidden] rule; put it back last so it wins ties. */
 html.flip-2027 .mf-page [hidden] { display: none }
+/* The site's year-end bar (eoy-bar-v3.js, z-index 900) is fixed to the same bottom edge: the player sits above it while it shows (phones: in the 840px block above). */
+@media (min-width: 841px) {
+  html.flip-2027.has-eoy-bar .mf-page .mf-dock { bottom: var(--eoy-bar-h, 0px) }
+}
