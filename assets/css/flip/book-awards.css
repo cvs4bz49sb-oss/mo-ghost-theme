@@ -64,6 +64,7 @@ html.flip-2027 .ba-boty { background: var(--terra); color: var(--paper); padding
 html.flip-2027 .ba-boty .ba-pw { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 96px); align-items: center }
 html.flip-2027 .ba-boty h2 { margin: 0 0 .5em; font: 400 clamp(52px, 8.4vw, 136px)/.86 var(--fell) }
 html.flip-2027 .ba-boty h2 span { display: block } html.flip-2027 .ba-boty h2 span + span { color: var(--ink) }
+html.flip-2027 .ba-rule { display: block; width: clamp(200px, 20vw, 300px); aspect-ratio: 447 / 36; margin: -.2em 0 clamp(22px, 2.4vw, 34px); background: var(--ink); -webkit-mask: url("../../images/flip/book-awards/laurel-rule.svg") center / contain no-repeat; mask: url("../../images/flip/book-awards/laurel-rule.svg") center / contain no-repeat }
 html.flip-2027 .ba-boty h3 { margin: 0; font: 400 clamp(30px, 3vw, 46px)/1.05 var(--fell) }
 html.flip-2027 .ba-boty .ba-by { margin: .5em 0 0; font-size: 18px; line-height: normal } html.flip-2027 .ba-boty .ba-by span { display: block; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; opacity: .8; margin-top: 2px }
 html.flip-2027 .ba-boty .ba-ct { max-width: 36em; font-size: 19px; line-height: 1.6 }
@@ -112,6 +113,8 @@ html.flip-2027 .ba-nt--win { grid-column: var(--win) } html.flip-2027 .ba-nt--co
 html.flip-2027 .ba-tier { margin: 0 0 .7em; font-size: 12px; line-height: normal; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--giltd) }
 html.flip-2027 :is(.ba-plate--church, .ba-plate--formation) .ba-tier { color: var(--gilt) }
 html.flip-2027 .ba-nt--com .ba-tier { color: inherit; opacity: .7 }
+html.flip-2027 .ba-tier::before { content: ""; display: inline-block; width: 1.75em; height: 1.5em; margin: -.3em .6em 0 0; vertical-align: middle; background: currentColor; -webkit-mask: url("../../images/flip/book-awards/laurel-wreath.svg") center / contain no-repeat; mask: url("../../images/flip/book-awards/laurel-wreath.svg") center / contain no-repeat }
+html.flip-2027 .ba-nt--com .ba-tier::before { width: 1.05em; -webkit-mask-image: url("../../images/flip/book-awards/laurel-sprig.svg"); mask-image: url("../../images/flip/book-awards/laurel-sprig.svg") }
 html.flip-2027 .ba-nt h3 { margin: 0; font: 400 clamp(28px, 2.6vw, 40px)/1.05 var(--fell) }
 html.flip-2027 .ba-nt--com h3 { font-size: clamp(24px, 2vw, 30px) }
 html.flip-2027 .ba-nt .ba-by { margin: .5em 0 0; font-size: 17px; line-height: normal } html.flip-2027 .ba-nt .ba-by span { display: block; margin-top: 2px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .75 }
