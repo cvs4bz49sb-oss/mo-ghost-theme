@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&display=swap">
 <link rel="stylesheet" href="{{asset "css/flip/tfr-core.css"}}&amp;frv=149525c72e38da31" />
-<link rel="stylesheet" href="{{asset "css/flip/tfr-scripture.css"}}&amp;frv=f1d177e2ab412422" />
+<link rel="stylesheet" href="{{asset "css/flip/tfr-scripture.css"}}&amp;frv=337604e939c97a19" />
 {{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/scripture/ — the Scripture reader, rebuilt (Ian, 2026-09-22). The whole chapter is typeset as the old
@@ -170,7 +170,9 @@
 <link rel="stylesheet" href="{{asset "css/scripture-pane-skin.css"}}&amp;frv=affc2208f3a17bac">
 <script defer src="{{asset "js/page/commentary-pages.js"}}&amp;frv=f69313482cd412f6"></script>
 <script defer src="{{asset "js/page/commentary-anchor.js"}}&amp;frv=fcb395ea01476fb2"></script>
-<script defer src="{{asset "js/page/commentary-pane.js"}}&amp;frv=80b9fc773404f27f"></script>
+<script defer src="{{asset "js/page/commentary-pane.js"}}&amp;frv=1a3b3814a5644256"></script>
 <script defer src="{{asset "js/app-scripture.js"}}&amp;frv=6fe5dd791935db35"></script>
+{{!-- 2027: one commentator picker over the pane's key commentaries (Ian, Dec 5). After the pane and the phone sheet, which it builds on. --}}
+{{#> flip/new}}<script defer src="{{asset "js/flip/tfr-scripture.js"}}&amp;frv=c54563d869d577ec"></script>{{/flip/new}}
 {{!-- The 2027 design's support band and beta strip, as _beta-band renders them. Only the new half: the old page never had the band. --}}
 {{#> flip/new}}{{> "flip/tfr-support"}}{{/flip/new}}

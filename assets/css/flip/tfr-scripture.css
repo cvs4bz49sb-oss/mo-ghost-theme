@@ -384,6 +384,152 @@ html.flip-2027.flip-2027[data-sd-theme="dark"] .sd :is(.sd-side, .cp-pane, .sd-c
 html.flip-2027.flip-2027[data-sd-theme="dark"] .sd :is(.sd-side, .cp-pane, .sd-comm-panel) button[aria-checked="true"],
 html.flip-2027.flip-2027[data-sd-theme="dark"] .sd :is(.sd-side, .cp-pane, .sd-comm-panel) button.is-active:not(.cp-tabs > *) { background: #EDE5D2; border-color: #EDE5D2; color: #211912; }
 
+/* ── The commentator picker (js/flip/tfr-scripture.js) ─────────────── */
+/* One control chooses the commentary: ‹ the commentator and the work ›, the middle opening the list. The pane's chip rows, its
+   current-work card and Change are its source and stay in the page unseen. The pane's own list (every commentary on the chapter)
+   still opens from the bar's Commentaries and from the picker's foot, with its Hide list. */
+html.flip-2027 .sd .cp-pane .cp-keys,
+html.flip-2027 .sd .cp-pane .cp-cur,
+html.flip-2027 .sd .cp-pane.sd-sheet .cp-tabs > .sd-sh-sel { display: none; }
+html.flip-2027 .sd .cp-pane .cp-pickwrap:has(> .cp-list:not([hidden])) > .cp-cur { display: flex; justify-content: flex-end; padding: 8px 0 0; border: 0; }
+html.flip-2027 .sd .cp-pane .cp-pickwrap:has(> .cp-list:not([hidden])) .cp-cur-id { display: none; }
+html.flip-2027 .sd .cp-pane .fx-cm { position: relative; margin: 4px 0 0; }
+html.flip-2027 .sd .cp-pane .fx-cm-bar {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  border: 1px solid rgba(33, 25, 18, .36);
+  border-radius: 3px;
+  background: var(--cp-paper);
+}
+html.flip-2027 .sd .cp-pane .fx-cm-bar > button {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--cp-ink);
+  cursor: pointer;
+}
+html.flip-2027 .sd .cp-pane .fx-cm-bar > .fx-cm-step { justify-content: center; }
+html.flip-2027 .sd .cp-pane .fx-cm-step + .fx-cm-pick { border-left: 1px solid rgba(33, 25, 18, .36); border-right: 1px solid rgba(33, 25, 18, .36); }
+html.flip-2027 .sd .cp-pane .fx-cm-step:disabled { color: rgba(33, 25, 18, .28); cursor: default; }
+html.flip-2027 .sd .cp-pane .fx-cm-bar > button:not(:disabled):hover { background: rgba(33, 25, 18, .045); }
+html.flip-2027 .sd .cp-pane .fx-cm-bar > button:focus-visible { outline: 3px solid var(--t-ochre); outline-offset: -3px; }
+html.flip-2027 .sd .cp-pane .fx-cm-bar > .fx-cm-pick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "who caret" "what caret";
+  align-content: center;
+  column-gap: 12px;
+  padding: 8px 14px;
+  text-align: left;
+}
+html.flip-2027 .sd .cp-pane .fx-cm-who { grid-area: who; font: 600 17px/1.3 var(--t-ss); color: var(--cp-ink); }
+html.flip-2027 .sd .cp-pane .fx-cm-what { grid-area: what; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 400 14px/1.35 var(--t-ss); color: var(--cp-muted); }
+html.flip-2027 .sd .cp-pane .fx-cm-caret { grid-area: caret; align-self: center; color: var(--cp-muted); }
+html.flip-2027 .sd .cp-pane .fx-cm-pick[aria-expanded="true"] .fx-cm-caret { transform: rotate(180deg); }
+
+/* The list: a popover under the bar on a wide screen. */
+html.flip-2027 .sd .cp-pane .fx-cm-pop {
+  position: absolute;
+  z-index: 19;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: min(64vh, 560px);
+  border: 1px solid rgba(33, 25, 18, .36);
+  border-radius: 3px;
+  background: var(--cp-paper);
+  box-shadow: 0 18px 36px -22px rgba(33, 25, 18, .55);
+}
+html.flip-2027 .sd .cp-pane .fx-cm-pop[hidden],
+html.flip-2027 .sd .cp-pane .fx-cm-pop [hidden] { display: none; }
+html.flip-2027 .sd .cp-pane .fx-cm-find { padding: 12px 12px 8px; border-bottom: 1px solid var(--cp-rule); }
+html.flip-2027 .sd .cp-pane .fx-cm-find input {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(33, 25, 18, .36);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--cp-ink);
+  font: 400 16px var(--t-ss);
+}
+html.flip-2027 .sd .cp-pane .fx-cm-find input:focus { outline: 3px solid var(--t-ochre); outline-offset: 1px; border-color: var(--cp-ink); }
+html.flip-2027 .sd .cp-pane .fx-cm-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 0 8px; }
+html.flip-2027 .sd .cp-pane .fx-cm-list:focus-visible { outline: 3px solid var(--t-ochre); outline-offset: -3px; }
+html.flip-2027 .sd .cp-pane .fx-cm-era {
+  margin: 0;
+  padding: 16px 16px 6px;
+  font: 600 12px/1.3 var(--t-ss);
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--t-madder);
+}
+html.flip-2027 .sd .cp-pane .fx-cm-opt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  padding: 8px 16px;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+}
+html.flip-2027 .sd .cp-pane .fx-cm-opt.is-active { background: rgba(33, 25, 18, .06); }
+html.flip-2027 .sd .cp-pane .fx-cm-opt[aria-selected="true"] { border-left-color: var(--t-ochre); background: rgba(196, 152, 63, .18); }
+html.flip-2027 .sd .cp-pane .fx-cm-name { font: 600 16px/1.35 var(--t-ss); color: var(--cp-ink); }
+html.flip-2027 .sd .cp-pane .fx-cm-cen { font: 400 13.5px/1.6 var(--t-ss); color: var(--cp-muted); font-variant-numeric: lining-nums; white-space: nowrap; }
+html.flip-2027 .sd .cp-pane .fx-cm-work { grid-column: 1 / -1; font: 400 14px/1.4 var(--t-ss); color: var(--cp-muted); }
+html.flip-2027 .sd .cp-pane .fx-cm-none { margin: 0; padding: 14px 16px; font-size: 15px; color: var(--cp-muted); }
+html.flip-2027 .sd .cp-pane .fx-cm-all {
+  flex: none;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-top: 1px solid var(--cp-rule);
+  border-radius: 0;
+  background: none;
+  color: var(--cp-ink);
+  font: 600 15px/1.3 var(--t-ss);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--t-ochre);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+html.flip-2027 .sd .cp-pane .fx-cm-all:hover { background: rgba(33, 25, 18, .045); }
+html.flip-2027 .sd .cp-pane .fx-cm-all:focus-visible { outline: 3px solid var(--t-ochre); outline-offset: -3px; }
+
+html.flip-2027[data-sd-theme="dark"] .sd .cp-pane :is(.fx-cm-bar, .fx-cm-bar > .fx-cm-pick, .fx-cm-pop, .fx-cm-find input) { border-color: rgba(237, 229, 210, .42); }
+html.flip-2027[data-sd-theme="dark"] .sd .cp-pane .fx-cm-find input { background: rgba(237, 229, 210, .08); }
+html.flip-2027[data-sd-theme="dark"] .sd .cp-pane .fx-cm-step:disabled { color: rgba(237, 229, 210, .3); }
+html.flip-2027[data-sd-theme="dark"] .sd .cp-pane :is(.fx-cm-bar > button:not(:disabled):hover, .fx-cm-opt.is-active, .fx-cm-all:hover) { background: rgba(237, 229, 210, .07); }
+html.flip-2027[data-sd-theme="dark"] .sd .cp-pane .fx-cm-opt[aria-selected="true"] { background: rgba(196, 152, 63, .24); }
+html.flip-2027[data-sd-theme="dark"] .sd .cp-pane .fx-cm-era { color: var(--t-ochre); }
+html.flip-2027[data-sd-theme="dark"] .sd .cp-pane .fx-cm-pop { box-shadow: 0 18px 36px -18px rgba(0, 0, 0, .8); }
+
+/* English | Latin, only where both are printed (commentary-pane.js hides it otherwise): small, at the note's top right. */
+html.flip-2027 .sd .cp-pane .cp-lang { display: flex; width: max-content; margin: 14px 0 0 auto; }
+html.flip-2027 .sd .cp-pane .cp-lang[hidden] { display: none; }
+html.flip-2027 .sd .cp-pane .cp-lang button { min-height: 32px; padding: 0 10px; font: 600 13px/1 var(--t-ss); }
+
+/* The note's source line under the note. The pane's own line above it keeps its place unseen, as the point a note is brought to. */
+html.flip-2027 .sd .cp-pane > .cp-where.fx-cm-where { align-self: start; visibility: hidden; height: 0; margin: 0; padding: 0; border: 0; overflow: hidden; }
+html.flip-2027 .sd .cp-pane > .fx-cm-src { margin: 12px 0 0; padding: 0 0 14px; border-bottom: 1px solid var(--cp-rule); font: 400 14px/1.45 var(--t-ss); color: var(--cp-muted); }
+html.flip-2027 .sd .cp-pane > .fx-cm-src:empty,
+html.flip-2027 .sd .cp-pane:not([data-tab="c"]) > .fx-cm-src { display: none; }
+html.flip-2027 .sd .cp-pane > .fx-cm-src .cp-go { white-space: nowrap; }
+html.flip-2027 .sd .cp-pane .cp-body { margin-top: 10px; }
+
+/* The verse needs no instruction: it is a button with a hover and a chosen state. */
+html.flip-2027 .sd .sd-hint { display: none; }
+
 /* ── The Verse Desk ─────────────────────────────────────────────────── */
 html.flip-2027 .sd .sd-desk { max-width: 1440px; padding-inline: max(16px, 4vw); padding-top: clamp(30px, 3.6vw, 52px); }
 html.flip-2027 .sd .sd-desk .sd-desk-head {
@@ -504,6 +650,29 @@ html.flip-2027 .tfr-account-dialog a {
   html.flip-2027 .sd .bible-controls-nav { flex: none; width: auto; margin: 0; justify-content: flex-start; }
   html.flip-2027 .sd .sd-comm-toggle { margin-left: 0; }
   html.flip-2027 .sd .sd-side { border-top-width: 2px; }
+  /* The sheet over the text has a ground (the rule above made the pane transparent, and the chapter showed through it). */
+  html.flip-2027.flip-2027 .sd .cp-pane.sd-sheet { background: var(--cp-paper); }
+  html.flip-2027.flip-2027 .sd .cp-pane.sd-sheet > .cp-tabs > button:not(.cp-desk) { padding: 0 1px; font-size: 13.5px; }
+  /* The commentator bar in the sheet's pinned row of views; the list is the sheet while it is open. */
+  html.flip-2027 .sd .cp-pane.sd-sheet .cp-tabs > .fx-cm-bar { grid-column: 1 / -1; margin: 8px 0 4px; }
+  html.flip-2027 .sd .cp-pane.sd-sheet:not([data-tab="c"]) .cp-tabs > .fx-cm-bar { display: none; }
+  html.flip-2027 .sd .cp-pane.sd-sheet .fx-cm-bar > button { min-height: 52px; }
+  html.flip-2027 .sd .cp-pane.sd-sheet .fx-cm-pick { padding: 6px 10px; }
+  html.flip-2027 .sd .cp-pane.sd-sheet .fx-cm-who { font-size: 16px; }
+  html.flip-2027 .sd .cp-pane.sd-sheet .fx-cm { grid-area: list; margin: 0; }
+  html.flip-2027 .sd .cp-pane.sd-sheet .fx-cm-pop { position: static; max-height: none; border: 0; border-radius: 0; box-shadow: none; }
+  html.flip-2027 .sd .cp-pane.sd-sheet .fx-cm-find { padding: 4px 0 8px; }
+  html.flip-2027 .sd .cp-pane.sd-sheet .fx-cm-list { overflow: visible; }
+  html.flip-2027 .sd .cp-pane.sd-sheet .fx-cm-era { padding-left: 0; padding-right: 0; }
+  html.flip-2027 .sd .cp-pane.sd-sheet .fx-cm-opt { min-height: 44px; margin-left: -13px; padding: 8px 0 8px 10px; }
+  html.flip-2027 .sd .cp-pane.sd-sheet .fx-cm-all { padding: 0; }
+  html.flip-2027 .sd .cp-pane.sd-sheet:has(.fx-cm-pop:not([hidden])) > :is(.cp-where, .cp-body, .fx-cm-src, .sd-sh-read, .cp-creeds, .cp-rec, .cp-foot, .sd-sh-desk, .cp-tell),
+  html.flip-2027 .sd .cp-pane.sd-sheet:has(.fx-cm-pop:not([hidden])) .cp-lang { display: none; }
+  /* the source line, with its Open in the reader, under the note: the sheet's own copy of the link goes */
+  html.flip-2027 .sd .cp-pane.sd-sheet > .fx-cm-src { grid-area: read; margin: 12px 0 4px; }
+  html.flip-2027.flip-2027 body .cp-pane.sd-sheet > .fx-cm-src :is(.cp-where-who, .cp-go) { display: inline; }
+  html.flip-2027.flip-2027 body .cp-pane.sd-sheet > .sd-sh-read { display: none; }
+  html.flip-2027 .sd .cp-pane.sd-sheet .cp-lang { margin: 0 0 8px auto; }
 }
 @media (max-width: 560px) {
   html.flip-2027 .fx-scr-try { gap: 6px 14px; }
