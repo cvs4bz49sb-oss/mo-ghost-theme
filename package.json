@@ -58,7 +58,7 @@
     "build:confession-proofs": "node scripts/build-confession-proofs.mjs",
     "check:confession-proofs": "node scripts/build-confession-proofs.mjs --check",
     "check:conflicts": "node scripts/check-conflict-markers.mjs",
-    "check:flip-gate": "node scripts/check-flip-gate.mjs --self-test && node scripts/check-flip-gate.mjs && node scripts/check-flip-layers.mjs --self-test && node scripts/check-flip-layers.mjs && node scripts/check-bookshop-affiliate.mjs",
+    "check:flip-gate": "node scripts/check-flip-gate.mjs --self-test && node scripts/check-flip-gate.mjs && node scripts/check-flip-layers.mjs --self-test && node scripts/check-flip-layers.mjs && node scripts/check-bookshop-affiliate.mjs && node scripts/check-cp-text-clean.mjs",
     "check:linker": "node scripts/check-scripture-linker.mjs",
     "check:diagrams": "node scripts/check-brace-diagrams.mjs",
     "check:modernize": "node scripts/check-modernize.mjs",
