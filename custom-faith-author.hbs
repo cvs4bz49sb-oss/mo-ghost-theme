@@ -39,6 +39,12 @@
 <link rel="stylesheet" href="{{asset "css/tfr-portrait.css"}}&amp;frv=d4ff8b388d554c3d">
 <link rel="stylesheet" href="{{asset "css/faith-author-redesign.css"}}&amp;frv=1912517e3865d755">
 <link rel="stylesheet" href="{{asset "css/mo-articles-module.css"}}&amp;frv=2625886e3c465b55" />
+{{!-- The 2027 design (Jan 1 flip, staff preview first): the umber plate and the room restyled to the TFR system. Last, so it wins. --}}
+{{#> flip/new}}
+<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="{{asset "css/flip/tfr-core.css"}}">
+<link rel="stylesheet" href="{{asset "css/flip/tfr-author.css"}}">
+{{/flip/new}}
 {{/contentFor}}
 
 {{!-- /the-faith-received/author/ — every author's room, ported.
@@ -80,13 +86,32 @@
      author. The room prints the author's own name a few lines down,
      and a hero that repeated it would say the same thing twice and be
      wrong on the index, which lists everybody. --}}
-<section class="bhero bhero--tool">
+{{#> flip/old}}
+<section class="bhero bhero--tool flip-old">
   <div class="bhero-inner container">
     <p class="bhero-kicker"><a href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> Authors</p>
     <h1>Authors</h1>
     <p class="bhero-sub">Read the tradition by the people who wrote it. Each author&rsquo;s room gathers their works, the positions drawn from them, the Scripture they cite, and the authors who cite them.</p>
   </div>
 </section>
+{{/flip/old}}
+{{!-- The 2027 plate. It names the section, as the old header did, and
+     shows on the directory and the work pages. On an author's room the
+     room's own head (crumbs, name, dates, portrait) becomes the plate
+     instead, painted umber by tfr-author.css, and this one steps aside,
+     so the page keeps one h1 (the author's name) and nothing moves in
+     the DOM the port and faith-author-redesign.js draw. --}}
+{{#> flip/new}}
+<header class="fx-plate fx-author-plate flip-new" data-fx-ground="umber" data-hm-section="plate">
+  <div class="fx-wrap">
+    <div class="fx-plate-body">
+      <p class="fx-crumb"><a href="/the-faith-received/">The Faith Received</a> &middot; Authors</p>
+      <h1>Authors</h1>
+      <p class="fx-lede">Read the tradition by the people who wrote it. Each author&rsquo;s room gathers their works, the positions drawn from them, the Scripture they cite, and the authors who cite them.</p>
+    </div>
+  </div>
+</header>
+{{/flip/new}}
 <script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
 <script src="{{asset "js/port/scripture-tools.js"}}&amp;frv=2bc199fc13bb8f71"></script>
 <link rel="stylesheet" href="{{asset "css/port/verse-research.css"}}&amp;frv=0eb817045094dba0">
