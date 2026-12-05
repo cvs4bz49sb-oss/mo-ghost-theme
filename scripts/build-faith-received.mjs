@@ -1612,9 +1612,9 @@ const memorizeLabel = (title) => `Memorize ${title.replace(/^The /, "the ")}`;
 // auto-open-on-anchor handler, and the print handler.
 const TEMPLATE_DIR = path.join(ROOT);
 // The 2027 design (flip_2027 switch, STAFF-SWITCH.md in MOCA): these documents and their Memorize pages load
-// assets/css/flip/tfr-docs.css and the system fonts inside {{#> flip/new}}. The other generated pages are not in it.
+// assets/css/flip/tfr-docs.css inside {{#> flip/new}} (the rail brings tfr-system.css and its fonts). The other generated pages are not in it.
 const FLIP_DOCS = new Set(["apostles-creed", "nicene-creed", "athanasian", "chalcedonian", "heidelberg", "belgic", "augsburg", "thirty-nine-articles", "1689", "westminster-shorter", "westminster-larger", "lausanne", "1928-bcp"]);
-const FLIP_HEAD = `{{#> flip/new}}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"><link rel="stylesheet" href="{{asset "css/flip/tfr-docs.css"}}">{{/flip/new}}\n`;
+const FLIP_HEAD = `{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-docs.css"}}">{{/flip/new}}\n`;
 const FORWARDS = JSON.parse(await readFile(path.join(ROOT, "assets/data/faith-received/work-forwards.json"), "utf8")).works || {};
 for (const m of MEMORIZE_TARGETS) {
   const meta = metaBlock(
