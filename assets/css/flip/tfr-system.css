@@ -490,7 +490,10 @@ html.flip-2027 .tfr-rail .tfr-rail-dd a[aria-current="page"] .tfr-dd-name { colo
 html.flip-2027 .tfr-rail .tfr-rail-dd a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px }
 html.flip-2027 .tfr-rail .tfr-rail-dd--more .tfr-dd-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 260px) }
 /* The More panel's first two columns repeat what the row already shows above 640px. */
-@media (min-width: 641px) { html.flip-2027 .tfr-rail .tfr-rail-dd--more .tfr-more-phone { display: none } }
+@media (min-width: 641px) {
+  html.flip-2027 .tfr-rail .tfr-rail-dd--more .tfr-more-phone { display: none }
+  html.flip-2027 .tfr-rail .tfr-rail-dd--more .tfr-more-phone + .tfr-dd-col:not(.tfr-more-phone) { padding-left: 0; border-left: 0 }
+}
 @media (max-width: 1100px) {
   html.flip-2027 .tfr-rail .tfr-rail-items > li:nth-child(n+5) { display: none }
   html.flip-2027 .tfr-rail .tfr-rail-items > li.tfr-rail-more { display: flex }
@@ -531,6 +534,7 @@ html.flip-2027 .t-betastrip button { min-height: 44px; padding: 0; border: 0; ba
 /* ============ 20. Research gate (faith-received/_research-gate: a signed-out research tool) ============ */
 /* The tool's own title header, then the account panel the mockups draw for every gate: linen with grain, the seal,
    the ask in IM Fell. The button and Sign in keep data-feature-gate and data-portal. */
+html.flip-2027 .t-title h1 + .t-lede { margin-top: 12px }
 html.flip-2027 .t-gate { padding-block: clamp(36px, 5vw, 72px) clamp(56px, 7vw, 104px) }
 html.flip-2027 .t-gatebox { width: min(560px, 100%); padding: clamp(26px, 4vw, 44px); border-radius: var(--t-r) }
 html.flip-2027 .t-gatebox .t-seal { --t-seal: 72px; margin-bottom: 16px }
@@ -570,6 +574,8 @@ html.flip-2027 .tfr-account-form .digest-submit:hover,
 html.flip-2027 #page .tfr-account-form .digest-submit:hover,
 html.flip-2027 .tfr-gate-band .digest-submit:hover { background: var(--t-ultra); border-color: var(--t-ultra); color: var(--t-linen) }
 html.flip-2027 .tfr-account-form .digest-status.is-error { color: var(--t-madder) }
+html.flip-2027 :is(.tfr-account-form, .tfr-gate-band) .digest-field input::placeholder { color: var(--t-fg-3); font-style: normal }
+html.flip-2027 :is(.tfr-account-form, .tfr-gate-band) .digest-submit::after { content: none }
 
 /* ============ 22. Beta gate (faith-received/_beta-gate: the older signup band on port-pins and dead pages) ============ */
 html.flip-2027 .tfr-gate-band { background: var(--t-page); color: var(--t-ink); font-family: var(--t-ss); border-top: 2px solid var(--t-rule-3) }
@@ -585,9 +591,9 @@ html.flip-2027 .faith-ask-door .faith-ask-door-title { margin: 0 0 14px; font: 4
 html.flip-2027 .faith-ask-door .faith-ask-door-body { max-width: 34em; margin: 0 0 clamp(22px, 3vw, 36px); color: var(--t-fg-2); font-size: var(--t-l); line-height: 1.55 }
 html.flip-2027 .faith-ask-door .faith-ask-door-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 56px); margin-bottom: clamp(22px, 3vw, 36px) }
 html.flip-2027 .faith-ask-door .faith-ask-door-card { padding: 0; border: 0; border-top: 2px solid var(--t-rule-3); border-radius: 0; background: none; box-shadow: none }
-html.flip-2027 .faith-ask-door .faith-ask-door-card h3 { margin: 0; padding: 10px 0 8px; font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase }
+html.flip-2027 .faith-ask-door .faith-ask-door-card h3 { margin: 0; padding: 10px 0 8px; color: var(--t-ink); font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase }
 html.flip-2027 .faith-ask-door .faith-ask-door-card ul { margin: 0; padding: 0; list-style: none }
-html.flip-2027 .faith-ask-door .faith-ask-door-card li { padding: 10px 0; border-bottom: 1px solid var(--t-rule); font-size: var(--t-m); line-height: 1.5 }
+html.flip-2027 .faith-ask-door .faith-ask-door-card li { margin: 0; padding: 10px 0; border: 0; border-bottom: 1px solid var(--t-rule); font-size: var(--t-m); line-height: 1.5 }
 html.flip-2027 .faith-ask-door .fr-plan-open { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid var(--t-ink); border-radius: var(--t-r); background: var(--t-ink); color: var(--t-page); font: 600 var(--t-s)/1 var(--t-ss); letter-spacing: 0; text-transform: none; text-decoration: none }
 html.flip-2027 .faith-ask-door .fr-plan-open:hover { background: var(--t-ultra); border-color: var(--t-ultra); color: var(--t-linen) }
 @media (max-width: 640px) { html.flip-2027 .faith-ask-door .faith-ask-door-cards { grid-template-columns: minmax(0, 1fr); row-gap: 24px } }
