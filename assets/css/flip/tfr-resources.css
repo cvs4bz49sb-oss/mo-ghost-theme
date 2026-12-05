@@ -13,7 +13,7 @@ html.flip-2027 .res-plate > .t-wrap { align-items: center }
 html.flip-2027 .res-plate h1 { padding-bottom: clamp(16px, 2vw, 26px) }
 html.flip-2027 .res-plate .t-lede { margin: 0; color: var(--t-fg-2) }
 html.flip-2027 .res-art { width: clamp(200px, 21vw, 320px); margin-right: 2% }
-html.flip-2027 .res-art .t-blk { background: var(--t-ochre) }
+html.flip-2027 .res-art .t-blk { height: 92%; background: var(--t-ochre) }
 html.flip-2027 .res-art .res-frame { position: relative; z-index: 1; display: block; padding: 6px; border: 1px solid var(--t-rule-2); border-radius: 6px }
 html.flip-2027 .res-art img { border-radius: 6px }
 html.flip-2027 .res-art figcaption { color: var(--t-fg-2) }
@@ -71,7 +71,7 @@ html.flip-2027 .fr-res .fr-res-grid { display: block; margin: 8px 0 0; border-to
 html.flip-2027 .fr-res .fr-res-h + .fr-res-grid { margin-top: 0; border-top: 1px solid var(--t-rule) }
 html.flip-2027 .fr-res .fr-res-card { border-bottom: 1px solid var(--t-rule); contain-intrinsic-size: auto 150px }
 html.flip-2027 .fr-res .fr-res-cardlink {
-  display: grid; grid-template-columns: minmax(0, 1fr) clamp(150px, 17vw, 192px); column-gap: clamp(20px, 3vw, 40px);
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(132px, 13vw, 168px); column-gap: clamp(20px, 3vw, 40px);
   grid-template-rows: repeat(5, auto) 1fr; align-content: start; padding: 18px 0 20px; color: var(--t-ink);
 }
 html.flip-2027 .fr-res .fr-res-cardlink > * { grid-column: 1 }
@@ -95,7 +95,7 @@ html.flip-2027 .fr-res .fr-res-link { font: 600 var(--t-m) var(--t-ss); color: v
 html.flip-2027 .fr-res .fr-res-link:hover { color: var(--t-madder) }
 
 @media (max-width: 640px) {
-  html.flip-2027 .res-plate .t-art { width: 52%; margin-top: 20px }
+  html.flip-2027 .res-plate .t-art { width: 44%; margin-top: 20px }
   html.flip-2027 .fr-res .fr-res-controls { flex-direction: column; align-items: start; gap: 0 }
   html.flip-2027 .fr-res .fr-res-group { gap: 0 16px }
   html.flip-2027 .fr-res .fr-res-cardlink { grid-template-columns: minmax(0, 1fr) 104px; column-gap: 16px; padding: 14px 0 16px }
