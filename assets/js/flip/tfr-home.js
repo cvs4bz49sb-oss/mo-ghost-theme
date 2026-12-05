@@ -12,10 +12,10 @@
   const ORD = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth', 'Ninth', 'Tenth', 'Eleventh', 'Twelfth',
     'Thirteenth', 'Fourteenth', 'Fifteenth', 'Sixteenth', 'Seventeenth', 'Eighteenth', 'Nineteenth', 'Twentieth'];
   const ERAS = [
-    { name: 'The Fathers', to: 5, ground: '#1E2D47' },
-    { name: 'The Middle Ages', to: 15, ground: '#56625E' },
-    { name: 'The Reformation', to: 16, ground: '#A3312A' },
-    { name: 'After the Reformation', to: 99, ground: '#5A3F27' },
+    { to: 5, ground: '#1E2D47' },
+    { to: 15, ground: '#56625E' },
+    { to: 16, ground: '#A3312A' },
+    { to: 99, ground: '#5A3F27' },
   ];
   const eraOf = (c) => ERAS.findIndex((e) => c <= e.to);
   const fmt = (n) => n.toLocaleString('en-US');
@@ -85,7 +85,7 @@
       drum: sec.querySelector('.tfrh-drum'),
       stage: sec.querySelector('.tfrh-stage'),
       grps: [...track.children], ticks: [...ruler.children], arts: [...sec.querySelectorAll('.tfrh-art')],
-      era: sec.querySelector('[data-tfrh-era]'), count: sec.querySelector('[data-tfrh-n]'), link: sec.querySelector('[data-tfrh-go]'),
+      count: sec.querySelector('[data-tfrh-n]'), link: sec.querySelector('[data-tfrh-go]'),
     };
   }
 
@@ -119,7 +119,6 @@
     C.grps.forEach((g, j) => { g.style.opacity = j === k ? 1 : 0.3; });
     C.ticks.forEach((t, j) => { t.classList.toggle('on', j === k); t.setAttribute('aria-pressed', String(j === k)); });
     C.arts.forEach((a, j) => a.classList.toggle('on', j === e));
-    C.era.textContent = ERAS[e].name;
     C.count.textContent = fmt(r.works) + ' works by ' + fmt(r.authors) + ' authors';
     C.link.textContent = 'Browse the ' + ORD[r.c - 1].toLowerCase() + ' century';
     C.link.href = '/the-faith-received/all-works/?collection=all&century=' + r.c;

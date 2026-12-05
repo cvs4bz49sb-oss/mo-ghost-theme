@@ -119,7 +119,6 @@ html.flip-2027 .tfrh-cent { position: relative; height: calc(var(--n, 20) * 30vh
 html.flip-2027 .tfrh-stage { position: sticky; top: calc(var(--flip-head, 80px) + var(--t-rail-stick, 0px)); height: calc(100vh - var(--flip-head, 80px) - var(--t-rail-stick, 0px)); height: calc(100svh - var(--flip-head, 80px) - var(--t-rail-stick, 0px)); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding-block: clamp(22px, 3.4vw, 46px) clamp(18px, 2.6vw, 34px) }
 html.flip-2027 .tfrh-cent-head { position: relative; z-index: 4; display: flex; justify-content: space-between; align-items: baseline; gap: 16px }
 html.flip-2027 .tfrh-cent-head h2 { margin: 0; font: 400 clamp(32px, 2.6vw, 38px)/1.1 var(--t-fell); color: var(--t-linen) }
-html.flip-2027 .tfrh-era { color: var(--t-ochre) }
 html.flip-2027 .tfrh-hr { display: flex; align-items: baseline; gap: clamp(14px, 2vw, 28px) }
 html.flip-2027 .tfrh-skip { font: 600 13px/1 var(--t-ss); letter-spacing: .04em; color: var(--t-linen); border: 1px solid rgba(237,229,210,.55); border-radius: var(--t-r); padding: 8px 12px; text-decoration: none; white-space: nowrap }
 html.flip-2027 .tfrh-skip:hover { background: var(--t-linen); color: var(--t-ink) }
@@ -142,13 +141,15 @@ html.flip-2027 .tfrh-ruler i { display: block; width: 100%; background: rgba(237
 html.flip-2027 .tfrh-ruler button.on i, html.flip-2027 .tfrh-ruler button:hover i { background: var(--t-ochre) }
 html.flip-2027 .tfrh-ruler button span { opacity: .7 }
 html.flip-2027 .tfrh-ruler button.on span { opacity: 1 }
-html.flip-2027 .tfrh-art { position: absolute; z-index: 3; right: var(--t-g); top: 12%; width: min(30%, calc(50vh * var(--r))); max-width: 420px; margin: 0; opacity: 0; transition: opacity .5s; pointer-events: none }
+/* A plate is also sized from the stage's height, so on a short window the plate, its block and its caption still end
+   above the names row (the drum, names and ruler take about 215px at the foot of the stage). */
+html.flip-2027 .tfrh-art { --stage: calc(100svh - var(--flip-head, 80px) - var(--t-rail-stick, 0px)); position: absolute; z-index: 3; right: var(--t-g); top: 12%; width: min(30%, calc(50vh * var(--r)), calc((var(--stage) * .83 - 250px) * var(--r))); max-width: 420px; margin: 0; opacity: 0; transition: opacity .5s; pointer-events: none }
 html.flip-2027 .tfrh-art.on { opacity: 1 }
 html.flip-2027 .tfrh-art .tfrh-blk { position: absolute; inset: 9% -10% -6% 12%; z-index: -1 }
 html.flip-2027 .tfrh-art img { box-shadow: 0 30px 50px -22px rgba(0,0,0,.55) }
 html.flip-2027 .tfrh-art--cut img { box-shadow: none; filter: drop-shadow(0 30px 30px rgba(0,0,0,.45)) }
 html.flip-2027 .tfrh-art--cut .tfrh-blk { inset: 30% 4% 8% 22% }
-html.flip-2027 .tfrh-art--wide { width: min(44%, calc(50vh * var(--r))); max-width: 640px; top: 16% }
+html.flip-2027 .tfrh-art--wide { width: min(44%, calc(50vh * var(--r)), calc((var(--stage) * .72 - 230px) * var(--r))); max-width: 640px; top: 16% }
 html.flip-2027 .tfrh-art--wide .tfrh-blk { inset: 18% -6% -14% 8% }
 html.flip-2027 .tfrh-art figcaption { position: absolute; left: 0; top: 106%; margin-top: 10px; font-size: 12.5px; opacity: .7; white-space: nowrap }
 html.flip-2027 .tfrh-art--cut figcaption { left: 16%; top: 100% }

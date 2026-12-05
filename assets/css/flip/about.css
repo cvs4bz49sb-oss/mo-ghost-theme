@@ -32,9 +32,7 @@ html.flip-2027 .ab-prose p { font-size:19px; line-height:1.65 } html.flip-2027 .
 html.flip-2027 .ab-hero { position:relative; background:var(--tan); padding-top:clamp(36px, 5vw, 80px) }
 html.flip-2027 .ab-hero::after, html.flip-2027 .ab-name::after, html.flip-2027 .ab-fam::after, html.flip-2027 .ab-join::after { content:""; position:absolute; inset:0; background:url("../../images/flip/tfr/grain.webp") 0 0/1000px 500px; mix-blend-mode:multiply; opacity:.22; pointer-events:none }
 html.flip-2027 .ab-hero-in { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0, 7fr) minmax(0, 5fr); gap:clamp(28px, 4vw, 64px); align-items:end }
-html.flip-2027 .ab-kicker { display:flex; align-items:center; gap:10px; font:600 13px/1 var(--ss); letter-spacing:.18em; text-transform:uppercase; color:var(--deep) }
-html.flip-2027 .ab-dot { width:8px; height:8px; background:var(--deep); border-radius:50% }
-html.flip-2027 .ab-hero h1 { margin-top:22px; font:400 clamp(40px, 5.3vw, 86px)/1.02 var(--fell); letter-spacing:-.012em }
+html.flip-2027 .ab-hero h1 { font:400 clamp(40px, 5.3vw, 86px)/1.02 var(--fell); letter-spacing:-.012em }
 html.flip-2027 .ab-hero-sub { margin-top:26px; max-width:34em; font-size:clamp(18px, 1.5vw, 21px); line-height:1.55; color:#4A4440 }
 html.flip-2027 .ab-ctas { display:flex; flex-wrap:wrap; align-items:center; gap:14px 26px; margin-top:30px }
 html.flip-2027 .ab-hero-photo { align-self:stretch; min-height:420px; position:relative }
@@ -112,18 +110,18 @@ html.flip-2027 .ab-fam { position:relative; overflow:hidden; display:flex; align
 html.flip-2027 .ab-fam::after { z-index:0 }
 html.flip-2027 .ab-fam-in { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:40px clamp(40px, 6vw, 120px); align-items:center }
 html.flip-2027 .ab-mark { width:64px; height:64px; margin-bottom:22px }
-html.flip-2027 .ab-meta-l { font:600 13px/1.3 var(--ss); letter-spacing:.16em; text-transform:uppercase }
 html.flip-2027 .ab-fam h3 { margin-top:14px; font:400 clamp(46px, 5.8vw, 96px)/.95 var(--fell); letter-spacing:-.015em }
+html.flip-2027 .ab-fam-copy > h3:first-child { margin-top:0 }
 html.flip-2027 .ab-tagline { margin-top:18px !important; font:400 clamp(22px, 2vw, 30px)/1.2 var(--fell) }
 html.flip-2027 .ab-fam-body { margin-top:18px !important; font-size:18px; line-height:1.6; max-width:32em }
 html.flip-2027 .ab-fam-small { margin-top:12px !important; font-size:15px; opacity:.85 }
 html.flip-2027 .ab-fam-art img { margin:0 auto }
-html.flip-2027 .f-essays { background:var(--tan) } html.flip-2027 .f-essays .ab-meta-l { color:var(--deep) }
+html.flip-2027 .f-essays { background:var(--tan) }
 html.flip-2027 .ab-pillars { justify-self:end; text-align:right }
 html.flip-2027 .ab-pillars li + li { border-top:1px solid rgba(45,41,39,.18) }
 html.flip-2027 .ab-pillars a { display:block; padding:.08em 0; font:400 clamp(40px, 5vw, 80px)/1.12 var(--fell); text-decoration:none; color:var(--ink) }
 html.flip-2027 .ab-pillars a:hover { color:var(--deep) }
-html.flip-2027 .f-journal { background:var(--ink); color:var(--paper) } html.flip-2027 .f-journal .ab-meta-l { color:var(--terra) }
+html.flip-2027 .f-journal { background:var(--ink); color:var(--paper) }
 html.flip-2027 .ab-fam-photo { position:absolute; z-index:1; --fi:clamp(20px, 2.6vw, 40px); top:var(--fi); right:var(--fi); bottom:var(--fi); width:calc(50% - var(--fi)) }
 html.flip-2027 .ab-fam-photo img { width:100%; height:100%; object-fit:cover; object-position:50% 50% }
 html.flip-2027 .f-journal .ab-fam-in { grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) }
@@ -132,17 +130,17 @@ html.flip-2027 .ab-issues { display:grid; grid-template-columns:repeat(4, minmax
 html.flip-2027 .ab-issues a { display:block; text-decoration:none; color:#CFC6B8; font-size:12.5px; line-height:1.35 }
 html.flip-2027 .ab-issues img { width:100%; box-shadow:0 14px 24px -14px rgba(0,0,0,.9); margin-bottom:8px }
 html.flip-2027 .ab-issues a:hover img { outline:2px solid var(--terra); outline-offset:3px }
-html.flip-2027 .f-mf { background:#293038; color:#ECE9E1 } html.flip-2027 .f-mf .ab-meta-l { color:#B5B08A } html.flip-2027 .f-mf .ab-go { text-decoration-color:#B5B08A }
+html.flip-2027 .f-mf { background:#293038; color:#ECE9E1 } html.flip-2027 .f-mf .ab-go { text-decoration-color:#B5B08A }
 html.flip-2027 .f-mf h3 .mf-w1 { color:#ECE9E1 } html.flip-2027 .f-mf h3 .mf-w2 { color:#B5B08A } html.flip-2027 .f-mf .ab-tagline { color:#D9D5C8 }
 html.flip-2027 .ab-windows { position:relative; justify-self:center; width:min(100%, 460px); padding-bottom:12px }
 html.flip-2027 .ab-windows img { width:100% }
 html.flip-2027 .ab-oliveplank { position:absolute; left:-30%; right:-30%; bottom:0; height:14px; background:#B5B08A }
-html.flip-2027 .f-crc { background:#F5E7CC; color:#2D404F } html.flip-2027 .f-crc .ab-meta-l { color:#C63B1A } html.flip-2027 .f-crc .ab-go { text-decoration-color:#ED4E28 }
+html.flip-2027 .f-crc { background:#F5E7CC; color:#2D404F } html.flip-2027 .f-crc .ab-go { text-decoration-color:#ED4E28 }
 html.flip-2027 .f-crc h3, html.flip-2027 .f-crc .ab-tagline { font-family:var(--gar); font-weight:400 } html.flip-2027 .f-crc h3 { letter-spacing:-.01em }
 html.flip-2027 .ab-bust { position:relative; justify-self:center; width:min(100%, 360px); padding-bottom:12px }
 html.flip-2027 .ab-bust img { width:100% }
 html.flip-2027 .ab-redplank { position:absolute; left:-30%; right:-30%; bottom:0; height:14px; background:#ED4E28 }
-html.flip-2027 .f-dl { background:#ECE9E3; color:#3B2E25 } html.flip-2027 .f-dl .ab-meta-l { color:#9A6440 } html.flip-2027 .f-dl .ab-go { text-decoration-color:#9A6440 }
+html.flip-2027 .f-dl { background:#ECE9E3; color:#3B2E25 } html.flip-2027 .f-dl .ab-go { text-decoration-color:#9A6440 }
 html.flip-2027 .ab-dl-logo { width:min(100%, 380px); margin-top:6px }
 html.flip-2027 .ab-hours { width:100% }
 html.flip-2027 .ab-hours-bk { position:relative }
@@ -161,7 +159,7 @@ html.flip-2027 .ab-count { margin-top:18px; color:#EDE5D2; white-space:nowrap }
 html.flip-2027 .ab-count b { font:400 clamp(56px, 6.4vw, 108px)/.9 var(--fell); letter-spacing:-.02em; font-weight:400 }
 html.flip-2027 .ab-count span { font:400 clamp(28px, 3vw, 48px)/1 var(--fell); color:#C4983F }
 html.flip-2027 .ab-witness figcaption { margin-top:14px; color:#CFC7B4 }
-html.flip-2027 .f-ba { background:var(--ink); color:#EFE6D4 } html.flip-2027 .f-ba .ab-meta-l { color:#C9A24A } html.flip-2027 .f-ba h3 { color:#E3C77E }
+html.flip-2027 .f-ba { background:var(--ink); color:#EFE6D4 } html.flip-2027 .f-ba h3 { color:#E3C77E }
 html.flip-2027 .ab-seals { display:flex; flex-direction:column; align-items:center; gap:22px }
 html.flip-2027 .ab-boty { width:min(100%, 380px) }
 html.flip-2027 .ab-seals span { display:flex; gap:18px } html.flip-2027 .ab-seals span img { width:110px }
