@@ -1,0 +1,350 @@
+{{!-- About, 2027 design (FLIP-PREP §3.27). Approved mockup: MOCA website/previews/mo-pages-2026-12/about/
+     (build.mjs and NOTES.md), with Ian's ten Dec 4 revisions. Styles: assets/css/flip/about.css.
+     Script: assets/js/flip/about.js (the namesake on scroll, the stacking family bands).
+     Live hooks: the endorsers' engravings ([data-engrave], assets/js/engraved-portrait.js), the
+     subscribe form ([data-inline-signup], inline-signup.js in the site bundle) and the heatmap goals.
+     Staff links come from each person's Ghost author-* tag. The TFR count is the Dec 4 reading; the
+     catalogue total script is not loaded here (it fetches seven catalogues). --}}
+<main class="flip-new ab" data-flip-prune>
+
+<section class="ab-hero" aria-labelledby="ab-h1">
+  <div class="ab-w ab-hero-in">
+    <div class="ab-hero-copy">
+      <p class="ab-kicker"><span class="ab-dot" aria-hidden="true"></span>About Mere Orthodoxy</p>
+      <h1 id="ab-h1"><span class="ab-hl">Forming Christians</span> to participate in culture for the common good.</h1>
+      <p class="ab-hero-sub">A reader-supported publication recovering the best of the Christian tradition and applying it to the issues of our time.</p>
+      <p class="ab-ctas"><a class="ab-btn ab-btn-solid" href="/membership/" data-hm-goal="member-cta">Become a Member</a><a class="ab-link" href="#join">Subscribe for free</a></p>
+    </div>
+    <figure class="ab-hero-photo mo-ph mo-ph--fill"><img src="{{asset "images/flip/about/reader-orange-shirt-reading.webp"}}" width="1600" height="887" alt="A reader with the Mere Orthodoxy Journal and a cup of coffee" fetchpriority="high"></figure>
+  </div>
+  <nav class="ab-w ab-index" aria-label="The Mere Orthodoxy family">
+    <p class="ab-est" aria-hidden="true">Est. MMV</p>
+    <ul><li><a href="#essays">Essays</a></li><li><a href="#journal">The Journal</a></li><li><a href="#mere-fidelity">Mere Fidelity</a></li><li><a href="#christians-reading-classics">Christians Reading Classics</a></li><li><a href="#daily-liturgy">The Daily Liturgy</a></li><li><a href="#the-faith-received">The Faith Received</a></li><li><a href="#book-awards">Book Awards</a></li></ul>
+  </nav>
+</section>
+
+<section class="ab-lede" aria-label="Why Mere Orthodoxy">
+  <div class="ab-w ab-narrow">
+    <p class="ab-lede-1"><span class="ab-drop" aria-hidden="true">B</span><span class="ab-vh">B</span>laise Pascal once wrote that the Christian faith is “Worthy of reverence because it really understands human nature. Attractive because it promises true good.” We believe individuals, families, churches, communities, and nations are renewed when they remember this truth. In a world that seeks to dominate or desert the culture, we seek to renew it.</p>
+    <p>We do this through recovering the best of the Christian tradition throughout the ages and applying it to the issues of our time. Our aim is to use media to strengthen faith, virtue, and knowledge for the flourishing of our common bonds and to be faithful to the call of Christ on all of life.</p>
+  </div>
+</section>
+
+<section class="ab-name" id="namesake" aria-labelledby="ab-h-name">
+  <div class="ab-name-track">
+    <div class="ab-stage" aria-hidden="true">
+      <div class="ab-w ab-stage-in">
+        <div class="ab-titles">
+          <p class="ab-row ab-row1"><span class="w-mere">Mere</span> <span class="w-chr">Christianity</span></p>
+          <p class="ab-meta ab-meta1"><span class="ab-ghost">Mere </span><span>C. S. Lewis · 1952</span></p>
+          <p class="ab-row ab-row2"><span class="ab-ghost">Mere </span><span class="w-orth">Orthodoxy</span></p>
+          <p class="ab-meta ab-meta2"><span class="ab-ghost">Mere </span><span>G. K. Chesterton · 1908</span></p>
+          <span class="ab-plank" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ab-w ab-name-copy">
+    <div class="ab-name-side">
+      <h2 id="ab-h-name"><span class="ab-vh">The namesake. </span>Mere and orthodox.</h2>
+      <figure class="ab-books mo-ph"><img src="{{asset "images/flip/about/orthodoxy-and-mere-christianity.webp"}}" width="1400" height="934" alt="G. K. Chesterton’s Orthodoxy and C. S. Lewis’s Mere Christianity on a wood table" loading="lazy"></figure>
+    </div>
+    <div class="ab-prose ab-prose-dark">
+      <p>Mere Orthodoxy gets its name from combining the two great works of C.S. Lewis and G.K. Chesterton: Mere Christianity and Orthodoxy. These books and authors represent some of the best of the Christian tradition. Lewis, a Protestant, and Chesterton, a Catholic, both understood that there is an irreducible core of the Christian faith that unites all Christians across denomination and tradition. They knew that the core of the Christian faith was reasonable, defensible, and beautiful. When that truth is clearly and carefully articulated, it makes sense of everything else. As Chesterton wrote, “Instinct after instinct was answered by doctrine after doctrine.” We believe that Christianity is the key to the world.</p>
+      <p>This core is what we guard and are guided by. Most succinctly expressed in the Nicene Creed, we want to answer the instincts of individuals and the broader culture with “doctrine after doctrine.” Not merely as a defense of the truth (though we will certainly defend it) or as an intellectual exercise (though it is fascinating), but as the key that unlocks the mystery and wonder of God and his creation.</p>
+    </div>
+    <blockquote class="ab-chesterton"><p>“Instinct after instinct was answered by doctrine after doctrine.”</p><footer>G. K. Chesterton</footer></blockquote>
+  </div>
+</section>
+
+<section class="ab-method" aria-labelledby="ab-h-method">
+  <div class="ab-w ab-method-in">
+    <h2 id="ab-h-method">Ideas for the good of the world</h2>
+    <div class="ab-prose">
+      <p>We believe that ideas have consequences. This is why we are committed to engaging with important ideas through writing and conversation to spread ideas, Christian ideas, that serve the common good. In a world that is increasingly losing the ability to think well, consider challenging ideas, and frankly, to read, we want to challenge Christians to desire more than clips and posts. Like Paul, we want to think about whatever is true, honorable, just, pure, lovely, commendable, excellent, and worthy of praise. Our aim is to preserve and spur on the Christian mind for the good of the world.</p>
+      <p>That is the aim of every essay we publish, journal we print, podcast we produce, and project we undertake. If you’re looking for hot-takes and ragebait, you’ll be sorely disappointed. If you’re looking for patient reflection on our times in light of history, you’re in the right place. We believe that the entire Christian tradition is the inheritance of every Christian, and that the treasures of the Church have something to say to the contemporary issues of our day. It’s in this way, through prayer, petition, and thanksgiving, that we seek nothing less than the renewal of the Church and culture for the sake of Christ.</p>
+    </div>
+  </div>
+  <div class="ab-w ab-hold">
+    <div class="ab-hold-col">
+      <h3>What we hold.</h3>
+      <ol class="ab-rn">
+        <li><span class="ab-num" aria-hidden="true">I</span><div><h4>The Nicene Creed</h4><p>The irreducible core of the faith and the floor we stand on.</p></div></li>
+        <li><span class="ab-num" aria-hidden="true">II</span><div><h4>Protestant Catholicity</h4><p>A faith deeply rooted in the distinctives of the Protestant Reformation. It sees itself situated in the one, holy, catholic, and apostolic church and receives all of the Church’s treasures.</p></div></li>
+        <li><span class="ab-num" aria-hidden="true">III</span><div><h4>Solidarity Conservatism</h4><p>We seek to preserve the thought that has led to the flourishing of Western civilization. We see ourselves in membership with one another as image bearers of God.</p></div></li>
+      </ol>
+    </div>
+    <div class="ab-hold-col">
+      <h3>We want to see…</h3>
+      <ol class="ab-rn ab-rn-see">
+        <li><span class="ab-num" aria-hidden="true">I</span><div><h4>Individuals</h4><p>Formed in faith, virtue, and reason.</p></div></li>
+        <li><span class="ab-num" aria-hidden="true">II</span><div><h4>Churches</h4><p>Formed in Scripture, sacrament, and conviction.</p></div></li>
+        <li><span class="ab-num" aria-hidden="true">III</span><div><h4>Communities</h4><p>Formed in membership, solidarity, and tradition.</p></div></li>
+        <li><span class="ab-num" aria-hidden="true">IV</span><div><h4>Public leaders</h4><p>Formed in character, limits, and locality.</p></div></li>
+      </ol>
+      <p class="ab-coda">This is why we write and speak about church, culture, formation, family, theology, technology, and more. Through faithfulness to Christ in every square inch of life, we seek the renewal of the Church and culture in our lifetime.</p>
+    </div>
+  </div>
+</section>
+
+{{!-- The Mere Orthodoxy Code, word for word from MOCA memory/decisions.md. --}}
+<section class="ab-code" id="code" aria-labelledby="ab-h-code">
+  <div class="ab-w ab-code-in">
+    <h2 id="ab-h-code"><span>The Mere Orthodoxy</span> <span class="ab-code-w">Code</span></h2>
+    <ol>
+      <li><span class="ab-num" aria-hidden="true">I</span><div><h3>Rooted Orthodoxy in a Fractured World</h3><p>Uphold the ancient truths of Nicaea and Scripture’s teachings on sex and gender while faithfully navigating today’s cultural challenges, embracing the world as God has objectively made it, in all its coherence and beauty.</p></div></li>
+      <li><span class="ab-num" aria-hidden="true">II</span><div><h3>Christian Love in an Angry World</h3><p>Defend Christian beliefs in Christian ways: choosing love, hope, and confidence over aggression, anxiety, and fear; refusing to vanquish enemies or change the world through power plays.</p></div></li>
+      <li><span class="ab-num" aria-hidden="true">III</span><div><h3>Patient Reflection in a Reactive World</h3><p>Practice patient, faithful reflection rather than embracing radicalization, reckless hot takes, or compromise; give time to think deeply about matters of eternal significance.</p></div></li>
+      <li><span class="ab-num" aria-hidden="true">IV</span><div><h3>Irenic Hearts in a Partisan World</h3><p>Communicate what is good, true, and beautiful with irenic hearts and elegant words; reject partisanship, tribalism, and credentialism.</p></div></li>
+      <li><span class="ab-num" aria-hidden="true">V</span><div><h3>Redemptive Media in a Distracted World</h3><p>Utilize various forms of media as digital missionaries to champion reason, persuasion, and conversation as genuine social goods that shape moral imagination and intellectual understanding in faithful Christian ways.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<div class="ab-family" aria-labelledby="ab-h-family">
+  <div class="ab-fam-head"><div class="ab-w"><h2 id="ab-h-family">What we make.</h2></div></div>
+
+  <section class="ab-fam f-essays" id="essays" aria-labelledby="h-essays">
+    <div class="ab-w ab-fam-in">
+      <div class="ab-fam-copy">
+        <img src="{{asset "images/flip/about/mo-badge.svg"}}" width="400" height="400" alt="" class="ab-mark" loading="lazy">
+        <p class="ab-meta-l">Mere Orthodoxy · Est. MMV</p>
+        <h3 id="h-essays">Long-form essays</h3>
+        <p class="ab-fam-body">Writing on theology, culture, and spiritual formation built for rereading rather than the news cycle. A new essay every weekday.</p>
+        <a class="ab-go" href="/archive/">Read the latest</a>
+      </div>
+      <ul class="ab-pillars" aria-label="Read by subject"><li><a href="/tag/theology/">Theology</a></li><li><a href="/tag/church/">Church</a></li><li><a href="/tag/culture/">Culture</a></li><li><a href="/tag/formation/">Formation</a></li><li><a href="/tag/family/">Family</a></li><li><a href="/tag/technology/">Technology</a></li></ul>
+    </div>
+  </section>
+
+  <section class="ab-fam f-journal" id="journal" aria-labelledby="h-journal">
+    <figure class="ab-fam-photo mo-ph mo-ph--fill"><img src="{{asset "images/flip/about/journal-on-the-stool.webp"}}" width="1600" height="1600" alt="The Mere Orthodoxy Journal on a wooden stool in the studio" loading="lazy"></figure>
+    <div class="ab-w ab-fam-in">
+      <div class="ab-fam-copy">
+        <p class="ab-meta-l">Print · Quarterly</p>
+        <h3 id="h-journal">The Journal</h3>
+        <p class="ab-fam-body">A quarterly of serious Protestant thought. Printed and mailed four times a year. Members receive every issue and can read the past issues online.</p>
+        <ul class="ab-issues" aria-label="Recent issues">
+          <li><a href="/journal/"><img src="{{asset "images/flip/about/covers/journal-011.webp"}}" width="520" height="673" alt="Cover of Issue 011" loading="lazy"><span>Issue 011<br>Fall 2026</span></a></li>
+          <li><a href="/journal-archive/issue-10/"><img src="{{asset "images/flip/about/covers/journal-010.webp"}}" width="520" height="674" alt="Cover of Issue 010" loading="lazy"><span>Issue 010<br>Summer 2026</span></a></li>
+          <li><a href="/journal-archive/issue-09/"><img src="{{asset "images/flip/about/covers/journal-009.webp"}}" width="520" height="673" alt="Cover of Issue 009" loading="lazy"><span>Issue 009<br>Winter 2026</span></a></li>
+          <li><a href="/journal-archive/issue-08/"><img src="{{asset "images/flip/about/covers/journal-008.webp"}}" width="520" height="673" alt="Cover of Issue 008" loading="lazy"><span>Issue 008<br>Fall 2025</span></a></li>
+        </ul>
+        <a class="ab-go" href="/journal/">See the Journal</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-fam f-mf" id="mere-fidelity" aria-labelledby="h-mf">
+    <div class="ab-w ab-fam-in">
+      <figure class="ab-fam-art ab-windows"><img src="{{asset "images/flip/podcasts/mf-windows.webp"}}" width="1000" height="774" alt="The Mere Fidelity windows" loading="lazy"><span class="ab-oliveplank" aria-hidden="true"></span></figure>
+      <div class="ab-fam-copy">
+        <p class="ab-meta-l">Podcast · Weekly since 2014</p>
+        <h3 id="h-mf"><span class="mf-w1">Mere</span> <span class="mf-w2">Fidelity</span></h3>
+        <p class="ab-tagline">Thinking About The Word of God and the World We Live In.</p>
+        <p class="ab-fam-body">The flagship podcast. Long, patient conversations about theology, church, and the life of faith. Derek Rishmawy and Alastair Roberts host.</p>
+        <a class="ab-go" href="/podcasts/mere-fidelity/">Listen to Mere Fidelity</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-fam f-crc" id="christians-reading-classics" aria-labelledby="h-crc">
+    <div class="ab-w ab-fam-in">
+      <div class="ab-fam-copy">
+        <p class="ab-meta-l">Podcast · In seasons since 2025</p>
+        <h3 id="h-crc">Christians Reading Classics</h3>
+        <p class="ab-tagline">Reading Old Books for the New World.</p>
+        <p class="ab-fam-body">Nadya Williams takes up one classic at a time with a guest who knows it well. They read it as Christians.</p>
+        <a class="ab-go" href="/podcasts/christians-reading-classics/">Listen to Christians Reading Classics</a>
+      </div>
+      <figure class="ab-fam-art ab-bust"><img src="{{asset "images/flip/podcasts/crc-bust-crc-navy.webp"}}" width="1040" height="1336" alt="The Christians Reading Classics bust" loading="lazy"><span class="ab-redplank" aria-hidden="true"></span></figure>
+    </div>
+  </section>
+
+  <section class="ab-fam f-dl" id="daily-liturgy" aria-labelledby="h-dl">
+    <div class="ab-w ab-fam-in">
+      <figure class="ab-fam-art ab-hours"><div class="ab-hours-bk"><span class="ab-slab" aria-hidden="true"></span><img src="{{asset "images/flip/about/bening-book-of-hours.webp"}}" width="1200" height="835" alt="A small Book of Hours lying open. The Annunciation is on the left page. The opening of Matins is on the right." loading="lazy"></div><figcaption>Simon Bening, Book of Hours, about 1530. The Met.</figcaption></figure>
+      <div class="ab-fam-copy">
+        <p class="ab-meta-l">Prayer · Every morning but Sunday</p>
+        <h3 id="h-dl"><span class="ab-vh">The Daily Liturgy</span><img src="{{asset "images/flip/about/dl-copper.svg"}}" width="500" height="511" alt="" class="ab-dl-logo" loading="lazy"></h3>
+        <p class="ab-fam-body">Scripture and prayer for every morning. Read it in your inbox or hear it as a podcast. A Coram Deo Church show carried on the Mere Orthodoxy network.</p>
+        <a class="ab-go" href="/daily-liturgy/">Pray the Daily Liturgy</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-fam f-tfr" id="the-faith-received" aria-labelledby="h-tfr">
+    <div class="ab-w ab-fam-in">
+      <div class="ab-fam-copy">
+        <p class="ab-seal"><img src="{{asset "images/flip/about/tfr-seal-linen.svg"}}" width="240" height="240" alt="The Faith Received seal" loading="lazy"><span class="ab-beta">Beta</span></p>
+        <h3 id="h-tfr">The Faith Received</h3>
+        <p class="ab-fam-body">The church’s own books are free to read. 19,943 works in Latin, Greek and English. The Fathers, the medieval doctors and the Reformers.</p>
+        <p class="ab-fam-small">Free to read. Supported by readers.</p>
+        <a class="ab-go" href="/the-faith-received/">Open the library</a>
+      </div>
+      <figure class="ab-fam-art ab-witness">
+        <div class="ab-saints"><span class="ab-saint ab-saint-andrew"><img src="{{asset "images/flip/tfr-home/apostle-andrew.webp"}}" width="700" height="1298" alt="" loading="lazy"></span><span class="ab-saint ab-saint-james"><img src="{{asset "images/flip/tfr-home/apostle-james.webp"}}" width="700" height="1297" alt="" loading="lazy"></span><span class="ab-saint ab-saint-john"><img src="{{asset "images/flip/tfr-home/apostle-john.webp"}}" width="700" height="1190" alt="" loading="lazy"></span><span class="ab-saint ab-saint-bartholomew"><img src="{{asset "images/flip/tfr-home/apostle-bartholomew.webp"}}" width="700" height="1150" alt="" loading="lazy"></span></div>
+        <p class="ab-count" aria-hidden="true"><b data-tfr-total>19,943</b> <span>works</span></p>
+        <figcaption>Martin Schongauer, Saints Andrew, James the Greater, John and Bartholomew. Engravings. Art Institute of Chicago.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ab-fam f-ba" id="book-awards" aria-labelledby="h-ba">
+    <div class="ab-w ab-fam-in">
+      <figure class="ab-fam-art ab-seals"><img src="{{asset "images/flip/book-awards/seals/book-of-the-year.svg"}}" width="900" height="900" alt="The Book of the Year seal" class="ab-boty" loading="lazy"><span><img src="{{asset "images/flip/book-awards/seals/theology-winner.svg"}}" width="360" height="360" alt="A Winner seal" loading="lazy"><img src="{{asset "images/flip/book-awards/seals/theology-commended.svg"}}" width="360" height="360" alt="A Commended seal" loading="lazy"></span></figure>
+      <div class="ab-fam-copy">
+        <p class="ab-meta-l">Prize · From 2027</p>
+        <h3 id="h-ba">Book Awards</h3>
+        <p class="ab-fam-body">A prize for the best books of the year. One Book of the Year. A Winner and a Commended book in each of six fields: Theology, Church, Culture, Family, Formation and Technology.</p>
+        <p class="ab-go ab-go-off">The first honorees come in 2027</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-more" aria-labelledby="ab-h-more">
+    <div class="ab-w ab-more-in">
+      <h3 id="ab-h-more">And more.</h3>
+      <ul>
+        <li><a href="/ebooks/"><b>Ebooks and online forums</b><span>Short books, lectures, and live gatherings on the questions that don’t go away.</span></a></li>
+        <li><a href="/podcasts/passages-nicaea/"><b>Passages: Nicaea</b><span>A limited series on the council and the creed.</span></a></li>
+        <li><a href="/books/"><b>The Bookstore</b><span>Books we recommend from our writers and beyond.</span></a></li>
+        <li><a href="/membership/"><b>A community of readers</b><span>A private forum where members read, argue, and think together. It sits away from the noise of public platforms.</span></a></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<section class="ab-people" id="team" aria-labelledby="ab-h-team">
+  <div class="ab-w">
+    <h2 id="ab-h-team">Who we are.</h2>
+    {{!-- Each name links to the person's Ghost author-* tag page. A missing tag shows the person unlinked
+         (foreach's else); a failed lookup does the same (get's else). --}}
+    <ul class="ab-staff">
+      {{#get "tags" filter="slug:author-jake-meador" limit="1"}}{{#foreach tags}}{{> "flip/about-staff" href=(url) key="jake" name="Jake Meador" role="Editor-in-Chief & Chairman" bio="Editor-in-chief of Mere Orthodoxy and author of In Search of the Common Good and What Are Christians For?. His writing has appeared in The Atlantic, Commonweal, First Things, Christianity Today, and elsewhere." src=(asset "images/flip/about/people/jake-cut.webp") w="420" h="439"}}{{else}}{{> "flip/about-staff" key="jake" name="Jake Meador" role="Editor-in-Chief & Chairman" bio="Editor-in-chief of Mere Orthodoxy and author of In Search of the Common Good and What Are Christians For?. His writing has appeared in The Atlantic, Commonweal, First Things, Christianity Today, and elsewhere." src=(asset "images/flip/about/people/jake-cut.webp") w="420" h="439"}}{{/foreach}}{{else}}{{> "flip/about-staff" key="jake" name="Jake Meador" role="Editor-in-Chief & Chairman" bio="Editor-in-chief of Mere Orthodoxy and author of In Search of the Common Good and What Are Christians For?. His writing has appeared in The Atlantic, Commonweal, First Things, Christianity Today, and elsewhere." src=(asset "images/flip/about/people/jake-cut.webp") w="420" h="439"}}{{/get}}
+      {{#get "tags" filter="slug:author-mark-kremer" limit="1"}}{{#foreach tags}}{{> "flip/about-staff" href=(url) key="mark" name="Mark Kremer" role="Executive Director & Publisher" bio="Thirty years of pastoral leadership and over twenty years in non-profit leadership and publishing. Consults with churches and ministries on leadership, vision, strategic planning, and stewardship." src=(asset "images/flip/about/people/mark-cut.webp") w="420" h="456"}}{{else}}{{> "flip/about-staff" key="mark" name="Mark Kremer" role="Executive Director & Publisher" bio="Thirty years of pastoral leadership and over twenty years in non-profit leadership and publishing. Consults with churches and ministries on leadership, vision, strategic planning, and stewardship." src=(asset "images/flip/about/people/mark-cut.webp") w="420" h="456"}}{{/foreach}}{{else}}{{> "flip/about-staff" key="mark" name="Mark Kremer" role="Executive Director & Publisher" bio="Thirty years of pastoral leadership and over twenty years in non-profit leadership and publishing. Consults with churches and ministries on leadership, vision, strategic planning, and stewardship." src=(asset "images/flip/about/people/mark-cut.webp") w="420" h="456"}}{{/get}}
+      {{#get "tags" filter="slug:author-nadya-williams" limit="1"}}{{#foreach tags}}{{> "flip/about-staff" href=(url) key="nadya" name="Nadya Williams" role="Managing Editor" bio="Classicist with a PhD from Princeton. Author of Cultural Christians in the Early Church and host of the Christians Reading Classics podcast." src=(asset "images/flip/about/people/nadya-cut.webp") w="420" h="491"}}{{else}}{{> "flip/about-staff" key="nadya" name="Nadya Williams" role="Managing Editor" bio="Classicist with a PhD from Princeton. Author of Cultural Christians in the Early Church and host of the Christians Reading Classics podcast." src=(asset "images/flip/about/people/nadya-cut.webp") w="420" h="491"}}{{/foreach}}{{else}}{{> "flip/about-staff" key="nadya" name="Nadya Williams" role="Managing Editor" bio="Classicist with a PhD from Princeton. Author of Cultural Christians in the Early Church and host of the Christians Reading Classics podcast." src=(asset "images/flip/about/people/nadya-cut.webp") w="420" h="491"}}{{/get}}
+      {{#get "tags" filter="slug:author-ian-harber" limit="1"}}{{#foreach tags}}{{> "flip/about-staff" href=(url) key="ian" name="Ian Harber" role="Director of Communications & Marketing" bio="Ten-plus years in marketing and communications with nonprofits, churches, Christian podcasts, and publications. Author of Walking Through Deconstruction: How To Be A Companion In A Crisis of Faith (IVP, 2025)." src=(asset "images/flip/about/people/ian-cut.webp") w="420" h="415"}}{{else}}{{> "flip/about-staff" key="ian" name="Ian Harber" role="Director of Communications & Marketing" bio="Ten-plus years in marketing and communications with nonprofits, churches, Christian podcasts, and publications. Author of Walking Through Deconstruction: How To Be A Companion In A Crisis of Faith (IVP, 2025)." src=(asset "images/flip/about/people/ian-cut.webp") w="420" h="415"}}{{/foreach}}{{else}}{{> "flip/about-staff" key="ian" name="Ian Harber" role="Director of Communications & Marketing" bio="Ten-plus years in marketing and communications with nonprofits, churches, Christian podcasts, and publications. Author of Walking Through Deconstruction: How To Be A Companion In A Crisis of Faith (IVP, 2025)." src=(asset "images/flip/about/people/ian-cut.webp") w="420" h="415"}}{{/get}}
+    </ul>
+    <div class="ab-mast">
+      <div class="ab-mast-side">
+        <h2>The editorial board.</h2>
+        <a class="ab-go" href="/contributors/">Every writer we publish</a>
+      </div>
+      <ul class="ab-board">
+        <li>{{> "flip/about-face" cls="ab-thumb" key="jake" name="Jake Meador" src=(asset "images/flip/about/people/jake-cut.webp") w="420" h="439"}}<div><h3>Jake Meador</h3><p class="ab-role">Chairman</p><p class="ab-bio">Editor-in-chief of Mere Orthodoxy. Writes on theology, Reformed catholicity, and the formation of the local church.</p></div></li>
+        <li>{{> "flip/about-face" cls="ab-thumb" key="nadya" name="Nadya Williams" src=(asset "images/flip/about/people/nadya-cut.webp") w="420" h="491"}}<div><h3>Nadya Williams</h3><p class="ab-role">Managing Editor</p><p class="ab-bio">Classicist with a PhD from Princeton. Author of Cultural Christians in the Early Church and host of the Christians Reading Classics podcast.</p></div></li>
+        <li>{{> "flip/about-face" cls="ab-thumb" key="samuel" name="Samuel James" src=(asset "images/flip/about/people/samuel-cut.webp") w="420" h="382"}}<div><h3>Samuel James</h3><p class="ab-role">Author &amp; Director of Content Development, Crossway</p><p class="ab-bio">Writes and edits at the intersection of evangelical theology and digital culture.</p></div></li>
+        <li>{{> "flip/about-face" cls="ab-thumb" key="kirsten" name="Kirsten Sanders" src=(asset "images/flip/about/people/kirsten-cut.webp") w="229" h="223"}}<div><h3>Kirsten Sanders</h3><p class="ab-role">Theologian &amp; Writer</p><p class="ab-bio">PhD in theology from Emory University. Writes on systematic theology, the life of the mind, and the vocation of the theologian.</p></div></li>
+        <li>{{> "flip/about-face" cls="ab-thumb" key="matthew" name="Matthew Loftus" src=(asset "images/flip/about/people/matthew-cut.webp") w="50" h="65"}}<div><h3>Matthew Loftus</h3><p class="ab-role">Physician &amp; Medical Missionary</p><p class="ab-bio">Serves as a medical missionary in East Africa. Regular contributor on evangelical culture, medicine, and Christian formation.</p></div></li>
+        <li>{{> "flip/about-face" cls="ab-thumb" key="susannah" name="Susannah Black Roberts" src=(asset "images/flip/about/people/susannah-cut.webp") w="120" h="130"}}<div><h3>Susannah Black Roberts</h3><p class="ab-role">Senior Editor, Plough</p><p class="ab-bio">Writer and editor focused on political theology, communalism, and the Christian imagination.</p></div></li>
+        <li>{{> "flip/about-face" cls="ab-thumb" key="tessa" name="Tessa Carman" src=(asset "images/flip/about/people/tessa-cut.webp") w="420" h="530"}}<div><h3>Tessa Carman</h3><p class="ab-role">Literature Teacher, Editor, &amp; Writer</p><p class="ab-bio">Writes on literature, beauty, and the formation of the Christian imagination through reading.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="ab-endorse" aria-labelledby="ab-h-endorse">
+  <div class="ab-w">
+    <h2 id="ab-h-endorse">What others are saying.</h2>
+    <div class="ab-quotes">
+      <blockquote class="ab-q ab-q-lead">
+        <p>Mere Orthodoxy is unique in the world of journals and journalism. First, it is committed to historic Protestant orthodoxy. Indeed it sees, rightly, far more resources in the work of early Protestant thinkers than modern evangelicalism does. Yet, secondly, it uses that orthodoxy to reflect on, critique, and engage with the most contemporary cultural developments. Third, it deploys many great younger Christian scholars whose voices are so important now. Mere O is important for Christians to read and support.</p>
+        <footer><canvas class="ab-engrave" data-engrave="{{asset "images/endorsers/tim-keller-engrave.jpg"}}" data-engrave-fallback="{{asset "images/endorsers/tim-keller.jpg"}}" data-engrave-gap="1.5" width="112" height="140" aria-hidden="true"></canvas><div><cite>Tim Keller</cite><span>Founding Pastor, Redeemer Presbyterian Church</span></div></footer>
+      </blockquote>
+      <blockquote class="ab-q">
+        <p>I have five Christian websites pinned on my home screen, and Mere Orthodoxy is one of them. It’s also the one whose articles I spend the most time reading, thanks to the blend of biblical, historical and cultural insight, the clarity and charity of the writing, and the theological vision it represents. Also, if I’m honest, I just love reading people who are much smarter than I am discussing things that matter. Bravo, Mere O.</p>
+        <footer><canvas class="ab-engrave" data-engrave="{{asset "images/endorsers/andrew-wilson-engrave.jpg"}}" data-engrave-fallback="{{asset "images/endorsers/andrew-wilson.jpg"}}" data-engrave-gap="1.5" width="80" height="100" aria-hidden="true"></canvas><div><cite>Andrew Wilson</cite><span>Teaching Pastor, King’s Church London</span></div></footer>
+      </blockquote>
+      <blockquote class="ab-q">
+        <p>In an era when the culture of online engagement tilts less towards the establishment of truth and more towards the scoring of points, Mere Orthodoxy is a place where intellectual engagement with pressing theological and cultural issues is pursued in a manner self-consciously connected to Christian character. It does not reduce thinking to soundbites, clickbait, or tribal signaling.</p>
+        <footer><canvas class="ab-engrave" data-engrave="{{asset "images/endorsers/carl-trueman-engrave.jpg"}}" data-engrave-fallback="{{asset "images/endorsers/carl-trueman.jpg"}}" data-engrave-gap="1.5" width="80" height="100" aria-hidden="true"></canvas><div><cite>Carl Trueman</cite><span>Professor, Grove City College</span></div></footer>
+      </blockquote>
+      <blockquote class="ab-q">
+        <p>I find myself wondering whether the loss of grip on Christian morality and Christian ethical reflection that are so evident in pastoral ministry is simply one side of a loss of grip on theology… Well they can always subscribe to Mere Orthodoxy, and that will give them a little bit of help along the way.</p>
+        <footer><canvas class="ab-engrave" data-engrave="{{asset "images/endorsers/oliver-odonovan-engrave.jpg"}}" data-engrave-fallback="{{asset "images/endorsers/oliver-odonovan.jpg"}}" data-engrave-gap="1.5" width="80" height="100" aria-hidden="true"></canvas><div><cite>Oliver O’Donovan</cite><span>Fellow of the British Academy, Professor Emeritus, University of Edinburgh</span></div></footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="ab-since" aria-labelledby="ab-h-since">
+  <img src="{{asset "images/flip/about/radcliffe-fog-spratt.webp"}}" width="2000" height="1500" alt="" class="ab-since-bg" loading="lazy">
+  <div class="ab-w ab-since-in">
+    <p class="ab-mmv" aria-hidden="true">MMV</p>
+    <h2 id="ab-h-since">Since 2005.</h2>
+    <ol class="ab-years">
+      <li><b>2005</b><span>Mere Orthodoxy begins. Matt Anderson founds it.</span></li>
+      <li><b>2014</b><span>Mere Fidelity begins.</span></li>
+      <li><b>2015</b><span>Jake Meador becomes Editor in Chief.</span></li>
+      <li><b>2024</b><span>Mere Orthodoxy becomes its own 501(c)(3).</span></li>
+      <li><b>2025</b><span>Christians Reading Classics begins.</span></li>
+      <li><b>2026</b><span>The Faith Received launches. We partner with Coram Deo Church on The Daily Liturgy.</span></li>
+      <li><b>2027</b><span>The first Book Awards.</span></li>
+    </ol>
+  </div>
+  <p class="ab-credit">Radcliffe Square in fog. Photo by Annie Spratt on Unsplash.</p>
+</section>
+
+<section class="ab-contact" aria-labelledby="ab-h-contact">
+  <div class="ab-w ab-contact-in">
+    <h2 id="ab-h-contact">Write to us.</h2>
+    <ul>
+      <li><a href="/contact/"><b>Contact</b><span>Questions about your membership, the Journal or anything else.</span></a></li>
+      <li><a href="/writers-meetings/"><b>Write for us</b><span>Our writers meetings.</span></a></li>
+      <li><a href="/contributors/"><b>Contributors</b><span>Everyone who writes for Mere Orthodoxy.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="ab-join" id="join" aria-labelledby="ab-h-join">
+  <div class="ab-w">
+    <h2 id="ab-h-join"><span class="ab-hl">Shaping the conversations</span> that shape the Church and culture.</h2>
+    <div class="ab-join-lede">
+      <p>Mere Orthodoxy is a reader-supported publication. Mere Orthodoxy is able to produce top-notch essays and podcasts on faith, church, and culture because of readers just like you. If you believe in quality Christian media for the sake of renewal, join us.</p>
+      <blockquote><p>“Mere Orthodoxy is (for me) a counterpoint to social media, a place of depth and critical thought.”</p><footer>From our readers</footer></blockquote>
+    </div>
+    <div class="ab-paths">
+      <div class="ab-path">
+        <h3>Subscribe</h3>
+        {{#if @member}}
+        <p class="ab-path-sub">You’re subscribed. Thank you for reading.</p>
+        {{else}}
+        <p class="ab-path-sub">Free.</p>
+        <div class="ab-form" data-inline-signup data-newsletter="weekly-digest" data-source="about">
+          <div class="ab-names"><label for="ab-first"><span>First name</span><input id="ab-first" type="text" autocomplete="given-name" data-signup-first required></label><label for="ab-last"><span>Last name</span><input id="ab-last" type="text" autocomplete="family-name" data-signup-last required></label></div>
+          <label for="ab-email"><span>Email</span><input id="ab-email" type="email" autocomplete="email" data-signup-email required></label>
+          <button class="ab-btn ab-btn-dark" type="button" data-signup-submit>Subscribe</button>
+          <p class="ab-status" data-signup-status role="status" aria-live="polite"></p>
+        </div>
+        {{/if}}
+      </div>
+      <div class="ab-path">
+        <h3>Become a Member</h3>
+        {{#if @member.paid}}
+        <p>Your membership funds the next writer commissioned, the next journal published, and the next essay and episode we can bring to readers and listeners like you.</p>
+        <a class="ab-btn ab-btn-solid" href="/dashboard/">Your Member Dashboard</a>
+        {{else}}
+        <p class="ab-price">$100<small>/yr</small></p>
+        <p class="ab-path-sub">Just 27¢/day</p>
+        <p>For readers who want serious Christian thought and the quarterly print journal.</p>
+        <a class="ab-btn ab-btn-solid" href="/membership/" data-hm-goal="join-card">Become a Member</a>
+        <p class="ab-fine">Or become a Lifetime Member for $995. <a href="/membership/">See every plan</a></p>
+        {{/if}}
+      </div>
+      <div class="ab-path">
+        <h3>Give</h3>
+        <ul class="ab-give">
+          <li><a href="/give/" data-hm-goal="gift"><b>Give a membership</b><small>From $10</small></a></li>
+          <li><a href="/groups/"><b>For a small team</b><small>$80 a seat</small></a></li>
+          <li><a href="/institutions/"><b>For your whole organization</b><small>$2,500 a year</small></a></li>
+          <li><a href="/student/"><b>For students</b><small>Student rate</small></a></li>
+          <li><a href="https://secure.anedot.com/institute-for-christianity-and-common-life/donate" rel="noopener"><b>Donate</b><small>Any amount</small></a></li>
+        </ul>
+        <p class="ab-fine">Mere Orthodoxy is a publication of the non-profit Institute for Christianity and Common Life.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
