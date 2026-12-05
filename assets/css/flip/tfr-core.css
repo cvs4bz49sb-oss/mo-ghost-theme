@@ -2,43 +2,43 @@
    Scripture, the Verse Desk and Author share. Loaded inside {{#> flip/new}}
    by those templates only, and every rule is scoped under html.flip-2027.
 
-   Private tokens (--fx-*). The reader, Author and the Desk already set
-   --bg, --fg, --ink and --rule for their own themes (port CSS and the
-   Mere O skins), so this file never writes those names. The values are
-   the eight Vermeer colors of the TFR system (Brand Family, Dec 4).
+   Tokens (--fx-*) alias the shared TFR system's (--t-*, documented at the
+   top of tfr-system.css), with the same values as fallbacks. The reader,
+   Author and the Desk already set --bg, --fg, --ink and --rule for their
+   own themes, so this file never writes those names.
 
    Mockups: website/previews/tfr-pages-2026-12/ (MOCA), system/tfr.css. */
 
 html.flip-2027 {
-  --fx-linen: #EDE5D2;
-  --fx-ink: #211912;
-  --fx-ultra: #1E2D47;
-  --fx-madder: #A3312A;
-  --fx-ochre: #C4983F;
-  --fx-mauve: #5C4352;
-  --fx-slate: #56625E;
-  --fx-umber: #5A3F27;
-  --fx-page: #FBFAF7;
-  --fx-linen-hi: #F6F1E6;
+  --fx-linen: var(--t-linen, #EDE5D2);
+  --fx-ink: var(--t-ink, #211912);
+  --fx-ultra: var(--t-ultra, #1E2D47);
+  --fx-madder: var(--t-madder, #A3312A);
+  --fx-ochre: var(--t-ochre, #C4983F);
+  --fx-mauve: var(--t-mauve, #5C4352);
+  --fx-slate: var(--t-slate, #56625E);
+  --fx-umber: var(--t-umber, #5A3F27);
+  --fx-page: var(--t-page, #FBFAF7);
+  --fx-linen-hi: var(--t-linen-hi, #F6F1E6);
   --fx-fg-2: rgba(33, 25, 18, .74);
   --fx-fg-3: rgba(33, 25, 18, .64);
   --fx-rule: rgba(33, 25, 18, .16);
   --fx-rule-2: rgba(33, 25, 18, .36);
   --fx-leader: rgba(33, 25, 18, .36);
   --fx-hov: rgba(33, 25, 18, .045);
-  --fx-shadow: 0 18px 40px -22px rgba(33, 25, 18, .45);
-  --fx-fell: "IM Fell Great Primer", "Iowan Old Style", Georgia, serif;
-  --fx-ss: "Source Serif 4", "Source Serif Pro", Georgia, serif;
-  --fx-grk: "Gentium Book Plus", "Source Serif 4", "Palatino Linotype", serif;
-  --fx-d1: clamp(64px, 10vw, 160px);
-  --fx-d2: clamp(44px, 5.8vw, 92px);
-  --fx-d3: clamp(32px, 3.4vw, 52px);
-  --fx-h1: clamp(21px, 1.8vw, 27px);
-  --fx-h2: clamp(18px, 1.35vw, 21px);
-  --fx-r: 3px;
-  --fx-g: max(16px, 4vw);
-  --fx-ease: cubic-bezier(.2, .7, .2, 1);
-  --fx-dur: .22s;
+  --fx-shadow: var(--t-shadow, 0 18px 40px -22px rgba(33, 25, 18, .45));
+  --fx-fell: var(--t-fell, "IM Fell Great Primer", "Iowan Old Style", Georgia, serif);
+  --fx-ss: var(--t-ss, "Source Serif 4", "Source Serif Pro", Georgia, serif);
+  --fx-grk: var(--t-grk, "Gentium Book Plus", "Source Serif 4", "Palatino Linotype", serif);
+  --fx-d1: var(--t-d-1, clamp(64px, 10vw, 160px));
+  --fx-d2: var(--t-d-2, clamp(44px, 5.8vw, 92px));
+  --fx-d3: var(--t-d-3, clamp(32px, 3.4vw, 52px));
+  --fx-h1: var(--t-h-1, clamp(21px, 1.8vw, 27px));
+  --fx-h2: var(--t-h-2, clamp(18px, 1.35vw, 21px));
+  --fx-r: var(--t-r, 3px);
+  --fx-g: var(--t-g, max(16px, 4vw));
+  --fx-ease: var(--t-ease, cubic-bezier(.2, .7, .2, 1));
+  --fx-dur: var(--t-dur, .22s);
 }
 
 /* ── Plate header: a flat ground, the page word in IM Fell, one work of
