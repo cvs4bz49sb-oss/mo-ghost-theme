@@ -28,7 +28,7 @@
      this page under our masthead. Keep both last. --}}
 <link rel="stylesheet" href="{{asset "css/faith-port-reader-skin.css"}}&amp;frv=3a29abe96e9e253f">
 <link rel="stylesheet" href="{{asset "css/faith-port-surfaces.css"}}&amp;frv=7e958aba97002376">
-{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-tools.css"}}">{{/flip/new}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-dictionary.css"}}"><script defer src="{{asset "js/flip/tfr-dictionary.js"}}"></script>{{/flip/new}}
 {{/contentFor}}
 
 <script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
@@ -52,6 +52,20 @@
      the _dictionary partial, translate-on-open through the library
      worker) is unmounted, not deleted. --}}
 <script src="{{asset "js/page/faith-port-surface-boot.js"}}&amp;frv=c6ea6e388eea3f2a" data-body-class="dtc-page"></script>
+{{!-- The 2027 plate: the title, the editors and one engraving. The finder and the two panes below are the live page,
+     restyled in css/flip/tfr-dictionary.css; js/flip/tfr-dictionary.js hides this plate while an entry is open. --}}
+{{#> flip/new}}
+<header class="flip-new tfr t-plate t-grain dtc-plate" data-ground="linen">
+  <div class="t-wrap">
+    <div>
+      <p class="t-caps t-crumb"><a href="/the-faith-received/">The Faith Received</a></p>
+      <h1 class="t-d2">Dictionary of Catholic Theology</h1>
+      <p class="t-lede dtc-credit">Edited by Alfred Vacant, Eugène Mangenot and Émile Amann. Paris, <span class="dtc-nw">1899–1950</span>.</p>
+    </div>
+    <figure class="t-art dtc-art"><div class="t-artimg"><i class="t-blk" aria-hidden="true"></i><span class="dtc-frame"><img src="{{asset "images/flip/tfr-dictionary/janinet-sorbonne.webp"}}" width="843" height="669" alt="The courtyard of the Sorbonne in Paris. The domed chapel stands at the far end."></span></div><figcaption>Jean-François Janinet, View of the Sorbonne, 18th century. Art Institute of Chicago, public domain.</figcaption></figure>
+  </div>
+</header>
+{{/flip/new}}
 <div class="faith-port-dtc-page">
 <header class="top">
   <span class="wm">Dictionary of Catholic Theology</span>
