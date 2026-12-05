@@ -1,6 +1,6 @@
 /*
  * The 2027 reader toolbar (FLIP-PREP 3.7; Ian, Dec 4): Contents, title,
- * Language, Search, Bookmark, Tools. Text settings, the Modernizer and
+ * Language, Search, Bookmark, Tools. Text settings, the Modernizer (always offered) and
  * Split paragraphs live in Tools. On a phone Tools is the same dialog as a
  * tabbed bottom sheet.
  *
@@ -273,6 +273,9 @@
       if (row.hidden) return;
       row.hidden = gone($(el.dataset.fxShow));
     });
+    // The Modernizer stays in Tools on every page that has one (Ian, Dec 5), not only where the engine
+    // spots early modern spelling; it hides only when the page has no Modernizer at all.
+    tools.querySelectorAll("[data-fx-has]").forEach((el) => { el.hidden = !$(el.dataset.fxHas); });
     tools.querySelectorAll("[data-fx-toggle]").forEach((b) => {
       b.setAttribute("aria-pressed", String(isOn($(b.dataset.fxToggle)) === (b.dataset.v === "on")));
     });
