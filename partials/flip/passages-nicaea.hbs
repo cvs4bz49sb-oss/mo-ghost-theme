@@ -76,12 +76,8 @@
   <div class="pn-pw">
     <h2 class="pn-lab" id="h-hosts">Hosts</h2>
     <ul class="pn-host-list">
-      {{#get "tags" filter="slug:author-joshua-heavin" limit="1"}}{{#foreach tags}}
-        <li><a href="{{url}}">{{#if feature_image}}<span class="pn-mo-ph"><img src="{{img_url feature_image size="s"}}" alt="{{name}}" loading="lazy"></span>{{/if}}<span class="pn-hn">{{name}}</span></a></li>
-      {{/foreach}}{{/get}}
-      {{#get "tags" filter="slug:author-caleb-wait" limit="1"}}{{#foreach tags}}
-        <li><a href="{{url}}">{{#if feature_image}}<span class="pn-mo-ph"><img src="{{img_url feature_image size="s"}}" alt="{{name}}" loading="lazy"></span>{{/if}}<span class="pn-hn">{{name}}</span></a></li>
-      {{/foreach}}{{/get}}
+      <li><a href="/tag/author-joshua-heavin/">{{#get "tags" filter="slug:author-joshua-heavin" limit="1"}}{{#foreach tags}}{{#if feature_image}}<span class="pn-mo-ph"><img src="{{img_url feature_image size="s"}}" alt="" loading="lazy"></span>{{/if}}{{/foreach}}{{/get}}<span class="pn-hn">Joshua Heavin</span></a></li>
+      <li><a href="/tag/author-caleb-wait/">{{#get "tags" filter="slug:author-caleb-wait" limit="1"}}{{#foreach tags}}{{#if feature_image}}<span class="pn-mo-ph"><img src="{{img_url feature_image size="s"}}" alt="" loading="lazy"></span>{{/if}}{{/foreach}}{{/get}}<span class="pn-hn">Caleb Wait</span></a></li>
     </ul>
     <h2 class="pn-lab" id="h-guests">Guests</h2>
     <ul class="pn-guests" aria-labelledby="h-guests">

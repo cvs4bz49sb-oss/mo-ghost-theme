@@ -297,7 +297,7 @@
   }
 
   /* ---------------- Christians Reading Classics ---------------- */
-  const PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path class="crc-i-play" d="M4 2.5v11l9.5-5.5z"/><path class="crc-i-pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>';
+  const PLAY = `<svg viewBox="0 0 16 16" aria-hidden="true"><path class="${PRE}i-play" d="M4 2.5v11l9.5-5.5z"/><path class="${PRE}i-pause" d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>`;
   const crcRow = (e) => {
     const li = make("li", "ep");
     li.dataset.id = e.id;

@@ -219,6 +219,15 @@ html.flip-2027 .hy-np .rate { font-size:13px; font-weight:600; border:1.5px soli
   html.flip-2027 .hy-shelf { grid-template-columns:repeat(4, minmax(0, 110px)) }
   html.flip-2027 .hy-incl { grid-template-columns:1fr 1fr }
 }
+/* Three shows side by side: the cover sits beside the name and tagline, the line runs full width under both. */
+@media (min-width: 1024px) {
+  html.flip-2027 .hy-show-hd { grid-template-columns:clamp(92px, 8vw, 120px) minmax(0, 1fr); align-items:start; row-gap:0 }
+  html.flip-2027 .hy-show-hd > div { display:contents }
+  html.flip-2027 .hy-show-hd .hy-cover { grid-row:1 / span 2 }
+  html.flip-2027 .hy-show-hd .hy-lab, html.flip-2027 .hy-show-hd .hy-tagline { grid-column:2 }
+  html.flip-2027 .hy-show .hy-tagline { font-size:clamp(23px, 2vw, 30px) }
+  html.flip-2027 .hy-show-hd .hy-line { grid-column:1 / -1; margin-top:18px !important }
+}
 @media (max-width: 1023px) {
   html.flip-2027 .hy-shows { grid-template-columns:minmax(0, 1fr) }
   html.flip-2027 .hy-show .hy-show-in { max-width:760px; margin:0 auto; padding-inline:28px }
