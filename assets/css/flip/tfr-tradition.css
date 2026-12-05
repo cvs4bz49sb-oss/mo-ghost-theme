@@ -26,7 +26,7 @@ html.flip-2027 .tfr-trad .tfr-trad-more,
 html.flip-2027 .tfr-trad .btrad-all { font: 600 15px/1.3 var(--t-ss); color: var(--t-ink) }
 
 /* Jump bar (js/flip/tfr-tradition.js) */
-html.flip-2027 .tfrt-jump { position: sticky; top: var(--tfrt-top, 0px); z-index: 20; background: var(--t-page); border-bottom: 1px solid var(--t-rule); margin: calc(-1 * clamp(36px, 4.6vw, 64px)) 0 clamp(32px, 4vw, 52px) }
+html.flip-2027 .tfrt-jump { position: sticky; top: var(--flip-head, 80px); z-index: 19; background: var(--t-page); border-bottom: 1px solid var(--t-rule); margin: calc(-1 * clamp(36px, 4.6vw, 64px)) 0 clamp(32px, 4vw, 52px) }
 html.flip-2027 .tfrt-jump > div { max-width: 1440px; margin: 0 auto; padding: 0 max(var(--t-g), env(safe-area-inset-right, 0px)) 0 max(var(--t-g), env(safe-area-inset-left, 0px)); display: flex; align-items: center; gap: clamp(16px, 2.4vw, 34px); min-height: 54px; overflow-x: auto; scrollbar-width: none }
 html.flip-2027 .tfrt-jump a { flex: none; font: 600 15px/1.2 var(--t-ss); color: var(--t-fg-2); text-decoration: none; padding: 8px 0 6px; border-bottom: 2px solid transparent; white-space: nowrap }
 html.flip-2027 .tfrt-jump a:hover { color: var(--t-ink); border-color: var(--t-rule-2) }

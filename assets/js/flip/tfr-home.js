@@ -100,9 +100,11 @@
   }
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
   const mix = (a, b, t) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',') + ')';
+  // The stage pins under the site menu (top: var(--flip-head)), so progress counts from there.
+  const stuckAt = () => parseFloat(getComputedStyle(C.stage).top) || 0;
   function fromScroll() {
     const r = sec.getBoundingClientRect(), span = sec.offsetHeight - C.stage.offsetHeight;
-    return Math.min(C.n - 1, Math.max(0, (-r.top / Math.max(1, span)) * (C.n - 1)));
+    return Math.min(C.n - 1, Math.max(0, ((stuckAt() - r.top) / Math.max(1, span)) * (C.n - 1)));
   }
   function paint(force) {
     const i = Math.min(C.n - 2, Math.floor(cur)), f = cur - i;
@@ -129,7 +131,7 @@
   function go(j) {
     if (still) { cur = j; paint(true); return; }
     const span = sec.offsetHeight - C.stage.offsetHeight;
-    scrollTo({ top: sec.getBoundingClientRect().top + scrollY + span * j / (C.n - 1) + 1, behavior: 'smooth' });
+    scrollTo({ top: sec.getBoundingClientRect().top + scrollY - stuckAt() + span * j / (C.n - 1) + 1, behavior: 'smooth' });
   }
   function layout() {
     if (!C) return;
