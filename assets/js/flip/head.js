@@ -3,14 +3,14 @@
    stop below it. The menu is fixed and can slide away on scroll, so the
    value follows it. Loaded only inside {{#> flip/new}}. */
 (function () {
-  var root = document.documentElement;
-  var head = document.querySelector('.site-header');
+  const root = document.documentElement;
+  const head = document.querySelector('.site-header');
   if (!head) return;
-  var queued = false;
+  let queued = false;
   function measure() {
     queued = false;
-    var bottom = Math.max(0, Math.round(head.getBoundingClientRect().bottom));
-    root.style.setProperty('--flip-head', bottom + 'px');
+    const bottom = Math.max(0, Math.round(head.getBoundingClientRect().bottom));
+    root.style.setProperty('--flip-head', `${bottom}px`);
   }
   function queue() {
     if (!queued) { queued = true; requestAnimationFrame(measure); }
