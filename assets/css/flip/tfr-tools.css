@@ -65,8 +65,9 @@ html.flip-2027 .bhero :is(.bsearch, .faith-search-form) button:hover { backgroun
 
 /* The Lexicon's own header takes the same plate */
 html.flip-2027 .lx-hd {
-  min-height: 0; background: #EDE5D2; color: var(--t-ink); text-align: left;
-  padding: clamp(36px, 5vw, 76px) max(16px, 4vw) clamp(36px, 4.6vw, 64px);
+  display: block; min-height: 0; background: var(--t-linen); color: var(--t-ink); text-align: left; border-radius: 0;
+  margin: 0 calc(50% - 50vw) clamp(24px, 3vw, 40px);
+  padding: clamp(36px, 5vw, 76px) max(var(--t-g), calc(50vw - 720px + var(--t-g))) clamp(36px, 4.6vw, 64px);
   border-bottom: 1px solid rgba(33,25,18,.2);
 }
 html.flip-2027 .lx-hd::before, html.flip-2027 .lx-hd::after { display: none }
@@ -80,3 +81,185 @@ html.flip-2027 .lx-hd h1 {
   font: 400 clamp(44px, 5.8vw, 92px)/.92 "IM Fell Great Primer", "Iowan Old Style", Georgia, serif; letter-spacing: -.012em;
 }
 html.flip-2027 .lx-hd .lx-sub { margin: 0; max-width: 34em; color: var(--t-fg-2); font: 400 18px/1.55 "Source Serif 4", "Source Serif Pro", Georgia, serif }
+
+/* ======================================================================================================
+   THE BODIES (Ian, Dec 5: "redesign every TFR page"). No mockup exists for these tools, so they are drawn
+   from the system sheet (website/previews/tfr-pages-2026-12/system/) and the patterns in tfr-system.css:
+   the working ground, Source Serif working type, ink buttons, thin rules, ochre-underlined links, madder
+   for what is chosen, and one left edge with the plate.
+
+   1. The theme's own tokens, re-pointed inside the tool's <main>. Every live component on these pages
+      draws from --color-* and --font-body, so pointing them at the system recolors and re-sets the whole
+      body without touching a hook: secondary (buttons, links, borders) becomes ink, primary (accents,
+      eyebrows) becomes madder, the tan card rule becomes the system's rule. --font-display goes to Source
+      Serif: IM Fell is set by hand on the few titles that reach 32px.
+   ====================================================================================================== */
+html.flip-2027 :is(main.tfr-research, main.research-compare, main.faith-feature, main.tfr-tool, main.faith-doctrines-page, main.fr-res, main.faith-room, main#atlas, .faith-port-dtc-page) {
+  --color-page: var(--t-page); --color-dark: var(--t-ink); --color-darkgrey: var(--t-fg-2); --color-muted: var(--t-fg-2);
+  --color-secondary: var(--t-ink); --color-primary: var(--t-madder); --color-primary-text: var(--t-madder);
+  --color-alert-text: var(--t-madder); --color-card-border: var(--t-rule-2); --color-rule: var(--t-rule);
+  --color-cream: var(--t-linen-hi); --color-background: var(--t-linen); --color-white: #fff;
+  --font-body: var(--t-ss); --font-display: var(--t-ss);
+  --tfr-micro: 12px; --tfr-meta: var(--t-xs); --tfr-body: var(--t-m);
+  --btn-sweep-fill: var(--t-ochre); --btn-sweep-ink: var(--t-ink); --tfr-btn-ink: var(--t-ink);
+  background: var(--t-page); color: var(--t-ink); font-family: var(--t-ss);
+}
+
+/* 2. One left edge: every band's container takes the plate's 1440 wrap and gutter. Prose stays a measure. */
+html.flip-2027 :is(main.tfr-research, main.faith-feature, main.faith-doctrines-page, main.fr-res, main.faith-room) > section > .container {
+  max-width: 1440px; margin-inline: auto; padding-inline: var(--t-g);
+}
+html.flip-2027 :is(main.faith-feature, main.faith-doctrines-page) > section > .container.container-narrow > * { max-width: 46em; margin-left: 0; margin-right: 0 }
+html.flip-2027 main.tfr-tool > .wrap { max-width: 1440px; margin-inline: auto; padding-inline: var(--t-g) }
+html.flip-2027 main.research-compare > :is(.cd, .tfr-method) { max-width: calc(1440px - 2 * var(--t-g)); margin-inline: max(var(--t-g), calc((100% - 1440px) / 2 + var(--t-g))) }
+
+/* 3. Bands: the working ground, ruled apart */
+html.flip-2027 :is(main.tfr-research, main.faith-feature, main.faith-doctrines-page, main.fr-res, main.faith-room) > .bband {
+  background: var(--t-page); padding-block: clamp(32px, 4vw, 56px); border: 0;
+}
+html.flip-2027 :is(main.tfr-research, main.faith-feature, main.faith-doctrines-page, main.fr-res, main.faith-room) > .bband + .bband { border-top: 1px solid var(--t-rule) }
+
+/* 1b. Each tool's private tokens, re-pointed the same way (light theme only: their dark themes are left as they are) */
+html.flip-2027 main.tfr-research {
+  --rx-bg: var(--t-page); --rx-fg: var(--t-ink); --rx-muted: var(--t-fg-2); --rx-border: var(--t-rule); --rx-accent: var(--t-ink); --rx-on: var(--t-page);
+}
+html.flip-2027:not([data-sd-theme="dark"]) main.tfr-tool {
+  --bg: var(--t-page); --fg: var(--t-ink); --muted: var(--t-fg-2); --border: var(--t-rule-2);
+  --card-bg: #fff; --card: #fff; --highlight: var(--t-linen-hi); --hl: var(--t-linen); --tint: var(--t-linen-hi);
+  --rule2: var(--t-rule); --accent: var(--t-ink); --on-accent: var(--t-page);
+  --font-display: var(--t-ss); --font-body: var(--t-ss); --sans: var(--t-ss);
+}
+html.flip-2027:not([data-theme="dark"]) {
+  --frt-bg: var(--t-page); --frt-ink: var(--t-ink); --frt-muted: var(--t-fg-2); --frt-line: var(--t-rule);
+  --frt-accent: var(--t-ink); --frt-accent-ink: var(--t-page);
+}
+html.flip-2027 .fr-res .fr-res-body { --fr-ink: var(--t-ink); --fr-muted: var(--t-fg-2); --fr-rule: var(--t-rule); --fr-accent: var(--t-madder) }
+html.flip-2027 main.tfr-howto { --ht-accent: var(--t-ink); --ht-on: var(--t-page) }
+html.flip-2027 main.tfr-lexicon { --lx-accent: var(--t-madder); --lx-on: var(--t-page) }
+
+/* ================= Tutorial: the tours as a numbered, ruled list (no boxes, no circles: the seal is the one round thing) */
+html.flip-2027 main.faith-feature .frt-hub { gap: 0; margin-top: clamp(22px, 2.6vw, 32px); border-top: 2px solid var(--t-rule-3); max-width: 52em }
+html.flip-2027 main.faith-feature .frt-hub-card {
+  display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 16px; padding: 20px 0 22px; border: 0; border-bottom: 1px solid var(--t-rule); border-radius: 0; font-family: var(--t-ss);
+}
+html.flip-2027 main.faith-feature .frt-hub-card > * { grid-column: 2 }
+html.flip-2027 main.faith-feature .frt-hub-card::before {
+  position: static; grid-column: 1; grid-row: 1 / span 4; width: auto; height: auto; border: 0; border-radius: 0; background: none;
+  font: 400 clamp(32px, 2.6vw, 40px)/1 var(--t-fell); color: var(--t-madder); text-align: left; font-variant-numeric: lining-nums;
+}
+html.flip-2027 main.faith-feature .frt-hub-card.is-done::before { content: counter(frt); background: none; color: var(--t-slate) }
+html.flip-2027 main.faith-feature .frt-hub-card h2 { margin: 2px 0 6px; font: 600 var(--t-h-1)/1.25 var(--t-ss); letter-spacing: -.005em }
+html.flip-2027 main.faith-feature .frt-hub-card p { margin: 0 0 10px; color: var(--t-fg-2); max-width: 36em }
+html.flip-2027 main.faith-feature .frt-hub-meta { font: 600 12px/1.3 var(--t-ss); font-variant: normal; text-transform: uppercase; letter-spacing: .16em; color: var(--t-fg-3); margin-bottom: 14px }
+html.flip-2027 main.faith-feature .frt-hub-done { color: var(--t-slate) }
+html.flip-2027 main.faith-feature .frt-hub-card .frt-btn {
+  --frt-accent: var(--t-ink); --frt-accent-ink: var(--t-page);
+  display: inline-flex; align-items: center; justify-self: start; min-height: 44px; padding: 0 18px; border: 2px solid var(--t-ink); border-radius: var(--t-r);
+  background: var(--t-ink); color: var(--t-page); font: 600 var(--t-s)/1 var(--t-ss); text-decoration: none;
+}
+html.flip-2027 main.faith-feature .frt-hub-card .frt-btn:hover { background: var(--t-ultra); border-color: var(--t-ultra); color: var(--t-linen) }
+@media (max-width: 560px) {
+  html.flip-2027 main.faith-feature .frt-hub-card { grid-template-columns: 48px minmax(0, 1fr) }
+}
+html.flip-2027 main.tfr-lexicon { overflow-x: clip }
+
+/* ================= The ported tools (Compare, Connections, the Dictionary): their own --bg/--fg set, re-pointed in the
+   light theme only. These pages are not the reader, Author or the Desk, whose Sepia and Dark read the same names. */
+html.flip-2027:not([data-theme="dark"]) :is(main.research-compare, body.web-page, .faith-port-dtc-page) {
+  --bg: var(--t-page); --card: #fff; --card-bg: #fff; --panel: #fff; --paper: var(--t-page);
+  --fg: var(--t-ink); --ink: var(--t-ink); --muted: var(--t-fg-2); --faint: var(--t-fg-3);
+  --accent: var(--t-ink); --accent2: var(--t-madder); --accent-soft: var(--t-rule-2); --gold: var(--t-ochre);
+  --border: var(--t-rule-2); --border2: var(--t-rule-2); --line: var(--t-rule); --rule-soft: var(--t-rule);
+  --highlight: var(--t-linen-hi); --hl: var(--t-linen); --display: var(--t-ss); --body: var(--t-ss);
+}
+html.flip-2027 main.research-compare > .cd { padding-inline: 0 }
+
+/* Connections: the explorer and the map take the system's titles and fields */
+html.flip-2027 body.web-page :is(#explorer, #atlas) { font-family: var(--t-ss) }
+html.flip-2027 body.web-page #explorer .explorer-head h1,
+html.flip-2027 body.web-page #map-title { font: 400 var(--t-d-3)/1 var(--t-fell); letter-spacing: -.012em; color: var(--t-ink) }
+html.flip-2027 body.web-page #explorer .explorer-head p { color: var(--t-fg-2) }
+html.flip-2027 body.web-page #explorer input:is([type="search"], [type="number"]),
+html.flip-2027 body.web-page #atlas select { border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background-color: #fff; color: var(--t-ink); font-family: var(--t-ss) }
+html.flip-2027 body.web-page #explorer input:is([type="search"], [type="number"]):focus,
+html.flip-2027 body.web-page #atlas select:focus { outline: 3px solid var(--t-ochre); outline-offset: 2px; border-color: var(--t-ink) }
+html.flip-2027 body.web-page #explorer #prq { accent-color: var(--t-madder) }
+
+/* The Dictionary: its title bar becomes a compact linen plate, its search the system's field */
+html.flip-2027:not([data-theme="dark"]) .faith-port-dtc-page { --masthead: var(--t-linen); --masthead-ink: var(--t-ink); --font-display: var(--t-ss); --font-body: var(--t-ss); --sans: var(--t-ss) }
+html.flip-2027 .faith-port-dtc-page .top { padding: 18px var(--t-g) 16px; gap: 10px 18px; border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 .faith-port-dtc-page .top .wm { font: 400 var(--t-d-3)/1 var(--t-fell); letter-spacing: -.012em }
+html.flip-2027 .faith-port-dtc-page .top .sub { font: 600 12px/1.3 var(--t-ss); font-style: normal; letter-spacing: .16em; text-transform: uppercase; opacity: 1; color: var(--t-fg-2) }
+html.flip-2027 .faith-port-dtc-page #q { border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff; color: var(--t-ink); font: 400 var(--t-m)/1.3 var(--t-ss); height: 44px }
+html.flip-2027 .faith-port-dtc-page #q:focus { outline: 3px solid var(--t-ochre); outline-offset: 2px; border-color: var(--t-ink) }
+html.flip-2027 .faith-port-dtc-page .welcome { font-style: normal; color: var(--t-fg-2) }
+
+/* ================= Shared controls across the tool bodies */
+/* Tabs: the system's tabs, an ochre rule under the chosen one */
+html.flip-2027 :is(main.tfr-research, main.faith-feature, main.tfr-tool, main.faith-room) .faith-view-toggle { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 2vw, 28px); border-bottom: 1px solid var(--t-rule); background: none; padding: 0; border-radius: 0 }
+html.flip-2027 :is(main.tfr-research, main.faith-feature, main.tfr-tool, main.faith-room) .faith-view-toggle-tab {
+  border: 0; border-bottom: 3px solid transparent; border-radius: 0; margin: 0 0 -1px; padding: 10px 0 9px; background: none; box-shadow: none;
+  font: 600 var(--t-s)/1.2 var(--t-ss); letter-spacing: 0; text-transform: none; font-style: normal; color: var(--t-fg-2); cursor: pointer;
+}
+html.flip-2027 :is(main.tfr-research, main.faith-feature, main.tfr-tool, main.faith-room) .faith-view-toggle-tab:hover { color: var(--t-ink) }
+html.flip-2027 :is(main.tfr-research, main.faith-feature, main.tfr-tool, main.faith-room) :is(.faith-view-toggle-tab.is-active, .faith-view-toggle-tab[aria-selected="true"], .faith-view-toggle-tab[aria-pressed="true"]) { color: var(--t-ink); background: none; border-bottom-color: var(--t-ochre) }
+html.flip-2027 :is(main.tfr-research, main.faith-feature, main.tfr-tool, main.faith-room) .faith-view-toggle-tab::after { display: none }
+/* Filter pills become the system's boxed filters (no pills) */
+html.flip-2027 :is(main.tfr-research, main.faith-feature, main.tfr-tool, main.faith-room) .faith-filter-pill {
+  display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r);
+  background: var(--t-page); color: var(--t-ink); font: 600 14px/1 var(--t-ss); font-style: normal; letter-spacing: 0; text-transform: none; cursor: pointer;
+}
+html.flip-2027 :is(main.tfr-research, main.faith-feature, main.tfr-tool, main.faith-room) .faith-filter-pill:hover { border-color: var(--t-ink) }
+html.flip-2027 :is(main.tfr-research, main.faith-feature, main.tfr-tool, main.faith-room) .faith-filter-pill.is-active { background: var(--t-ink); color: var(--t-page); border-color: var(--t-ink) }
+
+/* ================= Research: the index of tools and the desk */
+html.flip-2027 main.tfr-research .rx-index h2 { font: 600 12px/1.3 var(--t-ss); letter-spacing: .2em; color: var(--t-madder) }
+html.flip-2027 main.tfr-research .rx-group h3 { padding-bottom: 8px; border-bottom: 2px solid var(--t-rule-3); font: 600 var(--t-h-2)/1.25 var(--t-ss) }
+html.flip-2027 main.tfr-research .rx-name { font: 600 var(--t-m)/1.3 var(--t-ss) }
+html.flip-2027 main.tfr-research .rx-what { font: 400 var(--t-xs)/1.45 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 main.tfr-research :is(.rx-open, .rx-btn) {
+  min-height: 36px; padding: 0 12px; border: 1.5px solid var(--t-ink); border-radius: var(--t-r); background: none; color: var(--t-ink); font: 600 14px/1 var(--t-ss);
+}
+html.flip-2027 main.tfr-research :is(.rx-open, .rx-btn):is(:hover, :focus-visible) { background: var(--t-ochre); border-color: var(--t-ochre); color: var(--t-ink) }
+html.flip-2027 main.tfr-research .rx-desk-title { color: var(--t-madder); letter-spacing: .2em }
+
+/* Fields: the system's square-cornered field with the ochre focus ring. Size stays each tool's own. */
+html.flip-2027 :is(main.tfr-research, main.research-compare, main.faith-feature, main.tfr-tool, main.faith-doctrines-page, main.fr-res, main.faith-room) :is(input:is([type="search"], [type="text"], [type="number"], :not([type])), select, textarea):not(.bhero *) {
+  border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background-color: #fff; color: var(--t-ink); font-family: var(--t-ss); box-shadow: none;
+}
+html.flip-2027 :is(main.tfr-research, main.research-compare, main.faith-feature, main.tfr-tool, main.faith-doctrines-page, main.fr-res, main.faith-room) :is(input:is([type="search"], [type="text"], [type="number"], :not([type])), select, textarea):not(.bhero *):focus {
+  outline: 3px solid var(--t-ochre); outline-offset: 2px; border-color: var(--t-ink);
+}
+html.flip-2027 :is(main.tfr-research, main.research-compare, main.faith-feature, main.tfr-tool, main.faith-doctrines-page, main.fr-res, main.faith-room) :is(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: var(--t-ink) }
+
+/* ================= Doctrines: the index as ruled working rows, the detail on the left edge */
+html.flip-2027 main.faith-doctrines-page .faith-doctrines-filter { height: 48px; padding: 0 14px; max-width: 440px; font-size: var(--t-m) }
+html.flip-2027 main.faith-doctrines-page .faith-doctrines-count { font: 600 12px/1.3 var(--t-ss); letter-spacing: .16em; color: var(--t-fg-3) }
+html.flip-2027 main.faith-doctrines-page .faith-doctrines-list { border-top: 2px solid var(--t-rule-3) }
+html.flip-2027 main.faith-doctrines-page .faith-doctrines-row a { border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 main.faith-doctrines-page .faith-doctrines-row-title { font: 600 var(--t-h-2)/1.25 var(--t-ss); font-style: normal; color: var(--t-ink) }
+html.flip-2027 main.faith-doctrines-page .faith-doctrines-row a:hover .faith-doctrines-row-title { color: var(--t-madder) }
+html.flip-2027 main.faith-doctrines-page .faith-doctrines-row-meta { font: 400 var(--t-xs)/1.4 var(--t-ss); color: var(--t-fg-2); font-variant-numeric: tabular-nums lining-nums }
+html.flip-2027 main.faith-doctrines-page .faith-doctrines-detail { max-width: 880px; margin: 0 }
+html.flip-2027 main.faith-doctrines-page > .faith-positions-band { max-width: 1440px; margin-inline: auto; padding-inline: var(--t-g) }
+
+/* ================= Transparency: the eight steps as a numbered ruled list, the works list as a fold */
+html.flip-2027 main.faith-feature .faith-tp-steps { border-top: 2px solid var(--t-rule-3); padding-top: 6px }
+html.flip-2027 main.faith-feature .faith-tp-steps > li { padding: 16px 0 18px 52px; margin: 0; border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 main.faith-feature .faith-tp-steps > li::before {
+  top: 14px; width: auto; height: auto; border: 0; border-radius: 0; display: block;
+  font: 600 var(--t-h-2)/1.25 var(--t-ss); color: var(--t-madder); font-variant-numeric: lining-nums;
+}
+html.flip-2027 main.faith-feature .faith-tp-steps h2 { margin: 0 0 6px; font: 600 var(--t-h-2)/1.25 var(--t-ss) }
+html.flip-2027 main.faith-feature .faith-tp-steps p { font-size: var(--t-m); color: var(--t-fg-2) }
+html.flip-2027 main.faith-feature .faith-tp-note { border-left: 3px solid var(--t-ochre) }
+html.flip-2027 main.faith-feature .faith-tp-list { border: 0; border-top: 2px solid var(--t-rule-3); border-bottom: 1px solid var(--t-rule); border-radius: 0; background: none }
+html.flip-2027 main.faith-feature .faith-tp-list-head { padding: 14px 0 }
+html.flip-2027 main.faith-feature .faith-tp-list-title { font: 600 var(--t-m)/1.3 var(--t-ss) }
+html.flip-2027 main.faith-feature .faith-tp-list-body { padding: 0 0 16px }
+html.flip-2027 main.faith-feature :is(.tfr-review-btn, .bsearch-more) {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 2px solid var(--t-ink); border-radius: var(--t-r);
+  background: none; color: var(--t-ink); font: 600 var(--t-s)/1 var(--t-ss); letter-spacing: 0; text-transform: none; text-decoration: none; cursor: pointer;
+}
+html.flip-2027 main.faith-feature :is(.tfr-review-btn, .bsearch-more):hover { background: var(--t-ochre); border-color: var(--t-ochre); color: var(--t-ink) }
+html.flip-2027 main.faith-feature .faith-tp > p, html.flip-2027 main.faith-feature .faith-tp-lede { font-family: var(--t-ss) }
