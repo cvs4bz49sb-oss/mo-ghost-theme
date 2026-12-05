@@ -8,7 +8,9 @@
 <meta property="og:description" content="The Faith Received unites the texts of Christian theology across times, places, and traditions to be read, studied, and shared. What it is, why it exists, and how the texts were made." />
 <meta name="twitter:title" content="About The Faith Received" />
 <meta name="twitter:description" content="The Faith Received unites the texts of Christian theology across times, places, and traditions to be read, studied, and shared. What it is, why it exists, and how the texts were made." />
-{{#> flip/new}}{{> "flip/tfr-browse/head"}}{{/flip/new}}
+{{#> flip/new}}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&amp;display=swap">
+<link rel="stylesheet" href="{{asset "css/flip/tfr-tools.css"}}">
+<link rel="stylesheet" href="{{asset "css/flip/tfr-about.css"}}">{{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/manifesto/ — what The Faith Received is, why it
      exists, and how its texts were made. Ian's text, 2026-09-22, with
@@ -40,6 +42,20 @@
             a tablist with arrow keys, and #what / #story / #mere-orthodoxy
             open the matching panel so each can be linked to. Without the
             script all three read in order. --}}
+      {{!-- The 2027 design: no tab grid. The six pieces read in order (faith-manifesto-tabs.js stands down under
+            html.flip-2027), and this list goes to each by its id, so #what, #story and the rest still open on it. --}}
+      {{#> flip/new}}
+      <nav class="flip-new tfr mf-ix" aria-label="On this page">
+        <ol class="t-ix t-ix--md t-ix--ruled">
+          <li><a class="t-e" href="#what"><span>What, Why, and How of The Faith Received</span><span class="t-n">Stiven Peter</span></a></li>
+          <li><a class="t-e" href="#story"><span>The Story of The Faith Received</span><span class="t-n">Ian Harber</span></a></li>
+          <li><a class="t-e" href="#mere-orthodoxy"><span>Mere Orthodoxy and The Faith Received</span><span class="t-n">Jake Meador</span></a></li>
+          <li><a class="t-e" href="#transparency"><span>Our Commitment to Transparency</span></a></li>
+          <li><a class="t-e" href="#changelog"><span>Changelog and Open Reports</span></a></li>
+          <li><a class="t-e" href="#most-read"><span>Most Read Works</span></a></li>
+        </ol>
+      </nav>
+      {{/flip/new}}
       <div class="faith-mf-tabs" role="tablist" aria-label="About The Faith Received" data-mf-tabs hidden>
         <button type="button" role="tab" id="mf-tab-what" aria-controls="what" aria-selected="true" data-mf-tab="what">What, Why, and How of <span class="faith-mf-tab-tfr">The Faith Received</span></button>
         <button type="button" role="tab" id="mf-tab-story" aria-controls="story" aria-selected="false" tabindex="-1" data-mf-tab="story">The Story of <span class="faith-mf-tab-tfr">The Faith Received</span></button>
@@ -258,7 +274,7 @@
 </main>
 {{> "faith-received/_library-cta"}}
 
-<script src="{{asset "js/page/faith-manifesto-tabs.js"}}&amp;frv=c30156c5c7692e41" defer></script>
+<script src="{{asset "js/page/faith-manifesto-tabs.js"}}&amp;frv=b4446104ee098d4f" defer></script>
 <script src="{{asset "js/faith-report-issue.js"}}&amp;frv=5d6b2233d7210a05"></script>
 {{!-- The transparency tab's list of machine-translated works. --}}
 <meta name="tfr-library-base" content="https://mo-tfr-library.mo-podcast-feed.workers.dev" />
