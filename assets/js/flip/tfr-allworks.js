@@ -2,8 +2,8 @@
  * All Works, 2027 plate (FLIP-PREP 3.8). The plate's search box is the
  * room's own search: typing mirrors into faith-room.js's [data-room-filter],
  * which filters the list in place, and a submit carries the filters already
- * chosen so the reload keeps them. The lede's whole-library count comes from
- * the room's own count line, and only when nothing is filtered.
+ * chosen so the reload keeps them. The lede carries the library total the
+ * TFR home shows.
  *
  * Loaded deferred inside {{#> flip/new}} on custom-faith-centuries.hbs; does
  * nothing unless <html> carries flip-2027.
@@ -47,22 +47,19 @@
     room.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
-  // The whole-library count, read from the room when no filter is applied.
-  const filtered = ["century", "tradition", "denomination", "party", "q", "scans", "letter"].some((k) => params.get(k))
-    || (params.get("in") && params.get("in") !== "all");
+  // The library total: the same number the TFR home shows
+  // (faith-landing-counts.js): every entry of the seven catalogues, counted
+  // from the same files. MOFaithCatalogue caches them, and faith-room.js
+  // loads the same seven, so this costs no second fetch. Never a figure in
+  // the template: the sentence stays hidden until the count arrives.
   const total = document.querySelector("[data-fx-aw-total]");
-  const n = document.querySelector("[data-fx-aw-n]");
-  if (filtered || !total || !n) return;
-  function readCount() {
-    const c = room.querySelector("[data-room-count]");
-    const m = c && c.textContent.match(/^([\d,]+)\s+works?\b/);
-    if (!m) return false;
-    n.textContent = m[1];
+  const n = document.querySelector("[data-landing-total]");
+  const cat = window.MOFaithCatalogue;
+  if (!total || !n || !cat) return;
+  const ids = ["pg", "pld", "po", "tfr", "eebo", "confessions", "mo"];
+  Promise.all(ids.map((id) => cat.load(id).catch(() => null))).then((raw) => {
+    if (raw.some((ws) => !ws || !ws.length)) return;
+    n.textContent = raw.reduce((sum, ws) => sum + ws.length, 0).toLocaleString();
     total.hidden = false;
-    return true;
-  }
-  if (readCount()) return;
-  const mo = new MutationObserver(() => { if (readCount()) mo.disconnect(); });
-  mo.observe(room, { childList: true, subtree: true, characterData: true });
-  window.setTimeout(() => mo.disconnect(), 15000);
+  });
 })();

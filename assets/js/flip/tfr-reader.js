@@ -64,9 +64,9 @@
   bLang.setAttribute("aria-controls", "fxLang");
   bLang.setAttribute("aria-expanded", "false");
   const bMark = barButton("fx-rmark", "", "M6 3h12v18l-6-4-6 4z");
-  bMark.setAttribute("aria-label", "Bookmark this work");
+  bMark.setAttribute("aria-label", "Bookmark this place");
   bMark.setAttribute("aria-pressed", "false");
-  bMark.title = "Bookmark this work";
+  bMark.title = "Bookmark this work and save this place in your notebook";
   const bTools = barButton("fx-rtools-btn", "Tools", "M4 7h10M18 7h2M4 17h4M12 17h8M14 5v4M8 15v4", true);
   bTools.setAttribute("aria-haspopup", "dialog");
   bTools.setAttribute("aria-controls", "fxTools");
@@ -76,6 +76,9 @@
   group.setAttribute("data-hm-section", "toolbar-2027");
   group.append(bLang, bMark, bTools);
   ph.insertBefore(group, ctr.nextSibling);
+  // The menus live in the bar's own layer: above the text, below the site
+  // menu (Ian, Dec 5: nothing sits above the Mere O menu).
+  ph.append(langMenu, tools);
 
   // The engine's Search button joins the group between Language and Bookmark.
   function adoptSearch() {
@@ -112,6 +115,8 @@
     paintLang();
   }
 
+  const isOpenOn = (el) => !!el && (el.getAttribute("aria-pressed") === "true" || el.classList.contains("on") || el.classList.contains("active"));
+
   // ── Menus: one open at a time, Esc and outside click close ──────────
   let open = null;
   function place(menu, btn) {
@@ -121,9 +126,15 @@
       return;
     }
     const r = btn.getBoundingClientRect();
-    menu.style.top = `${Math.round(r.bottom + 6)}px`;
     const w = menu.offsetWidth;
-    menu.style.left = `${Math.round(Math.max(12, Math.min(r.right - w, window.innerWidth - w - 12)))}px`;
+    const want = { top: Math.round(r.bottom + 6), left: Math.round(Math.max(12, Math.min(r.right - w, window.innerWidth - w - 12))) };
+    menu.style.top = `${want.top}px`;
+    menu.style.left = `${want.left}px`;
+    // Inside the bar the menu's containing block can be the bar itself (a
+    // transform on it); correct by whatever offset that adds.
+    const got = menu.getBoundingClientRect();
+    menu.style.top = `${want.top - Math.round(got.top - want.top)}px`;
+    menu.style.left = `${want.left - Math.round(got.left - want.left)}px`;
   }
   function close() {
     if (!open) return;
@@ -173,11 +184,23 @@
     if (back) back.focus();
   });
 
-  // ── Bookmark: the Tools popover's Keep, which writes the KIT bookmark ─
+  // ── Bookmark ─────────────────────────────────────────────────────
+  // Ian, Dec 5: the bookmark is both the work bookmark (the All Works
+  // pennant's store) and the notebook's "Save this place". Removing the
+  // bookmark leaves saved places alone. A signed-out reader meets the
+  // subscribe modal on the first press and nothing is saved.
   bMark.addEventListener("click", () => {
     const keep = document.getElementById("rdKeep");
-    if (keep) keep.click();
-    window.setTimeout(paintAll, 60);
+    if (!keep) return;
+    const was = isOpenOn(keep);
+    keep.click();
+    window.setTimeout(() => {
+      if (!was && !document.querySelector(".feature-gate-modal.is-visible")) {
+        const place = document.getElementById("nbSaveReadingPlace");
+        if (place) place.click();
+      }
+      paintAll();
+    }, 30);
   });
 
   // ── Tools: tabs (shown on phones), proxies ─────────────────────────
