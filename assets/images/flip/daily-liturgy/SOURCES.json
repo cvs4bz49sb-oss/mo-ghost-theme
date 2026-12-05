@@ -50,10 +50,6 @@
   "work": "Mere Orthodoxy lockup, traced",
   "license": "Mere Orthodoxy"
  },
- "coram-deo.webp": {
-  "work": "Coram Deo Church logo (partner). Only a PNG exists; no vector from Coram Deo yet",
-  "license": "Coram Deo Church, used as producing partner"
- },
  "season/memling-annunciation.webp": {
   "artist": "Hans Memling",
   "license": "CC0",
@@ -106,5 +102,11 @@
   "license": "Public domain",
   "commons": "File:Caspar David Friedrich - Tageszeitenzyklus, Der Morgen (1821-22).jpg",
   "credit": "https://kulturerbe.niedersachsen.de/objekt/record_kuniweb_675860/"
+ },
+ "coram-deo.svg": {
+  "work": "Coram Deo Church logo (partner), traced with potrace by MOCA brand/logos/monotone/src/trace-svg.mjs --file, mark and type as two layers",
+  "source": "MOCA brand/design-language/fixes/logos/kit/coram-deo-mark.png, 555x149, the largest PNG on hand (Coram Deo has no vector)",
+  "note": "The mark is a thin line drawing about 75px tall in the source, so the trace is heavier than the original. Replace with Coram Deo's own vector if they send one.",
+  "license": "Coram Deo Church, used as producing partner"
  }
 }
