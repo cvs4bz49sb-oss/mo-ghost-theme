@@ -1,0 +1,258 @@
+/* Christians Reading Classics, 2027 design (FLIP-PREP §3.2). Ported from the approved mockup's CSS
+   with every class prefixed crc- and every rule scoped under html.flip-2027, so screen.min.css
+   (which loads after this file) cannot reach in. The first rule puts the elements back to browser
+   defaults, which is what the mockup was drawn on. */
+html.flip-2027 .crc-page :where(h1, h2, h3, p, ol, ul, li, a, button, input, time, article, aside, nav, section, figure, figcaption, div, span, b, i, sup) { all: revert; box-sizing: border-box }
+html.flip-2027 .crc-page { font-size: 16px; line-height: normal; font-weight: 400; letter-spacing: normal; text-align: left; -webkit-font-smoothing: antialiased }
+html.flip-2027 .crc-page { --navy:#2D404F; --navy2:#2D3240; --cream:#F5E7CC; --paper:#FAF2E1; --gold:#DDB637; --red:#ED4E28; --redd:#C63B1A; --ink:#1F2A33; --gilt:#EED9A3;
+  --gar:"EB Garamond", Garamond, Georgia, serif; --ss:"Source Serif 4", Georgia, serif; --got:"Grenze Gotisch", "EB Garamond", serif; --g: max(20px, 4vw); }
+html.flip-2027 .crc-page { color: var(--ink); font-family: var(--ss); overflow: hidden }
+html.flip-2027 .crc-page a { color: inherit }
+html.flip-2027 .crc-page img { max-width: 100%; height: auto }
+html.flip-2027 .crc-page button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+html.flip-2027 .crc-page :focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+html.flip-2027 .crc-page .crc-pw { max-width: 1440px; margin: 0 auto; padding-left: max(var(--g), env(safe-area-inset-left, 0px)); padding-right: max(var(--g), env(safe-area-inset-right, 0px)) }
+html.flip-2027 .crc-page .crc-grain { position: relative; isolation: isolate }
+html.flip-2027 .crc-page .crc-grain::after { content: ""; position: absolute; inset: 0; background: url("../../images/flip/podcasts/grain.webp") 0 0/1000px 500px; mix-blend-mode: multiply; opacity: .3; pointer-events: none; z-index: 5 }
+html.flip-2027 .crc-page .crc-dark.crc-grain::after { mix-blend-mode: screen; opacity: .09 }
+html.flip-2027 .crc-page [data-fit] { display: inline-block; white-space: nowrap; letter-spacing: -.02em }
+html.flip-2027 .crc-page .crc-lab { margin: 0; font: 600 12px/1.2 var(--ss); letter-spacing: .2em; text-transform: uppercase }
+html.flip-2027 .crc-page .crc-hero { background: var(--cream); color: var(--navy); padding-block: clamp(40px, 4.4vw, 64px) clamp(40px, 5vw, 76px) }
+html.flip-2027 .crc-page .crc-hero h1 { --fs: 100px; position: relative; margin: 0; font-weight: 400 }
+html.flip-2027 .crc-page .crc-hero .crc-l1 { display: block; position: relative; z-index: 3; font: 400 clamp(44px, 8.2vw, 128px)/.9 var(--gar); letter-spacing: -.01em }
+html.flip-2027 .crc-page .crc-hero .crc-l1 span { display: block }
+html.flip-2027 .crc-page .crc-hero .crc-l2 { display: block; position: relative; width: 71%; margin-top: .04em }
+html.flip-2027 .crc-page .crc-hero .crc-l2 [data-fit] { position: relative; z-index: 2; font: 400 100px/.74 var(--gar); color: var(--red); letter-spacing: -.02em }
+html.flip-2027 .crc-page .crc-bust { position: absolute; z-index: 3; right: 0; bottom: clamp(9px, 1vw, 16px); width: 26.5%; aspect-ratio: 1040 / 1336; pointer-events: none; transform-origin: 60% 100% }
+html.flip-2027 .crc-page .crc-bust img { display: block; width: 100%; height: 100% }
+html.flip-2027 .crc-page .crc-plank { display: block; position: relative; z-index: 4; height: clamp(9px, 1vw, 16px); background: var(--red); margin-top: calc(var(--fs) * .035); border-radius: 2px }
+html.flip-2027 .crc-page .crc-hero-foot { position: relative; z-index: 6; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 3fr); gap: clamp(24px, 3.6vw, 60px); margin-top: clamp(28px, 3vw, 48px); align-items: start }
+html.flip-2027 .crc-page .crc-tag { margin: 0; font: 400 clamp(28px, 2.7vw, 42px)/1.08 var(--gar) }
+html.flip-2027 .crc-page .crc-intro { margin: 18px 0 0; font-size: 17px; line-height: 1.6; color: var(--ink); max-width: 30em }
+html.flip-2027 .crc-page .crc-player { border-top: 3px solid var(--navy); padding-top: 16px }
+html.flip-2027 .crc-page .crc-player .crc-lab { color: var(--redd) }
+html.flip-2027 .crc-page .crc-player h2 { margin: 10px 0 0; font: 500 clamp(26px, 2.3vw, 34px)/1.12 var(--gar); color: var(--navy) }
+html.flip-2027 .crc-page .crc-player .crc-meta { margin: 8px 0 0; font-size: 14px; color: #4c5a66 }
+html.flip-2027 .crc-page .crc-player .crc-desc { margin: 14px 0 0; font-size: 16px; line-height: 1.6; color: var(--ink) }
+html.flip-2027 .crc-page .crc-ctl { display: flex; align-items: center; gap: 14px; margin-top: 20px; flex-wrap: wrap }
+html.flip-2027 .crc-page .crc-big { display: inline-flex; align-items: center; gap: 10px; background: var(--red); color: #fff; padding: 13px 20px 13px 16px; border-radius: 3px; font-weight: 600; font-size: 16px }
+html.flip-2027 .crc-page .crc-big { color: #fff }
+html.flip-2027 .crc-page .crc-big:hover { background: var(--redd) }
+html.flip-2027 .crc-page svg { width: 16px; height: 16px; fill: currentColor; flex: none }
+html.flip-2027 .crc-page .crc-i-pause { display: none }
+html.flip-2027 .crc-page .crc-is-playing .crc-i-pause { display: block }
+html.flip-2027 .crc-page .crc-is-playing .crc-i-play { display: none }
+html.flip-2027 .crc-page .crc-skip { font-size: 13px; font-weight: 600; color: var(--navy); padding: 8px 4px; text-decoration: underline; text-decoration-color: rgba(45,64,79,.35); text-underline-offset: 4px }
+html.flip-2027 .crc-page .crc-rate { font-size: 13px; font-weight: 600; color: var(--navy); border: 1.5px solid rgba(45,64,79,.4); border-radius: 3px; padding: 6px 9px; min-width: 50px }
+html.flip-2027 .crc-page .crc-bar { display: flex; align-items: center; gap: 12px; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; color: #4c5a66 }
+html.flip-2027 .crc-page .crc-bar input { flex: 1; min-width: 0; accent-color: var(--red); height: 24px }
+html.flip-2027 .crc-page .crc-subs { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--navy) }
+html.flip-2027 .crc-page .crc-subs li { border-bottom: 1px solid rgba(45,64,79,.28) }
+html.flip-2027 .crc-page .crc-subs a { display: flex; justify-content: space-between; align-items: center; padding: 14px 2px; text-decoration: none; font-weight: 600; font-size: 16px; color: var(--navy) }
+html.flip-2027 .crc-page .crc-subs a::after { content: "→"; font-weight: 400; transition: transform .2s }
+html.flip-2027 .crc-page .crc-subs a:hover::after { transform: translateX(4px) }
+html.flip-2027 .crc-page .crc-subs-lab { margin: 0 0 10px; color: var(--navy) }
+html.flip-2027 .crc-page .crc-season { background: var(--navy); color: var(--cream); padding-block: clamp(56px, 7vw, 112px) clamp(56px, 7vw, 110px) }
+html.flip-2027 .crc-page .crc-season .crc-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end }
+html.flip-2027 .crc-page .crc-season .crc-lab { color: var(--gold) }
+html.flip-2027 .crc-page .crc-season h2 { margin: 12px 0 0; font: 400 clamp(34px, 4vw, 60px)/1.02 var(--gar); color: var(--cream); max-width: 14ch }
+html.flip-2027 .crc-page .crc-season .crc-head p.crc-sum { margin: 0; font-size: 17px; line-height: 1.6; max-width: 34em; justify-self: end; color: #E9DCC2 }
+html.flip-2027 .crc-page .crc-season .crc-word { position: relative; z-index: 1; margin: clamp(18px, 2.4vw, 36px) 0 0; font: 400 100px/.78 var(--gar); color: var(--gold); letter-spacing: -.02em }
+html.flip-2027 .crc-page .crc-case { --n: 7; --gap: clamp(14px, 1.8vw, 28px); --col: calc((100% - (var(--n) - 1) * var(--gap)) / var(--n)); --h: calc(var(--colpx, 160px) * 1.82);
+  position: relative; z-index: 2; list-style: none; margin: calc(-1 * clamp(26px, 5vw, 76px)) 0 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: var(--gap); row-gap: clamp(30px, 3vw, 48px) }
+html.flip-2027 .crc-page .crc-case > li { width: var(--col); position: relative }
+html.flip-2027 .crc-page .crc-case .crc-shelfspace { height: var(--h); display: flex; align-items: flex-end; position: relative }
+html.flip-2027 .crc-page .crc-case > li::before { content: ""; position: absolute; z-index: 3; left: calc(var(--gap) / -2 - 1px); right: calc(var(--gap) / -2 - 1px); top: var(--h); height: 12px; background: var(--red) }
+html.flip-2027 .crc-page .crc-case > li:first-child::before { left: -8px }
+html.flip-2027 .crc-page .crc-case > li:last-child::before { right: -8px }
+html.flip-2027 .crc-page .crc-case .crc-end { width: calc(var(--col) * .62); display: flex; flex-direction: column }
+html.flip-2027 .crc-page .crc-case .crc-end.crc-bustend { width: var(--col) }
+html.flip-2027 .crc-page .crc-case .crc-end img { display: block; width: 100% }
+html.flip-2027 .crc-page .crc-bk { display: flex; flex-direction: column }
+html.flip-2027 .crc-page .crc-cvr { display: block; height: var(--h); width: 100%; position: relative }
+html.flip-2027 .crc-page .crc-cvr img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; max-height: 100%; object-fit: contain; object-position: left bottom; box-shadow: 0 1px 0 rgba(0,0,0,.25), 0 26px 34px -18px rgba(0,0,0,.65); transform-origin: 50% 100%; will-change: transform }
+html.flip-2027 .crc-page .crc-cvr:hover img { filter: brightness(1.04) }
+html.flip-2027 .crc-page .crc-cap { padding-top: 26px }
+html.flip-2027 .crc-page .crc-cap p { margin: 0 }
+html.flip-2027 .crc-page .crc-bt { font: 500 19px/1.15 var(--gar); color: var(--cream) }
+html.flip-2027 .crc-page .crc-bg { margin-top: 4px !important; font-size: 13px; line-height: 1.4; color: #CBBFA8 }
+html.flip-2027 .crc-page .crc-bl { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px !important; font-size: 13px; font-weight: 600 }
+html.flip-2027 .crc-page .crc-bl > * { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; color: var(--cream) }
+html.flip-2027 .crc-page .crc-ed-note { margin: clamp(36px, 4vw, 56px) 0 0; font-size: 13px; color: #B9AE99 }
+html.flip-2027 .crc-page .crc-next { background: var(--navy2); color: var(--cream); padding-block: clamp(64px, 8vw, 128px) }
+html.flip-2027 .crc-page .crc-next .crc-pw { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 110px); align-items: center }
+html.flip-2027 .crc-page .crc-worm { position: relative; justify-self: center; width: min(100%, 420px); aspect-ratio: 420 / 620 }
+html.flip-2027 .crc-page .crc-worm .crc-blk { position: absolute; left: 16%; right: 0; top: 8%; bottom: 14%; background: var(--gold) }
+html.flip-2027 .crc-page .crc-worm .crc-blk + .crc-blk { left: 0; right: 30%; top: auto; bottom: 0; height: 9%; background: #cf6f3b }
+html.flip-2027 .crc-page .crc-worm img { position: absolute; left: 22%; bottom: 8.4%; height: 90%; width: auto; filter: drop-shadow(0 24px 28px rgba(0,0,0,.4)) }
+html.flip-2027 .crc-page .crc-next .crc-lab { color: var(--gold) }
+html.flip-2027 .crc-page .crc-next h2 { margin: 16px 0 0; font-weight: 400 }
+html.flip-2027 .crc-page .crc-next h2 .crc-g { display: block; font: 600 clamp(52px, 7vw, 116px)/.9 var(--got); color: var(--gilt) }
+html.flip-2027 .crc-page .crc-next h2 .crc-r { display: block; margin-top: .12em; font: 400 clamp(34px, 4.2vw, 66px)/1 var(--gar); color: var(--cream) }
+html.flip-2027 .crc-page .crc-next .crc-q { margin: 28px 0 0; font-size: 19px; line-height: 1.55; max-width: 32em; color: #E9DCC2 }
+html.flip-2027 .crc-page .crc-guests { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px solid rgba(238,217,163,.3) }
+html.flip-2027 .crc-page .crc-guests li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 13px 0; border-bottom: 1px solid rgba(238,217,163,.3) }
+html.flip-2027 .crc-page .crc-guests b { font: 500 25px/1.15 var(--gar) }
+html.flip-2027 .crc-page .crc-guests span { font-size: 15px; color: #CBBFA8 }
+html.flip-2027 .crc-page .crc-next .crc-go { margin: 24px 0 0; font-size: 16px }
+html.flip-2027 .crc-page .crc-next .crc-go a { font-weight: 600; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 5px }
+html.flip-2027 .crc-page .crc-contents { background: var(--paper); padding-block: clamp(64px, 8vw, 120px) }
+html.flip-2027 .crc-page .crc-contents .crc-pw { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(32px, 6vw, 100px); align-items: start }
+html.flip-2027 .crc-page .crc-contents .crc-side { position: sticky; top: 24px }
+html.flip-2027 .crc-page .crc-contents h2 { margin: 0; font: 400 clamp(64px, 8.6vw, 140px)/.85 var(--gar); color: var(--red); letter-spacing: -.02em }
+html.flip-2027 .crc-page .crc-contents .crc-side p { margin: 18px 0 0; font-size: 17px; line-height: 1.6; max-width: 24em }
+html.flip-2027 .crc-page .crc-tabs { display: grid; gap: 0; margin-top: 30px; border-top: 3px solid var(--navy) }
+html.flip-2027 .crc-page .crc-tabs button { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-align: left; padding: 14px 2px; border-bottom: 1px solid rgba(45,64,79,.25); font: 500 24px/1.1 var(--gar); color: var(--navy) }
+html.flip-2027 .crc-page .crc-tabs button span { font: 400 14px var(--ss); color: #5d6872 }
+html.flip-2027 .crc-page .crc-tabs button[aria-pressed="true"] { color: var(--redd); box-shadow: inset 5px 0 0 var(--red); padding-left: 18px }
+html.flip-2027 .crc-page .crc-tabs button { transition: padding .2s }
+html.flip-2027 .crc-page .crc-eps { list-style: none; margin: 0; padding: 0; counter-reset: none }
+html.flip-2027 .crc-page .crc-ep { display: grid; grid-template-columns: 2.2em minmax(0, auto) minmax(18px, 1fr) auto 40px; align-items: baseline; column-gap: 12px; padding: 13px 0; border-bottom: 1px solid rgba(45,64,79,.14) }
+html.flip-2027 .crc-page .crc-ep .crc-no { font: 500 18px var(--gar); color: var(--redd); font-variant-numeric: oldstyle-nums }
+html.flip-2027 .crc-page .crc-ep .crc-tt { display: flex; flex-direction: column; gap: 2px }
+html.flip-2027 .crc-page .crc-ep .crc-tt a { font: 500 21px/1.2 var(--gar); color: var(--navy); text-decoration: none }
+html.flip-2027 .crc-page .crc-ep .crc-tt a:hover { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px }
+html.flip-2027 .crc-page .crc-ep .crc-dt { font-size: 13px; color: #6b747c }
+html.flip-2027 .crc-page .crc-ep .crc-ld { align-self: start; height: .95em; border-bottom: 2px dotted rgba(45,64,79,.4) }
+html.flip-2027 .crc-page .crc-ep .crc-du { font: 400 17px var(--gar); color: var(--navy); font-variant-numeric: oldstyle-nums; white-space: nowrap }
+html.flip-2027 .crc-page .crc-pl { width: 40px; height: 40px; align-self: center; display: grid; place-items: center; border: 1.5px solid var(--navy); border-radius: 3px; color: var(--navy) }
+html.flip-2027 .crc-page .crc-pl:hover, html.flip-2027 .crc-page .crc-ep.crc-on .crc-pl { background: var(--navy); color: var(--cream) }
+html.flip-2027 .crc-page .crc-ep.crc-on .crc-tt a { color: var(--redd) }
+html.flip-2027 .crc-page .crc-ep.crc-more { display: none }
+html.flip-2027 .crc-page .crc-toc.crc-open .crc-ep.crc-more { display: grid }
+html.flip-2027 .crc-page .crc-all { margin-top: 22px; font-weight: 600; font-size: 15px; color: var(--navy); border: 1.5px solid var(--navy); border-radius: 3px; padding: 12px 18px }
+html.flip-2027 .crc-page .crc-all:hover { background: var(--navy); color: var(--cream) }
+html.flip-2027 .crc-page .crc-read { background: var(--cream); color: var(--navy); padding-block: clamp(56px, 7vw, 110px) clamp(64px, 8vw, 120px) }
+html.flip-2027 .crc-page .crc-read .crc-word { position: relative; z-index: 1; margin: 0; font: 400 100px/.8 var(--gar); letter-spacing: -.02em; color: var(--navy) }
+html.flip-2027 .crc-page .crc-read .crc-grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 90px); align-items: start; margin-top: clamp(8px, 1.4vw, 22px) }
+html.flip-2027 .crc-page .crc-plate { position: relative; margin: 0 }
+html.flip-2027 .crc-page .crc-plate .crc-fr { position: relative }
+html.flip-2027 .crc-page .crc-plate .crc-blk { position: absolute; left: 8%; right: -5%; top: 14%; bottom: -7%; background: var(--red) }
+html.flip-2027 .crc-page .crc-plate .crc-pp { position: relative; background: #F3E4C6; padding: 3%; box-shadow: 0 30px 50px -26px rgba(31,42,51,.55) }
+html.flip-2027 .crc-page .crc-plate img { display: block; width: 100% }
+html.flip-2027 .crc-page .crc-plate figcaption { position: relative; margin-top: calc(7% + 14px); font-size: 13px; color: #4c5a66 }
+html.flip-2027 .crc-page .crc-read .crc-txt { padding-top: clamp(40px, 7vw, 110px) }
+html.flip-2027 .crc-page .crc-read .crc-txt > p { margin: 0; font-size: 18px; line-height: 1.65; color: var(--ink) }
+html.flip-2027 .crc-page .crc-read .crc-txt > p + p { margin-top: 1em }
+html.flip-2027 .crc-page .crc-works { list-style: none; margin: 30px 0 0; padding: 0; border-top: 3px solid var(--navy) }
+html.flip-2027 .crc-page .crc-works li { padding: 16px 0; border-bottom: 1px solid rgba(45,64,79,.25) }
+html.flip-2027 .crc-page .crc-works h3 { margin: 0; font: 500 24px/1.15 var(--gar) }
+html.flip-2027 .crc-page .crc-works .crc-by { margin: 3px 0 0; font-size: 14px; color: #4c5a66 }
+html.flip-2027 .crc-page .crc-works .crc-wl { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; font-size: 14px; font-weight: 600 }
+html.flip-2027 .crc-page .crc-works .crc-wl > * { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 2px; text-underline-offset: 4px; color: var(--navy) }
+html.flip-2027 .crc-page .crc-host { background: var(--gold); color: var(--navy); padding-block: clamp(56px, 7vw, 110px) clamp(64px, 8vw, 120px) }
+html.flip-2027 .crc-page .crc-host .crc-word { position: relative; z-index: 1; margin: 0; font: 400 100px/.8 var(--gar); letter-spacing: -.02em; color: var(--navy) }
+html.flip-2027 .crc-page .crc-host .crc-namebox { position: relative }
+html.flip-2027 .crc-page .crc-host .crc-grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr); gap: clamp(28px, 4.4vw, 80px); align-items: start; margin-top: calc(-1 * clamp(6px, 1.4vw, 22px)) }
+html.flip-2027 .crc-page .crc-host .crc-bio { padding-top: clamp(28px, 4vw, 64px) }
+html.flip-2027 .crc-page .crc-host .crc-bio p:first-child { font: 400 clamp(24px, 2.2vw, 32px)/1.3 var(--gar); color: var(--navy) }
+html.flip-2027 .crc-page .crc-photo { position: relative; margin: 0 0 0 6% }
+html.flip-2027 .crc-page .crc-photo .crc-blk { position: absolute; left: -9%; right: 9%; top: 9%; bottom: -7%; background: var(--navy) }
+html.flip-2027 .crc-page .crc-photo .crc-mo-ph { position: relative; display: block }
+html.flip-2027 .crc-page .crc-photo img { display: block; width: 100% }
+html.flip-2027 .crc-page .crc-host .crc-bio p { margin: 0; font-size: 18px; line-height: 1.65; color: #1c2730 }
+html.flip-2027 .crc-page .crc-host .crc-bio p + p { margin-top: 1em }
+html.flip-2027 .crc-page .crc-host .crc-bio a { font-weight: 600; text-decoration-color: var(--navy); text-decoration-thickness: 2px; text-underline-offset: 4px }
+html.flip-2027 .crc-page .crc-host .crc-books { list-style: none; margin: 1.6em 0 0; padding: 0; border-top: 2px solid var(--navy) }
+html.flip-2027 .crc-page .crc-host .crc-books li { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 6px 22px; align-items: center; padding: 18px 0; border-bottom: 1px solid rgba(45,64,79,.35) }
+html.flip-2027 .crc-page .crc-host .crc-books a.crc-cv { display: block; align-self: start }
+html.flip-2027 .crc-page .crc-host .crc-books a.crc-cv img { display: block; width: 100%; height: auto; box-shadow: 0 1px 2px rgba(31,42,51,.3), 0 8px 16px -8px rgba(31,42,51,.55); transition: transform .2s ease }
+html.flip-2027 .crc-page .crc-host .crc-books a.crc-cv:hover img { transform: translateY(-2px) }
+html.flip-2027 .crc-page .crc-host .crc-books h3 { margin: 0; font: 500 clamp(21px, 1.8vw, 26px)/1.2 var(--gar); color: var(--navy) }
+html.flip-2027 .crc-page .crc-host .crc-books h3 a { font-weight: inherit; color: inherit; text-decoration: none }
+html.flip-2027 .crc-page .crc-host .crc-books h3 a:hover { text-decoration: underline; text-decoration-color: var(--navy); text-decoration-thickness: 2px; text-underline-offset: 4px }
+html.flip-2027 .crc-page .crc-host .crc-books .crc-pub { margin: 4px 0 0; font-size: 15px; color: #1c2730 }
+html.flip-2027 .crc-page .crc-host .crc-books a.crc-get { font-size: 15px; white-space: nowrap }
+html.flip-2027 .crc-page .crc-host .crc-books .crc-new { color: var(--navy); font-weight: 700 }
+html.flip-2027 .crc-page .crc-host .crc-star { justify-self: end; width: min(100%, 150px); margin-top: clamp(20px, 3vw, 48px) }
+html.flip-2027 .crc-page .crc-host .crc-star img { display: block; width: 100% }
+html.flip-2027 .crc-page .crc-members { background: var(--red); color: var(--cream); padding-block: clamp(56px, 7vw, 110px); position: relative }
+html.flip-2027 .crc-page .crc-members .crc-pw { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 90px); align-items: center; position: relative; z-index: 6 }
+html.flip-2027 .crc-page .crc-members h2 { margin: 0; font: 400 clamp(40px, 5vw, 78px)/.98 var(--gar); color: var(--cream) }
+html.flip-2027 .crc-page .crc-members p { margin: 28px 0 0; font-size: 18px; line-height: 1.6; color: #1c1a19; max-width: 30em }
+html.flip-2027 .crc-page .crc-members .crc-btn { display: inline-block; margin-top: 26px; background: var(--navy); color: var(--cream); text-decoration: none; padding: 15px 24px; border-radius: 3px; font-weight: 600; font-size: 16px }
+html.flip-2027 .crc-page .crc-members .crc-btn:hover { background: var(--navy2) }
+html.flip-2027 .crc-page .crc-members .crc-ph { position: absolute; z-index: 1; --fi: clamp(20px, 2.6vw, 40px); top: var(--fi); bottom: var(--fi); right: var(--fi); width: calc(46% - var(--fi)); margin: 0 }
+html.flip-2027 .crc-page .crc-members .crc-ph img { object-position: 30% 50% }
+html.flip-2027 .crc-page .crc-close { background: var(--navy); color: var(--cream); text-align: center; padding-block: clamp(56px, 7vw, 110px) clamp(40px, 5vw, 72px) }
+html.flip-2027 .crc-page .crc-close .crc-lo { display: block; width: min(56%, 420px); margin: 0 auto }
+html.flip-2027 .crc-page .crc-close .crc-tg { margin: clamp(22px, 3vw, 40px) 0 0; font: 400 clamp(26px, 3vw, 44px)/1.1 var(--gar) }
+html.flip-2027 .crc-page .crc-close .crc-subs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 34px; border: 0; margin-top: 28px }
+html.flip-2027 .crc-page .crc-close .crc-subs li { border: 0 }
+html.flip-2027 .crc-page .crc-close .crc-subs a { color: var(--cream); padding: 6px 0; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 6px }
+html.flip-2027 .crc-page .crc-close .crc-subs a::after { content: none }
+html.flip-2027 .crc-page .crc-credits { margin: clamp(48px, 6vw, 80px) auto 0; max-width: 70em; font-size: 12.5px; line-height: 1.6; color: #A9B3BB; text-align: left }
+html.flip-2027 .crc-page .crc-credits a { color: inherit }
+html.flip-2027 .crc-page .crc-np { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; background: var(--navy2); color: var(--cream); transform: translateY(110%); transition: transform .35s ease; box-shadow: 0 -10px 30px rgba(0,0,0,.25) }
+html.flip-2027 .crc-page .crc-np.crc-show { transform: none }
+html.flip-2027 .crc-page .crc-np .crc-pw { display: grid; grid-template-columns: auto minmax(0, 1.2fr) minmax(0, 2fr); gap: 18px; align-items: center; padding-block: 12px calc(12px + env(safe-area-inset-bottom, 0px)) }
+html.flip-2027 .crc-page .crc-np .crc-tog { width: 44px; height: 44px; display: grid; place-items: center; background: var(--red); border-radius: 3px; color: #fff }
+html.flip-2027 .crc-page .crc-np .crc-nt { font: 500 18px/1.2 var(--gar); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+html.flip-2027 .crc-page .crc-np .crc-bar { color: #cbbfa8 }
+html.flip-2027 .crc-page .crc-np .crc-bar input { accent-color: var(--gold) }
+html.flip-2027 .crc-page .crc-copied { position: fixed; z-index: 60; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 3px; font-size: 14px; opacity: 0; transition: opacity .3s; pointer-events: none }
+html.flip-2027 .crc-page .crc-copied.crc-show { opacity: 1 }
+html.flip-2027 .crc-page.crc-js [data-fit] { visibility: hidden }
+html.flip-2027 .crc-page.crc-fitted [data-fit] { visibility: visible }
+html.flip-2027 .crc-page.crc-js .crc-bust { visibility: hidden }
+html.flip-2027 .crc-page.crc-fitted .crc-bust { visibility: visible }
+@media (max-width: 1100px) {
+  html.flip-2027 .crc-page .crc-hero-foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+  html.flip-2027 .crc-page .crc-hero-foot .crc-player { grid-column: 1 / -1; order: -1 }
+  html.flip-2027 .crc-page .crc-case { --n: 5 }
+  html.flip-2027 .crc-page .crc-host .crc-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) }
+  html.flip-2027 .crc-page .crc-host .crc-star { display: none }
+  html.flip-2027 .crc-page .crc-host .crc-books li { grid-template-columns: 68px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 20px; align-items: start }
+  html.flip-2027 .crc-page .crc-host .crc-books a.crc-cv { grid-row: 1 / span 2 }
+  html.flip-2027 .crc-page .crc-host .crc-books a.crc-get { grid-column: 2; justify-self: start; margin-top: 2px }
+  html.flip-2027 .crc-page .crc-contents .crc-pw { grid-template-columns: minmax(0, 1fr); gap: 36px }
+  html.flip-2027 .crc-page .crc-contents .crc-side { position: static }
+  html.flip-2027 .crc-page .crc-tabs { grid-template-columns: 1fr 1fr; column-gap: 28px }
+}
+@media (max-width: 760px) {
+  html.flip-2027 .crc-page .crc-hero .crc-l2 { width: 100% }
+  html.flip-2027 .crc-page .crc-bust { width: 31%; right: -2%; bottom: calc(var(--fs) * .76 + 14px) }
+  html.flip-2027 .crc-page .crc-hero-foot { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 .crc-page .crc-season .crc-head, html.flip-2027 .crc-page .crc-next .crc-pw, html.flip-2027 .crc-page .crc-contents .crc-pw, html.flip-2027 .crc-page .crc-read .crc-grid, html.flip-2027 .crc-page .crc-host .crc-grid, html.flip-2027 .crc-page .crc-members .crc-pw { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 .crc-page .crc-season .crc-head p.crc-sum { justify-self: start }
+  html.flip-2027 .crc-page .crc-case { --n: 3 }
+  html.flip-2027 .crc-page .crc-bt { font-size: 16px }
+  html.flip-2027 .crc-page .crc-cap { padding-top: 22px }
+  html.flip-2027 .crc-page .crc-bl { flex-direction: column; align-items: flex-start; gap: 6px }
+  html.flip-2027 .crc-page .crc-read .crc-grid, html.flip-2027 .crc-page .crc-host .crc-grid { margin-top: 14px }
+  html.flip-2027 .crc-page .crc-worm { width: 70% }
+  html.flip-2027 .crc-page .crc-ep { grid-template-columns: 1.8em minmax(0, 1fr) auto 40px; column-gap: 10px }
+  html.flip-2027 .crc-page .crc-ep .crc-ld { display: none }
+  html.flip-2027 .crc-page .crc-ep .crc-tt a { font-size: 19px }
+  html.flip-2027 .crc-page .crc-read .crc-txt { padding-top: 0 }
+  html.flip-2027 .crc-page .crc-contents .crc-side { position: static }
+  html.flip-2027 .crc-page .crc-photo { width: 78% }
+  html.flip-2027 .crc-page .crc-host .crc-bio { padding-top: 8px }
+  html.flip-2027 .crc-page .crc-host .crc-books li { grid-template-columns: 64px minmax(0, 1fr); column-gap: 18px }
+  html.flip-2027 .crc-page .crc-members .crc-ph { position: relative; inset: auto; width: auto; height: auto; aspect-ratio: 3 / 2; margin: 40px var(--g) 0 }
+  html.flip-2027 .crc-page .crc-members { padding-bottom: var(--g) }
+  html.flip-2027 .crc-page .crc-np .crc-pw { grid-template-columns: auto minmax(0, 1fr); gap: 12px }
+  html.flip-2027 .crc-page .crc-np .crc-bar { grid-column: 1 / -1 }
+  html.flip-2027 .crc-page .crc-np .crc-bar input { height: 18px }
+}
+html.flip-2027 .crc-page .crc-mo-ph { box-sizing:border-box; padding:6px; background:transparent; border:1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius:6px }
+html.flip-2027 .crc-page .crc-mo-ph img { display:block; border-radius:6px }
+html.flip-2027 .crc-page .crc-mo-ph--fill img { position:absolute; inset:6px; width:calc(100% - 12px); height:calc(100% - 12px); max-width:none; object-fit:cover }
+@media (prefers-reduced-motion: reduce) {
+  html.flip-2027 .crc-page .crc-np, html.flip-2027 .crc-page .crc-host .crc-books a.crc-cv img { transition: none }
+}
+/* Not in the mockup: transcript links, Most listened and the topic and guest lists the live page
+   has (FLIP-PREP D3), drawn in the mockup's own type. */
+html.flip-2027 .crc-page .crc-ep .crc-tt .crc-dt a, html.flip-2027 .crc-page .crc-meta a { font: inherit; color: inherit; text-decoration: underline; text-decoration-color: rgba(45,64,79,.4); text-underline-offset: 3px }
+html.flip-2027 .crc-page .crc-ep .crc-tt button { text-align: left; font: 500 21px/1.2 var(--gar); color: var(--navy) }
+html.flip-2027 .crc-page .crc-ep .crc-tt button:hover { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px }
+html.flip-2027 .crc-page .crc-back { margin: 0 0 14px }
+@media (max-width: 760px) {
+  html.flip-2027 .crc-page .crc-ep .crc-tt button { font-size: 19px }
+}
+/* The site's phone tab bar (partials/app-tabbar.hbs) is 53px plus the safe area at 840px and below. */
+@media (max-width: 840px) {
+  html.flip-2027 .crc-page .crc-np { bottom: calc(53px + env(safe-area-inset-bottom, 0px)) }
+}
+/* The reset above also drops the browser's [hidden] rule; put it back last so it wins ties. */
+html.flip-2027 .crc-page [hidden] { display: none }
