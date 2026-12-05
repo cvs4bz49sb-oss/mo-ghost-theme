@@ -8,6 +8,7 @@
 <meta property="og:description" content="A daily reading from the catechisms and classic works of the Christian tradition." />
 <meta name="twitter:title" content="Daily Devotional | The Faith Received" />
 <meta name="twitter:description" content="A daily reading from the catechisms and classic works of the Christian tradition." />
+{{#> flip/new}}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"><link rel="stylesheet" href="{{asset "css/flip/tfr-today.css"}}"><link rel="stylesheet" href="{{asset "css/flip/tfr-devotional.css"}}">{{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/devotional/ — Devotional plan engine.
      Two states on the same page (no plan: setup view; plan saved:
@@ -17,7 +18,8 @@
 
 <main class="faith-received faith-feature faith-devotional" data-faith-devotional>
 
-  <section class="hero faith-feature-hero">
+  {{#> flip/old}}
+  <section class="hero faith-feature-hero flip-old">
     <div class="container">
       <p class="hero-kicker"><span class="dot"></span> The Faith Received &middot; Devotional</p>
       <h1 class="hero-headline faith-hero-headline">
@@ -26,6 +28,24 @@
       <p class="hero-sub">Pick the creeds, confessions, and classics you want to read. Pair them with the Bible track of your choice. Read at your own pace; we keep your place.</p>
     </div>
   </section>
+  {{/flip/old}}
+  {{!-- The 2027 plate (FLIP-PREP 3.16, mockup tfr-pages-2026-12/today/devotional.html).
+       It reuses Today's plate rules (css/flip/tfr-today.css, .tdy-page). --}}
+  {{#> flip/new}}
+  <div class="flip-new tfr tdy-page dv-head">
+    <header class="t-plate td-plate t-grain" data-ground="linen">
+      <div class="t-wrap">
+        <div>
+          <p class="t-caps t-crumb"><a href="/the-faith-received/">The Faith Received</a> · <a href="/the-faith-received/today/">Today’s reading</a> · <a href="/the-faith-received/devotional/">Devotional</a></p>
+          <h1 class="t-d1">Devotional</h1>
+          <p class="t-lede">Pick the creeds, confessions and classics you want to read. Pair them with a Bible track if you like. You get one entry from each every day. Read at your own pace. We keep your place.</p>
+          <div class="td-hacts"><a class="t-btn" href="/the-faith-received/today/">Today’s single reading</a></div>
+        </div>
+        <figure class="t-art"><div class="t-artimg"><i class="t-blk" aria-hidden="true"></i><img src="{{asset "images/flip/tfr-today/bruyn-prayer-book.webp"}}" width="843" height="1173" alt="A woman in a black gown, white linen headdress and ruff holds a small red prayer book closed between her hands."></div><figcaption>Bartholomäus Bruyn the Younger, Portrait of a Woman with a Prayer Book, c. 1565. Art Institute of Chicago, public domain.</figcaption></figure>
+      </div>
+    </header>
+  </div>
+  {{/flip/new}}
 {{!-- The TFR rail, under the hero as on every other TFR page (Ian,
      2026-09-23: "The pages don't have the navrail"). --}}
 <script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
