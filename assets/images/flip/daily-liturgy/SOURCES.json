@@ -108,5 +108,77 @@
   "source": "MOCA brand/design-language/fixes/logos/kit/coram-deo-mark.png, 555x149, the largest PNG on hand (Coram Deo has no vector)",
   "note": "The mark is a thin line drawing about 75px tall in the source, so the trace is heavier than the original. Replace with Coram Deo's own vector if they send one.",
   "license": "Coram Deo Church, used as producing partner"
+ },
+ "reader/tanner-annunciation.webp": {
+  "reader_season": "Advent",
+  "work": "Henry Ossawa Tanner, The Annunciation, 1898. Philadelphia Museum of Art",
+  "artist": "Henry Ossawa Tanner",
+  "license": "Public domain",
+  "commons": "File:Henry Ossawa Tanner, American (active France) - The Annunciation - Google Art Project.jpg",
+  "treatment": "whole, real color, webp at 1100px from the brand suite copy (communications/social/daily-liturgy-brand-suite/src/art)"
+ },
+ "reader/honthorst-adoration-shepherds.webp": {
+  "reader_season": "Christmas",
+  "work": "Gerard van Honthorst, The Adoration of the Shepherds, 1622. Uffizi, Florence",
+  "artist": "Gerard van Honthorst",
+  "license": "Public domain",
+  "commons": "File:Gerard van Honthorst - Adoration of the Shepherds (1622).jpg",
+  "treatment": "whole, real color, webp at 1100px from the brand suite copy (communications/social/daily-liturgy-brand-suite/src/art)"
+ },
+ "reader/angelico-lippi-adoration-magi.webp": {
+  "reader_season": "The Epiphany (Jan 6)",
+  "work": "Fra Angelico and Filippo Lippi, The Adoration of the Magi, about 1440-60. National Gallery of Art, Washington. Tondo: the white corners outside the circle made transparent, the painting itself untouched",
+  "artist": "Fra Angelico and Fra Filippo Lippi (1395 - 1455) – painter (Italian) Born in Ita",
+  "license": "Public domain",
+  "commons": "File:Fra Angelico, Fra Filippo Lippi, The Adoration of the Magi.jpg",
+  "treatment": "whole, real color, webp at 1100px from the brand suite copy (communications/social/daily-liturgy-brand-suite/src/art)"
+ },
+ "reader/piero-baptism.webp": {
+  "reader_season": "Epiphany season (after Jan 6)",
+  "work": "Piero della Francesca, The Baptism of Christ, 1450s. National Gallery, London",
+  "artist": "Piero della Francesca",
+  "license": "Public domain",
+  "commons": "File:Piero, battesimo di cristo 04.jpg",
+  "treatment": "whole, real color, webp at 1100px from the brand suite copy (communications/social/daily-liturgy-brand-suite/src/art)"
+ },
+ "reader/kramskoi-christ-wilderness.webp": {
+  "reader_season": "Lent",
+  "work": "Ivan Kramskoi, Christ in the Wilderness, 1872. Tretyakov Gallery, Moscow",
+  "artist": "Ivan Kramskoi",
+  "license": "Public domain",
+  "commons": "File:Christ in the Wilderness - Ivan Kramskoy - Google Cultural Institute.jpg",
+  "treatment": "whole, real color, webp at 1100px from the brand suite copy (communications/social/daily-liturgy-brand-suite/src/art)"
+ },
+ "reader/mantegna-agony-garden.webp": {
+  "reader_season": "Holy Week",
+  "work": "Andrea Mantegna, The Agony in the Garden, about 1458-60. National Gallery, London",
+  "artist": "Andrea Mantegna",
+  "license": "Public domain",
+  "commons": "File:Mantegna, Andrea - Agony in the Garden - National Gallery, London.jpg",
+  "treatment": "whole, real color, webp at 1100px from the brand suite copy (communications/social/daily-liturgy-brand-suite/src/art)"
+ },
+ "reader/caravaggio-emmaus.webp": {
+  "reader_season": "Easter",
+  "work": "Caravaggio, The Supper at Emmaus, 1601. National Gallery, London",
+  "artist": "Caravaggio",
+  "license": "Public domain",
+  "commons": "File:Supper at Emmaus-Caravaggio (1601).jpg",
+  "treatment": "whole, real color, webp at 1100px from the brand suite copy (communications/social/daily-liturgy-brand-suite/src/art)"
+ },
+ "reader/giotto-pentecost.webp": {
+  "reader_season": "Pentecost",
+  "work": "Giotto and workshop, Pentecost, about 1320-25. National Gallery, London",
+  "artist": "Giotto and workshop",
+  "license": "Public domain",
+  "commons": "File:Giotto. Pentecost. 1320-25 National Gallery, London..jpg",
+  "treatment": "whole, real color, webp at 1100px from the brand suite copy (communications/social/daily-liturgy-brand-suite/src/art)"
+ },
+ "reader/bruegel-harvesters.webp": {
+  "reader_season": "Ordinary Time, Trinity Sunday",
+  "work": "Pieter Bruegel the Elder, The Harvesters, 1565. The Metropolitan Museum of Art",
+  "artist": "Pieter Bruegel the Elder",
+  "license": "Public domain",
+  "commons": "File:Pieter Bruegel the Elder- The Harvesters - Google Art Project.jpg",
+  "treatment": "whole, real color, webp at 1100px from the brand suite copy (communications/social/daily-liturgy-brand-suite/src/art)"
  }
 }
