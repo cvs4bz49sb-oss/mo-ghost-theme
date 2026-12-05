@@ -1,0 +1,169 @@
+/* Ask, 2027 design (FLIP-PREP 3.9; mockup tfr-pages-2026-12/ask/).
+   Loaded inside {{#> flip/new}} on custom-faith-ask-workspace.hbs only. The
+   engine (assets/js/port/ask-workspace.js) builds the whole surface as a
+   fixed, full-window workspace (section.fra.fra-standalone), so the page
+   cannot carry the mockup's plate above it; this restyles the engine's own
+   markup in the TFR system instead. Every rule is scoped to
+   html.flip-2027 #fra-workspace.fra-standalone, so the Ask that runs inside the reader's
+   rail, Search, Author and the Dictionary (same engine, same class names,
+   faith-ask-workspace.min.css on 13 templates) is untouched.
+   The engine's Light and Dark (.fra[data-theme]) are kept and repainted. */
+
+html.flip-2027 #fra-workspace.fra-standalone {
+  --font-body: var(--t-ss);
+  --color-primary-text: var(--t-madder);
+  --fra-bg: var(--t-page);
+  --fra-card: #fff;
+  --fra-fg: var(--t-ink);
+  --fra-muted: rgba(33, 25, 18, .74);
+  --fra-border: rgba(33, 25, 18, .16);
+  --fra-hl: var(--t-linen-hi);
+  --fra-action: var(--t-ink);
+  --fra-action-ink: var(--t-page);
+  --fra-display: var(--t-fell);
+  background: var(--t-page);
+  color: var(--t-ink);
+  font-family: var(--t-ss);
+}
+html.flip-2027 #fra-workspace.fra-standalone[data-theme="dark"] {
+  --color-primary-text: var(--t-ochre);
+  --fra-bg: var(--t-ink);
+  --fra-card: #2B2219;
+  --fra-fg: var(--t-linen);
+  --fra-muted: rgba(237, 229, 210, .78);
+  --fra-border: rgba(237, 229, 210, .22);
+  --fra-hl: #2B2219;
+  --fra-action: var(--t-linen);
+  --fra-action-ink: var(--t-ink);
+  background: var(--t-ink);
+  color: var(--t-linen);
+}
+html.flip-2027 #fra-workspace.fra-standalone :is(button, input, textarea, select) { font-family: var(--t-ss); letter-spacing: 0; }
+
+/* ── Conversations: an ultra column, like the plate it stands for ── */
+html.flip-2027 #fra-workspace.fra-standalone .fra-sidebar {
+  --fra-fg: var(--t-linen);
+  --fra-muted: rgba(237, 229, 210, .82);
+  --fra-border: rgba(237, 229, 210, .22);
+  background: var(--t-ultra);
+  color: var(--t-linen);
+  border-right: 0;
+}
+html.flip-2027 #fra-workspace.fra-standalone .fra-sidebar a,
+html.flip-2027 #fra-workspace.fra-standalone .fra-sidebar button { color: var(--t-linen); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-brand a { font: 400 clamp(26px, 2.2vw, 32px)/1 var(--t-fell); letter-spacing: -.012em; text-decoration: none; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-new {
+  border: 2px solid var(--t-linen);
+  border-radius: var(--t-r);
+  background: var(--t-linen);
+  color: var(--t-ink) !important;
+  font: 600 var(--t-s)/1 var(--t-ss);
+  box-shadow: none;
+}
+html.flip-2027 #fra-workspace.fra-standalone .fra-new:hover { background: var(--t-ochre); border-color: var(--t-ochre); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-history-search {
+  border: 1px solid rgba(237, 229, 210, .42);
+  border-radius: var(--t-r);
+  background: rgba(237, 229, 210, .08);
+  color: var(--t-linen);
+}
+html.flip-2027 #fra-workspace.fra-standalone .fra-history-search input { color: var(--t-linen); background: transparent; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-history-search input::placeholder { color: rgba(237, 229, 210, .7); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-history-label { border-bottom: 2px solid var(--t-linen); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-history-label span,
+html.flip-2027 #fra-workspace.fra-standalone #fra-show-archived { font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: var(--t-linen); }
+html.flip-2027 #fra-workspace.fra-standalone #fra-history-list a,
+html.flip-2027 #fra-workspace.fra-standalone #fra-history-list button { border-radius: 0; border-bottom: 1px solid rgba(237, 229, 210, .22); }
+html.flip-2027 #fra-workspace.fra-standalone #fra-show-archived { letter-spacing: .12em; font-size: 11px; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-empty-history { font-style: normal; color: rgba(237, 229, 210, .82); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-sidebar-foot { border-top: 1px solid rgba(237, 229, 210, .22); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-sidebar-foot a { text-decoration: underline; text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-sidebar-foot p { color: rgba(237, 229, 210, .82); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-sidebar :focus-visible { outline: 2px solid var(--t-linen); outline-offset: 2px; }
+
+/* ── Header ─────────────────────────────────────────────────────── */
+html.flip-2027 #fra-workspace.fra-standalone .fra-header { border-bottom: 1px solid var(--fra-border); background: var(--fra-bg); }
+html.flip-2027 #fra-workspace.fra-standalone #fra-title { font: 600 var(--t-h-2)/1.2 var(--t-ss); color: var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone #fra-context { font-size: var(--t-xs); color: var(--fra-muted); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-header .fra-icon,
+html.flip-2027 #fra-workspace.fra-standalone .fra-home { border-radius: var(--t-r); color: var(--fra-muted); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-header .fra-icon:hover,
+html.flip-2027 #fra-workspace.fra-standalone .fra-home:hover { color: var(--fra-fg); background: var(--t-hov); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-menu { border: 1px solid var(--fra-border); border-top: 2px solid var(--fra-fg); border-radius: 0 0 var(--t-r) var(--t-r); background: var(--fra-bg); box-shadow: var(--t-shadow); }
+
+/* ── Empty state: the page word in IM Fell, examples as an index ── */
+html.flip-2027 #fra-workspace.fra-standalone .fra-welcome { text-align: left; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-welcome-mark { display: none; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-welcome h1 {
+  margin: 0 0 .3em;
+  font: 400 var(--t-d-2)/.9 var(--t-fell);
+  letter-spacing: -.012em;
+  color: var(--fra-fg);
+}
+html.flip-2027 #fra-workspace.fra-standalone .fra-welcome > p { margin: 0 0 28px; max-width: 34em; font-size: var(--t-l); line-height: 1.55; color: var(--fra-muted); text-align: left; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-suggestions { display: block; width: 100%; max-width: none; margin: 0; border-top: 2px solid var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-suggestions button {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 14px 32px 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--fra-border);
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  position: relative;
+}
+html.flip-2027 #fra-workspace.fra-standalone .fra-suggestions button::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-right: 1.5px solid currentColor;
+  border-top: 1.5px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+}
+html.flip-2027 #fra-workspace.fra-standalone .fra-suggestions button > span { font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: var(--fra-muted); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-suggestions button > small { font: 600 var(--t-h-2)/1.3 var(--t-ss); color: var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-suggestions button:hover > small { color: var(--t-madder); }
+html.flip-2027 #fra-workspace.fra-standalone[data-theme="dark"] .fra-suggestions button:hover > small { color: var(--t-ochre); }
+
+/* ── Composer: square, ink Send, Ask/Deep and scope as boxed controls ── */
+html.flip-2027 #fra-workspace.fra-standalone .fra-composer {
+  border: 1px solid var(--t-rule-2);
+  border-radius: var(--t-r);
+  background: var(--fra-card);
+  box-shadow: var(--t-shadow);
+}
+html.flip-2027 #fra-workspace.fra-standalone .fra-composer:focus-within { outline: 3px solid var(--t-ochre); outline-offset: 3px; border-color: var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-compose-label { font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: var(--fra-muted); }
+html.flip-2027 #fra-workspace.fra-standalone #fra-input { font: 400 clamp(17px, 1.4vw, 20px)/1.5 var(--t-ss); color: var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone #fra-mode-toggle,
+html.flip-2027 #fra-workspace.fra-standalone #fra-scope-toggle { height: 36px; padding: 0 12px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: var(--fra-card); color: var(--fra-fg); font: 600 14px/1 var(--t-ss); }
+html.flip-2027 #fra-workspace.fra-standalone #fra-mode-toggle:hover,
+html.flip-2027 #fra-workspace.fra-standalone #fra-scope-toggle:hover { border-color: var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-send { width: auto; min-width: 44px; padding: 0 16px; border: 0; border-radius: var(--t-r); background: var(--t-ink); color: var(--t-linen); opacity: 1; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-send:disabled { opacity: .45; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-send:not(:disabled):hover { background: var(--t-ultra); }
+html.flip-2027 #fra-workspace.fra-standalone[data-theme="dark"] .fra-send { background: var(--t-linen); color: var(--t-ink); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-popover { border: 1px solid var(--fra-border); border-top: 2px solid var(--fra-fg); border-radius: 0 0 var(--t-r) var(--t-r); background: var(--fra-bg); box-shadow: var(--t-shadow); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-compose-area { background: var(--fra-bg); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-compose-foot { font-size: var(--t-xs); color: var(--fra-muted); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-usage-bar { border-radius: 0; background: var(--fra-border); }
+
+/* ── A conversation: question as a heading, cited answer, sources ── */
+html.flip-2027 #fra-workspace.fra-standalone .fra-turn { border-color: var(--fra-border); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-turn :is(h2, h3) { font-family: var(--t-ss); color: var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-cite { border-radius: 2px; background: rgba(196, 152, 63, .22); color: var(--fra-fg); text-decoration: none; font-variant-numeric: lining-nums; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-cite:hover { background: rgba(196, 152, 63, .45); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-activity,
+html.flip-2027 #fra-workspace.fra-standalone .fra-sources { border-top: 2px solid var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-source { border-radius: 0; border-color: var(--fra-border); background: none; }
+html.flip-2027 #fra-workspace.fra-standalone .fra-source-name { font-weight: 600; color: var(--fra-fg); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-source-quote { border-left: 2px solid var(--t-ochre); }
+html.flip-2027 #fra-workspace.fra-standalone .fra-reader { border-left: 1px solid var(--fra-border); background: var(--fra-bg); }
+html.flip-2027 #fra-workspace.fra-standalone a:not([class]) { text-decoration-color: var(--t-ochre); text-underline-offset: 3px; }
+html.flip-2027 #fra-workspace.fra-standalone :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+html.flip-2027 #fra-workspace.fra-standalone ::selection { background: rgba(196, 152, 63, .35); }
