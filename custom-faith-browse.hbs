@@ -6,6 +6,8 @@
 <meta name="description" content="Browse the creeds, confessions, catechisms, the classics, the fathers, and thirty thousand works of divinity in Latin, Greek, Syriac and English, most of it in English for the first time." />
 <meta property="og:title" content="Browse — The Faith Received" />
 <meta name="twitter:title" content="Browse — The Faith Received" />
+{{#> flip/new}}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&amp;display=swap">
+<link rel="stylesheet" href="{{asset "css/flip/tfr-start.css"}}">{{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/curated/ — the way in.
 
@@ -20,7 +22,8 @@
      reader link in a list row" and this page has no others. See
      assets/js/faith-work-bookmark-rows.js. --}}
 <main class="faith-received faith-browse" data-fr-bookmark-rows>
-<section class="bhero">
+{{#> flip/old}}
+<section class="bhero flip-old" data-flip-prune>
   <div class="bhero-inner container">
     <p class="bhero-kicker"><a href="/the-faith-received/">The Faith Received</a></p>
     <h1>What are you looking for?</h1>
@@ -40,11 +43,33 @@
     <p class="tfr-browse-all tfr-browse-all--hero"><a class="btn btn-primary btn-lg" href="/the-faith-received/all-works/?collection=all">Browse Full Library</a><a class="btn btn-ghost btn-lg" href="/the-faith-received/authors/">Authors</a><a class="btn btn-ghost btn-lg" href="/the-faith-received/traditions/">Traditions</a><a class="btn btn-ghost btn-lg" href="/the-faith-received/guide/">Guides</a><a class="btn btn-ghost btn-lg" href="/the-faith-received/dictionary/">Dictionary</a></p>
   </div>
 </section>
+{{/flip/old}}
+{{#> flip/new}}
+{{!-- The 2027 plate: ultramarine, the page word, the live search and the five doors, and Dou's reader whole on an
+     ochre block. It keeps .bhero and .bsearch because faith-browse-search.js answers the search under .bhero, and it
+     stays a <section> so faith-resolve.js's ".bband:first-of-type" matches nothing here, as on the live page. --}}
+<section class="flip-new tfr t-plate t-grain bhero st-plate" data-ground="ultra" data-flip-prune>
+  <div class="t-wrap">
+    <div class="st-plate-words">
+      <h1 class="t-d1">Start Here</h1>
+      <form class="bsearch t-search st-search" action="/the-faith-received/search/" method="get" role="search">
+        <input type="search" name="q" placeholder="Search the whole library" aria-label="Search the whole library" />
+        <button type="submit">Search</button>
+      </form>
+      <p class="st-doors"><a class="t-btn t-btn--solid" href="/the-faith-received/all-works/?collection=all">Browse Full Library</a><a class="t-btn" href="/the-faith-received/authors/">Authors</a><a class="t-btn" href="/the-faith-received/traditions/">Traditions</a><a class="t-btn" href="/the-faith-received/guide/">Guides</a><a class="t-btn" href="/the-faith-received/dictionary/">Dictionary</a></p>
+    </div>
+    <figure class="t-art st-art"><div class="t-artimg"><i class="t-blk" aria-hidden="true"></i><span class="st-frame"><img src="{{asset "images/flip/tfr-creeds/dou-old-woman-reading.webp"}}" width="669" height="902" alt="An old woman in a fur-trimmed cloak and headscarf bends close over a large open book of Scripture. The book is illustrated with a woodcut. She sits in warm lamplight against a dark ground."></span></div><figcaption>Gerrit Dou, Old Woman Reading, about 1631 to 1632. Rijksmuseum, Amsterdam.</figcaption></figure>
+  </div>
+</section>
+{{/flip/new}}
 <script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
 
 
 
-<section class="bband bband--cream">
+{{!-- Each old band carries flip-old itself: a wrapper would make the first band :first-of-type and mount
+     faith-resolve.js's citation box on the live page. --}}
+{{#> flip/old}}
+<section class="bband bband--cream flip-old" data-flip-prune>
   <div class="container">
     <details class="bfold" open>
     <summary class="bhead"><p class="blabel">Creeds, confessions and catechisms</p>
@@ -54,7 +79,7 @@
   </div>
 </section>
 
-<section class="bband">
+<section class="bband flip-old" data-flip-prune>
   <div class="container">
     <details class="bfold" open>
     <summary class="bhead"><p class="blabel">Start here</p>
@@ -96,7 +121,7 @@
      A rather than Thomas Aquinas under T, while the link and the page
      it opens still agree about who this is. Two of his had slipped a
      letter, Turriten and Own; they are Turretin and Owen here. --}}
-<section class="bband bband--dark">
+<section class="bband bband--dark flip-old" data-flip-prune>
   <div class="container">
     <details class="bfold" open>
     <summary class="bhead"><p class="blabel">Authors</p>
@@ -110,7 +135,7 @@
   </div>
 </section>
 
-<section class="bband bband--cream">
+<section class="bband bband--cream flip-old" data-flip-prune>
   <div class="container">
     <details class="bfold" open>
     <summary class="bhead"><p class="blabel">The fathers</p>
@@ -120,7 +145,7 @@
   </div>
 </section>
 
-<section class="bband" id="guides">
+<section class="bband flip-old" data-flip-prune id="guides">
   <div class="container">
     {{!-- The guides to the shelves (owner, 2026-10-11: "add a guides here"): one card a shelf, in the order of the shelves below. --}}
     <details class="bfold" open>
@@ -198,7 +223,7 @@
   </div>
 </section>
 
-<section class="bband bband--gray" id="traditions">
+<section class="bband bband--gray flip-old" data-flip-prune id="traditions">
   <div class="container">
     {{!-- "Shelves" rather than "By tradition", and in the corpus
          owner's order, per Ian 2026-09-11. His order is the tradition's
@@ -300,6 +325,10 @@
     </details>
   </div>
 </section>
+{{/flip/old}}
+{{#> flip/new}}{{> "flip/tfr-start"}}
+{{!-- Both copies carry #guides, #traditions and the hero search: keep the one that is showing. --}}
+<script src="{{asset "js/flip/prune.js"}}"></script>{{/flip/new}}
 
 {{!-- "The whole library" -- eleven shelves over thirty thousand works,
      the collections grid with its four group labels -- was cut whole on
