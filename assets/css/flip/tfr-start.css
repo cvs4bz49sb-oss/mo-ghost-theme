@@ -1,0 +1,141 @@
+/* The Faith Received: Start Here (/the-faith-received/curated/), 2027 design.
+
+   New markup (flip/new): the ultramarine plate with the page word, the live search and Dou's reader on an ochre
+   block, then partials/flip/tfr-start.hbs, the live page's sections as entries on the working ground. The search
+   results panel faith-browse-search.js draws under .bhero is the live markup, restyled at the end of this file.
+   moHead prints before faith-received.min.css, so the rules that meet its .bhero and .faith-browse rules name both
+   classes to win. Every rule is under html.flip-2027. */
+
+/* ============ Plate ============ */
+html.flip-2027 .faith-browse .st-plate.bhero { display: block; min-height: 0; padding: clamp(36px, 5vw, 76px) 0 clamp(36px, 4.6vw, 64px); background-image: none; color: var(--t-fg); text-align: left }
+html.flip-2027 .faith-browse .st-plate > .t-wrap { align-items: center }
+html.flip-2027 .faith-browse .st-plate h1.t-d1 { max-width: none; margin: 0; padding-bottom: clamp(22px, 3vw, 40px); font: 400 var(--t-d-1)/.82 var(--t-fell); letter-spacing: -.012em; color: var(--t-fg) }
+html.flip-2027 .faith-browse .st-plate .st-search { flex-direction: row; gap: 0; max-width: 640px }
+html.flip-2027 .faith-browse .st-plate .st-search input { border: 0; background: transparent; color: var(--t-ink); font: 400 clamp(17px, 1.5vw, 21px) var(--t-ss); padding: 0 20px; height: clamp(56px, 4.6vw, 68px) }
+html.flip-2027 .faith-browse .st-plate .st-search input::placeholder { color: #6f6152 }
+html.flip-2027 .faith-browse .st-plate .st-search button { flex: none; margin: 7px; padding: 0 22px; border: 0; border-radius: var(--t-r); background: var(--t-ink); color: var(--t-linen); font: 600 15px var(--t-ss); letter-spacing: 0; text-transform: none; transition: background var(--t-dur) var(--t-ease) }
+html.flip-2027 .faith-browse .st-plate .st-search button:is(:hover, :focus-visible) { background: var(--t-ultra); color: var(--t-linen) }
+html.flip-2027 .st-doors { display: flex; flex-wrap: wrap; gap: 10px; margin: clamp(20px, 2.4vw, 28px) 0 0 }
+html.flip-2027 .st-art { width: clamp(200px, 21vw, 320px); margin-right: 2% }
+html.flip-2027 .st-art .t-blk { height: 92%; background: var(--t-ochre) }
+/* The house frame (Ian, Dec 4): a hairline, an open gap, rounded corners on frame and image. */
+html.flip-2027 .st-art .st-frame { position: relative; z-index: 1; display: block; padding: 6px; border: 1px solid var(--t-rule-2); border-radius: 6px }
+html.flip-2027 .st-art img { border-radius: 6px }
+html.flip-2027 .st-art figcaption { color: var(--t-fg-2) }
+@media (max-width: 560px) {
+  html.flip-2027 .faith-browse .st-plate h1.t-d1 { font-size: clamp(56px, 17vw, 76px) }
+  html.flip-2027 .faith-browse .st-plate .st-search input { height: 54px; padding: 0 14px; font-size: 16px }
+  html.flip-2027 .faith-browse .st-plate .st-search button { margin: 5px; padding: 0 16px }
+  html.flip-2027 .st-doors .t-btn { min-height: 40px; padding: 0 14px }
+  html.flip-2027 .st-art { width: 58%; margin: 28px 0 0 }
+}
+
+/* ============ Sections ============ */
+html.flip-2027 .st-sec { padding-block: clamp(36px, 4.6vw, 64px) 0 }
+html.flip-2027 #traditions.st-sec { padding-bottom: clamp(48px, 6vw, 88px) }
+html.flip-2027 .st-fold { border-top: 2px solid var(--t-ink) }
+html.flip-2027 .faith-browse .st-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0 clamp(18px, 2vw, 26px); cursor: pointer; list-style: none }
+html.flip-2027 .st-head::-webkit-details-marker { display: none }
+html.flip-2027 .st-head::marker { content: "" }
+html.flip-2027 .st-head::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px; border-right: 1.5px solid var(--t-madder); border-bottom: 1.5px solid var(--t-madder); transform: translateY(-3px) rotate(45deg); transition: transform var(--t-dur) var(--t-ease) }
+html.flip-2027 .st-fold[open] > .st-head::after { transform: translateY(2px) rotate(225deg) }
+html.flip-2027 .faith-browse .st-head h2.t-d3 { margin: 0; max-width: none; font: 400 var(--t-d-3)/.98 var(--t-fell); letter-spacing: -.012em; color: var(--t-ink); text-transform: none }
+html.flip-2027 .st-fold:not([open]) > .st-head { padding-bottom: 14px }
+
+/* ============ Work entries ============ */
+/* A row is li > a (the bookmark pennant is appended to the li). The words, then the title-page scan where the
+   library has one, at the right so every title starts on the same line. */
+html.flip-2027 .st-works { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: clamp(24px, 3vw, 48px) }
+html.flip-2027 .st-works--2 { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+html.flip-2027 .st-works--3 { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+html.flip-2027 .st-works > li { position: relative; margin: 0; border-top: 1px solid var(--t-rule) }
+html.flip-2027 .faith-browse .st-works a { display: flex; align-items: flex-start; gap: 16px; min-height: 100%; padding: 13px 34px 15px 0; color: var(--t-ink); text-decoration: none }
+html.flip-2027 .st-w { display: grid; gap: 3px; min-width: 0; flex: 1 }
+html.flip-2027 .faith-browse .st-works .brow-t { font: 600 var(--t-h-2)/1.28 var(--t-ss); letter-spacing: -.003em; color: var(--t-ink); text-transform: none; overflow-wrap: anywhere }
+html.flip-2027 .st-works a:hover .brow-t { color: var(--t-madder) }
+html.flip-2027 .st-la { font-size: var(--t-s); line-height: 1.4; color: var(--t-fg-2); overflow-wrap: anywhere }
+html.flip-2027 .st-m { font-size: var(--t-xs); line-height: 1.45; color: var(--t-fg-3); font-variant-numeric: lining-nums }
+html.flip-2027 .st-tp { flex: none; width: 52px; height: auto; padding: 3px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background: #fff }
+html.flip-2027 .st-works a:hover .st-tp { border-color: var(--t-ink) }
+
+/* The pennant faith-work-bookmark-rows.js appends: hidden until the row is hovered, always shown once saved. */
+html.flip-2027 .st-works .frb-mark { position: absolute; top: 12px; right: 0; width: 28px; height: 28px; padding: 4px; margin: 0; border: 0; border-radius: var(--t-r); background: none; color: var(--t-fg-3); cursor: pointer; opacity: 0; transition: opacity var(--t-dur) var(--t-ease) }
+html.flip-2027 .st-works .frb-mark svg { width: 20px; height: 20px }
+html.flip-2027 .st-works li:hover .frb-mark, html.flip-2027 .st-works .frb-mark:focus-visible, html.flip-2027 .st-works .frb-mark.is-on { opacity: 1 }
+html.flip-2027 .st-works .frb-mark:hover { color: var(--t-ink) }
+html.flip-2027 .st-works .frb-mark.is-on { color: var(--t-madder) }
+html.flip-2027 .st-works .frb-mark.is-on svg { fill: currentColor }
+@media (hover: none) { html.flip-2027 .st-works .frb-mark { opacity: 1 } }
+
+/* ============ Authors ============ */
+html.flip-2027 .st-authors { columns: 3; column-gap: clamp(24px, 3vw, 48px) }
+html.flip-2027 .st-authors > li { break-inside: avoid }
+html.flip-2027 .faith-browse .st-authors .t-e { color: var(--t-ink); padding-block: 11px }
+html.flip-2027 .st-an { display: block; font: 600 var(--t-h-2)/1.25 var(--t-ss) }
+html.flip-2027 .st-af { display: block; margin-top: 2px; font-size: var(--t-xs); color: var(--t-fg-3) }
+html.flip-2027 .st-authors .t-e:hover .st-an { color: var(--t-madder) }
+
+/* ============ Guides ============ */
+html.flip-2027 .st-guides { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px) }
+html.flip-2027 .st-guides > li { margin: 0; padding: 14px 0 18px; border-top: 1px solid var(--t-rule) }
+html.flip-2027 .faith-browse .st-guides h3 { margin: 0 0 6px; color: var(--t-ink); text-transform: none; letter-spacing: -.003em }
+html.flip-2027 .st-guides h3 a { color: inherit; text-decoration: none }
+html.flip-2027 .st-guides h3 a:hover { color: var(--t-madder) }
+html.flip-2027 .faith-browse .st-guides p { margin: 0; font: 400 var(--t-s)/1.5 var(--t-ss); color: var(--t-fg-2) }
+
+/* ============ Shelves ============ */
+html.flip-2027 .st-shelves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(36px, 4vw, 56px) clamp(24px, 3vw, 48px) }
+html.flip-2027 .faith-browse .st-shelf h3 { margin: 0; padding: 0 0 10px; color: var(--t-ink); text-transform: none; letter-spacing: -.005em }
+html.flip-2027 .st-shelf .st-works > li:last-child { border-bottom: 1px solid var(--t-rule) }
+html.flip-2027 .st-shelf .st-works .brow-t { font-size: var(--t-m) }
+html.flip-2027 .faith-browse :is(.st-links, .st-sub, .st-ref, .st-more) { margin: 14px 0 0; font: 400 var(--t-s)/1.5 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 .st-links { display: flex; flex-direction: column; align-items: flex-start; gap: 6px }
+html.flip-2027 .faith-browse .st-links a, html.flip-2027 .faith-browse .st-sub a { font-weight: 600; color: var(--t-ink) }
+html.flip-2027 .st-ref { display: grid; gap: 2px }
+html.flip-2027 .faith-browse .st-ref a { color: var(--t-ink) }
+html.flip-2027 .faith-browse .st-more { margin-top: clamp(22px, 2.6vw, 32px) }
+html.flip-2027 .faith-browse .st-more a.t-link { color: var(--t-ink); font-size: var(--t-m) }
+
+@media (max-width: 1000px) {
+  html.flip-2027 .st-works--3, html.flip-2027 .st-guides, html.flip-2027 .st-shelves { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  html.flip-2027 .st-authors { columns: 2 }
+}
+@media (max-width: 640px) {
+  html.flip-2027 :is(.st-works--2, .st-works--3, .st-guides, .st-shelves) { grid-template-columns: minmax(0, 1fr) }
+  html.flip-2027 .st-authors { columns: 1 }
+  html.flip-2027 .st-works--2 > li:last-child, html.flip-2027 .st-works--3 > li:last-child { border-bottom: 1px solid var(--t-rule) }
+}
+
+/* ============ Search results (the live panel faith-browse-search.js draws under the plate) ============ */
+html.flip-2027 .faith-browse .bsearch-results { padding: clamp(24px, 3vw, 40px) 0; background: var(--t-page); border-bottom: 2px solid var(--t-ink); color: var(--t-ink); font-family: var(--t-ss) }
+html.flip-2027 .faith-browse .bsearch-results > .container { max-width: 1440px; padding-inline: max(var(--t-g), env(safe-area-inset-left, 0px)) max(var(--t-g), env(safe-area-inset-right, 0px)) }
+html.flip-2027 .faith-browse .bsearch-controls .faith-refs-select span { font: 600 var(--t-cap)/1.3 var(--t-ss); letter-spacing: .2em; text-transform: uppercase; color: var(--t-fg-2) }
+html.flip-2027 .faith-browse .bsearch-controls select { height: 40px; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background-color: #fff; color: var(--t-ink); font: 400 var(--t-s) var(--t-ss) }
+html.flip-2027 .faith-browse .bsearch-close { border-color: var(--t-rule-2); border-radius: var(--t-r); color: var(--t-ink) }
+html.flip-2027 .faith-browse .bsearch-count { font: 400 var(--t-s)/1.4 var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-fg-2) }
+html.flip-2027 .faith-browse .bsearch-hit-title { font-family: var(--t-ss); font-weight: 600; color: var(--t-ink) }
+html.flip-2027 .faith-browse :is(.bsearch-hit-author, .bsearch-hit-where, .bsearch-note, .bsearch-msg) { font-family: var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 .faith-browse .bsearch-more { border: 2px solid var(--t-ink); border-radius: var(--t-r); background: none; color: var(--t-ink); font: 600 var(--t-s)/1 var(--t-ss); letter-spacing: 0; text-transform: none }
+html.flip-2027 .faith-browse .bsearch-more:hover { background: var(--t-ochre); border-color: var(--t-ochre) }
+/* Authors who match: dotted-leader rows, as on the Search page. The count label above them goes (labels rule). */
+html.flip-2027 .faith-browse .bsearch-authors { margin: 0 0 18px; padding: 0; border: 0; background: none }
+html.flip-2027 .faith-browse .bsearch-authors-label { display: none }
+html.flip-2027 .faith-browse .bsearch-authors-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 32px; margin: 0; padding: 0 }
+html.flip-2027 .faith-browse .bsearch-author { display: flex; align-items: last baseline; gap: 10px; min-height: 0; margin: 0; padding: 10px 0; border: 0; border-bottom: 1px solid var(--t-rule); border-radius: 0; background: none; box-shadow: none; color: var(--t-ink); text-decoration: none }
+html.flip-2027 .faith-browse .bsearch-author::after { content: ""; order: 1; flex: 1 1 20px; min-width: 20px; border-bottom: 2px dotted var(--t-leader); transform: translateY(-.28em) }
+html.flip-2027 .faith-browse .bsearch-author-name { order: 0; min-width: 0; font: 600 var(--t-m)/1.3 var(--t-ss); overflow-wrap: anywhere }
+html.flip-2027 .faith-browse .bsearch-author-n { order: 2; flex: none; letter-spacing: 0; text-transform: none; font: 400 var(--t-s)/1.3 var(--t-ss); color: var(--t-fg-2); font-variant-numeric: tabular-nums lining-nums }
+html.flip-2027 .faith-browse .bsearch-author-go { display: none }
+html.flip-2027 .faith-browse .bsearch-author:hover .bsearch-author-name { color: var(--t-madder) }
+/* Work hits: the system's work rows, left-aligned, with the format as a plain caps mark rather than a boxed chip. */
+html.flip-2027 .faith-browse .bsearch-list { gap: 0 clamp(24px, 3vw, 48px) }
+html.flip-2027 .faith-browse .bsearch-hit { align-items: flex-start; gap: 3px; padding: 13px 0 15px; border-top: 1px solid var(--t-rule); text-align: left }
+html.flip-2027 .faith-browse .bsearch-hit-title { font: 600 var(--t-m)/1.3 var(--t-ss); color: var(--t-ink) }
+html.flip-2027 .faith-browse .bsearch-hit-title:hover { color: var(--t-madder) }
+html.flip-2027 .faith-browse :is(.bsearch-hit-author, .bsearch-hit-vol) { font: 400 var(--t-s)/1.4 var(--t-ss); color: var(--t-fg-2) }
+html.flip-2027 .faith-browse :is(.bsearch-hit-where, .bsearch-hit-times) { font: 400 var(--t-xs)/1.45 var(--t-ss); letter-spacing: 0; text-transform: none; color: var(--t-fg-3) }
+html.flip-2027 .faith-browse .bsearch-hit-format { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 4px }
+html.flip-2027 .faith-browse .bsearch-fmt { margin: 0; padding: 0; border: 0; font: 600 11px/1.2 var(--t-ss); letter-spacing: .16em; color: var(--t-fg-3) }
+html.flip-2027 .faith-browse .bsearch-fmt.is-fac { color: var(--t-madder) }
+html.flip-2027 .faith-browse .bsearch-fmt.is-held { color: var(--t-slate) }
+html.flip-2027 .faith-browse .bsearch-hit-snippet { font: 400 var(--t-xs)/1.55 var(--t-ss); color: var(--t-fg-2); border-left-color: var(--t-rule-2) }
