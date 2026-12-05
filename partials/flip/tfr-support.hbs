@@ -1,0 +1,25 @@
+{{!-- The foot of every TFR page in the 2027 design (FLIP-PREP 3.23), rendered by faith-received/_beta-band inside a
+     flip/new block. Two parts, as every TFR mockup draws them:
+     1. The support band on madder. Ian's copy: "Free to read. Supported by readers." It keeps _library-cta's member
+        test: hidden from paid, comped and gift members. It replaces _library-cta in the new design, which is why
+        that partial renders nothing new (every template that includes it also includes _beta-band).
+     2. The one-line beta strip. [data-report-issue] opens the report form (assets/js/faith-report-issue.js, a
+        document-level listener, so this second button needs nothing of its own). --}}
+{{#match @member.status "paid"}}{{else match @member.status "comped"}}{{else match @member.status "gift"}}{{else}}
+<section class="flip-new tfr t-support t-grain" data-ground="madder" aria-label="Support the library">
+  <div class="t-wrap">
+    {{> "flip/tfr-seal" tone="dark"}}
+    <p>Free to read. Supported by readers.</p>
+    <div class="t-support-acts">
+      <a class="t-btn t-btn--solid" href="/membership/">Support the library</a>
+      <a class="t-btn" href="/the-faith-received/manifesto/">About the library</a>
+    </div>
+  </div>
+</section>
+{{/match}}
+<div class="flip-new tfr t-betastrip">
+  <div class="t-wrap">
+    <span>The Faith Received is in beta. We are actively working on it.</span>
+    <button type="button" class="t-link" data-report-issue>Report a problem</button>
+  </div>
+</div>
