@@ -1,5 +1,5 @@
-// MOOS tool: Daily Liturgy Reviewer. Replaces /admin/liturgy/ ("Daily Liturgy") and registers in the
-// sidebar's Tools section through window.MOOS.tools (parts/tools/bridge.js).
+// MOOS tool: Daily Liturgy Reviewer. Replaces /admin/liturgy/ ("Daily Liturgy") and sits in the rail's Review Desk
+// group; it reaches mo-admin through window.MOOS.tools (parts/tools/bridge.js).
 //
 // Backend, unchanged: mo-admin's staff-authed proxy to mo-kit (worker "admin", paths /liturgy/*):
 //   GET  /liturgy/days?from=&to=        the calendar (metadata only)
@@ -857,8 +857,9 @@ function reviewer() {
   };
 }
 
-// The bridge (parts/tools/bridge.js) may load after this file; register once it is there.
+// In the Review Desk group (REVIEW-DESK-SOCIAL.md, D) under its old view id, so links and access keep working. It
+// loads before parts/review-desk.js, so it registers first and leads the group: Daily Liturgy, Podcasts, Social.
 (function register(tries = 0) {
-  if (M.tools?.register) return M.tools.register("liturgy", "Daily Liturgy Reviewer", reviewer, { icon: M.ICONS["tool-liturgy"] });
+  if (M.addView && M.ICONS) return M.addView("liturgy", "Daily Liturgy", reviewer, { group: "review", icon: M.ICONS["tool-liturgy"] });
   if (tries < 200) setTimeout(() => register(tries + 1), 50);
 })();
