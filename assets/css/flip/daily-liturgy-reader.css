@@ -129,7 +129,7 @@ html.flip-2027 .fdlr .fdlr-asc { margin: 0; font-size: 14px; font-weight: 600; c
 html.flip-2027 .fdlr .fdlr-aq { margin-top: 10px; font-size: 17px; line-height: 1.8 }
 html.flip-2027 .fdlr .fdlr-aq p { margin: 0 } html.flip-2027 .fdlr .fdlr-aq p + p { margin-top: .7em }
 html.flip-2027 .fdlr .fdlr-aw { margin: 14px 0 0; font-size: 14px; color: var(--tx2); display: grid; gap: 6px }
-html.flip-2027 .fdlr .fdlr-aw a { color: var(--acc); font-weight: 600; text-underline-offset: 3px }
+html.flip-2027 .fdlr .fdlr-aw a { color: var(--acc); font-weight: 600; text-decoration-line: underline; text-underline-offset: 3px }
 
 /* loading, error, the Lord's Day */
 html.flip-2027 .fdlr .fdlr-loading, html.flip-2027 .fdlr .fdlr-error, html.flip-2027 .fdlr .fdlr-empty { padding: 40px 0; text-align: center }
@@ -137,14 +137,14 @@ html.flip-2027 .fdlr :is(.fdlr-loading, .fdlr-error, .fdlr-empty)[hidden] { disp
 html.flip-2027 .fdlr .fdlr-loading p, html.flip-2027 .fdlr .fdlr-error p { margin: 0; font-size: 16px; color: var(--tx2) }
 html.flip-2027 .fdlr .fdlr-retry { margin-top: 14px; min-height: 44px; padding: 0 18px; border: 1px solid var(--rule); border-radius: 3px; background: none; cursor: pointer }
 html.flip-2027 .fdlr .fdlr-empty p { margin: 0 auto; max-width: 22em; font: 400 24px/1.35 var(--gar) }
-html.flip-2027 .fdlr .fdlr-empty a { display: inline-block; margin-top: 16px; color: var(--acc); font-weight: 600 }
+html.flip-2027 .fdlr .fdlr-empty a { display: inline-block; margin-top: 16px; color: var(--acc); font-weight: 600; text-decoration-line: underline; text-underline-offset: 3px }
 
 /* footer of the reader */
 html.flip-2027 .fdlr .fdlr-foot { padding: 24px 0 8px; text-align: center }
 html.flip-2027 .fdlr .fdlr-closing { margin: 0; font-size: 17px; line-height: 1.55 }
 html.flip-2027 .fdlr .fdlr-closing[hidden] { display: none }
 html.flip-2027 .fdlr .fdlr-apps { margin: 10px 0 0; font-size: 15px }
-html.flip-2027 .fdlr .fdlr-apps a { text-decoration-color: var(--accL); text-underline-offset: 4px }
+html.flip-2027 .fdlr .fdlr-apps a { text-decoration-line: underline; text-decoration-color: var(--accL); text-underline-offset: 4px }
 html.flip-2027 .fdlr .fdlr-partners { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 18px auto 8px }
 html.flip-2027 .fdlr .fdlr-partners .mo { height: 28px; width: auto }
 html.flip-2027 .fdlr .fdlr-partners .cd { height: 18px; width: auto }
@@ -152,7 +152,7 @@ html.flip-2027 .fdlr .fdlr-partners i { width: 1px; height: 22px; background: va
 html.flip-2027[data-theme="dark"] .fdlr .fdlr-partners img { filter: invert(1) hue-rotate(180deg) }
 html.flip-2027 .fdlr .fdlr-prod { margin: 6px auto 0; max-width: 30em; font-size: 14px; line-height: 1.5; color: var(--tx2) }
 html.flip-2027 .fdlr .fdlr-flinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; margin: 0 }
-html.flip-2027 .fdlr .fdlr-flinks a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration-color: var(--accL); text-underline-offset: 4px }
+html.flip-2027 .fdlr .fdlr-flinks a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration-line: underline; text-decoration-color: var(--accL); text-underline-offset: 4px }
 html.flip-2027 .fdlr .fdlr-copy { margin: 10px auto 30px; max-width: 34em; font-size: 12px; line-height: 1.5; color: var(--tx2) }
 
 /* the sign-up gate in the header */
@@ -160,7 +160,7 @@ html.flip-2027 .fdlr .fdlr-gate-t { margin: 18px 0 0; padding-top: 14px; border-
 html.flip-2027 .fdlr .fdlr-gate-d { margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.8) }
 html.flip-2027 .fdlr .fdlr-gate-cta { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 12px; border-radius: 3px; background: var(--copper); color: #fff; text-decoration: none; font-size: 16px }
 html.flip-2027 .fdlr .fdlr-gate-sign { margin: 2px 0 0; text-align: center }
-html.flip-2027 .fdlr .fdlr-gate-sign a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration-color: rgba(255,255,255,.4); text-underline-offset: 4px }
+html.flip-2027 .fdlr .fdlr-gate-sign a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration-line: underline; text-decoration-color: rgba(255,255,255,.4); text-underline-offset: 4px }
 
 /* the follow-along line (dl-follow.css) in the season's place: copper */
 html.flip-2027 .fdlr .fdlr-body.is-following-along [data-mo-follow]::after { background: var(--acc) }
