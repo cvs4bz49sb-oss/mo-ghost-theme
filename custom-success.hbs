@@ -7,13 +7,15 @@
 <meta property="og:description" content="Your membership is confirmed." />
 <meta name="twitter:title" content="Welcome to Mere Orthodoxy" />
 <meta name="twitter:description" content="Your membership is confirmed." />
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/membership.css"}}">{{/flip/new}}
 {{/contentFor}}
 {{!-- custom-success: post-checkout confirmation. Reads ?gift=, ?group=,
      or ?lifetime=1 from the URL (set by the mo-membership worker's
      success_url) to show tier-specific copy. Generic success copy is
      the fallback for Portal-native monthly/annual checkouts. --}}
 
-<main class="membership membership-support page-simple">
+{{#> flip/old}}
+<main class="membership membership-support page-simple flip-old" data-flip-prune>
 
   <div class="centered-main">
     <div class="container centered-inner">
@@ -54,6 +56,16 @@
     </div>
   </div>
 
-  <script src="{{asset "js/page/success.js"}}"></script>
-
 </main>
+{{/flip/old}}
+{{!-- 2027 flip: partials/flip/membership/success.hbs reuses the [data-success-*]
+     hooks, so under Staff preview flip/prune.js keeps only the copy that shows, and
+     success.js loads after both copies. --}}
+{{#> flip/new}}
+<main class="flip-new fmb" data-flip-prune>
+  {{> "flip/membership/success"}}
+</main>
+<script src="{{asset "js/flip/prune.js"}}"></script>
+<script src="{{asset "js/page/gift-checkout-v2.js"}}"></script>
+{{/flip/new}}
+<script src="{{asset "js/page/success.js"}}"></script>

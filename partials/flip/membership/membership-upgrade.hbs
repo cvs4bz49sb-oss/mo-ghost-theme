@@ -1,0 +1,14 @@
+{{!-- /membership/ for paid, comped and gift members: the Lifetime upgrade
+     (live: partials/lifetime-upgrade.hbs, same copy and hooks). Hidden until
+     assets/js/page/lifetime-upgrade.js clears [hidden], which it leaves set
+     for lifetime members. id="lifetime-upgrade" is where the Lifetime
+     slide-in's /membership/#lifetime-upgrade lands. --}}
+<section class="fmb-sec" id="lifetime-upgrade" aria-labelledby="fmb-h-up" data-lifetime-upgrade data-member-status="{{@member.status}}" data-member-labels="{{#foreach @member.labels}}{{name}} {{/foreach}}" hidden>
+  <div class="container">
+    <div class="fmb-up">
+      <div><p class="fmb-lab">Lifetime</p><h2 class="fmb-h2" id="fmb-h-up">Join permanently.</h2>
+        <p class="fmb-p">$995, once. It includes everything in the Membership, plus a copy of Trevin Wax&rsquo;s The Lord Is My Light and two annual memberships to give away. If you are paying monthly or annually, we cancel that for you and refund the part of the term you have not used.</p></div>
+      <div><button type="button" class="fmb-btn solid wide" data-hm-goal="upgrade-lifetime" data-lifetime-checkout data-member-email="{{#if @member}}{{@member.email}}{{/if}}" data-member-name="{{#if @member}}{{@member.name}}{{/if}}"><span class="btn-label">Upgrade to Lifetime</span><span class="btn-spinner" aria-hidden="true"></span></button><p class="fmb-sub fmb-center">One-time. No renewal.</p><p class="fmb-err fmb-center" data-lifetime-error role="alert"></p></div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,316 @@
+/* The 2027 membership pages (flip): /membership/, /give/, /give/lifetime/,
+   /groups/, /institutions/ (and /institutions/checkout/), /student/, /success/.
+   Ported from website/previews/mo-pages-2026-12/membership/build.mjs (Dec 4).
+   Every rule sits under html.flip-2027, and the page root is main.fmb. Loaded
+   only inside {{#> flip/new}}. Contract: website/launch/flip-2027-01-01/STAFF-SWITCH.md. */
+html.flip-2027 .fmb { --ink:#2D2927; --page:#F6F3F2; --tan:#F1E0C9; --vellum:#F5EFE1; --deep:#C1593C; --terra:#EE7D51; --acc:#A8492E; --rust:#9C4126;
+  --rule:#D9C6A7; --muted:#6B6660; --t2:#3A3431; --line:rgba(45,41,39,.22);
+  --fell:"IM Fell Great Primer", "Source Serif Pro", Georgia, serif; --ss:"Source Serif Pro", Georgia, serif;
+  --gx:max(28px, calc(50vw - 562px));
+  display:block; background:var(--page); color:var(--ink); font:400 17px/1.55 var(--ss); overflow-x:clip }
+html.flip-2027 .fmb, html.flip-2027 .fmb *, html.flip-2027 .fmb *::before, html.flip-2027 .fmb *::after { box-sizing:border-box }
+html.flip-2027 .fmb :where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend) { margin:0; padding:0 }
+html.flip-2027 .fmb fieldset { border:0; min-width:0 }
+html.flip-2027 .fmb :where(ul, ol) { list-style:none }
+html.flip-2027 .fmb a { color:inherit }
+html.flip-2027 .fmb button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; text-transform:none; letter-spacing:normal }
+html.flip-2027 .fmb img { max-width:100%; height:auto; display:block }
+html.flip-2027 .fmb :focus-visible { outline:2px solid var(--deep); outline-offset:3px }
+html.flip-2027 .fmb .fmb-opt { font-style:normal; font-weight:400; color:var(--muted) }
+html.flip-2027 .fmb svg { width:15px; height:15px; flex:none }
+html.flip-2027 .fmb .container { max-width:1180px; margin-inline:auto; padding:0 28px }
+html.flip-2027 .fmb-sec { padding-block:clamp(60px, 7vw, 112px) }
+
+/* type */
+html.flip-2027 .fmb-h1 { font:400 clamp(44px, 5.4vw, 80px)/.98 var(--fell); letter-spacing:-.012em; color:var(--ink) }
+html.flip-2027 .fmb-h1.sm { font-size:clamp(40px, 4.6vw, 68px); line-height:1.02 }
+html.flip-2027 .fmb-h2 { font:400 clamp(38px, 4.3vw, 66px)/1 var(--fell); letter-spacing:-.01em }
+html.flip-2027 .fmb-h3 { font:400 clamp(28px, 2.4vw, 36px)/1.06 var(--fell) }
+html.flip-2027 .fmb-hl, html.flip-2027 .fmb .highlight { background:var(--deep); color:#fff; padding:0 .14em; margin:0 -.04em; white-space:nowrap; -webkit-box-decoration-break:clone; box-decoration-break:clone }
+html.flip-2027 .fmb-lab { font:600 12px/1.3 var(--ss); letter-spacing:.18em; text-transform:uppercase; color:var(--acc) }
+html.flip-2027 .fmb-lede { margin-top:28px !important; font-size:clamp(18px, 1.45vw, 20px); line-height:1.55; color:var(--t2); max-width:31em }
+html.flip-2027 .fmb-p { font-size:17px; line-height:1.6; color:var(--t2); max-width:34em }
+html.flip-2027 .fmb-p + .fmb-p { margin-top:14px }
+html.flip-2027 .fmb-small { font-size:14.5px; line-height:1.5; color:var(--muted) }
+html.flip-2027 .fmb-small a, html.flip-2027 .fmb-p a, html.flip-2027 .fmb-lede a, html.flip-2027 .fmb-faq a { color:var(--deep); text-decoration:underline; text-underline-offset:3px }
+
+/* buttons: square, one sweep, no pills */
+html.flip-2027 .fmb .fmb-btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; padding:13px 26px; border:1.5px solid var(--ink); border-radius:3px; font:600 17px/1.2 var(--ss); text-decoration:none; white-space:nowrap; color:var(--ink);
+  background:linear-gradient(var(--ink), var(--ink)) 0 0/0 100% no-repeat; transition:background-size .28s cubic-bezier(.4,0,.2,1), color .28s }
+html.flip-2027 .fmb .fmb-btn:hover, html.flip-2027 .fmb .fmb-btn:focus-visible { background-size:100% 100%; color:#fff }
+html.flip-2027 .fmb .fmb-btn.solid { background:var(--deep) linear-gradient(#A64A31, #A64A31) 0 0/0 100% no-repeat; border-color:var(--deep); color:#fff }
+html.flip-2027 .fmb .fmb-btn.solid:hover { background-size:100% 100% }
+html.flip-2027 .fmb .fmb-btn.wide { width:100% }
+html.flip-2027 .fmb .fmb-link { font-weight:600; font-size:16px; text-decoration:underline; text-decoration-color:var(--deep); text-decoration-thickness:2px; text-underline-offset:5px }
+html.flip-2027 .fmb .fmb-acts { display:flex; flex-wrap:wrap; align-items:center; gap:14px 26px; margin-top:30px }
+
+/* hero: words on paper, the photo bleeds off the right */
+html.flip-2027 .fmb-top { position:relative; background:var(--tan); min-height:clamp(560px, 46vw, 720px); display:flex; align-items:center }
+html.flip-2027 .fmb-top-ph { position:absolute; --fi:clamp(20px, 2.6vw, 40px); top:var(--fi); right:var(--fi); bottom:var(--fi); width:calc(45% - var(--fi)) }
+html.flip-2027 .fmb-top-ph img { width:100%; height:100%; object-fit:cover }
+html.flip-2027 .fmb-top-in { width:100% }
+html.flip-2027 .fmb-top-tx { width:min(50%, 600px); padding-block:clamp(64px, 7vw, 104px) }
+html.flip-2027 .fmb-price { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; margin-top:26px }
+html.flip-2027 .fmb-price b { font:600 clamp(46px, 4.4vw, 60px)/1 var(--ss); letter-spacing:-.02em }
+html.flip-2027 .fmb-price small { font-size:18px; color:var(--muted) }
+html.flip-2027 .fmb-price s { font-size:22px; color:var(--muted) }
+html.flip-2027 .fmb-price-k { width:100%; font-size:15px; font-weight:600; color:var(--ink) }
+
+/* the plans (from the homepage hybrid's Join) */
+html.flip-2027 .fmb-join { background:var(--page) }
+html.flip-2027 .fmb-join-in { display:grid; grid-template-columns:minmax(0, 8fr) minmax(0, 4fr); gap:clamp(36px, 5vw, 80px); align-items:start }
+html.flip-2027 .fmb-tog { display:inline-grid; grid-template-columns:auto auto; border:1.5px solid var(--ink); border-radius:3px; overflow:hidden }
+html.flip-2027 .fmb .fmb-tog button { padding:10px 18px; font-size:15px; font-weight:600; min-height:44px }
+html.flip-2027 .fmb .fmb-tog button[aria-pressed="true"] { background:var(--ink); color:var(--page) }
+html.flip-2027 .fmb-tog small { font-size:inherit; font-weight:400; margin-left:6px; color:var(--deep) } html.flip-2027 .fmb-tog [aria-pressed="true"] small { color:var(--terra) }
+html.flip-2027 .fmb-plans { display:grid; grid-template-columns:1fr 1fr; margin-top:24px; border-top:3px solid var(--ink) }
+html.flip-2027 .fmb-plan { padding:26px 32px 30px 0 }
+html.flip-2027 .fmb-plan + .fmb-plan { padding:26px 0 30px 32px; border-left:1px solid var(--line) }
+html.flip-2027 .fmb-plan h3 { font:400 clamp(34px, 3vw, 42px)/1 var(--fell) }
+html.flip-2027 .fmb-plan .fmb-price { margin-top:16px }
+html.flip-2027 .fmb-sub { margin-top:6px !important; font-size:14.5px; color:var(--muted) }
+html.flip-2027 .fmb-for { margin-top:16px !important; font-size:16px; line-height:1.5; color:var(--t2) }
+html.flip-2027 .fmb-plus { margin-top:12px !important; font-size:15.5px; line-height:1.45 }
+html.flip-2027 .fmb-plus li { padding:7px 0 7px 18px; border-top:1px solid var(--line); position:relative }
+html.flip-2027 .fmb-plus li::before { content:""; position:absolute; left:0; top:15px; width:8px; height:2px; background:var(--deep) }
+html.flip-2027 .fmb-plan .fmb-btn { margin-top:22px }
+html.flip-2027 .fmb-incl-h { margin-top:8px; padding-top:18px; border-top:1px solid var(--line) }
+html.flip-2027 .fmb-incl { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:24px; margin-top:14px }
+html.flip-2027 .fmb-incl h4 { margin:0 0 8px; font:600 12px/1.3 var(--ss); letter-spacing:.18em; text-transform:uppercase; color:var(--acc) }
+html.flip-2027 .fmb-incl ul { font-size:15px; line-height:1.4 }
+html.flip-2027 .fmb-incl li { padding:5px 0 }
+html.flip-2027 .fmb-aside figure img { width:100% }
+html.flip-2027 .fmb-rq { margin-top:26px !important; padding-top:20px; border-top:3px solid var(--ink) }
+html.flip-2027 .fmb-rq p { font:400 clamp(25px, 2.1vw, 31px)/1.2 var(--fell) }
+html.flip-2027 .fmb-rq footer { margin-top:10px; font-size:14px; color:var(--muted) }
+html.flip-2027 .fmb-sign { margin-top:20px !important; font-size:15px }
+html.flip-2027 .fmb-sign a, html.flip-2027 .fmb-sign button { text-decoration:underline; text-underline-offset:3px }
+
+/* member: thanks and lifetime upgrade */
+html.flip-2027 .fmb-up { display:grid; grid-template-columns:minmax(0, 7fr) minmax(0, 5fr); gap:20px clamp(32px, 5vw, 80px); align-items:end; padding-top:26px; border-top:3px solid var(--ink) }
+html.flip-2027 .fmb-up .fmb-p { margin-top:14px }
+
+/* what you're supporting: ink ground */
+html.flip-2027 .fmb-ink { background:var(--ink); color:#EFE6D4 }
+html.flip-2027 .fmb-ink .fmb-lab { color:var(--terra) }
+html.flip-2027 .fmb-sup-in { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:clamp(36px, 5vw, 88px) }
+html.flip-2027 .fmb-sup-l { align-self:start; position:sticky; top:calc(var(--flip-head, 80px) + 32px) }
+html.flip-2027 .fmb-sup-l figure { margin-top:34px !important }
+html.flip-2027 .fmb-sup-l figcaption { margin-top:10px; font-size:13.5px; color:#B8AEA3 }
+html.flip-2027 .fmb-sup { display:grid; grid-template-columns:1fr 1fr; column-gap:36px; border-top:3px solid #EFE6D4 }
+html.flip-2027 .fmb-sup li { display:grid; grid-template-columns:38px minmax(0, 1fr); gap:0 6px; padding:20px 0 22px; border-bottom:1px solid rgba(239,230,212,.2) }
+html.flip-2027 .fmb-sup .n { grid-row:1 / span 2; font:400 20px/1.3 var(--fell); color:var(--terra) }
+html.flip-2027 .fmb-sup h3 { font:400 26px/1.12 var(--fell); color:#fff }
+html.flip-2027 .fmb-sup p { margin-top:8px; font-size:15.5px; line-height:1.5; color:#D9CFC1 }
+html.flip-2027 .fmb-cap { margin-top:44px !important }
+html.flip-2027 .fmb-cap h3 { font:400 clamp(40px, 4vw, 60px)/1 var(--fell); color:#fff }
+html.flip-2027 .fmb-cap p { margin-top:16px; font-size:clamp(18px, 1.5vw, 21px); line-height:1.5; color:#E6DDCF; max-width:30em }
+html.flip-2027 .fmb-ink .fmb-btn { color:#fff; border-color:#EFE6D4; background-image:linear-gradient(#EFE6D4, #EFE6D4) }
+html.flip-2027 .fmb-ink .fmb-btn:hover { color:var(--ink) }
+html.flip-2027 .fmb-ink .fmb-btn.solid { border-color:var(--deep); background-color:var(--deep); background-image:linear-gradient(#A64A31, #A64A31) } html.flip-2027 .fmb-ink .fmb-btn.solid:hover { color:#fff }
+
+/* readers */
+html.flip-2027 .fmb-readers { background:var(--tan) }
+html.flip-2027 .fmb-feat { margin-top:30px !important; font:400 clamp(32px, 3.6vw, 54px)/1.12 var(--fell); max-width:22em }
+html.flip-2027 .fmb-quotes { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:28px clamp(28px, 3.4vw, 52px); margin-top:clamp(36px, 4vw, 56px) !important; padding-top:24px; border-top:3px solid var(--ink) }
+html.flip-2027 .fmb-quotes p { font-size:17.5px; line-height:1.55; color:var(--t2) }
+html.flip-2027 .fmb-quotes footer, html.flip-2027 .fmb-feat-by { margin-top:12px; font-size:14px; color:var(--muted) }
+
+/* other memberships */
+html.flip-2027 .fmb-others-sec { background:var(--vellum) } html.flip-2027 .fmb-buy + .fmb-others-sec { border-top:1px solid var(--rule) }
+html.flip-2027 .fmb-others-in { display:grid; grid-template-columns:minmax(0, 4fr) minmax(0, 8fr); gap:24px clamp(36px, 5vw, 80px); align-items:start }
+html.flip-2027 .fmb-others { border-top:3px solid var(--ink) }
+html.flip-2027 .fmb-others li a { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:6px 24px; padding:20px 0; border-bottom:1px solid var(--line); text-decoration:none }
+html.flip-2027 .fmb-others b { font:400 clamp(27px, 2.3vw, 34px)/1.08 var(--fell) }
+html.flip-2027 .fmb-others span { grid-column:1; font-size:15.5px; line-height:1.45; color:#4A4340; max-width:34em }
+html.flip-2027 .fmb-others small { grid-column:2; grid-row:1 / span 2; align-self:center; font-size:15.5px; font-weight:600; white-space:nowrap }
+html.flip-2027 .fmb-others small::after { content:" →"; color:var(--deep) }
+html.flip-2027 .fmb-others a:hover b { color:var(--deep) }
+
+/* questions */
+html.flip-2027 .fmb-faq-in { display:grid; grid-template-columns:minmax(0, 4fr) minmax(0, 8fr); gap:24px clamp(36px, 5vw, 80px) }
+html.flip-2027 .fmb-faq { border-top:3px solid var(--ink) }
+html.flip-2027 .fmb-faq details { border-bottom:1px solid var(--line) }
+html.flip-2027 .fmb-faq summary { display:flex; justify-content:space-between; gap:20px; padding:18px 0; cursor:pointer; list-style:none; font:400 clamp(22px, 1.8vw, 26px)/1.2 var(--fell) }
+html.flip-2027 .fmb-faq summary::-webkit-details-marker { display:none }
+html.flip-2027 .fmb-faq summary::after { content:"+"; font:400 26px/1 var(--ss); color:var(--deep); flex:none }
+html.flip-2027 .fmb-faq details[open] summary::after { content:"−" }
+html.flip-2027 .fmb-faq details > div { padding:0 0 22px; max-width:40em }
+html.flip-2027 .fmb-faq details p { font-size:16.5px; line-height:1.6; color:var(--t2) }
+html.flip-2027 .fmb-faq details p + p { margin-top:12px }
+
+/* feature rows: one photo, words beside */
+html.flip-2027 .fmb-feats { display:grid; gap:clamp(48px, 6vw, 88px); margin-top:clamp(36px, 4vw, 56px) }
+html.flip-2027 .fmb-feat-row { display:grid; grid-template-columns:minmax(0, 7fr) minmax(0, 5fr); gap:clamp(28px, 4vw, 64px); align-items:center }
+html.flip-2027 .fmb-feat-row.flip { grid-template-columns:minmax(0, 5fr) minmax(0, 7fr) } html.flip-2027 .fmb-feat-row.flip > figure { order:2 }
+html.flip-2027 .fmb-feat-row .fmb-p { margin-top:14px }
+html.flip-2027 .fmb-covers { display:grid; grid-template-columns:repeat(11, minmax(0, 1fr)); gap:clamp(6px, 1vw, 14px); margin-top:22px !important; align-items:end }
+html.flip-2027 .fmb-covers img { width:100%; box-shadow:0 1px 2px rgba(45,41,39,.2), 0 10px 18px -12px rgba(45,41,39,.55) }
+html.flip-2027 .fmb-list { margin-top:14px !important; border-top:1px solid var(--line) }
+html.flip-2027 .fmb-list li { padding:10px 0 10px 20px; border-bottom:1px solid var(--line); position:relative; font-size:16.5px; line-height:1.45 }
+html.flip-2027 .fmb-list li::before { content:""; position:absolute; left:0; top:21px; width:9px; height:2px; background:var(--deep) }
+html.flip-2027 .fmb-list small { color:var(--muted); font-size:14px; margin-left:6px }
+html.flip-2027 .fmb-steps { counter-reset:s; margin-top:22px !important; border-top:3px solid var(--ink) }
+html.flip-2027 .fmb-steps li { display:grid; grid-template-columns:52px minmax(0, 1fr); padding:20px 0; border-bottom:1px solid var(--line); font-size:16.5px; line-height:1.55; color:var(--t2) }
+html.flip-2027 .fmb-steps li::before { counter-increment:s; content:counter(s, upper-roman); font:400 24px/1.1 var(--fell); color:var(--deep) }
+html.flip-2027 .fmb-steps b { display:block; font:400 24px/1.15 var(--fell); color:var(--ink); margin-bottom:6px }
+
+/* forms */
+html.flip-2027 .fmb-buy { background:var(--vellum) }
+html.flip-2027 .fmb-buy-in { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:clamp(36px, 5vw, 88px); align-items:start }
+html.flip-2027 .fmb-buy-l > figure { margin-top:30px !important }
+html.flip-2027 .fmb-form { background:#fff; border-top:3px solid var(--ink); padding:clamp(24px, 3vw, 40px) }
+html.flip-2027 .fmb-form > * + * { margin-top:26px }
+html.flip-2027 .fmb-form legend, html.flip-2027 .fmb-form .fmb-legend { display:block; width:100%; padding-bottom:10px; margin-bottom:4px; border-bottom:1px solid var(--line); font:400 clamp(24px, 2vw, 28px)/1.15 var(--fell) }
+html.flip-2027 .fmb-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px 18px; margin-top:14px }
+html.flip-2027 .fmb-field { display:flex; flex-direction:column; gap:6px; min-width:0 }
+html.flip-2027 .fmb-field.wide { grid-column:1 / -1 }
+html.flip-2027 .fmb-field > span, html.flip-2027 .fmb-field > label { font-size:15px; font-weight:600 }
+html.flip-2027 .fmb-field small { font-size:13.5px; line-height:1.45; color:var(--muted) }
+html.flip-2027 .fmb-field small a { color:var(--deep) }
+html.flip-2027 .fmb :is(input[type=text], input[type=email], input[type=number], input[type=date], select, textarea) { width:100%; min-height:48px; padding:11px 13px; border:1px solid #B9A88C; border-radius:3px; background:#fff; color:var(--ink); font:400 16px/1.3 var(--ss); margin:0 }
+html.flip-2027 .fmb textarea { min-height:96px; resize:vertical }
+html.flip-2027 .fmb :is(input, select, textarea):focus { outline:2px solid var(--deep); outline-offset:0; border-color:var(--deep) }
+html.flip-2027 .fmb-opts { margin-top:12px; border-top:1px solid var(--line) }
+html.flip-2027 .fmb-opt-row { display:grid; grid-template-columns:24px minmax(0, 1fr) auto; gap:4px 14px; align-items:center; padding:16px 12px; border-bottom:1px solid var(--line); cursor:pointer; position:relative }
+html.flip-2027 .fmb-opt-row:has(input:checked) { background:var(--vellum); box-shadow:inset 4px 0 0 var(--deep) }
+html.flip-2027 .fmb-opt-row input { width:20px; height:20px; margin:0; accent-color:var(--deep) }
+html.flip-2027 .fmb-opt-row b { font:400 23px/1.15 var(--fell) }
+html.flip-2027 .fmb-opt-row .pr { font-weight:600; font-size:17px; white-space:nowrap; text-align:right }
+html.flip-2027 .fmb-opt-row .pr s { font-weight:400; color:var(--muted); margin-left:6px; font-size:15px }
+html.flip-2027 .fmb-opt-row .ds { grid-column:2 / -1; font-size:14.5px; line-height:1.45; color:var(--muted) }
+html.flip-2027 .fmb-radio { display:flex; gap:12px; align-items:flex-start; padding:10px 0; font-size:16px; line-height:1.4; cursor:pointer }
+html.flip-2027 .fmb-radio input { width:20px; height:20px; margin:1px 0 0; accent-color:var(--deep); flex:none }
+html.flip-2027 .fmb-total { display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:16px 0; border-top:3px solid var(--ink); border-bottom:1px solid var(--line) }
+html.flip-2027 .fmb-total span { font-size:15px; font-weight:600 }
+html.flip-2027 .fmb-total b { font:600 34px/1 var(--ss); letter-spacing:-.01em }
+html.flip-2027 .fmb-form .fmb-btn { width:100% }
+html.flip-2027 .fmb-form .fmb-note { margin-top:12px; font-size:14px; color:var(--muted); text-align:center }
+html.flip-2027 .fmb-mock { margin-top:14px !important; padding:12px 14px; background:var(--vellum); border-left:4px solid var(--deep); font-size:14.5px; line-height:1.45 }
+html.flip-2027 .fmb-step-ctl { display:inline-grid; grid-template-columns:48px 88px 48px; border:1px solid #B9A88C; border-radius:3px; overflow:hidden }
+html.flip-2027 .fmb .fmb-step-ctl button { font-size:22px; min-height:48px; background:var(--vellum) }
+html.flip-2027 .fmb .fmb-step-ctl input { border:0; border-inline:1px solid #B9A88C; border-radius:0; text-align:center; font-weight:600; -moz-appearance:textfield }
+html.flip-2027 .fmb .fmb-step-ctl input::-webkit-inner-spin-button { -webkit-appearance:none }
+
+/* institutions: the dark band with the phone */
+html.flip-2027 .fmb-phone { justify-self:center; width:min(100%, 330px) }
+html.flip-2027 .fmb-phone > div { padding:10px; background:#141211; border-radius:38px; box-shadow:0 30px 60px -30px rgba(0,0,0,.8) }
+html.flip-2027 .fmb-phone img { border-radius:29px }
+html.flip-2027 .fmb-phone figcaption { margin-top:14px; text-align:center; font-size:13.5px; color:#B8AEA3 }
+html.flip-2027 .fmb-steps-ink { margin-top:30px !important; border-top:3px solid #EFE6D4 }
+html.flip-2027 .fmb-steps-ink li { display:grid; grid-template-columns:52px minmax(0, 1fr); padding:22px 0; border-bottom:1px solid rgba(239,230,212,.2) }
+html.flip-2027 .fmb-steps-ink .n { font:400 24px/1.1 var(--fell); color:var(--terra) }
+html.flip-2027 .fmb-steps-ink h3 { font:400 27px/1.12 var(--fell); color:#fff }
+html.flip-2027 .fmb-steps-ink p { margin-top:8px; font-size:16px; line-height:1.55; color:#D9CFC1 }
+html.flip-2027 .fmb-dl { border-top:3px solid var(--ink) }
+html.flip-2027 .fmb-dl > div { display:grid; grid-template-columns:minmax(0, 4fr) minmax(0, 8fr); gap:6px 32px; padding:20px 0; border-bottom:1px solid var(--line) }
+html.flip-2027 .fmb-dl dt { font:400 clamp(24px, 2vw, 29px)/1.1 var(--fell) }
+html.flip-2027 .fmb-dl dd { font-size:16.5px; line-height:1.55; color:var(--t2) }
+html.flip-2027 .fmb-two { display:grid; grid-template-columns:minmax(0, 4fr) minmax(0, 8fr); gap:24px clamp(36px, 5vw, 80px); align-items:start }
+html.flip-2027 .fmb-two .fmb-p { margin-top:14px }
+
+/* success */
+html.flip-2027 .fmb-done .fmb-top-tx { width:min(58%, 680px) }
+
+/* phone join bar */
+html.flip-2027 .fmb-jbar { display:none }
+
+
+
+@media (max-width: 1100px) {
+  html.flip-2027 .fmb-incl { grid-template-columns:1fr 1fr }
+  html.flip-2027 .fmb-join-in { grid-template-columns:minmax(0, 1fr) }
+  html.flip-2027 .fmb-aside { display:grid; grid-template-columns:minmax(0, 5fr) minmax(0, 7fr); gap:28px; align-items:end }
+  html.flip-2027 .fmb-aside .fmb-rq { margin-top:0 !important }
+}
+@media (max-width: 900px) {
+  html.flip-2027 .fmb-top { display:block; min-height:0 }
+  html.flip-2027 .fmb-top-ph { position:relative; inset:auto; width:auto; aspect-ratio:3 / 2; margin:20px 28px 0 }
+  html.flip-2027 .fmb-top-tx { width:100%; padding-block:36px 52px }
+  html.flip-2027 .fmb-done .fmb-top-tx { width:100% }
+  html.flip-2027 .fmb-sup-in, html.flip-2027 .fmb-others-in, html.flip-2027 .fmb-faq-in, html.flip-2027 .fmb-buy-in, html.flip-2027 .fmb-two { grid-template-columns:minmax(0, 1fr) }
+  html.flip-2027 .fmb-sup-l { position:static }
+  html.flip-2027 .fmb-sup-l figure { max-width:520px }
+  html.flip-2027 .fmb-feat-row, html.flip-2027 .fmb-feat-row.flip { grid-template-columns:minmax(0, 1fr) } html.flip-2027 .fmb-feat-row.flip > figure { order:0 }
+  html.flip-2027 .fmb-up { grid-template-columns:minmax(0, 1fr) }
+  html.flip-2027 .fmb-covers { grid-template-columns:repeat(6, minmax(0, 1fr)) }
+}
+@media (max-width: 840px) {
+  html.flip-2027 .fmb-jbar { display:flex; position:fixed; z-index:19; left:0; right:0; bottom:var(--app-tabbar-h, 0px); align-items:center; justify-content:space-between; gap:12px; padding:10px 20px; background:var(--ink); color:#EFE6D4; transform:translateY(160%); transition:transform .3s ease; font:400 15px/1.3 var(--ss) }
+  html.flip-2027 .fmb-jbar.show { transform:none }
+  html.flip-2027 .fmb-jbar b { display:block; font-weight:600; color:#fff }
+  html.flip-2027 .fmb-jbar span { font-size:13.5px; color:#CFC5B8 }
+  html.flip-2027 .fmb .fmb-jbar .fmb-btn { min-height:44px; padding:10px 16px; font-size:15.5px }
+}
+@media (max-width: 640px) {
+  html.flip-2027 .fmb { --gx:20px; font-size:16.5px }
+  html.flip-2027 .fmb .container { padding:0 20px }
+  html.flip-2027 .fmb-top-ph { margin-inline:20px }
+  html.flip-2027 .fmb-sec { padding-block:56px }
+  html.flip-2027 .fmb-plans { grid-template-columns:minmax(0, 1fr) } html.flip-2027 .fmb-plan { padding-right:0 } html.flip-2027 .fmb-plan + .fmb-plan { padding:26px 0 30px; border-left:0; border-top:1px solid var(--line) }
+  html.flip-2027 .fmb-aside { grid-template-columns:minmax(0, 2fr) minmax(0, 3fr); gap:20px }
+  html.flip-2027 .fmb-rq p { font-size:21px }
+  html.flip-2027 .fmb-sup { grid-template-columns:minmax(0, 1fr) }
+  html.flip-2027 .fmb-quotes { grid-template-columns:minmax(0, 1fr) }
+  html.flip-2027 .fmb-others li a { grid-template-columns:minmax(0, 1fr) } html.flip-2027 .fmb-others small { grid-column:1; grid-row:auto; margin-top:4px }
+  html.flip-2027 .fmb-grid { grid-template-columns:minmax(0, 1fr) }
+  html.flip-2027 .fmb-form { padding:22px 18px; margin-inline:-6px }
+  html.flip-2027 .fmb-dl > div { grid-template-columns:minmax(0, 1fr) }
+  html.flip-2027 .fmb-covers { grid-template-columns:repeat(4, minmax(0, 1fr)) }
+  html.flip-2027 .fmb .fmb-acts { gap:14px 22px }
+  html.flip-2027 .fmb .fmb-acts .fmb-btn { width:100% }
+  html.flip-2027 .fmb-opt-row { grid-template-columns:22px minmax(0, 1fr); padding:14px 8px }
+  html.flip-2027 .fmb-opt-row .pr { grid-column:2; text-align:left }
+}
+@media (max-width: 420px) {
+  html.flip-2027 .fmb-incl { grid-template-columns:minmax(0, 1fr) }
+  html.flip-2027 .fmb-h1 { font-size:clamp(40px, 11.4vw, 46px) }
+}
+/* House photo frame (Ian's brand rule, Dec 4 2026). No photograph sits as a plain square:
+   softly rounded corners inside a thin frame, a 5px paper mat within a 1px hairline. Identical on every MO page. */
+html.flip-2027 .fmb-ph { box-sizing:border-box; padding:6px; background:transparent; border:1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius:6px }
+html.flip-2027 .fmb-ph img { display:block; border-radius:6px }
+html.flip-2027 .fmb-ph--fill img { position:absolute; inset:6px; width:calc(100% - 12px); height:calc(100% - 12px); max-width:none; object-fit:cover }
+@media (prefers-reduced-motion: reduce) { html.flip-2027 .fmb .fmb-btn, html.flip-2027 .fmb-jbar { transition:none } }
+
+/* ---- theme port additions ---- */
+/* Live scripts hide elements with [hidden] (gift delivery fields, the signed-in
+   buyer email, sale-only prices, the student address and success boxes). */
+html.flip-2027 .fmb [hidden] { display:none !important }
+html.flip-2027 .fmb-vh { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap }
+html.flip-2027 .fmb-pos-top img { object-position:50% 8% }
+html.flip-2027 .fmb-h1--md { font-size:.84em }
+html.flip-2027 .fmb-mt8 { margin-top:8px !important }
+html.flip-2027 .fmb-mt12 { margin-top:12px !important }
+html.flip-2027 .fmb-mt14 { margin-top:14px !important }
+html.flip-2027 .fmb-mt16 { margin-top:16px !important }
+html.flip-2027 .fmb-mt18 { margin-top:18px !important }
+html.flip-2027 .fmb-mt20 { margin-top:20px !important }
+html.flip-2027 .fmb-mt22 { margin-top:22px !important }
+html.flip-2027 .fmb-mt28 { margin-top:28px !important }
+html.flip-2027 .fmb-center { text-align:center }
+html.flip-2027 .fmb-strong { font-weight:600 }
+html.flip-2027 .fmb-sec--notes { padding-block:clamp(48px, 5vw, 72px) }
+html.flip-2027 .fmb-err { font-size:14.5px; line-height:1.5; color:var(--rust); margin:0 0 10px }
+html.flip-2027 .fmb-err:empty { display:none }
+html.flip-2027 .fmb-plan .fmb-err { margin:10px 0 0 }
+html.flip-2027 .fmb-up .fmb-h2 { margin-top:12px }
+html.flip-2027 .fmb-tog small { margin-left:6px }
+html.flip-2027 .fmb .fmb-tog button.is-active { background:var(--ink); color:var(--page) }
+html.flip-2027 .fmb .fmb-tog button.is-active small { color:var(--terra) }
+html.flip-2027 .fmb-seats { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:16px; margin-top:14px }
+html.flip-2027 .fmb-seats-total { text-align:right }
+html.flip-2027 .fmb-seats-total .fmb-small { display:block }
+html.flip-2027 .fmb-seats-total b { font:600 38px/1 var(--ss) }
+html.flip-2027 .fmb-sup-l .fmb-ph { color:#EFE6D4 }
+html.flip-2027 .fmb-price .fmb-price-2 { margin-left:10px }
+html.flip-2027 .fmb-opt-row .pr small { font-weight:400; color:var(--muted) }
+html.flip-2027 .fmb-sign button { font:inherit; color:inherit }
+html.flip-2027 .fmb-done .fmb-acts + .fmb-small { margin-top:22px }
+/* The live checkout buttons toggle .is-loading and keep a .btn-spinner child. */
+html.flip-2027 .fmb .btn-spinner { display:none; width:16px; height:16px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:fmb-spin .8s linear infinite }
+html.flip-2027 .fmb .is-loading .btn-spinner { display:inline-block }
+html.flip-2027 .fmb .fmb-btn:disabled, html.flip-2027 .fmb .fmb-btn[aria-disabled="true"] { opacity:.65; cursor:default }
+@keyframes fmb-spin { to { transform:rotate(360deg) } }
+@media (prefers-reduced-motion: reduce) { html.flip-2027 .fmb .btn-spinner { animation-duration:2.4s } }
+html.flip-2027 .fmb-lede--top { margin-top:6px !important }

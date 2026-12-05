@@ -6,6 +6,7 @@
 <meta property="og:description" content="A discounted Mere Orthodoxy membership for students, verified with your school email. Full access at a student rate." />
 <meta name="twitter:title" content="Student Membership" />
 <meta name="twitter:description" content="A discounted Mere Orthodoxy membership for students, verified with your school email. Full access at a student rate." />
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/membership.css"}}">{{/flip/new}}
 {{/contentFor}}
 {{!-- /student/ — .edu-gated student membership signup. Two options:
      Print + Digital ($50/yr) and Digital Only ($20/yr). The student
@@ -16,7 +17,8 @@
      revoked on customer.subscription.deleted.
      See website/workers/membership/lib/student.js. --}}
 
-<main class="membership membership-support student-page">
+{{#> flip/old}}
+<main class="membership membership-support student-page flip-old" data-flip-prune>
 
   <section class="page-hero">
     <div class="container">
@@ -435,6 +437,16 @@
     </div>
   </section>
 
-  <script src="{{asset "js/student-checkout.js"}}"></script>
-
 </main>
+{{/flip/old}}
+{{!-- 2027 flip: partials/flip/membership/student.hbs reuses this form's hooks, so
+     under Staff preview flip/prune.js keeps only the copy that shows, and
+     student-checkout.js loads after both copies. --}}
+{{#> flip/new}}
+<main class="flip-new fmb" data-flip-prune>
+  {{> "flip/membership/student"}}
+</main>
+<script src="{{asset "js/flip/prune.js"}}"></script>
+<script src="{{asset "js/page/gift-checkout-v2.js"}}"></script>
+{{/flip/new}}
+<script src="{{asset "js/student-checkout.js"}}"></script>

@@ -1,0 +1,12 @@
+{{!-- The other memberships, a ruled list that ends every 2027 membership page.
+     A partial block: the page passes heading= and the rows it wants, in its
+     own order, from partials/flip/membership/row-*.hbs.
+     data-sale-ends: assets/js/page/gift-checkout-v2.js turns every [data-full]
+     price (the gift row) to its full price from this instant, the same instant
+     as the /give/ form's data-sale-ends in custom-gift.hbs. Change them together. --}}
+<section class="fmb-sec fmb-others-sec" aria-labelledby="fmb-h-others" data-sale-ends="2027-03-01T06:00:00Z">
+  <div class="container fmb-others-in">
+    <h2 class="fmb-h2" id="fmb-h-others">{{heading}}</h2>
+    <ul class="fmb-others">{{> @partial-block}}</ul>
+  </div>
+</section>
