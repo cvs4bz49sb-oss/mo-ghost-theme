@@ -94,7 +94,7 @@ html.flip-2027 .lx-hd .lx-sub { margin: 0; max-width: 34em; color: var(--t-fg-2)
       eyebrows) becomes madder, the tan card rule becomes the system's rule. --font-display goes to Source
       Serif: IM Fell is set by hand on the few titles that reach 32px.
    ====================================================================================================== */
-html.flip-2027 :is(main.tfr-research, main.research-compare, main.faith-feature, main.tfr-tool, main.faith-doctrines-page, main.fr-res, main.faith-room, main#atlas, .faith-port-dtc-page) {
+html.flip-2027 :is(main.tfr-research, main.research-compare, main.faith-feature, main.tfr-tool, main.faith-doctrines-page, main.fr-res, main.faith-room, main#atlas, main.pins-main, .faith-port-dtc-page) {
   --color-page: var(--t-page); --color-dark: var(--t-ink); --color-darkgrey: var(--t-fg-2); --color-muted: var(--t-fg-2);
   --color-secondary: var(--t-ink); --color-primary: var(--t-madder); --color-primary-text: var(--t-madder);
   --color-alert-text: var(--t-madder); --color-card-border: var(--t-rule-2); --color-rule: var(--t-rule);
@@ -165,7 +165,7 @@ html.flip-2027 main.tfr-lexicon { overflow-x: clip }
 
 /* ================= The ported tools (Compare, Connections, the Dictionary): their own --bg/--fg set, re-pointed in the
    light theme only. These pages are not the reader, Author or the Desk, whose Sepia and Dark read the same names. */
-html.flip-2027:not([data-theme="dark"]) :is(main.research-compare, body.web-page, .faith-port-dtc-page) {
+html.flip-2027:not([data-theme="dark"]) :is(main.research-compare, main.pins-main, body.web-page, .faith-port-dtc-page) {
   --bg: var(--t-page); --card: #fff; --card-bg: #fff; --panel: #fff; --paper: var(--t-page);
   --fg: var(--t-ink); --ink: var(--t-ink); --muted: var(--t-fg-2); --faint: var(--t-fg-3);
   --accent: var(--t-ink); --accent2: var(--t-madder); --accent-soft: var(--t-rule-2); --gold: var(--t-ochre);
@@ -225,10 +225,10 @@ html.flip-2027 main.tfr-research :is(.rx-open, .rx-btn):is(:hover, :focus-visibl
 html.flip-2027 main.tfr-research .rx-desk-title { color: var(--t-madder); letter-spacing: .2em }
 
 /* Fields: the system's square-cornered field with the ochre focus ring. Size stays each tool's own. */
-html.flip-2027 :is(main.tfr-research, main.research-compare, main.faith-feature, main.tfr-tool, main.faith-doctrines-page, main.fr-res, main.faith-room) :is(input:is([type="search"], [type="text"], [type="number"], :not([type])), select, textarea):not(.bhero *) {
+html.flip-2027 :is(main.tfr-research, main.research-compare, main.faith-feature, main.tfr-tool, main.faith-doctrines-page, main.fr-res, main.faith-room, main.pins-main) :is(input:is([type="search"], [type="text"], [type="number"], :not([type])), select, textarea):not(.bhero *) {
   border: 1px solid var(--t-rule-2); border-radius: var(--t-r); background-color: #fff; color: var(--t-ink); font-family: var(--t-ss); box-shadow: none;
 }
-html.flip-2027 :is(main.tfr-research, main.research-compare, main.faith-feature, main.tfr-tool, main.faith-doctrines-page, main.fr-res, main.faith-room) :is(input:is([type="search"], [type="text"], [type="number"], :not([type])), select, textarea):not(.bhero *):focus {
+html.flip-2027 :is(main.tfr-research, main.research-compare, main.faith-feature, main.tfr-tool, main.faith-doctrines-page, main.fr-res, main.faith-room, main.pins-main) :is(input:is([type="search"], [type="text"], [type="number"], :not([type])), select, textarea):not(.bhero *):focus {
   outline: 3px solid var(--t-ochre); outline-offset: 2px; border-color: var(--t-ink);
 }
 html.flip-2027 :is(main.tfr-research, main.research-compare, main.faith-feature, main.tfr-tool, main.faith-doctrines-page, main.fr-res, main.faith-room) :is(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: var(--t-ink) }
@@ -281,3 +281,4 @@ html.flip-2027 main.faith-feature .faith-glossary-def-source { font-size: var(--
 html.flip-2027 main.faith-feature :is(.faith-glossary-cite, .faith-glossary-term-btn) { color: var(--t-ink); text-decoration: underline; text-decoration-color: var(--t-ochre); text-decoration-thickness: 1.5px; text-underline-offset: 4px }
 html.flip-2027 main.tfr-lexicon > .wrap { padding-top: 0 }
 html.flip-2027 main.tfr-lexicon .lx-hd { margin-top: 0 }
+html.flip-2027 main.pins-main { max-width: 1440px; margin-inline: auto; padding-inline: var(--t-g) }
