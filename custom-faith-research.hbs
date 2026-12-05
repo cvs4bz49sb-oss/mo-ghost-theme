@@ -11,7 +11,7 @@
 <meta name="twitter:description" content="The research desk for The Faith Received. Ask a question of the library, search it by meaning, compare two authors on a topic, keep what you find, and write from it." />
 <link rel="stylesheet" href="{{asset "css/faith-tool-skin.css"}}&amp;frv=1043b5a28dd79041">
 <link rel="stylesheet" href="{{asset "css/faith-research-page.css"}}&amp;frv=2dead734a977001d">
-{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-tools.css"}}">{{/flip/new}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-tools.css"}}"><link rel="stylesheet" href="{{asset "css/flip/tfr-research.css"}}">{{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/research/ — the research desk. One page, seven
      workspaces, a tab strip under the heading, and whichever workspace
@@ -112,17 +112,33 @@
      opens the subscribe modal on arrival; closing the modal leaves the block, not a blank page. --}}
 <main class="faith-received faith-feature tfr-research">
 
-  <section class="bhero bhero--tool bhero--desk">
+  {{!-- 2027: the plate (tfr-research-plate), the tools as a directory (tfr-research-index) and the new account panel. --}}
+  {{#> flip/new}}{{> "flip/tfr-research-plate" ground="ultra" title="Research" lede="Tools for asking the library, reading it with the commentators, looking things up and keeping your work." img="images/flip/tfr-research/de-heem-books-lute.webp" w="960" h="619" alt="Jan Davidsz. de Heem’s painting of old books piled open and closed on a table with a lute leaning against them. A loose sheet of music hangs over the table’s edge." cap="Jan Davidsz. de Heem, Still Life with Books and a Lute, about 1625 to 1630. Rijksmuseum, public domain."}}{{/flip/new}}
+  {{#> flip/old}}
+  <section class="bhero bhero--tool bhero--desk flip-old">
     <div class="bhero-inner container">
       <p class="bhero-kicker"><a href="/the-faith-received/">The Faith Received</a> <span aria-hidden="true">&middot;</span> Research</p>
       <h1>Research</h1>
       <p class="bhero-sub">Tools for asking the library, reading it with the commentators, looking things up and keeping your work.</p>
     </div>
   </section>
+  {{/flip/old}}
 <script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
 
   {{#unless @member}}
-  <section class="rx-gate" aria-labelledby="rx-gate-title">
+  {{#> flip/new}}
+  <div class="flip-new tfr t-gate fxr-gate"><div class="t-wrap">
+    <span hidden data-gate-on-arrival data-feature-gate="tfr-research-desk"></span>
+    <section class="t-gatebox t-grain" data-ground="linen" aria-labelledby="rx-gate-title-2027">
+      {{> "flip/tfr-seal"}}
+      <h2 class="t-d3" id="rx-gate-title-2027">Free account required</h2>
+      <p>Every Research tool is free with an account. Give us your email address and we will send a sign-in link.</p>
+      <p class="t-gate-acts"><button type="button" class="t-btn t-btn--solid" data-feature-gate="tfr-research-desk">Create a free account</button> <a class="t-link t-link--strong" href="#/portal/signin" data-portal="signin">Sign in</a></p>
+    </section>
+  </div></div>
+  {{/flip/new}}
+  {{#> flip/old}}
+  <section class="rx-gate flip-old" aria-labelledby="rx-gate-title">
     <div class="container">
       <span hidden data-gate-on-arrival data-feature-gate="tfr-research-desk"></span>
       <h2 id="rx-gate-title">Free account required</h2>
@@ -130,8 +146,11 @@
       <p class="rx-actions"><button type="button" class="rx-btn" data-feature-gate="tfr-research-desk">Create a free account</button> <a class="rx-signin" href="#/portal/signin" data-portal="signin">Sign in</a></p>
     </div>
   </section>
+  {{/flip/old}}
   {{/unless}}
 
+  {{#> flip/new}}{{> "flip/tfr-research-index"}}{{/flip/new}}
+  {{#> flip/old}}<div class="flip-old">
   <section class="rx-index" aria-labelledby="rx-index-title">
     <div class="container">
       <h2 id="rx-index-title">Research tools</h2>
@@ -176,6 +195,7 @@
       </div>
     </div>
   </section>
+  </div>{{/flip/old}}
 
 
   {{!-- THE DESK IS FOR AN ACCOUNT. All seven workspaces are free and require an account, where "account" is any signed-in Ghost
@@ -612,4 +632,5 @@
 <script src="{{asset "js/page/faith-ask.js"}}&amp;frv=73e38ea5011d7243"></script>
 <script src="{{asset "js/page/faith-power-search.js"}}&amp;frv=0f3f964f70238183"></script>
 <script src="{{asset "js/page/faith-research.js"}}&amp;frv=27b416695735a8fc"></script>
+{{#> flip/new}}<script defer src="{{asset "js/flip/tfr-research.js"}}"></script>{{/flip/new}}
 {{/if}}

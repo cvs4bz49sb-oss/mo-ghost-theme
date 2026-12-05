@@ -1,0 +1,15 @@
+{{!-- The plate over a Research page in the 2027 design: a colored ground, the page word in IM Fell, one real
+     work of art whole on an ochre block (tfr-system.css 7a, Ask's plate). Include only inside {{#> flip/new}}.
+     {{> "flip/tfr-research-plate" ground="ultra" research=true title="Compare" lede="…" img="images/flip/tfr-research/x.webp"
+         w="700" h="1005" alt="…" cap="…"}}
+     research=true adds Research to the crumb (a tool page); the hub leaves it off. shape="tall" for a portrait work. --}}
+<header class="flip-new tfr t-plate t-grain fxr-plate{{#if shape}} fxr-plate--{{shape}}{{/if}}" data-ground="{{ground}}" data-hm-section="plate">
+  <div class="t-wrap">
+    <div class="fxr-plate-body">
+      <p class="t-caps t-crumb"><a href="/the-faith-received/">The Faith Received</a>{{#if research}} <span aria-hidden="true">&middot;</span> <a href="/the-faith-received/research/">Research</a>{{/if}}</p>
+      <h1 class="t-d1">{{title}}</h1>
+      {{#if lede}}<p class="t-lede">{{lede}}</p>{{/if}}
+    </div>
+    <figure class="t-art fxr-art"><div class="t-artimg"><i class="t-blk" aria-hidden="true"></i><img src="{{asset img}}" width="{{w}}" height="{{h}}" alt="{{alt}}" loading="eager" decoding="async"></div><figcaption>{{cap}}</figcaption></figure>
+  </div>
+</header>
