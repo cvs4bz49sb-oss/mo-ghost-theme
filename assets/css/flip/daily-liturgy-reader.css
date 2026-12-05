@@ -60,6 +60,9 @@ html.flip-2027 .fdlr .fdlr-pnote[hidden] { display: none }
 /* ← Options → in one row */
 html.flip-2027 .fdlr .fdlr-navrow { position: relative; display: flex; justify-content: space-between; align-items: center; margin: 0 -11px; padding: 6px 0 0; max-width: none; border: 0 }
 html.flip-2027 .fdlr .fdlr-navrow[hidden] { display: none }
+/* Options sits in the middle of this row (pulled up under it below), so the row lets clicks through to it; its own buttons still take them. */
+html.flip-2027 .fdlr .fdlr-navrow { pointer-events: none }
+html.flip-2027 .fdlr .fdlr-navrow > * { pointer-events: auto }
 html.flip-2027 .fdlr .fdlr-nb { width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; color: var(--tx) }
 html.flip-2027 .fdlr .fdlr-nb:disabled { color: var(--rule); cursor: default }
 html.flip-2027 .fdlr .fdlr-nb svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
