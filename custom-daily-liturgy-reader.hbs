@@ -290,6 +290,12 @@
     </div>
   </details>
 
+  {{!-- No-content state (Sunday or outside liturgical year). Above the footer, as in the mockup. --}}
+  <div class="dlr-empty" data-dlr-empty hidden>
+    <p class="dlr-empty-msg">Today is the Lord's Day. Rest, worship, and we'll see you tomorrow.</p>
+    <a href="/daily-liturgy/" class="dlr-empty-link">Back to the Daily Liturgy</a>
+  </div>
+
   {{!-- Footer --}}
   <footer class="dlr-footer">
     <p class="dlr-closing" data-dlr-closing>We'll see you again tomorrow for another Daily Liturgy.</p>
@@ -312,16 +318,10 @@
     <button class="dlr-retry-btn" data-dlr-retry>Try again</button>
   </div>
 
-  {{!-- No-content state (Sunday or outside liturgical year) --}}
-  <div class="dlr-empty" data-dlr-empty hidden>
-    <p class="dlr-empty-msg">Today is the Lord's Day. Rest, worship, and we'll see you tomorrow.</p>
-    <a href="/daily-liturgy/" class="dlr-empty-link">Back to the Daily Liturgy</a>
-  </div>
-
 </main>
 
 <script src="{{asset "js/lib/dl-scripture.js"}}&amp;frv=1a4b4027e5db272e"></script>
-<script src="{{asset "js/daily-liturgy-reader.js"}}&amp;frv=c9390a62dd47fb70"></script>
+<script src="{{asset "js/daily-liturgy-reader.js"}}&amp;frv=d97c3d1644ea251b"></script>
 <script src="{{asset "js/app-liturgy.js"}}" defer></script>
 <script src="{{asset "js/dl-follow.js"}}" defer></script>
 <script src="{{asset "js/app-player.js"}}" defer></script>
