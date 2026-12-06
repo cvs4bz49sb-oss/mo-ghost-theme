@@ -13,8 +13,10 @@
 <meta name="twitter:image" content="{{asset "images/journal/journal-share.jpg"}}" />
 <meta name="twitter:image:alt" content="A reader at a cafe table with a coffee and an open issue of the Mere Orthodoxy journal" />
 {{#> flip/new}}
-<link rel="stylesheet" href="{{asset "css/flip/home.css"}}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap">
 <link rel="stylesheet" href="{{asset "css/flip/journal.css"}}">
+<script src="{{asset "js/flip/journal.js"}}" defer></script>
 {{/flip/new}}
 {{/contentFor}}
 {{!-- /journal/ — public landing page for the print journal. Routed in
@@ -41,7 +43,7 @@
      their hero CTAs point at the archive and /give/, and the closing
      membership band is hidden for them. --}}
 
-{{!-- 2027 design first (partials/flip/journal.hbs, then the homepage's Join). Both copies carry
+{{!-- 2027 design first (partials/flip/journal.hbs, which has its own Join). Both copies carry
      data-flip-prune: the first prune.js drops the new copy for staff who chose Old, the old copy's
      membership scripts then bind the first Join left, and the second prune.js drops the old copy for
      New. Under On the old copy is never sent, so its scripts load at the foot. --}}
