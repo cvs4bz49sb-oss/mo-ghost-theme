@@ -17,10 +17,10 @@ html.flip-2027 .jx-ph img { display:block; width:100%; height:auto; border-radiu
 html.flip-2027 .jx-ph-wide img { aspect-ratio:2.25 / 1; object-fit:cover }
 
 /* Buttons and type */
-html.flip-2027 .jx-btn { display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:12px 24px; border-radius:3px; font:600 16px/1.2 var(--ss); text-decoration:none; border:1.5px solid var(--ink); color:var(--ink); background:transparent }
-html.flip-2027 .jx-btn:hover { background:var(--ink); color:var(--page) }
-html.flip-2027 .jx-btn-solid { background:var(--deep); border-color:var(--deep); color:#fff }
-html.flip-2027 .jx-btn-solid:hover { background:var(--ink); border-color:var(--ink); color:#fff }
+html.flip-2027 .jx .jx-btn { display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:12px 24px; border-radius:3px; font:600 16px/1.2 var(--ss); text-decoration:none; border:1.5px solid var(--ink); color:var(--ink); background:transparent }
+html.flip-2027 .jx .jx-btn:hover { background:var(--ink); color:var(--page) }
+html.flip-2027 .jx .jx-btn-solid { background:var(--deep); border-color:var(--deep); color:#fff }
+html.flip-2027 .jx .jx-btn-solid:hover { background:var(--ink); border-color:var(--ink); color:#fff }
 html.flip-2027 .jx-btn:focus-visible, html.flip-2027 .jx a:focus-visible { outline:2px solid var(--deep); outline-offset:3px }
 html.flip-2027 .jx-ctas { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px }
 html.flip-2027 .jx-h2 { font:400 clamp(44px, 5.4vw, 84px)/.98 var(--fell); letter-spacing:-.015em; text-wrap:balance }
