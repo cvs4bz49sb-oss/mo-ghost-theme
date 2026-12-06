@@ -19,6 +19,20 @@ name: TFR Path Guard
 # you author. Requests to widen the list should never ride along with the
 # work they unblock.
 
+# WHO IS GUARDED: every pull request except the repo owner's own
+# branches. A PR skips this job only when BOTH are true:
+#   - it was opened by the repo owner account, and
+#   - its branch lives in this repo, not in a fork.
+# Contributors work from forks, so every contributor PR still runs the
+# full check. The owner already has write access to main, so failing
+# their non-TFR PRs (membership, Kit, admin work) only produced a red
+# check that had to be bypassed. A skipped job reports as passing, so it
+# still satisfies a required status check.
+#
+# Deliberately NOT keyed on which files changed. "Skip when no TFR file
+# is touched" would wave through exactly the PR this guard exists to
+# stop: a contributor PR that edits only non-TFR code.
+
 on:
   pull_request:
     branches: [main]
@@ -29,6 +43,10 @@ permissions:
 jobs:
   guard:
     name: Changed files are TFR-only
+    # Skip only the owner's own same-repo branches. See WHO IS GUARDED.
+    if: >-
+      github.event.pull_request.user.login != github.repository_owner ||
+      github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
