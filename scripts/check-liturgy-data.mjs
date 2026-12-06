@@ -46,7 +46,10 @@ function walk(v, where) {
 }
 
 let files = 0;
-for (const name of ["devotionals.json", "calendar.json"]) {
+// The reader's daily Faith Received readings (tfr-readings/YYYY-MM.json) are checked the same way.
+const TFR = path.join(DIR, "tfr-readings");
+const tfrFiles = fs.existsSync(TFR) ? fs.readdirSync(TFR).filter((f) => f.endsWith(".json")).map((f) => `tfr-readings/${f}`) : [];
+for (const name of ["devotionals.json", "calendar.json", ...tfrFiles]) {
   const p = path.join(DIR, name);
   if (!fs.existsSync(p)) continue;
   files++;
