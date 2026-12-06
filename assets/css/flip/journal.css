@@ -165,7 +165,7 @@ html.flip-2027 .jx .jx-success { min-height:calc(100svh - var(--head)) }
 html.flip-2027 .jx .jx-success-ph { align-self:stretch }
 html.flip-2027 .jx .jx-success-ph img { height:100%; aspect-ratio:auto; max-height:none; object-position:78% 35% }
 @media (min-width: 900px) {
-  html.flip-2027 .jx > section, html.flip-2027 .jx > .jx-dip { position:sticky; top:min(var(--flip-head, 80px), calc(100svh - var(--bh, 0px))) }
+  html.flip-2027 .jx > section.jx-grain, html.flip-2027 .jx > .jx-dip { position:sticky; top:min(var(--flip-head, 80px), calc(100svh - var(--bh, 0px))) }
 }
 /* short laptop screens: no section taller than the window */
 @media (max-height: 780px) and (min-width: 841px) {
@@ -218,7 +218,7 @@ html.flip-2027 .jx .jx-mt24 { margin-top:24px }
 html.flip-2027 .jx .jx-mt20 { margin-top:20px }
 html.flip-2027 .jx .jx-viewer { padding:0; overflow:hidden }
 html.flip-2027 .jx .jx-viewer iframe { display:block; width:100%; height:clamp(420px, calc(100svh - var(--head) - 120px), 760px); border:0; background:#F6F3F2 }
-html.flip-2027.has-eoy-bar .jx .jx-viewer iframe { height:clamp(420px, calc(100svh - var(--head) - 120px - var(--eoy-bar-h, 92px)), 760px) }
+html.flip-2027.has-eoy-bar .jx .jx-viewer iframe { height:clamp(420px, calc(100svh - var(--head) - 150px - var(--eoy-bar-h, 92px)), 760px) }
 html.flip-2027.has-eoy-bar .jx .jx-prev { padding-bottom:calc(clamp(40px,4.6vw,72px) + var(--eoy-bar-h, 92px)) }
 html.flip-2027 .jx .jx-tog .toggle-option { all:unset; cursor:pointer; padding:12px 18px; font:600 14px/1 var(--ss); color:var(--paper) }
 html.flip-2027 .jx .jx-tog .toggle-option.is-active { background:var(--paper); color:var(--ink) }
