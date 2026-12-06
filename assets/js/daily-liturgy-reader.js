@@ -20,7 +20,7 @@
   const DEVOTIONALS_URL = window.moDataUrl("/assets/data/daily-liturgy/devotionals.json");
   const BI2Y_URL = window.moDataUrl("/assets/data/daily-liturgy/bible-in-2-years.json");
   const ADVENT_URL = window.moDataUrl("/assets/data/daily-liturgy/advent-readings-2026.json");
-  const ADVENT_FIRST = "2026-11-30";
+  const ADVENT_FIRST = "2026-11-29";
   const ADVENT_LAST = "2026-12-24";
   const BI2Y_START = "2026-01-01";
   const BI2Y_TOTAL_DAYS = 736;
@@ -177,6 +177,7 @@
     }
 
     currentDate = dateStr;
+    page.setAttribute("data-dlr-date", dateStr);
     const isToday = dateStr === todayStr();
 
     $title.textContent = dev.title.replace(/\s+of\s+.*$/, "");
@@ -254,7 +255,9 @@
 
   function showLordsDay() {
     const saturday = findTodayOrLatest();
+    const sunday = todayStr();
     currentDate = null;
+    page.setAttribute("data-dlr-date", sunday);
     $title.textContent = "The Lord\u2019s Day";
     $season.textContent = saturday ? calendar[saturday].season : "";
     $prev.disabled = !saturday;
@@ -266,13 +269,15 @@
     const $closing = $("[data-dlr-closing]");
     if ($closing) $closing.hidden = true;
     showState("empty");
+    renderAdvent(sunday);
     if (restPodcast) restPodcast();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   // ── Advent reading ────────────────────────────────────────────
-  // One reading from The Faith Received per Advent day, collapsed under
-  // the Benediction. Fetched only for a date inside Advent.
+  // One reading from The Faith Received per Advent day, Sundays included
+  // (shown on the Lord's Day screen), under the Benediction. Fetched only
+  // for a date inside Advent.
   let adventReadings = null;
   let adventDate = null;
   function renderAdvent(dateStr) {
@@ -288,7 +293,7 @@
     }
     adventReadings.then((all) => {
       const r = all[dateStr];
-      if (!r || dateStr !== currentDate) return;
+      if (!r || dateStr !== adventDate) return;
       $advent.querySelector("[data-dlr-advent-title]").textContent = r.heading;
       $advent.querySelector("[data-dlr-advent-author]").textContent = `${r.author}, ${r.author_dates}`;
       $advent.querySelector("[data-dlr-advent-scripture]").textContent = r.scripture;

@@ -74,22 +74,12 @@
   const $srcTitle = page.querySelector("[data-dlr-title]");
   const $srcSeason = page.querySelector("[data-dlr-season]");
 
-  // The reader keeps the day it shows to itself. Its prev and next buttons
-  // carry the day they lead to (._date), so read that on the way down,
-  // before the reader's own click handler renders it. null means the day
-  // the reader opens on, which Today also returns to.
-  let viewDate = null;
-  page.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-dlr-prev], [data-dlr-next], [data-dlr-today]");
-    if (!btn) return;
-    if (btn.hasAttribute("data-dlr-today")) viewDate = null;
-    else if (btn._date) viewDate = btn._date;
-  }, true);
-
+  // The reader stamps the day it shows on the page (data-dlr-date), the
+  // Sunday itself on the Lord's Day screen.
   function paintDay() {
     $title.textContent = $srcTitle.textContent;
     const season = $srcSeason.textContent.trim();
-    const d = viewDate || (days && todayOrLatest());
+    const d = page.getAttribute("data-dlr-date") || (days && todayOrLatest());
     $season.textContent = d ? `${season} · ${longDate(d)}` : season;
   }
   const dayObserver = new MutationObserver(paintDay);
