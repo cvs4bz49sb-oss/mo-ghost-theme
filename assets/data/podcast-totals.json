@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-06T07:43:39.661Z",
+  "generated_at": "2026-12-06T20:38:51.404Z",
   "shows": {
     "mere-fidelity": {
       "episodes": 329,
-      "plays": 128154,
+      "plays": 128260,
       "earliest": "2017-02-15",
       "recent": [
         {
@@ -44,7 +44,7 @@
         {
           "date": "2025-10-22",
           "title": "Welcome, Reality Respecters",
-          "plays": 82
+          "plays": 83
         },
         {
           "date": "2025-10-29",
@@ -69,12 +69,12 @@
         {
           "date": "2025-11-26",
           "title": "Post-Liberalism: RETVRN, Retrieval, or Revolution?",
-          "plays": 125
+          "plays": 127
         },
         {
           "date": "2025-12-03",
           "title": "The World Is The Wrong Shape For Women with Leah Sargeant",
-          "plays": 316
+          "plays": 319
         },
         {
           "date": "2026-01-21",
@@ -119,7 +119,7 @@
         {
           "date": "2026-03-18",
           "title": "What 'Headship' Really Means with Dr. Lyndon Jost",
-          "plays": 434
+          "plays": 435
         },
         {
           "date": "2026-03-25",
@@ -129,7 +129,7 @@
         {
           "date": "2026-04-01",
           "title": "Replay: The Age of AI with Jason Thacker",
-          "plays": 233
+          "plays": 234
         },
         {
           "date": "2026-04-08",
@@ -149,7 +149,7 @@
         {
           "date": "2026-04-30",
           "title": "On Paul and The Law",
-          "plays": 572
+          "plays": 573
         },
         {
           "date": "2026-05-06",
@@ -209,7 +209,7 @@
         {
           "date": "2026-07-22",
           "title": "Measuring Wealth",
-          "plays": 3508
+          "plays": 3509
         },
         {
           "date": "2026-07-29",
@@ -249,12 +249,12 @@
         {
           "date": "2026-09-16",
           "title": "Remembering Wendell Berry",
-          "plays": 3995
+          "plays": 3996
         },
         {
           "date": "2026-09-23",
           "title": "Why Is The Gospel of John So Unique?",
-          "plays": 4043
+          "plays": 4045
         },
         {
           "date": "2026-09-30",
@@ -264,12 +264,12 @@
         {
           "date": "2026-10-07",
           "title": "Resisting Therapy Culture, with Matthew Loftus",
-          "plays": 4388
+          "plays": 4391
         },
         {
           "date": "2026-10-14",
           "title": "How to Handle Difficult Bible Passages",
-          "plays": 4243
+          "plays": 4248
         },
         {
           "date": "2026-10-21",
@@ -279,7 +279,7 @@
         {
           "date": "2026-10-28",
           "title": "The Old Testament's Fingerprints on Acts",
-          "plays": 3970
+          "plays": 3975
         },
         {
           "date": "2026-11-04",
@@ -289,22 +289,22 @@
         {
           "date": "2026-11-11",
           "title": "Replay: C.S. Lewis for Everyone",
-          "plays": 3303
+          "plays": 3304
         },
         {
           "date": "2026-11-18",
           "title": "Did Paul Teach Keeping the Torah?",
-          "plays": 3718
+          "plays": 3721
         },
         {
           "date": "2026-11-25",
           "title": "Replay: A Theology of Gratitude",
-          "plays": 2946
+          "plays": 2955
         },
         {
           "date": "2026-12-02",
           "title": "Examining Our Nostalgia for the Early Church",
-          "plays": 3101
+          "plays": 3154
         }
       ],
       "per_episode": [
@@ -635,12 +635,12 @@
         },
         {
           "month": "2023-01",
-          "avg": 43,
+          "avg": 44,
           "episodes": 3
         },
         {
           "month": "2023-02",
-          "avg": 56,
+          "avg": 57,
           "episodes": 3
         },
         {
@@ -660,7 +660,7 @@
         },
         {
           "month": "2023-06",
-          "avg": 75,
+          "avg": 76,
           "episodes": 2
         },
         {
@@ -730,17 +730,17 @@
         },
         {
           "month": "2024-09",
-          "avg": 64,
+          "avg": 65,
           "episodes": 3
         },
         {
           "month": "2024-10",
-          "avg": 47,
+          "avg": 48,
           "episodes": 3
         },
         {
           "month": "2024-11",
-          "avg": 49,
+          "avg": 50,
           "episodes": 1
         },
         {
@@ -785,7 +785,7 @@
         },
         {
           "month": "2025-12",
-          "avg": 316,
+          "avg": 319,
           "episodes": 1
         },
         {
@@ -805,7 +805,7 @@
         },
         {
           "month": "2026-04",
-          "avg": 319,
+          "avg": 320,
           "episodes": 5
         },
         {
@@ -830,29 +830,29 @@
         },
         {
           "month": "2026-09",
-          "avg": 4039,
+          "avg": 4040,
           "episodes": 5
         },
         {
           "month": "2026-10",
-          "avg": 4007,
+          "avg": 4010,
           "episodes": 4
         },
         {
           "month": "2026-11",
-          "avg": 3347,
+          "avg": 3351,
           "episodes": 4
         },
         {
           "month": "2026-12",
-          "avg": 3101,
+          "avg": 3154,
           "episodes": 1
         }
       ]
     },
     "christians-reading-classics": {
       "episodes": 63,
-      "plays": 33581,
+      "plays": 33642,
       "earliest": "2025-07-24",
       "recent": [
         {
@@ -868,12 +868,12 @@
         {
           "date": "2025-08-12",
           "title": "Lewis Carroll - Alice in Wonderland with John Shelton",
-          "plays": 126
+          "plays": 127
         },
         {
           "date": "2025-08-21",
           "title": "J.R.R. Tolkien - The Return of the King with Kirsten Sanders",
-          "plays": 198
+          "plays": 200
         },
         {
           "date": "2025-08-28",
@@ -913,7 +913,7 @@
         {
           "date": "2025-10-16",
           "title": "C.S. Lewis - The Great Divorce with Dr. Leslie Baynes",
-          "plays": 256
+          "plays": 257
         },
         {
           "date": "2025-10-23",
@@ -963,7 +963,7 @@
         {
           "date": "2026-03-12",
           "title": "The Nichomachean Ethics by Aristotle with Sabrina Little | America 250",
-          "plays": 177
+          "plays": 178
         },
         {
           "date": "2026-03-18",
@@ -973,7 +973,7 @@
         {
           "date": "2026-03-26",
           "title": "Atlas Shrugged by Ayn Rand with David Kee",
-          "plays": 254
+          "plays": 255
         },
         {
           "date": "2026-04-02",
@@ -1038,12 +1038,12 @@
         {
           "date": "2026-06-25",
           "title": "Till We Have Faces by C.S. Lewis with Oliver Traldi",
-          "plays": 1485
+          "plays": 1486
         },
         {
           "date": "2026-07-02",
           "title": "The Declaration of Independence with Matthew Spalding and Jake Meador",
-          "plays": 908
+          "plays": 910
         },
         {
           "date": "2026-07-09",
@@ -1078,7 +1078,7 @@
         {
           "date": "2026-08-20",
           "title": "A Canticle For Leibowitz by Walter Miller with Brad Birzer",
-          "plays": 1010
+          "plays": 1013
         },
         {
           "date": "2026-08-27",
@@ -1088,7 +1088,7 @@
         {
           "date": "2026-09-03",
           "title": "Mere Christianity by C.S. Lewis, with Daniel K. Williams",
-          "plays": 1166
+          "plays": 1167
         },
         {
           "date": "2026-09-10",
@@ -1123,37 +1123,37 @@
         {
           "date": "2026-10-22",
           "title": "Moby-Dick, with Kyle Harper",
-          "plays": 915
+          "plays": 916
         },
         {
           "date": "2026-10-29",
           "title": "Edgar Allan Poe: America's Spookiest Classic with Fr. Ryan Duns and Steven Knepper",
-          "plays": 895
+          "plays": 896
         },
         {
           "date": "2026-11-05",
           "title": "Dostoevsky's Crime & Punishment, with Perry Glanzer",
-          "plays": 1006
+          "plays": 1009
         },
         {
           "date": "2026-11-12",
           "title": "Advent in the Early Church, with Adam & Lynneth Renberg",
-          "plays": 1034
+          "plays": 1036
         },
         {
           "date": "2026-11-19",
           "title": "Staying Sober: The Healing Power of Classic Books, with Ken Craycraft",
-          "plays": 954
+          "plays": 958
         },
         {
           "date": "2026-11-25",
           "title": "Alexis de Tocqueville - Democracy in America with John Wilsey (Replay)",
-          "plays": 860
+          "plays": 863
         },
         {
           "date": "2026-12-03",
           "title": "Sherlock Holmes and Advent Classics, with Tim Larsen",
-          "plays": 774
+          "plays": 808
         }
       ],
       "per_episode": [
@@ -1214,12 +1214,12 @@
         },
         {
           "month": "2026-07",
-          "avg": 923,
+          "avg": 924,
           "episodes": 5
         },
         {
           "month": "2026-08",
-          "avg": 960,
+          "avg": 961,
           "episodes": 4
         },
         {
@@ -1234,19 +1234,19 @@
         },
         {
           "month": "2026-11",
-          "avg": 964,
+          "avg": 967,
           "episodes": 4
         },
         {
           "month": "2026-12",
-          "avg": 774,
+          "avg": 808,
           "episodes": 1
         }
       ]
     },
     "daily-liturgy": {
       "episodes": 220,
-      "plays": 261056,
+      "plays": 261377,
       "earliest": "2026-03-02",
       "recent": [
         {
@@ -1407,7 +1407,7 @@
         {
           "date": "2026-11-03",
           "title": "Tuesday, November 3, 2026",
-          "plays": 2347
+          "plays": 2348
         },
         {
           "date": "2026-11-04",
@@ -1442,7 +1442,7 @@
         {
           "date": "2026-11-11",
           "title": "Wednesday, November 11, 2026",
-          "plays": 2317
+          "plays": 2318
         },
         {
           "date": "2026-11-12",
@@ -1472,7 +1472,7 @@
         {
           "date": "2026-11-18",
           "title": "Wednesday, November 18, 2026",
-          "plays": 2394
+          "plays": 2395
         },
         {
           "date": "2026-11-19",
@@ -1497,57 +1497,57 @@
         {
           "date": "2026-11-24",
           "title": "Tuesday, November 24, 2026",
-          "plays": 2322
+          "plays": 2323
         },
         {
           "date": "2026-11-25",
           "title": "Wednesday, November 25, 2026",
-          "plays": 2220
+          "plays": 2224
         },
         {
           "date": "2026-11-26",
           "title": "Thursday, November 26, 2026",
-          "plays": 2093
+          "plays": 2096
         },
         {
           "date": "2026-11-27",
           "title": "Friday, November 27, 2026",
-          "plays": 2059
+          "plays": 2060
         },
         {
           "date": "2026-11-28",
           "title": "Saturday, November 28, 2026",
-          "plays": 2292
+          "plays": 2294
         },
         {
           "date": "2026-11-30",
           "title": "Monday, November 30, 2026",
-          "plays": 2514
+          "plays": 2517
         },
         {
           "date": "2026-12-01",
           "title": "Tuesday, December 1, 2026",
-          "plays": 2549
+          "plays": 2558
         },
         {
           "date": "2026-12-02",
           "title": "Wednesday, December 2, 2026",
-          "plays": 2445
+          "plays": 2458
         },
         {
           "date": "2026-12-03",
           "title": "Thursday, December 3, 2026",
-          "plays": 2397
+          "plays": 2421
         },
         {
           "date": "2026-12-04",
           "title": "Friday, December 4, 2026",
-          "plays": 2165
+          "plays": 2216
         },
         {
           "date": "2026-12-05",
           "title": "Saturday, December 5, 2026",
-          "plays": 1686
+          "plays": 1887
         }
       ],
       "per_episode": [
@@ -1598,7 +1598,7 @@
         },
         {
           "month": "2026-12",
-          "avg": 2248,
+          "avg": 2308,
           "episodes": 5
         }
       ]
