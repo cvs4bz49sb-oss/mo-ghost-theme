@@ -12,6 +12,10 @@
 <meta name="twitter:description" content="Essays and poetry on theology, culture, and the church. Members get each new issue in the mail." />
 <meta name="twitter:image" content="{{asset "images/journal/journal-share.jpg"}}" />
 <meta name="twitter:image:alt" content="A reader at a cafe table with a coffee and an open issue of the Mere Orthodoxy journal" />
+{{#> flip/new}}
+<link rel="stylesheet" href="{{asset "css/flip/home.css"}}">
+<link rel="stylesheet" href="{{asset "css/flip/journal.css"}}">
+{{/flip/new}}
 {{/contentFor}}
 {{!-- /journal/ — public landing page for the print journal. Routed in
      routes.yaml. Anyone can view it; nothing here is gated.
@@ -37,7 +41,15 @@
      their hero CTAs point at the archive and /give/, and the closing
      membership band is hidden for them. --}}
 
-<main class="journal-landing">
+{{!-- 2027 design first (partials/flip/journal.hbs, then the homepage's Join). Both copies carry
+     data-flip-prune: the first prune.js drops the new copy for staff who chose Old, the old copy's
+     membership scripts then bind the first Join left, and the second prune.js drops the old copy for
+     New. Under On the old copy is never sent, so its scripts load at the foot. --}}
+{{#> flip/new}}{{> "flip/journal"}}
+<script src="{{asset "js/flip/prune.js"}}"></script>
+{{/flip/new}}
+{{#> flip/old}}
+<main class="journal-landing flip-old" data-flip-prune>
 
   <section class="hero journal-landing-hero">
     <div class="container">
@@ -209,4 +221,12 @@
   <script src="{{asset "js/lifetime-checkout.js"}}"></script>
   {{/match}}{{/match}}{{/match}}
 
-</main>
+</main>{{/flip/old}}
+{{#> flip/new}}
+<script src="{{asset "js/flip/prune.js"}}"></script>
+{{#match @custom.flip_2027 "On"}}
+<script src="{{asset "js/page/membership-toggle.js"}}"></script>
+<script src="{{asset "js/lib/safe-redirect.js"}}"></script>
+<script src="{{asset "js/lifetime-checkout.js"}}"></script>
+{{/match}}
+{{/flip/new}}
