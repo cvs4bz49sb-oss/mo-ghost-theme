@@ -1,0 +1,144 @@
+{{!-- /journal/, 2027 design. Included only inside {{#> flip/new}} by custom-journal.hbs. A magazine layout
+     built on the studio and orange-shirt photography (brand/photos, mo-photography-rules): cover, the new issue,
+     how to get it, a photo spread, the free Issue 007 preview, past issues, then Join (the homepage's
+     flip/home/join, which keeps the live checkout hooks). Styles: assets/css/flip/journal.css (jx-) and
+     assets/css/flip/home.css (the Join section). Photos: assets/images/flip/journal/, each a 2x and a -sm 1x.
+     NEW ISSUE: swap the folio, the cover image, the heading and the contents in .jx-issue. --}}
+<main class="flip-new jx" data-flip-prune>
+
+  <section class="jx-cover" aria-labelledby="jx-h1">
+    <div class="jx-w">
+      <p class="jx-mast" aria-hidden="true">The Journal</p>
+      <p class="jx-folio"><span>Mere Orthodoxy</span><span>Issue 011</span><span>Fall 2026</span><span>Quarterly in print</span></p>
+      <figure class="jx-ph jx-ph-hero">
+        <img src="{{asset "images/flip/journal/reader-reading.webp"}}" srcset="{{asset "images/flip/journal/reader-reading-sm.webp"}} 1200w, {{asset "images/flip/journal/reader-reading.webp"}} 2200w" sizes="(max-width: 1440px) 100vw, 1400px"
+             alt="A reader in an orange shirt reads an issue of the Mere Orthodoxy Journal at a wooden table beside a cup of coffee" width="2200" height="1219" fetchpriority="high">
+      </figure>
+      <div class="jx-cover-foot">
+        <h1 id="jx-h1">Insights you can <span class="jx-hl">hold on to.</span></h1>
+        <div class="jx-cover-side">
+          <p>Essays and poetry on theology, culture, and the church. Members get each new issue in the mail.</p>
+          <div class="jx-ctas">
+            {{#match @member.status "paid"}}
+              <a href="/dashboard/journals/" class="jx-btn jx-btn-solid">Read past issues</a>
+              <a href="/give/" class="jx-btn" data-hm-goal="gift">Give a Membership</a>
+            {{else}}{{#match @member.status "comped"}}
+              <a href="/dashboard/journals/" class="jx-btn jx-btn-solid">Read past issues</a>
+              <a href="/give/" class="jx-btn" data-hm-goal="gift">Give a Membership</a>
+            {{else}}{{#match @member.status "gift"}}
+              <a href="/dashboard/journals/" class="jx-btn jx-btn-solid">Read past issues</a>
+              <a href="/give/" class="jx-btn" data-hm-goal="gift">Give a Membership</a>
+            {{else}}
+              <a href="/membership/" class="jx-btn jx-btn-solid" data-hm-goal="journal">Become a Member</a>
+              <a href="#current" class="jx-btn">See the new issue</a>
+            {{/match}}{{/match}}{{/match}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="jx-issue" id="current" aria-labelledby="jx-h-issue">
+    <div class="jx-w jx-issue-in">
+      <figure class="jx-issue-cover">
+        <img src="{{asset "images/journal-issue-011-cover.jpg"}}" alt="The cover of Issue 011: one hand lights another hand's candle, drawn in white line on orange" width="773" height="1000" loading="lazy">
+      </figure>
+      <div class="jx-issue-body">
+        <h2 id="jx-h-issue">Issue 011, Fall 2026</h2>
+        <h3 class="jx-lab">In this issue</h3>
+        <ol class="jx-toc">
+          <li><b>Delight</b><span>Paul Pastor</span></li>
+          <li><b>Infertility</b><span>Jaime Smith</span></li>
+          <li><b>Rural Ministry</b><span>Charles Cotherman</span></li>
+          <li><b>Fiction</b><span>Katy Carl</span></li>
+          <li><b>Evangelicals</b><span>Nadya Williams</span></li>
+          <li><b>Kristin Kobes Du Mez</b><span>Kirsten Sanders</span></li>
+          <li><b>Parental Rights</b><span>Joseph K. Griffith II</span></li>
+          <li><b>Therapy Culture</b><span>Matthew Loftus</span></li>
+          <li><b>Poetry</b><span>Mischa Willett</span></li>
+          <li><b>Post-Literate Wonder</b><span>Samuel James</span></li>
+          <li><b>Apocalyptic Abolitionists</b><span>Daniel K. Williams</span></li>
+          <li><b>Martin Shaw</b><span>Emily Carrington</span></li>
+          <li><b>Political Economy</b><span>Kyle Edward Williams</span></li>
+          <li><b><cite>The Odyssey</cite></b><span>Sarah-Jane Murray</span></li>
+        </ol>
+        {{#if @member}}{{#match @member.status "!=" "free"}}
+          <p class="jx-ctas"><a class="jx-btn jx-btn-solid" href="/journal-archive/issue-11/">Read this issue online</a></p>
+        {{/match}}{{/if}}
+      </div>
+    </div>
+    <div class="jx-w">
+      <figure class="jx-ph jx-ph-wide">
+        <img src="{{asset "images/flip/journal/stool-stripes.webp"}}" srcset="{{asset "images/flip/journal/stool-stripes-sm.webp"}} 1200w, {{asset "images/flip/journal/stool-stripes.webp"}} 2400w" sizes="(max-width: 1440px) 100vw, 1400px"
+             alt="Issue 011 on a wooden stool, crossed by bands of window light" width="2400" height="1600" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section class="jx-ways" aria-labelledby="jx-h-ways">
+    <div class="jx-w">
+      <h2 class="jx-h2" id="jx-h-ways">Getting the journal</h2>
+      <div class="jx-way">
+        <figure class="jx-ph"><img src="{{asset "images/flip/journal/stack-stool.webp"}}" srcset="{{asset "images/flip/journal/stack-stool-sm.webp"}} 900w, {{asset "images/flip/journal/stack-stool.webp"}} 1800w" sizes="(max-width: 840px) 100vw, 56vw" alt="A stack of journal issues on a wooden stool in window light" width="1800" height="1200" loading="lazy"></figure>
+        <div class="jx-way-t"><h3>In the mail</h3><p>Each new issue is mailed to Members.</p></div>
+      </div>
+      <div class="jx-way jx-way-r">
+        <figure class="jx-ph"><img src="{{asset "images/flip/journal/issues-dark-wood.webp"}}" srcset="{{asset "images/flip/journal/issues-dark-wood-sm.webp"}} 900w, {{asset "images/flip/journal/issues-dark-wood.webp"}} 1800w" sizes="(max-width: 840px) 100vw, 56vw" alt="Three past issues of the journal fanned out on a dark wooden table" width="1800" height="998" loading="lazy"></figure>
+        <div class="jx-way-t"><h3>In the archive</h3><p>Members can read every past issue online.</p></div>
+      </div>
+      <div class="jx-way">
+        <figure class="jx-ph"><img src="{{asset "images/flip/journal/under-arm.webp"}}" srcset="{{asset "images/flip/journal/under-arm-sm.webp"}} 900w, {{asset "images/flip/journal/under-arm.webp"}} 1800w" sizes="(max-width: 840px) 100vw, 56vw" alt="A reader in an orange shirt carries an issue of the journal under one arm" width="1800" height="998" loading="lazy"></figure>
+        <div class="jx-way-t"><h3>As a gift</h3><p>A <a href="/give/">gift membership</a> includes the journal. The recipient adds a mailing address when they redeem it.</p></div>
+      </div>
+      <p class="jx-ctas jx-ways-cta">
+        {{#match @member.status "paid"}}
+          <a href="/give/" class="jx-btn jx-btn-solid" data-hm-goal="gift">Give a Membership</a>
+        {{else}}{{#match @member.status "comped"}}
+          <a href="/give/" class="jx-btn jx-btn-solid" data-hm-goal="gift">Give a Membership</a>
+        {{else}}{{#match @member.status "gift"}}
+          <a href="/give/" class="jx-btn jx-btn-solid" data-hm-goal="gift">Give a Membership</a>
+        {{else}}
+          <a href="/membership/" class="jx-btn jx-btn-solid" data-hm-goal="journal">Become a Member</a>
+        {{/match}}{{/match}}{{/match}}
+      </p>
+    </div>
+  </section>
+
+  <section class="jx-spread" aria-label="Photographs of the journal">
+    <div class="jx-w jx-spread-in">
+      <figure class="jx-ph jx-s1"><img src="{{asset "images/flip/journal/reader-window.webp"}}" srcset="{{asset "images/flip/journal/reader-window-sm.webp"}} 1000w, {{asset "images/flip/journal/reader-window.webp"}} 2000w" sizes="(max-width: 840px) 100vw, 66vw" alt="A reader in an orange shirt looks toward the window, an open journal and a coffee cup on the table" width="2000" height="1108" loading="lazy"></figure>
+      <figure class="jx-ph jx-s2"><img src="{{asset "images/flip/journal/stool-window.webp"}}" srcset="{{asset "images/flip/journal/stool-window-sm.webp"}} 700w, {{asset "images/flip/journal/stool-window.webp"}} 1400w" sizes="(max-width: 840px) 100vw, 33vw" alt="Issue 011 on a tall wooden stool in a patch of sunlight" width="1400" height="1750" loading="lazy"></figure>
+      <figure class="jx-ph jx-s3"><img src="{{asset "images/flip/journal/issues-orange.webp"}}" srcset="{{asset "images/flip/journal/issues-orange-sm.webp"}} 900w, {{asset "images/flip/journal/issues-orange.webp"}} 1800w" sizes="(max-width: 840px) 100vw, 50vw" alt="Two issues of the journal close up, their orange covers overlapping" width="1800" height="998" loading="lazy"></figure>
+      <figure class="jx-ph jx-s4"><img src="{{asset "images/flip/journal/open-coffee.webp"}}" srcset="{{asset "images/flip/journal/open-coffee-sm.webp"}} 900w, {{asset "images/flip/journal/open-coffee.webp"}} 1800w" sizes="(max-width: 840px) 100vw, 50vw" alt="An open issue of the journal beside a cup of coffee on a wooden table" width="1800" height="998" loading="lazy"></figure>
+    </div>
+  </section>
+
+  {{!-- Free preview: Issue 007 in the readers' magazine view, framed from /journal/preview/
+       (custom-journal-preview.hbs). Loaded with the page, not lazily (Ian, 2026-11-11). --}}
+  <section class="jx-preview" aria-labelledby="jx-h-preview">
+    <div class="jx-w">
+      <h2 class="jx-h2" id="jx-h-preview">Issue 007 is free to read here.</h2>
+      <div class="jx-ph jx-preview-frame"><iframe src="/journal/preview/" title="Issue 007, Spring 2025, in magazine view"></iframe></div>
+    </div>
+  </section>
+
+  <section class="jx-spines" aria-hidden="true">
+    <div class="jx-w">
+      <figure class="jx-ph jx-ph-wide"><img src="{{asset "images/flip/journal/spines.webp"}}" srcset="{{asset "images/flip/journal/spines-sm.webp"}} 1200w, {{asset "images/flip/journal/spines.webp"}} 2400w" sizes="(max-width: 1440px) 100vw, 1400px" alt="" width="2400" height="1600" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="jx-archive" aria-labelledby="jx-h-archive">
+    <div class="jx-w">
+      <div class="jx-archive-head">
+        <h2 class="jx-h2" id="jx-h-archive">Past issues</h2>
+        {{#match @member.status "paid"}}{{else}}{{#match @member.status "comped"}}{{else}}{{#match @member.status "gift"}}{{else}}
+        <p>Members have access to digital editions of every past issue online. <a href="/membership/">Become a Member</a> to gain access.</p>
+        {{/match}}{{/match}}{{/match}}
+      </div>
+      {{> "journal-shelf" public=true}}
+    </div>
+  </section>
+
+</main>
+{{> "flip/home/join"}}
