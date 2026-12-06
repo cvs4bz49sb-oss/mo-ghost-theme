@@ -263,11 +263,12 @@
 
   </article>
 
-  {{!-- Advent reading from The Faith Received (Advent 2026 only; filled by
-       daily-liturgy-reader.js from data/daily-liturgy/advent-readings-2026.json) --}}
+  {{!-- The day's reading from The Faith Received (filled by daily-liturgy-reader.js
+       from data/daily-liturgy/tfr-readings/YYYY-MM.json). The dlr-advent names date
+       from Advent 2026, when the card began. --}}
   <details class="dlr-advent" data-dlr-advent hidden>
     <summary class="dlr-advent-summary">
-      <span class="dlr-label">Advent Readings from<br>The Faith Received</span>
+      <span class="dlr-label">Readings from<br>The Faith Received</span>
       <span class="dlr-advent-title" data-dlr-advent-title></span>
       <span class="dlr-advent-author" data-dlr-advent-author></span>
     </summary>
@@ -321,7 +322,7 @@
 </main>
 
 <script src="{{asset "js/lib/dl-scripture.js"}}&amp;frv=1a4b4027e5db272e"></script>
-<script src="{{asset "js/daily-liturgy-reader.js"}}&amp;frv=d97c3d1644ea251b"></script>
+<script src="{{asset "js/daily-liturgy-reader.js"}}&amp;frv=04136ad974e531c2"></script>
 <script src="{{asset "js/app-liturgy.js"}}" defer></script>
 <script src="{{asset "js/dl-follow.js"}}" defer></script>
 <script src="{{asset "js/app-player.js"}}" defer></script>

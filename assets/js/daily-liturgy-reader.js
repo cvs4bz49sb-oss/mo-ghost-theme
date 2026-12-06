@@ -19,9 +19,8 @@
   const CALENDAR_URL = window.moDataUrl("/assets/data/daily-liturgy/calendar.json");
   const DEVOTIONALS_URL = window.moDataUrl("/assets/data/daily-liturgy/devotionals.json");
   const BI2Y_URL = window.moDataUrl("/assets/data/daily-liturgy/bible-in-2-years.json");
-  const ADVENT_URL = window.moDataUrl("/assets/data/daily-liturgy/advent-readings-2026.json");
-  const ADVENT_FIRST = "2026-11-29";
-  const ADVENT_LAST = "2026-12-24";
+  // One file per month (YYYY-MM.json), so a day fetches about 100 KB, not the year.
+  const TFR_READINGS_DIR = "/assets/data/daily-liturgy/tfr-readings/";
   const BI2Y_START = "2026-01-01";
   const BI2Y_TOTAL_DAYS = 736;
   // Every other feed consumer (podcast-feed.js, dlp-band.js) reads the
@@ -274,24 +273,27 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // ── Advent reading ────────────────────────────────────────────
-  // One reading from The Faith Received per Advent day, Sundays included
-  // (shown on the Lord's Day screen), under the Benediction. Fetched only
-  // for a date inside Advent.
-  let adventReadings = null;
+  // ── Reading from The Faith Received ───────────────────────────
+  // One reading from The Faith Received per day, Sundays included (shown on
+  // the Lord's Day screen), under the Benediction. A month with no file
+  // (404) simply shows no card.
+  const tfrMonths = {};
   let adventDate = null;
   function renderAdvent(dateStr) {
     if (!$advent) return;
     $advent.hidden = true;
     // Each day's reading opens expanded (Ian, Nov 30); a reader can still fold it.
     if (dateStr !== adventDate) { $advent.open = true; adventDate = dateStr; }
-    if (dateStr < ADVENT_FIRST || dateStr > ADVENT_LAST) return;
-    if (!adventReadings) {
-      adventReadings = fetch(ADVENT_URL)
-        .then((r) => { return r.ok ? r.json() : Promise.reject(new Error(`advent readings ${r.status}`)); })
-        .catch((err) => { console.error("dlr advent", err); adventReadings = null; return {}; });
+    const month = dateStr.slice(0, 7);
+    if (!tfrMonths[month]) {
+      tfrMonths[month] = fetch(window.moDataUrl(`${TFR_READINGS_DIR}${month}.json`))
+        .then((r) => {
+          if (r.status === 404) return {};
+          return r.ok ? r.json() : Promise.reject(new Error(`tfr readings ${month} ${r.status}`));
+        })
+        .catch((err) => { console.error("dlr tfr readings", err); delete tfrMonths[month]; return {}; });
     }
-    adventReadings.then((all) => {
+    tfrMonths[month].then((all) => {
       const r = all[dateStr];
       if (!r || dateStr !== adventDate) return;
       $advent.querySelector("[data-dlr-advent-title]").textContent = r.heading;
