@@ -17419,6 +17419,7 @@
       "kind": "study",
       "sub": "retelling",
       "pub": "Lithos Kids",
+      "family": true,
       "trad": [
         "English Divines"
       ],
@@ -17453,6 +17454,7 @@
       "kind": "study",
       "sub": "retelling",
       "pub": "Lithos Kids",
+      "family": true,
       "trad": [
         "English Divines"
       ],
@@ -17493,6 +17495,7 @@
         "of": 2
       },
       "pub": "Lithos Kids",
+      "family": true,
       "trad": [
         "English Divines"
       ],
@@ -17528,6 +17531,7 @@
       ],
       "kind": "edition",
       "pub": "Lithos Kids",
+      "family": true,
       "trad": [
         "English Divines"
       ],
@@ -17564,6 +17568,7 @@
         "of": 2
       },
       "pub": "Lithos Kids",
+      "family": true,
       "trad": [
         "English Divines"
       ],
@@ -17605,6 +17610,7 @@
       ],
       "kind": "edition",
       "pub": "Lithos Kids",
+      "family": true,
       "trad": [
         "English Divines"
       ],
@@ -17635,6 +17641,7 @@
       "kind": "study",
       "sub": "retelling",
       "pub": "Lithos Kids",
+      "family": true,
       "trad": [
         "English Divines"
       ],
@@ -17665,6 +17672,7 @@
       "kind": "study",
       "sub": "retelling",
       "pub": "Lithos Kids",
+      "family": true,
       "trad": [
         "English Divines"
       ],
@@ -17700,6 +17708,7 @@
       ],
       "kind": "translation",
       "pub": "Lithos Kids",
+      "family": true,
       "trad": [
         "Greek Fathers"
       ],
@@ -17802,6 +17811,7 @@
         }
       ],
       "kind": "edition",
+      "family": true,
       "trad": [
         "English Divines"
       ],

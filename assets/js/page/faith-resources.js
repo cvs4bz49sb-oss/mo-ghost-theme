@@ -310,11 +310,13 @@
     }
     const $q = $("edQuery"), $clear = $("edClear"), $form = $("edForm"), $sort = $("edSort");
     const $count = $("edCount"), $results = $("edResults"), $empty = $("edEmpty"), $reset = $("edReset");
-    const $kind = $("edKind"), $sub = $("edSub"), $format = $("edFormat"), $trad = $("edTrad"), $era = $("edEra"), $pub = $("edPub");
-    if (!$q || !$clear || !$form || !$sort || !$count || !$results || !$empty || !$reset || !$kind || !$sub || !$format || !$trad || !$era || !$pub) return null;
-    // Filters (Ian, 2026-12-07): kind, single volume or set, tradition, era, publisher. The address keeps each: ?ek= ?ef= ?et= ?ee= ?ep=.
-    const FILTERS = { kind: "ek", sub: "es", format: "ef", trad: "et", era: "ee", pub: "ep" };
-    const blank = () => ({ q: "", sort: "series", kind: "", sub: "", format: "", trad: "", era: "", pub: "" });
+    const $kind = $("edKind"), $sub = $("edSub"), $aud = $("edAud"), $format = $("edFormat"), $trad = $("edTrad"), $era = $("edEra"), $pub = $("edPub");
+    if (!$q || !$clear || !$form || !$sort || !$count || !$results || !$empty || !$reset || !$kind || !$sub || !$aud || !$format || !$trad || !$era || !$pub) return null;
+    // Filters (Ian, 2026-12-07): kind, readers (Children & Families), single volume or set, tradition, era, publisher.
+    // The address keeps each: ?ek= ?es= ?ea= ?ef= ?et= ?ee= ?ep=.
+    const FILTERS = { kind: "ek", sub: "es", aud: "ea", format: "ef", trad: "et", era: "ee", pub: "ep" };
+    const blank = () => ({ q: "", sort: "series", kind: "", sub: "", aud: "", format: "", trad: "", era: "", pub: "" });
+    const AUD = [["family", "Children & Families"]];
     let state = blank();
     let data = null;
     const KIND = [["t", "Translations"], ["e", "Editions"], ["s", "Contemporary"]];
@@ -363,12 +365,13 @@
       ].join("");
     }
 
-    const filtered = () => !!(state.kind || state.sub || state.format || state.trad || state.era || state.pub);
+    const filtered = () => !!(state.kind || state.sub || state.aud || state.format || state.trad || state.era || state.pub);
     function results() {
       const ts = terms(state.q);
       let list = data.books.filter((b) =>
         (!state.kind || kindOf(b) === state.kind)
         && (!state.sub || (kindOf(b) === "s" && b.sb === state.sub))
+        && (!state.aud || (state.aud === "family" && b.fm === 1))
         && (!state.format || (state.format === "set") === Boolean(b.set))
         && (!state.trad || (b.td || []).includes(state.trad))
         && (!state.era || (b.er || []).includes(state.era))
@@ -430,13 +433,16 @@
       const trads = has((b) => b.td || []);
       const pubs = has((b) => [pubOf(b)]);
       // A value from the address that names nothing in the data is dropped, so a stale link shows every book, not none.
-      const ok = { kind: kinds, sub: has((b) => (kindOf(b) === "s" ? [b.sb] : [])), format: new Set(sets ? ["single", "set"] : []), trad: trads, era: eras, pub: pubs };
+      const family = data.books.some((b) => b.fm === 1);
+      const ok = { kind: kinds, sub: has((b) => (kindOf(b) === "s" ? [b.sb] : [])), aud: new Set(family ? ["family"] : []), format: new Set(sets ? ["single", "set"] : []), trad: trads, era: eras, pub: pubs };
       for (const key of Object.keys(ok)) if (state[key] && !ok[key].has(state[key])) state[key] = "";
       words($kind, "kind", KIND.filter(([k]) => kinds.has(k)), "All");
       const subs = has((b) => (kindOf(b) === "s" ? [b.sb] : []));
       if (state.kind !== "s") state.sub = "";
       words($sub, "sub", SUB.filter(([k]) => subs.has(k)), "All contemporary");
       $sub.hidden = state.kind !== "s" || subs.size < 2;
+      words($aud, "aud", family ? AUD : [], "All readers");
+      $aud.hidden = !family;
       words($format, "format", sets ? FORMAT : [], "All volumes");
       select($trad, "trad", [...trads].sort().map((t) => [t, t]), "Any tradition");
       select($era, "era", ERA.filter(([k]) => eras.has(k)), "Any era");
@@ -468,6 +474,7 @@
     pressed($sort, "sort");
     pressed($kind, "kind");
     pressed($sub, "sub");
+    pressed($aud, "aud");
     pressed($format, "format");
     [[$trad, "trad"], [$era, "era"], [$pub, "pub"]].forEach(([el, key]) => el.addEventListener("change", () => { state[key] = el.value; update(); }));
 
