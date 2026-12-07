@@ -6588,6 +6588,3953 @@
       "ch": 355
     },
     {
+      "id": "fotc-076",
+      "s": "fotc",
+      "n": 76,
+      "t": "Letters 1-50",
+      "st": "",
+      "by": [
+        "Cyril of Alexandria"
+      ],
+      "tr": [
+        "John I. McEnerney"
+      ],
+      "y": 1987,
+      "isbn13": "9780813215136",
+      "works": [
+        {
+          "w": "pg-3944",
+          "c": "part",
+          "r": "Letters 1 to 50",
+          "l": "Letters of Cyril"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Cyril of Alexandria, Letters",
+        "vol": 1,
+        "of": 2
+      },
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813215136.jpg?auto=format&w=600",
+      "cover": "fotc-076.webp",
+      "cw": 240,
+      "ch": 352
+    },
+    {
+      "id": "fotc-077",
+      "s": "fotc",
+      "n": 77,
+      "t": "Letters 51-110",
+      "st": "",
+      "by": [
+        "Cyril of Alexandria"
+      ],
+      "tr": [
+        "John I. McEnerney"
+      ],
+      "y": 1987,
+      "isbn13": "9780813215143",
+      "works": [
+        {
+          "w": "pg-3944",
+          "c": "part",
+          "r": "From Letter 51 on",
+          "l": "Letters of Cyril"
+        },
+        {
+          "w": "pg-3450",
+          "c": "whole",
+          "r": "",
+          "l": "Letter 80 to Optimus"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Cyril of Alexandria, Letters",
+        "vol": 2,
+        "of": 2
+      },
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813215143.jpg?auto=format&w=600",
+      "cover": "fotc-077.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "fotc-078",
+      "s": "fotc",
+      "n": 78,
+      "t": "Tractates on the Gospel of John, 1-10",
+      "st": "",
+      "by": [
+        "Augustine of Hippo"
+      ],
+      "tr": [
+        "John W. Rettig"
+      ],
+      "y": 1988,
+      "isbn13": "9780813210285",
+      "works": [
+        {
+          "w": "pld-2824",
+          "c": "part",
+          "r": "Tractates 1 to 10",
+          "l": "Tractates on the Gospel of John"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Augustine, Tractates on the Gospel of John",
+        "vol": 1,
+        "of": 5
+      },
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813210285.jpg?auto=format&w=600",
+      "cover": "fotc-078.webp",
+      "cw": 240,
+      "ch": 350
+    },
+    {
+      "id": "fotc-079",
+      "s": "fotc",
+      "n": 79,
+      "t": "Tractates on the Gospel of John, 11-27",
+      "st": "",
+      "by": [
+        "Augustine of Hippo"
+      ],
+      "tr": [
+        "John W. Rettig"
+      ],
+      "y": 1988,
+      "isbn13": "9780813213606",
+      "works": [
+        {
+          "w": "pld-2824",
+          "c": "part",
+          "r": "Tractates 11 to 27",
+          "l": "Tractates on the Gospel of John"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Augustine, Tractates on the Gospel of John",
+        "vol": 2,
+        "of": 5
+      },
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813213606.jpg?auto=format&w=600",
+      "cover": "fotc-079.webp",
+      "cw": 240,
+      "ch": 343
+    },
+    {
+      "id": "fotc-080",
+      "s": "fotc",
+      "n": 80,
+      "t": "Commentary on the Gospel according to John, Books 1-10",
+      "st": "",
+      "by": [
+        "Origen"
+      ],
+      "tr": [
+        "Ronald E. Heine"
+      ],
+      "y": 1989,
+      "isbn13": "9780813210292",
+      "works": [
+        {
+          "w": "pg-247",
+          "c": "part",
+          "r": "Books 1, 2, 4, 5, 6 and 10",
+          "l": "Commentary on the Gospel of John"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Origen, Commentary on the Gospel according to John",
+        "vol": 1,
+        "of": 2
+      },
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813210292.jpg?auto=format&w=600",
+      "cover": "fotc-080.webp",
+      "cw": 240,
+      "ch": 344
+    },
+    {
+      "id": "fotc-081",
+      "s": "fotc",
+      "n": 81,
+      "t": "Letters, Volume 6 (1*-29*)",
+      "st": "",
+      "by": [
+        "Augustine of Hippo"
+      ],
+      "tr": [
+        "Robert B. Eno"
+      ],
+      "y": 1989,
+      "isbn13": "9780813214481",
+      "works": [],
+      "kind": "translation",
+      "set": {
+        "name": "Augustine, Letters",
+        "vol": 6,
+        "of": 6
+      },
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813214481.jpg?auto=format&w=600",
+      "cover": "fotc-081.webp",
+      "cw": 240,
+      "ch": 347
+    },
+    {
+      "id": "fotc-082",
+      "s": "fotc",
+      "n": 82,
+      "t": "Homilies on Genesis 18-45",
+      "st": "",
+      "by": [
+        "John Chrysostom"
+      ],
+      "tr": [
+        "Robert C. Hill"
+      ],
+      "y": 1990,
+      "isbn13": "9780813210872",
+      "works": [
+        {
+          "w": "pg-3347",
+          "c": "part",
+          "r": "Homilies 18 to 41",
+          "l": "Homilies on Genesis 1 to 41"
+        },
+        {
+          "w": "pg-3757",
+          "c": "part",
+          "r": "Homilies 42 to 45",
+          "l": "Homilies on Genesis 42 to 67"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "John Chrysostom, Homilies on Genesis",
+        "vol": 2,
+        "of": 3
+      },
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813210872.jpg?auto=format&w=600",
+      "cover": "fotc-082.webp",
+      "cw": 240,
+      "ch": 346
+    },
+    {
+      "id": "fotc-083",
+      "s": "fotc",
+      "n": 83,
+      "t": "Homilies on Leviticus 1-16",
+      "st": "",
+      "by": [
+        "Origen"
+      ],
+      "tr": [
+        "Gary Wayne Barkley"
+      ],
+      "y": 1990,
+      "isbn13": "9780813214320",
+      "works": [
+        {
+          "w": "pg-211",
+          "c": "whole",
+          "r": "",
+          "l": "Homilies on Leviticus"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813214320.jpg?auto=format&w=600",
+      "cover": "fotc-083.webp",
+      "cw": 240,
+      "ch": 348
+    },
+    {
+      "id": "fotc-084",
+      "s": "fotc",
+      "n": 84,
+      "t": "On Genesis",
+      "st": "Two Books on Genesis against the Manichees; and, On the Literal Interpretation of Genesis: An Unfinished Book",
+      "by": [
+        "Augustine of Hippo"
+      ],
+      "tr": [
+        "Roland J. Teske"
+      ],
+      "y": 1991,
+      "isbn13": "9780813210889",
+      "works": [
+        {
+          "w": "pld-2742",
+          "c": "whole",
+          "r": "",
+          "l": "Two Books on Genesis against the Manichees"
+        },
+        {
+          "w": "pld-2825",
+          "c": "whole",
+          "r": "",
+          "l": "On the Literal Interpretation of Genesis: An Unfinished Book"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813210889.jpg?auto=format&w=600",
+      "cover": "fotc-084.webp",
+      "cw": 240,
+      "ch": 352
+    },
+    {
+      "id": "fotc-085",
+      "s": "fotc",
+      "n": 85,
+      "t": "Stromateis, Books 1-3",
+      "st": "",
+      "by": [
+        "Clement of Alexandria"
+      ],
+      "tr": [
+        "John Ferguson"
+      ],
+      "y": 1991,
+      "isbn13": "9780813214337",
+      "works": [
+        {
+          "w": "pg-121",
+          "c": "part",
+          "r": "Books 1 to 3",
+          "l": "Stromateis"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813214337.jpg?auto=format&w=600",
+      "cover": "fotc-085.webp",
+      "cw": 240,
+      "ch": 343
+    },
+    {
+      "id": "fotc-086",
+      "s": "fotc",
+      "n": 86,
+      "t": "Four Anti-Pelagian Writings",
+      "st": "",
+      "by": [
+        "Augustine of Hippo"
+      ],
+      "tr": [
+        "John A. Mourant",
+        "William J. Collinge"
+      ],
+      "y": 1992,
+      "isbn13": "9780813213064",
+      "works": [
+        {
+          "w": "pld-2786",
+          "c": "whole",
+          "r": "",
+          "l": "On Nature and Grace"
+        },
+        {
+          "w": "pld-2773",
+          "c": "whole",
+          "r": "",
+          "l": "On the Proceedings of Pelagius"
+        },
+        {
+          "w": "pld-2794",
+          "c": "whole",
+          "r": "",
+          "l": "On the Predestination of the Saints"
+        },
+        {
+          "w": "pld-2766",
+          "c": "whole",
+          "r": "",
+          "l": "On the Gift of Perseverance"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813213064.jpg?auto=format&w=600",
+      "cover": "fotc-086.webp",
+      "cw": 240,
+      "ch": 345
+    },
+    {
+      "id": "fotc-087",
+      "s": "fotc",
+      "n": 87,
+      "t": "Homilies on Genesis 46-67",
+      "st": "",
+      "by": [
+        "John Chrysostom"
+      ],
+      "tr": [
+        "Robert C. Hill"
+      ],
+      "y": 1992,
+      "isbn13": "9780813214962",
+      "works": [
+        {
+          "w": "pg-3757",
+          "c": "part",
+          "r": "Homilies 46 to 67",
+          "l": "Homilies on Genesis"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "John Chrysostom, Homilies on Genesis",
+        "vol": 3,
+        "of": 3
+      },
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813214962.jpg?auto=format&w=600",
+      "cover": "fotc-087.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "fotc-088",
+      "s": "fotc",
+      "n": 88,
+      "t": "Tractates on the Gospel of John, 28-54",
+      "st": "",
+      "by": [
+        "Augustine of Hippo"
+      ],
+      "tr": [
+        "John W. Rettig"
+      ],
+      "y": 1993,
+      "isbn13": "9780813226231",
+      "works": [
+        {
+          "w": "pld-2824",
+          "c": "part",
+          "r": "Tractates 28 to 54",
+          "l": "Tractates on the Gospel of John"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Augustine, Tractates on the Gospel of John",
+        "vol": 3,
+        "of": 5
+      },
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226231.jpg?auto=format&w=600",
+      "cover": "fotc-088.webp",
+      "cw": 240,
+      "ch": 352
+    },
+    {
+      "id": "fotc-089",
+      "s": "fotc",
+      "n": 89,
+      "t": "Commentary on the Gospel according to John, Books 13-32",
+      "st": "",
+      "by": [
+        "Origen"
+      ],
+      "tr": [
+        "Ronald E. Heine"
+      ],
+      "y": 1993,
+      "isbn13": "9780813214658",
+      "works": [
+        {
+          "w": "pg-247",
+          "c": "part",
+          "r": "Book 13",
+          "l": "Commentary on the Gospel of John",
+          "p": "400"
+        },
+        {
+          "w": "pg-3675",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on John (Book 19)"
+        },
+        {
+          "w": "pg-3791",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on John (Books 20 to 32)"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Origen, Commentary on the Gospel according to John",
+        "vol": 2,
+        "of": 2
+      },
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813214658.jpg?auto=format&w=600",
+      "cover": "fotc-089.webp",
+      "cw": 240,
+      "ch": 340
+    },
+    {
+      "id": "fotc-090",
+      "s": "fotc",
+      "n": 90,
+      "t": "Tractates on the Gospel of John, 55-111",
+      "st": "",
+      "by": [
+        "Augustine of Hippo"
+      ],
+      "tr": [
+        "John W. Rettig"
+      ],
+      "y": 1994,
+      "isbn13": "9780813227146",
+      "works": [
+        {
+          "w": "pld-2824",
+          "c": "part",
+          "r": "Tractates 55 to 111",
+          "l": "Tractates on the Gospel of John"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Augustine, Tractates on the Gospel of John",
+        "vol": 4,
+        "of": 5
+      },
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813227146.jpg?auto=format&w=600",
+      "cover": "fotc-090.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "fotc-091",
+      "s": "fotc",
+      "n": 91,
+      "t": "Selected Prose Works",
+      "st": "",
+      "by": [
+        "Ephrem the Syrian"
+      ],
+      "tr": [
+        "Edward G. Mathews Jr.",
+        "Joseph P. Amar"
+      ],
+      "y": 1994,
+      "isbn13": "9780813214214",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813214214.jpg?auto=format&w=600",
+      "cover": "fotc-091.webp",
+      "cw": 240,
+      "ch": 348
+    },
+    {
+      "id": "fotc-092",
+      "s": "fotc",
+      "n": 92,
+      "t": "Tractates on the Gospel of John, 112-24; Tractates on the First Epistle of John",
+      "st": "",
+      "by": [
+        "Augustine of Hippo"
+      ],
+      "tr": [
+        "John W. Rettig"
+      ],
+      "y": 1995,
+      "isbn13": "9780813226248",
+      "works": [
+        {
+          "w": "pld-2824",
+          "c": "part",
+          "r": "Tractates 112 to 124",
+          "l": "Tractates on the Gospel of John"
+        },
+        {
+          "w": "pld-2823",
+          "c": "whole",
+          "r": "",
+          "l": "Tractates on the First Epistle of John"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Augustine, Tractates on the Gospel of John",
+        "vol": 5,
+        "of": 5
+      },
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226248.jpg?auto=format&w=600",
+      "cover": "fotc-092.webp",
+      "cw": 240,
+      "ch": 352
+    },
+    {
+      "id": "fotc-093",
+      "s": "fotc",
+      "n": 93,
+      "t": "Sermons",
+      "st": "",
+      "by": [
+        "Leo the Great"
+      ],
+      "tr": [
+        "Jane Patricia Freeland",
+        "Agnes Josephine Conway"
+      ],
+      "y": 1995,
+      "isbn13": "9780813228297",
+      "works": [
+        {
+          "w": "pld-6359",
+          "c": "whole",
+          "r": "",
+          "l": "Sermons of Leo the Great"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813228297.jpg?auto=format&w=600",
+      "cover": "fotc-093.webp",
+      "cw": 240,
+      "ch": 348
+    },
+    {
+      "id": "fotc-094",
+      "s": "fotc",
+      "n": 94,
+      "t": "Homilies on Luke; Fragments on Luke",
+      "st": "",
+      "by": [
+        "Origen"
+      ],
+      "tr": [
+        "Joseph T. Lienhard"
+      ],
+      "y": 1996,
+      "isbn13": "9780813217444",
+      "works": [
+        {
+          "w": "pg-240",
+          "c": "whole",
+          "r": "",
+          "l": "Homilies on Luke"
+        },
+        {
+          "w": "pg-3534",
+          "c": "whole",
+          "r": "",
+          "l": "Fragments on Luke"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813217444.jpg?auto=format&w=600",
+      "cover": "fotc-094.webp",
+      "cw": 240,
+      "ch": 346
+    },
+    {
+      "id": "fotc-095",
+      "s": "fotc",
+      "n": 95,
+      "t": "Selected Works",
+      "st": "",
+      "by": [
+        "Fulgentius of Ruspe"
+      ],
+      "tr": [
+        "Robert B. Eno"
+      ],
+      "y": 1997,
+      "isbn13": "9780813226293",
+      "works": [
+        {
+          "w": "pld-4957",
+          "c": "selection",
+          "r": "",
+          "l": "Letters of Fulgentius"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226293.jpg?auto=format&w=600",
+      "cover": "fotc-095.webp",
+      "cw": 240,
+      "ch": 353
+    },
+    {
+      "id": "fotc-096",
+      "s": "fotc",
+      "n": 96,
+      "t": "On Repentance and Almsgiving",
+      "st": "",
+      "by": [
+        "John Chrysostom"
+      ],
+      "tr": [
+        "Gus George Christo"
+      ],
+      "y": 1998,
+      "isbn13": "9780813214504",
+      "works": [
+        {
+          "w": "pg-675",
+          "c": "whole",
+          "r": "",
+          "l": "Homilies on Repentance (opening)"
+        },
+        {
+          "w": "pg-676",
+          "c": "whole",
+          "r": "",
+          "l": "Homilies on Repentance"
+        },
+        {
+          "w": "pg-2828",
+          "c": "whole",
+          "r": "",
+          "l": "Sermon on Almsgiving"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813214504.jpg?auto=format&w=600",
+      "cover": "fotc-096.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "fotc-097",
+      "s": "fotc",
+      "n": 97,
+      "t": "Homilies on Jeremiah; Homily on 1 Kings 28",
+      "st": "",
+      "by": [
+        "Origen"
+      ],
+      "tr": [
+        "John Clark Smith"
+      ],
+      "y": 1998,
+      "isbn13": "9780813227641",
+      "works": [
+        {
+          "w": "pg-230",
+          "c": "whole",
+          "r": "",
+          "l": "Homilies on Jeremiah"
+        },
+        {
+          "w": "pg-219",
+          "c": "whole",
+          "r": "",
+          "l": "Homily on 1 Kings 28"
+        },
+        {
+          "w": "pld-7218",
+          "c": "part",
+          "r": "The two homilies on Jeremiah that survive only in Latin",
+          "l": "Homilies on Jeremiah and Ezekiel (Latin)"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813227641.jpg?auto=format&w=600",
+      "cover": "fotc-097.webp",
+      "cw": 240,
+      "ch": 348
+    },
+    {
+      "id": "fotc-098",
+      "s": "fotc",
+      "n": 98,
+      "t": "Life and Works",
+      "st": "",
+      "by": [
+        "Gregory Thaumaturgus",
+        "Gregory of Nyssa"
+      ],
+      "tr": [
+        "Michael Slusser"
+      ],
+      "y": 1998,
+      "isbn13": "9780813227658",
+      "works": [
+        {
+          "w": "pg-627",
+          "c": "whole",
+          "r": "",
+          "l": "Life of Gregory the Wonderworker"
+        },
+        {
+          "w": "pg-161",
+          "c": "whole",
+          "r": "",
+          "l": "Address of Thanksgiving to Origen"
+        },
+        {
+          "w": "pg-3410",
+          "c": "whole",
+          "r": "",
+          "l": "Metaphrase of Ecclesiastes"
+        },
+        {
+          "w": "pg-3749",
+          "c": "whole",
+          "r": "",
+          "l": "Canonical Letter"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1628022446/catholicuniversity_298W/2205.jpg",
+      "cover": "fotc-098.webp",
+      "cw": 240,
+      "ch": 377
+    },
+    {
+      "id": "fotc-099",
+      "s": "fotc",
+      "n": 99,
+      "t": "Iberian Fathers, Volume 3",
+      "st": "Pacian of Barcelona, Orosius of Braga",
+      "by": [
+        "Pacian of Barcelona",
+        "Orosius of Braga"
+      ],
+      "tr": [
+        "Craig L. Hanson"
+      ],
+      "y": 1999,
+      "isbn13": "9780813226316",
+      "works": [
+        {
+          "w": "pld-7310",
+          "c": "whole",
+          "r": "",
+          "l": "Letters to Sympronian"
+        },
+        {
+          "w": "pld-7311",
+          "c": "whole",
+          "r": "",
+          "l": "Exhortation to Penance"
+        },
+        {
+          "w": "pld-7312",
+          "c": "whole",
+          "r": "",
+          "l": "On Baptism"
+        },
+        {
+          "w": "pld-7223",
+          "c": "whole",
+          "r": "",
+          "l": "Memorandum on the Error of the Priscillianists and Origenists"
+        },
+        {
+          "w": "pld-7222",
+          "c": "whole",
+          "r": "",
+          "l": "Book in Defense"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Iberian Fathers",
+        "vol": 3,
+        "of": 3
+      },
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226316.jpg?auto=format&w=600",
+      "cover": "fotc-099.webp",
+      "cw": 240,
+      "ch": 348
+    },
+    {
+      "id": "fotc-100",
+      "s": "fotc",
+      "n": 100,
+      "t": "On Illustrious Men",
+      "st": "",
+      "by": [
+        "Jerome"
+      ],
+      "tr": [
+        "Thomas P. Halton"
+      ],
+      "y": 1999,
+      "isbn13": "9780813227665",
+      "works": [
+        {
+          "w": "pld-5614",
+          "c": "whole",
+          "r": "",
+          "l": "On Illustrious Men"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1627400554/catholicuniversity_298W/2280.jpg",
+      "cover": "fotc-100.webp",
+      "cw": 240,
+      "ch": 377
+    },
+    {
+      "id": "fotc-101",
+      "s": "fotc",
+      "n": 101,
+      "t": "Commentary on the Psalms, 1-72",
+      "st": "",
+      "by": [
+        "Theodoret of Cyrus"
+      ],
+      "tr": [
+        "Robert C. Hill"
+      ],
+      "y": 2000,
+      "isbn13": "9780813227672",
+      "works": [
+        {
+          "w": "pg-1837",
+          "c": "part",
+          "r": "Psalms 1 to 72",
+          "l": "Commentary on the Psalms",
+          "p": "866"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Theodoret of Cyrus, Commentary on the Psalms",
+        "vol": 1,
+        "of": 2
+      },
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1689106265/catholicuniversity_298W/2732.jpg",
+      "cover": "fotc-101.webp",
+      "cw": 240,
+      "ch": 364
+    },
+    {
+      "id": "fotc-102",
+      "s": "fotc",
+      "n": 102,
+      "t": "Commentary on the Psalms, 73-150",
+      "st": "",
+      "by": [
+        "Theodoret of Cyrus"
+      ],
+      "tr": [
+        "Robert C. Hill"
+      ],
+      "y": 2001,
+      "isbn13": "9780813228303",
+      "works": [
+        {
+          "w": "pg-1837",
+          "c": "part",
+          "r": "Psalms 73 to 150",
+          "l": "Commentary on the Psalms",
+          "p": "1453"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Theodoret of Cyrus, Commentary on the Psalms",
+        "vol": 2,
+        "of": 2
+      },
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1689106704/catholicuniversity_298W/2731.jpg",
+      "cover": "fotc-102.webp",
+      "cw": 240,
+      "ch": 348
+    },
+    {
+      "id": "fotc-103",
+      "s": "fotc",
+      "n": 103,
+      "t": "Commentary on the Epistle to the Romans, Books 1-5",
+      "st": "",
+      "by": [
+        "Origen"
+      ],
+      "tr": [
+        "Thomas P. Scheck"
+      ],
+      "y": 2001,
+      "isbn13": "9780813217369",
+      "works": [
+        {
+          "w": "pg-250",
+          "c": "part",
+          "r": "Books 1 to 5",
+          "l": "Commentary on Romans"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Origen, Commentary on the Epistle to the Romans",
+        "vol": 1,
+        "of": 2
+      },
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813217369.jpg?auto=format&w=600",
+      "cover": "fotc-103.webp",
+      "cw": 240,
+      "ch": 388
+    },
+    {
+      "id": "fotc-104",
+      "s": "fotc",
+      "n": 104,
+      "t": "Commentary on the Epistle to the Romans, Books 6-10",
+      "st": "",
+      "by": [
+        "Origen"
+      ],
+      "tr": [
+        "Thomas P. Scheck"
+      ],
+      "y": 2002,
+      "isbn13": "9780813220215",
+      "works": [
+        {
+          "w": "pg-250",
+          "c": "part",
+          "r": "Books 6 to 10",
+          "l": "Commentary on Romans",
+          "p": "1055"
+        },
+        {
+          "w": "pg-251",
+          "c": "whole",
+          "r": "",
+          "l": "Rufinus's Peroration"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Origen, Commentary on the Epistle to the Romans",
+        "vol": 2,
+        "of": 2
+      },
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813220215.jpg?auto=format&w=600",
+      "cover": "fotc-104.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "fotc-105",
+      "s": "fotc",
+      "n": 105,
+      "t": "Homilies on Joshua",
+      "st": "",
+      "by": [
+        "Origen"
+      ],
+      "tr": [
+        "Barbara J. Bruce"
+      ],
+      "y": 2002,
+      "isbn13": "9780813227689",
+      "works": [
+        {
+          "w": "pg-216",
+          "c": "whole",
+          "r": "",
+          "l": "Homilies on Joshua"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813227689.jpg?auto=format&w=600",
+      "cover": "fotc-105.webp",
+      "cw": 240,
+      "ch": 380
+    },
+    {
+      "id": "fotc-106",
+      "s": "fotc",
+      "n": 106,
+      "t": "Eranistes",
+      "st": "",
+      "by": [
+        "Theodoret of Cyrus"
+      ],
+      "tr": [
+        "Gerard H. Ettlinger"
+      ],
+      "y": 2003,
+      "isbn13": "9780813226446",
+      "works": [
+        {
+          "w": "pg-1875",
+          "c": "whole",
+          "r": "",
+          "l": "Eranistes"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226446.jpg?auto=format&w=600",
+      "cover": "fotc-106.webp",
+      "cw": 240,
+      "ch": 380
+    },
+    {
+      "id": "fotc-107",
+      "s": "fotc",
+      "n": 107,
+      "t": "Select Orations",
+      "st": "",
+      "by": [
+        "Gregory of Nazianzus"
+      ],
+      "tr": [
+        "Martha Vinson"
+      ],
+      "y": 2003,
+      "isbn13": "9780813227696",
+      "works": [
+        {
+          "w": "pg-3103",
+          "c": "whole",
+          "r": "",
+          "l": "First Oration on Peace"
+        },
+        {
+          "w": "pg-3099",
+          "c": "whole",
+          "r": "",
+          "l": "Apologetic Oration to His Father"
+        },
+        {
+          "w": "pg-3112",
+          "c": "whole",
+          "r": "",
+          "l": "On Himself, His Father and Basil"
+        },
+        {
+          "w": "pg-3095",
+          "c": "whole",
+          "r": "",
+          "l": "To Gregory of Nyssa"
+        },
+        {
+          "w": "pg-3104",
+          "c": "whole",
+          "r": "",
+          "l": "On the Consecration of Eulalius"
+        },
+        {
+          "w": "pg-3107",
+          "c": "whole",
+          "r": "",
+          "l": "On the Love of the Poor"
+        },
+        {
+          "w": "pg-3106",
+          "c": "whole",
+          "r": "",
+          "l": "In Praise of the Maccabees"
+        },
+        {
+          "w": "pg-3094",
+          "c": "whole",
+          "r": "",
+          "l": "To the Citizens of Nazianzus"
+        },
+        {
+          "w": "pg-3096",
+          "c": "whole",
+          "r": "",
+          "l": "To Julian the Tax Collector"
+        },
+        {
+          "w": "pg-3101",
+          "c": "whole",
+          "r": "",
+          "l": "On Dogma and the Appointment of Bishops"
+        },
+        {
+          "w": "pg-3102",
+          "c": "whole",
+          "r": "",
+          "l": "Second Oration on Peace"
+        },
+        {
+          "w": "pg-3105",
+          "c": "whole",
+          "r": "",
+          "l": "Third Oration on Peace"
+        },
+        {
+          "w": "pg-3109",
+          "c": "whole",
+          "r": "",
+          "l": "In Praise of Cyprian"
+        },
+        {
+          "w": "pg-3113",
+          "c": "whole",
+          "r": "",
+          "l": "In Praise of Hero the Philosopher"
+        },
+        {
+          "w": "pg-3115",
+          "c": "whole",
+          "r": "",
+          "l": "On His Return from the Country"
+        },
+        {
+          "w": "pg-3303",
+          "c": "whole",
+          "r": "",
+          "l": "On Moderation in Disputation"
+        },
+        {
+          "w": "pg-3306",
+          "c": "whole",
+          "r": "",
+          "l": "On the Martyrs and against the Arians"
+        },
+        {
+          "w": "pg-450",
+          "c": "whole",
+          "r": "",
+          "l": "On Himself and Those Who Opposed Him"
+        },
+        {
+          "w": "pg-3313",
+          "c": "whole",
+          "r": "",
+          "l": "On the New Sunday"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813227696.jpg?auto=format&w=600",
+      "cover": "fotc-107.webp",
+      "cw": 240,
+      "ch": 390
+    },
+    {
+      "id": "fotc-108",
+      "s": "fotc",
+      "n": 108,
+      "t": "Commentary on the Twelve Prophets",
+      "st": "",
+      "by": [
+        "Theodore of Mopsuestia"
+      ],
+      "tr": [
+        "Robert C. Hill"
+      ],
+      "y": 2004,
+      "isbn13": "9780813226439",
+      "works": [
+        {
+          "w": "pg-1641",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on the Twelve Prophets"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226439.jpg?auto=format&w=600",
+      "cover": "fotc-108.webp",
+      "cw": 240,
+      "ch": 379
+    },
+    {
+      "id": "fotc-109",
+      "s": "fotc",
+      "n": 109,
+      "t": "Selected Sermons, Volume 2",
+      "st": "",
+      "by": [
+        "Peter Chrysologus"
+      ],
+      "tr": [
+        "William B. Palardy"
+      ],
+      "y": 2004,
+      "isbn13": "9780813226347",
+      "works": [
+        {
+          "w": "pld-7508",
+          "c": "selection",
+          "r": "Sermons from 1 to 72 not in volume 1",
+          "l": "Sermons of Peter Chrysologus"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Peter Chrysologus, Selected Sermons",
+        "vol": 2,
+        "of": 3
+      },
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226347.jpg?auto=format&w=600",
+      "cover": "fotc-109.webp",
+      "cw": 240,
+      "ch": 344
+    },
+    {
+      "id": "fotc-110",
+      "s": "fotc",
+      "n": 110,
+      "t": "Selected Sermons, Volume 3",
+      "st": "",
+      "by": [
+        "Peter Chrysologus"
+      ],
+      "tr": [
+        "William B. Palardy"
+      ],
+      "y": 2005,
+      "isbn13": "9780813226354",
+      "works": [
+        {
+          "w": "pld-7508",
+          "c": "selection",
+          "r": "Sermons from 73 to 179 not in volume 1",
+          "l": "Sermons of Peter Chrysologus"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Peter Chrysologus, Selected Sermons",
+        "vol": 3,
+        "of": 3
+      },
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226354.jpg?auto=format&w=600",
+      "cover": "fotc-110.webp",
+      "cw": 240,
+      "ch": 350
+    },
+    {
+      "id": "fotc-111",
+      "s": "fotc",
+      "n": 111,
+      "t": "Commentary on Zechariah",
+      "st": "",
+      "by": [
+        "Didymus the Blind"
+      ],
+      "tr": [
+        "Robert C. Hill"
+      ],
+      "y": 2006,
+      "isbn13": "9780813226286",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226286.jpg?auto=format&w=600",
+      "cover": "fotc-111.webp",
+      "cw": 240,
+      "ch": 378
+    },
+    {
+      "id": "fotc-112",
+      "s": "fotc",
+      "n": 112,
+      "t": "Commentary on the Apocalypse",
+      "st": "",
+      "by": [
+        "Oecumenius"
+      ],
+      "tr": [
+        "John N. Suggit"
+      ],
+      "y": 2006,
+      "isbn13": "9780813226330",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226330.jpg?auto=format&w=600",
+      "cover": "fotc-112.webp",
+      "cw": 240,
+      "ch": 378
+    },
+    {
+      "id": "fotc-113",
+      "s": "fotc",
+      "n": 113,
+      "t": "Letters, Volume 1",
+      "st": "",
+      "by": [
+        "Barsanuphius of Gaza",
+        "John of Gaza"
+      ],
+      "tr": [
+        "John Chryssavgis"
+      ],
+      "y": 2006,
+      "isbn13": "9780813227702",
+      "works": [
+        {
+          "w": "po-76",
+          "c": "whole",
+          "r": "",
+          "l": "Letters of Barsanuphius and John"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Barsanuphius and John, Letters",
+        "vol": 1,
+        "of": 2
+      },
+      "trad": [
+        "Eastern Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813227702.jpg?auto=format&w=600",
+      "cover": "fotc-113.webp",
+      "cw": 240,
+      "ch": 350
+    },
+    {
+      "id": "fotc-114",
+      "s": "fotc",
+      "n": 114,
+      "t": "Letters, Volume 2",
+      "st": "",
+      "by": [
+        "Barsanuphius of Gaza",
+        "John of Gaza"
+      ],
+      "tr": [
+        "John Chryssavgis"
+      ],
+      "y": 2007,
+      "isbn13": "9780813226255",
+      "works": [],
+      "kind": "translation",
+      "set": {
+        "name": "Barsanuphius and John, Letters",
+        "vol": 2,
+        "of": 2
+      },
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226255.jpg?auto=format&w=600",
+      "cover": "fotc-114.webp",
+      "cw": 240,
+      "ch": 345
+    },
+    {
+      "id": "fotc-115",
+      "s": "fotc",
+      "n": 115,
+      "t": "Commentary on the Twelve Prophets, Volume 1",
+      "st": "",
+      "by": [
+        "Cyril of Alexandria"
+      ],
+      "tr": [
+        "Robert C. Hill"
+      ],
+      "y": 2007,
+      "isbn13": "9780813226262",
+      "works": [
+        {
+          "w": "pg-1695",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on Hosea"
+        },
+        {
+          "w": "pg-1696",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on Joel"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Cyril of Alexandria, Commentary on the Twelve Prophets",
+        "vol": 1,
+        "of": 3
+      },
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226262.jpg?auto=format&w=600",
+      "cover": "fotc-115.webp",
+      "cw": 240,
+      "ch": 387
+    },
+    {
+      "id": "fotc-116",
+      "s": "fotc",
+      "n": 116,
+      "t": "Commentary on the Twelve Prophets, Volume 2",
+      "st": "",
+      "by": [
+        "Cyril of Alexandria"
+      ],
+      "tr": [
+        "Robert C. Hill"
+      ],
+      "y": 2008,
+      "isbn13": "9780813227719",
+      "works": [
+        {
+          "w": "pg-1697",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on Amos"
+        },
+        {
+          "w": "pg-1698",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on Obadiah"
+        },
+        {
+          "w": "pg-1699",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on Jonah"
+        },
+        {
+          "w": "pg-1700",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on Micah"
+        },
+        {
+          "w": "pg-1701",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on Nahum"
+        },
+        {
+          "w": "pg-1702",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on Habakkuk"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Cyril of Alexandria, Commentary on the Twelve Prophets",
+        "vol": 2,
+        "of": 3
+      },
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1627400638/catholicuniversity_298W/2281.jpg",
+      "cover": "fotc-116.webp",
+      "cw": 240,
+      "ch": 395
+    },
+    {
+      "id": "fotc-117",
+      "s": "fotc",
+      "n": 117,
+      "t": "Commentary on Matthew",
+      "st": "",
+      "by": [
+        "Jerome"
+      ],
+      "tr": [
+        "Thomas P. Scheck"
+      ],
+      "y": 2008,
+      "isbn13": "9780813227207",
+      "works": [
+        {
+          "w": "pld-5600",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on Matthew"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813227207.jpg?auto=format&w=600",
+      "cover": "fotc-117.webp",
+      "cw": 240,
+      "ch": 388
+    },
+    {
+      "id": "fotc-118",
+      "s": "fotc",
+      "n": 118,
+      "t": "Festal Letters 1-12",
+      "st": "",
+      "by": [
+        "Cyril of Alexandria"
+      ],
+      "tr": [
+        "Philip R. Amidon"
+      ],
+      "y": 2009,
+      "isbn13": "9780813201184",
+      "works": [
+        {
+          "w": "pg-1760",
+          "c": "part",
+          "r": "Letters 1 to 12",
+          "l": "Festal Letters"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Cyril of Alexandria, Festal Letters",
+        "vol": 1,
+        "of": 2
+      },
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813201184.jpg?auto=format&w=600",
+      "cover": "fotc-118.webp",
+      "cw": 240,
+      "ch": 388
+    },
+    {
+      "id": "fotc-119",
+      "s": "fotc",
+      "n": 119,
+      "t": "Homilies on Judges",
+      "st": "",
+      "by": [
+        "Origen"
+      ],
+      "tr": [
+        "Elizabeth Ann Dively Lauro"
+      ],
+      "y": 2010,
+      "isbn13": "9780813227733",
+      "works": [
+        {
+          "w": "pg-218",
+          "c": "whole",
+          "r": "",
+          "l": "Homilies on Judges"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1627400732/catholicuniversity_298W/2278.jpg",
+      "cover": "fotc-119.webp",
+      "cw": 240,
+      "ch": 388
+    },
+    {
+      "id": "fotc-120",
+      "s": "fotc",
+      "n": 120,
+      "t": "Apology for Origen",
+      "st": "With the Letter of Rufinus on the Falsification of the Books of Origen",
+      "by": [
+        "Pamphilus of Caesarea",
+        "Rufinus of Aquileia"
+      ],
+      "tr": [
+        "Thomas P. Scheck"
+      ],
+      "y": 2010,
+      "isbn13": "9780813227740",
+      "works": [
+        {
+          "w": "pg-270",
+          "c": "whole",
+          "r": "",
+          "l": "Apology for Origen"
+        },
+        {
+          "w": "pg-271",
+          "c": "whole",
+          "r": "",
+          "l": "On the Falsification of the Books of Origen"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1628626501/catholicuniversity_298W/2279.jpg",
+      "cover": "fotc-120.webp",
+      "cw": 240,
+      "ch": 377
+    },
+    {
+      "id": "fotc-121",
+      "s": "fotc",
+      "n": 121,
+      "t": "Commentary on Galatians",
+      "st": "",
+      "by": [
+        "Jerome"
+      ],
+      "tr": [
+        "Andrew Cain"
+      ],
+      "y": 2010,
+      "isbn13": "9780813201214",
+      "works": [
+        {
+          "w": "pld-5590",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on Galatians"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813201214.jpg?auto=format&w=600",
+      "cover": "fotc-121.webp",
+      "cw": 240,
+      "ch": 380
+    },
+    {
+      "id": "fotc-122",
+      "s": "fotc",
+      "n": 122,
+      "t": "Against Eunomius",
+      "st": "",
+      "by": [
+        "Basil of Caesarea"
+      ],
+      "tr": [
+        "Mark DelCogliano",
+        "Andrew Radde-Gallwitz"
+      ],
+      "y": 2011,
+      "isbn13": "9780813227184",
+      "works": [
+        {
+          "w": "pg-2905",
+          "c": "whole",
+          "r": "",
+          "l": "Against Eunomius (Book 1)"
+        },
+        {
+          "w": "pg-2906",
+          "c": "whole",
+          "r": "",
+          "l": "Against Eunomius (Book 2)"
+        },
+        {
+          "w": "pg-2907",
+          "c": "whole",
+          "r": "",
+          "l": "Against Eunomius (Book 3)"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813227184.jpg?auto=format&w=600",
+      "cover": "fotc-122.webp",
+      "cw": 240,
+      "ch": 380
+    },
+    {
+      "id": "fotc-123",
+      "s": "fotc",
+      "n": 123,
+      "t": "Commentary on the Apocalypse",
+      "st": "",
+      "by": [
+        "Andrew of Caesarea"
+      ],
+      "tr": [
+        "Eugenia Scarvelis Constantinou"
+      ],
+      "y": 2012,
+      "isbn13": "9780813228112",
+      "works": [
+        {
+          "w": "pg-2103",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on the Apocalypse"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1628695433/catholicuniversity_298W/1173.jpg",
+      "cover": "fotc-123.webp",
+      "cw": 240,
+      "ch": 381
+    },
+    {
+      "id": "fotc-124",
+      "s": "fotc",
+      "n": 124,
+      "t": "Commentary on the Twelve Prophets, Volume 3",
+      "st": "",
+      "by": [
+        "Cyril of Alexandria"
+      ],
+      "tr": [
+        "Robert C. Hill"
+      ],
+      "y": 2012,
+      "isbn13": "9780813228143",
+      "works": [
+        {
+          "w": "pg-1703",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on Zephaniah"
+        },
+        {
+          "w": "pg-1704",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on Haggai"
+        },
+        {
+          "w": "pg-1707",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on Zechariah and Malachi"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Cyril of Alexandria, Commentary on the Twelve Prophets",
+        "vol": 3,
+        "of": 3
+      },
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813219851.jpg?auto=format&w=600",
+      "cover": "fotc-124.webp",
+      "cw": 240,
+      "ch": 348
+    },
+    {
+      "id": "fotc-125",
+      "s": "fotc",
+      "n": 125,
+      "t": "Commentary on Matthew",
+      "st": "",
+      "by": [
+        "Hilary of Poitiers"
+      ],
+      "tr": [
+        "D. H. Williams"
+      ],
+      "y": 2012,
+      "isbn13": "9780813201252",
+      "works": [
+        {
+          "w": "pld-5704",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on Matthew"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813201252.jpg?auto=format&w=600",
+      "cover": "fotc-125.webp",
+      "cw": 240,
+      "ch": 340
+    },
+    {
+      "id": "fotc-126",
+      "s": "fotc",
+      "n": 126,
+      "t": "Fulgentius and the Scythian Monks",
+      "st": "Correspondence on Christology and Grace",
+      "by": [
+        "Fulgentius of Ruspe",
+        "John Maxentius and the Scythian monks"
+      ],
+      "tr": [
+        "Rob Roy McGregor",
+        "Donald Fairbairn"
+      ],
+      "y": 2013,
+      "isbn13": "9780813235707",
+      "works": [
+        {
+          "w": "pld-4957",
+          "c": "part",
+          "r": "Letters 15, 16 and 17",
+          "l": "Letters of Fulgentius"
+        },
+        {
+          "w": "pld-4956",
+          "c": "whole",
+          "r": "",
+          "l": "The Truth about Predestination and Grace"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1689106184/catholicuniversity_298W/2733.jpg",
+      "cover": "fotc-126.webp",
+      "cw": 240,
+      "ch": 400
+    },
+    {
+      "id": "fotc-127",
+      "s": "fotc",
+      "n": 127,
+      "t": "Festal Letters 13-30",
+      "st": "",
+      "by": [
+        "Cyril of Alexandria"
+      ],
+      "tr": [
+        "Philip R. Amidon"
+      ],
+      "y": 2013,
+      "isbn13": "9780813228150",
+      "works": [
+        {
+          "w": "pg-1760",
+          "c": "part",
+          "r": "Letters 13 to 30",
+          "l": "Festal Letters"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Cyril of Alexandria, Festal Letters",
+        "vol": 2,
+        "of": 2
+      },
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ]
+    },
+    {
+      "id": "fotc-128",
+      "s": "fotc",
+      "n": 128,
+      "t": "Ancoratus",
+      "st": "",
+      "by": [
+        "Epiphanius of Salamis"
+      ],
+      "tr": [
+        "Young Richard Kim"
+      ],
+      "y": 2014,
+      "isbn13": "9780813228167",
+      "works": [
+        {
+          "w": "pg-548",
+          "c": "whole",
+          "r": "",
+          "l": "Ancoratus"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813225920.jpg?auto=format&w=600",
+      "cover": "fotc-128.webp",
+      "cw": 240,
+      "ch": 350
+    },
+    {
+      "id": "fotc-129",
+      "s": "fotc",
+      "n": 129,
+      "t": "Three Christological Treatises",
+      "st": "",
+      "by": [
+        "Cyril of Alexandria"
+      ],
+      "tr": [
+        "Daniel King"
+      ],
+      "y": 2014,
+      "isbn13": "9780813227764",
+      "works": [
+        {
+          "w": "pg-1752",
+          "c": "whole",
+          "r": "",
+          "l": "On Orthodoxy to Theodosius"
+        },
+        {
+          "w": "pg-1748",
+          "c": "part",
+          "r": "Against the Bishops of Oriens and against Theodoret",
+          "l": "Defenses of the Twelve Chapters",
+          "p": "315"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813227054.jpg?auto=format&w=600",
+      "cover": "fotc-129.webp",
+      "cw": 240,
+      "ch": 380
+    },
+    {
+      "id": "fotc-130",
+      "s": "fotc",
+      "n": 130,
+      "t": "The Hymns on Faith",
+      "st": "",
+      "by": [
+        "Ephrem the Syrian"
+      ],
+      "tr": [
+        "Jeffrey T. Wickes"
+      ],
+      "y": 2015,
+      "isbn13": "9780813227351",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813227368.jpg?auto=format&w=600",
+      "cover": "fotc-130.webp",
+      "cw": 240,
+      "ch": 380
+    },
+    {
+      "id": "fotc-131",
+      "s": "fotc",
+      "n": 131,
+      "t": "Anti-Apollinarian Writings",
+      "st": "",
+      "by": [
+        "Gregory of Nyssa"
+      ],
+      "tr": [
+        "Robin Orton"
+      ],
+      "y": 2015,
+      "isbn13": "9780813228075",
+      "works": [
+        {
+          "w": "pg-604",
+          "c": "whole",
+          "r": "",
+          "l": "Refutation of the Views of Apolinarius"
+        },
+        {
+          "w": "pg-605",
+          "c": "whole",
+          "r": "",
+          "l": "To Theophilus, against the Apollinarians"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813228075.jpg?auto=format&w=600",
+      "cover": "fotc-131.webp",
+      "cw": 240,
+      "ch": 389
+    },
+    {
+      "id": "fotc-132",
+      "s": "fotc",
+      "n": 132,
+      "t": "Commentary on Genesis",
+      "st": "",
+      "by": [
+        "Didymus the Blind"
+      ],
+      "tr": [
+        "Robert C. Hill"
+      ],
+      "y": 2016,
+      "isbn13": "9780813231495",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1622555128/catholicuniversity_298W/2086.jpg",
+      "cover": "fotc-132.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "fotc-133",
+      "s": "fotc",
+      "n": 133,
+      "t": "History of the Church",
+      "st": "",
+      "by": [
+        "Rufinus of Aquileia",
+        "Eusebius of Caesarea"
+      ],
+      "tr": [
+        "Philip R. Amidon"
+      ],
+      "y": 2016,
+      "isbn13": "9780813232294",
+      "works": [
+        {
+          "w": "pg-307",
+          "c": "part",
+          "r": "Books 1 to 9 and part of Book 10",
+          "l": "Ecclesiastical History of Eusebius (Greek)"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1622142970/catholicuniversity_298W/2276.jpg",
+      "cover": "fotc-133.webp",
+      "cw": 240,
+      "ch": 380
+    },
+    {
+      "id": "fotc-134",
+      "s": "fotc",
+      "n": 134,
+      "t": "Exposition of the Apocalypse",
+      "st": "",
+      "by": [
+        "Tyconius"
+      ],
+      "tr": [
+        "Francis X. Gumerlock"
+      ],
+      "y": 2017,
+      "isbn13": "9780813241937",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813229560.jpg?auto=format&w=600",
+      "cover": "fotc-134.webp",
+      "cw": 240,
+      "ch": 379
+    },
+    {
+      "id": "fotc-135",
+      "s": "fotc",
+      "n": 135,
+      "t": "Against Marcellus and On Ecclesiastical Theology",
+      "st": "",
+      "by": [
+        "Eusebius of Caesarea"
+      ],
+      "tr": [
+        "Kelley McCarthy Spoerl",
+        "Markus Vinzent"
+      ],
+      "y": 2017,
+      "isbn13": "9780813229911",
+      "works": [
+        {
+          "w": "pg-341",
+          "c": "whole",
+          "r": "",
+          "l": "Against Marcellus"
+        },
+        {
+          "w": "pg-342",
+          "c": "whole",
+          "r": "",
+          "l": "On Ecclesiastical Theology"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813229911.jpg?auto=format&w=600",
+      "cover": "fotc-135.webp",
+      "cw": 240,
+      "ch": 380
+    },
+    {
+      "id": "fotc-136",
+      "s": "fotc",
+      "n": 136,
+      "t": "On Difficulties in Sacred Scripture",
+      "st": "The Responses to Thalassios",
+      "by": [
+        "Maximus the Confessor"
+      ],
+      "tr": [
+        "Maximos Constas"
+      ],
+      "y": 2018,
+      "isbn13": "9780813235714",
+      "works": [
+        {
+          "w": "pg-1947",
+          "c": "whole",
+          "r": "",
+          "l": "Responses to Thalassios"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1689106776/catholicuniversity_298W/2550.jpg",
+      "cover": "fotc-136.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "fotc-137",
+      "s": "fotc",
+      "n": 137,
+      "t": "Glaphyra on the Pentateuch, Volume 1",
+      "st": "Genesis",
+      "by": [
+        "Cyril of Alexandria"
+      ],
+      "tr": [
+        "Nicholas P. Lunn"
+      ],
+      "y": 2018,
+      "isbn13": "9780813235912",
+      "works": [
+        {
+          "w": "pg-1681",
+          "c": "part",
+          "r": "Genesis",
+          "l": "Glaphyra on the Pentateuch"
+        },
+        {
+          "w": "pg-3933",
+          "c": "whole",
+          "r": "",
+          "l": "Arguments and Preface to the Glaphyra on Genesis"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Cyril of Alexandria, Glaphyra on the Pentateuch",
+        "vol": 1,
+        "of": 2
+      },
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1689105725/catholicuniversity_298W/2730.jpg",
+      "cover": "fotc-137.webp",
+      "cw": 240,
+      "ch": 381
+    },
+    {
+      "id": "fotc-138",
+      "s": "fotc",
+      "n": 138,
+      "t": "Glaphyra on the Pentateuch, Volume 2",
+      "st": "Exodus through Deuteronomy",
+      "by": [
+        "Cyril of Alexandria"
+      ],
+      "tr": [
+        "Nicholas P. Lunn"
+      ],
+      "y": 2019,
+      "isbn13": "9780813238593",
+      "works": [
+        {
+          "w": "pg-1681",
+          "c": "part",
+          "r": "Exodus and Leviticus",
+          "l": "Glaphyra on the Pentateuch",
+          "p": "385"
+        },
+        {
+          "w": "pg-3505",
+          "c": "whole",
+          "r": "",
+          "l": "Glaphyra on Numbers"
+        },
+        {
+          "w": "pg-1682",
+          "c": "part",
+          "r": "Glaphyra on Deuteronomy",
+          "l": "Glaphyra on Deuteronomy and Fragments on Kings"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Cyril of Alexandria, Glaphyra on the Pentateuch",
+        "vol": 2,
+        "of": 2
+      },
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813231624.jpg?auto=format&w=600",
+      "cover": "fotc-138.webp",
+      "cw": 240,
+      "ch": 380
+    },
+    {
+      "id": "fotc-139",
+      "s": "fotc",
+      "n": 139,
+      "t": "Inquiry about the Monks in Egypt",
+      "st": "",
+      "by": [
+        "Rufinus of Aquileia"
+      ],
+      "tr": [
+        "Andrew Cain"
+      ],
+      "y": 2019,
+      "isbn13": "9780813232645",
+      "works": [
+        {
+          "w": "pld-8066",
+          "c": "whole",
+          "r": "",
+          "l": "Inquiry about the Monks in Egypt"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813232645.jpg?auto=format&w=600",
+      "cover": "fotc-139.webp",
+      "cw": 240,
+      "ch": 378
+    },
+    {
+      "id": "fotc-140",
+      "s": "fotc",
+      "n": 140,
+      "t": "Treatises on Noah and David",
+      "st": "",
+      "by": [
+        "Ambrose of Milan"
+      ],
+      "tr": [
+        "Brian P. Dunkle"
+      ],
+      "y": 2020,
+      "isbn13": "9780813232393",
+      "works": [
+        {
+          "w": "pld-343",
+          "c": "whole",
+          "r": "",
+          "l": "On Noah"
+        },
+        {
+          "w": "pld-333",
+          "c": "whole",
+          "r": "",
+          "l": "Defense of the Prophet David"
+        },
+        {
+          "w": "pld-334",
+          "c": "whole",
+          "r": "",
+          "l": "Second Defense of David"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813232393.jpg?auto=format&w=600",
+      "cover": "fotc-140.webp",
+      "cw": 240,
+      "ch": 390
+    },
+    {
+      "id": "fotc-141",
+      "s": "fotc",
+      "n": 141,
+      "t": "Homilies on the Psalms",
+      "st": "Codex Monacensis Graecus 314",
+      "by": [
+        "Origen"
+      ],
+      "tr": [
+        "Joseph W. Trigg"
+      ],
+      "y": 2020,
+      "isbn13": "9780813233192",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813233192.jpg?auto=format&w=600",
+      "cover": "fotc-141.webp",
+      "cw": 240,
+      "ch": 381
+    },
+    {
+      "id": "fotc-142",
+      "s": "fotc",
+      "n": 142,
+      "t": "Homilies on Isaiah",
+      "st": "",
+      "by": [
+        "Origen"
+      ],
+      "tr": [
+        "Elizabeth Ann Dively Lauro"
+      ],
+      "y": 2021,
+      "isbn13": "9780813233734",
+      "works": [
+        {
+          "w": "pg-229",
+          "c": "whole",
+          "r": "",
+          "l": "Homilies on Isaiah"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813233734.jpg?auto=format&w=600",
+      "cover": "fotc-142.webp",
+      "cw": 240,
+      "ch": 379
+    },
+    {
+      "id": "fotc-143",
+      "s": "fotc",
+      "n": 143,
+      "t": "Moralia et Ascetica Armeniaca",
+      "st": "The Oft-Repeated Discourses",
+      "by": [
+        "Anonymous Armenian abbot (attributed to Gregory the Illuminator and Mashtots)"
+      ],
+      "tr": [
+        "Abraham Terian"
+      ],
+      "y": 2021,
+      "isbn13": "9780813234793",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1628862405/catholicuniversity_298W/2394.jpg",
+      "cover": "fotc-143.webp",
+      "cw": 240,
+      "ch": 378
+    },
+    {
+      "id": "fotc-144",
+      "s": "fotc",
+      "n": 144,
+      "t": "Writings on the Apocalypse",
+      "st": "",
+      "by": [
+        "Cassiodorus",
+        "Gregory the Great",
+        "Anonymous (Greek scholia)"
+      ],
+      "tr": [
+        "Francis X. Gumerlock",
+        "Mark DelCogliano",
+        "T. C. Schmidt"
+      ],
+      "y": 2022,
+      "isbn13": "9780813234915",
+      "works": [
+        {
+          "w": "pld-3501",
+          "c": "part",
+          "r": "On the Apocalypse",
+          "l": "Brief Explanations of Cassiodorus"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1642525219/catholicuniversity_298W/2479.jpg",
+      "cover": "fotc-144.webp",
+      "cw": 240,
+      "ch": 377
+    },
+    {
+      "id": "fotc-145",
+      "s": "fotc",
+      "n": 145,
+      "t": "Songs for the Fast and Pascha",
+      "st": "",
+      "by": [
+        "Ephrem the Syrian"
+      ],
+      "tr": [
+        "Joshua Falconer",
+        "Blake Hartung",
+        "J. Edward Walters"
+      ],
+      "y": 2022,
+      "isbn13": "9780813235738",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1657220713/catholicuniversity_298W/2574.jpg",
+      "cover": "fotc-145.webp",
+      "cw": 240,
+      "ch": 377
+    },
+    {
+      "id": "fotc-146",
+      "s": "fotc",
+      "n": 146,
+      "t": "Homilies on Psalms 36-38",
+      "st": "",
+      "by": [
+        "Origen"
+      ],
+      "tr": [
+        "Michael Heintz"
+      ],
+      "y": 2023,
+      "isbn13": "9780813236490",
+      "works": [
+        {
+          "w": "pg-3672",
+          "c": "part",
+          "r": "Homilies on Psalms 36 to 38",
+          "l": "Exegesis on the Psalms"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1671218860/catholicuniversity_298W/2664.jpg",
+      "cover": "fotc-146.webp",
+      "cw": 240,
+      "ch": 377
+    },
+    {
+      "id": "fotc-147",
+      "s": "fotc",
+      "n": 147,
+      "t": "Exegetical Epistles, Volume 1",
+      "st": "",
+      "by": [
+        "Jerome"
+      ],
+      "tr": [
+        "Thomas P. Scheck"
+      ],
+      "y": 2023,
+      "isbn13": "9780813237138",
+      "works": [
+        {
+          "w": "pld-5640",
+          "c": "part",
+          "r": "Letters 18 to 21, 25 to 30, 34 to 37, 42, 53, 55, 56, 59, 64, 65, 72 to 74 and 78",
+          "l": "Letters of Jerome"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Jerome, Exegetical Epistles",
+        "vol": 1,
+        "of": 2
+      },
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1689172198/catholicuniversity_298W/2743.jpg",
+      "cover": "fotc-147.webp",
+      "cw": 240,
+      "ch": 389
+    },
+    {
+      "id": "fotc-148",
+      "s": "fotc",
+      "n": 148,
+      "t": "Exegetical Epistles, Volume 2",
+      "st": "",
+      "by": [
+        "Jerome"
+      ],
+      "tr": [
+        "Thomas P. Scheck"
+      ],
+      "y": 2024,
+      "isbn13": "9780813238272",
+      "works": [
+        {
+          "w": "pld-5640",
+          "c": "part",
+          "r": "Letters 85, 106, 112, 119, 120, 121, 129, 130 and 140",
+          "l": "Letters of Jerome"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Jerome, Exegetical Epistles",
+        "vol": 2,
+        "of": 2
+      },
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813238272.jpg?auto=format&w=600",
+      "cover": "fotc-148.webp",
+      "cw": 240,
+      "ch": 389
+    },
+    {
+      "id": "fotc-149",
+      "s": "fotc",
+      "n": 149,
+      "t": "Consolation to Stagirius",
+      "st": "",
+      "by": [
+        "John Chrysostom"
+      ],
+      "tr": [
+        "Robert G. T. Edwards"
+      ],
+      "y": 2024,
+      "isbn13": "9780813239224",
+      "works": [
+        {
+          "w": "pg-652",
+          "c": "whole",
+          "r": "",
+          "l": "To Stagirius (Book 1)"
+        },
+        {
+          "w": "pg-650",
+          "c": "whole",
+          "r": "",
+          "l": "To Stagirius (opening of Book 2)"
+        },
+        {
+          "w": "pg-651",
+          "c": "whole",
+          "r": "",
+          "l": "To Stagirius (Books 2 and 3)"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813239224.jpg?auto=format&w=600",
+      "cover": "fotc-149.webp",
+      "cw": 240,
+      "ch": 389
+    },
+    {
+      "id": "fotc-151",
+      "s": "fotc",
+      "n": 151,
+      "t": "The Opuscula and the Dispute with Pyrrhus",
+      "st": "The Theological and Polemical Works",
+      "by": [
+        "Maximus the Confessor"
+      ],
+      "tr": [
+        "Kevin M. Clarke"
+      ],
+      "y": 2026,
+      "isbn13": "9780813240824",
+      "works": [
+        {
+          "w": "pg-3765",
+          "c": "whole",
+          "r": "",
+          "l": "Opuscula (first part)"
+        },
+        {
+          "w": "pg-3766",
+          "c": "whole",
+          "r": "",
+          "l": "Opuscula (second part)"
+        },
+        {
+          "w": "pg-3767",
+          "c": "whole",
+          "r": "",
+          "l": "Dispute with Pyrrhus"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813240824.jpg?auto=format&w=600",
+      "cover": "fotc-151.webp",
+      "cw": 240,
+      "ch": 378
+    },
+    {
+      "id": "fotcmc-001",
+      "s": "fotcmc",
+      "n": 1,
+      "t": "Letters 1-30",
+      "st": "",
+      "by": [
+        "Peter Damian"
+      ],
+      "tr": [
+        "Owen J. Blum"
+      ],
+      "y": 1989,
+      "isbn13": "9780813226361",
+      "works": [
+        {
+          "w": "pld-7585",
+          "c": "part",
+          "r": "Some of Letters 1 to 30",
+          "l": "Letters of Peter Damian"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Peter Damian, Letters",
+        "of": 6,
+        "vol": 1
+      },
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226361.jpg?auto=format&w=600",
+      "cover": "fotcmc-001.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "fotcmc-002",
+      "s": "fotcmc",
+      "n": 2,
+      "t": "Letters 31-60",
+      "st": "",
+      "by": [
+        "Peter Damian"
+      ],
+      "tr": [
+        "Owen J. Blum"
+      ],
+      "y": 1990,
+      "isbn13": "9780813226378",
+      "works": [
+        {
+          "w": "pld-7585",
+          "c": "part",
+          "r": "Some of Letters 31 to 60",
+          "l": "Letters of Peter Damian"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Peter Damian, Letters",
+        "of": 6,
+        "vol": 2
+      },
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226378.jpg?auto=format&w=600",
+      "cover": "fotcmc-002.webp",
+      "cw": 240,
+      "ch": 328
+    },
+    {
+      "id": "fotcmc-003",
+      "s": "fotcmc",
+      "n": 3,
+      "t": "Letters 61-90",
+      "st": "",
+      "by": [
+        "Peter Damian"
+      ],
+      "tr": [
+        "Owen J. Blum"
+      ],
+      "y": 1992,
+      "isbn13": "9780813226385",
+      "works": [
+        {
+          "w": "pld-7585",
+          "c": "part",
+          "r": "Some of Letters 61 to 90",
+          "l": "Letters of Peter Damian"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Peter Damian, Letters",
+        "of": 6,
+        "vol": 3
+      },
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226385.jpg?auto=format&w=600",
+      "cover": "fotcmc-003.webp",
+      "cw": 240,
+      "ch": 335
+    },
+    {
+      "id": "fotcmc-004",
+      "s": "fotcmc",
+      "n": 4,
+      "t": "Wisdom's Watch upon the Hours",
+      "st": "",
+      "by": [
+        "Henry Suso"
+      ],
+      "tr": [
+        "Edmund Colledge"
+      ],
+      "y": 1994,
+      "isbn13": "9780813226422",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226422.jpg?auto=format&w=600",
+      "cover": "fotcmc-004.webp",
+      "cw": 240,
+      "ch": 335
+    },
+    {
+      "id": "fotcmc-005",
+      "s": "fotcmc",
+      "n": 5,
+      "t": "Letters 91-120",
+      "st": "",
+      "by": [
+        "Peter Damian"
+      ],
+      "tr": [
+        "Owen J. Blum"
+      ],
+      "y": 1998,
+      "isbn13": "9780813226392",
+      "works": [
+        {
+          "w": "pld-7585",
+          "c": "part",
+          "r": "Some of Letters 91 to 120",
+          "l": "Letters of Peter Damian"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Peter Damian, Letters",
+        "of": 6,
+        "vol": 4
+      },
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226392.jpg?auto=format&w=600",
+      "cover": "fotcmc-005.webp",
+      "cw": 240,
+      "ch": 335
+    },
+    {
+      "id": "fotcmc-006",
+      "s": "fotcmc",
+      "n": 6,
+      "t": "Letters 121-150",
+      "st": "",
+      "by": [
+        "Peter Damian"
+      ],
+      "tr": [
+        "Owen J. Blum"
+      ],
+      "y": 2004,
+      "isbn13": "9780813226408",
+      "works": [
+        {
+          "w": "pld-7585",
+          "c": "part",
+          "r": "Some of Letters 121 to 150",
+          "l": "Letters of Peter Damian"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Peter Damian, Letters",
+        "of": 6,
+        "vol": 5
+      },
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226408.jpg?auto=format&w=600",
+      "cover": "fotcmc-006.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "fotcmc-007",
+      "s": "fotcmc",
+      "n": 7,
+      "t": "Letters 151-180",
+      "st": "",
+      "by": [
+        "Peter Damian"
+      ],
+      "tr": [
+        "Owen J. Blum",
+        "Irven M. Resnick"
+      ],
+      "y": 2005,
+      "isbn13": "9780813226279",
+      "works": [
+        {
+          "w": "pld-7585",
+          "c": "part",
+          "r": "Some of Letters 151 to 180",
+          "l": "Letters of Peter Damian"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Peter Damian, Letters",
+        "of": 6,
+        "vol": 6
+      },
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226279.jpg?auto=format&w=600",
+      "cover": "fotcmc-007.webp",
+      "cw": 240,
+      "ch": 334
+    },
+    {
+      "id": "fotcmc-008",
+      "s": "fotcmc",
+      "n": 8,
+      "t": "Dialogue against the Jews",
+      "st": "",
+      "by": [
+        "Petrus Alfonsi"
+      ],
+      "tr": [
+        "Irven M. Resnick"
+      ],
+      "y": 2006,
+      "isbn13": "9780813226415",
+      "works": [
+        {
+          "w": "pld-7472",
+          "c": "whole",
+          "r": "",
+          "l": "Dialogue against the Jews"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226415.jpg?auto=format&w=600",
+      "cover": "fotcmc-008.webp",
+      "cw": 240,
+      "ch": 380
+    },
+    {
+      "id": "fotcmc-009",
+      "s": "fotcmc",
+      "n": 9,
+      "t": "Questions concerning Aristotle's On Animals",
+      "st": "",
+      "by": [
+        "Albert the Great"
+      ],
+      "tr": [
+        "Irven M. Resnick",
+        "Kenneth F. Kitchell Jr."
+      ],
+      "y": 2008,
+      "isbn13": "9780813215198",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813215198.jpg?auto=format&w=600",
+      "cover": "fotcmc-009.webp",
+      "cw": 240,
+      "ch": 335
+    },
+    {
+      "id": "fotcmc-010",
+      "s": "fotcmc",
+      "n": 10,
+      "t": "On the Body and Blood of the Lord",
+      "st": "",
+      "by": [
+        "Lanfranc of Canterbury",
+        "Guitmund of Aversa"
+      ],
+      "tr": [
+        "Mark G. Vaillancourt"
+      ],
+      "y": 2009,
+      "isbn13": "9780813228181",
+      "works": [
+        {
+          "w": "pld-6307",
+          "c": "whole",
+          "r": "",
+          "l": "On the Body and Blood of the Lord"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813216782.jpg?auto=format&w=600",
+      "cover": "fotcmc-010.webp",
+      "cw": 240,
+      "ch": 389
+    },
+    {
+      "id": "fotcmc-011",
+      "s": "fotcmc",
+      "n": 11,
+      "t": "The Academic Sermons",
+      "st": "",
+      "by": [
+        "Thomas Aquinas"
+      ],
+      "tr": [
+        "Mark-Robin Hoogland"
+      ],
+      "y": 2010,
+      "isbn13": "9780813228198",
+      "works": [
+        {
+          "w": "aq-puer-131",
+          "c": "whole",
+          "r": "",
+          "l": "The Boy Jesus"
+        },
+        {
+          "w": "aq-eccerex-128",
+          "c": "whole",
+          "r": "",
+          "l": "Behold Your King"
+        },
+        {
+          "w": "aq-osanna-127",
+          "c": "whole",
+          "r": "",
+          "l": "Hosanna to the Son of David"
+        },
+        {
+          "w": "aq-abiciamus-126",
+          "c": "whole",
+          "r": "",
+          "l": "Let Us Throw Off the Works of Darkness"
+        },
+        {
+          "w": "aq-coelum-129",
+          "c": "whole",
+          "r": "",
+          "l": "Heaven and Earth"
+        },
+        {
+          "w": "aq-ecceego-130",
+          "c": "whole",
+          "r": "",
+          "l": "Behold I Send My Angel before Your Face"
+        },
+        {
+          "w": "aq-exiit-132",
+          "c": "whole",
+          "r": "",
+          "l": "A Sower Went Out"
+        },
+        {
+          "w": "aq-petite-133",
+          "c": "whole",
+          "r": "",
+          "l": "Ask, and You Will Receive"
+        },
+        {
+          "w": "aq-emitte-134",
+          "c": "whole",
+          "r": "",
+          "l": "Send Out Your Spirit"
+        },
+        {
+          "w": "aq-seraphim-135",
+          "c": "whole",
+          "r": "",
+          "l": "Upon It Stood the Seraphim"
+        },
+        {
+          "w": "aq-homo-fecit-136",
+          "c": "whole",
+          "r": "",
+          "l": "Someone Made a Great Dinner"
+        },
+        {
+          "w": "aq-attendite-137",
+          "c": "whole",
+          "r": "",
+          "l": "Beware of the False Prophets"
+        },
+        {
+          "w": "aq-homoerat-138",
+          "c": "whole",
+          "r": "",
+          "l": "There Was a Certain Rich Man"
+        },
+        {
+          "w": "aq-inveni-139",
+          "c": "whole",
+          "r": "",
+          "l": "I Have Found David"
+        },
+        {
+          "w": "aq-lux-140",
+          "c": "whole",
+          "r": "",
+          "l": "A Light Has Gone Up for the Just"
+        },
+        {
+          "w": "aq-germinet-141",
+          "c": "whole",
+          "r": "",
+          "l": "Let the Earth Bring Forth"
+        },
+        {
+          "w": "aq-beati-142",
+          "c": "whole",
+          "r": "",
+          "l": "Happy Those Who Live in Your House"
+        },
+        {
+          "w": "aq-beata-143",
+          "c": "whole",
+          "r": "",
+          "l": "Happy the Nation whose Lord is its God"
+        },
+        {
+          "w": "aq-beatus-144",
+          "c": "whole",
+          "r": "",
+          "l": "Happy the Man Whose Help is from You"
+        },
+        {
+          "w": "aq-veniet-124",
+          "c": "whole",
+          "r": "",
+          "l": "He Who is Desired"
+        },
+        {
+          "w": "aq-lauda-125",
+          "c": "whole",
+          "r": "",
+          "l": "Sing Praise and Be Glad"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813217284.jpg?auto=format&w=600",
+      "cover": "fotcmc-011.webp",
+      "cw": 240,
+      "ch": 378
+    },
+    {
+      "id": "fotcmc-012",
+      "s": "fotcmc",
+      "n": 12,
+      "t": "Commentary on the Epistle to the Romans",
+      "st": "",
+      "by": [
+        "Peter Abelard"
+      ],
+      "tr": [
+        "Steven R. Cartwright"
+      ],
+      "y": 2011,
+      "isbn13": "9780813228204",
+      "works": [
+        {
+          "w": "pld-7459",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on the Epistle to the Romans"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813219172.jpg?auto=format&w=600",
+      "cover": "fotcmc-012.webp",
+      "cw": 240,
+      "ch": 381
+    },
+    {
+      "id": "fotcmc-013",
+      "s": "fotcmc",
+      "n": 13,
+      "t": "On the Cessation of the Laws",
+      "st": "",
+      "by": [
+        "Robert Grosseteste"
+      ],
+      "tr": [
+        "Stephen M. Hildebrand"
+      ],
+      "y": 2012,
+      "isbn13": "9780813228211",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813228211.jpg?auto=format&w=600",
+      "cover": "fotcmc-013.webp",
+      "cw": 240,
+      "ch": 389
+    },
+    {
+      "id": "fotcmc-014",
+      "s": "fotcmc",
+      "n": 14,
+      "t": "Against the Inveterate Obduracy of the Jews",
+      "st": "",
+      "by": [
+        "Peter the Venerable"
+      ],
+      "tr": [
+        "Irven M. Resnick"
+      ],
+      "y": 2013,
+      "isbn13": "9780813228228",
+      "works": [
+        {
+          "w": "pld-7511",
+          "c": "whole",
+          "r": "",
+          "l": "Against the Inveterate Obduracy of the Jews"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1632325622/catholicuniversity_298W/2282.jpg",
+      "cover": "fotcmc-014.webp",
+      "cw": 240,
+      "ch": 381
+    },
+    {
+      "id": "fotcmc-015",
+      "s": "fotcmc",
+      "n": 15,
+      "t": "Questions on Aristotle's Categories",
+      "st": "",
+      "by": [
+        "John Duns Scotus"
+      ],
+      "tr": [
+        "Lloyd A. Newton"
+      ],
+      "y": 2014,
+      "isbn13": "9780813231549",
+      "works": [
+        {
+          "w": "duns-scotus-in-librum-praedicamentorum-quaestiones",
+          "c": "whole",
+          "r": "",
+          "l": "Questions on Aristotle's Categories"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813231549.jpg?auto=format&w=600",
+      "cover": "fotcmc-015.webp",
+      "cw": 240,
+      "ch": 355
+    },
+    {
+      "id": "fotcmc-016",
+      "s": "fotcmc",
+      "n": 16,
+      "t": "Writings Against the Saracens",
+      "st": "",
+      "by": [
+        "Peter the Venerable"
+      ],
+      "tr": [
+        "Irven M. Resnick"
+      ],
+      "y": 2016,
+      "isbn13": "9780813242200",
+      "works": [
+        {
+          "w": "pld-7513",
+          "c": "whole",
+          "r": "",
+          "l": "Against the Sect of the Saracens"
+        },
+        {
+          "w": "pld-7519",
+          "c": "whole",
+          "r": "",
+          "l": "Letter on His Translation"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813228600.jpg?auto=format&w=600",
+      "cover": "fotcmc-016.webp",
+      "cw": 240,
+      "ch": 380
+    },
+    {
+      "id": "fotcmc-017",
+      "s": "fotcmc",
+      "n": 17,
+      "t": "On the Body of the Lord",
+      "st": "",
+      "by": [
+        "Albert the Great"
+      ],
+      "tr": [
+        "Albert Marie Surmanski"
+      ],
+      "y": 2017,
+      "isbn13": "9780813241760",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813229584.jpg?auto=format&w=600",
+      "cover": "fotcmc-017.webp",
+      "cw": 240,
+      "ch": 378
+    },
+    {
+      "id": "fotcmc-018",
+      "s": "fotcmc",
+      "n": 18,
+      "t": "The Book of Divine Works",
+      "st": "",
+      "by": [
+        "Hildegard of Bingen"
+      ],
+      "tr": [
+        "Nathaniel M. Campbell"
+      ],
+      "y": 2018,
+      "isbn13": "9780813234939",
+      "works": [
+        {
+          "w": "pld-5768",
+          "c": "whole",
+          "r": "",
+          "l": "The Book of Divine Works"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1632325482/catholicuniversity_298W/2453.jpg",
+      "cover": "fotcmc-018.webp",
+      "cw": 240,
+      "ch": 380
+    },
+    {
+      "id": "fotcmc-019",
+      "s": "fotcmc",
+      "n": 19,
+      "t": "On Job, Volume 1",
+      "st": "",
+      "by": [
+        "Albert the Great"
+      ],
+      "tr": [
+        "Franklin T. Harkins"
+      ],
+      "y": 2019,
+      "isbn13": "9780813232188",
+      "works": [],
+      "kind": "translation",
+      "set": {
+        "name": "Albert the Great, On Job",
+        "vol": 1,
+        "of": 2
+      },
+      "trad": [],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813232188.jpg?auto=format&w=600",
+      "cover": "fotcmc-019.webp",
+      "cw": 240,
+      "ch": 382
+    },
+    {
+      "id": "fotcmc-020",
+      "s": "fotcmc",
+      "n": 20,
+      "t": "On Resurrection",
+      "st": "",
+      "by": [
+        "Albert the Great"
+      ],
+      "tr": [
+        "Irven M. Resnick",
+        "Franklin T. Harkins"
+      ],
+      "y": 2020,
+      "isbn13": "9780813233079",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813233079.jpg?auto=format&w=600",
+      "cover": "fotcmc-020.webp",
+      "cw": 240,
+      "ch": 381
+    },
+    {
+      "id": "fotcmc-021",
+      "s": "fotcmc",
+      "n": 21,
+      "t": "On the Formation of Clergy",
+      "st": "",
+      "by": [
+        "Hrabanus Maurus"
+      ],
+      "tr": [
+        "Owen M. Phelan"
+      ],
+      "y": 2023,
+      "isbn13": "9780813236391",
+      "works": [
+        {
+          "w": "pld-7811",
+          "c": "whole",
+          "r": "",
+          "l": "On the Formation of Clergy"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1671218950/catholicuniversity_298W/2654.jpg",
+      "cover": "fotcmc-021.webp",
+      "cw": 240,
+      "ch": 377
+    },
+    {
+      "id": "fotcmc-022",
+      "s": "fotcmc",
+      "n": 22,
+      "t": "Commentary on the Song of Songs",
+      "st": "",
+      "by": [
+        "Rupert of Deutz"
+      ],
+      "tr": [
+        "Jieon Kim",
+        "Vittorio Hösle"
+      ],
+      "y": 2024,
+      "isbn13": "9780813237817",
+      "works": [
+        {
+          "w": "pld-8082",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on the Song of Songs"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813237817.jpg?auto=format&w=600",
+      "cover": "fotcmc-022.webp",
+      "cw": 240,
+      "ch": 378
+    },
+    {
+      "id": "fotcmc-023",
+      "s": "fotcmc",
+      "n": 23,
+      "t": "On Job, Volume 2",
+      "st": "",
+      "by": [
+        "Albert the Great"
+      ],
+      "tr": [
+        "Franklin T. Harkins"
+      ],
+      "y": 2025,
+      "isbn13": "9780813239408",
+      "works": [],
+      "kind": "translation",
+      "set": {
+        "name": "Albert the Great, On Job",
+        "vol": 2,
+        "of": 2
+      },
+      "trad": [],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813239408.jpg?auto=format&w=600",
+      "cover": "fotcmc-023.webp",
+      "cw": 240,
+      "ch": 389
+    },
+    {
+      "id": "fotcmc-024",
+      "s": "fotcmc",
+      "n": 24,
+      "t": "The Key to Natural Philosophy",
+      "st": "",
+      "by": [
+        "Honorius Augustodunensis"
+      ],
+      "tr": [
+        "Barbara Newman"
+      ],
+      "y": 2025,
+      "isbn13": "9780813240138",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1790364549/catholicuniversity_298W/3173.jpg",
+      "cover": "fotcmc-024.webp",
+      "cw": 240,
+      "ch": 389
+    },
+    {
+      "id": "fotcmc-025",
+      "s": "fotcmc",
+      "n": 25,
+      "t": "On Laws",
+      "st": "",
+      "by": [
+        "William of Auvergne"
+      ],
+      "tr": [
+        "Seán Murphy"
+      ],
+      "y": 2026,
+      "isbn13": "9780813241708",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813241708.jpg?auto=format&w=600",
+      "cover": "fotcmc-025.webp",
+      "cw": 240,
+      "ch": 389
+    },
+    {
       "id": "rhb-001",
       "s": "rhb",
       "n": 1,
