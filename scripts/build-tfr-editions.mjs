@@ -14,13 +14,13 @@
  * from the publisher's contents and reviewed before they go in; this script only checks and packs them.
  *
  * Links: every book links to Amazon by ISBN-10, which for a printed book is its Amazon id (derived here from the ISBN-13).
- * AMAZON_TAG is the Associates tracking id; empty for now (Ian, 2026-12-07), and setting it re-tags every link on the next build.
+ * AMAZON_TAG is MO's Amazon Associates Store ID (Ian, 2026-12-07); changing it re-tags every link on the next build.
  */
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
-const AMAZON_TAG = "";
+const AMAZON_TAG = "mereorthodo01-20";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const rel = (p) => path.join(root, p);

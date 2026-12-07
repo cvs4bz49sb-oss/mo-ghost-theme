@@ -64,6 +64,7 @@ main.research .moa { --moa-accent: var(--color-secondary, var(--ink)); }
 /* Nothing on a card is clipped: the text wraps and the card grows. */
 .moa .moa-meta { display: block; font-size: 14px; line-height: 1.45; color: var(--moa-muted); }
 .moa .moa-why { display: block; margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--moa-ink); }
+.moa .moa-note { margin: 10px 0 0; font-size: 13px; line-height: 1.4; color: var(--moa-muted); }
 .moa .moa-x { display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--moa-muted); }
 .moa .moa-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 

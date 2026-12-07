@@ -298,6 +298,10 @@
   }
   const flip = () => document.documentElement.classList.contains("flip-2027");
 
+  // Amazon Associates links are paid links: rel="sponsored" (Google's rule for affiliate links).
+  const AMAZON = /^https:\/\/www\.amazon\.com\//;
+  const relOf = (href) => (AMAZON.test(href) ? "sponsored noopener" : "noopener");
+
   function createEditionsPanel() {
     // Staff who switch to the old design, or a cached staff page served to someone else, lose the tab and its panel (STAFF-SWITCH rule 3).
     if (!document.documentElement.classList.contains("flip-2027")) {
@@ -336,7 +340,7 @@
       const s = data.series[b.s];
       const vol = [s ? (s.num === false ? s.short : `${s.short} ${b.n}`) : "", b.set ? `Volume ${b.set[1]}${b.set[2] ? ` of ${b.set[2]}` : ""}` : "", kindOf(b) === "s" ? SUB_ONE[b.sb] || "" : ""].filter(Boolean).join(" · ");
       const cover = b.c
-        ? `<a class="fr-ed-cover" href="${esc(href)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${esc(asset(b.c))}" width="${Number(b.cw)}" height="${Number(b.ch)}" alt="" loading="lazy" decoding="async"></a>`
+        ? `<a class="fr-ed-cover" href="${esc(href)}" target="_blank" rel="${relOf(href)}" tabindex="-1" aria-hidden="true"><img src="${esc(asset(b.c))}" width="${Number(b.cw)}" height="${Number(b.ch)}" alt="" loading="lazy" decoding="async"></a>`
         : "";
       const by = [names(b.by), b.tr.length ? `Translated by ${names(b.tr)}` : "", b.y ? String(b.y) : ""].filter(Boolean).join(" · ");
       // The note says how much of the work; it is left off when it only repeats the link's own words.
@@ -354,7 +358,7 @@
         b.st ? `<p class="fr-ed-st">${highlight(b.st, ts)}</p>` : "",
         `<p class="fr-ed-by">${highlight(by, ts)}</p>`,
         works ? `<ul class="fr-ed-works" aria-label="In the library">${works}</ul>` : "",
-        href ? `<a class="t-btn fr-ed-buy" href="${esc(href)}" target="_blank" rel="noopener">${esc(/^https:\/\/www\.amazon\.com\//.test(href) ? "Buy on Amazon" : `Buy from ${pubOf(b)}`)}<span class="fr-res-sr">: ${esc(b.t)}, opens in a new tab</span></a>` : "",
+        href ? `<a class="t-btn fr-ed-buy" href="${esc(href)}" target="_blank" rel="${relOf(href)}">${esc(AMAZON.test(href) ? "Buy on Amazon" : `Buy from ${pubOf(b)}`)}<span class="fr-res-sr">: ${esc(b.t)}, opens in a new tab</span></a>` : "",
         "</div></li>",
       ].join("");
     }
