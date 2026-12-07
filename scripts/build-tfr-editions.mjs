@@ -122,13 +122,14 @@ for (const b of input.books || []) {
   if (!w.length) noWorks.push(b.id);
   const k = KIND[b.kind || "translation"];
   if (!k) problems.push(`${where}: kind must be translation, edition or study`);
-  if (b.set && !(clean(b.set.name) && Number.isInteger(b.set.vol) && Number.isInteger(b.set.of) && b.set.vol >= 1 && b.set.vol <= b.set.of)) problems.push(`${where}: set needs name, vol and of`);
+  // of is the set's size; null for a set still being published.
+  if (b.set && !(clean(b.set.name) && Number.isInteger(b.set.vol) && b.set.vol >= 1 && (b.set.of == null || (Number.isInteger(b.set.of) && b.set.vol <= b.set.of)))) problems.push(`${where}: set needs name and vol (and of, unless the set is still being published)`);
   for (const e of b.era || []) if (!ERAS.has(e)) problems.push(`${where}: unknown era ${e}`);
   if (k === "s" && b.sub && !SUBS.has(b.sub)) problems.push(`${where}: a contemporary book's type must be biography, study or retelling`);
   books.push({
     id: b.id, s: b.s, n: b.n, t: clean(b.t), st: clean(b.st), by: b.by.map(clean), tr: (b.tr || []).map(clean), y: b.y,
     i13, u, c, cw: c ? b.cw : 0, ch: c ? b.ch : 0, w, k,
-    ...(b.set ? { set: [clean(b.set.name), b.set.vol, b.set.of] } : {}),
+    ...(b.set ? { set: [clean(b.set.name), b.set.vol, b.set.of || 0] } : {}),
     ...(b.pub ? { pub: clean(b.pub) } : {}),
     ...(k === "s" ? { sb: b.sub || "study" } : {}),
     td: (b.trad || []).map(clean), er: b.era || [],
