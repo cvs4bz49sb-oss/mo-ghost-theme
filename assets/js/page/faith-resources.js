@@ -279,7 +279,147 @@
     return { read, write, start, paintControls };
   }
 
-  const panels = Object.values(PANELS).map(createPanel).filter(Boolean);
+  /* ── Translations (2026-12-07, 2027 design only: the tab and panel are flip/new markup) ──────────────────────────────
+     Published translations of the library's works (editions.json). A card is the whole cover, the series and volume, the title,
+     who wrote and who translated it, the works it translates (each a link into the reader, with how much of the work), and the book
+     on Amazon. Grouped by series with no search; ?eq= and ?esort= keep the state. */
+  function createEditionsPanel() {
+    // Staff who switch to the old design, or a cached staff page served to someone else, lose the tab and its panel (STAFF-SWITCH rule 3).
+    if (!document.documentElement.classList.contains("flip-2027")) {
+      ["res-tab-editions", "res-panel-editions"].forEach((id) => { const n = $(id); if (n) n.remove(); });
+      return null;
+    }
+    const $q = $("edQuery"), $clear = $("edClear"), $form = $("edForm"), $sort = $("edSort");
+    const $count = $("edCount"), $results = $("edResults"), $empty = $("edEmpty"), $reset = $("edReset");
+    if (!$q || !$clear || !$form || !$sort || !$count || !$results || !$empty || !$reset) return null;
+    const state = { q: "", sort: "series" };
+    let data = null;
+    const fold = (s) => String(s || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    const terms = (q) => fold(q).match(/[a-z0-9]+/g) || [];
+    const names = (l) => (l.length > 2 ? `${l.slice(0, -1).join(", ")} and ${l[l.length - 1]}` : l.join(" and "));
+    const howMuch = (c, r) => (c === "whole" ? "the whole work" : c === "part" ? r : r ? `selections: ${r}` : "selections");
+    const asset = (p) => (window.moAssetUrl ? window.moAssetUrl(`/assets/${p}`) : `/assets/${p}`);
+    const reader = (slug) => `/the-faith-received/read/?w=${encodeURIComponent(slug)}`;
+
+    function card(b, ts, h) {
+      const href = safeUrl(b.u);
+      const s = data.series[b.s];
+      const vol = s ? `${s.short} ${b.n}` : "";
+      const cover = b.c
+        ? `<a class="fr-ed-cover" href="${esc(href)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${esc(asset(b.c))}" width="${Number(b.cw)}" height="${Number(b.ch)}" alt="" loading="lazy" decoding="async"></a>`
+        : "";
+      const by = [names(b.by), b.tr.length ? `Translated by ${names(b.tr)}` : "", b.y ? String(b.y) : ""].filter(Boolean).join(" · ");
+      // The note says how much of the work; it is left off when it only repeats the link's own words.
+      const works = b.w.map(([slug, c, r, l]) => {
+        const how = howMuch(c, r);
+        const note = how && how.toLowerCase() !== l.toLowerCase() ? ` <span class="fr-ed-how">(${esc(how)})</span>` : "";
+        return `<li><a href="${esc(reader(slug))}">${highlight(l, ts)}</a>${note}</li>`;
+      }).join("");
+      return [
+        `<li class="fr-ed-card${b.c ? "" : " fr-ed-card--nocover"}">`,
+        cover,
+        '<div class="fr-ed-txt">',
+        vol ? `<p class="fr-ed-vol">${esc(vol)}</p>` : "",
+        `<${h} class="fr-ed-t">${highlight(b.t, ts)}</${h}>`,
+        b.st ? `<p class="fr-ed-st">${highlight(b.st, ts)}</p>` : "",
+        `<p class="fr-ed-by">${highlight(by, ts)}</p>`,
+        works ? `<ul class="fr-ed-works" aria-label="In the library">${works}</ul>` : "",
+        href ? `<a class="t-btn fr-ed-buy" href="${esc(href)}" target="_blank" rel="noopener">Buy on Amazon<span class="fr-res-sr">: ${esc(b.t)}, opens in a new tab</span></a>` : "",
+        "</div></li>",
+      ].join("");
+    }
+
+    function results() {
+      const ts = terms(state.q);
+      let list = data.books;
+      if (ts.length) {
+        const last = ts[ts.length - 1];
+        list = list.filter((b) => {
+          const words = fold([b.t, b.st, b.by.join(" "), b.tr.join(" "), b.w.map((x) => x[3]).join(" "), String(b.n), (data.series[b.s] || {}).short].join(" ")).match(/[a-z0-9]+/g) || [];
+          return ts.every((t) => (t === last ? words.some((w) => w.startsWith(t)) : words.includes(t)));
+        });
+      }
+      if (state.sort === "title") list = list.slice().sort((x, y) => x.t.localeCompare(y.t));
+      else if (state.sort === "new") list = list.slice().sort((x, y) => y.y - x.y || x.n - y.n);
+      return { list, ts };
+    }
+
+    function render() {
+      const { list, ts } = results();
+      let html = "";
+      if (!ts.length && state.sort === "series") {
+        for (const [k, s] of Object.entries(data.series)) {
+          const part = list.filter((b) => b.s === k);
+          if (!part.length) continue;
+          html += `<section class="fr-res-section" aria-labelledby="ed-g-${esc(k)}"><h3 class="fr-res-h" id="ed-g-${esc(k)}">${esc(s.t)} <span class="fr-res-n">${part.length.toLocaleString("en-US")}</span></h3><ul class="fr-ed-list">${part.map((b) => card(b, ts, "h4")).join("")}</ul></section>`;
+        }
+      } else {
+        html = `<ul class="fr-ed-list">${list.map((b) => card(b, ts, "h3")).join("")}</ul>`;
+      }
+      $results.innerHTML = list.length ? html : "";
+      $empty.hidden = list.length > 0;
+      $count.textContent = plural(list.length, "translation", "translations");
+      $clear.hidden = !$q.value;
+    }
+
+    function paintControls() {
+      Array.prototype.forEach.call($sort.querySelectorAll("[data-sort]"), (b) => b.setAttribute("aria-pressed", b.dataset.sort === state.sort ? "true" : "false"));
+    }
+    function update() { paintControls(); if (data) render(); writeUrl(); }
+
+    let timer = 0;
+    $q.addEventListener("input", () => {
+      $clear.hidden = !$q.value;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => { state.q = $q.value; update(); }, 120);
+    });
+    $q.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && $q.value) { e.preventDefault(); $q.value = ""; window.clearTimeout(timer); state.q = ""; update(); }
+    });
+    $form.addEventListener("submit", (e) => e.preventDefault());
+    const clearAll = () => { $q.value = ""; window.clearTimeout(timer); state.q = ""; };
+    $clear.addEventListener("click", () => { clearAll(); update(); $q.focus(); });
+    $reset.addEventListener("click", () => { clearAll(); state.sort = "series"; update(); $q.focus(); });
+    $sort.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-sort]");
+      if (!b) return;
+      state.sort = b.dataset.sort;
+      update();
+      const again = $sort.querySelector(`[data-sort="${state.sort}"]`);
+      if (again) again.focus();
+    });
+
+    function read(p) {
+      state.q = (p.get("eq") || "").slice(0, 200);
+      state.sort = ["title", "new"].includes(p.get("esort")) ? p.get("esort") : "series";
+      $q.value = state.q;
+    }
+    function write(p) {
+      if (state.q.trim()) p.set("eq", state.q.trim());
+      if (state.sort !== "series") p.set("esort", state.sort);
+    }
+    function start() {
+      $count.textContent = "Loading the translations…";
+      const path = "/assets/data/faith-received/editions.json";
+      fetch(window.moDataUrl ? window.moDataUrl(path) : path, { credentials: "omit" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => (d && Array.isArray(d.books) && d.series ? d : null))
+        .catch(() => null)
+        .then((d) => {
+          if (!d) {
+            $count.innerHTML = 'The translations did not load. <button type="button" class="fr-res-link" data-retry>Try again</button>';
+            const retry = $count.querySelector("[data-retry]");
+            if (retry) retry.addEventListener("click", start);
+            return;
+          }
+          data = d;
+          render();
+        });
+    }
+    return { read, write, start, paintControls };
+  }
+
+  const panels = Object.values(PANELS).map(createPanel).concat([createEditionsPanel()]).filter(Boolean);
 
   function readUrl() {
     const p = new URLSearchParams(window.location.search);

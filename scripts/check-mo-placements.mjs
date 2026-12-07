@@ -240,6 +240,14 @@ console.log(`namesake exclusions: ${JSON.stringify(P.excluded(A).map((e) => `${e
 ok(M.html([], { id: "e" }) === "", "no essays, no module");
 ok(M.html(null, { id: "e" }) === "", "no list, no module");
 ok(M.html([{ id: "x", t: "Title", u: "javascript:alert(1)", d: "2020-01-01", a: "A" }], { id: "e" }) === "", "an unsafe link draws nothing at all");
+{
+  // A translation (editions.json): the whole cover at its own shape, and the link says where it goes.
+  const book = { id: "pps-044", t: "On the Incarnation", u: "https://www.amazon.com/dp/0881414271", a: "Popular Patristics 44", d: "2011", why: "The whole work", img: "https://example.org/c.webp", cover: true, cw: 240, ch: 360, via: "Amazon" };
+  const out = M.html([book], { id: "b", variant: "rows" });
+  ok(out.includes("moa-img--cover") && out.includes('width="240" height="360"'), "a book cover is drawn at its own shape, not the essay image's 3:2");
+  ok(out.includes("(Amazon, opens in a new tab)") && !out.includes("(Mere Orthodoxy, opens"), "a book row says it opens Amazon");
+  ok(!M.html([{ id: "x", t: "T", u: "https://mereorthodoxy.com/x", d: "2020-01-01", a: "A" }], { id: "e" }).includes("moa-img--cover"), "an essay is never drawn as a cover");
+}
 ok(M.html([{ id: "x", t: "Title", u: "https://mereorthodoxy.com/x/", d: "2020-01-01", a: "A" }], { id: "e" }) !== "", "a safe link draws");
 const forbidden = /(—|undefined|null|\bteaches\b|\bholds\b|\bargues\b|library's (position|view|teaching)|[Gg]ood news)/;
 let rowsChecked = 0;

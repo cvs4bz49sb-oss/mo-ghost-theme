@@ -1,0 +1,159 @@
+#!/usr/bin/env node
+/*
+ * Builds assets/data/faith-received/editions.json: published modern translations of the library's works, and which works each
+ * one translates (2026-12-07). Read by the Translations tab on /the-faith-received/resources/ (faith-resources.js) and by the
+ * "Resources on this work" section on a work's page and in the reader's Research rail (mo-articles-placements.js).
+ *
+ *   node scripts/build-tfr-editions.mjs          write the file and print the report
+ *   node scripts/build-tfr-editions.mjs --check  exit 1 if the file is stale or any row is bad
+ *   node scripts/build-tfr-editions.mjs --live   also check every work slug against the live works index
+ *
+ * Input: scripts/tfr-editions-input.json. One row per book (a published volume), each with the works it translates and how much
+ * of each: whole (the entire work), part (some books or homilies, named in r), selection (excerpts). Rows are matched by hand
+ * from the publisher's contents and reviewed before they go in; this script only checks and packs them.
+ *
+ * Links: every book links to Amazon by ISBN-10, which for a printed book is its Amazon id (derived here from the ISBN-13).
+ * AMAZON_TAG is the Associates tracking id; empty for now (Ian, 2026-12-07), and setting it re-tags every link on the next build.
+ */
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const AMAZON_TAG = "";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const rel = (p) => path.join(root, p);
+const IN = "scripts/tfr-editions-input.json";
+const OUT = "assets/data/faith-received/editions.json";
+const COVERS = "assets/images/flip/tfr-editions/covers/";
+const COVERAGE = new Set(["whole", "part", "selection"]);
+const MAX_BYTES = 400 * 1024;
+
+const input = JSON.parse(readFileSync(rel(IN), "utf8"));
+const problems = [];
+const report = [];
+
+function isbn13ok(s) {
+  if (!/^97[89]\d{10}$/.test(s)) return false;
+  const sum = [...s.slice(0, 12)].reduce((a, d, i) => a + Number(d) * (i % 2 ? 3 : 1), 0);
+  return (10 - (sum % 10)) % 10 === Number(s[12]);
+}
+// 978 ISBN-13 -> ISBN-10 (mod-11 check digit). A 979 ISBN has no ISBN-10.
+function isbn10of(s) {
+  if (!s.startsWith("978")) return "";
+  const core = s.slice(3, 12);
+  const sum = [...core].reduce((a, d, i) => a + Number(d) * (10 - i), 0);
+  const c = (11 - (sum % 11)) % 11;
+  return core + (c === 10 ? "X" : String(c));
+}
+const amazon = (i10) => `https://www.amazon.com/dp/${i10}${AMAZON_TAG ? `?tag=${encodeURIComponent(AMAZON_TAG)}` : ""}`;
+const clean = (s) => String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+
+const series = {};
+for (const [k, s] of Object.entries(input.series || {})) {
+  if (!/^[a-z]+$/.test(k) || !clean(s.t) || !clean(s.short) || !clean(s.p)) problems.push(`series ${k}: needs t, short and p`);
+  series[k] = { t: clean(s.t), short: clean(s.short), p: clean(s.p) };
+}
+
+const books = [];
+const byWork = {};
+const seenId = new Set();
+const seenNum = new Set();
+let links = 0;
+const cov = { whole: 0, part: 0, selection: 0 };
+const noWorks = [];
+const noCover = [];
+
+for (const b of input.books || []) {
+  const where = `book ${b.id || "(no id)"}`;
+  if (!/^[a-z]+-\d{3}[a-z]?$/.test(b.id || "")) problems.push(`${where}: id must look like pps-001`);
+  if (seenId.has(b.id)) problems.push(`${where}: duplicate id`);
+  seenId.add(b.id);
+  if (!series[b.s]) problems.push(`${where}: unknown series ${b.s}`);
+  const numKey = `${b.s}|${b.n}`;
+  if (!Number.isInteger(b.n) || b.n < 1) problems.push(`${where}: n must be the volume number`);
+  if (seenNum.has(numKey)) problems.push(`${where}: volume ${b.n} appears twice`);
+  seenNum.add(numKey);
+  if (!clean(b.t)) problems.push(`${where}: no title`);
+  for (const f of ["t", "st"]) if (/—/.test(b[f] || "")) problems.push(`${where}: em dash in ${f}`);
+  if (!Array.isArray(b.by) || !b.by.length) problems.push(`${where}: no author`);
+  // 0 = the year is not verified; the year is then left off the card.
+  if (!Number.isInteger(b.y) || (b.y !== 0 && (b.y < 1900 || b.y > 2100))) problems.push(`${where}: year`);
+  const i13 = String(b.isbn13 || "");
+  let u = "";
+  if (!isbn13ok(i13)) problems.push(`${where}: ISBN-13 ${i13 || "(none)"} fails its checksum`);
+  else {
+    const i10 = isbn10of(i13);
+    if (!i10) problems.push(`${where}: ${i13} has no ISBN-10, so no Amazon id`);
+    else u = amazon(i10);
+  }
+  let c = "";
+  if (b.cover) {
+    if (!/^[a-z0-9-]+\.webp$/.test(b.cover)) problems.push(`${where}: cover must be a .webp file name`);
+    else if (!existsSync(rel(COVERS + b.cover))) problems.push(`${where}: cover ${b.cover} is not in ${COVERS}`);
+    else if (!(b.cw > 0 && b.ch > 0)) problems.push(`${where}: cover needs cw and ch`);
+    else c = `images/flip/tfr-editions/covers/${b.cover}`;
+  } else noCover.push(b.id);
+
+  const w = [];
+  const seenW = new Set();
+  for (const x of b.works || []) {
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(x.w || "")) { problems.push(`${where}: bad work slug ${x.w}`); continue; }
+    if (seenW.has(x.w)) { problems.push(`${where}: work ${x.w} listed twice`); continue; }
+    seenW.add(x.w);
+    if (!COVERAGE.has(x.c)) problems.push(`${where}: ${x.w} coverage must be whole, part or selection`);
+    if (x.c === "part" && !clean(x.r)) problems.push(`${where}: ${x.w} is part of the work; name which part in r`);
+    if (!clean(x.l)) problems.push(`${where}: ${x.w} needs a link label in l`);
+    cov[x.c] = (cov[x.c] || 0) + 1;
+    links++;
+    w.push([x.w, x.c, clean(x.r), clean(x.l)]);
+  }
+  if (!w.length) noWorks.push(b.id);
+  books.push({
+    id: b.id, s: b.s, n: b.n, t: clean(b.t), st: clean(b.st), by: b.by.map(clean), tr: (b.tr || []).map(clean), y: b.y,
+    i13, u, c, cw: c ? b.cw : 0, ch: c ? b.ch : 0, w,
+  });
+}
+books.sort((x, y) => (x.s < y.s ? -1 : x.s > y.s ? 1 : x.n - y.n));
+books.forEach((b, i) => b.w.forEach(([slug]) => (byWork[slug] ||= []).push(i)));
+
+const out = {
+  v: 1,
+  note: `Built by scripts/build-tfr-editions.mjs from ${IN}. Do not edit by hand. Published translations of the library's works. Book keys: s series, n volume, t title, st subtitle, by authors, tr translators, y year, i13 ISBN-13, u Amazon link, c cover, w [work slug, coverage, which part, link label]. byWork: work slug -> book indexes.`,
+  series,
+  books,
+  byWork,
+};
+const json = `${JSON.stringify(out)}\n`;
+if (Buffer.byteLength(json) > MAX_BYTES) problems.push(`${OUT} is ${Buffer.byteLength(json)} bytes, over ${MAX_BYTES}`);
+
+if (process.argv.includes("--live")) {
+  const r = await fetch("https://mo-tfr-library.mo-podcast-feed.workers.dev/v1/works-index.json", { headers: { "User-Agent": "curl/8.7.1" } });
+  if (!r.ok) problems.push(`live works index: HTTP ${r.status}`);
+  else {
+    const idx = await r.json();
+    const slugs = new Set((idx.works || []).map((x) => x.slug));
+    for (const s of Object.keys(byWork)) if (!slugs.has(s)) problems.push(`work ${s} is not in the live works index`);
+    report.push(`  live works index: ${slugs.size} works, ${Object.keys(byWork).length} used`);
+  }
+}
+
+report.unshift(
+  `${books.length} books, ${Object.keys(byWork).length} works, ${links} links (whole ${cov.whole}, part ${cov.part}, selection ${cov.selection})`,
+  `  no library work yet: ${noWorks.length ? noWorks.join(", ") : "none"}`,
+  `  no cover: ${noCover.length ? noCover.join(", ") : "none"}`,
+  `  ${Buffer.byteLength(json).toLocaleString("en-US")} bytes`,
+);
+
+if (process.argv.includes("--check")) {
+  const now = existsSync(rel(OUT)) ? readFileSync(rel(OUT), "utf8") : "";
+  if (now !== json) problems.push(`${OUT} is stale: run node scripts/build-tfr-editions.mjs`);
+} else if (!problems.length) {
+  writeFileSync(rel(OUT), json);
+}
+console.log(report.join("\n"));
+if (problems.length) {
+  console.error(`\n${problems.length} problem(s):\n  ${problems.join("\n  ")}`);
+  process.exit(1);
+}
+console.log(process.argv.includes("--check") ? "ok  editions" : `wrote ${OUT}`);

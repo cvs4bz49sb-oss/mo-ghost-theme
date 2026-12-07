@@ -91,6 +91,35 @@
   const providers = [];
   const register = (p) => { if (p && p.id && typeof p.items === "function" && !providers.some((x) => x.id === p.id)) providers.push(p); };
   register({ id: "articles", label: "Mere Orthodoxy articles", items: (slug, ctx) => P.work(ALL, slug, ctx) });
+  /* Published translations of the work (editions.json, scripts/build-tfr-editions.mjs). 2027 design only until the flip. Each row is
+     the book on Amazon, its whole cover, the series and volume, and how much of this work it translates. */
+  let edP = null;
+  const editions = () => {
+    if (!edP) {
+      const p = "/assets/data/faith-received/editions.json";
+      const url = SELF_V ? `${p}?v=${SELF_V}` : (window.moDataUrl ? window.moDataUrl(p) : p);
+      edP = fetch(url, { credentials: "omit" }).then((r) => (r.ok ? r.json() : null))
+        .then((d) => (d && Array.isArray(d.books) && d.byWork && d.series ? d : null)).catch(() => null);
+    }
+    return edP;
+  };
+  const absAsset = (p) => { try { return new URL(window.moAssetUrl ? window.moAssetUrl(`/assets/${p}`) : `/assets/${p}`, window.location.href).href; } catch (e) { return ""; } };
+  const names = (list) => (list.length > 2 ? `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}` : list.join(" and "));
+  const howMuch = (c, r) => (c === "whole" ? "The whole work" : c === "part" ? r : r ? `Selections: ${r}` : "Selections");
+  register({
+    id: "editions",
+    label: "Translations in print",
+    items: (slug) => (!document.documentElement.classList.contains("flip-2027") ? [] : editions().then((d) => (!d || !d.byWork[slug] ? [] : d.byWork[slug].map((i) => {
+      const b = d.books[i];
+      const s = d.series[b.s];
+      const link = b.w.find((x) => x[0] === slug);
+      const tr = b.tr.length ? ` · Translated by ${names(b.tr)}` : "";
+      return {
+        id: b.id, t: b.t, u: b.u, a: s ? `${s.short} ${b.n}` : "", d: b.y ? String(b.y) : "", why: `${howMuch(link[1], link[2])}${tr}`,
+        img: b.c ? absAsset(b.c) : "", cover: true, cw: b.cw, ch: b.ch, via: "Amazon",
+      };
+    })))),
+  });
   const imageOf = (a, w) => a.img || ALL.image(a, w);
   // Everything the library can show for a work: [{ id, label, items }] without the kinds that have nothing, and where "See all" goes.
   function gather(slug) {
@@ -100,7 +129,10 @@
       return Promise.all(providers.map((p) => Promise.resolve().then(() => p.items(slug, ctx)).catch(() => []).then((items) => ({ id: p.id, label: p.label, items: items || [] }))))
         .then((kinds) => {
           const words = P.searchWords(A, slug, ctx);
-          return { kinds: kinds.filter((k) => k.items.length), allHref: `/the-faith-received/resources/${words ? `?q=${encodeURIComponent(words)}` : ""}#articles` };
+          const have = kinds.filter((k) => k.items.length);
+          // A work with translations and no essays sends "See all" to the Translations tab rather than an empty Articles search.
+          const onlyBooks = have.length && have.every((k) => k.id === "editions");
+          return { kinds: have, books: have.some((k) => k.id === "editions"), allHref: onlyBooks ? "/the-faith-received/resources/#editions" : `/the-faith-received/resources/${words ? `?q=${encodeURIComponent(words)}` : ""}#articles` };
         });
     });
   }
@@ -241,7 +273,7 @@
             if (!g.kinds.length) { state.work = `${slug}|none`; return; }
             const now = document.querySelector("main.research-work");
             if (!now || hashWork() !== slug || now.querySelector('[data-moa-host="moa-work"]')) return;
-            const host = MOD.mountAt((el) => now.append(el), [], { id: "moa-work", kinds: g.kinds, image: imageOf, title: "Resources on this work", tag: "h2", allHref: g.allHref, allLabel: "See all resources" });
+            const host = MOD.mountAt((el) => now.append(el), [], { id: "moa-work", kinds: g.kinds, image: imageOf, title: "Resources on this work", tag: "h2", ...(g.books ? { eyebrow: "" } : {}), allHref: g.allHref, allLabel: "See all resources" });
             if (host) host.dataset.moaFor = slug;
           });
         }

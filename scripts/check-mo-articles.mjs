@@ -400,10 +400,13 @@ test("every id the page script looks up is in the template, for both panels", ()
   assert.ok(names.size >= 9, `found only ${names.size} ids`);
   for (const prefix of ["res", "pod"]) for (const n of names) assert.ok(new RegExp(`id="${prefix}${n}"`).test(tpl), `#${prefix}${n} is not in custom-faith-resources.hbs`);
 });
-test("one real tablist with the Articles and Podcasts tabs, each with its panel", () => {
+test("one real tablist with the Articles, Podcasts and Translations tabs, each with its panel", () => {
   assert.equal((tpl.match(/role="tablist"/g) || []).length, 1);
-  assert.equal((tpl.match(/role="tab"/g) || []).length, 2);
-  for (const k of ["articles", "podcasts"]) {
+  assert.equal((tpl.match(/role="tab"/g) || []).length, 3);
+  // Translations (2026-12-07) is 2027 design only until the flip: its tab and panel are flip/new markup.
+  assert.match(tpl, /\{\{#> flip\/new\}\}<button type="button" role="tab"[^>]*data-k="editions">Translations<\/button>\{\{\/flip\/new\}\}/);
+  assert.match(tpl, /\{\{#> flip\/new\}\}\s*<div role="tabpanel"[^>]*id="res-panel-editions"[^>]*hidden/);
+  for (const k of ["articles", "podcasts", "editions"]) {
     assert.match(tpl, new RegExp(`role="tab"[^>]*aria-controls="res-panel-${k}"`));
     assert.match(tpl, new RegExp(`role="tabpanel"[^>]*id="res-panel-${k}"[^>]*aria-labelledby="res-tab-${k}"`));
   }
