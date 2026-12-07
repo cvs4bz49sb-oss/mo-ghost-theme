@@ -75,8 +75,7 @@
       "t": "B&H Theological Foundations",
       "short": "Theological Foundations",
       "p": "B&H Academic",
-      "num": false,
-      "kind": "study"
+      "num": false
     },
     "vsc": {
       "t": "Vintage Spiritual Classics",
@@ -3314,6 +3313,758 @@
       "cover": "crossway-003.webp",
       "cw": 240,
       "ch": 336
+    },
+    {
+      "id": "toc-001",
+      "s": "toc",
+      "n": 1,
+      "t": "Warfield on the Christian Life",
+      "st": "Living in Light of the Gospel",
+      "by": [
+        "Fred G. Zaspel"
+      ],
+      "tr": [],
+      "y": 2012,
+      "isbn13": "9781433543197",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/78119fbe429568fe816cc211ca3a5f6b83703515.jpg",
+      "cover": "toc-001.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "toc-002",
+      "s": "toc",
+      "n": 2,
+      "t": "Schaeffer on the Christian Life",
+      "st": "Countercultural Spirituality",
+      "by": [
+        "William Edgar"
+      ],
+      "tr": [],
+      "y": 2013,
+      "isbn13": "9781433531392",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/4469ff701692d3f521fd4ef8bb700904b6994e55.jpg",
+      "cover": "toc-002.webp",
+      "cw": 240,
+      "ch": 335
+    },
+    {
+      "id": "toc-003",
+      "s": "toc",
+      "n": 3,
+      "t": "Bonhoeffer on the Christian Life",
+      "st": "From the Cross, for the World",
+      "by": [
+        "Stephen J. Nichols"
+      ],
+      "tr": [],
+      "y": 2013,
+      "isbn13": "9781433511882",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/c4fc265bdc40c2a3826a5a6f5bee91f426f4ec0d.jpg",
+      "cover": "toc-003.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "toc-004",
+      "s": "toc",
+      "n": 4,
+      "t": "Wesley on the Christian Life",
+      "st": "The Heart Renewed in Love",
+      "by": [
+        "Fred Sanders"
+      ],
+      "tr": [],
+      "y": 2013,
+      "isbn13": "9781433515644",
+      "works": [
+        {
+          "w": "john-wesley-works-vol-5",
+          "c": "about",
+          "r": "",
+          "l": "Works of John Wesley, volume 5 (sermons)"
+        },
+        {
+          "w": "john-wesley-works-vol-6",
+          "c": "about",
+          "r": "",
+          "l": "Works of John Wesley, volume 6 (sermons)"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://static.crossway.org/studio-files/media/c29babb3bc554f7142a97ee6525875230d034bd5.jpg",
+      "cover": "toc-004.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "toc-005",
+      "s": "toc",
+      "n": 5,
+      "t": "Calvin on the Christian Life",
+      "st": "Glorifying and Enjoying God Forever",
+      "by": [
+        "Michael Horton"
+      ],
+      "tr": [],
+      "y": 2014,
+      "isbn13": "9781433539565",
+      "works": [
+        {
+          "w": "calvin-institutes-of-the-christian-religion",
+          "c": "about",
+          "r": "",
+          "l": "Institutes of the Christian Religion"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://static.crossway.org/studio-files/media/c9da6bfc94a0e9bda2718d1810a57f19561995e2.jpg",
+      "cover": "toc-005.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "toc-006",
+      "s": "toc",
+      "n": 6,
+      "t": "Edwards on the Christian Life",
+      "st": "Alive to the Beauty of God",
+      "by": [
+        "Dane Ortlund"
+      ],
+      "tr": [],
+      "y": 2014,
+      "isbn13": "9781433535055",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/c23320413f16554ffac5bb7f6a4d0be14201326e.jpg",
+      "cover": "toc-006.webp",
+      "cw": 240,
+      "ch": 337
+    },
+    {
+      "id": "toc-007",
+      "s": "toc",
+      "n": 7,
+      "t": "Luther on the Christian Life",
+      "st": "Cross and Freedom",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "y": 2015,
+      "isbn13": "9781433525025",
+      "works": [
+        {
+          "w": "luther-wa-schriften-7",
+          "c": "about",
+          "r": "",
+          "l": "Weimar Edition, volume 7 (The Freedom of a Christian)"
+        },
+        {
+          "w": "luther-wa-schriften-40-i",
+          "c": "about",
+          "r": "",
+          "l": "Weimar Edition, volume 40.1 (Galatians)"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Lutheran"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://static.crossway.org/studio-files/media/1836a45d1517a498267df504a3fd2a2632382808.jpg",
+      "cover": "toc-007.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "toc-008",
+      "s": "toc",
+      "n": 8,
+      "t": "Newton on the Christian Life",
+      "st": "To Live Is Christ",
+      "by": [
+        "Tony Reinke"
+      ],
+      "tr": [],
+      "y": 2015,
+      "isbn13": "9781433539718",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/6c42f293e4e3b136089aa2d720589547b9983fc6.jpg",
+      "cover": "toc-008.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "toc-009",
+      "s": "toc",
+      "n": 9,
+      "t": "Packer on the Christian Life",
+      "st": "Knowing God in Christ, Walking by the Spirit",
+      "by": [
+        "Sam Storms"
+      ],
+      "tr": [],
+      "y": 2015,
+      "isbn13": "9781433539527",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/8f33add462f24adb3fa0e48b62a782035ab655c1.jpg",
+      "cover": "toc-009.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "toc-010",
+      "s": "toc",
+      "n": 10,
+      "t": "Bavinck on the Christian Life",
+      "st": "Following Jesus in Faithful Service",
+      "by": [
+        "John Bolt"
+      ],
+      "tr": [],
+      "y": 2015,
+      "isbn13": "9781433540745",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/317a215689a8f798b8ca6c043516030a83643c83.jpg",
+      "cover": "toc-010.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "toc-011",
+      "s": "toc",
+      "n": 11,
+      "t": "Owen on the Christian Life",
+      "st": "Living for the Glory of God in Christ",
+      "by": [
+        "Matthew Barrett",
+        "Michael A. G. Haykin"
+      ],
+      "tr": [],
+      "y": 2015,
+      "isbn13": "9781433537288",
+      "works": [
+        {
+          "w": "eebo-26109",
+          "c": "about",
+          "r": "",
+          "l": "Of Communion with God"
+        },
+        {
+          "w": "eebo-32524",
+          "c": "about",
+          "r": "",
+          "l": "Of the Mortification of Sin in Believers"
+        },
+        {
+          "w": "eebo-35225",
+          "c": "about",
+          "r": "",
+          "l": "Indwelling Sin in Believers"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://static.crossway.org/studio-files/media/5240b9fb14c22484e7d67f6893de37822bd3df2a.jpg",
+      "cover": "toc-011.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "toc-012",
+      "s": "toc",
+      "n": 12,
+      "t": "Augustine on the Christian Life",
+      "st": "Transformed by the Power of God",
+      "by": [
+        "Gerald Bray"
+      ],
+      "tr": [],
+      "y": 2015,
+      "isbn13": "9781433544941",
+      "works": [
+        {
+          "w": "pld-2722",
+          "c": "about",
+          "r": "",
+          "l": "Confessions"
+        },
+        {
+          "w": "pld-2755",
+          "c": "about",
+          "r": "",
+          "l": "The City of God"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://static.crossway.org/studio-files/media/c4cb2d68a903e391aa32eace5deb7bd05419d62e.jpg",
+      "cover": "toc-012.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "toc-013",
+      "s": "toc",
+      "n": 13,
+      "t": "Spurgeon on the Christian Life",
+      "st": "Alive in Christ",
+      "by": [
+        "Michael Reeves"
+      ],
+      "tr": [],
+      "y": 2018,
+      "isbn13": "9781433543876",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/258fc42a69f17b5e18c9553216ad7d41aba778b1.jpg",
+      "cover": "toc-013.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "toc-014",
+      "s": "toc",
+      "n": 14,
+      "t": "Lloyd-Jones on the Christian Life",
+      "st": "Doctrine and Life as Fuel and Fire",
+      "by": [
+        "Jason C. Meyer"
+      ],
+      "tr": [],
+      "y": 2018,
+      "isbn13": "9781433545276",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/daf9c678994d15dacbb68eb2c3ba5fa5fb287abb.jpg",
+      "cover": "toc-014.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "toc-015",
+      "s": "toc",
+      "n": 15,
+      "t": "Lewis on the Christian Life",
+      "st": "Becoming Truly Human in the Presence of God",
+      "by": [
+        "Joe Rigney"
+      ],
+      "tr": [],
+      "y": 2018,
+      "isbn13": "9781433550553",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/5c615acf68131c7d19bd5c2f9b080f8724918b94.jpg",
+      "cover": "toc-015.webp",
+      "cw": 240,
+      "ch": 334
+    },
+    {
+      "id": "toc-016",
+      "s": "toc",
+      "n": 16,
+      "t": "Stott on the Christian Life",
+      "st": "Between Two Worlds",
+      "by": [
+        "Tim Chester"
+      ],
+      "tr": [],
+      "y": 2020,
+      "isbn13": "9781433560576",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/21e974f68fb28a780110e0277bdf757c61533869.jpg",
+      "cover": "toc-016.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "toc-017",
+      "s": "toc",
+      "n": 17,
+      "t": "Grimké on the Christian Life",
+      "st": "Christian Vitality for the Church and World",
+      "by": [
+        "Drew Martin"
+      ],
+      "tr": [],
+      "y": 2025,
+      "isbn13": "9781433582349",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/e462225d77cbfd90a9281457ea8399142d85fe6f.jpg",
+      "cover": "toc-017.webp",
+      "cw": 240,
+      "ch": 337
+    },
+    {
+      "id": "toc-018",
+      "s": "toc",
+      "n": 18,
+      "t": "Whitefield on the Christian Life",
+      "st": "New Birth to Enjoy God",
+      "by": [
+        "Tom Schwanda",
+        "Ian Maddock"
+      ],
+      "tr": [],
+      "y": 2025,
+      "isbn13": "9781433566042",
+      "works": [
+        {
+          "w": "george-whitefield-sermons-on-various-subjects-1740",
+          "c": "about",
+          "r": "",
+          "l": "Sermons on Various Subjects"
+        },
+        {
+          "w": "george-whitefield-eighteen-sermons-preached-by-the-late-rev",
+          "c": "about",
+          "r": "",
+          "l": "Eighteen Sermons"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://static.crossway.org/studio-files/media/4cca07481a6640e96e501ef41b546791fcdbf27b.jpg",
+      "cover": "toc-018.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "toc-019",
+      "s": "toc",
+      "n": 19,
+      "t": "Ryle on the Christian Life",
+      "st": "Growing in Grace",
+      "by": [
+        "Andrew Atherstone"
+      ],
+      "tr": [],
+      "y": 2025,
+      "isbn13": "9781433567346",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/7eb5df1da4338a7cd303223bcea2ce443a902d38.jpg",
+      "cover": "toc-019.webp",
+      "cw": 240,
+      "ch": 337
+    },
+    {
+      "id": "bhtf-001",
+      "s": "bhtf",
+      "n": 1,
+      "t": "Augustine",
+      "st": "On Christian Doctrine and Selected Introductory Works",
+      "by": [
+        "Augustine of Hippo"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781087770314",
+      "works": [
+        {
+          "w": "pld-2765",
+          "c": "whole",
+          "r": "",
+          "l": "On Christian Doctrine"
+        },
+        {
+          "w": "pld-2841",
+          "c": "whole",
+          "r": "",
+          "l": "First Sermon on the Creed"
+        },
+        {
+          "w": "pld-2770",
+          "c": "whole",
+          "r": "",
+          "l": "On Faith and the Creed"
+        },
+        {
+          "w": "pld-2801",
+          "c": "whole",
+          "r": "",
+          "l": "On the Spirit and the Letter"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2022/04/9781087770314-scaled-scaled-1000x1500.png",
+      "cover": "bhtf-001.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bhtf-002",
+      "s": "bhtf",
+      "n": 2,
+      "t": "John Calvin",
+      "st": "Commentary on Romans",
+      "by": [
+        "John Calvin"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781087770451",
+      "works": [
+        {
+          "w": "calvin-commentary-on-romans",
+          "c": "whole",
+          "r": "",
+          "l": "Commentary on Romans"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2022/04/9781087770451-scaled-scaled-1000x1500.png",
+      "cover": "bhtf-002.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bhtf-003",
+      "s": "bhtf",
+      "n": 3,
+      "t": "Baptist Confessions, Covenants, and Catechisms",
+      "st": "",
+      "by": [
+        "Various (Baptist and Anabaptist confessions, church covenants and catechisms, 1527-2000)"
+      ],
+      "tr": [],
+      "y": 2026,
+      "isbn13": "9781087770437",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2025/08/9781087770437-1000x1500.png",
+      "cover": "bhtf-003.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bhtf-004",
+      "s": "bhtf",
+      "n": 4,
+      "t": "John Wesley",
+      "st": "",
+      "by": [
+        "John Wesley"
+      ],
+      "tr": [],
+      "y": 2026,
+      "isbn13": "9781087770475",
+      "works": [
+        {
+          "w": "john-wesley-works-vol-1",
+          "c": "selection",
+          "r": "",
+          "l": "Works of John Wesley, volume 1"
+        },
+        {
+          "w": "john-wesley-works-vol-5",
+          "c": "selection",
+          "r": "",
+          "l": "Works of John Wesley, volume 5"
+        },
+        {
+          "w": "john-wesley-works-vol-10",
+          "c": "selection",
+          "r": "",
+          "l": "Works of John Wesley, volume 10"
+        },
+        {
+          "w": "john-wesley-works-vol-14",
+          "c": "selection",
+          "r": "",
+          "l": "Works of John Wesley, volume 14"
+        },
+        {
+          "w": "john-wesley-sermon-on-the-death-of-whitefield-1771",
+          "c": "selection",
+          "r": "",
+          "l": "A Sermon on the Death of the Rev. Mr. George Whitefield"
+        },
+        {
+          "w": "john-wesley-explanatory-notes-new-testament-vol-1",
+          "c": "selection",
+          "r": "",
+          "l": "Explanatory Notes upon the New Testament"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2025/08/9781087770475-1000x1500.png",
+      "cover": "bhtf-004.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bhtf-005",
+      "s": "bhtf",
+      "n": 5,
+      "t": "Jonathan Edwards",
+      "st": "",
+      "by": [
+        "Jonathan Edwards"
+      ],
+      "tr": [],
+      "y": 2026,
+      "isbn13": "9798384519645",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2026/01/9798384519645-1000x1500.png",
+      "cover": "bhtf-005.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bhtf-006",
+      "s": "bhtf",
+      "n": 6,
+      "t": "Bernard of Clairvaux",
+      "st": "",
+      "by": [
+        "Bernard of Clairvaux"
+      ],
+      "tr": [],
+      "y": 2026,
+      "isbn13": "9798384529439",
+      "works": [
+        {
+          "w": "pld-3131",
+          "c": "whole",
+          "r": "",
+          "l": "On Loving God"
+        },
+        {
+          "w": "pld-3188",
+          "c": "selection",
+          "r": "",
+          "l": "Sermons on the Song of Songs"
+        },
+        {
+          "w": "pld-3142",
+          "c": "selection",
+          "r": "",
+          "l": "Letters"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2026/01/9798384529439-1000x1500.png",
+      "cover": "bhtf-006.webp",
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "vsc-001",
