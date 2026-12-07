@@ -18558,6 +18558,41 @@
       "ch": 336
     },
     {
+      "id": "crossway-004",
+      "s": "crossway",
+      "n": 4,
+      "t": "On the Christian Life",
+      "st": "A New Translation",
+      "by": [
+        "John Calvin"
+      ],
+      "tr": [
+        "Raymond A. Blacketer"
+      ],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781433592539",
+      "works": [
+        {
+          "w": "calvin-institutes-of-the-christian-religion",
+          "c": "part",
+          "r": "Book 3, chapters 6 to 10",
+          "l": "Institutes of the Christian Religion"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://static.crossway.org/studio-files/media/89e4a1ed51e4c18563e4b458d218a86650217ed6.jpg",
+      "cover": "crossway-004.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
       "id": "crossway2-001",
       "s": "crossway2",
       "n": 1,
