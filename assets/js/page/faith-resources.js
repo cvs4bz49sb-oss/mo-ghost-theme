@@ -354,7 +354,7 @@
         b.st ? `<p class="fr-ed-st">${highlight(b.st, ts)}</p>` : "",
         `<p class="fr-ed-by">${highlight(by, ts)}</p>`,
         works ? `<ul class="fr-ed-works" aria-label="In the library">${works}</ul>` : "",
-        href ? `<a class="t-btn fr-ed-buy" href="${esc(href)}" target="_blank" rel="noopener">Buy on Amazon<span class="fr-res-sr">: ${esc(b.t)}, opens in a new tab</span></a>` : "",
+        href ? `<a class="t-btn fr-ed-buy" href="${esc(href)}" target="_blank" rel="noopener">${esc(/^https:\/\/www\.amazon\.com\//.test(href) ? "Buy on Amazon" : `Buy from ${pubOf(b)}`)}<span class="fr-res-sr">: ${esc(b.t)}, opens in a new tab</span></a>` : "",
         "</div></li>",
       ].join("");
     }

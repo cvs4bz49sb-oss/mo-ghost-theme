@@ -116,7 +116,7 @@
       const tr = b.tr.length ? ` · Translated by ${names(b.tr)}` : "";
       return {
         id: b.id, t: b.t, u: b.u, a: s ? (s.num === false ? s.short : `${s.short} ${b.n}`) : "", d: b.y ? String(b.y) : "", why: `${howMuch(link[1], link[2])}${tr}`,
-        img: b.c ? absAsset(b.c) : "", cover: true, cw: b.cw, ch: b.ch, via: "Amazon",
+        img: b.c ? absAsset(b.c) : "", cover: true, cw: b.cw, ch: b.ch, via: /^https:\/\/www\.amazon\.com\//.test(b.u) ? "Amazon" : b.pub || (s && s.p) || "the publisher",
       };
     })))),
   });
