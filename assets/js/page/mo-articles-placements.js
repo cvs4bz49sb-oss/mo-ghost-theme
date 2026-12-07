@@ -108,14 +108,14 @@
   const howMuch = (c, r) => (c === "whole" ? "The whole work" : c === "part" ? r : r ? `Selections: ${r}` : "Selections");
   register({
     id: "editions",
-    label: "Translations in print",
+    label: "Books in print",
     items: (slug) => (!document.documentElement.classList.contains("flip-2027") ? [] : editions().then((d) => (!d || !d.byWork[slug] ? [] : d.byWork[slug].map((i) => {
       const b = d.books[i];
       const s = d.series[b.s];
       const link = b.w.find((x) => x[0] === slug);
       const tr = b.tr.length ? ` · Translated by ${names(b.tr)}` : "";
       return {
-        id: b.id, t: b.t, u: b.u, a: s ? `${s.short} ${b.n}` : "", d: b.y ? String(b.y) : "", why: `${howMuch(link[1], link[2])}${tr}`,
+        id: b.id, t: b.t, u: b.u, a: s ? (s.num === false ? s.short : `${s.short} ${b.n}`) : "", d: b.y ? String(b.y) : "", why: `${howMuch(link[1], link[2])}${tr}`,
         img: b.c ? absAsset(b.c) : "", cover: true, cw: b.cw, ch: b.ch, via: "Amazon",
       };
     })))),
