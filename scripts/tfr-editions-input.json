@@ -2910,6 +2910,1809 @@
       "ch": 341
     },
     {
+      "id": "rhb-001",
+      "s": "rhb",
+      "n": 1,
+      "t": "The Decades of Henry Bullinger",
+      "st": "",
+      "by": [
+        "Heinrich Bullinger"
+      ],
+      "tr": [
+        "H. I. (1577 English translation)",
+        "Thomas Harding (editor, Parker Society, 1849-52)"
+      ],
+      "y": 2020,
+      "isbn13": "9781601788276",
+      "works": [
+        {
+          "w": "bullinger-decades",
+          "c": "whole",
+          "r": "",
+          "l": "The Decades"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0449/8731/8425/files/9781601788276.png",
+      "cover": "rhb-001.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "rhb-002",
+      "s": "rhb",
+      "n": 2,
+      "t": "The Book of Ruth Explained in Twenty-Eight Homilies",
+      "st": "",
+      "by": [
+        "Ludwig Lavater"
+      ],
+      "tr": [
+        "Michael Hunter"
+      ],
+      "y": 2022,
+      "isbn13": "9781601789518",
+      "works": [
+        {
+          "w": "lavater-liber-ruth",
+          "c": "whole",
+          "r": "",
+          "l": "The Book of Ruth Explained in Twenty-Eight Homilies"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0449/8731/8425/files/9781601789518.png",
+      "cover": "rhb-002.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "rhb-003",
+      "s": "rhb",
+      "n": 3,
+      "t": "Confession of the Christian Religion",
+      "st": "",
+      "by": [
+        "Girolamo Zanchi"
+      ],
+      "tr": [
+        "Patrick J. O'Banion"
+      ],
+      "y": 2025,
+      "isbn13": "9798886861402",
+      "works": [
+        {
+          "w": "zanchi-de-religione-christiana-fides",
+          "c": "whole",
+          "r": "",
+          "l": "Confession of the Christian Religion"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0449/8731/8425/files/9798886861402.png",
+      "cover": "rhb-003.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "rhb-004",
+      "s": "rhb",
+      "n": 4,
+      "t": "The Spiritual Marriage Between Christ and His Church and Every One of the Faithful",
+      "st": "",
+      "by": [
+        "Girolamo Zanchi"
+      ],
+      "tr": [
+        "Patrick J. O'Banion"
+      ],
+      "y": 2021,
+      "isbn13": "9781601789044",
+      "works": [
+        {
+          "w": "zanchi-de-natura-dei-ephesians-incarnation-2",
+          "c": "part",
+          "r": "On the Spiritual Marriage between Christ and the Church",
+          "l": "Commentary on Ephesians"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0449/8731/8425/files/9781601789044.png",
+      "cover": "rhb-004.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "rhb-005",
+      "s": "rhb",
+      "n": 5,
+      "t": "Justification by Faith Alone",
+      "st": "Selected Writings from Theodore Beza, Amandus Polanus, and Francis Turretin",
+      "by": [
+        "Theodore Beza",
+        "Amandus Polanus",
+        "François Turretin"
+      ],
+      "tr": [
+        "Casey Carmichael"
+      ],
+      "y": 2023,
+      "isbn13": "9781601789556",
+      "works": [
+        {
+          "w": "beza-apologia-pro-iustificatione",
+          "c": "whole",
+          "r": "",
+          "l": "A Defense of Justification by Faith Alone"
+        },
+        {
+          "w": "polanus-amandus-polanus-syntagma-theologiae-christianae-liber-vi-de-pr",
+          "c": "part",
+          "r": "Chapter 36 on the free justification of the sinner",
+          "l": "System of Christian Theology, Book 6"
+        },
+        {
+          "w": "turrettini-de-satisfactione-christi",
+          "c": "part",
+          "r": "The disputation on the agreement of Paul and James",
+          "l": "Disputations on the Satisfaction of Christ"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation",
+        "post-reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0449/8731/8425/files/9781601789556.png",
+      "cover": "rhb-005.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "rhb-006",
+      "s": "rhb",
+      "n": 6,
+      "t": "A Treatise on True Theology",
+      "st": "With the Life of Franciscus Junius",
+      "by": [
+        "Franciscus Junius"
+      ],
+      "tr": [
+        "David C. Noe"
+      ],
+      "y": 2014,
+      "isbn13": "9781601783417",
+      "works": [
+        {
+          "w": "franciscus-junius-opera-theologica-vol-1",
+          "c": "part",
+          "r": "On True Theology and the Life of Junius",
+          "l": "Theological Works of Junius, volume 1"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover": "rhb-006.webp",
+      "cw": 240,
+      "ch": 402
+    },
+    {
+      "id": "rhb-007",
+      "s": "rhb",
+      "n": 7,
+      "t": "A Sketch of the Christian's Catechism",
+      "st": "",
+      "by": [
+        "William Ames"
+      ],
+      "tr": [
+        "Todd M. Rester"
+      ],
+      "y": 2008,
+      "isbn13": "9781601780454",
+      "works": [
+        {
+          "w": "eebo-26844",
+          "c": "whole",
+          "r": "",
+          "l": "A Sketch of the Christian's Catechism"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover": "rhb-007.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "rhb-008",
+      "s": "rhb",
+      "n": 8,
+      "t": "The Doctrine of the Covenant and Testament of God",
+      "st": "",
+      "by": [
+        "Johannes Cocceius"
+      ],
+      "tr": [
+        "Casey Carmichael"
+      ],
+      "y": 2016,
+      "isbn13": "9781601782960",
+      "works": [
+        {
+          "w": "coccejus-opera-vol-7",
+          "c": "part",
+          "r": "The Summary of the Doctrine of the Covenant and Testament of God",
+          "l": "Works of Cocceius, volume 7",
+          "p": "44"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "post-reformation"
+      ]
+    },
+    {
+      "id": "rhb-009",
+      "s": "rhb",
+      "n": 9,
+      "t": "The Sabbath and Holy Days",
+      "st": "",
+      "by": [
+        "Gisbertus Voetius"
+      ],
+      "tr": [],
+      "y": 2026,
+      "isbn13": "9798886863093",
+      "works": [
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-3",
+          "c": "part",
+          "r": "The disputations on the Sabbath and feast days",
+          "l": "Select Theological Disputations, volume 3"
+        },
+        {
+          "w": "voetius-politica-ecclesiastica-vol-1",
+          "c": "selection",
+          "r": "Extracts on feast days",
+          "l": "Ecclesiastical Politics, volume 1"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0449/8731/8425/files/9798886863093.png",
+      "cover": "rhb-009.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "rhb-010",
+      "s": "rhb",
+      "n": 10,
+      "t": "Arminianism",
+      "st": "A Systematic and Theological Response",
+      "by": [
+        "Samuel Rutherford"
+      ],
+      "tr": [],
+      "y": 2026,
+      "isbn13": "9798886862379",
+      "works": [
+        {
+          "w": "rutherford-examen-arminianismi",
+          "c": "whole",
+          "r": "",
+          "l": "Examination of Arminianism"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "The Works of Samuel Rutherford",
+        "vol": 1,
+        "of": 21
+      },
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0449/8731/8425/files/9798886862379.png",
+      "cover": "rhb-010.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "rhb-011",
+      "s": "rhb",
+      "n": 11,
+      "t": "The Fundamentals of Sacred Theology",
+      "st": "",
+      "by": [
+        "Campegius Vitringa Sr."
+      ],
+      "tr": [
+        "Levi Berntson"
+      ],
+      "y": 2024,
+      "isbn13": "9798886861136",
+      "works": [
+        {
+          "w": "vitringa-sr-observationes-sacrae-vol-1",
+          "c": "part",
+          "r": "The aphorisms of chapters 1 to 4",
+          "l": "Doctrine of the Christian Religion, volume 1"
+        },
+        {
+          "w": "vitringa-sr-observationes-sacrae-vol-2",
+          "c": "part",
+          "r": "The aphorisms of chapters 5 to 12",
+          "l": "Doctrine of the Christian Religion, volume 2"
+        },
+        {
+          "w": "vitringa-sr-observationes-sacrae-vol-3",
+          "c": "part",
+          "r": "The aphorisms of chapters 13 to 17",
+          "l": "Doctrine of the Christian Religion, volume 3"
+        },
+        {
+          "w": "vitringa-sr-observationes-sacrae-vol-4",
+          "c": "part",
+          "r": "The aphorisms of chapters 18 to 20",
+          "l": "Doctrine of the Christian Religion, volume 4"
+        },
+        {
+          "w": "vitringa-sr-observationes-sacrae-vol-5",
+          "c": "part",
+          "r": "The aphorisms of chapter 21",
+          "l": "Doctrine of the Christian Religion, volume 5"
+        },
+        {
+          "w": "vitringa-sr-observationes-sacrae-vol-6",
+          "c": "part",
+          "r": "The aphorisms of chapters 22 to 24",
+          "l": "Doctrine of the Christian Religion, volume 6"
+        },
+        {
+          "w": "vitringa-sr-observationes-sacrae-vol-7",
+          "c": "part",
+          "r": "The aphorisms of chapter 24 on baptism",
+          "l": "Doctrine of the Christian Religion, volume 7"
+        },
+        {
+          "w": "vitringa-sr-observationes-sacrae-vol-8",
+          "c": "part",
+          "r": "The aphorisms of chapter 24 on the Lord's Supper",
+          "l": "Doctrine of the Christian Religion, volume 8"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0449/8731/8425/files/9798886861136.png",
+      "cover": "rhb-011.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "rhb-012",
+      "s": "rhb",
+      "n": 12,
+      "t": "The Best Method of Preaching",
+      "st": "The Use of Theoretical-Practical Theology",
+      "by": [
+        "Petrus van Mastricht"
+      ],
+      "tr": [
+        "Todd M. Rester"
+      ],
+      "y": 2013,
+      "isbn13": "9781601782304",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "post-reformation"
+      ]
+    },
+    {
+      "id": "rhb-013",
+      "s": "rhb",
+      "n": 13,
+      "t": "Theoretical-Practical Theology, Volume 1: Prolegomena",
+      "st": "",
+      "by": [
+        "Petrus van Mastricht"
+      ],
+      "tr": [
+        "Todd M. Rester"
+      ],
+      "y": 2018,
+      "isbn13": "9781601785596",
+      "works": [
+        {
+          "w": "mastricht-theoretico-practica-theologia",
+          "c": "part",
+          "r": "The dedication, preface and Book 1",
+          "l": "Theoretical-Practical Theology"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Theoretical-Practical Theology",
+        "vol": 1,
+        "of": 7
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0449/8731/8425/files/9781601785596.png",
+      "cover": "rhb-013.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "rhb-014",
+      "s": "rhb",
+      "n": 14,
+      "t": "Theoretical-Practical Theology, Volume 2: Faith in the Triune God",
+      "st": "",
+      "by": [
+        "Petrus van Mastricht"
+      ],
+      "tr": [
+        "Todd M. Rester"
+      ],
+      "y": 2019,
+      "isbn13": "9781601786746",
+      "works": [
+        {
+          "w": "mastricht-theoretico-practica-theologia",
+          "c": "part",
+          "r": "Book 2",
+          "l": "Theoretical-Practical Theology"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Theoretical-Practical Theology",
+        "vol": 2,
+        "of": 7
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0449/8731/8425/files/9781601786746.png",
+      "cover": "rhb-014.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "rhb-015",
+      "s": "rhb",
+      "n": 15,
+      "t": "Theoretical-Practical Theology, Volume 3: The Works of God and the Fall of Man",
+      "st": "",
+      "by": [
+        "Petrus van Mastricht"
+      ],
+      "tr": [
+        "Todd M. Rester"
+      ],
+      "y": 2021,
+      "isbn13": "9781601788405",
+      "works": [
+        {
+          "w": "mastricht-theoretico-practica-theologia",
+          "c": "part",
+          "r": "Books 3 and 4",
+          "l": "Theoretical-Practical Theology"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Theoretical-Practical Theology",
+        "vol": 3,
+        "of": 7
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0449/8731/8425/files/9781601788405.png",
+      "cover": "rhb-015.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "rhb-016",
+      "s": "rhb",
+      "n": 16,
+      "t": "Theoretical-Practical Theology, Volume 4: Redemption in Christ",
+      "st": "",
+      "by": [
+        "Petrus van Mastricht"
+      ],
+      "tr": [
+        "Todd M. Rester"
+      ],
+      "y": 2023,
+      "isbn13": "9798886860320",
+      "works": [
+        {
+          "w": "mastricht-theoretico-practica-theologia",
+          "c": "part",
+          "r": "Book 5",
+          "l": "Theoretical-Practical Theology"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Theoretical-Practical Theology",
+        "vol": 4,
+        "of": 7
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0449/8731/8425/files/9798886860320.png",
+      "cover": "rhb-016.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "rhb-017",
+      "s": "rhb",
+      "n": 17,
+      "t": "Theoretical-Practical Theology, Volume 5: The Application of Redemption and the Church",
+      "st": "",
+      "by": [
+        "Petrus van Mastricht"
+      ],
+      "tr": [
+        "Todd M. Rester"
+      ],
+      "y": 2025,
+      "isbn13": "9798886861952",
+      "works": [
+        {
+          "w": "mastricht-theoretico-practica-theologia",
+          "c": "part",
+          "r": "Books 6 and 7",
+          "l": "Theoretical-Practical Theology"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Theoretical-Practical Theology",
+        "vol": 5,
+        "of": 7
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0449/8731/8425/files/9798886861952_1.png",
+      "cover": "rhb-017.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "davenant-001",
+      "s": "davenant",
+      "n": 1,
+      "t": "Advent Homilies: John Chrysostom",
+      "st": "",
+      "by": [
+        "John Chrysostom"
+      ],
+      "tr": [],
+      "y": 2026,
+      "isbn13": "9798952321007",
+      "works": [
+        {
+          "w": "pg-1438",
+          "c": "part",
+          "r": "Homilies 1 to 15 on John 1:1 to 18",
+          "l": "Homilies on John",
+          "p": "23"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/09/Advent-Homilies-Chrysostom-cover-scaled.jpg",
+      "cover": "davenant-001.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "davenant-002",
+      "s": "davenant",
+      "n": 2,
+      "t": "Advent Homilies",
+      "st": "Saint Augustine",
+      "by": [
+        "Augustine of Hippo"
+      ],
+      "tr": [],
+      "y": 2024,
+      "isbn13": "9781949716641",
+      "works": [
+        {
+          "w": "pld-2852",
+          "c": "part",
+          "r": "Sermons 184 to 196",
+          "l": "Sermons for the Liturgical Seasons"
+        },
+        {
+          "w": "pld-2853",
+          "c": "part",
+          "r": "Sermons 369 to 372",
+          "l": "Doubtful Sermons"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/Advent-Homilies-Augustine-cover.jpg",
+      "cover": "davenant-002.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "davenant-003",
+      "s": "davenant",
+      "n": 3,
+      "t": "Reformation Theology",
+      "st": "A Reader of Primary Sources with Introductions",
+      "by": [
+        "Boniface VIII",
+        "Council of Constance",
+        "Council of Trent",
+        "Desiderius Erasmus",
+        "Heinrich Bullinger",
+        "Ignatius of Loyola",
+        "John Calvin",
+        "John Field and Thomas Wilcox",
+        "John Foxe",
+        "John Hus",
+        "John Wycliffe",
+        "Leo X",
+        "Marsilius of Padua",
+        "Martin Chemnitz",
+        "Martin Luther",
+        "Michael Sattler",
+        "Peter Martyr Vermigli",
+        "Philipp Melanchthon",
+        "Richard Hooker",
+        "Robert Bellarmine",
+        "Synod of Dort",
+        "Thomas Cajetan",
+        "Thomas Cranmer",
+        "Thomas More",
+        "William Whitaker",
+        "Zacharias Ursinus"
+      ],
+      "tr": [],
+      "y": 2017,
+      "isbn13": "9780692970607",
+      "works": [
+        {
+          "w": "cic-liber-sextus",
+          "c": "part",
+          "r": "The bull Clericis Laicos",
+          "l": "The Sixth Book of the Decretals"
+        },
+        {
+          "w": "luther-wa-schriften-1",
+          "c": "part",
+          "r": "The Ninety-Five Theses",
+          "l": "Weimar Edition, volume 1",
+          "p": "229"
+        },
+        {
+          "w": "luther-wa-schriften-6",
+          "c": "part",
+          "r": "To the Christian Nobility and The Babylonian Captivity of the Church",
+          "l": "Weimar Edition, volume 6",
+          "p": "381"
+        },
+        {
+          "w": "luther-wa-schriften-7",
+          "c": "part",
+          "r": "The Freedom of a Christian",
+          "l": "Weimar Edition, volume 7",
+          "p": "39"
+        },
+        {
+          "w": "melanchthon-confessio-augustana-apologia",
+          "c": "part",
+          "r": "Apology, Article 4 on justification",
+          "l": "Augsburg Confession and Apology"
+        },
+        {
+          "w": "calvin-institutes-of-the-christian-religion",
+          "c": "part",
+          "r": "Prefatory address to King Francis and Book 1, chapters 1 to 6",
+          "l": "Institutes of the Christian Religion"
+        },
+        {
+          "w": "bullinger-decades",
+          "c": "part",
+          "r": "Decade 2, Sermon 7 on the magistrate",
+          "l": "Decades"
+        },
+        {
+          "w": "chemnitz-examen-concilii-tridentini",
+          "c": "part",
+          "r": "The topic on the sacrament of order",
+          "l": "Examination of the Council of Trent"
+        },
+        {
+          "w": "ursinus-corpus-doctrinae-orthodoxae",
+          "c": "part",
+          "r": "Questions 86 to 91",
+          "l": "Commentary on the Heidelberg Catechism"
+        },
+        {
+          "w": "hooker-lavves-ecclesiasticall-politie-eight-bookes-richard",
+          "c": "part",
+          "r": "Preface chapters 1 and 4, Book 3 chapters 2 and 3, and Book 4 chapters 1 to 4",
+          "l": "Laws of Ecclesiastical Polity"
+        },
+        {
+          "w": "bellarmine-disputationes-de-controversiis-vol-1-as",
+          "c": "part",
+          "r": "The chapters on the clarity of Scripture in On the Word of God",
+          "l": "Controversies of the Christian Faith, volume 1"
+        },
+        {
+          "w": "william-whitaker-disputation-on-holy-scripture",
+          "c": "part",
+          "r": "Controversy 1, Question 4 on the clarity of Scripture",
+          "l": "A Disputation on Holy Scripture"
+        },
+        {
+          "w": "acta-synodi-dordrechtanae",
+          "c": "part",
+          "r": "The Canons of Dort",
+          "l": "Acts of the Synod of Dort"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "English Divines",
+        "Lutheran",
+        "Medieval",
+        "Reformed",
+        "Roman Catholic"
+      ],
+      "era": [
+        "medieval",
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/Reformation-Theology-cover.jpg",
+      "cover": "davenant-003.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "davenant-004",
+      "s": "davenant",
+      "n": 4,
+      "t": "1 & 2 Peter and Jude",
+      "st": "Theodore Beza's Commentary & Annotations on the New Testament",
+      "by": [
+        "Theodore Beza"
+      ],
+      "tr": [
+        "Kirk Summers"
+      ],
+      "y": 2026,
+      "isbn13": "9798952321045",
+      "works": [
+        {
+          "w": "beza-novum-testamentum-annotationes-1598",
+          "c": "part",
+          "r": "Annotations on 1 Peter, 2 Peter and Jude",
+          "l": "Beza's New Testament"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/11/Beza_PeterJude_cover-scaled.jpg",
+      "cover": "davenant-004.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "davenant-005",
+      "s": "davenant",
+      "n": 5,
+      "t": "James",
+      "st": "Theodore Beza's Commentary & Annotations on the New Testament",
+      "by": [
+        "Theodore Beza"
+      ],
+      "tr": [
+        "Kirk Summers"
+      ],
+      "y": 2026,
+      "isbn13": "9781949716818",
+      "works": [
+        {
+          "w": "beza-novum-testamentum-annotationes-1598",
+          "c": "part",
+          "r": "Annotations on James",
+          "l": "Beza's New Testament"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/Beza_James.jpg",
+      "cover": "davenant-005.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "davenant-006",
+      "s": "davenant",
+      "n": 6,
+      "t": "Predestination and Justification",
+      "st": "Two Theological Loci (The Peter Martyr Library, Vol. 8)",
+      "by": [
+        "Peter Martyr Vermigli"
+      ],
+      "tr": [
+        "Frank A. James III"
+      ],
+      "y": 2025,
+      "isbn13": "9781949716528",
+      "works": [
+        {
+          "w": "pietro-martire-vermigli-loci-communes",
+          "c": "part",
+          "r": "Class 3, Common Places 1 and 4 on predestination and justification",
+          "l": "Common Places"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "The Peter Martyr Library",
+        "vol": 8,
+        "of": 9
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/themes/davenant-theme/images/covers/PMV-Vol8-Predestination-and-Justification-cover.jpg",
+      "cover": "davenant-006.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "davenant-007",
+      "s": "davenant",
+      "n": 7,
+      "t": "Apology of the Church of England",
+      "st": "",
+      "by": [
+        "John Jewel"
+      ],
+      "tr": [
+        "Anne Bacon"
+      ],
+      "y": 2020,
+      "isbn13": "9781949716047",
+      "works": [
+        {
+          "w": "jewel-apologie-answere-defence-churche-englande-briefe",
+          "c": "whole",
+          "r": "",
+          "l": "An Apology or Answer in Defence of the Church of England"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/Jewel_frontcover-01.jpg",
+      "cover": "davenant-007.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "davenant-008",
+      "s": "davenant",
+      "n": 8,
+      "t": "Commentary on Aristotle's Nicomachean Ethics",
+      "st": "The Peter Martyr Library, Vol. 9",
+      "by": [
+        "Peter Martyr Vermigli"
+      ],
+      "tr": [
+        "Emidio Campi",
+        "Joseph C. McLelland"
+      ],
+      "y": 2025,
+      "isbn13": "9781949716542",
+      "works": [
+        {
+          "w": "pietro-martire-vermigli-meditationes-ethicae",
+          "c": "part",
+          "r": "Vermigli's commentary on Books 1 to 3",
+          "l": "Commentary on Aristotle's Ethics"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "The Peter Martyr Library",
+        "vol": 9,
+        "of": 9
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/themes/davenant-theme/images/covers/PMV-Vol9-Commentary-on-Aristotles-Nicomachean-Ethics-cover.jpg",
+      "cover": "davenant-008.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "davenant-009",
+      "s": "davenant",
+      "n": 9,
+      "t": "On Free Will and the Law",
+      "st": "Vermigli's Common Places, Vol. 2",
+      "by": [
+        "Peter Martyr Vermigli"
+      ],
+      "tr": [
+        "Joseph A. Tipton"
+      ],
+      "y": 2024,
+      "isbn13": "9781949716368",
+      "works": [
+        {
+          "w": "pietro-martire-vermigli-loci-communes",
+          "c": "part",
+          "r": "Class 2, Common Place 2 on free will and the opening of Common Place 3 on the law",
+          "l": "Common Places"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Vermigli's Common Places",
+        "vol": 2,
+        "of": null
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/On-Free-Will-The-Law-2nd-Ed-cover.jpg",
+      "cover": "davenant-009.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "davenant-010",
+      "s": "davenant",
+      "n": 10,
+      "t": "On Original Sin",
+      "st": "Vermigli's Common Places, Vol. 1 (2nd ed.)",
+      "by": [
+        "Peter Martyr Vermigli"
+      ],
+      "tr": [
+        "Kirk Summers"
+      ],
+      "y": 2024,
+      "isbn13": "9781949716351",
+      "works": [
+        {
+          "w": "pietro-martire-vermigli-loci-communes",
+          "c": "part",
+          "r": "Class 2, Common Place 1 on original sin",
+          "l": "Common Places"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Vermigli's Common Places",
+        "vol": 1,
+        "of": null
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/On-Original-Sin-cover.jpg",
+      "cover": "davenant-010.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "davenant-011",
+      "s": "davenant",
+      "n": 11,
+      "t": "On Providence and the Cause of Sin",
+      "st": "Vermigli's Common Places, Vol. 3",
+      "by": [
+        "Peter Martyr Vermigli"
+      ],
+      "tr": [
+        "Joshua C. Benjamins"
+      ],
+      "y": 2024,
+      "isbn13": "9781949716559",
+      "works": [
+        {
+          "w": "pietro-martire-vermigli-loci-communes",
+          "c": "part",
+          "r": "Class 1, Common Places 13 to 15 on providence and the cause of sin",
+          "l": "Common Places"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Vermigli's Common Places",
+        "vol": 3,
+        "of": null
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/On-Providence-and-the-Cause-of-Sin-cover.jpg",
+      "cover": "davenant-011.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "davenant-012",
+      "s": "davenant",
+      "n": 12,
+      "t": "Philosophical Works",
+      "st": "On the Relation of Philosophy to Theology (The Peter Martyr Library, Vol. 4)",
+      "by": [
+        "Peter Martyr Vermigli"
+      ],
+      "tr": [
+        "Joseph C. McLelland"
+      ],
+      "y": 2025,
+      "isbn13": "9781949716443",
+      "works": [
+        {
+          "w": "pietro-martire-vermigli-loci-communes",
+          "c": "selection",
+          "r": "Passages on nature and grace, visions, dreams, the image of God, providence and the resurrection",
+          "l": "Common Places"
+        },
+        {
+          "w": "pietro-martire-vermigli-meditationes-ethicae",
+          "c": "part",
+          "r": "The introduction on philosophy and theology",
+          "l": "Commentary on Aristotle's Ethics"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "The Peter Martyr Library",
+        "vol": 4,
+        "of": 9
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/PMV-Vol4-Philosophical-Works-cover.jpg",
+      "cover": "davenant-012.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "davenant-013",
+      "s": "davenant",
+      "n": 13,
+      "t": "The Peter Martyr Reader",
+      "st": "",
+      "by": [
+        "Peter Martyr Vermigli"
+      ],
+      "tr": [],
+      "y": 2025,
+      "isbn13": "9781949716634",
+      "works": [
+        {
+          "w": "pietro-martire-vermigli-loci-communes",
+          "c": "selection",
+          "r": "Passages from many of the common places",
+          "l": "Common Places"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/themes/davenant-theme/images/covers/PMV-Reader-hd.jpeg",
+      "cover": "davenant-013.webp",
+      "cw": 240,
+      "ch": 380
+    },
+    {
+      "id": "davenant-014",
+      "s": "davenant",
+      "n": 14,
+      "t": "Divine Law and Human Nature",
+      "st": "Book I of Hooker's Laws: A Modernization",
+      "by": [
+        "Richard Hooker"
+      ],
+      "tr": [],
+      "y": 2017,
+      "isbn13": "9780692901007",
+      "works": [
+        {
+          "w": "hooker-lavves-ecclesiasticall-politie-eight-bookes-richard",
+          "c": "part",
+          "r": "Book 1",
+          "l": "Laws of Ecclesiastical Polity"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/DivineLaw-cover.jpg",
+      "cover": "davenant-014.webp",
+      "cw": 240,
+      "ch": 383
+    },
+    {
+      "id": "davenant-015",
+      "s": "davenant",
+      "n": 15,
+      "t": "In Defense of Reformed Catholic Worship",
+      "st": "Book IV of Hooker's Laws: A Modernization",
+      "by": [
+        "Richard Hooker"
+      ],
+      "tr": [],
+      "y": 2018,
+      "isbn13": "9781949716979",
+      "works": [
+        {
+          "w": "hooker-lavves-ecclesiasticall-politie-eight-bookes-richard",
+          "c": "part",
+          "r": "Book 4",
+          "l": "Laws of Ecclesiastical Polity"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/In-Defense-of-Reformed-Catholic-Worship-cover.jpg",
+      "cover": "davenant-015.webp",
+      "cw": 240,
+      "ch": 384
+    },
+    {
+      "id": "davenant-016",
+      "s": "davenant",
+      "n": 16,
+      "t": "Radicalism",
+      "st": "When Reform Becomes Revolution: The Preface to Hooker's Laws: A Modernization",
+      "by": [
+        "Richard Hooker"
+      ],
+      "tr": [],
+      "y": 2017,
+      "isbn13": "9780999552735",
+      "works": [
+        {
+          "w": "hooker-lavves-ecclesiasticall-politie-eight-bookes-richard",
+          "c": "part",
+          "r": "The Preface",
+          "l": "Laws of Ecclesiastical Polity"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/Radicalism-cover.jpg",
+      "cover": "davenant-016.webp",
+      "cw": 240,
+      "ch": 384
+    },
+    {
+      "id": "davenant-017",
+      "s": "davenant",
+      "n": 17,
+      "t": "The Laws of Ecclesiastical Polity",
+      "st": "In Modern English, Vol. 1: Preface and Books I-IV",
+      "by": [
+        "Richard Hooker"
+      ],
+      "tr": [],
+      "y": 2019,
+      "isbn13": "9781949716917",
+      "works": [
+        {
+          "w": "hooker-lavves-ecclesiasticall-politie-eight-bookes-richard",
+          "c": "whole",
+          "r": "",
+          "l": "Of the Laws of Ecclesiastical Polity"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/The-Laws-of-Ecclesiastical-Polity-cover.jpg",
+      "cover": "davenant-017.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "davenant-018",
+      "s": "davenant",
+      "n": 18,
+      "t": "The Word of God and the Words of Man",
+      "st": "Books II and III of Hooker's Laws: A Modernization",
+      "by": [
+        "Richard Hooker"
+      ],
+      "tr": [],
+      "y": 2018,
+      "isbn13": "9780999552759",
+      "works": [
+        {
+          "w": "hooker-lavves-ecclesiasticall-politie-eight-bookes-richard",
+          "c": "part",
+          "r": "Books 2 and 3",
+          "l": "Laws of Ecclesiastical Polity"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/The-Word-of-God-and-the-Words-of-Men-cover.jpg",
+      "cover": "davenant-018.webp",
+      "cw": 240,
+      "ch": 384
+    },
+    {
+      "id": "davenant-019",
+      "s": "davenant",
+      "n": 19,
+      "t": "A House for the Word",
+      "st": "A Treatise on Public Worship from the Fifth Book of Of the Laws of Ecclesiastical Polity",
+      "by": [
+        "Richard Hooker"
+      ],
+      "tr": [],
+      "y": 2025,
+      "isbn13": "9781949716757",
+      "works": [
+        {
+          "w": "eebo-31937",
+          "c": "part",
+          "r": "Laws, Book 5: the dedication and chapters 1 to 12, 16 and 18 to 26",
+          "l": "Works of Richard Hooker"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/themes/davenant-theme/images/covers/A-House-for-the-Word-cover-1.jpg",
+      "cover": "davenant-019.webp",
+      "cw": 240,
+      "ch": 384
+    },
+    {
+      "id": "davenant-020",
+      "s": "davenant",
+      "n": 20,
+      "t": "The Word Made Flesh for Us",
+      "st": "A Treatise on Christology & the Sacraments from Hooker's Laws",
+      "by": [
+        "Richard Hooker"
+      ],
+      "tr": [],
+      "y": 2024,
+      "isbn13": "9781949716337",
+      "works": [
+        {
+          "w": "eebo-31937",
+          "c": "part",
+          "r": "Laws, Book 5, chapters 50 to 60, 66 and 67",
+          "l": "Works of Richard Hooker"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/The-Word-Made-Flesh-cover.jpg",
+      "cover": "davenant-020.webp",
+      "cw": 240,
+      "ch": 384
+    },
+    {
+      "id": "davenant-021",
+      "s": "davenant",
+      "n": 21,
+      "t": "A Learned Discourse on Justification",
+      "st": "In Modern English",
+      "by": [
+        "Richard Hooker"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781949716108",
+      "works": [
+        {
+          "w": "hooker-learned-discourse-iustification-workes-how-foundation",
+          "c": "whole",
+          "r": "",
+          "l": "A Learned Discourse of Justification, Works, and How the Foundation of Faith Is Overthrown"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/A-Learned-Discourse-on-Justification-cover.jpg",
+      "cover": "davenant-021.webp",
+      "cw": 240,
+      "ch": 384
+    },
+    {
+      "id": "davenant-022",
+      "s": "davenant",
+      "n": 22,
+      "t": "James Ussher and a Reformed Episcopal Church",
+      "st": "Sermons and Treatises on Ecclesiology",
+      "by": [
+        "James Ussher"
+      ],
+      "tr": [],
+      "y": 2018,
+      "isbn13": "9781949716993",
+      "works": [
+        {
+          "w": "ussher-substance-that-vvhich-was-deliuered-sermon",
+          "c": "whole",
+          "r": "",
+          "l": "A Sermon at St. Margaret's Church"
+        },
+        {
+          "w": "eebo-11659",
+          "c": "whole",
+          "r": "",
+          "l": "A Brief Declaration of the Universality of the Church"
+        },
+        {
+          "w": "eebo-25713",
+          "c": "whole",
+          "r": "",
+          "l": "The Reduction of Episcopacy"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/James-Ussher-and-a-Reformed-Episcopal-Church-cover.jpg",
+      "cover": "davenant-022.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "davenant-023",
+      "s": "davenant",
+      "n": 23,
+      "t": "Synopsis of a Purer Theology, Volume I",
+      "st": "",
+      "by": [
+        "Johannes Polyander",
+        "André Rivet",
+        "Antonius Walaeus",
+        "Antonius Thysius"
+      ],
+      "tr": [
+        "Riemer A. Faber"
+      ],
+      "y": 2023,
+      "isbn13": "9781949716221",
+      "works": [
+        {
+          "w": "synopsis-purioris-theologiae",
+          "c": "part",
+          "r": "Disputations 1 to 31",
+          "l": "Synopsis of a Purer Theology"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Synopsis of a Purer Theology",
+        "vol": 1,
+        "of": 2
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/themes/davenant-theme/images/covers/leiden2.jpeg",
+      "cover": "davenant-023.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "davenant-024",
+      "s": "davenant",
+      "n": 24,
+      "t": "Synopsis of a Purer Theology, Volume II",
+      "st": "",
+      "by": [
+        "Johannes Polyander",
+        "André Rivet",
+        "Antonius Walaeus",
+        "Antonius Thysius"
+      ],
+      "tr": [
+        "Riemer A. Faber"
+      ],
+      "y": 2023,
+      "isbn13": "9781949716238",
+      "works": [
+        {
+          "w": "synopsis-purioris-theologiae",
+          "c": "part",
+          "r": "Disputations 32 to 52",
+          "l": "Synopsis of a Purer Theology"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Synopsis of a Purer Theology",
+        "vol": 2,
+        "of": 2
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/themes/davenant-theme/images/covers/leiden2.jpeg",
+      "cover": "davenant-024.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "davenant-025",
+      "s": "davenant",
+      "n": 25,
+      "t": "A Treatise on Christian Moderation",
+      "st": "",
+      "by": [
+        "Joseph Hall"
+      ],
+      "tr": [],
+      "y": 2024,
+      "isbn13": "9781949716245",
+      "works": [
+        {
+          "w": "eebo-13611",
+          "c": "whole",
+          "r": "",
+          "l": "Christian Moderation"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/A-Treatise-on-Christian-Moderation-cover-1-scaled-1.jpg",
+      "cover": "davenant-025.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "davenant-026",
+      "s": "davenant",
+      "n": 26,
+      "t": "The Saumur Disputations, Vol. 1",
+      "st": "",
+      "by": [
+        "Louis Cappel",
+        "Moïse Amyraut",
+        "Josué de la Place"
+      ],
+      "tr": [
+        "Michael Lynch"
+      ],
+      "y": 2026,
+      "isbn13": "9798952321014",
+      "works": [
+        {
+          "w": "saumur-divines-cappel-amyraut-la-place-syntagma-thesium-theologicarum-",
+          "c": "part",
+          "r": "The nine disputations on Scripture",
+          "l": "Theses Disputed at Saumur"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "The Saumur Disputations",
+        "vol": 1,
+        "of": null
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/11/Saumur_Vol1_FrontCover-scaled.jpg",
+      "cover": "davenant-026.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "davenant-027",
+      "s": "davenant",
+      "n": 27,
+      "t": "On the Death of Christ",
+      "st": "And Other Atonement Writings",
+      "by": [
+        "John Davenant"
+      ],
+      "tr": [
+        "Michael J. Lynch"
+      ],
+      "y": 2024,
+      "isbn13": "9781949716269",
+      "works": [
+        {
+          "w": "davenant-dissertation-on-the-death-of-christ",
+          "c": "whole",
+          "r": "",
+          "l": "A Dissertation on the Death of Christ"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/On-the-Death-of-Christ-cover.jpg",
+      "cover": "davenant-027.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "davenant-028",
+      "s": "davenant",
+      "n": 28,
+      "t": "Early Writings",
+      "st": "The Peter Martyr Library, Vol. 1",
+      "by": [
+        "Peter Martyr Vermigli"
+      ],
+      "tr": [
+        "Mariano Di Gangi",
+        "Joseph C. McLelland"
+      ],
+      "y": 2025,
+      "isbn13": "9781949716382",
+      "works": [
+        {
+          "w": "pietro-martire-vermigli-loci-communes",
+          "c": "part",
+          "r": "The exposition of the Creed in Class 2, Common Place 17, and Class 4, Common Place 6 on schism",
+          "l": "Common Places"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "The Peter Martyr Library",
+        "vol": 1,
+        "of": 9
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/themes/davenant-theme/images/covers/PMV-Vol1-Early-Writings-cover.jpg",
+      "cover": "davenant-028.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "davenant-029",
+      "s": "davenant",
+      "n": 29,
+      "t": "The Oxford Treatise and Disputation on the Eucharist, 1549",
+      "st": "The Peter Martyr Library, Vol. 7",
+      "by": [
+        "Peter Martyr Vermigli"
+      ],
+      "tr": [
+        "Joseph C. McLelland"
+      ],
+      "y": 2025,
+      "isbn13": "9781949716504",
+      "works": [
+        {
+          "w": "pietro-martire-vermigli-defensio-de-eucharistiae-sacramento",
+          "c": "part",
+          "r": "The Oxford treatise and disputation printed at the end",
+          "l": "Defense of the Doctrine of the Eucharist"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "The Peter Martyr Library",
+        "vol": 7,
+        "of": 9
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/PMV-Vol7-The-Oxford-Treatise-and-Disputation-cover.jpg",
+      "cover": "davenant-029.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
       "id": "berith-001",
       "s": "berith",
       "n": 1,
