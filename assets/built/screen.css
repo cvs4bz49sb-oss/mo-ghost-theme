@@ -2406,6 +2406,8 @@ a.btn-solid:focus-visible {
   max-width: 64ch;
   line-height: 1.5;
 }
+/* Amazon Associates disclosure: required wherever we link to Amazon with our tag. */
+.site-footer-aff { flex-basis: 100%; margin: 0; font-size: 10.5px; line-height: 1.5; color: var(--color-muted); }
 .footer-nav { display: flex; gap: 22px; flex-wrap: wrap; }
 .footer-nav a { color: var(--color-muted); text-decoration: none; }
 .footer-nav a:hover { color: var(--color-secondary); }
