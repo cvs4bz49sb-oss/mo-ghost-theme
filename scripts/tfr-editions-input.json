@@ -33,6 +33,12 @@
       "p": "Berith Press",
       "num": false
     },
+    "cluny": {
+      "t": "Cluny Media",
+      "short": "Cluny Media",
+      "p": "Cluny Media",
+      "num": false
+    },
     "pp": {
       "t": "Puritan Paperbacks",
       "short": "Puritan Paperbacks",
@@ -2899,7 +2905,7 @@
       "t": "Little Pilgrim's Big Journey, Part I",
       "st": "John Bunyan's Pilgrim's Progress Fully Illustrated & Adapted for Kids",
       "by": [
-        "John Bunyan"
+        "Tyler Van Halteren"
       ],
       "tr": [],
       "y": 2020,
@@ -2913,6 +2919,7 @@
         }
       ],
       "kind": "study",
+      "sub": "retelling",
       "pub": "Lithos Kids",
       "trad": [
         "English Divines"
@@ -2932,7 +2939,7 @@
       "t": "Little Pilgrim's Big Journey, Part II",
       "st": "",
       "by": [
-        "John Bunyan"
+        "Tyler Van Halteren"
       ],
       "tr": [],
       "y": 2021,
@@ -2946,6 +2953,7 @@
         }
       ],
       "kind": "study",
+      "sub": "retelling",
       "pub": "Lithos Kids",
       "trad": [
         "English Divines"
@@ -3113,7 +3121,7 @@
       "t": "Little Pilgrim's Big Journey, Part I",
       "st": "Paperback Outreach Edition",
       "by": [
-        "John Bunyan"
+        "Tyler Van Halteren"
       ],
       "tr": [],
       "y": 2026,
@@ -3127,6 +3135,7 @@
         }
       ],
       "kind": "study",
+      "sub": "retelling",
       "pub": "Lithos Kids",
       "trad": [
         "English Divines"
@@ -3142,7 +3151,7 @@
       "t": "Christian's Quest",
       "st": "The Pilgrim's Progress Graphic Novel Series, Part I",
       "by": [
-        "John Bunyan"
+        "Tyler Van Halteren"
       ],
       "tr": [],
       "y": 2026,
@@ -3156,6 +3165,7 @@
         }
       ],
       "kind": "study",
+      "sub": "retelling",
       "pub": "Lithos Kids",
       "trad": [
         "English Divines"
