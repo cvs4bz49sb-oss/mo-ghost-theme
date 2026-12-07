@@ -344,7 +344,7 @@
       const cover = b.c
         ? `<a class="fr-ed-cover" href="${esc(href)}" target="_blank" rel="${relOf(href)}" tabindex="-1" aria-hidden="true"><img src="${esc(asset(b.c))}" width="${Number(b.cw)}" height="${Number(b.ch)}" alt="" loading="lazy" decoding="async"></a>`
         : "";
-      const by = [names(b.by), b.tr.length ? `Translated by ${names(b.tr)}` : "", b.y ? String(b.y) : ""].filter(Boolean).join(" · ");
+      const by = [names(b.by), b.tr.length ? `Translated by ${names(b.tr)}` : "", ...(b.cr || []).map(([v, n]) => `${v} ${names(n)}`), b.y ? String(b.y) : ""].filter(Boolean).join(" · ");
       // The note says how much of the work; it is left off when it only repeats the link's own words.
       const works = b.w.map(([slug, c, r, l, p]) => {
         const how = howMuch(c, r);
@@ -379,13 +379,13 @@
       if (ts.length) {
         const last = ts[ts.length - 1];
         list = list.filter((b) => {
-          const words = fold([b.t, b.st, b.by.join(" "), b.tr.join(" "), b.w.map((x) => x[3]).join(" "), String(b.n), (data.series[b.s] || {}).short, pubOf(b)].join(" ")).match(/[a-z0-9]+/g) || [];
+          const words = fold([b.t, b.st, b.by.join(" "), b.tr.join(" "), (b.cr || []).map((c) => c[1].join(" ")).join(" "), b.w.map((x) => x[3]).join(" "), String(b.n), (data.series[b.s] || {}).short, pubOf(b)].join(" ")).match(/[a-z0-9]+/g) || [];
           return ts.every((t) => (t === last ? words.some((w) => w.startsWith(t)) : words.includes(t)));
         });
       }
       if (state.sort === "title") list = list.slice().sort((x, y) => x.t.localeCompare(y.t));
       else if (state.sort === "new") list = list.slice().sort((x, y) => y.y - x.y || x.n - y.n);
-      else if (state.sort === "date") list = list.slice().sort((x, y) => eraRank(x) - eraRank(y) || x.by[0].localeCompare(y.by[0]) || x.n - y.n);
+      else if (state.sort === "date") list = list.slice().sort((x, y) => eraRank(x) - eraRank(y) || (x.by[0] || "").localeCompare(y.by[0] || "") || x.n - y.n);
       return { list, ts };
     }
 
