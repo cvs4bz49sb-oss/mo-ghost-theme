@@ -52,6 +52,8 @@ function isbn10of(s) {
   return core + (c === 10 ? "X" : String(c));
 }
 const amazon = (i10) => `https://www.amazon.com/dp/${i10}${AMAZON_TAG ? `?tag=${encodeURIComponent(AMAZON_TAG)}` : ""}`;
+// A 979 ISBN has no ISBN-10, so no /dp/ id we can derive: link Amazon's search for the exact ISBN, which lands on the book.
+const amazonSearch = (i13) => `https://www.amazon.com/s?k=${i13}&i=stripbooks${AMAZON_TAG ? `&tag=${encodeURIComponent(AMAZON_TAG)}` : ""}`;
 const clean = (s) => String(s == null ? "" : s).replace(/\s+/g, " ").trim();
 
 const series = {};
@@ -91,8 +93,7 @@ for (const b of input.books || []) {
   if (!isbn13ok(i13)) problems.push(`${where}: ISBN-13 ${i13 || "(none)"} fails its checksum`);
   else {
     const i10 = isbn10of(i13);
-    if (!i10) problems.push(`${where}: ${i13} has no ISBN-10, so no Amazon id`);
-    else u = amazon(i10);
+    u = i10 ? amazon(i10) : amazonSearch(i13);
   }
   let c = "";
   if (b.cover) {
