@@ -2893,6 +2893,417 @@
       "ch": 341
     },
     {
+      "id": "lithos-001",
+      "s": "lithos",
+      "n": 1,
+      "t": "Little Pilgrim's Big Journey, Part I",
+      "st": "John Bunyan's Pilgrim's Progress Fully Illustrated & Adapted for Kids",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [],
+      "y": 2020,
+      "isbn13": "9781989975022",
+      "works": [
+        {
+          "w": "eebo-36362",
+          "c": "about",
+          "r": "A retelling for children",
+          "l": "The Pilgrim's Progress"
+        }
+      ],
+      "kind": "study",
+      "pub": "Lithos Kids",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0397/1429/1869/files/3_7d9e431d-8395-46b8-a312-6d4bea9218df.png?v=1709144143",
+      "cover": "lithos-001.webp",
+      "cw": 240,
+      "ch": 280
+    },
+    {
+      "id": "lithos-002",
+      "s": "lithos",
+      "n": 2,
+      "t": "Little Pilgrim's Big Journey, Part II",
+      "st": "",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [],
+      "y": 2021,
+      "isbn13": "9781989975060",
+      "works": [
+        {
+          "w": "eebo-40611",
+          "c": "about",
+          "r": "A retelling for children",
+          "l": "The Pilgrim's Progress, Part 2"
+        }
+      ],
+      "kind": "study",
+      "pub": "Lithos Kids",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0397/1429/1869/files/4_3be1e545-a8f6-4e00-80d3-1dcdd7184d3d.png?v=1773326825",
+      "cover": "lithos-002.webp",
+      "cw": 240,
+      "ch": 279
+    },
+    {
+      "id": "lithos-003",
+      "s": "lithos",
+      "n": 3,
+      "t": "The Pilgrim's Progress",
+      "st": "Legacy Edition",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [
+        "Lauren Ducommun (editor)"
+      ],
+      "y": 2023,
+      "isbn13": "9781989975237",
+      "works": [
+        {
+          "w": "eebo-36362",
+          "c": "whole",
+          "r": "",
+          "l": "The Pilgrim's Progress"
+        }
+      ],
+      "kind": "edition",
+      "set": {
+        "name": "The Pilgrim's Progress: Legacy Edition",
+        "vol": 1,
+        "of": 2
+      },
+      "pub": "Lithos Kids",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0397/1429/1869/files/OldTestament.png?v=1709142583",
+      "cover": "lithos-003.webp",
+      "cw": 240,
+      "ch": 304
+    },
+    {
+      "id": "lithos-004",
+      "s": "lithos",
+      "n": 4,
+      "t": "The Pilgrim's Progress",
+      "st": "Legacy Edition, Leatherbound Gift Set",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [
+        "Lauren Ducommun (editor)"
+      ],
+      "y": 2025,
+      "isbn13": "9781989975305",
+      "works": [
+        {
+          "w": "eebo-36362",
+          "c": "whole",
+          "r": "",
+          "l": "The Pilgrim's Progress"
+        }
+      ],
+      "kind": "edition",
+      "pub": "Lithos Kids",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ]
+    },
+    {
+      "id": "lithos-005",
+      "s": "lithos",
+      "n": 5,
+      "t": "The Pilgrim's Progress, Part II",
+      "st": "Legacy Edition (Christiana's Story)",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [
+        "Lauren Ducommun (editor)"
+      ],
+      "y": 2025,
+      "isbn13": "9781989975381",
+      "works": [
+        {
+          "w": "eebo-40611",
+          "c": "whole",
+          "r": "",
+          "l": "The Pilgrim's Progress, Part 2"
+        }
+      ],
+      "kind": "edition",
+      "set": {
+        "name": "The Pilgrim's Progress: Legacy Edition",
+        "vol": 2,
+        "of": 2
+      },
+      "pub": "Lithos Kids",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0397/1429/1869/files/ProductPhototsforWebsite_ccfc748e-3440-4341-a3f3-67c94da5a06b.png?v=1761694050",
+      "cover": "lithos-005.webp",
+      "cw": 240,
+      "ch": 292
+    },
+    {
+      "id": "lithos-006",
+      "s": "lithos",
+      "n": 6,
+      "t": "The Pilgrim's Progress, Legacy Edition: Box Set (Parts I & II)",
+      "st": "",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [
+        "Lauren Ducommun (editor)"
+      ],
+      "y": 2025,
+      "isbn13": "9781989975404",
+      "works": [
+        {
+          "w": "eebo-36362",
+          "c": "whole",
+          "r": "",
+          "l": "The Pilgrim's Progress"
+        },
+        {
+          "w": "eebo-40611",
+          "c": "whole",
+          "r": "",
+          "l": "The Pilgrim's Progress, Part 2"
+        }
+      ],
+      "kind": "edition",
+      "pub": "Lithos Kids",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ]
+    },
+    {
+      "id": "lithos-007",
+      "s": "lithos",
+      "n": 7,
+      "t": "Little Pilgrim's Big Journey, Part I",
+      "st": "Paperback Outreach Edition",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [],
+      "y": 2026,
+      "isbn13": "9781989975459",
+      "works": [
+        {
+          "w": "eebo-36362",
+          "c": "about",
+          "r": "A retelling for children",
+          "l": "The Pilgrim's Progress"
+        }
+      ],
+      "kind": "study",
+      "pub": "Lithos Kids",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ]
+    },
+    {
+      "id": "lithos-008",
+      "s": "lithos",
+      "n": 8,
+      "t": "Christian's Quest",
+      "st": "The Pilgrim's Progress Graphic Novel Series, Part I",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [],
+      "y": 2026,
+      "isbn13": "9781989975473",
+      "works": [
+        {
+          "w": "eebo-36362",
+          "c": "about",
+          "r": "A graphic-novel retelling",
+          "l": "The Pilgrim's Progress"
+        }
+      ],
+      "kind": "study",
+      "pub": "Lithos Kids",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0397/1429/1869/files/Christian_s_Quest_Pilgrim_s_Progress_graphic_novel_cover.png?v=1790365328",
+      "cover": "lithos-008.webp",
+      "cw": 240,
+      "ch": 354
+    },
+    {
+      "id": "lithos-009",
+      "s": "lithos",
+      "n": 9,
+      "t": "On the Incarnation",
+      "st": "Legacy Edition",
+      "by": [
+        "Athanasius of Alexandria"
+      ],
+      "tr": [],
+      "y": 2026,
+      "isbn13": "9781989975497",
+      "works": [
+        {
+          "w": "pg-2880",
+          "c": "whole",
+          "r": "",
+          "l": "On the Incarnation of the Word"
+        }
+      ],
+      "kind": "translation",
+      "pub": "Lithos Kids",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0397/1429/1869/files/OntheIncarnationCOVER.jpg?v=1790254200",
+      "cover": "lithos-009.webp",
+      "cw": 240,
+      "ch": 320
+    },
+    {
+      "id": "crossway-001",
+      "s": "crossway",
+      "n": 1,
+      "t": "The Pilgrim's Progress",
+      "st": "From This World to That Which Is to Come",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [
+        "C. J. Lovik (editor)"
+      ],
+      "y": 2009,
+      "isbn13": "9781433506994",
+      "works": [
+        {
+          "w": "eebo-36362",
+          "c": "whole",
+          "r": "",
+          "l": "The Pilgrim's Progress"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://static.crossway.org/studio-files/media/e36b05264a830b1377c13cfc57fcb07d96f7453d.jpg",
+      "cover": "crossway-001.webp",
+      "cw": 240,
+      "ch": 357
+    },
+    {
+      "id": "crossway-002",
+      "s": "crossway",
+      "n": 2,
+      "t": "The Pilgrim's Progress",
+      "st": "From This World to That Which Is to Come (Redesign)",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [
+        "C. J. Lovik (editor)"
+      ],
+      "y": 2019,
+      "isbn13": "9781433562501",
+      "works": [
+        {
+          "w": "eebo-36362",
+          "c": "whole",
+          "r": "",
+          "l": "The Pilgrim's Progress"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://static.crossway.org/studio-files/media/759e8c80ece745ebb333ad169c67284d9ec78a86.jpg",
+      "cover": "crossway-002.webp",
+      "cw": 240,
+      "ch": 332
+    },
+    {
+      "id": "crossway-003",
+      "s": "crossway",
+      "n": 3,
+      "t": "Pilgrim's Progress",
+      "st": "The Graphic Novel",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [
+        "Jeremy Patenaude (adapter)"
+      ],
+      "y": 2026,
+      "isbn13": "9781433593963",
+      "works": [
+        {
+          "w": "eebo-36362",
+          "c": "selection",
+          "r": "Condensed, in Bunyan's words",
+          "l": "The Pilgrim's Progress"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://static.crossway.org/studio-files/media/12aca15a6bec99eb7fee397533ec42d7cfa82e8b.jpg",
+      "cover": "crossway-003.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
       "id": "vsc-001",
       "s": "vsc",
       "n": 1,
