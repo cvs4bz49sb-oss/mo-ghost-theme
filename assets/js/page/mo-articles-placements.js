@@ -114,7 +114,7 @@
       const b = d.books[i];
       const s = d.series[b.s];
       const link = b.w.find((x) => x[0] === slug);
-      const tr = b.tr.length ? ` · Translated by ${names(b.tr)}` : "";
+      const tr = [b.tr.length ? `Translated by ${names(b.tr)}` : "", ...(b.cr || []).map(([v, n]) => `${v} ${names(n)}`)].filter(Boolean).map((x) => ` · ${x}`).join("");
       return {
         id: b.id, t: b.t, u: b.u, a: s ? (s.num === false ? s.short : `${s.short} ${b.n}`) : "", d: b.y ? String(b.y) : "", why: `${howMuch(link[1], link[2])}${tr}`,
         img: b.c ? absAsset(b.c) : "", cover: true, cw: b.cw, ch: b.ch, via: AMAZON.test(b.u) ? "Amazon" : b.pub || (s && s.p) || "the publisher", sp: AMAZON.test(b.u),

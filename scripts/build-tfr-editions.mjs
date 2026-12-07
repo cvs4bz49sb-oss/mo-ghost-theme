@@ -31,6 +31,7 @@ const COVERAGE = new Set(["whole", "part", "selection", "about"]);
 // What the Books tab filters on (2026-12-07). Kind: a translation, a modern edition of an English work, or a contemporary study.
 const KIND = { translation: "t", edition: "e", study: "s" };
 const SUBS = new Set(["biography", "study", "retelling"]);
+const CREDIT = new Set(["Translated and edited by", "Edited by", "Adapted by", "Abridged by", "Compiled by"]);
 const ERAS = new Set(["patristic", "medieval", "reformation", "post-reformation", "modern"]);
 const MAX_BYTES = 400 * 1024;
 
@@ -85,7 +86,10 @@ for (const b of input.books || []) {
   seenNum.add(numKey);
   if (!clean(b.t)) problems.push(`${where}: no title`);
   for (const f of ["t", "st"]) if (/—/.test(b[f] || "")) problems.push(`${where}: em dash in ${f}`);
-  if (!Array.isArray(b.by) || !b.by.length) problems.push(`${where}: no author`);
+  // An anthology of many documents may have no author line, only its editor (cr).
+  if (!Array.isArray(b.by) || (!b.by.length && !(b.cr || []).length)) problems.push(`${where}: no author or editor`);
+  // cr: other credits, [["Edited by", [names]], ...].
+  for (const c of b.cr || []) if (!Array.isArray(c) || !CREDIT.has(c[0]) || !Array.isArray(c[1]) || !c[1].length) problems.push(`${where}: a credit is [one of CREDIT, [names]]`);
   // 0 = the year is not verified; the year is then left off the card.
   if (!Number.isInteger(b.y) || (b.y !== 0 && (b.y < 1900 || b.y > 2100))) problems.push(`${where}: year`);
   const i13 = String(b.isbn13 || "");
@@ -128,7 +132,7 @@ for (const b of input.books || []) {
   if (k === "s" && b.sub && !SUBS.has(b.sub)) problems.push(`${where}: a contemporary book's type must be biography, study or retelling`);
   if (b.family !== undefined && typeof b.family !== "boolean") problems.push(`${where}: family must be true or false`);
   books.push({
-    id: b.id, s: b.s, n: b.n, t: clean(b.t), st: clean(b.st), by: b.by.map(clean), tr: (b.tr || []).map(clean), y: b.y,
+    id: b.id, s: b.s, n: b.n, t: clean(b.t), st: clean(b.st), by: b.by.map(clean), tr: (b.tr || []).map(clean), ...((b.cr || []).length ? { cr: b.cr.map(([v, n]) => [v, n.map(clean)]) } : {}), y: b.y,
     i13, u, c, cw: c ? b.cw : 0, ch: c ? b.ch : 0, w, k,
     ...(b.set ? { set: [clean(b.set.name), b.set.vol, b.set.of || 0] } : {}),
     ...(b.pub ? { pub: clean(b.pub) } : {}),
