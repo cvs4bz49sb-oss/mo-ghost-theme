@@ -107,7 +107,9 @@ for (const b of input.books || []) {
     if (!clean(x.l)) problems.push(`${where}: ${x.w} needs a link label in l`);
     cov[x.c] = (cov[x.c] || 0) + 1;
     links++;
-    w.push([x.w, x.c, clean(x.r), clean(x.l)]);
+    // p: the reader page where the piece begins, for a piece inside a larger work (its #b<page>-0 anchor).
+    if (x.p !== undefined && x.p !== "" && !/^[0-9A-Za-z.-]{1,12}$/.test(String(x.p))) problems.push(`${where}: ${x.w} page ${x.p} is not a page id`);
+    w.push(x.p ? [x.w, x.c, clean(x.r), clean(x.l), String(x.p)] : [x.w, x.c, clean(x.r), clean(x.l)]);
   }
   if (!w.length) noWorks.push(b.id);
   books.push({
@@ -120,7 +122,7 @@ books.forEach((b, i) => b.w.forEach(([slug]) => (byWork[slug] ||= []).push(i)));
 
 const out = {
   v: 1,
-  note: `Built by scripts/build-tfr-editions.mjs from ${IN}. Do not edit by hand. Published translations of the library's works. Book keys: s series, n volume, t title, st subtitle, by authors, tr translators, y year, i13 ISBN-13, u Amazon link, c cover, w [work slug, coverage, which part, link label]. byWork: work slug -> book indexes.`,
+  note: `Built by scripts/build-tfr-editions.mjs from ${IN}. Do not edit by hand. Published translations of the library's works. Book keys: s series, n volume, t title, st subtitle, by authors, tr translators, y year, i13 ISBN-13, u Amazon link, c cover, w [work slug, coverage, which part, link label, reader page where the part begins (when it is inside a larger work)]. byWork: work slug -> book indexes.`,
   series,
   books,
   byWork,
