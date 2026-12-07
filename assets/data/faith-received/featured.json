@@ -1,0 +1,13 @@
+{
+  "note": "The Featured tab on /the-faith-received/resources/ (2026-12-07). Hand-picked, in this order, grouped on the page by type. Edit with scripts/featured.mjs (add, remove, list); scripts/check-featured.mjs checks that every pick resolves. type: book (an id in editions.json), article (an id in mo-articles.json), podcast (an id in mo-podcasts.json), video ({url, t, a, d, img}: not yet used).",
+  "items": [
+    { "type": "book", "id": "pps-044" },
+    { "type": "book", "id": "pps-042" },
+    { "type": "book", "id": "pc-009" },
+    { "type": "article", "id": "6ad7ac859d1a6d00018c46af" },
+    { "type": "article", "id": "6abab9872297600001509a65" },
+    { "type": "article", "id": "69e9197974759b0001f9acb1" },
+    { "type": "podcast", "id": "ps-10" },
+    { "type": "podcast", "id": "ps-11" }
+  ]
+}
