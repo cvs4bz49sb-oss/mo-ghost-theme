@@ -10,7 +10,7 @@
 {{!-- /books/ (The Bookshelf). Three shelves of picks, kept as lists on Bookshop.org
      (scripts/scrape-bookshop.mjs, data/bookstore.json). Each book links to Amazon with MO's
      Associates tag (Ian, 2026-12-07): /dp/<ISBN-10> for 978 ISBNs, else an Amazon search.
-     The Associates disclosure at the foot is required. Static HTML, no JS. --}}
+     The site footer carries the Associates disclosure. Static HTML, no JS. --}}
 
 <main class="bookstore-page">
 
@@ -18,7 +18,7 @@
     <div class="container">
       <p class="hero-kicker"><span class="dot"></span> The Bookshelf</p>
       <h1 class="hero-headline">What we're <span class="highlight"><em>reading</em></span>.</h1>
-      <p class="hero-sub">The books behind our essays, by our writers, and the ones we'd hand a friend first. By purchasing a book through a link on this page, you support Mere&nbsp;Orthodoxy. Thank you.</p>
+      <p class="hero-sub">The books behind our essays, by our writers, and the ones we'd hand a friend first.</p>
       <nav class="shelf-nav" aria-label="Shelves"><a href="#introduction">Start here</a><a href="#contributors">From our writers</a><a href="#featured">In our pages</a></nav>
     </div>
   </section>
@@ -2071,11 +2071,6 @@
     </div>
   </div>
 
-  <section class="shelf-more">
-    <div class="container">
-      <p class="shelf-sub">As an Amazon Associate, Mere Orthodoxy earns from qualifying purchases.</p>
-    </div>
-  </section>
 
 </main>
 <script src="{{asset "js/page/bookshelf-more.js"}}"></script>
