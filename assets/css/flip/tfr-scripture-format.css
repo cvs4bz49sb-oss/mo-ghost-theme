@@ -1,0 +1,23 @@
+/* TFR Scripture, 2027 design: the chapter set like a printed Bible (js/flip/tfr-scripture-format.js). Loaded inside
+   {{#> flip/new}} by custom-scripture-dev.hbs; every rule is under html.flip-2027 and only touches a chapter the script has
+   shaped (.fx-fmt-done). Headings and a psalm's title in the working face, no italics; paragraphs indented as in print;
+   poetry in lines with a hanging indent per level and a gap between stanzas. */
+html.flip-2027 .sd .bolls-scripture.fx-fmt-done > .fx-bp { margin: 0 0 .7em; text-indent: 1.4em; }
+html.flip-2027 .sd .bolls-scripture.fx-fmt-done > .fx-bp:first-child,
+html.flip-2027 .sd .bolls-scripture.fx-fmt-done > :is(.fx-bh, .fx-bd) + .fx-bp { text-indent: 0; }
+html.flip-2027 .sd .bolls-scripture.fx-fmt-done > .fx-bh { margin: 1.5em 0 .45em; font: 600 .8em/1.3 var(--t-ss); letter-spacing: .03em; opacity: .78; }
+html.flip-2027 .sd .bolls-scripture.fx-fmt-done > .fx-bh:first-child { margin-top: .2em; }
+html.flip-2027 .sd .bolls-scripture.fx-fmt-done > .fx-bd { margin: 0 0 .7em; font-size: .82em; letter-spacing: .05em; text-transform: uppercase; opacity: .78; }
+html.flip-2027 .sd .bolls-scripture.fx-fmt-done > .fx-bq { margin: 0 0 .7em; }
+html.flip-2027 .sd .bolls-scripture.fx-fmt-done > .fx-bq--stanza { margin-top: 1.1em; }
+html.flip-2027 .sd .bolls-scripture.fx-fmt-done .fx-bq > .bible-verse { display: block; }
+html.flip-2027 .sd .bolls-scripture.fx-fmt-done .fx-bq > .bible-verse:not(:has(.fx-ql)) { padding-left: 1.6em; text-indent: -1.6em; }
+html.flip-2027 .sd .bolls-scripture.fx-fmt-done .fx-ql { display: block; padding-left: 1.6em; text-indent: -1.6em; }
+html.flip-2027 .sd .bolls-scripture.fx-fmt-done .fx-ql--2 { padding-left: 3.2em; }
+html.flip-2027 .sd .bolls-scripture.fx-fmt-done .fx-ql--3 { padding-left: 4.8em; }
+html.flip-2027 .sd .bolls-scripture.fx-fmt-done .fx-bp .fx-ql--lead { display: inline; padding: 0; text-indent: 0; }
+@media (max-width: 640px) {
+  html.flip-2027 .sd .bolls-scripture.fx-fmt-done .fx-ql, html.flip-2027 .sd .bolls-scripture.fx-fmt-done .fx-bq > .bible-verse:not(:has(.fx-ql)) { padding-left: 1.2em; text-indent: -1.2em; }
+  html.flip-2027 .sd .bolls-scripture.fx-fmt-done .fx-ql--2 { padding-left: 2.2em; }
+  html.flip-2027 .sd .bolls-scripture.fx-fmt-done .fx-ql--3 { padding-left: 3.2em; }
+}
