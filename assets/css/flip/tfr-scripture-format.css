@@ -3,6 +3,8 @@
    shaped (.fx-fmt-done). Headings and a psalm's title in the working face, no italics; paragraphs indented as in print;
    poetry in lines with a hanging indent per level and a gap between stanzas. */
 html.flip-2027 .sd .bolls-scripture.fx-fmt-done > .fx-bp { margin: 0 0 .7em; text-indent: 1.4em; }
+/* The verse number is an inline block: without this it takes the paragraph's indent (or a poetry line's hang) as its own. */
+html.flip-2027 .sd .bolls-scripture.fx-fmt-done .bible-verse > sup, html.flip-2027 .sd .bolls-scripture.fx-fmt-done .fx-ql > sup { text-indent: 0; }
 html.flip-2027 .sd .bolls-scripture.fx-fmt-done > .fx-bp:first-child,
 html.flip-2027 .sd .bolls-scripture.fx-fmt-done > :is(.fx-bh, .fx-bd) + .fx-bp { text-indent: 0; }
 html.flip-2027 .sd .bolls-scripture.fx-fmt-done > .fx-bh { margin: 1.5em 0 .45em; font: 600 .8em/1.3 var(--t-ss); letter-spacing: .03em; opacity: .78; }
