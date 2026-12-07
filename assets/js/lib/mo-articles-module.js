@@ -94,15 +94,17 @@
     const src = a.img || (sized ? o.image(a, o.variant === "rows" ? 300 : 600) : "");
     const src2 = sized && src ? o.image(a, o.variant === "rows" ? 600 : 1000) : "";
     const alt = a.ia ? esc(plain(a.ia)) : "";
+    // A book cover (a.cover) is shown whole at its own shape, never cropped to the essay image's 3:2.
+    const wh = a.cover && a.cw > 0 && a.ch > 0 ? `width="${Number(a.cw)}" height="${Number(a.ch)}"` : 'width="600" height="400"';
     const img = safeUrl(src)
-      ? `<span class="moa-img"><img class="moa-photo" src="${esc(safeUrl(src))}"${safeUrl(src2) ? ` srcset="${esc(safeUrl(src))} 1x, ${esc(safeUrl(src2))} 2x"` : ""} width="600" height="400" alt="${alt}" loading="lazy" decoding="async"></span>`
-      : `<span class="moa-img" aria-hidden="true"><span class="moa-ph">${esc(a.s ? "Podcast" : KIND_NAME[a.k] || "")}</span></span>`;
+      ? `<span class="moa-img${a.cover ? " moa-img--cover" : ""}"><img class="moa-photo" src="${esc(safeUrl(src))}"${safeUrl(src2) ? ` srcset="${esc(safeUrl(src))} 1x, ${esc(safeUrl(src2))} 2x"` : ""} ${wh} alt="${alt}" loading="lazy" decoding="async"></span>`
+      : `<span class="moa-img" aria-hidden="true"><span class="moa-ph">${esc(a.cover ? "Book" : a.s ? "Podcast" : KIND_NAME[a.k] || "")}</span></span>`;
     // A page-specific reason ("on this chapter", "on the Westminster Confession") is the why line; else the essay's own.
     const why = a.note ? sentence(a.note) : whyOf(a);
     const d = o.variant === "rows" || o.dek === false ? "" : dek(a);
     return `<li class="moa-row"${i >= limit ? " hidden data-moa-extra" : ""}>` +
       `<a class="moa-link" href="${esc(safeUrl(a.u))}" target="_blank" rel="noopener">${img}<span class="moa-txt">` +
-      `<span class="moa-t">${esc(plain(a.t))}</span><span class="moa-sr"> (Mere Orthodoxy, opens in a new tab)</span>` +
+      `<span class="moa-t">${esc(plain(a.t))}</span><span class="moa-sr"> (${esc(plain(a.via) || "Mere Orthodoxy")}, opens in a new tab)</span>` +
       `${meta || note ? `<span class="moa-meta">${esc(meta)}${meta && note ? " · " : ""}${note}</span>` : ""}` +
       `${why ? `<span class="moa-why">${esc(why)}</span>` : ""}${d ? `<span class="moa-x">${esc(d)}</span>` : ""}</span></a></li>`;
   }
