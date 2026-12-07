@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* global process, Buffer, console, fetch, setTimeout */
 /*
  * Fetches a cover for every book in scripts/tfr-editions-input.json that has none (2026-12-07): the publisher's image when the row
  * names one (cover_src, an https image address), else Open Library by ISBN-13. Each is written as a

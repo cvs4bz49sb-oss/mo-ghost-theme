@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* global process, Buffer, console, fetch */
 /*
  * Builds assets/data/faith-received/editions.json: published modern translations of the library's works, and which works each
  * one translates (2026-12-07). Read by the Translations tab on /the-faith-received/resources/ (faith-resources.js) and by the
