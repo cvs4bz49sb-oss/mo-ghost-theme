@@ -441,7 +441,7 @@
         const li = make("li"), cvr = make("button", "scv"), img = document.createElement("img"), a = make("a", "", "Get the book"), get = make("p", "sl");
         cvr.type = "button"; cvr.dataset.play = b.id; cvr.setAttribute("aria-label", `Play the episode on ${b.title}`);
         Object.assign(img, { src: new URL(`../${b.cover}`, url).href, width: b.w, height: b.h, alt: "", loading: "lazy" });
-        a.href = b.bookshop; a.rel = "noopener";
+        a.href = b.amazon; a.rel = "sponsored noopener";
         cvr.append(img); get.append(a);
         li.append(cvr, make("p", "st", b.title), make("p", "sa", b.author), get);
         ol.append(li);
