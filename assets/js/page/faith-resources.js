@@ -280,7 +280,7 @@
   }
 
   /* ── Translations (2026-12-07, 2027 design only: the tab and panel are flip/new markup) ──────────────────────────────
-     Published translations of the library's works (editions.json). A card is the whole cover, the series and volume, the title,
+     Published translations and modern editions of the library's works (editions.json). A card is the whole cover, the series and volume, the title,
      who wrote and who translated it, the works it translates (each a link into the reader, with how much of the work), and the book
      on Amazon. Grouped by series with no search; ?eq= and ?esort= keep the state. */
   function createEditionsPanel() {
@@ -305,7 +305,7 @@
     function card(b, ts, h) {
       const href = safeUrl(b.u);
       const s = data.series[b.s];
-      const vol = s ? `${s.short} ${b.n}` : "";
+      const vol = s ? (s.num === false ? s.short : `${s.short} ${b.n}`) : "";
       const cover = b.c
         ? `<a class="fr-ed-cover" href="${esc(href)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${esc(asset(b.c))}" width="${Number(b.cw)}" height="${Number(b.ch)}" alt="" loading="lazy" decoding="async"></a>`
         : "";
@@ -359,7 +359,7 @@
       }
       $results.innerHTML = list.length ? html : "";
       $empty.hidden = list.length > 0;
-      $count.textContent = plural(list.length, "translation", "translations");
+      $count.textContent = plural(list.length, "book", "books");
       $clear.hidden = !$q.value;
     }
 
@@ -400,7 +400,7 @@
       if (state.sort !== "series") p.set("esort", state.sort);
     }
     function start() {
-      $count.textContent = "Loading the translations…";
+      $count.textContent = "Loading the books…";
       const path = "/assets/data/faith-received/editions.json";
       fetch(window.moDataUrl ? window.moDataUrl(path) : path, { credentials: "omit" })
         .then((r) => (r.ok ? r.json() : null))
@@ -408,7 +408,7 @@
         .catch(() => null)
         .then((d) => {
           if (!d) {
-            $count.innerHTML = 'The translations did not load. <button type="button" class="fr-res-link" data-retry>Try again</button>';
+            $count.innerHTML = 'The books did not load. <button type="button" class="fr-res-link" data-retry>Try again</button>';
             const retry = $count.querySelector("[data-retry]");
             if (retry) retry.addEventListener("click", start);
             return;

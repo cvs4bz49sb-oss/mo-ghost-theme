@@ -4,6 +4,18 @@
       "t": "Popular Patristics Series",
       "short": "Popular Patristics",
       "p": "St Vladimir's Seminary Press"
+    },
+    "vsc": {
+      "t": "Vintage Spiritual Classics",
+      "short": "Vintage Spiritual Classics",
+      "p": "Vintage Books",
+      "num": false
+    },
+    "pc": {
+      "t": "Penguin Classics",
+      "short": "Penguin Classics",
+      "p": "Penguin",
+      "num": false
     }
   },
   "books": [
@@ -2379,6 +2391,1922 @@
       "cover": "pps-065.webp",
       "cw": 240,
       "ch": 341
+    },
+    {
+      "id": "vsc-001",
+      "s": "vsc",
+      "n": 1,
+      "t": "The Desert Fathers",
+      "st": "Translations from the Latin",
+      "by": [
+        "Jerome",
+        "Rufinus of Aquileia",
+        "John Cassian",
+        "Palladius",
+        "John Moschus",
+        "James the Deacon",
+        "Ephraem of Edessa"
+      ],
+      "tr": [
+        "Helen Waddell"
+      ],
+      "y": 1998,
+      "isbn13": "9780375700194",
+      "works": [
+        {
+          "w": "pld-5694",
+          "c": "whole",
+          "r": "",
+          "l": "The Life of St. Paul the First Hermit"
+        },
+        {
+          "w": "pld-8066",
+          "c": "selection",
+          "r": "",
+          "l": "History of the Monks"
+        },
+        {
+          "w": "pld-2415",
+          "c": "selection",
+          "r": "",
+          "l": "Sayings of the Elders (Latin of John the Subdeacon)"
+        },
+        {
+          "w": "pld-2411",
+          "c": "selection",
+          "r": "",
+          "l": "Sayings of the Elders (Latin of Pelagius)"
+        },
+        {
+          "w": "pld-2379",
+          "c": "selection",
+          "r": "",
+          "l": "Sayings of the Elders (another Latin version)"
+        },
+        {
+          "w": "pld-2413",
+          "c": "selection",
+          "r": "",
+          "l": "Sayings of the Elders (Latin of Paschasius)"
+        },
+        {
+          "w": "pld-6103",
+          "c": "part",
+          "r": "Book 10 on accidie, with passages from Book 4",
+          "l": "Institutes of the Cenobites",
+          "p": "360"
+        },
+        {
+          "w": "pld-5523",
+          "c": "selection",
+          "r": "",
+          "l": "Paradise of Heraclides"
+        },
+        {
+          "w": "pld-7318",
+          "c": "selection",
+          "r": "",
+          "l": "Lausiac History"
+        },
+        {
+          "w": "pg-442",
+          "c": "selection",
+          "r": "",
+          "l": "The Lausiac History"
+        },
+        {
+          "w": "pld-6139",
+          "c": "selection",
+          "r": "",
+          "l": "Spiritual Meadow"
+        },
+        {
+          "w": "pld-6058",
+          "c": "whole",
+          "r": "",
+          "l": "The Life of St. Pelagia the Harlot"
+        },
+        {
+          "w": "pld-4532",
+          "c": "whole",
+          "r": "",
+          "l": "The Life of St. Mary the Harlot"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375700194",
+      "cover": "vsc-001.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "vsc-002",
+      "s": "vsc",
+      "n": 2,
+      "t": "The Imitation of Christ",
+      "st": "In Four Books: A Translation from the Latin",
+      "by": [
+        "Thomas à Kempis"
+      ],
+      "tr": [
+        "Joseph N. Tylenda"
+      ],
+      "y": 1998,
+      "isbn13": "9780375700187",
+      "works": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375700187",
+      "cover": "vsc-002.webp",
+      "cw": 240,
+      "ch": 373
+    },
+    {
+      "id": "vsc-003",
+      "s": "vsc",
+      "n": 3,
+      "t": "The Little Flowers of St. Francis of Assisi",
+      "st": "",
+      "by": [
+        "Ugolino Brunforte (Ugolino di Monte Santa Maria)"
+      ],
+      "tr": [
+        "W. Heywood"
+      ],
+      "y": 1998,
+      "isbn13": "9780375700200",
+      "works": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375700200",
+      "cover": "vsc-003.webp",
+      "cw": 240,
+      "ch": 375
+    },
+    {
+      "id": "vsc-004",
+      "s": "vsc",
+      "n": 4,
+      "t": "The Rule of Saint Benedict",
+      "st": "",
+      "by": [
+        "Benedict of Nursia"
+      ],
+      "tr": [
+        "Timothy Fry"
+      ],
+      "y": 1998,
+      "isbn13": "9780375700170",
+      "works": [
+        {
+          "w": "pld-3079",
+          "c": "part",
+          "r": "The Rule, without the commentaries",
+          "l": "Rule of Benedict, with commentaries"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375700170",
+      "cover": "vsc-004.webp",
+      "cw": 240,
+      "ch": 373
+    },
+    {
+      "id": "vsc-005",
+      "s": "vsc",
+      "n": 5,
+      "t": "The Book of Job",
+      "st": "",
+      "by": [
+        "Anonymous (Hebrew Bible)"
+      ],
+      "tr": [],
+      "y": 1998,
+      "isbn13": "9780375700224",
+      "works": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375700224",
+      "cover": "vsc-005.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "vsc-006",
+      "s": "vsc",
+      "n": 6,
+      "t": "The Confessions",
+      "st": "",
+      "by": [
+        "Augustine of Hippo"
+      ],
+      "tr": [
+        "Maria Boulding"
+      ],
+      "y": 1998,
+      "isbn13": "9780375700217",
+      "works": [
+        {
+          "w": "pld-2722",
+          "c": "whole",
+          "r": "",
+          "l": "The Confessions"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375700217",
+      "cover": "vsc-006.webp",
+      "cw": 240,
+      "ch": 382
+    },
+    {
+      "id": "vsc-009",
+      "s": "vsc",
+      "n": 9,
+      "t": "Selected Sermons, Prayers, and Devotions",
+      "st": "",
+      "by": [
+        "John Henry Newman"
+      ],
+      "tr": [],
+      "y": 1999,
+      "isbn13": "9780375705519",
+      "works": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375705519",
+      "cover": "vsc-009.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "vsc-010",
+      "s": "vsc",
+      "n": 10,
+      "t": "Devotions upon Emergent Occasions and Death's Duel",
+      "st": "With the Life of Dr. John Donne by Izaak Walton",
+      "by": [
+        "John Donne",
+        "Izaak Walton"
+      ],
+      "tr": [],
+      "y": 1999,
+      "isbn13": "9780375705489",
+      "works": [
+        {
+          "w": "eebo-10579",
+          "c": "whole",
+          "r": "",
+          "l": "Devotions upon Emergent Occasions"
+        },
+        {
+          "w": "eebo-12146",
+          "c": "whole",
+          "r": "",
+          "l": "Death's Duel"
+        },
+        {
+          "w": "eebo-13554",
+          "c": "part",
+          "r": "Izaak Walton's Life of Donne",
+          "l": "LXXX Sermons",
+          "p": "5"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375705489",
+      "cover": "vsc-010.webp",
+      "cw": 240,
+      "ch": 373
+    },
+    {
+      "id": "vsc-012",
+      "s": "vsc",
+      "n": 12,
+      "t": "The Five Scrolls",
+      "st": "The Song of Songs, the Book of Ruth, Lamentations, Ecclesiastes, the Book of Esther",
+      "by": [
+        "Anonymous (Hebrew Bible)"
+      ],
+      "tr": [],
+      "y": 2000,
+      "isbn13": "9780375724947",
+      "works": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375724947",
+      "cover": "vsc-012.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "vsc-013",
+      "s": "vsc",
+      "n": 13,
+      "t": "The Spiritual Exercises of St. Ignatius",
+      "st": "Based on Studies in the Language of the Autograph",
+      "by": [
+        "Ignatius of Loyola"
+      ],
+      "tr": [
+        "Louis J. Puhl"
+      ],
+      "y": 2000,
+      "isbn13": "9780375724923",
+      "works": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375724923",
+      "cover": "vsc-013.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "vsc-015",
+      "s": "vsc",
+      "n": 15,
+      "t": "The Wisdom of John Paul II",
+      "st": "The Pope on Life's Most Vital Questions",
+      "by": [
+        "John Paul II"
+      ],
+      "tr": [],
+      "y": 2001,
+      "isbn13": "9780375727320",
+      "works": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375727320",
+      "cover": "vsc-015.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "vsc-016",
+      "s": "vsc",
+      "n": 16,
+      "t": "Introduction to the Devout Life",
+      "st": "",
+      "by": [
+        "Francis de Sales"
+      ],
+      "tr": [],
+      "y": 2002,
+      "isbn13": "9780375725623",
+      "works": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725623",
+      "cover": "vsc-016.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "vsc-017",
+      "s": "vsc",
+      "n": 17,
+      "t": "Faith and Freedom",
+      "st": "An Invitation to the Writings of Martin Luther",
+      "by": [
+        "Martin Luther"
+      ],
+      "tr": [],
+      "y": 2002,
+      "isbn13": "9780375713767",
+      "works": [
+        {
+          "w": "luther-wa-schriften-7",
+          "c": "part",
+          "r": "The Freedom of a Christian",
+          "l": "Weimar Edition, Volume 7"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375713767",
+      "cover": "vsc-017.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "vsc-018",
+      "s": "vsc",
+      "n": 18,
+      "t": "A Serious Call to a Devout and Holy Life",
+      "st": "",
+      "by": [
+        "William Law"
+      ],
+      "tr": [],
+      "y": 2002,
+      "isbn13": "9780375725630",
+      "works": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725630",
+      "cover": "vsc-018.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "vsc-020",
+      "s": "vsc",
+      "n": 20,
+      "t": "Saint Thomas More: Selected Writings",
+      "st": "Together with The Life of Sir Thomas More by William Roper",
+      "by": [
+        "Thomas More",
+        "William Roper"
+      ],
+      "tr": [],
+      "y": 2003,
+      "isbn13": "9780375725722",
+      "works": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725722",
+      "cover": "vsc-020.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "vsc-021",
+      "s": "vsc",
+      "n": 21,
+      "t": "Practical Mysticism and Abba",
+      "st": "Practical Mysticism: A Little Book for Normal People; Abba: Meditations Based on the Lord's Prayer",
+      "by": [
+        "Evelyn Underhill"
+      ],
+      "tr": [],
+      "y": 2003,
+      "isbn13": "9780375725708",
+      "works": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725708",
+      "cover": "vsc-021.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "vsc-022",
+      "s": "vsc",
+      "n": 22,
+      "t": "Mortal Beauty, God's Grace",
+      "st": "Major Poems and Spiritual Writings of Gerard Manley Hopkins",
+      "by": [
+        "Gerard Manley Hopkins"
+      ],
+      "tr": [],
+      "y": 2003,
+      "isbn13": "9780375725661",
+      "works": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725661",
+      "cover": "vsc-022.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "vsc-023",
+      "s": "vsc",
+      "n": 23,
+      "t": "The Pilgrim's Progress and Grace Abounding to the Chief of Sinners",
+      "st": "",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [],
+      "y": 2004,
+      "isbn13": "9780375725685",
+      "works": [
+        {
+          "w": "eebo-36362",
+          "c": "whole",
+          "r": "",
+          "l": "The Pilgrim's Progress from This World to That Which Is to Come"
+        },
+        {
+          "w": "eebo-31849",
+          "c": "whole",
+          "r": "",
+          "l": "Grace Abounding to the Chief of Sinners"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725685",
+      "cover": "vsc-023.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "vsc-024",
+      "s": "vsc",
+      "n": 24,
+      "t": "Training in Christianity",
+      "st": "And the Edifying Discourse Which 'Accompanied' It",
+      "by": [
+        "Søren Kierkegaard"
+      ],
+      "tr": [
+        "Walter Lowrie"
+      ],
+      "y": 2004,
+      "isbn13": "9780375725647",
+      "works": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725647",
+      "cover": "vsc-024.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "vsc-025",
+      "s": "vsc",
+      "n": 25,
+      "t": "The Supplicating Voice",
+      "st": "The Spiritual Writings of Samuel Johnson",
+      "by": [
+        "Samuel Johnson"
+      ],
+      "tr": [],
+      "y": 2005,
+      "isbn13": "9780375725678",
+      "works": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725678",
+      "cover": "vsc-025.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "vsc-026",
+      "s": "vsc",
+      "n": 26,
+      "t": "John Calvin: Steward of God's Covenant",
+      "st": "Selected Writings",
+      "by": [
+        "John Calvin"
+      ],
+      "tr": [],
+      "y": 2006,
+      "isbn13": "9781400096480",
+      "works": [
+        {
+          "w": "calvin-institutes-of-the-christian-religion",
+          "c": "part",
+          "r": "Book 1, chapters 1 to 5; Book 3, chapters 6 to 10 and 20",
+          "l": "Institutes of the Christian Religion",
+          "p": "29"
+        },
+        {
+          "w": "calvin-commentary-on-psalms-vol-1",
+          "c": "part",
+          "r": "The preface and Psalms 16 and 23",
+          "l": "Commentary on the Psalms, volume 1",
+          "p": "13"
+        },
+        {
+          "w": "calvin-commentary-on-psalms-vol-2",
+          "c": "part",
+          "r": "Psalm 51",
+          "l": "Commentary on the Psalms, volume 2",
+          "p": "147"
+        },
+        {
+          "w": "calvin-commentary-on-psalms-vol-3",
+          "c": "part",
+          "r": "Psalm 90",
+          "l": "Commentary on the Psalms, volume 3",
+          "p": "246"
+        },
+        {
+          "w": "calvin-commentary-on-isaiah-vol-4",
+          "c": "part",
+          "r": "Isaiah 55",
+          "l": "Commentary on Isaiah, volume 4",
+          "p": "87"
+        },
+        {
+          "w": "calvin-commentary-on-a-harmony-of-the-evangelists-matthew-mark-luke-vol-1",
+          "c": "part",
+          "r": "The Beatitudes and other passages",
+          "l": "Harmony of the Gospels, volume 1",
+          "p": "159"
+        },
+        {
+          "w": "calvin-commentary-on-a-harmony-of-the-evangelists-matthew-mark-luke-vol-2",
+          "c": "part",
+          "r": "Luke 7:36 to 50",
+          "l": "Harmony of the Gospels, volume 2",
+          "p": "76"
+        },
+        {
+          "w": "calvin-commentary-on-a-harmony-of-the-evangelists-matthew-mark-luke-vol-3",
+          "c": "part",
+          "r": "The crucifixion and the empty tomb",
+          "l": "Harmony of the Gospels, volume 3",
+          "p": "170"
+        },
+        {
+          "w": "calvin-commentary-on-john-vol-2",
+          "c": "part",
+          "r": "John 14:15 to 18",
+          "l": "Commentary on John, volume 2",
+          "p": "46"
+        },
+        {
+          "w": "calvin-commentary-on-romans",
+          "c": "part",
+          "r": "Romans 1:16 and 17",
+          "l": "Commentary on Romans",
+          "p": "30"
+        },
+        {
+          "w": "calvin-commentaries-on-the-catholic-epistles",
+          "c": "part",
+          "r": "James 2:14 to 26",
+          "l": "Commentaries on the Catholic Epistles",
+          "p": "178"
+        },
+        {
+          "w": "calvin-sermons-job-hezekiah-isaiah",
+          "c": "part",
+          "r": "Sermon 147, on Job 38",
+          "l": "Sermons on Job",
+          "p": "1158"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9781400096480",
+      "cover": "vsc-026.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "vsc-027",
+      "s": "vsc",
+      "n": 27,
+      "t": "Markings",
+      "st": "",
+      "by": [
+        "Dag Hammarskjöld"
+      ],
+      "tr": [
+        "Leif Sjöberg",
+        "W. H. Auden"
+      ],
+      "y": 2006,
+      "isbn13": "9780307277428",
+      "works": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780307277428",
+      "cover": "vsc-027.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "vsc-028",
+      "s": "vsc",
+      "n": 28,
+      "t": "Late Have I Loved Thee",
+      "st": "Selected Writings of Saint Augustine on Love",
+      "by": [
+        "Augustine of Hippo"
+      ],
+      "tr": [
+        "Maria Boulding"
+      ],
+      "y": 2006,
+      "isbn13": "9780375725692",
+      "works": [
+        {
+          "w": "pld-2722",
+          "c": "selection",
+          "r": "Passages from 9 of the 13 books",
+          "l": "Confessions"
+        },
+        {
+          "w": "pld-2755",
+          "c": "selection",
+          "r": "Passages from Books 14, 15, 19, 21 and 22",
+          "l": "The City of God",
+          "p": "408"
+        },
+        {
+          "w": "pld-2765",
+          "c": "selection",
+          "r": "Passages from Book 1",
+          "l": "On Christian Doctrine",
+          "p": "19"
+        },
+        {
+          "w": "pld-2772",
+          "c": "part",
+          "r": "Chapters 31 to 33",
+          "l": "Enchiridion",
+          "p": "246"
+        },
+        {
+          "w": "pld-2815",
+          "c": "selection",
+          "r": "Letters 20, 27, 58, 130 and 189",
+          "l": "Letters",
+          "p": "86"
+        },
+        {
+          "w": "pld-2809",
+          "c": "selection",
+          "r": "Sixteen psalms",
+          "l": "Expositions of the Psalms"
+        },
+        {
+          "w": "pld-2744",
+          "c": "part",
+          "r": "Book 8",
+          "l": "On the Trinity",
+          "p": "945"
+        },
+        {
+          "w": "pld-2824",
+          "c": "part",
+          "r": "Tractate 65",
+          "l": "Tractates on the Gospel of John",
+          "p": "1807"
+        },
+        {
+          "w": "pld-2823",
+          "c": "selection",
+          "r": "The prologue and six homilies",
+          "l": "Homilies on the First Epistle of John"
+        },
+        {
+          "w": "pld-2850",
+          "c": "part",
+          "r": "Sermons 33 and 34",
+          "l": "Sermons on the Scriptures",
+          "p": "206"
+        },
+        {
+          "w": "pld-2851",
+          "c": "part",
+          "r": "Sermons 344, 349 and 350",
+          "l": "Sermons on Various Subjects",
+          "p": "1511"
+        },
+        {
+          "w": "pld-2853",
+          "c": "part",
+          "r": "Sermons 368, 382, 385 and 386",
+          "l": "Doubtful Sermons",
+          "p": "1651"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725692",
+      "cover": "vsc-028.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "vsc-029",
+      "s": "vsc",
+      "n": 29,
+      "t": "Honey and Salt",
+      "st": "Selected Spiritual Writings of Saint Bernard of Clairvaux",
+      "by": [
+        "Bernard of Clairvaux"
+      ],
+      "tr": [],
+      "y": 2007,
+      "isbn13": "9780375725654",
+      "works": [
+        {
+          "w": "pld-3131",
+          "c": "whole",
+          "r": "",
+          "l": "On Loving God"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725654",
+      "cover": "vsc-029.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "pc-001",
+      "s": "pc",
+      "n": 1,
+      "t": "Early Christian Writings",
+      "st": "The Apostolic Fathers",
+      "by": [
+        "Clement of Rome",
+        "Ignatius of Antioch",
+        "Polycarp of Smyrna"
+      ],
+      "tr": [
+        "Maxwell Staniforth",
+        "Andrew Louth"
+      ],
+      "y": 1987,
+      "isbn13": "9780140444759",
+      "works": [
+        {
+          "w": "pg-5",
+          "c": "whole",
+          "r": "",
+          "l": "First Epistle of Clement to the Corinthians"
+        },
+        {
+          "w": "pg-65",
+          "c": "whole",
+          "r": "",
+          "l": "Epistles of Ignatius (Ephesians, Magnesians, Trallians, Romans, Philadelphians, Smyrnaeans, Polycarp)"
+        },
+        {
+          "w": "pg-70",
+          "c": "whole",
+          "r": "",
+          "l": "Epistle of Polycarp to the Philippians"
+        },
+        {
+          "w": "pg-72",
+          "c": "whole",
+          "r": "",
+          "l": "The Martyrdom of Polycarp"
+        },
+        {
+          "w": "pg-30",
+          "c": "whole",
+          "r": "",
+          "l": "Epistle to Diognetus"
+        },
+        {
+          "w": "pg-22",
+          "c": "part",
+          "r": "The whole epistle",
+          "l": "Epistle of Barnabas",
+          "p": "727"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140444759",
+      "cover": "pc-001.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "pc-002",
+      "s": "pc",
+      "n": 2,
+      "t": "The History of the Church",
+      "st": "From Christ to Constantine",
+      "by": [
+        "Eusebius of Caesarea"
+      ],
+      "tr": [
+        "G. A. Williamson",
+        "Andrew Louth"
+      ],
+      "y": 1989,
+      "isbn13": "9780140445350",
+      "works": [
+        {
+          "w": "pg-307",
+          "c": "whole",
+          "r": "",
+          "l": "Ecclesiastical History"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140445350",
+      "cover": "pc-002.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "pc-003",
+      "s": "pc",
+      "n": 3,
+      "t": "Early Christian Lives",
+      "st": "",
+      "by": [
+        "Athanasius of Alexandria",
+        "Jerome",
+        "Sulpicius Severus",
+        "Paulinus of Milan",
+        "Possidius of Calama",
+        "Gregory the Great"
+      ],
+      "tr": [
+        "Carolinne White"
+      ],
+      "y": 1998,
+      "isbn13": "9780140435269",
+      "works": [
+        {
+          "w": "pld-588",
+          "c": "whole",
+          "r": "",
+          "l": "Life of Antony (Latin of Evagrius)"
+        },
+        {
+          "w": "pg-3048",
+          "c": "whole",
+          "r": "",
+          "l": "Life of Antony (Greek)"
+        },
+        {
+          "w": "pld-5694",
+          "c": "whole",
+          "r": "",
+          "l": "Life of Paul of Thebes"
+        },
+        {
+          "w": "pld-5688",
+          "c": "whole",
+          "r": "",
+          "l": "Life of Hilarion"
+        },
+        {
+          "w": "pld-5687",
+          "c": "whole",
+          "r": "",
+          "l": "Life of Malchus"
+        },
+        {
+          "w": "pld-8456",
+          "c": "whole",
+          "r": "",
+          "l": "Life of Martin of Tours (Sulpicius Severus)"
+        },
+        {
+          "w": "pld-7373",
+          "c": "whole",
+          "r": "",
+          "l": "Life of Ambrose (Paulinus of Milan)"
+        },
+        {
+          "w": "pld-7726",
+          "c": "whole",
+          "r": "",
+          "l": "Life of Augustine (Possidius)"
+        },
+        {
+          "w": "pld-5274",
+          "c": "part",
+          "r": "Book 2, the Life of Benedict",
+          "l": "Dialogues"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140435269",
+      "cover": "pc-003.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "pc-004",
+      "s": "pc",
+      "n": 4,
+      "t": "The Desert Fathers",
+      "st": "Sayings of the Early Christian Monks",
+      "by": [
+        "Desert Fathers (Apophthegmata Patrum)"
+      ],
+      "tr": [
+        "Benedicta Ward"
+      ],
+      "y": 2003,
+      "isbn13": "9780140447316",
+      "works": [
+        {
+          "w": "pld-2415",
+          "c": "selection",
+          "r": "",
+          "l": "Sayings of the Elders (Latin of John the Subdeacon)"
+        },
+        {
+          "w": "pld-2411",
+          "c": "selection",
+          "r": "",
+          "l": "Sayings of the Elders (Latin of Pelagius)"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140447316",
+      "cover": "pc-004.webp",
+      "cw": 240,
+      "ch": 374
+    },
+    {
+      "id": "pc-005",
+      "s": "pc",
+      "n": 5,
+      "t": "The Philokalia",
+      "st": "A Selection",
+      "by": [
+        "Evagrius Ponticus",
+        "Maximus the Confessor",
+        "Gregory Palamas"
+      ],
+      "tr": [
+        "Andrew Louth",
+        "Jonathan L. Zecher"
+      ],
+      "y": 2025,
+      "isbn13": "9780241201374",
+      "works": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780241201374",
+      "cover": "pc-005.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "pc-006",
+      "s": "pc",
+      "n": 6,
+      "t": "Lives of Roman Christian Women",
+      "st": "",
+      "by": [
+        "Jerome",
+        "Gregory of Nyssa",
+        "Palladius of Helenopolis",
+        "Gerontius"
+      ],
+      "tr": [
+        "Carolinne White"
+      ],
+      "y": 2010,
+      "isbn13": "9780141441931",
+      "works": [
+        {
+          "w": "pld-1735",
+          "c": "whole",
+          "r": "",
+          "l": "The Martyrdom of Perpetua and Felicitas"
+        },
+        {
+          "w": "pg-3657",
+          "c": "whole",
+          "r": "",
+          "l": "Life of Macrina (Gregory of Nyssa)"
+        },
+        {
+          "w": "pg-442",
+          "c": "part",
+          "r": "Chapters 117 and 119, on the two Melanias",
+          "l": "The Lausiac History",
+          "p": "1222"
+        },
+        {
+          "w": "pld-5640",
+          "c": "part",
+          "r": "Letters 22, 46, 107, 108 and 127",
+          "l": "Letters of Jerome"
+        },
+        {
+          "w": "pld-7318",
+          "c": "part",
+          "r": "The chapters on the two Melanias",
+          "l": "Lausiac History"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780141441931",
+      "cover": "pc-006.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "pc-007",
+      "s": "pc",
+      "n": 7,
+      "t": "City of God",
+      "st": "",
+      "by": [
+        "Augustine of Hippo"
+      ],
+      "tr": [
+        "Henry Bettenson"
+      ],
+      "y": 2003,
+      "isbn13": "9780140448948",
+      "works": [
+        {
+          "w": "pld-2755",
+          "c": "whole",
+          "r": "",
+          "l": "The City of God"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140448948",
+      "cover": "pc-007.webp",
+      "cw": 240,
+      "ch": 373
+    },
+    {
+      "id": "pc-008",
+      "s": "pc",
+      "n": 8,
+      "t": "Confessions",
+      "st": "",
+      "by": [
+        "Augustine of Hippo"
+      ],
+      "tr": [
+        "Garry Wills"
+      ],
+      "y": 2006,
+      "isbn13": "9780143105701",
+      "works": [
+        {
+          "w": "pld-2722",
+          "c": "whole",
+          "r": "",
+          "l": "Confessions"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780143105701",
+      "cover": "pc-008.webp",
+      "cw": 240,
+      "ch": 368
+    },
+    {
+      "id": "pc-009",
+      "s": "pc",
+      "n": 9,
+      "t": "Confessions",
+      "st": "",
+      "by": [
+        "Augustine of Hippo"
+      ],
+      "tr": [
+        "R. S. Pine-Coffin"
+      ],
+      "y": 1961,
+      "isbn13": "9780140441147",
+      "works": [
+        {
+          "w": "pld-2722",
+          "c": "whole",
+          "r": "",
+          "l": "Confessions"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140441147",
+      "cover": "pc-009.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "pc-010",
+      "s": "pc",
+      "n": 10,
+      "t": "The Consolation of Philosophy",
+      "st": "Revised Edition",
+      "by": [
+        "Boethius"
+      ],
+      "tr": [
+        "Victor Watts"
+      ],
+      "y": 1999,
+      "isbn13": "9780140447804",
+      "works": [
+        {
+          "w": "pld-3278",
+          "c": "whole",
+          "r": "",
+          "l": "The Consolation of Philosophy"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140447804",
+      "cover": "pc-010.webp",
+      "cw": 240,
+      "ch": 374
+    },
+    {
+      "id": "pc-011",
+      "s": "pc",
+      "n": 11,
+      "t": "The Rule of Benedict",
+      "st": "",
+      "by": [
+        "Benedict of Nursia"
+      ],
+      "tr": [
+        "Carolinne White"
+      ],
+      "y": 2008,
+      "isbn13": "9780140449969",
+      "works": [
+        {
+          "w": "pld-3079",
+          "c": "part",
+          "r": "The Rule, without the commentaries",
+          "l": "Rule of Benedict, with commentaries"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140449969",
+      "cover": "pc-011.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "pc-012",
+      "s": "pc",
+      "n": 12,
+      "t": "The History of the Franks",
+      "st": "",
+      "by": [
+        "Gregory of Tours"
+      ],
+      "tr": [
+        "Lewis Thorpe"
+      ],
+      "y": 1974,
+      "isbn13": "9780140442953",
+      "works": [
+        {
+          "w": "pld-5303",
+          "c": "whole",
+          "r": "",
+          "l": "History of the Franks"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140442953",
+      "cover": "pc-012.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "pc-013",
+      "s": "pc",
+      "n": 13,
+      "t": "Life of St Columba",
+      "st": "",
+      "by": [
+        "Adomnán of Iona"
+      ],
+      "tr": [
+        "Richard Sharpe"
+      ],
+      "y": 1995,
+      "isbn13": "9780140444629",
+      "works": [
+        {
+          "w": "pld-49",
+          "c": "whole",
+          "r": "",
+          "l": "Life of Columba"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140444629",
+      "cover": "pc-013.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "pc-014",
+      "s": "pc",
+      "n": 14,
+      "t": "Ecclesiastical History of the English People",
+      "st": "",
+      "by": [
+        "Bede"
+      ],
+      "tr": [
+        "Leo Sherley-Price",
+        "R. E. Latham",
+        "D. H. Farmer"
+      ],
+      "y": 1990,
+      "isbn13": "9780140445657",
+      "works": [
+        {
+          "w": "pld-3030",
+          "c": "whole",
+          "r": "",
+          "l": "Ecclesiastical History of the English People"
+        },
+        {
+          "w": "pld-3024",
+          "c": "part",
+          "r": "Letter to Egbert",
+          "l": "Letters of Bede"
+        },
+        {
+          "w": "pld-3742",
+          "c": "part",
+          "r": "Cuthbert's letter on the death of Bede",
+          "l": "Life of Bede"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140445657",
+      "cover": "pc-014.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "pc-015",
+      "s": "pc",
+      "n": 15,
+      "t": "The Age of Bede",
+      "st": "",
+      "by": [
+        "Bede",
+        "Eddius Stephanus"
+      ],
+      "tr": [
+        "J. F. Webb",
+        "D. H. Farmer"
+      ],
+      "y": 1998,
+      "isbn13": "9780140447279",
+      "works": [
+        {
+          "w": "pld-3051",
+          "c": "whole",
+          "r": "",
+          "l": "Life of Cuthbert (Bede)"
+        },
+        {
+          "w": "pld-3049",
+          "c": "whole",
+          "r": "",
+          "l": "Lives of the Abbots of Wearmouth and Jarrow (Bede)"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140447279",
+      "cover": "pc-015.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "pc-016",
+      "s": "pc",
+      "n": 16,
+      "t": "Two Lives of Charlemagne",
+      "st": "",
+      "by": [
+        "Einhard",
+        "Notker the Stammerer"
+      ],
+      "tr": [
+        "David Ganz"
+      ],
+      "y": 2008,
+      "isbn13": "9780140455052",
+      "works": [
+        {
+          "w": "pld-4492",
+          "c": "whole",
+          "r": "",
+          "l": "Life of Charlemagne (Einhard)"
+        },
+        {
+          "w": "pld-7058",
+          "c": "whole",
+          "r": "",
+          "l": "The Deeds of Charlemagne (Notker the Stammerer)"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140455052",
+      "cover": "pc-016.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "pc-017",
+      "s": "pc",
+      "n": 17,
+      "t": "Fourteen Byzantine Rulers",
+      "st": "The Chronographia of Michael Psellus",
+      "by": [
+        "Michael Psellos"
+      ],
+      "tr": [
+        "E. R. A. Sewter"
+      ],
+      "y": 1966,
+      "isbn13": "9780140441697",
+      "works": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140441697",
+      "cover": "pc-017.webp",
+      "cw": 240,
+      "ch": 367
+    },
+    {
+      "id": "pc-018",
+      "s": "pc",
+      "n": 18,
+      "t": "The Prayers and Meditations of Saint Anselm with the Proslogion",
+      "st": "",
+      "by": [
+        "Anselm of Canterbury"
+      ],
+      "tr": [
+        "Benedicta Ward"
+      ],
+      "y": 1973,
+      "isbn13": "9780140442786",
+      "works": [
+        {
+          "w": "pld-459",
+          "c": "whole",
+          "r": "",
+          "l": "Proslogion"
+        },
+        {
+          "w": "pld-458",
+          "c": "selection",
+          "r": "The nineteen authentic prayers",
+          "l": "Prayers of Anselm"
+        },
+        {
+          "w": "pld-454",
+          "c": "selection",
+          "r": "The three authentic meditations",
+          "l": "Meditations of Anselm"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140442786",
+      "cover": "pc-018.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "pc-019",
+      "s": "pc",
+      "n": 19,
+      "t": "The Letters of Abelard and Heloise",
+      "st": "",
+      "by": [
+        "Peter Abelard",
+        "Heloise"
+      ],
+      "tr": [
+        "Betty Radice",
+        "M. T. Clanchy"
+      ],
+      "y": 2003,
+      "isbn13": "9780140448993",
+      "works": [
+        {
+          "w": "pld-7456",
+          "c": "part",
+          "r": "Letters 1 to 7",
+          "l": "Letters of Abelard and Heloise"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140448993",
+      "cover": "pc-019.webp",
+      "cw": 240,
+      "ch": 368
+    },
+    {
+      "id": "pc-020",
+      "s": "pc",
+      "n": 20,
+      "t": "The Alexiad",
+      "st": "",
+      "by": [
+        "Anna Komnene"
+      ],
+      "tr": [
+        "E. R. A. Sewter",
+        "Peter Frankopan"
+      ],
+      "y": 2009,
+      "isbn13": "9780140455274",
+      "works": [
+        {
+          "w": "pg-2466",
+          "c": "whole",
+          "r": "The whole work",
+          "l": "The Alexiad",
+          "p": "59"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140455274",
+      "cover": "pc-020.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "pc-021",
+      "s": "pc",
+      "n": 21,
+      "t": "The Cistercian World",
+      "st": "Monastic Writings of the Twelfth Century",
+      "by": [
+        "Bernard of Clairvaux",
+        "William of Saint-Thierry",
+        "Guerric of Igny",
+        "Aelred of Rievaulx",
+        "Isaac of Stella"
+      ],
+      "tr": [
+        "Pauline Matarasso"
+      ],
+      "y": 1993,
+      "isbn13": "9780140433562",
+      "works": [
+        {
+          "w": "pld-3121",
+          "c": "selection",
+          "r": "",
+          "l": "Apology to William"
+        },
+        {
+          "w": "pld-3192",
+          "c": "selection",
+          "r": "",
+          "l": "Life of St. Malachy"
+        },
+        {
+          "w": "pld-3188",
+          "c": "selection",
+          "r": "Three sermons",
+          "l": "Sermons on the Song of Songs"
+        },
+        {
+          "w": "pld-3128",
+          "c": "selection",
+          "r": "",
+          "l": "On Consideration"
+        },
+        {
+          "w": "pld-3142",
+          "c": "selection",
+          "r": "Nine letters",
+          "l": "Letters of Bernard"
+        },
+        {
+          "w": "pld-5407",
+          "c": "selection",
+          "r": "",
+          "l": "Life of Bernard, Book 1"
+        },
+        {
+          "w": "pld-4557",
+          "c": "selection",
+          "r": "",
+          "l": "Life of Bernard, Book 2"
+        },
+        {
+          "w": "pld-5354",
+          "c": "selection",
+          "r": "Three sermons",
+          "l": "Sermons of Guerric of Igny"
+        },
+        {
+          "w": "pld-6019",
+          "c": "selection",
+          "r": "Two sermons",
+          "l": "Sermons of Isaac of Stella"
+        },
+        {
+          "w": "pld-379",
+          "c": "selection",
+          "r": "",
+          "l": "Homilies of Amadeus of Lausanne"
+        },
+        {
+          "w": "pld-5174",
+          "c": "selection",
+          "r": "",
+          "l": "Sermons of Gilbert of Hoyland"
+        },
+        {
+          "w": "pld-1062",
+          "c": "whole",
+          "r": "",
+          "l": "Writings of Amedeus of Lausanne, Gilbert of Hoyland, John of Ford, Adam of Perseigne; a description of Clairvaux; exempla (\"Through memory's door\")"
+        },
+        {
+          "w": "pld-8418",
+          "c": "whole",
+          "r": "",
+          "l": "Citeaux, the early years: the Little Exordium; Admonition of Stephen Harding"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140433562",
+      "cover": "pc-021.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "pc-022",
+      "s": "pc",
+      "n": 22,
+      "t": "Selected Writings",
+      "st": "",
+      "by": [
+        "Hildegard of Bingen"
+      ],
+      "tr": [
+        "Mark Atherton"
+      ],
+      "y": 2001,
+      "isbn13": "9780140436044",
+      "works": [
+        {
+          "w": "pld-5769",
+          "c": "selection",
+          "r": "",
+          "l": "Scivias of Hildegard or Books of Visions and Revelations"
+        },
+        {
+          "w": "pld-5768",
+          "c": "selection",
+          "r": "",
+          "l": "Book of Divine Works of a Simple Man"
+        },
+        {
+          "w": "pld-5765",
+          "c": "selection",
+          "r": "",
+          "l": "Letters"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140436044",
+      "cover": "pc-022.webp",
+      "cw": 240,
+      "ch": 377
+    },
+    {
+      "id": "pc-023",
+      "s": "pc",
+      "n": 23,
+      "t": "Selected Writings",
+      "st": "",
+      "by": [
+        "Thomas Aquinas"
+      ],
+      "tr": [
+        "Ralph McInerny"
+      ],
+      "y": 1998,
+      "isbn13": "9780140436327",
+      "works": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140436327",
+      "cover": "pc-023.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "pc-024",
+      "s": "pc",
+      "n": 24,
+      "t": "The Ninety-Five Theses and Other Writings",
+      "st": "",
+      "by": [
+        "Martin Luther"
+      ],
+      "tr": [
+        "William R. Russell"
+      ],
+      "y": 2017,
+      "isbn13": "9780143107583",
+      "works": [
+        {
+          "w": "luther-wa-schriften-1",
+          "c": "part",
+          "r": "The Ninety-Five Theses and the Heidelberg Disputation",
+          "l": "Weimar Edition, volume 1"
+        },
+        {
+          "w": "luther-wa-schriften-10-iii",
+          "c": "part",
+          "r": "The Invocavit sermons",
+          "l": "Weimar Edition, volume 10.3"
+        },
+        {
+          "w": "luther-wa-schriften-26",
+          "c": "part",
+          "r": "Confession concerning Christ's Supper, part 3",
+          "l": "Weimar Edition, volume 26"
+        },
+        {
+          "w": "luther-wa-schriften-30-i",
+          "c": "part",
+          "r": "The Small Catechism",
+          "l": "Weimar Edition, volume 30.1"
+        },
+        {
+          "w": "luther-wa-schriften-30-ii",
+          "c": "part",
+          "r": "On Translating",
+          "l": "Weimar Edition, volume 30.2"
+        },
+        {
+          "w": "luther-wa-schriften-38",
+          "c": "part",
+          "r": "A Simple Way to Pray",
+          "l": "Weimar Edition, volume 38"
+        },
+        {
+          "w": "luther-wa-schriften-40-i",
+          "c": "part",
+          "r": "The argument of the 1535 Galatians commentary",
+          "l": "Weimar Edition, volume 40.1"
+        },
+        {
+          "w": "luther-wa-schriften-50",
+          "c": "part",
+          "r": "The Smalcald Articles and the 1539 preface",
+          "l": "Weimar Edition, volume 50"
+        },
+        {
+          "w": "luther-wa-schriften-47",
+          "c": "part",
+          "r": "The 1539 sermon at the Pleissenburg",
+          "l": "Weimar Edition, volume 47"
+        },
+        {
+          "w": "luther-wa-schriften-32",
+          "c": "part",
+          "r": "The Christmas Day sermon of 1530",
+          "l": "Weimar Edition, volume 32"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780143107583",
+      "cover": "pc-024.webp",
+      "cw": 240,
+      "ch": 368
+    },
+    {
+      "id": "pc-025",
+      "s": "pc",
+      "n": 25,
+      "t": "The Book of Common Prayer",
+      "st": "Penguin Classics Deluxe Edition",
+      "by": [
+        "Thomas Cranmer"
+      ],
+      "tr": [],
+      "y": 2012,
+      "isbn13": "9780143106562",
+      "works": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780143106562",
+      "cover": "pc-025.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "pc-026",
+      "s": "pc",
+      "n": 26,
+      "t": "Collected Poetry",
+      "st": "",
+      "by": [
+        "John Donne"
+      ],
+      "tr": [],
+      "y": 2012,
+      "isbn13": "9780141191577",
+      "works": [
+        {
+          "w": "eebo-12307",
+          "c": "selection",
+          "r": "",
+          "l": "Poems"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780141191577",
+      "cover": "pc-026.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "pc-027",
+      "s": "pc",
+      "n": 27,
+      "t": "Selected Poems",
+      "st": "",
+      "by": [
+        "John Donne"
+      ],
+      "tr": [],
+      "y": 2006,
+      "isbn13": "9780140424409",
+      "works": [
+        {
+          "w": "eebo-12307",
+          "c": "selection",
+          "r": "",
+          "l": "Poems"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140424409",
+      "cover": "pc-027.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "pc-028",
+      "s": "pc",
+      "n": 28,
+      "t": "Selected Prose",
+      "st": "",
+      "by": [
+        "John Donne"
+      ],
+      "tr": [],
+      "y": 1987,
+      "isbn13": "9780141396712",
+      "works": [
+        {
+          "w": "eebo-12306",
+          "c": "selection",
+          "r": "Paradoxes and problems",
+          "l": "Juvenilia"
+        },
+        {
+          "w": "eebo-23062",
+          "c": "selection",
+          "r": "Paradoxes and problems",
+          "l": "Paradoxes, problems, essays, characters"
+        },
+        {
+          "w": "eebo-17427",
+          "c": "selection",
+          "r": "",
+          "l": "Biathanatos"
+        },
+        {
+          "w": "eebo-22631",
+          "c": "selection",
+          "r": "",
+          "l": "Letters to several persons of honour"
+        },
+        {
+          "w": "eebo-10579",
+          "c": "selection",
+          "r": "",
+          "l": "Devotions upon Emergent Occasions"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780141396712",
+      "cover": "pc-028.webp",
+      "cw": 240,
+      "ch": 368
+    },
+    {
+      "id": "pc-029",
+      "s": "pc",
+      "n": 29,
+      "t": "The Complete English Poems",
+      "st": "",
+      "by": [
+        "John Donne"
+      ],
+      "tr": [],
+      "y": 1971,
+      "isbn13": "9780140422092",
+      "works": [
+        {
+          "w": "eebo-12307",
+          "c": "whole",
+          "r": "",
+          "l": "Poems by J.D."
+        },
+        {
+          "w": "eebo-8053",
+          "c": "whole",
+          "r": "",
+          "l": "An Anatomy of the World"
+        },
+        {
+          "w": "eebo-8184",
+          "c": "whole",
+          "r": "",
+          "l": "The First Anniversary"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140422092",
+      "cover": "pc-029.webp",
+      "cw": 240,
+      "ch": 374
+    },
+    {
+      "id": "pc-030",
+      "s": "pc",
+      "n": 30,
+      "t": "Grace Abounding to the Chief of Sinners",
+      "st": "",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [],
+      "y": 1987,
+      "isbn13": "9780140432800",
+      "works": [
+        {
+          "w": "eebo-31849",
+          "c": "whole",
+          "r": "",
+          "l": "Grace Abounding to the Chief of Sinners"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780140432800",
+      "cover": "pc-030.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "pc-031",
+      "s": "pc",
+      "n": 31,
+      "t": "The Pilgrim's Progress",
+      "st": "",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [],
+      "y": 2008,
+      "isbn13": "9780141439716",
+      "works": [
+        {
+          "w": "eebo-36362",
+          "c": "whole",
+          "r": "",
+          "l": "The Pilgrim's Progress"
+        },
+        {
+          "w": "eebo-40611",
+          "c": "whole",
+          "r": "",
+          "l": "The Pilgrim's Progress, Part 2"
+        }
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780141439716",
+      "cover": "pc-031.webp",
+      "cw": 240,
+      "ch": 370
     }
   ]
 }
