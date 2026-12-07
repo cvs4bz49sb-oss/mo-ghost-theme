@@ -12,9 +12,12 @@
 .boty-page img { max-width: 100%; height: auto }
 .boty-page .bt-wrap { max-width: 1120px; margin: 0 auto; padding-inline: var(--g) }
 .boty-page [id] { scroll-margin-top: 16px }
-.boty-page .bt-feature { max-width: 1240px; margin: 0 auto; padding: clamp(20px, 3vw, 40px) var(--g) 0 }
-.boty-page .bt-frame { margin: 0; padding: 6px; background: transparent; border: 1px solid color-mix(in srgb, currentColor 18%, transparent); border-radius: 6px }
-.boty-page .bt-frame img { display: block; width: 100%; border-radius: 6px }
+.boty-page .bt-feature { background: var(--terra); overflow: hidden; box-shadow: inset 0 -1px 0 rgba(0,0,0,.12) }
+.boty-page .bt-feature-fig { margin: 0 auto; width: min(100%, calc(min(76vh, 880px) * 16 / 9)); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent) }
+.boty-page .bt-feature-fig img { display: block; width: 100%; height: auto }
+@media (max-width: 700px) {
+.boty-page .bt-feature-fig { -webkit-mask-image: none; mask-image: none }
+}
 .boty-page .bt-title { text-align: center; max-width: 1120px; margin: 0 auto; padding: clamp(36px, 5vw, 64px) var(--g) 0 }
 .boty-page h1 { margin: 0; font: 400 clamp(50px, 8.2vw, 112px)/1 var(--fell); letter-spacing: -.01em; text-wrap: balance }
 .boty-page .bt-meta { margin: 26px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 14px; color: var(--muted); letter-spacing: .02em }
