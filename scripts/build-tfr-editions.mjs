@@ -58,7 +58,7 @@ const clean = (s) => String(s == null ? "" : s).replace(/\s+/g, " ").trim();
 
 const series = {};
 for (const [k, s] of Object.entries(input.series || {})) {
-  if (!/^[a-z]+$/.test(k) || !clean(s.t) || !clean(s.short) || !clean(s.p)) problems.push(`series ${k}: needs t, short and p`);
+  if (!/^[a-z][a-z0-9]*$/.test(k) || !clean(s.t) || !clean(s.short) || !clean(s.p)) problems.push(`series ${k}: needs t, short and p`);
   // num false: the series has no volume numbers; n is then only its order (first publication), and the number is not shown.
   series[k] = { t: clean(s.t), short: clean(s.short), p: clean(s.p), ...(s.num === false ? { num: false } : {}) };
   if (s.kind !== undefined && !KIND[s.kind]) problems.push(`series ${k}: kind must be translation, edition or study`);
@@ -90,7 +90,8 @@ for (const b of input.books || []) {
   if (!Number.isInteger(b.y) || (b.y !== 0 && (b.y < 1900 || b.y > 2100))) problems.push(`${where}: year`);
   const i13 = String(b.isbn13 || "");
   let u = "";
-  if (!isbn13ok(i13)) problems.push(`${where}: ISBN-13 ${i13 || "(none)"} fails its checksum`);
+  if (!i13 && /^https:\/\/[^\s"'<>]+$/.test(b.buy || "")) u = b.buy; // sold only by its publisher: link their page
+  else if (!isbn13ok(i13)) problems.push(`${where}: ISBN-13 ${i13 || "(none)"} fails its checksum`);
   else {
     const i10 = isbn10of(i13);
     u = i10 ? amazon(i10) : amazonSearch(i13);

@@ -64,6 +64,18 @@
       "p": "Crossway",
       "num": false
     },
+    "crossway2": {
+      "t": "Crossway",
+      "short": "Crossway",
+      "p": "Crossway",
+      "num": false
+    },
+    "founders": {
+      "t": "Founders Press",
+      "short": "Founders Press",
+      "p": "Founders Press",
+      "num": false
+    },
     "toc": {
       "t": "Theologians on the Christian Life",
       "short": "Theologians on the Christian Life",
@@ -2896,6 +2908,4898 @@
       "cover": "pps-065.webp",
       "cw": 240,
       "ch": 341
+    },
+    {
+      "id": "berith-001",
+      "s": "berith",
+      "n": 1,
+      "t": "The Thesaurus of the Holy & Consubstantial Trinity",
+      "st": "",
+      "by": [
+        "Cyril of Alexandria"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "y": 2026,
+      "isbn13": "9781963516944",
+      "works": [
+        {
+          "w": "pg-1733",
+          "c": "whole",
+          "r": "",
+          "l": "Thesaurus on the Holy and Consubstantial Trinity"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/bde0791f-a732-4def-8a60-935b734b9499/Cyril+Thesaurus+FRONT+COVER.png",
+      "cover": "berith-001.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "berith-002",
+      "s": "berith",
+      "n": 2,
+      "t": "The Complete Works of Theodotus of Ancyra",
+      "st": "",
+      "by": [
+        "Theodotus of Ancyra"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "y": 2026,
+      "isbn13": "9781963516999",
+      "works": [
+        {
+          "w": "pg-1769",
+          "c": "part",
+          "r": "Exposition of the Nicene Creed and the Homilies",
+          "l": "Works of Theodotus of Ancyra",
+          "p": "1314"
+        },
+        {
+          "w": "po-148",
+          "c": "whole",
+          "r": "",
+          "l": "On Holy Mary, Mother of God, and on the Nativity"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Eastern Fathers",
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/46b3c4e3-253e-4dcb-9ed6-f440e3855503/Theodotus+of+Ancyra+FRONT+COVER.png",
+      "cover": "berith-002.webp",
+      "cw": 240,
+      "ch": 384
+    },
+    {
+      "id": "berith-003",
+      "s": "berith",
+      "n": 3,
+      "t": "The Dialogues of John Maxentius Against the Nestorians to Theophilus",
+      "st": "",
+      "by": [
+        "John Maxentius"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "y": 2026,
+      "isbn13": "9781963516975",
+      "works": [
+        {
+          "w": "pg-2920",
+          "c": "whole",
+          "r": "",
+          "l": "Dialogues against the Nestorians"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/324a8f00-6a8c-4099-b661-c4b3ae3f524c/Maxentius+Dialogues+FRONT+COVER.png",
+      "cover": "berith-003.webp",
+      "cw": 240,
+      "ch": 384
+    },
+    {
+      "id": "berith-004",
+      "s": "berith",
+      "n": 4,
+      "t": "Common Places of Christian Religion",
+      "st": "Volume 1: On God & His Word",
+      "by": [
+        "Wolfgang Musculus"
+      ],
+      "tr": [
+        "John Man"
+      ],
+      "y": 2026,
+      "isbn13": "9798953144070",
+      "works": [
+        {
+          "w": "musculus-loci-communes",
+          "c": "part",
+          "r": "The places on God, creation, man, sin and the law",
+          "l": "Common Places"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Common Places of Christian Religion",
+        "vol": 1,
+        "of": 3
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/2516e006-7428-4913-9c35-031db54d824f/Musculus+-+Commonplaces+FRONT+COVER.png",
+      "cover": "berith-004.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "berith-005",
+      "s": "berith",
+      "n": 5,
+      "t": "Common Places of Christian Religion",
+      "st": "Volume 2: On Faith & the Church",
+      "by": [
+        "Wolfgang Musculus"
+      ],
+      "tr": [
+        "John Man"
+      ],
+      "y": 2026,
+      "isbn13": "",
+      "works": [
+        {
+          "w": "musculus-loci-communes",
+          "c": "part",
+          "r": "The places on faith and the Church",
+          "l": "Common Places"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/common-places-of-christian-religion-by-wolfgang-musculus",
+      "kind": "translation",
+      "set": {
+        "name": "Common Places of Christian Religion",
+        "vol": 2,
+        "of": 3
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ]
+    },
+    {
+      "id": "berith-006",
+      "s": "berith",
+      "n": 6,
+      "t": "Common Places of Christian Religion",
+      "st": "Volume 3: On Worship & Divine Attributes",
+      "by": [
+        "Wolfgang Musculus"
+      ],
+      "tr": [
+        "John Man"
+      ],
+      "y": 2026,
+      "isbn13": "",
+      "works": [
+        {
+          "w": "musculus-loci-communes",
+          "c": "part",
+          "r": "The places on worship and the attributes of God",
+          "l": "Common Places"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/common-places-of-christian-religion-by-wolfgang-musculus",
+      "kind": "translation",
+      "set": {
+        "name": "Common Places of Christian Religion",
+        "vol": 3,
+        "of": 3
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ]
+    },
+    {
+      "id": "berith-007",
+      "s": "berith",
+      "n": 7,
+      "t": "The Wonderful Workmanship of the World",
+      "st": "",
+      "by": [
+        "Lambert Daneau"
+      ],
+      "tr": [
+        "Thomas Twyne"
+      ],
+      "y": 2026,
+      "isbn13": "9781963516692",
+      "works": [
+        {
+          "w": "daneau-physice-christiana",
+          "c": "whole",
+          "r": "",
+          "l": "The Wonderful Workmanship of the World"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/133fb0ab-07c6-4516-ae23-7ba05d1d490b/FRONT+COVER+The+Wonderful+Workmanship+of+the+World+by+Lambert+Daneau+%282%29.png",
+      "cover": "berith-007.webp",
+      "cw": 240,
+      "ch": 383
+    },
+    {
+      "id": "berith-008",
+      "s": "berith",
+      "n": 8,
+      "t": "The Shorter Ecclesiastical Writings of Franciscus Junius",
+      "st": "",
+      "by": [
+        "Franciscus Junius"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "y": 0,
+      "isbn13": "9781963516708",
+      "works": [
+        {
+          "w": "junius-eirenicum-de-pace-ecclesiae",
+          "c": "whole",
+          "r": "",
+          "l": "Irenics"
+        },
+        {
+          "w": "junius-ecclesiastici",
+          "c": "whole",
+          "r": "",
+          "l": "Ecclesiastics"
+        },
+        {
+          "w": "junius-animadversiones-controversia-4",
+          "c": "part",
+          "r": "A Singular Book on the Church",
+          "l": "Animadversions on Bellarmine's Controversy IV"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/87ec8207-6ebc-426c-8fbe-d20479f26fff/Junius%2BFULL%2BCOVER%2B%25281%2529.png",
+      "cover": "berith-008.webp",
+      "cw": 240,
+      "ch": 353
+    },
+    {
+      "id": "berith-009",
+      "s": "berith",
+      "n": 9,
+      "t": "The Interpretation of the Old Testament",
+      "st": "",
+      "by": [
+        "Franciscus Junius"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "y": 2026,
+      "isbn13": "",
+      "works": [
+        {
+          "w": "franciscus-junius-opera-theologica-vol-1",
+          "c": "part",
+          "r": "Three orations on the Old Testament, the Prolegomena to the Psalms and Psalms 1 to 4",
+          "l": "Theological Works of Junius, volume 1"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/the-interpretation-of-the-old-testament",
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/49e4b89d-8e11-46b8-bfed-28cfdf8b550c/Old+Testament+-+Junius.png",
+      "cover": "berith-009.webp",
+      "cw": 240,
+      "ch": 383
+    },
+    {
+      "id": "berith-010",
+      "s": "berith",
+      "n": 10,
+      "t": "On the Incarnation of the Son of God",
+      "st": "In Two Books",
+      "by": [
+        "Girolamo Zanchi"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "y": 2026,
+      "isbn13": "9781963516906",
+      "works": [
+        {
+          "w": "zanchi-de-natura-dei-ephesians-incarnation-3",
+          "c": "whole",
+          "r": "",
+          "l": "On the Incarnation of the Son of God"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/0d0ee8f3-d289-4e4b-8853-812a75d99ccd/Zanchi+Incarnation+FRONT+COVER.png",
+      "cover": "berith-010.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "berith-011",
+      "s": "berith",
+      "n": 11,
+      "t": "A Friendly Discussion Between James Arminius & Francis Junius, Concerning Predestination, Conducted by Means of Letters",
+      "st": "",
+      "by": [
+        "Jacobus Arminius",
+        "Franciscus Junius"
+      ],
+      "tr": [
+        "James Nichols"
+      ],
+      "y": 2026,
+      "isbn13": "9781963516432",
+      "works": [
+        {
+          "w": "jacobus-arminius-amica-collatio-cum-francisco-junio",
+          "c": "whole",
+          "r": "",
+          "l": "Friendly Discussion Concerning Predestination"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/2290dad4-41fa-411a-9a32-98aaff4e1f20/Arminius+Junius+FRONT+COVER.png",
+      "cover": "berith-011.webp",
+      "cw": 240,
+      "ch": 383
+    },
+    {
+      "id": "berith-012",
+      "s": "berith",
+      "n": 12,
+      "t": "A Brief Institution of the Common Places of Sacred Divinity",
+      "st": "",
+      "by": [
+        "Lucas Trelcatius the Younger"
+      ],
+      "tr": [],
+      "y": 2024,
+      "isbn13": "9781963516210",
+      "works": [
+        {
+          "w": "lucas-trelcatius-opuscula-theologica-omnia",
+          "c": "part",
+          "r": "The Theological Institution of Lucas Trelcatius the Younger",
+          "l": "Theological Works of the Trelcatii"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/bcca63c8-4d72-464b-ab1f-6f8d9d75324c/Logic+Series+-+Trelcatius.png",
+      "cover": "berith-012.webp",
+      "cw": 240,
+      "ch": 383
+    },
+    {
+      "id": "berith-013",
+      "s": "berith",
+      "n": 13,
+      "t": "An Explanation of the Mosaic Judicial Laws",
+      "st": "",
+      "by": [
+        "Wilhelm Zepper"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "y": 2026,
+      "isbn13": "9781963516814",
+      "works": [
+        {
+          "w": "wilhelm-zepper-legum-mosaicarum-forensium-explanatio",
+          "c": "whole",
+          "r": "",
+          "l": "An Explanation of the Mosaic Judicial Laws"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/5fc0f60f-a0c4-4cf0-af73-ce5bcd3576a5/Zepper+FRONT+COVER.png",
+      "cover": "berith-013.webp",
+      "cw": 240,
+      "ch": 358
+    },
+    {
+      "id": "berith-014",
+      "s": "berith",
+      "n": 14,
+      "t": "The Education of a Christian Prince",
+      "st": "Psalm 101",
+      "by": [
+        "Franciscus Junius"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "y": 2026,
+      "isbn13": "",
+      "works": [
+        {
+          "w": "franciscus-junius-opera-theologica-vol-1",
+          "c": "part",
+          "r": "Exposition of Psalm 101",
+          "l": "Theological Works of Junius, volume 1"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/the-education-of-the-christian-prince-by-franciscus-junius",
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/0d86d717-3e89-49cf-ab80-94ebbf3c2c80/Junius+-+The+Education+of+a+Christian+Prince+%282%29.png",
+      "cover": "berith-014.webp",
+      "cw": 240,
+      "ch": 383
+    },
+    {
+      "id": "berith-015",
+      "s": "berith",
+      "n": 15,
+      "t": "Natural Theology",
+      "st": "Volume 1",
+      "by": [
+        "Johann Heinrich Alsted"
+      ],
+      "tr": [],
+      "y": 0,
+      "isbn13": "",
+      "works": [
+        {
+          "w": "alsted-theologia-naturalis",
+          "c": "part",
+          "r": "Part 1",
+          "l": "Natural Theology"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/naturaltheology",
+      "kind": "translation",
+      "set": {
+        "name": "Natural Theology",
+        "vol": 1,
+        "of": 2
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/a2b94e85-e365-4ccb-9621-8bcc16a678b8/Alsted%2BVol%2B1%2B%25286%2529.png",
+      "cover": "berith-015.webp",
+      "cw": 240,
+      "ch": 368
+    },
+    {
+      "id": "berith-016",
+      "s": "berith",
+      "n": 16,
+      "t": "Natural Theology",
+      "st": "Volume 2",
+      "by": [
+        "Johann Heinrich Alsted"
+      ],
+      "tr": [],
+      "y": 0,
+      "isbn13": "",
+      "works": [
+        {
+          "w": "alsted-theologia-naturalis",
+          "c": "part",
+          "r": "Part 2",
+          "l": "Natural Theology"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/naturaltheology",
+      "kind": "translation",
+      "set": {
+        "name": "Natural Theology",
+        "vol": 2,
+        "of": 2
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/a8b100fe-0d29-432f-9fe7-2d2e1d211028/Alsted%2BVol%2B2%2B%25285%2529.png",
+      "cover": "berith-016.webp",
+      "cw": 240,
+      "ch": 380
+    },
+    {
+      "id": "berith-017",
+      "s": "berith",
+      "n": 17,
+      "t": "An Abstract & Translation of Burgersdijk's Logic",
+      "st": "",
+      "by": [
+        "Franco Burgersdijk"
+      ],
+      "tr": [],
+      "y": 2025,
+      "isbn13": "",
+      "works": [
+        {
+          "w": "burgersdijck-logica-as",
+          "c": "selection",
+          "r": "An abstract of Books 1 and 2",
+          "l": "Institutions of Logic"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/an-abstract-translation-of-burgersdijks-logic",
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/efbea03f-168c-40b7-87a4-672dbfdcc5d1/Burgersdyk+FRONT+COVER.png",
+      "cover": "berith-017.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "berith-018",
+      "s": "berith",
+      "n": 18,
+      "t": "Disputations",
+      "st": "Volume 2: On the Satisfaction of Christ",
+      "by": [
+        "Francis Turretin"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "y": 2026,
+      "isbn13": "",
+      "works": [
+        {
+          "w": "turrettini-de-satisfactione-christi",
+          "c": "whole",
+          "r": "",
+          "l": "Disputations on the Satisfaction of Christ"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/disputationsbyturretin",
+      "kind": "translation",
+      "set": {
+        "name": "Disputations",
+        "vol": 2,
+        "of": 2
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/e41131b3-fd39-4412-a3d5-75814c26f47a/FRONT+COVER+Turretin+-+Disputations+Vol+2.png",
+      "cover": "berith-018.webp",
+      "cw": 240,
+      "ch": 359
+    },
+    {
+      "id": "berith-019",
+      "s": "berith",
+      "n": 19,
+      "t": "Disputations",
+      "st": "Volume 1: On Our Necessary Secession from the Roman Church; Ten Miscellaneous Disputations",
+      "by": [
+        "Francis Turretin"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "y": 2026,
+      "isbn13": "9781963516876",
+      "works": [
+        {
+          "w": "turrettini-de-necessaria-secessione",
+          "c": "whole",
+          "r": "",
+          "l": "On Our Necessary Secession from the Roman Church"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Disputations",
+        "vol": 1,
+        "of": 2
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/bbe37b79-f885-49f5-8317-e10b99ab4923/FRONT+COVER+Turretin+-+Disputations+Vol+1.png",
+      "cover": "berith-019.webp",
+      "cw": 240,
+      "ch": 353
+    },
+    {
+      "id": "berith-020",
+      "s": "berith",
+      "n": 20,
+      "t": "Conciliatory or Irenical Animadversions on the Controversies Agitated in Britain",
+      "st": "Under the Unhappy Names of Antinomians and Neonomians",
+      "by": [
+        "Herman Witsius"
+      ],
+      "tr": [],
+      "y": 2025,
+      "isbn13": "",
+      "works": [
+        {
+          "w": "witsius-miscellanea-sacra-2",
+          "c": "part",
+          "r": "Irenical Animadversions",
+          "l": "Sacred Miscellanies, volume 2"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/conciliatory-or-irenical-animadversions-on-the-controversies-agitated-in-britain-under-the-unhappy-names-of-antinomians-and-neonomians-by-herman-witsius",
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/7d063af1-5af5-40bb-a338-ef67b7ca2ea7/Witsius+Ingram+FRONT+COVER.png",
+      "cover": "berith-020.webp",
+      "cw": 240,
+      "ch": 384
+    },
+    {
+      "id": "cluny-001",
+      "s": "cluny",
+      "n": 1,
+      "t": "The Book of Pastoral Care",
+      "st": "",
+      "by": [
+        "Gregory the Great"
+      ],
+      "tr": [],
+      "y": 2021,
+      "isbn13": "9781952826504",
+      "works": [
+        {
+          "w": "pld-5286",
+          "c": "whole",
+          "r": "",
+          "l": "The Book of Pastoral Care"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/products/Product84.jpg?v=1612468186",
+      "cover": "cluny-001.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "cluny-002",
+      "s": "cluny",
+      "n": 2,
+      "t": "Parables of the Gospel",
+      "st": "",
+      "by": [
+        "Gregory the Great"
+      ],
+      "tr": [
+        "Nora Burke"
+      ],
+      "y": 2023,
+      "isbn13": "9781685952624",
+      "works": [
+        {
+          "w": "pld-5278",
+          "c": "part",
+          "r": "Homilies 9, 11, 12, 14, 15, 17, 19, 31, 34, 36, 38 and 40",
+          "l": "Homilies on the Gospels"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/Product190.jpg?v=1698174314",
+      "cover": "cluny-002.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "cluny-003",
+      "s": "cluny",
+      "n": 3,
+      "t": "Sacrifice of Praise",
+      "st": "",
+      "by": [
+        "Leo the Great"
+      ],
+      "tr": [
+        "Charles Lett Feltoe"
+      ],
+      "y": 2026,
+      "isbn13": "9781685954864",
+      "works": [
+        {
+          "w": "pld-6359",
+          "c": "part",
+          "r": "Forty-eight of the sermons",
+          "l": "Sermons of Leo the Great"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_5.5x8.5--15588.jpg?v=1781279233",
+      "cover": "cluny-003.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-004",
+      "s": "cluny",
+      "n": 4,
+      "t": "Sacred Images",
+      "st": "",
+      "by": [
+        "John of Damascus"
+      ],
+      "tr": [
+        "Mary H. Allies"
+      ],
+      "y": 2025,
+      "isbn13": "9781685954000",
+      "works": [
+        {
+          "w": "pg-3521",
+          "c": "whole",
+          "r": "",
+          "l": "Apologetic Treatises against Those Who Decry the Holy Images"
+        },
+        {
+          "w": "pg-3970",
+          "c": "whole",
+          "r": "",
+          "l": "Three Sermons on the Dormition"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_5.5x8.5--1299.jpg?v=1744281005",
+      "cover": "cluny-004.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-005",
+      "s": "cluny",
+      "n": 5,
+      "t": "The Covenants of Christ",
+      "st": "Selected Writings",
+      "by": [
+        "John Chrysostom"
+      ],
+      "tr": [
+        "Mary H. Allies"
+      ],
+      "y": 2024,
+      "isbn13": "9781685953539",
+      "works": [
+        {
+          "w": "pg-1429",
+          "c": "selection",
+          "r": "Homily 15",
+          "l": "Homilies on Matthew 1 to 44"
+        },
+        {
+          "w": "pg-1432",
+          "c": "selection",
+          "r": "Homilies 45, 46, 50, 51, 54, 58, 60, 63, 67, 72, 73, 75, 76 and 82",
+          "l": "Homilies on Matthew 45 to 90"
+        },
+        {
+          "w": "pg-1460",
+          "c": "selection",
+          "r": "Homilies 3, 6, 14, 17, 29, 34 and 41",
+          "l": "Homilies on 1 Corinthians"
+        },
+        {
+          "w": "pg-1462",
+          "c": "selection",
+          "r": "Homilies 1, 9, 16 and 26",
+          "l": "Homilies on 2 Corinthians"
+        },
+        {
+          "w": "pg-1468",
+          "c": "selection",
+          "r": "Homilies 4 and 13",
+          "l": "Homilies on Philippians"
+        },
+        {
+          "w": "pg-1466",
+          "c": "selection",
+          "r": "Homily 8",
+          "l": "Homilies on Ephesians"
+        },
+        {
+          "w": "pg-1446",
+          "c": "selection",
+          "r": "Homily 33",
+          "l": "Homilies on Romans"
+        },
+        {
+          "w": "pg-1445",
+          "c": "selection",
+          "r": "Homily 3",
+          "l": "Homilies on Acts"
+        },
+        {
+          "w": "pg-667",
+          "c": "selection",
+          "r": "Homily 21",
+          "l": "Homilies on the Statues"
+        },
+        {
+          "w": "pg-787",
+          "c": "selection",
+          "r": "",
+          "l": "Sermon Before Going into Exile"
+        },
+        {
+          "w": "pg-747",
+          "c": "selection",
+          "r": "",
+          "l": "On Saints Peter and Elijah"
+        },
+        {
+          "w": "pg-778",
+          "c": "selection",
+          "r": "",
+          "l": "Homily on Eutropius"
+        },
+        {
+          "w": "pg-922",
+          "c": "selection",
+          "r": "",
+          "l": "Letter to Pope Innocent"
+        },
+        {
+          "w": "pg-825",
+          "c": "selection",
+          "r": "Three letters",
+          "l": "Letters to Olympias"
+        },
+        {
+          "w": "pg-827",
+          "c": "selection",
+          "r": "Six letters, among them those to Studius, Malchus and Paeanius",
+          "l": "Letters of Chrysostom"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_5.5x8.5--1133.jpg?v=1728068614",
+      "cover": "cluny-005.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-006",
+      "s": "cluny",
+      "n": 6,
+      "t": "The Gifts of the Holy Spirit",
+      "st": "",
+      "by": [
+        "John of St. Thomas"
+      ],
+      "tr": [
+        "Dominic Hughes"
+      ],
+      "y": 0,
+      "isbn13": "9781944418229",
+      "works": [
+        {
+          "w": "poinsot-john-of-st-thomas-cursus-theologicus-vol-6-pt-2",
+          "c": "part",
+          "r": "Disputation 18 on the gifts of the Holy Spirit",
+          "l": "Theological Course"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Roman Catholic"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_85.jpg?v=1785509605",
+      "cover": "cluny-006.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-007",
+      "s": "cluny",
+      "n": 7,
+      "t": "Fathers of the Primitive Church",
+      "st": "",
+      "by": [
+        "Clement of Rome",
+        "Athanasius of Alexandria"
+      ],
+      "tr": [
+        "Herbert Musurillo"
+      ],
+      "y": 0,
+      "isbn13": "9781950970339",
+      "works": [
+        {
+          "w": "pg-5",
+          "c": "selection",
+          "r": "",
+          "l": "First Letter of Clement"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_564.jpg?v=1787681575",
+      "cover": "cluny-007.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-008",
+      "s": "cluny",
+      "n": 8,
+      "t": "Augustine's Quest of Wisdom",
+      "st": "",
+      "by": [
+        "Vernon J. Bourke"
+      ],
+      "tr": [],
+      "y": 0,
+      "isbn13": "9781950970001",
+      "works": [
+        {
+          "w": "pld-2722",
+          "c": "about",
+          "r": "",
+          "l": "Confessions"
+        },
+        {
+          "w": "pld-2755",
+          "c": "about",
+          "r": "",
+          "l": "The City of God"
+        },
+        {
+          "w": "pld-2744",
+          "c": "about",
+          "r": "",
+          "l": "On the Trinity"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_472.jpg?v=1787337308",
+      "cover": "cluny-008.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-009",
+      "s": "cluny",
+      "n": 9,
+      "t": "Augustine: Philosopher of Freedom",
+      "st": "",
+      "by": [
+        "Mary T. Clark"
+      ],
+      "tr": [],
+      "y": 2021,
+      "isbn13": "9781952826597",
+      "works": [
+        {
+          "w": "pld-2779",
+          "c": "about",
+          "r": "",
+          "l": "On Free Choice"
+        },
+        {
+          "w": "pld-2776",
+          "c": "about",
+          "r": "",
+          "l": "On Grace and Free Will"
+        },
+        {
+          "w": "pld-2722",
+          "c": "about",
+          "r": "",
+          "l": "Confessions"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/products/ProductImages_5.5x8.5--439.jpg?v=1618223141",
+      "cover": "cluny-009.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-010",
+      "s": "cluny",
+      "n": 10,
+      "t": "The Conversion of Augustine",
+      "st": "",
+      "by": [
+        "Romano Guardini"
+      ],
+      "tr": [
+        "Elinor Briefs"
+      ],
+      "y": 2021,
+      "isbn13": "9781952826467",
+      "works": [
+        {
+          "w": "pld-2722",
+          "c": "about",
+          "r": "",
+          "l": "Confessions"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_522.jpg?v=1787589675",
+      "cover": "cluny-010.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-011",
+      "s": "cluny",
+      "n": 11,
+      "t": "The Christian Philosophy of Saint Augustine",
+      "st": "",
+      "by": [
+        "Étienne Gilson"
+      ],
+      "tr": [
+        "L. E. M. Lynch"
+      ],
+      "y": 0,
+      "isbn13": "9781950970629",
+      "works": [
+        {
+          "w": "pld-2722",
+          "c": "about",
+          "r": "",
+          "l": "Confessions"
+        },
+        {
+          "w": "pld-2744",
+          "c": "about",
+          "r": "",
+          "l": "On the Trinity"
+        },
+        {
+          "w": "pld-2755",
+          "c": "about",
+          "r": "",
+          "l": "The City of God"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_145.jpg?v=1785850189",
+      "cover": "cluny-011.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-012",
+      "s": "cluny",
+      "n": 12,
+      "t": "Saint Thomas Aquinas",
+      "st": "",
+      "by": [
+        "Gerald Vann"
+      ],
+      "tr": [],
+      "y": 2025,
+      "isbn13": "9781685953768",
+      "works": [
+        {
+          "w": "aq-st-i-15",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part I (questions 1 to 49)"
+        },
+        {
+          "w": "aq-scg1-11",
+          "c": "about",
+          "r": "",
+          "l": "Summa against the Gentiles, Book 1"
+        }
+      ],
+      "kind": "study",
+      "sub": "biography",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_5.5x8.5--1205.jpg?v=1737383699",
+      "cover": "cluny-012.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-013",
+      "s": "cluny",
+      "n": 13,
+      "t": "The Angelic Doctor",
+      "st": "The Life and Thought of Saint Thomas Aquinas",
+      "by": [
+        "Jacques Maritain"
+      ],
+      "tr": [
+        "J. F. Scanlan"
+      ],
+      "y": 2022,
+      "isbn13": "9781685950163",
+      "works": [
+        {
+          "w": "aq-st-i-15",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part I (questions 1 to 49)"
+        },
+        {
+          "w": "aq-scg1-11",
+          "c": "about",
+          "r": "",
+          "l": "Summa against the Gentiles, Book 1"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/products/ProductImages_5.5x8.5--571.jpg?v=1641852278",
+      "cover": "cluny-013.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-014",
+      "s": "cluny",
+      "n": 14,
+      "t": "The Foundations of Thomistic Philosophy",
+      "st": "",
+      "by": [
+        "A. G. Sertillanges"
+      ],
+      "tr": [
+        "Godfrey Anstruther"
+      ],
+      "y": 2020,
+      "isbn13": "9781952826344",
+      "works": [
+        {
+          "w": "aq-st-i-15",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part I (questions 1 to 49)"
+        },
+        {
+          "w": "aq-scg1-11",
+          "c": "about",
+          "r": "",
+          "l": "Summa against the Gentiles, Book 1"
+        },
+        {
+          "w": "aq-scg2-12",
+          "c": "about",
+          "r": "",
+          "l": "Summa against the Gentiles, Book 2"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_32.jpg?v=1785434671",
+      "cover": "cluny-014.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-015",
+      "s": "cluny",
+      "n": 15,
+      "t": "The Natural Law According to Aquinas and Suárez",
+      "st": "",
+      "by": [
+        "Walter Farrell"
+      ],
+      "tr": [],
+      "y": 0,
+      "isbn13": "9781949899467",
+      "works": [
+        {
+          "w": "aq-st-i-ii-18",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part I-II (questions 71 to 114)"
+        },
+        {
+          "w": "suarez-de-legibus",
+          "c": "about",
+          "r": "",
+          "l": "On Laws and God the Lawgiver"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Medieval",
+        "Roman Catholic"
+      ],
+      "era": [
+        "medieval",
+        "reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/products/ProductImages_5.5x8.5--249.jpg?v=1647876400",
+      "cover": "cluny-015.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-016",
+      "s": "cluny",
+      "n": 16,
+      "t": "The Philosophy of Saint Bonaventure",
+      "st": "",
+      "by": [
+        "Étienne Gilson"
+      ],
+      "tr": [
+        "Illtyd Trethowan",
+        "Frank J. Sheed"
+      ],
+      "y": 2020,
+      "isbn13": "9781952826245",
+      "works": [
+        {
+          "w": "bonaventure-in-primum-librum-sententiarum",
+          "c": "about",
+          "r": "",
+          "l": "Commentary on the Sentences, Book 1"
+        },
+        {
+          "w": "bonaventure-in-secundum-librum-sententiarum",
+          "c": "about",
+          "r": "",
+          "l": "Commentary on the Sentences, Book 2"
+        },
+        {
+          "w": "bonaventure-collationes-in-hexameron-sive-illuminationes-ecclesiae",
+          "c": "about",
+          "r": "",
+          "l": "Collations on the Hexaemeron"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/products/Products6x9_resize2.jpg?v=1605127283",
+      "cover": "cluny-016.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "cluny-017",
+      "s": "cluny",
+      "n": 17,
+      "t": "The Theology of History in Saint Bonaventure",
+      "st": "",
+      "by": [
+        "Joseph Ratzinger"
+      ],
+      "tr": [
+        "Zachary Hayes"
+      ],
+      "y": 0,
+      "isbn13": "9781950970735",
+      "works": [
+        {
+          "w": "bonaventure-collationes-in-hexameron-sive-illuminationes-ecclesiae",
+          "c": "about",
+          "r": "",
+          "l": "Collations on the Hexaemeron"
+        },
+        {
+          "w": "bonaventure-in-primum-librum-sententiarum",
+          "c": "about",
+          "r": "",
+          "l": "Commentary on the Sentences, Book 1"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_468.jpg?v=1787337076",
+      "cover": "cluny-017.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-018",
+      "s": "cluny",
+      "n": 18,
+      "t": "Grace and Freedom According to Suarez",
+      "st": "A Thomistic Analysis",
+      "by": [
+        "Thomas U. Mullaney"
+      ],
+      "tr": [],
+      "y": 2020,
+      "isbn13": "9781952826290",
+      "works": [
+        {
+          "w": "suarez-opera-vol-7",
+          "c": "about",
+          "r": "",
+          "l": "On Grace (prolegomena)"
+        },
+        {
+          "w": "suarez-opera-vol-8",
+          "c": "about",
+          "r": "",
+          "l": "On the Aids of Grace"
+        },
+        {
+          "w": "suarez-opera-vol-11",
+          "c": "about",
+          "r": "",
+          "l": "Short Works on Divine Concursus and Foreknowledge"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Roman Catholic"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/products/ProductImages_5.5x8.5--237.jpg?v=1647876373",
+      "cover": "cluny-018.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-019",
+      "s": "cluny",
+      "n": 19,
+      "t": "Voice of Gold",
+      "st": "The Life of Saint John Chrysostom",
+      "by": [
+        "Donald Attwater"
+      ],
+      "tr": [],
+      "y": 2026,
+      "isbn13": "9781685954956",
+      "works": [
+        {
+          "w": "pg-662",
+          "c": "about",
+          "r": "",
+          "l": "On the Priesthood"
+        },
+        {
+          "w": "pg-667",
+          "c": "about",
+          "r": "",
+          "l": "Homilies on the Statues"
+        },
+        {
+          "w": "pg-825",
+          "c": "about",
+          "r": "",
+          "l": "Letters to Olympias"
+        }
+      ],
+      "kind": "study",
+      "sub": "biography",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_317.jpg?v=1786732075",
+      "cover": "cluny-019.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-020",
+      "s": "cluny",
+      "n": 20,
+      "t": "Saint Jerome: The Early Years",
+      "st": "",
+      "by": [
+        "Paul Monceaux"
+      ],
+      "tr": [
+        "F. J. Sheed"
+      ],
+      "y": 2024,
+      "isbn13": "9781685953492",
+      "works": [
+        {
+          "w": "pld-5640",
+          "c": "about",
+          "r": "",
+          "l": "Letters of Jerome"
+        },
+        {
+          "w": "pld-5694",
+          "c": "about",
+          "r": "",
+          "l": "Life of Paul the First Hermit"
+        },
+        {
+          "w": "pld-5614",
+          "c": "about",
+          "r": "",
+          "l": "On Illustrious Men"
+        }
+      ],
+      "kind": "study",
+      "sub": "biography",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/Product216.jpg?v=1726177156",
+      "cover": "cluny-020.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "cluny-021",
+      "s": "cluny",
+      "n": 21,
+      "t": "Three Reformers",
+      "st": "Luther, Descartes, Rousseau",
+      "by": [
+        "Jacques Maritain"
+      ],
+      "tr": [],
+      "y": 0,
+      "isbn13": "9781950970964",
+      "works": [
+        {
+          "w": "luther-wa-schriften-18",
+          "c": "about",
+          "r": "",
+          "l": "Weimar Edition, volume 18 (The Bondage of the Will)"
+        },
+        {
+          "w": "luther-wa-schriften-7",
+          "c": "about",
+          "r": "",
+          "l": "Weimar Edition, volume 7 (The Freedom of a Christian)"
+        },
+        {
+          "w": "luther-wa-schriften-6",
+          "c": "about",
+          "r": "",
+          "l": "Weimar Edition, volume 6 (The Babylonian Captivity of the Church)"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Lutheran"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_64.jpg?v=1785457378",
+      "cover": "cluny-021.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-022",
+      "s": "cluny",
+      "n": 22,
+      "t": "A Companion to the Summa, Volume I",
+      "st": "The Architect of the Universe",
+      "by": [
+        "Walter Farrell"
+      ],
+      "tr": [],
+      "y": 2024,
+      "isbn13": "9781685953065",
+      "works": [
+        {
+          "w": "aq-st-i-15",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part I (questions 1 to 49)"
+        },
+        {
+          "w": "aq-st-i-16",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part I (questions 50 to 119)"
+        }
+      ],
+      "kind": "study",
+      "set": {
+        "name": "A Companion to the Summa",
+        "vol": 1,
+        "of": 4
+      },
+      "sub": "study",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/Product206.jpg?v=1712330347",
+      "cover": "cluny-022.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "cluny-023",
+      "s": "cluny",
+      "n": 23,
+      "t": "A Companion to the Summa, Volume II",
+      "st": "The Pursuit of Happiness",
+      "by": [
+        "Walter Farrell"
+      ],
+      "tr": [],
+      "y": 2024,
+      "isbn13": "9781685953089",
+      "works": [
+        {
+          "w": "aq-st-i-ii-17",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part I-II (questions 1 to 70)"
+        },
+        {
+          "w": "aq-st-i-ii-18",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part I-II (questions 71 to 114)"
+        }
+      ],
+      "kind": "study",
+      "set": {
+        "name": "A Companion to the Summa",
+        "vol": 2,
+        "of": 4
+      },
+      "sub": "study",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/Product207.jpg?v=1712330433",
+      "cover": "cluny-023.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "cluny-024",
+      "s": "cluny",
+      "n": 24,
+      "t": "A Companion to the Summa, Volume III",
+      "st": "The Fullness of Life",
+      "by": [
+        "Walter Farrell"
+      ],
+      "tr": [],
+      "y": 2024,
+      "isbn13": "9781685953232",
+      "works": [
+        {
+          "w": "aq-st-ii-ii-19",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part II-II (questions 1 to 91)"
+        },
+        {
+          "w": "aq-st-ii-ii-20",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part II-II (questions 92 to 189)"
+        }
+      ],
+      "kind": "study",
+      "set": {
+        "name": "A Companion to the Summa",
+        "vol": 3,
+        "of": 4
+      },
+      "sub": "study",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/Product213.jpg?v=1713976459",
+      "cover": "cluny-024.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "cluny-025",
+      "s": "cluny",
+      "n": 25,
+      "t": "A Companion to the Summa, Volume IV",
+      "st": "The Way of Life",
+      "by": [
+        "Walter Farrell"
+      ],
+      "tr": [],
+      "y": 2024,
+      "isbn13": "9781685953249",
+      "works": [
+        {
+          "w": "aq-st-iii-21",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part III (questions 1 to 59)"
+        },
+        {
+          "w": "aq-st-iii-22",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part III (questions 60 to 90)"
+        },
+        {
+          "w": "aq-st-iiisup-23",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Supplement"
+        }
+      ],
+      "kind": "study",
+      "set": {
+        "name": "A Companion to the Summa",
+        "vol": 4,
+        "of": 4
+      },
+      "sub": "study",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/Product214.jpg?v=1713976507",
+      "cover": "cluny-025.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "cluny-026",
+      "s": "cluny",
+      "n": 26,
+      "t": "Philosophizing in Faith",
+      "st": "Essays on the Beginning and End of Wisdom",
+      "by": [
+        "Réginald Garrigou-Lagrange"
+      ],
+      "tr": [
+        "Matthew K. Minerd"
+      ],
+      "y": 2019,
+      "isbn13": "9781950970506",
+      "works": [
+        {
+          "w": "aq-st-i-15",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part I (questions 1 to 49)"
+        },
+        {
+          "w": "aq-scg1-11",
+          "c": "about",
+          "r": "",
+          "l": "Summa against the Gentiles, Book 1"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/products/ProductImages_5.5x8.5--253.jpg?v=1647876460",
+      "cover": "cluny-026.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-027",
+      "s": "cluny",
+      "n": 27,
+      "t": "Only Son",
+      "st": "",
+      "by": [
+        "Walter Farrell"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781685950293",
+      "works": [
+        {
+          "w": "aq-st-iii-21",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part III (questions 1 to 59)"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_5.5x8.5--612.jpg?v=1783532628",
+      "cover": "cluny-027.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-028",
+      "s": "cluny",
+      "n": 28,
+      "t": "The Theology of Prayer",
+      "st": "",
+      "by": [
+        "Joseph Clifford Fenton"
+      ],
+      "tr": [],
+      "y": 2017,
+      "isbn13": "9781944418403",
+      "works": [
+        {
+          "w": "aq-st-ii-ii-19",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part II-II (questions 1 to 91)"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/products/ProductImages_5.5x8.5--233.jpg?v=1641419791",
+      "cover": "cluny-028.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-029",
+      "s": "cluny",
+      "n": 29,
+      "t": "What Is Sacred Theology?",
+      "st": "",
+      "by": [
+        "Joseph Clifford Fenton"
+      ],
+      "tr": [],
+      "y": 0,
+      "isbn13": "9781944418618",
+      "works": [
+        {
+          "w": "aq-st-i-15",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part I (questions 1 to 49)"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/products/ProductImages_5.5x8.5--624.jpg?v=1647876422",
+      "cover": "cluny-029.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-030",
+      "s": "cluny",
+      "n": 30,
+      "t": "The Wisdom of Faith",
+      "st": "An Introduction to Theology",
+      "by": [
+        "Charles Journet"
+      ],
+      "tr": [
+        "R. F. Smith"
+      ],
+      "y": 2021,
+      "isbn13": "9781952826818",
+      "works": [
+        {
+          "w": "aq-st-i-15",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part I (questions 1 to 49)"
+        },
+        {
+          "w": "aq-st-ii-ii-19",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part II-II (questions 1 to 91)"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_47.jpg?v=1785436309",
+      "cover": "cluny-030.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-031",
+      "s": "cluny",
+      "n": 31,
+      "t": "Thomistic Psychology",
+      "st": "A Philosophic Analysis of the Nature of Man",
+      "by": [
+        "Robert Edward Brennan"
+      ],
+      "tr": [],
+      "y": 0,
+      "isbn13": "9781944418236",
+      "works": [
+        {
+          "w": "aq-st-i-16",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part I (questions 50 to 119)"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_36.jpg?v=1785435371",
+      "cover": "cluny-031.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-032",
+      "s": "cluny",
+      "n": 32,
+      "t": "The Gifts of the Holy Spirit in the Dominican Saints",
+      "st": "",
+      "by": [
+        "Ambroise Gardeil"
+      ],
+      "tr": [
+        "Anselm M. Townsend"
+      ],
+      "y": 0,
+      "isbn13": "9781944418250",
+      "works": [
+        {
+          "w": "aq-st-i-ii-17",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part I-II (questions 1 to 70)"
+        },
+        {
+          "w": "aq-st-ii-ii-19",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part II-II (questions 1 to 91)"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_9.jpg?v=1785424757",
+      "cover": "cluny-032.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "cluny-033",
+      "s": "cluny",
+      "n": 33,
+      "t": "God the Unknown",
+      "st": "Theological Essays",
+      "by": [
+        "Victor White"
+      ],
+      "tr": [],
+      "y": 2025,
+      "isbn13": "9781685954284",
+      "works": [
+        {
+          "w": "aq-st-i-15",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part I (questions 1 to 49)"
+        },
+        {
+          "w": "aq-scg1-11",
+          "c": "about",
+          "r": "",
+          "l": "Summa against the Gentiles, Book 1"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_5.5x8.5--1362.jpg?v=1754336792",
+      "cover": "cluny-033.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-034",
+      "s": "cluny",
+      "n": 34,
+      "t": "Metaphysics and the Existence of God",
+      "st": "",
+      "by": [
+        "Thomas C. O'Brien"
+      ],
+      "tr": [],
+      "y": 0,
+      "isbn13": "9781944418434",
+      "works": [
+        {
+          "w": "aq-st-i-15",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part I (questions 1 to 49)"
+        },
+        {
+          "w": "aq-scg1-11",
+          "c": "about",
+          "r": "",
+          "l": "Summa against the Gentiles, Book 1"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/products/ProductImages_5.5x8.5--245.jpg?v=1647876382",
+      "cover": "cluny-034.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-035",
+      "s": "cluny",
+      "n": 35,
+      "t": "The Nature of the Human Soul",
+      "st": "Philosophical Anthropology & Moral Theology",
+      "by": [
+        "Mary Angelica Neenan"
+      ],
+      "tr": [],
+      "y": 2017,
+      "isbn13": "9781944418335",
+      "works": [
+        {
+          "w": "aq-st-i-16",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part I (questions 50 to 119)"
+        },
+        {
+          "w": "aq-st-i-ii-17",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part I-II (questions 1 to 70)"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/products/Product51.jpg?v=1631911127",
+      "cover": "cluny-035.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "cluny-036",
+      "s": "cluny",
+      "n": 36,
+      "t": "God and Intelligence in Modern Philosophy",
+      "st": "",
+      "by": [
+        "Fulton J. Sheen"
+      ],
+      "tr": [],
+      "y": 0,
+      "isbn13": "9781949899764",
+      "works": [
+        {
+          "w": "aq-st-i-15",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part I (questions 1 to 49)"
+        },
+        {
+          "w": "aq-scg1-11",
+          "c": "about",
+          "r": "",
+          "l": "Summa against the Gentiles, Book 1"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_5.5x8.5--15486.jpg?v=1769109369",
+      "cover": "cluny-036.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-037",
+      "s": "cluny",
+      "n": 37,
+      "t": "The Seven Last Words from the Cross",
+      "st": "",
+      "by": [
+        "Robert Bellarmine"
+      ],
+      "tr": [],
+      "y": 2016,
+      "isbn13": "9781944418199",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_477_f799a282-f2bc-4612-a871-68b6c50ac19e.jpg?v=1787339140",
+      "cover": "cluny-037.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "cluny-038",
+      "s": "cluny",
+      "n": 38,
+      "t": "The Imitation of Christ",
+      "st": "",
+      "by": [
+        "Thomas à Kempis"
+      ],
+      "tr": [
+        "Ronald Knox",
+        "Michael Oakley"
+      ],
+      "y": 2024,
+      "isbn13": "9781685952761",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_5.5x8.5--1010.jpg?v=1705329333",
+      "cover": "cluny-038.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-039",
+      "s": "cluny",
+      "n": 39,
+      "t": "Pensées",
+      "st": "",
+      "by": [
+        "Blaise Pascal"
+      ],
+      "tr": [
+        "W. F. Trotter"
+      ],
+      "y": 2023,
+      "isbn13": "9781685951696",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/products/ProductImages_5.5x8.5--7985.jpg?v=1675371586",
+      "cover": "cluny-039.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-040",
+      "s": "cluny",
+      "n": 40,
+      "t": "Poems",
+      "st": "",
+      "by": [
+        "John of the Cross"
+      ],
+      "tr": [
+        "Roy Campbell"
+      ],
+      "y": 2021,
+      "isbn13": "9781685950101",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/products/Product132.jpg?v=1638367573",
+      "cover": "cluny-040.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "cluny-041",
+      "s": "cluny",
+      "n": 41,
+      "t": "A Dialogue of Comfort Against Tribulation",
+      "st": "",
+      "by": [
+        "Thomas More"
+      ],
+      "tr": [],
+      "y": 2021,
+      "isbn13": "9781952826498",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/products/ProductImages_5.5x8.5--422.jpg?v=1612467821",
+      "cover": "cluny-041.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-042",
+      "s": "cluny",
+      "n": 42,
+      "t": "The Grace of Faith",
+      "st": "Nine Catholic Sermons",
+      "by": [
+        "John Henry Newman"
+      ],
+      "tr": [],
+      "y": 2026,
+      "isbn13": "9781685954949",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "modern"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_151.jpg?v=1785867179",
+      "cover": "cluny-042.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "cluny-043",
+      "s": "cluny",
+      "n": 43,
+      "t": "An Essay in Aid of a Grammar of Assent",
+      "st": "",
+      "by": [
+        "John Henry Newman"
+      ],
+      "tr": [],
+      "y": 2026,
+      "isbn13": "9781685954659",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "modern"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_5.5x8.5--15475.jpg?v=1768585377",
+      "cover": "cluny-043.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-044",
+      "s": "cluny",
+      "n": 44,
+      "t": "The Idea of a University",
+      "st": "",
+      "by": [
+        "John Henry Newman"
+      ],
+      "tr": [],
+      "y": 2026,
+      "isbn13": "9781685954611",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "modern"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_5.5x8.5--15485_e8152d7f-4731-4509-bcfb-4bcf66b15659.jpg?v=1768589256",
+      "cover": "cluny-044.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-045",
+      "s": "cluny",
+      "n": 45,
+      "t": "Selected Sermons",
+      "st": "",
+      "by": [
+        "John Henry Newman"
+      ],
+      "tr": [],
+      "y": 2025,
+      "isbn13": "9781685954321",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "modern"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_5.5x8.5--1406.jpg?v=1757355583",
+      "cover": "cluny-045.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-046",
+      "s": "cluny",
+      "n": 46,
+      "t": "Loss and Gain",
+      "st": "The Story of a Convert",
+      "by": [
+        "John Henry Newman"
+      ],
+      "tr": [],
+      "y": 2024,
+      "isbn13": "9781685953577",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "modern"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_5.5x8.5--1125.jpg?v=1726176604",
+      "cover": "cluny-046.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-047",
+      "s": "cluny",
+      "n": 47,
+      "t": "Callista",
+      "st": "A Tale of the Third Century",
+      "by": [
+        "John Henry Newman"
+      ],
+      "tr": [],
+      "y": 2024,
+      "isbn13": "9781685953560",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "modern"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_5.5x8.5--1120.jpg?v=1726176259",
+      "cover": "cluny-047.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-048",
+      "s": "cluny",
+      "n": 48,
+      "t": "Meditations on Various Subjects",
+      "st": "",
+      "by": [
+        "John Eudes"
+      ],
+      "tr": [
+        "Charles Lebrun"
+      ],
+      "y": 2026,
+      "isbn13": "9781685955069",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_677.jpg?v=1790024876",
+      "cover": "cluny-048.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-049",
+      "s": "cluny",
+      "n": 49,
+      "t": "The Admirable Heart of Mary",
+      "st": "",
+      "by": [
+        "John Eudes"
+      ],
+      "tr": [
+        "Charles di Targiani",
+        "Ruth Hauser"
+      ],
+      "y": 2025,
+      "isbn13": "9781685954017",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_5.5x8.5--1274.jpg?v=1744280243",
+      "cover": "cluny-049.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-050",
+      "s": "cluny",
+      "n": 50,
+      "t": "Collected Letters of Saint Thérèse of Lisieux",
+      "st": "",
+      "by": [
+        "Thérèse of Lisieux"
+      ],
+      "tr": [
+        "F. J. Sheed"
+      ],
+      "y": 2025,
+      "isbn13": "9781685954369",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_5.5x8.5--1388.jpg?v=1757355355",
+      "cover": "cluny-050.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-051",
+      "s": "cluny",
+      "n": 51,
+      "t": "Three Cardinals",
+      "st": "Newman, Wiseman, Manning",
+      "by": [
+        "E. E. Reynolds"
+      ],
+      "tr": [],
+      "y": 2023,
+      "isbn13": "9781685952327",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "trad": [],
+      "era": [
+        "modern"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_5.5x8.5--910.jpg?v=1691524864",
+      "cover": "cluny-051.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-052",
+      "s": "cluny",
+      "n": 52,
+      "t": "Saint Thomas More",
+      "st": "His Life and Works",
+      "by": [
+        "E. E. Reynolds"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781685951153",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "trad": [],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/products/Product1392.jpg?v=1654006475",
+      "cover": "cluny-052.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "cluny-053",
+      "s": "cluny",
+      "n": 53,
+      "t": "The Fame of Blessed Thomas More",
+      "st": "Essays to Honor the Saint",
+      "by": [
+        "Ronald Knox"
+      ],
+      "tr": [],
+      "y": 2025,
+      "isbn13": "9781685954130",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/Product239.jpg?v=1746817155",
+      "cover": "cluny-053.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "cluny-054",
+      "s": "cluny",
+      "n": 54,
+      "t": "Pascal: A Study in Christian Consciousness",
+      "st": "",
+      "by": [
+        "Romano Guardini"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781685951139",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_532.jpg?v=1787590045",
+      "cover": "cluny-054.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-055",
+      "s": "cluny",
+      "n": 55,
+      "t": "Spirit of Flame",
+      "st": "A Study of Saint John of the Cross",
+      "by": [
+        "E. Allison Peers"
+      ],
+      "tr": [],
+      "y": 2024,
+      "isbn13": "9781685953645",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_5.5x8.5--1174.jpg?v=1733840269",
+      "cover": "cluny-055.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-056",
+      "s": "cluny",
+      "n": 56,
+      "t": "The Secret of the Heart",
+      "st": "Saint Catherine of Siena on the Heart of Jesus",
+      "by": [
+        "Mary Jeremiah"
+      ],
+      "tr": [],
+      "y": 2021,
+      "isbn13": "9781952826610",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/files/ProductImages_103.jpg?v=1785513242",
+      "cover": "cluny-056.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "cluny-057",
+      "s": "cluny",
+      "n": 57,
+      "t": "Saint John Fisher",
+      "st": "His Life and Works",
+      "by": [
+        "E. E. Reynolds"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781685951160",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/products/Product139.jpg?v=1654006150",
+      "cover": "cluny-057.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "cluny-058",
+      "s": "cluny",
+      "n": 58,
+      "t": "Erasmus",
+      "st": "",
+      "by": [
+        "Christopher Hollis"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781685951177",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0458/2329/5645/products/ProductImages_5.5x8.5--679.jpg?v=1654006912",
+      "cover": "cluny-058.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "pp-001",
+      "s": "pp",
+      "n": 1,
+      "t": "The Way to True Peace and Rest",
+      "st": "Six Sermons on Hezekiah's Sickness: Isaiah 38:1-22",
+      "by": [
+        "Robert Bruce"
+      ],
+      "tr": [
+        "David C. Searle"
+      ],
+      "y": 2017,
+      "isbn13": "9781848717497",
+      "works": [
+        {
+          "w": "eebo-9076",
+          "c": "part",
+          "r": "The six sermons on Hezekiah's sickness",
+          "l": "The Way to True Peace and Rest"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/7497-01.jpg",
+      "cover": "pp-001.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "pp-002",
+      "s": "pp",
+      "n": 2,
+      "t": "The Art of Prophesying",
+      "st": "And the Calling of the Ministry",
+      "by": [
+        "William Perkins"
+      ],
+      "tr": [],
+      "y": 2021,
+      "isbn13": "9781800401037",
+      "works": [
+        {
+          "w": "eebo-7475",
+          "c": "whole",
+          "r": "",
+          "l": "The Art of Prophesying"
+        },
+        {
+          "w": "perkins-prophetica-sive-de-sacra-et-vnica",
+          "c": "whole",
+          "r": "",
+          "l": "The Art of Prophesying (Latin)"
+        },
+        {
+          "w": "eebo-7130",
+          "c": "whole",
+          "r": "",
+          "l": "The Calling of the Ministry"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1037-01.jpg"
+    },
+    {
+      "id": "pp-003",
+      "s": "pp",
+      "n": 3,
+      "t": "A Heavenly Conference",
+      "st": "between Christ and Mary",
+      "by": [
+        "Richard Sibbes"
+      ],
+      "tr": [],
+      "y": 2015,
+      "isbn13": "9781848716339",
+      "works": [
+        {
+          "w": "eebo-24576",
+          "c": "whole",
+          "r": "",
+          "l": "A Heavenly Conference between Christ and Mary"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/6339-01.jpg"
+    },
+    {
+      "id": "pp-004",
+      "s": "pp",
+      "n": 4,
+      "t": "Glorious Freedom",
+      "st": "",
+      "by": [
+        "Richard Sibbes"
+      ],
+      "tr": [],
+      "y": 2000,
+      "isbn13": "9781800403109",
+      "works": [
+        {
+          "w": "sibbes-excellencie-gospell-above-law-liberty-sonnes",
+          "c": "whole",
+          "r": "",
+          "l": "The Excellency of the Gospel above the Law"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2024/07/9781800403109.jpg"
+    },
+    {
+      "id": "pp-005",
+      "s": "pp",
+      "n": 5,
+      "t": "Josiah's Reformation",
+      "st": "Cultivating and Maintaining a Tender Heart",
+      "by": [
+        "Richard Sibbes"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781848717374",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/7374-01.jpg"
+    },
+    {
+      "id": "pp-006",
+      "s": "pp",
+      "n": 6,
+      "t": "The Bruised Reed",
+      "st": "",
+      "by": [
+        "Richard Sibbes"
+      ],
+      "tr": [],
+      "y": 2021,
+      "isbn13": "9781848718036",
+      "works": [
+        {
+          "w": "eebo-11846",
+          "c": "whole",
+          "r": "",
+          "l": "The Bruised Reed and Smoking Flax"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/8036-01.jpg",
+      "cover": "pp-006.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "pp-007",
+      "s": "pp",
+      "n": 7,
+      "t": "The Glorious Feast of the Gospel",
+      "st": "",
+      "by": [
+        "Richard Sibbes"
+      ],
+      "tr": [],
+      "y": 2021,
+      "isbn13": "9781800400900",
+      "works": [
+        {
+          "w": "eebo-22378",
+          "c": "whole",
+          "r": "",
+          "l": "The Glorious Feast of the Gospel"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/0900-01.jpg"
+    },
+    {
+      "id": "pp-008",
+      "s": "pp",
+      "n": 8,
+      "t": "The Love of Christ",
+      "st": "Expository Sermons on Verses from Song of Solomon Chapters 4-6",
+      "by": [
+        "Richard Sibbes"
+      ],
+      "tr": [],
+      "y": 2011,
+      "isbn13": "9781800403086",
+      "works": [
+        {
+          "w": "sibbes-bovvels-opened-discovery-neere-deere-love",
+          "c": "whole",
+          "r": "",
+          "l": "Bowels Opened"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/3086-01.jpg"
+    },
+    {
+      "id": "pp-009",
+      "s": "pp",
+      "n": 9,
+      "t": "The Rare Jewel of Christian Contentment",
+      "st": "",
+      "by": [
+        "Jeremiah Burroughs"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781800400153",
+      "works": [
+        {
+          "w": "burroughs-rare-jevvel-christian-contentment-jeremiah-burroughs",
+          "c": "whole",
+          "r": "",
+          "l": "The Rare Jewel of Christian Contentment"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/0153-01.jpg",
+      "cover": "pp-009.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "pp-010",
+      "s": "pp",
+      "n": 10,
+      "t": "Sermons of the Great Ejection",
+      "st": "",
+      "by": [
+        "Edmund Calamy",
+        "Thomas Brooks",
+        "John Collins",
+        "Thomas Lye",
+        "Thomas Watson",
+        "John Oldfield",
+        "John Whitlock"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781848711525",
+      "works": [
+        {
+          "w": "eebo-30161",
+          "c": "whole",
+          "r": "",
+          "l": "Trembling for the Ark of God"
+        },
+        {
+          "w": "watson-righteous-mans-vveal-vvicked-mans-vvoe",
+          "c": "whole",
+          "r": "",
+          "l": "Weal to the Righteous but Woe to the Wicked"
+        },
+        {
+          "w": "watson-pastors-love-expressed-loving-people-farwel",
+          "c": "whole",
+          "r": "",
+          "l": "Parting Counsels"
+        },
+        {
+          "w": "eebo-30160",
+          "c": "part",
+          "r": "Several of the farewell sermons",
+          "l": "An Exact Collection of Farewell Sermons"
+        },
+        {
+          "w": "eebo-30658",
+          "c": "part",
+          "r": "Several of the farewell sermons",
+          "l": "A Complete Collection of Farewell Sermons"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1525-01.jpg",
+      "cover": "pp-010.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "pp-011",
+      "s": "pp",
+      "n": 11,
+      "t": "Letters of Samuel Rutherford",
+      "st": "A Selection",
+      "by": [
+        "Samuel Rutherford"
+      ],
+      "tr": [],
+      "y": 1973,
+      "isbn13": "9781800402713",
+      "works": [
+        {
+          "w": "eebo-31311",
+          "c": "selection",
+          "r": "Sixty-nine of the letters",
+          "l": "Letters of Samuel Rutherford"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2024/06/2713-01.jpg"
+    },
+    {
+      "id": "pp-012",
+      "s": "pp",
+      "n": 12,
+      "t": "Christ Set Forth",
+      "st": "As the Cause of Justification and as the Object of Justifying Faith",
+      "by": [
+        "Thomas Goodwin"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781800404885",
+      "works": [
+        {
+          "w": "eebo-15675",
+          "c": "part",
+          "r": "Christ Set Forth (without The Heart of Christ)",
+          "l": "Christ Set Forth"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/5585-01.jpg"
+    },
+    {
+      "id": "pp-013",
+      "s": "pp",
+      "n": 13,
+      "t": "The Heart of Christ",
+      "st": "",
+      "by": [
+        "Thomas Goodwin"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781800402119",
+      "works": [
+        {
+          "w": "eebo-15675",
+          "c": "part",
+          "r": "The Heart of Christ in Heaven towards Sinners on Earth",
+          "l": "Christ Set Forth"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2119-01-1.jpg"
+    },
+    {
+      "id": "pp-014",
+      "s": "pp",
+      "n": 14,
+      "t": "A Lifting Up for the Downcast",
+      "st": "",
+      "by": [
+        "William Bridge"
+      ],
+      "tr": [],
+      "y": 2021,
+      "isbn13": "9781848716858",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/08/6858-01.jpg"
+    },
+    {
+      "id": "pp-015",
+      "s": "pp",
+      "n": 15,
+      "t": "The True Bounds of Christian Freedom",
+      "st": "",
+      "by": [
+        "Samuel Bolton"
+      ],
+      "tr": [],
+      "y": 1964,
+      "isbn13": "9781800402997",
+      "works": [
+        {
+          "w": "eebo-17891",
+          "c": "whole",
+          "r": "",
+          "l": "The True Bounds of Christian Freedom"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2013/07/9781800402997.jpg"
+    },
+    {
+      "id": "pp-016",
+      "s": "pp",
+      "n": 16,
+      "t": "An Ark for All God's Noahs",
+      "st": "In a Gloomy Stormy Day",
+      "by": [
+        "Thomas Brooks"
+      ],
+      "tr": [],
+      "y": 2020,
+      "isbn13": "9781848715738",
+      "works": [
+        {
+          "w": "eebo-30146",
+          "c": "whole",
+          "r": "",
+          "l": "An Ark for All God's Noahs"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/5738-01.jpg"
+    },
+    {
+      "id": "pp-017",
+      "s": "pp",
+      "n": 17,
+      "t": "Heaven on Earth",
+      "st": "Assurance in the Christian Life",
+      "by": [
+        "Thomas Brooks"
+      ],
+      "tr": [],
+      "y": 1961,
+      "isbn13": "9781800402966",
+      "works": [
+        {
+          "w": "eebo-24184",
+          "c": "whole",
+          "r": "",
+          "l": "Heaven on Earth"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2966-01.jpg"
+    },
+    {
+      "id": "pp-018",
+      "s": "pp",
+      "n": 18,
+      "t": "Precious Remedies Against Satan's Devices",
+      "st": "",
+      "by": [
+        "Thomas Brooks"
+      ],
+      "tr": [],
+      "y": 2021,
+      "isbn13": "9781800401679",
+      "works": [
+        {
+          "w": "eebo-23562",
+          "c": "whole",
+          "r": "",
+          "l": "Precious Remedies against Satan's Devices"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1679-01.jpg"
+    },
+    {
+      "id": "pp-019",
+      "s": "pp",
+      "n": 19,
+      "t": "Smooth Stones Taken from Ancient Brooks",
+      "st": "Selections from the writings of Thomas Brooks",
+      "by": [
+        "Thomas Brooks"
+      ],
+      "tr": [
+        "C. H. Spurgeon (compiler)"
+      ],
+      "y": 2022,
+      "isbn13": "9781848711136",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1136-01.jpg",
+      "cover": "pp-019.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "pp-020",
+      "s": "pp",
+      "n": 20,
+      "t": "The Secret Key to Heaven",
+      "st": "The Vital Importance of Private Prayer",
+      "by": [
+        "Thomas Brooks"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781848719996",
+      "works": [
+        {
+          "w": "brooks-privie-key-heaven-twenty-arguments-closet",
+          "c": "whole",
+          "r": "",
+          "l": "The Privy Key of Heaven"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/9996-01.jpg"
+    },
+    {
+      "id": "pp-021",
+      "s": "pp",
+      "n": 21,
+      "t": "Dying Thoughts",
+      "st": "",
+      "by": [
+        "Richard Baxter"
+      ],
+      "tr": [
+        "Benjamin Fawcett (abridger)"
+      ],
+      "y": 2021,
+      "isbn13": "9781800401570",
+      "works": [
+        {
+          "w": "eebo-40577",
+          "c": "selection",
+          "r": "Abridged",
+          "l": "Dying Thoughts"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1570-01.jpg",
+      "cover": "pp-021.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "pp-022",
+      "s": "pp",
+      "n": 22,
+      "t": "The Reformed Pastor",
+      "st": "",
+      "by": [
+        "Richard Baxter"
+      ],
+      "tr": [],
+      "y": 2021,
+      "isbn13": "9781848712119",
+      "works": [
+        {
+          "w": "eebo-25311",
+          "c": "selection",
+          "r": "Abridged",
+          "l": "The Reformed Pastor"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2119-01.jpg"
+    },
+    {
+      "id": "pp-023",
+      "s": "pp",
+      "n": 23,
+      "t": "Apostasy from the Gospel",
+      "st": "The Nature and Causes",
+      "by": [
+        "John Owen"
+      ],
+      "tr": [
+        "R. J. K. Law (abridger)"
+      ],
+      "y": 2021,
+      "isbn13": "9781800401587",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1587-01.jpg"
+    },
+    {
+      "id": "pp-024",
+      "s": "pp",
+      "n": 24,
+      "t": "Communion with God",
+      "st": "",
+      "by": [
+        "John Owen"
+      ],
+      "tr": [
+        "R. J. K. Law (abridger)"
+      ],
+      "y": 1991,
+      "isbn13": "9781800402720",
+      "works": [
+        {
+          "w": "eebo-26109",
+          "c": "selection",
+          "r": "Abridged",
+          "l": "Of Communion with God"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2720-01.jpg",
+      "cover": "pp-024.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "pp-025",
+      "s": "pp",
+      "n": 25,
+      "t": "Duties of Christian Fellowship",
+      "st": "A Manual For Church Members",
+      "by": [
+        "John Owen"
+      ],
+      "tr": [],
+      "y": 2017,
+      "isbn13": "9781848717725",
+      "works": [
+        {
+          "w": "eebo-20611",
+          "c": "whole",
+          "r": "",
+          "l": "Eshcol: Rules of Direction for Walking in Fellowship"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/7725-01.jpg",
+      "cover": "pp-025.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "pp-026",
+      "s": "pp",
+      "n": 26,
+      "t": "Gospel Life",
+      "st": "",
+      "by": [
+        "John Owen"
+      ],
+      "tr": [],
+      "y": 2023,
+      "isbn13": "9781800403260",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/3260-01.jpg",
+      "cover": "pp-026.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "pp-027",
+      "s": "pp",
+      "n": 27,
+      "t": "Gospel Ministry",
+      "st": "",
+      "by": [
+        "John Owen"
+      ],
+      "tr": [],
+      "y": 2023,
+      "isbn13": "9781800403291",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/3291-01.jpg"
+    },
+    {
+      "id": "pp-028",
+      "s": "pp",
+      "n": 28,
+      "t": "Indwelling Sin in Believers",
+      "st": "",
+      "by": [
+        "John Owen"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781800402218",
+      "works": [
+        {
+          "w": "eebo-35225",
+          "c": "selection",
+          "r": "Abridged",
+          "l": "Indwelling Sin in Believers"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2218-01.jpg"
+    },
+    {
+      "id": "pp-029",
+      "s": "pp",
+      "n": 29,
+      "t": "Searching Our Hearts in Difficult Times",
+      "st": "",
+      "by": [
+        "John Owen"
+      ],
+      "tr": [],
+      "y": 2019,
+      "isbn13": "9781800404595",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/8814-01.jpg"
+    },
+    {
+      "id": "pp-030",
+      "s": "pp",
+      "n": 30,
+      "t": "Spiritual-Mindedness",
+      "st": "",
+      "by": [
+        "John Owen"
+      ],
+      "tr": [
+        "R. J. K. Law (abridger)"
+      ],
+      "y": 2009,
+      "isbn13": "9781800401600",
+      "works": [
+        {
+          "w": "eebo-39149",
+          "c": "selection",
+          "r": "Abridged",
+          "l": "The Grace and Duty of Being Spiritually Minded"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1600-01.jpg"
+    },
+    {
+      "id": "pp-031",
+      "s": "pp",
+      "n": 31,
+      "t": "Temptation",
+      "st": "Resisted and Repulsed",
+      "by": [
+        "John Owen"
+      ],
+      "tr": [
+        "Richard Rushing (abridger)"
+      ],
+      "y": 2021,
+      "isbn13": "9781800401563",
+      "works": [
+        {
+          "w": "owen-temptation-nature-povver-it-danger-entring",
+          "c": "selection",
+          "r": "Abridged",
+          "l": "Of Temptation"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1563-01.jpg"
+    },
+    {
+      "id": "pp-032",
+      "s": "pp",
+      "n": 32,
+      "t": "The Glory of Christ",
+      "st": "",
+      "by": [
+        "John Owen"
+      ],
+      "tr": [],
+      "y": 2021,
+      "isbn13": "9781800400702",
+      "works": [
+        {
+          "w": "eebo-47074",
+          "c": "selection",
+          "r": "Abridged",
+          "l": "The Glory of Christ"
+        },
+        {
+          "w": "eebo-47073",
+          "c": "selection",
+          "r": "Abridged",
+          "l": "The Glory of Christ Applied to Sinners and Saints"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/0702-01.jpg"
+    },
+    {
+      "id": "pp-033",
+      "s": "pp",
+      "n": 33,
+      "t": "The Holy Spirit",
+      "st": "",
+      "by": [
+        "John Owen"
+      ],
+      "tr": [
+        "R. J. K. Law (abridger)"
+      ],
+      "y": 2022,
+      "isbn13": "9781800402126",
+      "works": [
+        {
+          "w": "eebo-35726",
+          "c": "selection",
+          "r": "Abridged",
+          "l": "A Discourse concerning the Holy Spirit"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2126-01.jpg",
+      "cover": "pp-033.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "pp-034",
+      "s": "pp",
+      "n": 34,
+      "t": "The Mortification of Sin",
+      "st": "",
+      "by": [
+        "John Owen"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781800402683",
+      "works": [
+        {
+          "w": "eebo-32524",
+          "c": "selection",
+          "r": "Abridged",
+          "l": "Of the Mortification of Sin in Believers"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2683-01.jpg"
+    },
+    {
+      "id": "pp-035",
+      "s": "pp",
+      "n": 35,
+      "t": "The Spirit and the Church",
+      "st": "",
+      "by": [
+        "John Owen"
+      ],
+      "tr": [
+        "R. J. K. Law (abridger)"
+      ],
+      "y": 2021,
+      "isbn13": "9781800401594",
+      "works": [
+        {
+          "w": "eebo-36112",
+          "c": "selection",
+          "r": "Abridged",
+          "l": "The Reason of Faith"
+        },
+        {
+          "w": "eebo-40108",
+          "c": "selection",
+          "r": "Abridged",
+          "l": "The Work of the Holy Spirit in Prayer"
+        },
+        {
+          "w": "eebo-48398",
+          "c": "selection",
+          "r": "Abridged",
+          "l": "Two Discourses concerning the Holy Spirit"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1594-01.jpg"
+    },
+    {
+      "id": "pp-036",
+      "s": "pp",
+      "n": 36,
+      "t": "Gems of Thought",
+      "st": "for Every Day in the Year",
+      "by": [
+        "William Gurnall"
+      ],
+      "tr": [],
+      "y": 2026,
+      "isbn13": "9781800405684",
+      "works": [
+        {
+          "w": "eebo-24956",
+          "c": "selection",
+          "r": "Daily extracts",
+          "l": "The Christian in Complete Armour"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2026/06/9781800405684.jpg"
+    },
+    {
+      "id": "pp-037",
+      "s": "pp",
+      "n": 37,
+      "t": "All Things for Good",
+      "st": "",
+      "by": [
+        "Thomas Watson"
+      ],
+      "tr": [],
+      "y": 2021,
+      "isbn13": "9781800401068",
+      "works": [
+        {
+          "w": "watson-divine-cordial-transcendent-priviledge-those-that",
+          "c": "whole",
+          "r": "",
+          "l": "A Divine Cordial"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1068-01.jpg"
+    },
+    {
+      "id": "pp-038",
+      "s": "pp",
+      "n": 38,
+      "t": "Heaven Taken by Storm",
+      "st": "Or, The Christian Soldier",
+      "by": [
+        "Thomas Watson"
+      ],
+      "tr": [],
+      "y": 2025,
+      "isbn13": "9781800405523",
+      "works": [
+        {
+          "w": "watson-heaven-taken-storm-holy-violence-christian",
+          "c": "whole",
+          "r": "",
+          "l": "Heaven Taken by Storm"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2025/08/9781800405523.jpg"
+    },
+    {
+      "id": "pp-039",
+      "s": "pp",
+      "n": 39,
+      "t": "The Doctrine of Repentance",
+      "st": "",
+      "by": [
+        "Thomas Watson"
+      ],
+      "tr": [],
+      "y": 1987,
+      "isbn13": "9781800402751",
+      "works": [
+        {
+          "w": "watson-doctrine-repentance-useful-these-times-tho",
+          "c": "whole",
+          "r": "",
+          "l": "The Doctrine of Repentance"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2751-01.jpg"
+    },
+    {
+      "id": "pp-040",
+      "s": "pp",
+      "n": 40,
+      "t": "The Godly Man's Picture",
+      "st": "Drawn with a Scripture Pencil",
+      "by": [
+        "Thomas Watson"
+      ],
+      "tr": [],
+      "y": 2021,
+      "isbn13": "9781800401044",
+      "works": [
+        {
+          "w": "watson-godly-mans-picture-drawn-scripture-pensil",
+          "c": "whole",
+          "r": "",
+          "l": "The Godly Man's Picture"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1044-01.jpg"
+    },
+    {
+      "id": "pp-041",
+      "s": "pp",
+      "n": 41,
+      "t": "The Great Gain of Godliness",
+      "st": "Practical Notes on Malachi 3:16-18",
+      "by": [
+        "Thomas Watson"
+      ],
+      "tr": [],
+      "y": 2006,
+      "isbn13": "9781800403093",
+      "works": [
+        {
+          "w": "watson-religion-our-true-interest-practical-notes",
+          "c": "whole",
+          "r": "",
+          "l": "Religion Our True Interest"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/3093-01.jpg"
+    },
+    {
+      "id": "pp-042",
+      "s": "pp",
+      "n": 42,
+      "t": "The Lord's Supper",
+      "st": "",
+      "by": [
+        "Thomas Watson"
+      ],
+      "tr": [],
+      "y": 2026,
+      "isbn13": "9781800405820",
+      "works": [
+        {
+          "w": "watson-holy-eucharist-mystery-lords-supper-briefly",
+          "c": "whole",
+          "r": "",
+          "l": "The Holy Eucharist, or The Mystery of the Lord's Supper"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2026/04/9781800405820.jpg"
+    },
+    {
+      "id": "pp-043",
+      "s": "pp",
+      "n": 43,
+      "t": "The Christian's Great Interest",
+      "st": "",
+      "by": [
+        "William Guthrie"
+      ],
+      "tr": [],
+      "y": 1969,
+      "isbn13": "9781800402881",
+      "works": [
+        {
+          "w": "eebo-38954",
+          "c": "whole",
+          "r": "",
+          "l": "The Christian's Great Interest"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2024/10/9781800402881.jpg"
+    },
+    {
+      "id": "pp-044",
+      "s": "pp",
+      "n": 44,
+      "t": "Learning in Christ's School",
+      "st": "Babes, Children, Youth, and Fathers",
+      "by": [
+        "Ralph Venning"
+      ],
+      "tr": [],
+      "y": 1999,
+      "isbn13": "9780851517643",
+      "works": [
+        {
+          "w": "eebo-35332",
+          "c": "whole",
+          "r": "",
+          "l": "Christ's School"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/7643-01.jpg",
+      "cover": "pp-044.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "pp-045",
+      "s": "pp",
+      "n": 45,
+      "t": "The Sinfulness of Sin",
+      "st": "",
+      "by": [
+        "Ralph Venning"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781800402300",
+      "works": [
+        {
+          "w": "eebo-32830",
+          "c": "whole",
+          "r": "",
+          "l": "Sin, the Plague of Plagues"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2300-01.jpg"
+    },
+    {
+      "id": "pp-046",
+      "s": "pp",
+      "n": 46,
+      "t": "The Incomparableness of God",
+      "st": "",
+      "by": [
+        "George Swinnock"
+      ],
+      "tr": [],
+      "y": 2021,
+      "isbn13": "9781848715363",
+      "works": [
+        {
+          "w": "eebo-33945",
+          "c": "whole",
+          "r": "",
+          "l": "A Treatise of the Incomparableness of God"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/5363-01.jpg"
+    },
+    {
+      "id": "pp-047",
+      "s": "pp",
+      "n": 47,
+      "t": "Christian Love",
+      "st": "With an extract from 'The Sinner's Sanctuary'",
+      "by": [
+        "Hugh Binning"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9780851518701",
+      "works": [
+        {
+          "w": "eebo-32912",
+          "c": "selection",
+          "r": "Sermons 37, 39 and 40",
+          "l": "The Sinner's Sanctuary"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/8701-01.jpg",
+      "cover": "pp-047.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "pp-048",
+      "s": "pp",
+      "n": 48,
+      "t": "All Things Made New",
+      "st": "John Flavel for the Christian Life",
+      "by": [
+        "John Flavel"
+      ],
+      "tr": [
+        "Lewis Allen (editor)"
+      ],
+      "y": 2017,
+      "isbn13": "9781848717336",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/7336-01.jpg",
+      "cover": "pp-048.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "pp-049",
+      "s": "pp",
+      "n": 49,
+      "t": "Facing Grief",
+      "st": "Counsel for Mourners",
+      "by": [
+        "John Flavel"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781800402157",
+      "works": [
+        {
+          "w": "eebo-34609",
+          "c": "whole",
+          "r": "",
+          "l": "A Token for Mourners"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2157-01.jpg"
+    },
+    {
+      "id": "pp-050",
+      "s": "pp",
+      "n": 50,
+      "t": "Preparations for Sufferings",
+      "st": "",
+      "by": [
+        "John Flavel"
+      ],
+      "tr": [],
+      "y": 2021,
+      "isbn13": "9781800400672",
+      "works": [
+        {
+          "w": "eebo-38907",
+          "c": "whole",
+          "r": "",
+          "l": "Preparation for Sufferings"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/0672-01.jpg"
+    },
+    {
+      "id": "pp-051",
+      "s": "pp",
+      "n": 51,
+      "t": "The Mystery of Providence",
+      "st": "",
+      "by": [
+        "John Flavel"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781800402188",
+      "works": [
+        {
+          "w": "flavel-divine-conduct-mysterie-providence-being-efficacy",
+          "c": "whole",
+          "r": "",
+          "l": "The Mystery of Providence"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2188-01.jpg"
+    },
+    {
+      "id": "pp-052",
+      "s": "pp",
+      "n": 52,
+      "t": "All Loves Excelling",
+      "st": "The Saints' Knowledge of Christ's Love",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781800402911",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2911-01.jpg",
+      "cover": "pp-052.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "pp-053",
+      "s": "pp",
+      "n": 53,
+      "t": "Come and Welcome to Jesus Christ",
+      "st": "",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781800404618",
+      "works": [
+        {
+          "w": "eebo-36361",
+          "c": "whole",
+          "r": "",
+          "l": "Come and Welcome to Jesus Christ"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/8534-01.jpg"
+    },
+    {
+      "id": "pp-054",
+      "s": "pp",
+      "n": 54,
+      "t": "Prayer",
+      "st": "",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781800402706",
+      "works": [
+        {
+          "w": "eebo-30650",
+          "c": "whole",
+          "r": "",
+          "l": "Praying in the Spirit"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2706-01.jpg"
+    },
+    {
+      "id": "pp-055",
+      "s": "pp",
+      "n": 55,
+      "t": "The Acceptable Sacrifice",
+      "st": "",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [],
+      "y": 2004,
+      "isbn13": "9780851518527",
+      "works": [
+        {
+          "w": "eebo-44818",
+          "c": "whole",
+          "r": "",
+          "l": "The Acceptable Sacrifice"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/8527-01.jpg",
+      "cover": "pp-055.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "pp-056",
+      "s": "pp",
+      "n": 56,
+      "t": "The Fear of God",
+      "st": "",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [],
+      "y": 2018,
+      "isbn13": "9781848718180",
+      "works": [
+        {
+          "w": "eebo-36892",
+          "c": "whole",
+          "r": "",
+          "l": "A Treatise of the Fear of God"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/8180-01.jpg",
+      "cover": "pp-056.webp",
+      "cw": 240,
+      "ch": 359
+    },
+    {
+      "id": "pp-057",
+      "s": "pp",
+      "n": 57,
+      "t": "The Jerusalem Sinner Saved",
+      "st": "Good News for the Vilest of Men",
+      "by": [
+        "John Bunyan"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9780851519142",
+      "works": [
+        {
+          "w": "eebo-44817",
+          "c": "whole",
+          "r": "",
+          "l": "The Jerusalem Sinner Saved"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/9142-01-1.jpg"
+    },
+    {
+      "id": "pp-058",
+      "s": "pp",
+      "n": 58,
+      "t": "A Sure Guide to Heaven",
+      "st": "",
+      "by": [
+        "Joseph Alleine"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781800402690",
+      "works": [
+        {
+          "w": "eebo-33664",
+          "c": "whole",
+          "r": "",
+          "l": "An Alarm to the Unconverted"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2690-01.jpg"
+    },
+    {
+      "id": "pp-059",
+      "s": "pp",
+      "n": 59,
+      "t": "The Shorter Catechism Explained from Scripture",
+      "st": "",
+      "by": [
+        "Thomas Vincent"
+      ],
+      "tr": [],
+      "y": 2021,
+      "isbn13": "9781800401808",
+      "works": [
+        {
+          "w": "eebo-35335",
+          "c": "whole",
+          "r": "",
+          "l": "An Explicatory Catechism"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1808-01.jpg"
+    },
+    {
+      "id": "pp-060",
+      "s": "pp",
+      "n": 60,
+      "t": "Justification Vindicated",
+      "st": "",
+      "by": [
+        "Robert Traill"
+      ],
+      "tr": [],
+      "y": 2002,
+      "isbn13": "9780851518183",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/8183-01.jpg",
+      "cover": "pp-060.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "pp-061",
+      "s": "pp",
+      "n": 61,
+      "t": "Select Practical Writings of Robert Traill",
+      "st": "",
+      "by": [
+        "Robert Traill"
+      ],
+      "tr": [],
+      "y": 2020,
+      "isbn13": "9781848718494",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/8494-01.jpg"
+    },
+    {
+      "id": "pp-062",
+      "s": "pp",
+      "n": 62,
+      "t": "The Crook in the Lot",
+      "st": "Understanding the Sovereignty and Wisdom of God in the Midst of Trouble and Affliction",
+      "by": [
+        "Thomas Boston"
+      ],
+      "tr": [],
+      "y": 2017,
+      "isbn13": "9781800404373",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2024/06/4373-01.jpg"
+    },
+    {
+      "id": "pp-063",
+      "s": "pp",
+      "n": 63,
+      "t": "Flowers from a Puritan's Garden",
+      "st": "Illustrations and Meditations",
+      "by": [
+        "C. H. Spurgeon"
+      ],
+      "tr": [],
+      "y": 2017,
+      "isbn13": "9781848717763",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/7763-01.jpg"
+    },
+    {
+      "id": "pp-064",
+      "s": "pp",
+      "n": 64,
+      "t": "The Golden Treasury of Puritan Quotations",
+      "st": "",
+      "by": [
+        "I. D. E. Thomas (compiler)"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781800402249",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2249-01.jpg"
+    },
+    {
+      "id": "csc-001",
+      "s": "csc",
+      "n": 1,
+      "t": "Encouragement for the Depressed",
+      "st": "",
+      "by": [
+        "Charles H. Spurgeon"
+      ],
+      "tr": [],
+      "y": 2020,
+      "isbn13": "9781433570636",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/eec8192d4c6fe3b0b447563761db4536d5c86981.jpg",
+      "cover": "csc-001.webp",
+      "cw": 240,
+      "ch": 322
+    },
+    {
+      "id": "csc-002",
+      "s": "csc",
+      "n": 2,
+      "t": "The Expulsive Power of a New Affection",
+      "st": "",
+      "by": [
+        "Thomas Chalmers"
+      ],
+      "tr": [],
+      "y": 2020,
+      "isbn13": "9781433570674",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/82e07e38f0fe4ea3b3b03ea87ca5d1ae0979fd02.jpg",
+      "cover": "csc-002.webp",
+      "cw": 240,
+      "ch": 322
+    },
+    {
+      "id": "csc-003",
+      "s": "csc",
+      "n": 3,
+      "t": "Heaven Is a World of Love",
+      "st": "",
+      "by": [
+        "Jonathan Edwards"
+      ],
+      "tr": [],
+      "y": 2020,
+      "isbn13": "9781433570711",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/c0e9ca382ef1f45dbd395b7888bca185f5e73f0a.jpg",
+      "cover": "csc-003.webp",
+      "cw": 240,
+      "ch": 322
+    },
+    {
+      "id": "csc-004",
+      "s": "csc",
+      "n": 4,
+      "t": "The Emotional Life of Our Lord",
+      "st": "",
+      "by": [
+        "B. B. Warfield"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781433580048",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/22369bfa7316c103dae54ba1074f59e102584d91.jpg",
+      "cover": "csc-004.webp",
+      "cw": 240,
+      "ch": 322
+    },
+    {
+      "id": "csc-005",
+      "s": "csc",
+      "n": 5,
+      "t": "Fighting for Holiness",
+      "st": "",
+      "by": [
+        "J. C. Ryle"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781433580086",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/5b00d3ca3cef81bd5be846af614dda0a9cce5700.jpg",
+      "cover": "csc-005.webp",
+      "cw": 240,
+      "ch": 323
+    },
+    {
+      "id": "csc-006",
+      "s": "csc",
+      "n": 6,
+      "t": "The Life of God in the Soul of Man",
+      "st": "",
+      "by": [
+        "Henry Scougal"
+      ],
+      "tr": [
+        "Robin Taylor (abridger)"
+      ],
+      "y": 2022,
+      "isbn13": "9781433580482",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/167270e92f7a8da1fe60dbafaf115096bf518a7b.jpg",
+      "cover": "csc-006.webp",
+      "cw": 240,
+      "ch": 322
+    },
+    {
+      "id": "csc-007",
+      "s": "csc",
+      "n": 7,
+      "t": "The Lord's Work in the Lord's Way and No Little People",
+      "st": "",
+      "by": [
+        "Francis A. Schaeffer"
+      ],
+      "tr": [],
+      "y": 2022,
+      "isbn13": "9781433571589",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/3f5a13638e24b9f9477ae02e99bbb073edf59bfa.jpg",
+      "cover": "csc-007.webp",
+      "cw": 240,
+      "ch": 322
+    },
+    {
+      "id": "csc-008",
+      "s": "csc",
+      "n": 8,
+      "t": "The Freedom of a Christian",
+      "st": "A New Translation",
+      "by": [
+        "Martin Luther"
+      ],
+      "tr": [
+        "Robert Kolb"
+      ],
+      "y": 2023,
+      "isbn13": "9781433582264",
+      "works": [
+        {
+          "w": "luther-wa-schriften-7",
+          "c": "part",
+          "r": "The Freedom of a Christian (German text)",
+          "l": "Weimar Edition, volume 7"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Lutheran"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://static.crossway.org/studio-files/media/33ac06d688502b0a0942c8035d2f48f33bb62eda.jpg",
+      "cover": "csc-008.webp",
+      "cw": 240,
+      "ch": 322
+    },
+    {
+      "id": "csc-009",
+      "s": "csc",
+      "n": 9,
+      "t": "Selected Sermons",
+      "st": "",
+      "by": [
+        "Lemuel Haynes"
+      ],
+      "tr": [],
+      "y": 2023,
+      "isbn13": "9781433581960",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/00a25fedee73339dd358103c5fa564fd69f9e219.jpg",
+      "cover": "csc-009.webp",
+      "cw": 240,
+      "ch": 322
+    },
+    {
+      "id": "csc-010",
+      "s": "csc",
+      "n": 10,
+      "t": "What Did the Cross Achieve?",
+      "st": "",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "y": 2023,
+      "isbn13": "9781433590504",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/bce0327f2ed1c8fb4227d83fad1cd508d2c26aa5.jpg",
+      "cover": "csc-010.webp",
+      "cw": 240,
+      "ch": 322
+    },
+    {
+      "id": "csc-011",
+      "s": "csc",
+      "n": 11,
+      "t": "The Heart of Christ for Sinners",
+      "st": "",
+      "by": [
+        "Thomas Goodwin"
+      ],
+      "tr": [],
+      "y": 2026,
+      "isbn13": "9781433592836",
+      "works": [
+        {
+          "w": "eebo-15675",
+          "c": "selection",
+          "r": "The Heart of Christ in Heaven towards Sinners on Earth, abridged",
+          "l": "Christ Set Forth"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://static.crossway.org/studio-files/media/04f048164d382ffb342f3c430532055168b9518c.jpg",
+      "cover": "csc-011.webp",
+      "cw": 240,
+      "ch": 322
+    },
+    {
+      "id": "csc-012",
+      "s": "csc",
+      "n": 12,
+      "t": "The Immutability of God",
+      "st": "",
+      "by": [
+        "Stephen Charnock"
+      ],
+      "tr": [
+        "Mark Jones (editor)"
+      ],
+      "y": 2026,
+      "isbn13": "9798874902254",
+      "works": [
+        {
+          "w": "eebo-39772",
+          "c": "selection",
+          "r": "The discourse on the immutability of God, abridged",
+          "l": "Discourses upon the Existence and Attributes of God"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/133847e5e5413646b0530f584cc15f39e3079af8.jpg",
+      "cover": "csc-012.webp",
+      "cw": 240,
+      "ch": 322
     },
     {
       "id": "lithos-001",
