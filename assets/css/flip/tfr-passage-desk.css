@@ -157,7 +157,7 @@ html.flip-2027 .pd-sig dd { display: flex; flex-wrap: wrap; gap: 4px 24px; margi
    (js/flip/tfr-scripture-bar.js moves those up from the view bar). */
 html.flip-2027 .sd .sd-bar .fx-scr-row2 { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding-top: 10px; border-top: 1px solid var(--color-rule); }
 html.flip-2027 .sd .fx-scr-row2 .pd-doors { flex: 0 1 600px; margin: 0; max-width: none; }
-html.flip-2027 .sd .fx-scr-row2 .pd-sw { flex-direction: row; align-items: baseline; gap: 8px; min-height: 44px; padding: 4px 14px; }
+html.flip-2027 .sd .fx-scr-row2 .pd-sw { flex-direction: row; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 4px 14px; }
 html.flip-2027 .sd .fx-scr-row2 .pd-sw small { margin: 0; }
 html.flip-2027 .sd .fx-scr-view { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 html.flip-2027 .sd .fx-scr-view:empty { display: none; }
