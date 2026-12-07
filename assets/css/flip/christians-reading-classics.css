@@ -290,6 +290,3 @@ html.flip-2027 .crc-page [hidden] { display: none }
 @media (min-width: 841px) {
   html.flip-2027.has-eoy-bar .crc-page .crc-np { bottom: var(--eoy-bar-h, 0px) }
 }
-/* Amazon Associates disclosure and thanks (Ian, 2026-12-07), required near the tagged "Get the book" links. */
-html.flip-2027 .crc-page .crc-shelves .crc-buy-note { margin: 18px 0 0; font-size: 13px; color: var(--navy) }
-html.flip-2027 .crc-page .crc-ed-note.crc-buy-note { margin-top: 8px }

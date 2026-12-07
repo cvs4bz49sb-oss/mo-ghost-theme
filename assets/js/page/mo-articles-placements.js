@@ -110,8 +110,6 @@
   register({
     id: "editions",
     label: "Books in print",
-    // Amazon Associates requires this wherever tagged links appear.
-    note: (items) => (items.some((a) => a.sp) ? "As an Amazon Associate, Mere Orthodoxy earns from qualifying purchases. By purchasing a book through a link on The Faith Received, you support Mere Orthodoxy. Thank you." : ""),
     items: (slug) => (!document.documentElement.classList.contains("flip-2027") ? [] : editions().then((d) => (!d || !d.byWork[slug] ? [] : d.byWork[slug].map((i) => {
       const b = d.books[i];
       const s = d.series[b.s];
@@ -129,7 +127,7 @@
     return Promise.all([loaded(), workMap()]).then(([A, map]) => {
       if (!A) return null;
       const ctx = ctxOf(map);
-      return Promise.all(providers.map((p) => Promise.resolve().then(() => p.items(slug, ctx)).catch(() => []).then((items) => ({ id: p.id, label: p.label, items: items || [], note: typeof p.note === "function" ? p.note(items || []) : "" }))))
+      return Promise.all(providers.map((p) => Promise.resolve().then(() => p.items(slug, ctx)).catch(() => []).then((items) => ({ id: p.id, label: p.label, items: items || [] }))))
         .then((kinds) => {
           const words = P.searchWords(A, slug, ctx);
           const have = kinds.filter((k) => k.items.length);
