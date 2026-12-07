@@ -40,11 +40,21 @@
     return book ? { book, c: 0, v: 0 } : null;
   }
 
-  /* ── Links into the desks, on the Verse Desk and the Scripture page ─────────────────────────────────────────────────── */
+  /* ── The three desks, one switcher (Ian, Dec 7: "All three desks need to be easily accessible on mobile") ─────────────
+     On the Scripture page, the Verse Desk and both new desks: Verse Desk, Chapter Desk, Book Desk as one row of boxes, the
+     desk on screen marked. Where no verse is chosen, Verse Desk goes to the desk's own verse picker (#pd-jump) or verse 1. */
+  function switcher(book, c, v, here, targets = {}) {
+    const items = [
+      ['verse', 'Verse Desk', targets.verse || S.deskHref(book, c || 1, v || 1), v ? S.refLabel(book, c, v) : ''],
+      ['chapter', 'Chapter Desk', targets.chapter || chapterDesk(book, c || 1), c ? S.refLabel(book, c) : ''],
+      ['book', 'Book Desk', bookDesk(book), book.name],
+    ];
+    return items.map(([k, name, href, sub]) => `<a class="pd-sw" href="${esc(href)}"${k === here ? ' aria-current="page"' : ''}><span>${name}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</a>`).join('');
+  }
   function doors(el, ref) {
     if (!ref) { el.hidden = true; return; }
-    const { book, c } = ref;
-    el.innerHTML = `${c ? `<a class="t-link" href="${esc(chapterDesk(book, c))}">Chapter Desk: ${esc(S.refLabel(book, c))}</a>` : ''}<a class="t-link" href="${esc(bookDesk(book))}">Book Desk: ${esc(book.name)}</a>`;
+    el.innerHTML = switcher(ref.book, ref.c, ref.v, ref.v && desk ? 'verse' : '');
+    el.setAttribute('aria-label', 'Desks');
     el.hidden = false;
   }
 
@@ -56,11 +66,18 @@
     // The Scripture page: one line of links under the view bar, kept on the chapter the page is showing.
     const el = document.querySelector('[data-pd-doors]');
     if (!el) return;
+    // the verse the page has chosen (its panel open) counts too, before the address names it
     let last = '';
-    const sync = () => { const r = readRef(); const key = r ? `${r.book.slug}.${r.c}` : ''; if (key !== last) { last = key; doors(el, r); } };
+    const sync = () => {
+      const r = readRef();
+      const on = document.querySelector('.bible-verse.is-active[data-v]');
+      if (r && on) r.v = Number(on.dataset.v) || r.v;
+      const key = r ? `${r.book.slug}.${r.c}.${r.v}` : '';
+      if (key !== last) { last = key; doors(el, r); }
+    };
     sync();
     const text = document.querySelector('[data-sd-text]');
-    if (text) new MutationObserver(sync).observe(text, { childList: true });
+    if (text) new MutationObserver(sync).observe(text, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     addEventListener('popstate', sync);
     return;
   }
@@ -128,6 +145,14 @@
       <div class="pd-cols-plot">${rows.map((r) => `<a class="pd-col" href="${esc(href(r))}" data-tip="${esc(tip(r))}" aria-label="${esc(tip(r))}"><i style="height:${Math.max(r.n ? 1.5 : 0, (r.n * 100) / max).toFixed(2)}%"></i></a>`).join('')}</div>
       <div class="pd-cols-axis" aria-hidden="true">${rows.map((r, i) => `<span>${i === 0 || (r.k % step === 0) ? r.k : ''}</span>`).join('')}</div>
     </div>`;
+  }
+
+  // A picker beside each chart: on a phone a verse bar is a few pixels wide, so the chart is not the only way in.
+  function jump(rows, labelFor, refFor, what, button) {
+    return `<form class="pd-jump" id="pd-jump" action="/the-faith-received/scripture/desk/" method="get">
+      <label class="t-label" for="pd-jump-sel">${what}</label>
+      <div class="pd-jump-row"><select class="t-select" id="pd-jump-sel" name="ref">${rows.map((r) => `<option value="${esc(refFor(r))}">${esc(labelFor(r))} · ${fmt(r.n)} uses</option>`).join('')}</select><button type="submit" class="t-btn t-btn--solid">${button}</button></div>
+    </form>`;
   }
 
   function kindLegend(kinds) {
@@ -212,12 +237,12 @@
     if (!isBook && bk && bk.n) facts.push(`${pct(d.n, bk.n)}% of all uses of ${esc(book.name)}`);
     if (isBook) facts.push(`${book.chapters} ${book.chapters === 1 ? 'chapter' : 'chapters'}`);
     const q = isBook ? `How have the church's teachers read the book of ${book.name}? Cite the commentaries.` : `How have the church's teachers read ${label}? Cite the commentaries.`;
-    return `<header class="pd-head">
+    return `<nav class="pd-switch" aria-label="Desks">${switcher(book, c, 0, isBook ? 'book' : 'chapter', isBook ? { verse: '#pd-verses', chapter: '#pd-jump' } : { verse: '#pd-jump' })}</nav>
+      <header class="pd-head">
       <h2 class="t-d3">${esc(label)}</h2>
       <p class="pd-facts">${facts.map((f) => `<span>${f}</span>`).join('')}</p>
       <p class="pd-tools">
         <a class="t-tool" href="${esc(S.readerHref(book, c || 1, 0))}">Read ${esc(isBook ? `${book.name} 1` : label)}</a>
-        ${isBook ? '' : `<a class="t-tool" href="${esc(bookDesk(book))}">Book Desk: ${esc(book.name)}</a>`}
         <a class="t-tool" href="${esc(askURL(q))}">Ask about ${esc(label)}</a>
         ${prev ? `<a class="t-tool" href="${esc(chapterDesk(book, prev))}" aria-label="Previous chapter, ${esc(S.refLabel(book, prev))}">&larr; ${esc(S.refLabel(book, prev))}</a>` : ''}
         ${next ? `<a class="t-tool" href="${esc(chapterDesk(book, next))}" aria-label="Next chapter, ${esc(S.refLabel(book, next))}">${esc(S.refLabel(book, next))} &rarr;</a>` : ''}
@@ -236,7 +261,8 @@
 
     if (isBook) {
       const rows = (d.chapters || []).map(([k, n, a]) => ({ k, n, a }));
-      add('chapters', 'Chapter by chapter', columns(rows, { href: (r) => chapterDesk(book, r.k), tip: (r) => `${S.refLabel(book, r.k)}: ${fmt(r.n)} uses by ${fmt(r.a)} authors` }),
+      add('chapters', 'Chapter by chapter', columns(rows, { href: (r) => chapterDesk(book, r.k), tip: (r) => `${S.refLabel(book, r.k)}: ${fmt(r.n)} uses by ${fmt(r.a)} authors` })
+        + jump(rows, (r) => S.refLabel(book, r.k), (r) => `${book.slug}.${r.k}`, 'Chapter', 'Open Chapter Desk'),
         'Each bar opens that chapter&rsquo;s Chapter Desk.');
       add('verses', 'Most used verses', `<ol class="t-ix pd-ix pd-cols2">${(d.verses || []).map(([cc, v, n, a]) => `<li><a class="t-e" href="${esc(S.deskHref(book, cc, v))}"><span>${esc(vref(cc, v))} <span class="t-meta">${fmt(a)} authors</span></span><span class="t-n">${fmt(n)}</span></a></li>`).join('')}</ol>`);
       const order = (sh) => (d.trad || []).findIndex((t) => t[0] === sh);
@@ -244,7 +270,8 @@
       add('traditions-verses', 'Each tradition&rsquo;s most used verses', `<dl class="pd-sig">${sig.map(([sh, vs]) => `<div><dt>${esc(shelf(sh))}</dt><dd>${vs.map(([cc, v, n]) => `<span><a class="t-link" href="${esc(S.deskHref(book, cc, v))}">${esc(vref(cc, v))}</a> <span class="t-meta t-num">${fmt(n)}</span></span>`).join('')}</dd></div>`).join('')}</dl>`);
     } else {
       const rows = (d.verses || []).map(([k, n, a]) => ({ k, n, a }));
-      add('verses', 'Verse by verse', columns(rows, { href: (r) => S.deskHref(book, c, r.k), tip: (r) => `${vref(c, r.k)}: ${fmt(r.n)} uses by ${fmt(r.a)} authors` }),
+      add('verses', 'Verse by verse', columns(rows, { href: (r) => S.deskHref(book, c, r.k), tip: (r) => `${vref(c, r.k)}: ${fmt(r.n)} uses by ${fmt(r.a)} authors` })
+        + jump(rows, (r) => vref(c, r.k), (r) => `${book.slug}.${c}.${r.k}`, 'Verse', 'Open Verse Desk'),
         `Each bar opens that verse&rsquo;s Verse Desk.${d.whole ? ` ${fmt(d.whole)} more uses cite the chapter as a whole.` : ''}`);
     }
 
