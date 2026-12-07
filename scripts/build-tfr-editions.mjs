@@ -75,7 +75,7 @@ const noCover = [];
 
 for (const b of input.books || []) {
   const where = `book ${b.id || "(no id)"}`;
-  if (!/^[a-z]+-\d{3}[a-z]?$/.test(b.id || "")) problems.push(`${where}: id must look like pps-001`);
+  if (!/^[a-z][a-z0-9]*-\d{3,4}[a-z]?$/.test(b.id || "")) problems.push(`${where}: id must look like pps-001`);
   if (seenId.has(b.id)) problems.push(`${where}: duplicate id`);
   seenId.add(b.id);
   if (!series[b.s]) problems.push(`${where}: unknown series ${b.s}`);
@@ -154,6 +154,11 @@ if (process.argv.includes("--live")) {
   else {
     const idx = await r.json();
     const slugs = new Set((idx.works || []).map((x) => x.slug));
+    // Creeds and confessions read in the library's own reader are not in the works index: the confession documents (the creeds
+    // section's index and the reader's forwards) and the four ancient creeds the reader holds under their own names.
+    const docs = JSON.parse(readFileSync(rel("assets/data/faith-received/confession-proofs/index.json"), "utf8")).docs.map((d) => d.s);
+    const fwd = readFileSync(rel("assets/js/lib/faith-work-forwards.js"), "utf8").match(/"to":"([a-z0-9-]+)"/g) || [];
+    for (const s of [...docs, ...fwd.map((x) => x.slice(6, -1)), "apostles-creed", "nicene-creed", "athanasian", "chalcedonian"]) slugs.add(s);
     for (const s of Object.keys(byWork)) if (!slugs.has(s)) problems.push(`work ${s} is not in the live works index`);
     report.push(`  live works index: ${slugs.size} works, ${Object.keys(byWork).length} used`);
   }

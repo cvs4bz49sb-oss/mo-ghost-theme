@@ -13700,6 +13700,215 @@
       "ch": 336
     },
     {
+      "id": "crossway2-001",
+      "s": "crossway2",
+      "n": 1,
+      "t": "Creeds, Confessions, and Catechisms",
+      "st": "A Reader's Edition",
+      "by": [
+        "Council of Constantinople (381)",
+        "Pseudo-Athanasius",
+        "Council of Chalcedon",
+        "Philipp Melanchthon",
+        "Guido de Brès",
+        "Church of England",
+        "Synod of Dort",
+        "Westminster Assembly",
+        "Particular Baptists of London",
+        "Zacharias Ursinus"
+      ],
+      "tr": [
+        "Chad Van Dixhoorn (editor)"
+      ],
+      "y": 2022,
+      "isbn13": "9781433579875",
+      "works": [
+        {
+          "w": "apostles-creed",
+          "c": "whole",
+          "r": "",
+          "l": "The Apostles' Creed"
+        },
+        {
+          "w": "nicene-creed",
+          "c": "whole",
+          "r": "",
+          "l": "The Nicene Creed"
+        },
+        {
+          "w": "athanasian",
+          "c": "whole",
+          "r": "",
+          "l": "The Athanasian Creed"
+        },
+        {
+          "w": "chalcedonian",
+          "c": "whole",
+          "r": "",
+          "l": "The Chalcedonian Definition"
+        },
+        {
+          "w": "lc-002-augsburg-confession-1530",
+          "c": "whole",
+          "r": "",
+          "l": "The Augsburg Confession"
+        },
+        {
+          "w": "rc-057-belgic-confession-1561",
+          "c": "whole",
+          "r": "",
+          "l": "The Belgic Confession"
+        },
+        {
+          "w": "rc-060-thirty-nine-articles-1562",
+          "c": "whole",
+          "r": "",
+          "l": "The Thirty-Nine Articles"
+        },
+        {
+          "w": "rc-105-canons-of-dort-1618",
+          "c": "whole",
+          "r": "",
+          "l": "The Canons of Dort"
+        },
+        {
+          "w": "rc-111-westminster-confession-of-faith-1646",
+          "c": "whole",
+          "r": "",
+          "l": "The Westminster Confession of Faith"
+        },
+        {
+          "w": "rc-126-london-baptist-confession-1677",
+          "c": "whole",
+          "r": "",
+          "l": "The Second London Baptist Confession (1689)"
+        },
+        {
+          "w": "rc-061-heidelberg-catechism-1563",
+          "c": "whole",
+          "r": "",
+          "l": "The Heidelberg Catechism"
+        },
+        {
+          "w": "rc-114-westminster-larger-catechism-1647",
+          "c": "whole",
+          "r": "",
+          "l": "The Westminster Larger Catechism"
+        },
+        {
+          "w": "rc-115-westminster-shorter-catechism-1647",
+          "c": "whole",
+          "r": "",
+          "l": "The Westminster Shorter Catechism"
+        }
+      ],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://static.crossway.org/studio-files/media/9866b52e7e8fc40a51a4b82204ddb335ef331577.jpg",
+      "cover": "crossway2-001.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "founders-001",
+      "s": "founders",
+      "n": 1,
+      "t": "The Baptist Standards",
+      "st": "Our Catechisms, Confessions, and Creeds",
+      "by": [
+        "Particular Baptists of London",
+        "Hercules Collins",
+        "Benjamin Keach",
+        "Council of Constantinople (381)",
+        "Pseudo-Athanasius",
+        "Council of Chalcedon",
+        "London-Amsterdam Separatist Church",
+        "Benjamin Coxe",
+        "Savoy Assembly",
+        "Philadelphia Baptist Association",
+        "Charleston Baptist Association"
+      ],
+      "tr": [
+        "Thomas J. Nettles (credited author; historical introductions)"
+      ],
+      "y": 2026,
+      "isbn13": "9798901200223",
+      "works": [
+        {
+          "w": "apostles-creed",
+          "c": "whole",
+          "r": "",
+          "l": "The Apostles' Creed"
+        },
+        {
+          "w": "nicene-creed",
+          "c": "whole",
+          "r": "",
+          "l": "The Nicene Creed"
+        },
+        {
+          "w": "athanasian",
+          "c": "whole",
+          "r": "",
+          "l": "The Athanasian Creed"
+        },
+        {
+          "w": "chalcedonian",
+          "c": "whole",
+          "r": "",
+          "l": "The Chalcedonian Definition"
+        },
+        {
+          "w": "rc-090-second-confession-of-the-london-amsterdam-church-1596",
+          "c": "whole",
+          "r": "",
+          "l": "A True Confession (1596)"
+        },
+        {
+          "w": "rc-108-london-baptist-confession-1644",
+          "c": "whole",
+          "r": "",
+          "l": "The First London Confession (1644)"
+        },
+        {
+          "w": "rc-112-london-confession-1646",
+          "c": "whole",
+          "r": "",
+          "l": "The First London Confession (1646 edition)"
+        },
+        {
+          "w": "rc-113-benjamin-coxs-baptist-appendix-1646",
+          "c": "whole",
+          "r": "",
+          "l": "Benjamin Cox's Appendix (1646)"
+        },
+        {
+          "w": "rc-126-london-baptist-confession-1677",
+          "c": "whole",
+          "r": "",
+          "l": "The Second London Baptist Confession (1689)"
+        },
+        {
+          "w": "rc-127-baptist-catechism-1693",
+          "c": "whole",
+          "r": "",
+          "l": "The Baptist Catechism"
+        }
+      ],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0777/8444/9250/files/DIGITALGIFTCARD_c805a7f0-34a4-4872-bd91-c80d353cf71a.png",
+      "cover": "founders-001.webp",
+      "cw": 240,
+      "ch": 355
+    },
+    {
       "id": "toc-001",
       "s": "toc",
       "n": 1,
