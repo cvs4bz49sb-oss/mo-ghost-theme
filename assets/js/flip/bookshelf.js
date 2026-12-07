@@ -28,10 +28,10 @@
     tfrStatus = page.querySelector("[data-bs-tfr-status]"), eras = page.querySelector("[data-bs-eras]");
   var LIB = "/the-faith-received/read/?w=";
 
-  function credit(b) {
-    if (!b.tr || !b.tr.length || b.k === "s") return "";
-    var who = b.tr.join(" and ").replace(/\s*\((editor|ed\.)\)/g, "");
-    return '<span class="bs-tr">' + (b.k === "e" ? "Edited" : "Translated") + " by " + esc(who) + "</span>";
+  function credit(b) { // the same credits as the TFR Books tab: translators, then roles from cr
+    var parts = (b.tr && b.tr.length ? ["Translated by " + b.tr.join(" and ")] : [])
+      .concat((b.cr || []).map(function (c) { return c[0] + " " + c[1].join(" and "); }));
+    return parts.length ? '<span class="bs-tr">' + esc(parts.join(" · ")) + "</span>" : "";
   }
   function tcard(b) {
     var u = safe(b.u), work = b.w && b.w[0], series = (data.series[b.s] || {}).short || "";
@@ -96,7 +96,7 @@
     page.querySelector("[data-bs-res-mo-0]").hidden = mo.length > 0;
     results.hidden = false; sections.hidden = true;
     load().then(function (d) {
-      var t = d.books.filter(function (b) { return hit(norm([b.t, b.st, (b.by || []).join(" "), (b.tr || []).join(" "), (d.series[b.s] || {}).short].join(" "))); }).slice(0, 60);
+      var t = d.books.filter(function (b) { return hit(norm([b.t, b.st, (b.by || []).join(" "), (b.tr || []).join(" "), (b.cr || []).map(function (c) { return c[1].join(" "); }).join(" "), (d.series[b.s] || {}).short].join(" "))); }).slice(0, 60);
       resTfr.innerHTML = t.map(tcard).join("");
       page.querySelector("[data-bs-res-tfr-0]").hidden = t.length > 0;
     }, function () { resTfr.innerHTML = ""; });
