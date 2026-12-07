@@ -27,7 +27,10 @@ const rel = (p) => path.join(root, p);
 const IN = "scripts/tfr-editions-input.json";
 const OUT = "assets/data/faith-received/editions.json";
 const COVERS = "assets/images/flip/tfr-editions/covers/";
-const COVERAGE = new Set(["whole", "part", "selection"]);
+const COVERAGE = new Set(["whole", "part", "selection", "about"]);
+// What the Books tab filters on (2026-12-07). Kind: a translation, a modern edition of an English work, or a contemporary study.
+const KIND = { translation: "t", edition: "e", study: "s" };
+const ERAS = new Set(["patristic", "medieval", "reformation", "post-reformation", "modern"]);
 const MAX_BYTES = 400 * 1024;
 
 const input = JSON.parse(readFileSync(rel(IN), "utf8"));
@@ -55,6 +58,7 @@ for (const [k, s] of Object.entries(input.series || {})) {
   if (!/^[a-z]+$/.test(k) || !clean(s.t) || !clean(s.short) || !clean(s.p)) problems.push(`series ${k}: needs t, short and p`);
   // num false: the series has no volume numbers; n is then only its order (first publication), and the number is not shown.
   series[k] = { t: clean(s.t), short: clean(s.short), p: clean(s.p), ...(s.num === false ? { num: false } : {}) };
+  if (s.kind !== undefined && !KIND[s.kind]) problems.push(`series ${k}: kind must be translation, edition or study`);
 }
 
 const books = [];
@@ -113,9 +117,16 @@ for (const b of input.books || []) {
     w.push(x.p ? [x.w, x.c, clean(x.r), clean(x.l), String(x.p)] : [x.w, x.c, clean(x.r), clean(x.l)]);
   }
   if (!w.length) noWorks.push(b.id);
+  const k = KIND[b.kind || "translation"];
+  if (!k) problems.push(`${where}: kind must be translation, edition or study`);
+  if (b.set && !(clean(b.set.name) && Number.isInteger(b.set.vol) && Number.isInteger(b.set.of) && b.set.vol >= 1 && b.set.vol <= b.set.of)) problems.push(`${where}: set needs name, vol and of`);
+  for (const e of b.era || []) if (!ERAS.has(e)) problems.push(`${where}: unknown era ${e}`);
   books.push({
     id: b.id, s: b.s, n: b.n, t: clean(b.t), st: clean(b.st), by: b.by.map(clean), tr: (b.tr || []).map(clean), y: b.y,
-    i13, u, c, cw: c ? b.cw : 0, ch: c ? b.ch : 0, w,
+    i13, u, c, cw: c ? b.cw : 0, ch: c ? b.ch : 0, w, k,
+    ...(b.set ? { set: [clean(b.set.name), b.set.vol, b.set.of] } : {}),
+    ...(b.pub ? { pub: clean(b.pub) } : {}),
+    td: (b.trad || []).map(clean), er: b.era || [],
   });
 }
 books.sort((x, y) => (x.s < y.s ? -1 : x.s > y.s ? 1 : x.n - y.n));
@@ -123,7 +134,7 @@ books.forEach((b, i) => b.w.forEach(([slug]) => (byWork[slug] ||= []).push(i)));
 
 const out = {
   v: 1,
-  note: `Built by scripts/build-tfr-editions.mjs from ${IN}. Do not edit by hand. Published translations of the library's works. Book keys: s series, n volume, t title, st subtitle, by authors, tr translators, y year, i13 ISBN-13, u Amazon link, c cover, w [work slug, coverage, which part, link label, reader page where the part begins (when it is inside a larger work)]. byWork: work slug -> book indexes.`,
+  note: `Built by scripts/build-tfr-editions.mjs from ${IN}. Do not edit by hand. Published translations of the library's works. Book keys: k kind (t translation, e edition of an English work, s study), set [name, vol, of], pub publisher when not the series', td traditions, er eras, s series, n volume, t title, st subtitle, by authors, tr translators, y year, i13 ISBN-13, u Amazon link, c cover, w [work slug, coverage, which part, link label, reader page where the part begins (when it is inside a larger work)]. byWork: work slug -> book indexes.`,
   series,
   books,
   byWork,
