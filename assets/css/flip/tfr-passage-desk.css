@@ -1,0 +1,154 @@
+/* TFR Chapter Desk and Book Desk, 2027 design (js/flip/tfr-passage-desk.js). Loaded inside {{#> flip/new}} by
+   custom-scripture-dev-desk.hbs and custom-scripture-dev.hbs; every rule is scoped under html.flip-2027.
+
+   Built from the shared system (tfr-system.css: .t-ix, .t-works, .t-tbl, .t-tool, .t-seg) on the desk's own ground. Dark is
+   html[data-sd-theme="dark"], as on the Verse Desk: the system's tokens are set again on .pd so its pieces follow.
+
+   Chart colors, one per kind of use (Quotes, Cites, Alludes, Expounds), checked with the dataviz validator (lightness band,
+   chroma floor, colorblind separation of neighbours, contrast) on #FBFAF7 and on #211912. Every chart has a legend or a label,
+   a tooltip on each mark, and its numbers in a table or index beside it. */
+
+html.flip-2027 .pd {
+  --pd-bar: var(--t-ink); --pd-hot: var(--t-madder); --pd-tipbg: var(--t-ink); --pd-tipfg: var(--t-linen);
+  --pd-kq: #B5862B; --pd-ke: #3463B0; --pd-ka: #A3312A; --pd-kx: #7B4F9E;
+  color: var(--t-fg); font: 400 var(--t-m)/1.55 var(--t-ss);
+}
+html.flip-2027[data-sd-theme="dark"] .pd {
+  --t-bg: #211912; --t-fg: #EDE5D2; --t-fg-2: rgba(237,229,210,.82); --t-fg-3: rgba(237,229,210,.66);
+  --t-rule: rgba(237,229,210,.22); --t-rule-2: rgba(237,229,210,.42); --t-rule-3: #EDE5D2;
+  --t-hov: rgba(237,229,210,.08); --t-leader: rgba(237,229,210,.4); --t-hot: var(--t-ochre);
+  --pd-bar: #EDE5D2; --pd-hot: var(--t-ochre); --pd-tipbg: #EDE5D2; --pd-tipfg: #211912;
+  --pd-kq: #B07F22; --pd-ke: #6B91E4; --pd-ka: #DB5F55; --pd-kx: #A877D0;
+}
+html.flip-2027 .pd *, html.flip-2027 .pd *::before, html.flip-2027 .pd *::after { box-sizing: border-box; }
+html.flip-2027 .pd[hidden], html.flip-2027 .pd [hidden] { display: none !important; }
+html.flip-2027 .pd-wrap { position: relative; max-width: 1440px; margin-inline: auto; padding: clamp(30px, 3.6vw, 52px) max(16px, 4vw) clamp(48px, 6vw, 88px); }
+html.flip-2027 .pd a { color: inherit; }
+html.flip-2027 .pd-status { margin: 0; font-size: var(--t-m); color: var(--t-fg-2); }
+
+/* The three desks: one row of joined boxes on the Scripture page, the Verse Desk and both new desks. Each box is a full
+   tap target (44px and up); the desk on screen is filled. */
+html.flip-2027 .pd-doors, html.flip-2027 .pd-switch { display: flex; margin: 16px auto 0; border: 1px solid var(--t-rule-2, rgba(33,25,18,.36)); border-radius: var(--t-r); overflow: hidden; font-family: var(--t-ss); }
+html.flip-2027 .pd-switch { margin: 0 0 clamp(22px, 2.6vw, 32px); max-width: 720px; }
+html.flip-2027 .pd-doors { max-width: min(720px, calc(100% - 2 * max(16px, 4vw))); padding: 0; }
+html.flip-2027 .pd-doors[hidden] { display: none; }
+html.flip-2027 .pd-sw { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; min-height: 48px; padding: 6px 12px; border-left: 1px solid var(--t-rule-2, rgba(33,25,18,.36)); color: inherit; text-decoration: none; line-height: 1.2; }
+html.flip-2027 .pd-sw:first-child { border-left: 0; }
+html.flip-2027 .pd-sw span { font-weight: 600; font-size: var(--t-s); }
+html.flip-2027 .pd-sw small { margin-top: 2px; font-size: 12.5px; opacity: .78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.flip-2027 .pd-sw:hover { background: rgba(33,25,18,.045); }
+html.flip-2027 .pd-sw[aria-current] { background: #211912; color: #FBFAF7; }
+html.flip-2027[data-sd-theme="dark"] :is(.pd-doors, .pd-switch) { border-color: rgba(237,229,210,.42); }
+html.flip-2027[data-sd-theme="dark"] .pd-sw { border-left-color: rgba(237,229,210,.42); }
+html.flip-2027[data-sd-theme="dark"] .pd-sw:hover { background: rgba(237,229,210,.08); }
+html.flip-2027[data-sd-theme="dark"] .pd-sw[aria-current] { background: #EDE5D2; color: #211912; }
+html.flip-2027 .pd-sw:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+
+/* The verse or chapter picker beside a chart */
+html.flip-2027 .pd-jump { margin-top: 18px; max-width: 520px; scroll-margin-top: calc(var(--flip-head, 80px) + 16px); }
+html.flip-2027 .pd-jump .t-label { font-weight: 600; font-size: var(--t-s); }
+html.flip-2027 .pd-jump-row { display: flex; gap: 8px; }
+html.flip-2027 .pd-jump .t-select { flex: 1; min-width: 0; }
+html.flip-2027 .pd-jump .t-btn { flex: none; min-height: 44px; }
+html.flip-2027[data-sd-theme="dark"] .pd .t-select { background-color: rgba(237,229,210,.08); color: #EDE5D2; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23EDE5D2' stroke-width='1.6'/%3E%3C/svg%3E"); }
+html.flip-2027[data-sd-theme="dark"] .pd .t-btn--solid { background: #EDE5D2; border-color: #EDE5D2; color: #211912; }
+
+/* Sections, and the line of links to them */
+html.flip-2027 .pd-nav ul { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 clamp(26px, 3vw, 40px); padding: 0 0 12px; list-style: none; border-bottom: 1px solid var(--t-rule); font: 600 var(--t-s)/1.4 var(--t-ss); }
+html.flip-2027 .pd-nav a { text-decoration: none; color: var(--t-fg-2); }
+html.flip-2027 .pd-nav a:hover { color: var(--t-fg); text-decoration: underline; text-decoration-color: var(--t-ul); text-underline-offset: 4px; }
+html.flip-2027 .pd-head { padding-bottom: clamp(18px, 2.4vw, 28px); border-bottom: 2px solid var(--t-rule-3); }
+html.flip-2027 .pd-facts { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 14px 0 0; font-size: var(--t-l); color: var(--t-fg-2); }
+html.flip-2027 .pd-facts span + span::before { content: "\00B7"; margin: 0 12px; color: var(--t-fg-3); }
+html.flip-2027 .pd-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+html.flip-2027 .pd .t-tool { color: var(--t-fg); background: transparent; }
+html.flip-2027 .pd-sec { margin-top: clamp(44px, 5vw, 72px); scroll-margin-top: calc(var(--flip-head, 80px) + 16px); }
+html.flip-2027 .pd-sec > h3 { padding-bottom: 10px; border-bottom: 2px solid var(--t-rule-3); }
+html.flip-2027 .pd-sub { margin: 10px 0 18px; max-width: 60em; }
+html.flip-2027 .pd-sec > h3 + :not(.pd-sub) { margin-top: 18px; }
+html.flip-2027 .pd-h4 { margin: 30px 0 6px; }
+html.flip-2027 .pd .pd-more { display: inline-flex; align-items: center; min-height: 40px; margin-top: 8px; padding: 0; border: 0; background: none; color: var(--t-fg); font: 600 var(--t-s)/1.2 var(--t-ss); text-decoration: underline; text-decoration-color: var(--t-ul); text-underline-offset: 4px; cursor: pointer; }
+html.flip-2027 .pd-method { margin: clamp(48px, 5vw, 72px) 0 0; max-width: 62em; }
+html.flip-2027 .pd-ix .t-e > span:first-child { min-width: 0; }
+html.flip-2027 .pd-name { font-weight: 600; text-decoration: none; }
+html.flip-2027 .pd-name:hover { text-decoration: underline; text-decoration-color: var(--t-ul); text-underline-offset: 4px; }
+@media (min-width: 900px) {
+  html.flip-2027 .pd-cols2 { column-count: 2; column-gap: clamp(32px, 4vw, 64px); }
+  html.flip-2027 .pd-cols2 > li { break-inside: avoid; }
+}
+
+/* Tooltip: one element per desk, under the site menu */
+html.flip-2027 .pd-tip { position: absolute; z-index: 10; max-width: 300px; padding: 7px 10px; border-radius: var(--t-r); background: var(--pd-tipbg); color: var(--pd-tipfg); font: 400 13.5px/1.4 var(--t-ss); pointer-events: none; box-shadow: var(--t-shadow); }
+
+/* Column chart: verses of a chapter, chapters of a book. The whole column is the link and the hit target. */
+html.flip-2027 .pd-axis-max { margin: 0 0 6px; }
+html.flip-2027 .pd-cols-plot { display: flex; align-items: flex-end; gap: 2px; height: clamp(140px, 15vw, 220px); border-bottom: 1px solid var(--t-rule-2); }
+html.flip-2027 .pd-cols--dense .pd-cols-plot, html.flip-2027 .pd-cols--dense .pd-cols-axis { gap: 1px; }
+html.flip-2027 .pd-col { flex: 1 1 0; min-width: 0; height: 100%; display: flex; align-items: flex-end; text-decoration: none; }
+html.flip-2027 .pd-col i { display: block; width: 100%; background: var(--pd-bar); border-radius: 2px 2px 0 0; }
+html.flip-2027 .pd-col:hover i, html.flip-2027 .pd-col:focus-visible i { background: var(--pd-hot); }
+html.flip-2027 .pd-col:focus-visible { outline: 2px solid var(--t-fg); outline-offset: 2px; }
+html.flip-2027 .pd-cols-axis { display: flex; gap: 2px; margin-top: 6px; }
+html.flip-2027 .pd-cols-axis span { flex: 1 1 0; min-width: 0; overflow: visible; white-space: nowrap; text-align: center; font: 400 12px/1 var(--t-ss); color: var(--t-fg-3); font-variant-numeric: tabular-nums lining-nums; }
+
+/* Century by century */
+html.flip-2027 .pd-seg { margin-bottom: 16px; }
+html.flip-2027 .pd-seg button { color: var(--t-fg); }
+html.flip-2027 .pd-cen { display: flex; align-items: stretch; gap: clamp(2px, .6vw, 8px); height: clamp(170px, 16vw, 230px); }
+html.flip-2027 .pd-cen-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+html.flip-2027 .pd-cen-bar { flex: 1; display: flex; align-items: flex-end; border-bottom: 1px solid var(--t-rule-2); }
+html.flip-2027 .pd-cen-bar i { display: block; width: 100%; background: var(--pd-bar); border-radius: 2px 2px 0 0; }
+html.flip-2027 .pd-cen-col.is-thin i { opacity: .35; }
+html.flip-2027 .pd-cen-col:hover i, html.flip-2027 .pd-cen-col:focus-visible i { background: var(--pd-hot); opacity: 1; }
+html.flip-2027 .pd-cen-col:focus-visible { outline: 2px solid var(--t-fg); outline-offset: 2px; }
+html.flip-2027 .pd-cen-l { margin-top: 6px; text-align: center; font: 400 12px/1 var(--t-ss); color: var(--t-fg-3); font-variant-numeric: tabular-nums lining-nums; }
+
+/* How each tradition used it: a legend, then one stacked bar a tradition beside its numbers */
+html.flip-2027 .pd-legend { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 16px; padding: 0; list-style: none; font-size: var(--t-s); }
+html.flip-2027 .pd-legend li { display: inline-flex; align-items: center; gap: 8px; }
+html.flip-2027 .pd-legend .pd-k { width: 12px; height: 12px; border-radius: 2px; flex: none; }
+html.flip-2027 .pd-k--quotation { background: var(--pd-kq); }
+html.flip-2027 .pd-k--explicit { background: var(--pd-ke); }
+html.flip-2027 .pd-k--allusion { background: var(--pd-ka); }
+html.flip-2027 .pd-k--exegesis { background: var(--pd-kx); }
+html.flip-2027 .pd-trad th[scope="row"] { font: 600 var(--t-s)/1.3 var(--t-ss); letter-spacing: 0; text-transform: none; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--t-rule); white-space: nowrap; }
+html.flip-2027 .pd-trad .pd-bar-cell { width: 55%; }
+html.flip-2027 .pd-stack { display: flex; gap: 2px; height: 14px; min-width: 4px; }
+html.flip-2027 .pd-stack i { display: block; height: 100%; min-width: 2px; border-radius: 2px; }
+html.flip-2027 .pd-stack i:focus-visible { outline: 2px solid var(--t-fg); outline-offset: 2px; }
+
+/* Pages that work through the chapter */
+html.flip-2027 .pd-pages { margin: 0; padding: 0; list-style: none; }
+html.flip-2027 .pd-pages > li { padding: 14px 0; border-bottom: 1px solid var(--t-rule); }
+html.flip-2027 .pd-pages p { margin: 0; }
+html.flip-2027 .pd-pt { font-size: var(--t-m); }
+html.flip-2027 .pd-pages .t-meta { margin-top: 3px; }
+html.flip-2027 .pd-gist { margin-top: 8px !important; max-width: 62em; font-size: var(--t-s); color: var(--t-fg-2); }
+
+/* What it was used to argue */
+html.flip-2027 .pd-loci { margin: 0; padding: 0; list-style: none; }
+html.flip-2027 .pd-loci > li { padding: 18px 0; border-bottom: 1px solid var(--t-rule); }
+html.flip-2027 .pd-loci h4 .t-meta { font-weight: 400; margin-left: 6px; }
+html.flip-2027 .pd-said { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 14px clamp(20px, 3vw, 40px); margin: 12px 0 0; padding: 0; list-style: none; }
+html.flip-2027 .pd-said li { padding-left: 14px; border-left: 2px solid var(--t-ochre); }
+html.flip-2027 .pd-said p { margin: 0; }
+html.flip-2027 .pd-said .t-meta { margin-top: 4px; }
+
+/* Each tradition's most used verses (Book Desk) */
+html.flip-2027 .pd-sig { margin: 0; }
+html.flip-2027 .pd-sig > div { display: grid; grid-template-columns: minmax(10em, 14em) 1fr; gap: 4px 20px; padding: 10px 0; border-bottom: 1px solid var(--t-rule); }
+html.flip-2027 .pd-sig dt { font-weight: 600; }
+html.flip-2027 .pd-sig dd { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; }
+
+@media (max-width: 640px) {
+  html.flip-2027 .pd-sw { padding: 6px 8px; }
+  html.flip-2027 .pd-sw span { font-size: 14px; }
+  html.flip-2027 .pd-jump-row { flex-direction: column; }
+  html.flip-2027 .pd-facts { font-size: var(--t-m); }
+  html.flip-2027 .pd-facts span { flex-basis: 100%; }
+  html.flip-2027 .pd-facts span + span::before { content: none; }
+  html.flip-2027 .pd-sig > div { grid-template-columns: 1fr; }
+  html.flip-2027 .pd-trad .pd-bar-cell { width: 40%; }
+  html.flip-2027 .pd-trad th[scope="row"] { white-space: normal; }
+  html.flip-2027 .pd-cols-axis span, html.flip-2027 .pd-cen-l { font-size: 11px; }
+}
