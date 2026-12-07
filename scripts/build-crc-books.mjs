@@ -97,7 +97,7 @@ try {
     execFileSync("cwebp", ["-quiet", "-q", "82", "-resize", "240", "0", jpg, "-o", ASSETS + cover]);
     const [w, h] = execFileSync("sips", ["-g", "pixelWidth", "-g", "pixelHeight", ASSETS + cover], { encoding: "utf8" }).match(/\d+$/gm).map(Number);
     added.push({ id: e.id, title: hit.title, author: hit.author, season: e.season, date: e.date, cover, w, h,
-      bookshop: `https://bookshop.org/search?keywords=${encodeURIComponent(`${hit.title} ${hit.author}`)}&affiliate=13748`, source: `Open Library cover ${hit.coverId}` });
+      amazon: `https://www.amazon.com/s?k=${encodeURIComponent(`${hit.title} ${hit.author}`)}&i=stripbooks&tag=mereorthodo01-20`, source: `Open Library cover ${hit.coverId}` });
   }
 } finally {
   await rm(tmp, { recursive: true, force: true });

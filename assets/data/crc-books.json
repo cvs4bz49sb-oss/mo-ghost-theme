@@ -9,8 +9,8 @@
    "cover": "images/flip/podcasts/covers/sherlock.webp",
    "w": 334,
    "h": 500,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Adventures%20of%20Sherlock%20Holmes%20Arthur%20Conan%20Doyle&affiliate=13748",
-   "source": "Wikimedia Commons, first edition (see the page credits)"
+   "source": "Wikimedia Commons, first edition (see the page credits)",
+   "amazon": "https://www.amazon.com/s?k=The%20Adventures%20of%20Sherlock%20Holmes%20Arthur%20Conan%20Doyle&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "20076850",
@@ -21,8 +21,8 @@
    "cover": "images/flip/podcasts/covers/crime-punishment.webp",
    "w": 441,
    "h": 613,
-   "bookshop": "https://bookshop.org/search?keywords=Crime%20and%20Punishment%20Fyodor%20Dostoevsky&affiliate=13748",
-   "source": "Wikimedia Commons, first edition (see the page credits)"
+   "source": "Wikimedia Commons, first edition (see the page credits)",
+   "amazon": "https://www.amazon.com/s?k=Crime%20and%20Punishment%20Fyodor%20Dostoevsky&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "20001259",
@@ -33,8 +33,8 @@
    "cover": "images/flip/podcasts/covers/moby.webp",
    "w": 640,
    "h": 1051,
-   "bookshop": "https://bookshop.org/search?keywords=Moby-Dick%20Herman%20Melville&affiliate=13748",
-   "source": "Wikimedia Commons, first edition (see the page credits)"
+   "source": "Wikimedia Commons, first edition (see the page credits)",
+   "amazon": "https://www.amazon.com/s?k=Moby-Dick%20Herman%20Melville&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19965102",
@@ -45,8 +45,8 @@
    "cover": "images/flip/podcasts/covers/all-quiet-on-the-western-front.webp",
    "w": 240,
    "h": 384,
-   "bookshop": "https://bookshop.org/search?keywords=All%20Quiet%20on%20the%20Western%20Front%20Erich%20Maria%20Remarque&affiliate=13748",
-   "source": "Open Library cover 15262512"
+   "source": "Open Library cover 15262512",
+   "amazon": "https://www.amazon.com/s?k=All%20Quiet%20on%20the%20Western%20Front%20Erich%20Maria%20Remarque&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19925709",
@@ -57,8 +57,8 @@
    "cover": "images/flip/podcasts/covers/billy-budd.webp",
    "w": 240,
    "h": 356,
-   "bookshop": "https://bookshop.org/search?keywords=Billy%20Budd%20Herman%20Melville&affiliate=13748",
-   "source": "Open Library cover 9223569"
+   "source": "Open Library cover 9223569",
+   "amazon": "https://www.amazon.com/s?k=Billy%20Budd%20Herman%20Melville&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19811179",
@@ -69,8 +69,8 @@
    "cover": "images/flip/podcasts/covers/brideshead-revisited.webp",
    "w": 240,
    "h": 386,
-   "bookshop": "https://bookshop.org/search?keywords=Brideshead%20Revisited%20Evelyn%20Waugh&affiliate=13748",
-   "source": "Open Library cover 13229858"
+   "source": "Open Library cover 13229858",
+   "amazon": "https://www.amazon.com/s?k=Brideshead%20Revisited%20Evelyn%20Waugh&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19782753",
@@ -81,8 +81,8 @@
    "cover": "images/flip/podcasts/covers/meditations.webp",
    "w": 240,
    "h": 395,
-   "bookshop": "https://bookshop.org/search?keywords=Meditations%20Marcus%20Aurelius&affiliate=13748",
-   "source": "Open Library cover 211529"
+   "source": "Open Library cover 211529",
+   "amazon": "https://www.amazon.com/s?k=Meditations%20Marcus%20Aurelius&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19741650",
@@ -93,8 +93,8 @@
    "cover": "images/flip/podcasts/covers/mere-christianity.webp",
    "w": 240,
    "h": 372,
-   "bookshop": "https://bookshop.org/search?keywords=Mere%20Christianity%20C.%20S.%20Lewis&affiliate=13748",
-   "source": "Open Library cover 14910577"
+   "source": "Open Library cover 14910577",
+   "amazon": "https://www.amazon.com/s?k=Mere%20Christianity%20C.%20S.%20Lewis&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19705461",
@@ -105,8 +105,8 @@
    "cover": "images/flip/podcasts/covers/crossing-to-safety.webp",
    "w": 240,
    "h": 383,
-   "bookshop": "https://bookshop.org/search?keywords=Crossing%20to%20Safety%20Wallace%20Stegner&affiliate=13748",
-   "source": "Open Library cover 7890556"
+   "source": "Open Library cover 7890556",
+   "amazon": "https://www.amazon.com/s?k=Crossing%20to%20Safety%20Wallace%20Stegner&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19670785",
@@ -117,8 +117,8 @@
    "cover": "images/flip/podcasts/covers/a-canticle-for-leibowitz.webp",
    "w": 240,
    "h": 395,
-   "bookshop": "https://bookshop.org/search?keywords=A%20Canticle%20for%20Leibowitz%20Walter%20M.%20Miller%20Jr.&affiliate=13748",
-   "source": "Open Library cover 10221348"
+   "source": "Open Library cover 10221348",
+   "amazon": "https://www.amazon.com/s?k=A%20Canticle%20for%20Leibowitz%20Walter%20M.%20Miller%20Jr.&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19636167",
@@ -129,8 +129,8 @@
    "cover": "images/flip/podcasts/covers/notes-on-the-state-of-virginia.webp",
    "w": 240,
    "h": 371,
-   "bookshop": "https://bookshop.org/search?keywords=Notes%20on%20the%20State%20of%20Virginia%20Thomas%20Jefferson&affiliate=13748",
-   "source": "Open Library cover 8234334"
+   "source": "Open Library cover 8234334",
+   "amazon": "https://www.amazon.com/s?k=Notes%20on%20the%20State%20of%20Virginia%20Thomas%20Jefferson&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19519735",
@@ -141,8 +141,8 @@
    "cover": "images/flip/podcasts/covers/the-idiot.webp",
    "w": 240,
    "h": 383,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Idiot%20Fyodor%20Dostoevsky&affiliate=13748",
-   "source": "Open Library cover 10249475"
+   "source": "Open Library cover 10249475",
+   "amazon": "https://www.amazon.com/s?k=The%20Idiot%20Fyodor%20Dostoevsky&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19420408",
@@ -153,8 +153,8 @@
    "cover": "images/flip/podcasts/covers/declaration.webp",
    "w": 640,
    "h": 788,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Declaration%20of%20Independence%20Thomas%20Jefferson&affiliate=13748",
-   "source": "Wikimedia Commons, first edition (see the page credits)"
+   "source": "Wikimedia Commons, first edition (see the page credits)",
+   "amazon": "https://www.amazon.com/s?k=The%20Declaration%20of%20Independence%20Thomas%20Jefferson&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19397594",
@@ -165,8 +165,8 @@
    "cover": "images/flip/podcasts/covers/till-we-have-faces.webp",
    "w": 240,
    "h": 380,
-   "bookshop": "https://bookshop.org/search?keywords=Till%20We%20Have%20Faces%20C.%20S.%20Lewis&affiliate=13748",
-   "source": "Open Library cover 15080027"
+   "source": "Open Library cover 15080027",
+   "amazon": "https://www.amazon.com/s?k=Till%20We%20Have%20Faces%20C.%20S.%20Lewis&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19361771",
@@ -177,8 +177,8 @@
    "cover": "images/flip/podcasts/covers/east-of-eden.webp",
    "w": 240,
    "h": 349,
-   "bookshop": "https://bookshop.org/search?keywords=East%20of%20Eden%20John%20Steinbeck&affiliate=13748",
-   "source": "Open Library cover 15266412"
+   "source": "Open Library cover 15266412",
+   "amazon": "https://www.amazon.com/s?k=East%20of%20Eden%20John%20Steinbeck&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19278201",
@@ -189,8 +189,8 @@
    "cover": "images/flip/podcasts/covers/the-journals-of-lewis-and-clark.webp",
    "w": 240,
    "h": 366,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Journals%20of%20Lewis%20and%20Clark%20Meriwether%20Lewis%20and%20William%20Clark&affiliate=13748",
-   "source": "Open Library cover 6519945"
+   "source": "Open Library cover 6519945",
+   "amazon": "https://www.amazon.com/s?k=The%20Journals%20of%20Lewis%20and%20Clark%20Meriwether%20Lewis%20and%20William%20Clark&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19250148",
@@ -201,8 +201,8 @@
    "cover": "images/flip/podcasts/covers/confessions.webp",
    "w": 240,
    "h": 338,
-   "bookshop": "https://bookshop.org/search?keywords=Confessions%20Augustine&affiliate=13748",
-   "source": "Open Library cover 9022521"
+   "source": "Open Library cover 9022521",
+   "amazon": "https://www.amazon.com/s?k=Confessions%20Augustine&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19211012",
@@ -213,8 +213,8 @@
    "cover": "images/flip/podcasts/covers/institutions-of-divine-and-secular-learning.webp",
    "w": 240,
    "h": 344,
-   "bookshop": "https://bookshop.org/search?keywords=Institutions%20of%20Divine%20and%20Secular%20Learning%20Cassiodorus&affiliate=13748",
-   "source": "Open Library cover 9987595"
+   "source": "Open Library cover 9987595",
+   "amazon": "https://www.amazon.com/s?k=Institutions%20of%20Divine%20and%20Secular%20Learning%20Cassiodorus&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19203974",
@@ -225,8 +225,8 @@
    "cover": "images/flip/podcasts/covers/canzoniere.webp",
    "w": 240,
    "h": 399,
-   "bookshop": "https://bookshop.org/search?keywords=Canzoniere%20Petrarch&affiliate=13748",
-   "source": "Open Library cover 8925437"
+   "source": "Open Library cover 8925437",
+   "amazon": "https://www.amazon.com/s?k=Canzoniere%20Petrarch&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19203975",
@@ -237,8 +237,8 @@
    "cover": "images/flip/podcasts/covers/gatsby.webp",
    "w": 640,
    "h": 907,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Great%20Gatsby%20F.%20Scott%20Fitzgerald&affiliate=13748",
-   "source": "Wikimedia Commons, first edition (see the page credits)"
+   "source": "Wikimedia Commons, first edition (see the page credits)",
+   "amazon": "https://www.amazon.com/s?k=The%20Great%20Gatsby%20F.%20Scott%20Fitzgerald&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19203977",
@@ -249,8 +249,8 @@
    "cover": "images/flip/podcasts/covers/summa-theologiae.webp",
    "w": 240,
    "h": 372,
-   "bookshop": "https://bookshop.org/search?keywords=Summa%20Theologiae%20Thomas%20Aquinas&affiliate=13748",
-   "source": "Open Library cover 330116"
+   "source": "Open Library cover 330116",
+   "amazon": "https://www.amazon.com/s?k=Summa%20Theologiae%20Thomas%20Aquinas&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19061466",
@@ -261,8 +261,8 @@
    "cover": "images/flip/podcasts/covers/scarlet-letter.webp",
    "w": 640,
    "h": 939,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Scarlet%20Letter%20Nathaniel%20Hawthorne&affiliate=13748",
-   "source": "Wikimedia Commons, first edition (see the page credits)"
+   "source": "Wikimedia Commons, first edition (see the page credits)",
+   "amazon": "https://www.amazon.com/s?k=The%20Scarlet%20Letter%20Nathaniel%20Hawthorne&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19061467",
@@ -273,8 +273,8 @@
    "cover": "images/flip/podcasts/covers/tom-sawyer.webp",
    "w": 640,
    "h": 895,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Adventures%20of%20Tom%20Sawyer%20Mark%20Twain&affiliate=13748",
-   "source": "Wikimedia Commons, first edition (see the page credits)"
+   "source": "Wikimedia Commons, first edition (see the page credits)",
+   "amazon": "https://www.amazon.com/s?k=The%20Adventures%20of%20Tom%20Sawyer%20Mark%20Twain&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19203979",
@@ -285,8 +285,8 @@
    "cover": "images/flip/podcasts/covers/atlas-shrugged.webp",
    "w": 240,
    "h": 372,
-   "bookshop": "https://bookshop.org/search?keywords=Atlas%20Shrugged%20Ayn%20Rand&affiliate=13748",
-   "source": "Open Library cover 15312209"
+   "source": "Open Library cover 15312209",
+   "amazon": "https://www.amazon.com/s?k=Atlas%20Shrugged%20Ayn%20Rand&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19203980",
@@ -297,8 +297,8 @@
    "cover": "images/flip/podcasts/covers/mansfield-park.webp",
    "w": 640,
    "h": 1141,
-   "bookshop": "https://bookshop.org/search?keywords=Mansfield%20Park%20Jane%20Austen&affiliate=13748",
-   "source": "Wikimedia Commons, first edition (see the page credits)"
+   "source": "Wikimedia Commons, first edition (see the page credits)",
+   "amazon": "https://www.amazon.com/s?k=Mansfield%20Park%20Jane%20Austen&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19203981",
@@ -309,8 +309,8 @@
    "cover": "images/flip/podcasts/covers/nicomachean-ethics.webp",
    "w": 240,
    "h": 374,
-   "bookshop": "https://bookshop.org/search?keywords=Nicomachean%20Ethics%20Aristotle&affiliate=13748",
-   "source": "Open Library cover 15264465"
+   "source": "Open Library cover 15264465",
+   "amazon": "https://www.amazon.com/s?k=Nicomachean%20Ethics%20Aristotle&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19203982",
@@ -321,8 +321,8 @@
    "cover": "images/flip/podcasts/covers/wuthering-heights.webp",
    "w": 640,
    "h": 1094,
-   "bookshop": "https://bookshop.org/search?keywords=Wuthering%20Heights%20Emily%20Bront%C3%AB&affiliate=13748",
-   "source": "Wikimedia Commons, first edition (see the page credits)"
+   "source": "Wikimedia Commons, first edition (see the page credits)",
+   "amazon": "https://www.amazon.com/s?k=Wuthering%20Heights%20Emily%20Bront%C3%AB&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19203983",
@@ -333,8 +333,8 @@
    "cover": "images/flip/podcasts/covers/uncle-toms-cabin.webp",
    "w": 640,
    "h": 1028,
-   "bookshop": "https://bookshop.org/search?keywords=Uncle%20Tom%E2%80%99s%20Cabin%20Harriet%20Beecher%20Stowe&affiliate=13748",
-   "source": "Wikimedia Commons, first edition (see the page credits)"
+   "source": "Wikimedia Commons, first edition (see the page credits)",
+   "amazon": "https://www.amazon.com/s?k=Uncle%20Tom%E2%80%99s%20Cabin%20Harriet%20Beecher%20Stowe&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19203984",
@@ -345,8 +345,8 @@
    "cover": "images/flip/podcasts/covers/brave-new-world.webp",
    "w": 240,
    "h": 383,
-   "bookshop": "https://bookshop.org/search?keywords=Brave%20New%20World%20Aldous%20Huxley&affiliate=13748",
-   "source": "Open Library cover 8231823"
+   "source": "Open Library cover 8231823",
+   "amazon": "https://www.amazon.com/s?k=Brave%20New%20World%20Aldous%20Huxley&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19203985",
@@ -357,8 +357,8 @@
    "cover": "images/flip/podcasts/covers/henry-adams.webp",
    "w": 640,
    "h": 943,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Education%20of%20Henry%20Adams%20Henry%20Adams&affiliate=13748",
-   "source": "Wikimedia Commons, first edition (see the page credits)"
+   "source": "Wikimedia Commons, first edition (see the page credits)",
+   "amazon": "https://www.amazon.com/s?k=The%20Education%20of%20Henry%20Adams%20Henry%20Adams&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19203986",
@@ -369,8 +369,8 @@
    "cover": "images/flip/podcasts/covers/douglass.webp",
    "w": 354,
    "h": 563,
-   "bookshop": "https://bookshop.org/search?keywords=Narrative%20of%20the%20Life%20of%20Frederick%20Douglass%20Frederick%20Douglass&affiliate=13748",
-   "source": "Wikimedia Commons, first edition (see the page credits)"
+   "source": "Wikimedia Commons, first edition (see the page credits)",
+   "amazon": "https://www.amazon.com/s?k=Narrative%20of%20the%20Life%20of%20Frederick%20Douglass%20Frederick%20Douglass&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19203991",
@@ -381,8 +381,8 @@
    "cover": "images/flip/podcasts/covers/the-great-divorce.webp",
    "w": 240,
    "h": 379,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Great%20Divorce%20C.%20S.%20Lewis&affiliate=13748",
-   "source": "Open Library cover 12788722"
+   "source": "Open Library cover 12788722",
+   "amazon": "https://www.amazon.com/s?k=The%20Great%20Divorce%20C.%20S.%20Lewis&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19203992",
@@ -393,8 +393,8 @@
    "cover": "images/flip/podcasts/covers/gaudy-night.webp",
    "w": 240,
    "h": 362,
-   "bookshop": "https://bookshop.org/search?keywords=Gaudy%20Night%20Dorothy%20L.%20Sayers&affiliate=13748",
-   "source": "Open Library cover 8367583"
+   "source": "Open Library cover 8367583",
+   "amazon": "https://www.amazon.com/s?k=Gaudy%20Night%20Dorothy%20L.%20Sayers&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19203993",
@@ -405,8 +405,8 @@
    "cover": "images/flip/podcasts/covers/a-good-man-is-hard-to-find.webp",
    "w": 240,
    "h": 372,
-   "bookshop": "https://bookshop.org/search?keywords=A%20Good%20Man%20Is%20Hard%20to%20Find%20Flannery%20O%E2%80%99Connor&affiliate=13748",
-   "source": "Open Library cover 112500"
+   "source": "Open Library cover 112500",
+   "amazon": "https://www.amazon.com/s?k=A%20Good%20Man%20Is%20Hard%20to%20Find%20Flannery%20O%E2%80%99Connor&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19203994",
@@ -417,8 +417,8 @@
    "cover": "images/flip/podcasts/covers/it-cant-happen-here.webp",
    "w": 240,
    "h": 383,
-   "bookshop": "https://bookshop.org/search?keywords=It%20Can%E2%80%99t%20Happen%20Here%20Sinclair%20Lewis&affiliate=13748",
-   "source": "Open Library cover 15324560"
+   "source": "Open Library cover 15324560",
+   "amazon": "https://www.amazon.com/s?k=It%20Can%E2%80%99t%20Happen%20Here%20Sinclair%20Lewis&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19203995",
@@ -429,8 +429,8 @@
    "cover": "images/flip/podcasts/covers/the-heart-of-a-dog.webp",
    "w": 240,
    "h": 358,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Heart%20of%20a%20Dog%20Mikhail%20Bulgakov&affiliate=13748",
-   "source": "Open Library cover 10481182"
+   "source": "Open Library cover 10481182",
+   "amazon": "https://www.amazon.com/s?k=The%20Heart%20of%20a%20Dog%20Mikhail%20Bulgakov&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19203996",
@@ -441,8 +441,8 @@
    "cover": "images/flip/podcasts/covers/that-hideous-strength.webp",
    "w": 240,
    "h": 416,
-   "bookshop": "https://bookshop.org/search?keywords=That%20Hideous%20Strength%20C.%20S.%20Lewis&affiliate=13748",
-   "source": "Open Library cover 9184879"
+   "source": "Open Library cover 9184879",
+   "amazon": "https://www.amazon.com/s?k=That%20Hideous%20Strength%20C.%20S.%20Lewis&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19203997",
@@ -453,8 +453,8 @@
    "cover": "images/flip/podcasts/covers/democracy-in-america.webp",
    "w": 240,
    "h": 429,
-   "bookshop": "https://bookshop.org/search?keywords=Democracy%20in%20America%20Alexis%20de%20Tocqueville&affiliate=13748",
-   "source": "Open Library cover 15186498"
+   "source": "Open Library cover 15186498",
+   "amazon": "https://www.amazon.com/s?k=Democracy%20in%20America%20Alexis%20de%20Tocqueville&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19203999",
@@ -465,8 +465,8 @@
    "cover": "images/flip/podcasts/covers/the-return-of-the-king.webp",
    "w": 240,
    "h": 321,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Return%20of%20the%20King%20J.%20R.%20R.%20Tolkien&affiliate=13748",
-   "source": "Open Library cover 8461536"
+   "source": "Open Library cover 8461536",
+   "amazon": "https://www.amazon.com/s?k=The%20Return%20of%20the%20King%20J.%20R.%20R.%20Tolkien&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19204000",
@@ -477,8 +477,8 @@
    "cover": "images/flip/podcasts/covers/alices-adventures-in-wonderland.webp",
    "w": 240,
    "h": 372,
-   "bookshop": "https://bookshop.org/search?keywords=Alice%E2%80%99s%20Adventures%20in%20Wonderland%20Lewis%20Carroll&affiliate=13748",
-   "source": "Wikimedia Commons, File:Alice's Adventures in Wonderland cover (1865).jpg"
+   "source": "Wikimedia Commons, File:Alice's Adventures in Wonderland cover (1865).jpg",
+   "amazon": "https://www.amazon.com/s?k=Alice%E2%80%99s%20Adventures%20in%20Wonderland%20Lewis%20Carroll&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19204001",
@@ -489,8 +489,8 @@
    "cover": "images/flip/podcasts/covers/little-house-on-the-prairie.webp",
    "w": 240,
    "h": 356,
-   "bookshop": "https://bookshop.org/search?keywords=Little%20House%20on%20the%20Prairie%20Laura%20Ingalls%20Wilder&affiliate=13748",
-   "source": "Open Library cover 11277564"
+   "source": "Open Library cover 11277564",
+   "amazon": "https://www.amazon.com/s?k=Little%20House%20on%20the%20Prairie%20Laura%20Ingalls%20Wilder&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19204002",
@@ -501,8 +501,8 @@
    "cover": "images/flip/podcasts/covers/bread-and-wine.webp",
    "w": 240,
    "h": 402,
-   "bookshop": "https://bookshop.org/search?keywords=Bread%20and%20Wine%20Ignazio%20Silone&affiliate=13748",
-   "source": "Open Library cover 295490"
+   "source": "Open Library cover 295490",
+   "amazon": "https://www.amazon.com/s?k=Bread%20and%20Wine%20Ignazio%20Silone&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19204003",
@@ -513,8 +513,8 @@
    "cover": "images/flip/podcasts/covers/winnie-the-pooh.webp",
    "w": 240,
    "h": 347,
-   "bookshop": "https://bookshop.org/search?keywords=Winnie-the-Pooh%20A.%20A.%20Milne&affiliate=13748",
-   "source": "Wikimedia Commons, File:Winnie-the-Pooh US cover.jpg"
+   "source": "Wikimedia Commons, File:Winnie-the-Pooh US cover.jpg",
+   "amazon": "https://www.amazon.com/s?k=Winnie-the-Pooh%20A.%20A.%20Milne&i=stripbooks&tag=mereorthodo01-20"
   },
   {
    "id": "19204004",
@@ -525,8 +525,8 @@
    "cover": "images/flip/podcasts/covers/the-everlasting-man.webp",
    "w": 240,
    "h": 428,
-   "bookshop": "https://bookshop.org/search?keywords=The%20Everlasting%20Man%20G.%20K.%20Chesterton&affiliate=13748",
-   "source": "Open Library cover 1258023"
+   "source": "Open Library cover 1258023",
+   "amazon": "https://www.amazon.com/s?k=The%20Everlasting%20Man%20G.%20K.%20Chesterton&i=stripbooks&tag=mereorthodo01-20"
   }
  ],
  "skipped": [
