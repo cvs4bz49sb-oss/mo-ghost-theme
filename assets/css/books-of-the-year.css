@@ -113,7 +113,6 @@
 .boty-page .bt-thanks { max-width: 700px; margin: 0 auto; padding: clamp(56px, 7vw, 88px) var(--g) 0; text-align: center }
 .boty-page .bt-thanks p { margin: 22px 0 0; font-size: 18px; line-height: 1.65; color: #4a433f }
 .boty-page .bt-thanks .bt-pilcrow { color: var(--terra) }
-.boty-page .bt-aff { max-width: 640px; margin: 56px auto 0; padding: 0 var(--g) 20px; text-align: center; font-size: 11px; line-height: 1.5; color: #776e68 }
 .boty-page .bt-digest { max-width: 800px; margin: clamp(48px, 6vw, 72px) auto 0; padding: clamp(32px, 5vw, 52px) clamp(20px, 6vw, 140px); background: var(--tan); border: 1px solid rgba(130,102,70,.22); border-radius: 14px; text-align: center }
 .boty-page .bt-digest-k { margin: 0; font: 600 12px/1.4 var(--ss); letter-spacing: .22em; text-transform: uppercase; color: var(--terra) }
 .boty-page .bt-digest h2 { margin: 10px 0 0; font: 400 clamp(34px, 4.4vw, 46px)/1.1 var(--fell) }
