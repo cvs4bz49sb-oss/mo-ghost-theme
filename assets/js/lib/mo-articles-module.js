@@ -103,13 +103,13 @@
     const why = a.note ? sentence(a.note) : whyOf(a);
     const d = o.variant === "rows" || o.dek === false ? "" : dek(a);
     return `<li class="moa-row"${i >= limit ? " hidden data-moa-extra" : ""}>` +
-      `<a class="moa-link" href="${esc(safeUrl(a.u))}" target="_blank" rel="noopener">${img}<span class="moa-txt">` +
+      `<a class="moa-link" href="${esc(safeUrl(a.u))}" target="_blank" rel="${a.sp ? "sponsored noopener" : "noopener"}">${img}<span class="moa-txt">` +
       `<span class="moa-t">${esc(plain(a.t))}</span><span class="moa-sr"> (${esc(plain(a.via) || "Mere Orthodoxy")}, opens in a new tab)</span>` +
       `${meta || note ? `<span class="moa-meta">${esc(meta)}${meta && note ? " · " : ""}${note}</span>` : ""}` +
       `${why ? `<span class="moa-why">${esc(why)}</span>` : ""}${d ? `<span class="moa-x">${esc(d)}</span>` : ""}</span></a></li>`;
   }
 
-  // groups: [{ id, label, items }]. A group with a label draws it as a sub-heading (resources); the lone unlabelled group is the plain module.
+  // groups: [{ id, label, items, note? }]; note is a line under the group (the Amazon Associates disclosure). A group with a label draws it as a sub-heading (resources); the lone unlabelled group is the plain module.
   function build(groups, o) {
     const cleaned = groups.map((g) => ({ ...g, rows: (Array.isArray(g.items) ? g.items : []).filter((a) => a && plain(a.t) && safeUrl(a.u)) })).filter((g) => g.rows.length);
     if (!cleaned.length) return "";
@@ -135,7 +135,8 @@
       const li = rows.map((a, i) => row(a, i, o2, limit)).join("");
       const more = n > limit ? `<button type="button" class="moa-more" aria-expanded="false" aria-controls="${id}-list${gi}" data-moa-more data-n="${n}">Show all ${n}</button>` : "";
       const head = g.label ? `<${sub} class="moa-kh">${esc(plain(g.label))} <span class="moa-n">${n}</span></${sub}>` : "";
-      return `<div class="moa-kind"${g.id ? ` data-moa-kind="${esc(g.id)}"` : ""}>${head}<ul class="moa-list" id="${id}-list${gi}">${li}</ul>${more ? `<div class="moa-foot">${more}</div>` : ""}</div>`;
+      const gnote = plain(g.note) ? `<p class="moa-note">${esc(plain(g.note))}</p>` : "";
+      return `<div class="moa-kind"${g.id ? ` data-moa-kind="${esc(g.id)}"` : ""}>${head}<ul class="moa-list" id="${id}-list${gi}">${li}</ul>${more ? `<div class="moa-foot">${more}</div>` : ""}${gnote}</div>`;
     }).join("");
     const rest = total > shown && onSite(o.moreHref) ? `<a class="moa-all" href="${esc(onSite(o.moreHref))}">${esc(o.moreLabel || `All ${total}`)}</a>` : "";
     const allHref = onSite(o.allHref) || ALL_HREF;
@@ -153,7 +154,7 @@
        kinds  [{ id: "articles", label: "Mere Orthodoxy articles", items }]  (a kind with no items is left out) */
   function resources(kinds, opts) {
     const o = { ...(opts || {}), resources: true };
-    return build((Array.isArray(kinds) ? kinds : []).map((k) => ({ id: k.id, label: k.label, items: k.items })), o);
+    return build((Array.isArray(kinds) ? kinds : []).map((k) => ({ id: k.id, label: k.label, items: k.items, note: k.note })), o);
   }
 
   // One delegated handler per host: "Show all N" opens the hidden rows in place, "Show fewer" folds them back.

@@ -106,9 +106,12 @@
   const absAsset = (p) => { try { return new URL(window.moAssetUrl ? window.moAssetUrl(`/assets/${p}`) : `/assets/${p}`, window.location.href).href; } catch (e) { return ""; } };
   const names = (list) => (list.length > 2 ? `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}` : list.join(" and "));
   const howMuch = (c, r) => (c === "whole" ? "The whole work" : c === "part" ? r : c === "about" ? r || "A study" : r ? `Selections: ${r}` : "Selections");
+  const AMAZON = /^https:\/\/www\.amazon\.com\//;
   register({
     id: "editions",
     label: "Books in print",
+    // Amazon Associates requires this wherever tagged links appear.
+    note: (items) => (items.some((a) => a.sp) ? "As an Amazon Associate, Mere Orthodoxy earns from qualifying purchases." : ""),
     items: (slug) => (!document.documentElement.classList.contains("flip-2027") ? [] : editions().then((d) => (!d || !d.byWork[slug] ? [] : d.byWork[slug].map((i) => {
       const b = d.books[i];
       const s = d.series[b.s];
@@ -116,7 +119,7 @@
       const tr = b.tr.length ? ` · Translated by ${names(b.tr)}` : "";
       return {
         id: b.id, t: b.t, u: b.u, a: s ? (s.num === false ? s.short : `${s.short} ${b.n}`) : "", d: b.y ? String(b.y) : "", why: `${howMuch(link[1], link[2])}${tr}`,
-        img: b.c ? absAsset(b.c) : "", cover: true, cw: b.cw, ch: b.ch, via: /^https:\/\/www\.amazon\.com\//.test(b.u) ? "Amazon" : b.pub || (s && s.p) || "the publisher",
+        img: b.c ? absAsset(b.c) : "", cover: true, cw: b.cw, ch: b.ch, via: AMAZON.test(b.u) ? "Amazon" : b.pub || (s && s.p) || "the publisher", sp: AMAZON.test(b.u),
       };
     })))),
   });
@@ -126,7 +129,7 @@
     return Promise.all([loaded(), workMap()]).then(([A, map]) => {
       if (!A) return null;
       const ctx = ctxOf(map);
-      return Promise.all(providers.map((p) => Promise.resolve().then(() => p.items(slug, ctx)).catch(() => []).then((items) => ({ id: p.id, label: p.label, items: items || [] }))))
+      return Promise.all(providers.map((p) => Promise.resolve().then(() => p.items(slug, ctx)).catch(() => []).then((items) => ({ id: p.id, label: p.label, items: items || [], note: typeof p.note === "function" ? p.note(items || []) : "" }))))
         .then((kinds) => {
           const words = P.searchWords(A, slug, ctx);
           const have = kinds.filter((k) => k.items.length);
