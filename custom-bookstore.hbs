@@ -6,13 +6,19 @@
 <meta property="og:description" content="Books the editors and contributors of Mere Orthodoxy are reading and recommending." />
 <meta name="twitter:title" content="The Bookshelf" />
 <meta name="twitter:description" content="Books the editors and contributors of Mere Orthodoxy are reading and recommending." />
+{{#> flip/new}}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="{{asset "css/flip/bookshelf.css"}}">
+{{/flip/new}}
 {{/contentFor}}
 {{!-- /books/ (The Bookshelf). Three shelves of picks, kept as lists on Bookshop.org
      (scripts/scrape-bookshop.mjs, data/bookstore.json). Each book links to Amazon with MO's
      Associates tag (Ian, 2026-12-07): /dp/<ISBN-10> for 978 ISBNs, else an Amazon search.
      The site footer carries the Associates disclosure. Static HTML, no JS. --}}
 
-<main class="bookstore-page">
+{{#> flip/old}}
+<main class="bookstore-page flip-old">
 
   <section class="hero bookstore-hero">
     <div class="container">
@@ -2074,3 +2080,6 @@
 
 </main>
 <script src="{{asset "js/page/bookshelf-more.js"}}"></script>
+{{/flip/old}}
+{{#> flip/new}}{{> "flip/bookshelf"}}
+<script src="{{asset "js/flip/bookshelf.js"}}" defer></script>{{/flip/new}}
