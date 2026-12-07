@@ -299,7 +299,8 @@
     const names = (l) => (l.length > 2 ? `${l.slice(0, -1).join(", ")} and ${l[l.length - 1]}` : l.join(" and "));
     const howMuch = (c, r) => (c === "whole" ? "the whole work" : c === "part" ? r : r ? `selections: ${r}` : "selections");
     const asset = (p) => (window.moAssetUrl ? window.moAssetUrl(`/assets/${p}`) : `/assets/${p}`);
-    const reader = (slug) => `/the-faith-received/read/?w=${encodeURIComponent(slug)}`;
+    // A Patrologia Latina work (pld-) only honours a page anchor with every part loaded (pldpart=all); the reader adds it itself and loses the jump.
+    const reader = (slug, p) => `/the-faith-received/read/?w=${encodeURIComponent(slug)}${p && slug.startsWith("pld-") ? "&pldpart=all" : ""}${p ? `#b${encodeURIComponent(p)}-0` : ""}`;
 
     function card(b, ts, h) {
       const href = safeUrl(b.u);
@@ -310,10 +311,10 @@
         : "";
       const by = [names(b.by), b.tr.length ? `Translated by ${names(b.tr)}` : "", b.y ? String(b.y) : ""].filter(Boolean).join(" · ");
       // The note says how much of the work; it is left off when it only repeats the link's own words.
-      const works = b.w.map(([slug, c, r, l]) => {
+      const works = b.w.map(([slug, c, r, l, p]) => {
         const how = howMuch(c, r);
         const note = how && how.toLowerCase() !== l.toLowerCase() ? ` <span class="fr-ed-how">(${esc(how)})</span>` : "";
-        return `<li><a href="${esc(reader(slug))}">${highlight(l, ts)}</a>${note}</li>`;
+        return `<li><a href="${esc(reader(slug, p))}">${highlight(l, ts)}</a>${note}</li>`;
       }).join("");
       return [
         `<li class="fr-ed-card${b.c ? "" : " fr-ed-card--nocover"}">`,
