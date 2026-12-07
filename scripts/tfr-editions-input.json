@@ -1,0 +1,2356 @@
+{
+  "series": {
+    "pps": {
+      "t": "Popular Patristics Series",
+      "short": "Popular Patristics",
+      "p": "St Vladimir's Seminary Press"
+    }
+  },
+  "books": [
+    {
+      "id": "pps-001",
+      "s": "pps",
+      "n": 1,
+      "t": "Six Books on the Priesthood",
+      "st": "",
+      "by": [
+        "John Chrysostom"
+      ],
+      "tr": [
+        "Graham Neville"
+      ],
+      "y": 1996,
+      "isbn13": "9780913836385",
+      "works": [
+        {
+          "w": "pg-662",
+          "c": "whole",
+          "r": "",
+          "l": "On the Priesthood"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7077/images/3736/PBPRIEJO__18093__75937.1339570934.1280.1280.jpg?c=2",
+      "cover": "pps-001.webp",
+      "cw": 240,
+      "ch": 350
+    },
+    {
+      "id": "pps-002",
+      "s": "pps",
+      "n": 2,
+      "t": "Sermons from the Life of St John Chrysostom",
+      "st": "",
+      "by": [
+        "John Chrysostom"
+      ],
+      "tr": [
+        "David C. Ford"
+      ],
+      "y": 2023,
+      "isbn13": "9780881417296",
+      "works": [
+        {
+          "w": "pg-3623",
+          "c": "whole",
+          "r": "",
+          "l": "Sermon Upon Ordination as Presbyter"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/11009/images/8247/sermons_from_the_life_front_cover_720__75248.1701889008.1280.1280.jpg?c=2",
+      "cover": "pps-002.webp",
+      "cw": 240,
+      "ch": 346
+    },
+    {
+      "id": "pps-003",
+      "s": "pps",
+      "n": 3,
+      "t": "Sermons on the Life of Christ",
+      "st": "",
+      "by": [
+        "John Chrysostom"
+      ],
+      "tr": [
+        "Robert G. T. Edwards"
+      ],
+      "y": 2025,
+      "isbn13": "9780881417685",
+      "works": [
+        {
+          "w": "pg-3431",
+          "c": "whole",
+          "r": "",
+          "l": "On the Day of Christ's Birth"
+        },
+        {
+          "w": "pg-678",
+          "c": "whole",
+          "r": "",
+          "l": "On the Baptism of Christ"
+        },
+        {
+          "w": "pg-680",
+          "c": "part",
+          "r": "One of the two homilies on the betrayal",
+          "l": "On the Betrayal of Judas"
+        },
+        {
+          "w": "pg-681",
+          "c": "whole",
+          "r": "",
+          "l": "On the Name 'Cemetery' and on the Cross"
+        },
+        {
+          "w": "pg-688",
+          "c": "whole",
+          "r": "",
+          "l": "Against Drunkenness and on the Resurrection"
+        },
+        {
+          "w": "pg-686",
+          "c": "whole",
+          "r": "",
+          "l": "On the Resurrection of the Dead"
+        },
+        {
+          "w": "pg-3434",
+          "c": "whole",
+          "r": "",
+          "l": "On the Ascension"
+        },
+        {
+          "w": "pg-691",
+          "c": "part",
+          "r": "One of the two Pentecost homilies",
+          "l": "On Holy Pentecost"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/11057/images/8643/Sermons_on_the_Life_of_Christ_CVR_front_cover__51617.1745432539.1280.1280.png?c=2",
+      "cover": "pps-003.webp",
+      "cw": 240,
+      "ch": 343
+    },
+    {
+      "id": "pps-004",
+      "s": "pps",
+      "n": 4,
+      "t": "Behold the Thief with the Eyes of Faith",
+      "st": "Late Antique Greek and Latin Sermons on the Good Thief",
+      "by": [
+        "John Chrysostom",
+        "Pseudo-Chrysostom",
+        "Ephrem Graecus",
+        "Severian of Gabala",
+        "Proclus of Constantinople",
+        "Maximus of Turin",
+        "Pseudo-Augustine",
+        "Fulgentius of Ruspe",
+        "Caesarius of Arles"
+      ],
+      "tr": [
+        "Mark G. Bilby"
+      ],
+      "y": 2024,
+      "isbn13": "9780881417234",
+      "works": [
+        {
+          "w": "pg-1216",
+          "c": "part",
+          "r": "Sermon 7 on the Good Thief",
+          "l": "Sermons on Genesis"
+        },
+        {
+          "w": "pg-3339",
+          "c": "whole",
+          "r": "",
+          "l": "On the Cross and the Bandit I (Chrysostom)"
+        },
+        {
+          "w": "pg-3433",
+          "c": "whole",
+          "r": "",
+          "l": "On the Cross and the Bandit II (Chrysostom)"
+        },
+        {
+          "w": "pg-3356",
+          "c": "whole",
+          "r": "",
+          "l": "On the Bandit and the Betrayal of Our Savior (Proclus of Constantinople)"
+        },
+        {
+          "w": "pld-2121",
+          "c": "part",
+          "r": "Sermon 154 on the Good Thief",
+          "l": "Supposititious Sermons for the Liturgical Seasons"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/11031/images/8314/Screenshot_2024-04-23_at_12.22.35_PM__81735.1713889439.1280.1280.png?c=2",
+      "cover": "pps-004.webp",
+      "cw": 240,
+      "ch": 348
+    },
+    {
+      "id": "pps-005",
+      "s": "pps",
+      "n": 5,
+      "t": "Verse Homilies on Cain and Abel",
+      "st": "",
+      "by": [
+        "Jacob of Serugh"
+      ],
+      "tr": [
+        "Jeffrey Wickes",
+        "Philip Michael Forness"
+      ],
+      "y": 2026,
+      "isbn13": "9780881418033",
+      "works": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/11089/images/9727/Cain_and_Abel_front__63070.1783451750.1280.1280.png?c=2",
+      "cover": "pps-005.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "pps-006",
+      "s": "pps",
+      "n": 6,
+      "t": "On the Holy Icons",
+      "st": "",
+      "by": [
+        "Theodore the Studite"
+      ],
+      "tr": [
+        "Catharine P. Roth"
+      ],
+      "y": 1981,
+      "isbn13": "9780913836767",
+      "works": [
+        {
+          "w": "pg-4048",
+          "c": "whole",
+          "r": "",
+          "l": "Refutations of the Iconoclasts"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7069/images/3014/PB-HOICTH__31447__98844.1339549800.1280.1280.jpg?c=2",
+      "cover": "pps-006.webp",
+      "cw": 240,
+      "ch": 350
+    },
+    {
+      "id": "pps-007",
+      "s": "pps",
+      "n": 7,
+      "t": "On Marriage and Family Life",
+      "st": "",
+      "by": [
+        "John Chrysostom"
+      ],
+      "tr": [
+        "Catharine P. Roth",
+        "David Anderson"
+      ],
+      "y": 1986,
+      "isbn13": "9780913836866",
+      "works": [
+        {
+          "w": "pg-1460",
+          "c": "part",
+          "r": "Homily 19",
+          "l": "Commentary on First Corinthians"
+        },
+        {
+          "w": "pg-1466",
+          "c": "part",
+          "r": "Homilies 20 and 21",
+          "l": "Commentary on Ephesians"
+        },
+        {
+          "w": "pg-1467",
+          "c": "part",
+          "r": "Homily 12",
+          "l": "Commentary on Colossians"
+        },
+        {
+          "w": "pg-2823",
+          "c": "whole",
+          "r": "",
+          "l": "Sermon on Marriage"
+        },
+        {
+          "w": "pg-2825",
+          "c": "whole",
+          "r": "",
+          "l": "How to Choose a Wife"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7057/images/8709/PPS_7_On_Marriage_and_family_life_front_cover__55989.1747679762.1280.1280.png?c=2",
+      "cover": "pps-007.webp",
+      "cw": 240,
+      "ch": 337
+    },
+    {
+      "id": "pps-008",
+      "s": "pps",
+      "n": 8,
+      "t": "On the Divine Liturgy",
+      "st": "",
+      "by": [
+        "Germanus of Constantinople"
+      ],
+      "tr": [
+        "Paul Meyendorff"
+      ],
+      "y": 1984,
+      "isbn13": "9780881410389",
+      "works": [
+        {
+          "w": "pg-2016",
+          "c": "part",
+          "r": "Ecclesiastical History and Mystical Contemplation",
+          "l": "Works of Germanus"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7065/images/9132/On_the_Divine_Liturgy_front_cover__10144.1772583988.1280.1280.png?c=2",
+      "cover": "pps-008.webp",
+      "cw": 240,
+      "ch": 338
+    },
+    {
+      "id": "pps-009",
+      "s": "pps",
+      "n": 9,
+      "t": "On Wealth and Poverty",
+      "st": "",
+      "by": [
+        "John Chrysostom"
+      ],
+      "tr": [
+        "Catharine P. Roth"
+      ],
+      "y": 2020,
+      "isbn13": "9780881416732",
+      "works": [
+        {
+          "w": "pg-3330",
+          "c": "part",
+          "r": "Sermons 1 to 4, 6 and 7",
+          "l": "On Lazarus"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10675/images/7540/On_Wealth_and_Poverty_FRONT_COVER_PNG__90466.1602784160.1280.1280.png?c=2",
+      "cover": "pps-009.webp",
+      "cw": 240,
+      "ch": 341
+    },
+    {
+      "id": "pps-010",
+      "s": "pps",
+      "n": 10,
+      "t": "Hymns on Paradise",
+      "st": "",
+      "by": [
+        "Ephrem the Syrian"
+      ],
+      "tr": [
+        "Sebastian Brock"
+      ],
+      "y": 1990,
+      "isbn13": "9780881410761",
+      "works": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/6983/images/10023/Hymns-on-Paradise_front_cover__69011.1791240508.1280.1280.jpg?c=2",
+      "cover": "pps-010.webp",
+      "cw": 240,
+      "ch": 352
+    },
+    {
+      "id": "pps-011",
+      "s": "pps",
+      "n": 11,
+      "t": "On Ascetical Life",
+      "st": "",
+      "by": [
+        "Isaac of Nineveh"
+      ],
+      "tr": [
+        "Mary Hansbury"
+      ],
+      "y": 1989,
+      "isbn13": "9780881410778",
+      "works": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7054/images/3007/PBASLIIS__57121__16298.1339549799.1280.1280.jpg?c=2",
+      "cover": "pps-011.webp",
+      "cw": 240,
+      "ch": 353
+    },
+    {
+      "id": "pps-012",
+      "s": "pps",
+      "n": 12,
+      "t": "On the Soul and the Resurrection",
+      "st": "",
+      "by": [
+        "Gregory of Nyssa"
+      ],
+      "tr": [
+        "Catharine P. Roth"
+      ],
+      "y": 2002,
+      "isbn13": "9780881411201",
+      "works": [
+        {
+          "w": "pg-612",
+          "c": "whole",
+          "r": "",
+          "l": "On the Soul and the Resurrection"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7078/images/3737/PBSOREGR__81489__04854.1339570934.1280.1280.jpg?c=2",
+      "cover": "pps-012.webp",
+      "cw": 240,
+      "ch": 351
+    },
+    {
+      "id": "pps-013",
+      "s": "pps",
+      "n": 13,
+      "t": "On the Unity of Christ",
+      "st": "",
+      "by": [
+        "Cyril of Alexandria"
+      ],
+      "tr": [
+        "John Anthony McGuckin"
+      ],
+      "y": 2000,
+      "isbn13": "9780881411331",
+      "works": [
+        {
+          "w": "pg-1738",
+          "c": "whole",
+          "r": "",
+          "l": "On the Unity of Christ"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7079/images/3738/PBUNCHCY__70486__35568.1339570934.1280.1280.jpg?c=2",
+      "cover": "pps-013.webp",
+      "cw": 240,
+      "ch": 353
+    },
+    {
+      "id": "pps-014",
+      "s": "pps",
+      "n": 14,
+      "t": "On the Mystical Life: The Ethical Discourses",
+      "st": "Volume 1: The Church and the Last Things",
+      "by": [
+        "Symeon the New Theologian"
+      ],
+      "tr": [
+        "Alexander Golitzin"
+      ],
+      "y": 1995,
+      "isbn13": "9780881411423",
+      "works": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7073/images/8109/PPS_14_On_the_Mystical_Life_front_cover__94260.1684508844.1280.1280.png?c=2",
+      "cover": "pps-014.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "pps-015",
+      "s": "pps",
+      "n": 15,
+      "t": "On the Mystical Life: The Ethical Discourses",
+      "st": "Volume 2: On Virtue and Christian Life",
+      "by": [
+        "Symeon the New Theologian"
+      ],
+      "tr": [
+        "Alexander Golitzin"
+      ],
+      "y": 0,
+      "isbn13": "9780881411430",
+      "works": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7074/images/8806/On_the_Mystical_Life_2_CVR_front_cover__88334.1767807175.1280.1280.png?c=2",
+      "cover": "pps-015.webp",
+      "cw": 240,
+      "ch": 355
+    },
+    {
+      "id": "pps-016",
+      "s": "pps",
+      "n": 16,
+      "t": "On the Mystical Life: The Ethical Discourses",
+      "st": "Volume 3: Life, Times, and Theology",
+      "by": [
+        "Symeon the New Theologian"
+      ],
+      "tr": [
+        "Alexander Golitzin"
+      ],
+      "y": 0,
+      "isbn13": "9780881411447",
+      "works": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7075/images/8798/On_the_Mystical_Life_3_CVR_front_cover_1__65196.1753297555.1280.1280.jpg?c=2",
+      "cover": "pps-016.webp",
+      "cw": 240,
+      "ch": 337
+    },
+    {
+      "id": "pps-017",
+      "s": "pps",
+      "n": 17,
+      "t": "On the Apostolic Preaching",
+      "st": "",
+      "by": [
+        "Irenaeus of Lyons"
+      ],
+      "tr": [
+        "John Behr"
+      ],
+      "y": 1997,
+      "isbn13": "9780881411744",
+      "works": [
+        {
+          "w": "po-161",
+          "c": "whole",
+          "r": "",
+          "l": "Demonstration of the Apostolic Preaching"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7060/images/3010/PBAPPRIR__29933__30649.1339549799.1280.1280.jpg?c=2",
+      "cover": "pps-017.webp",
+      "cw": 240,
+      "ch": 352
+    },
+    {
+      "id": "pps-018",
+      "s": "pps",
+      "n": 18,
+      "t": "On the Dormition of Mary",
+      "st": "Early Patristic Homilies",
+      "by": [
+        "John of Thessalonica",
+        "Theoteknos of Livias",
+        "Pseudo-Modestus of Jerusalem",
+        "Andrew of Crete",
+        "Germanus of Constantinople",
+        "John of the Old Lavra",
+        "John of Damascus",
+        "Theodore the Studite"
+      ],
+      "tr": [
+        "Brian E. Daley"
+      ],
+      "y": 1998,
+      "isbn13": "9780881411775",
+      "works": [
+        {
+          "w": "po-143",
+          "c": "whole",
+          "r": "",
+          "l": "Homily on the Dormition (John of Thessalonica)"
+        },
+        {
+          "w": "pg-2972",
+          "c": "part",
+          "r": "Encomium on the Dormition",
+          "l": "Works of Modestus"
+        },
+        {
+          "w": "pg-2011",
+          "c": "part",
+          "r": "Three homilies on the Dormition",
+          "l": "Works of Andrew of Crete"
+        },
+        {
+          "w": "pg-2016",
+          "c": "part",
+          "r": "Two of the three homilies on the Dormition",
+          "l": "Works of Germanus"
+        },
+        {
+          "w": "pg-3970",
+          "c": "whole",
+          "r": "",
+          "l": "Homilies on the Dormition (John of Damascus)"
+        },
+        {
+          "w": "pg-4054",
+          "c": "part",
+          "r": "Encomium on the Dormition",
+          "l": "Orations of Theodore the Studite"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7066/images/3725/PBDOMADA__10945__39838.1339570933.1280.1280.jpg?c=2",
+      "cover": "pps-018.webp",
+      "cw": 240,
+      "ch": 356
+    },
+    {
+      "id": "pps-019",
+      "s": "pps",
+      "n": 19,
+      "t": "On the Mother of God",
+      "st": "",
+      "by": [
+        "Jacob of Serug"
+      ],
+      "tr": [
+        "Mary Hansbury"
+      ],
+      "y": 1998,
+      "isbn13": "9780881411843",
+      "works": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7071/images/8188/Screenshot_2023-08-31_at_11.31.47_AM__57197.1693496045.1280.1280.png?c=2",
+      "cover": "pps-019.webp",
+      "cw": 240,
+      "ch": 345
+    },
+    {
+      "id": "pps-020",
+      "s": "pps",
+      "n": 20,
+      "t": "Christological Letters",
+      "st": "",
+      "by": [
+        "Maximus the Confessor"
+      ],
+      "tr": [
+        "Panayiotis Hasiakos"
+      ],
+      "y": 2026,
+      "isbn13": "9780881417999",
+      "works": [
+        {
+          "w": "pg-3768",
+          "c": "part",
+          "r": "Letters 12 to 19",
+          "l": "Letters I-XLV"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/11084/images/9461/SVS_PPS_ChristologicalLetters_front_cover_1__99497.1775661129.1280.1280.png?c=2",
+      "cover": "pps-020.webp",
+      "cw": 240,
+      "ch": 346
+    },
+    {
+      "id": "pps-021",
+      "s": "pps",
+      "n": 21,
+      "t": "On God and Man",
+      "st": "The Theological Poetry of St Gregory of Nazianzus",
+      "by": [
+        "Gregory of Nazianzus"
+      ],
+      "tr": [
+        "Peter Gilbert"
+      ],
+      "y": 2001,
+      "isbn13": "9780881412208",
+      "works": [
+        {
+          "w": "pg-3426",
+          "c": "part",
+          "r": "Dogmatic poems 1 to 12",
+          "l": "Dogmatic poems"
+        },
+        {
+          "w": "pg-462",
+          "c": "part",
+          "r": "Selected moral poems",
+          "l": "Moral poems"
+        },
+        {
+          "w": "pg-463",
+          "c": "part",
+          "r": "Selected poems on his own life",
+          "l": "Poems on his own life"
+        },
+        {
+          "w": "pg-466",
+          "c": "part",
+          "r": "An epitaph on Basil",
+          "l": "Epitaphs and epigrams"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7056/images/7967/On_God_and_Man_Front_Cover__88304.1673986980.1280.1280.jpg?c=2",
+      "cover": "pps-021.webp",
+      "cw": 240,
+      "ch": 346
+    },
+    {
+      "id": "pps-022",
+      "s": "pps",
+      "n": 22,
+      "t": "Four Hundred Chapters on Love",
+      "st": "",
+      "by": [
+        "Maximus the Confessor"
+      ],
+      "tr": [
+        "Luis Joshua Salés"
+      ],
+      "y": 2026,
+      "isbn13": "9780881417319",
+      "works": [
+        {
+          "w": "pg-1952",
+          "c": "whole",
+          "r": "",
+          "l": "Chapters on Love"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/11090/images/9729/Four_Hundred_Chapters_front__77994.1783452862.1280.1280.png?c=2",
+      "cover": "pps-022.webp",
+      "cw": 240,
+      "ch": 347
+    },
+    {
+      "id": "pps-023",
+      "s": "pps",
+      "n": 23,
+      "t": "On God and Christ",
+      "st": "The Five Theological Orations and Two Letters to Cledonius",
+      "by": [
+        "Gregory of Nazianzus"
+      ],
+      "tr": [
+        "Frederick Williams",
+        "Lionel Wickham"
+      ],
+      "y": 2002,
+      "isbn13": "9780881412406",
+      "works": [
+        {
+          "w": "pg-3714",
+          "c": "whole",
+          "r": "",
+          "l": "Oration 27"
+        },
+        {
+          "w": "pg-3715",
+          "c": "whole",
+          "r": "",
+          "l": "Oration 28"
+        },
+        {
+          "w": "pg-3716",
+          "c": "whole",
+          "r": "",
+          "l": "Oration 29"
+        },
+        {
+          "w": "pg-3717",
+          "c": "whole",
+          "r": "",
+          "l": "Oration 30"
+        },
+        {
+          "w": "pg-3718",
+          "c": "whole",
+          "r": "",
+          "l": "Oration 31"
+        },
+        {
+          "w": "pg-460",
+          "c": "part",
+          "r": "Letters 101 and 102 to Cledonius",
+          "l": "Letters of Saint Gregory"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7055/images/8436/PPS_23_On_God_and_Christ_front_cover__41819.1736201908.1280.1280.png?c=2",
+      "cover": "pps-023.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "pps-024",
+      "s": "pps",
+      "n": 24,
+      "t": "Three Treatises on the Divine Images",
+      "st": "",
+      "by": [
+        "John of Damascus"
+      ],
+      "tr": [
+        "Andrew Louth"
+      ],
+      "y": 2003,
+      "isbn13": "9780881412451",
+      "works": [
+        {
+          "w": "pg-3521",
+          "c": "whole",
+          "r": "",
+          "l": "Against Those Who Attack the Divine Images"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7151/images/9056/Three_Treatises_on_the_Divine_Images_front_cover__46619.1768510344.1280.1280.png?c=2",
+      "cover": "pps-024.webp",
+      "cw": 240,
+      "ch": 350
+    },
+    {
+      "id": "pps-025",
+      "s": "pps",
+      "n": 25,
+      "t": "On the Cosmic Mystery of Jesus Christ",
+      "st": "Selected Writings from St Maximus the Confessor",
+      "by": [
+        "Maximus the Confessor"
+      ],
+      "tr": [
+        "Paul M. Blowers",
+        "Robert Louis Wilken"
+      ],
+      "y": 2003,
+      "isbn13": "9780881412499",
+      "works": [
+        {
+          "w": "pg-3771",
+          "c": "part",
+          "r": "Ambigua 7, 8 and 42",
+          "l": "Book of Difficulties"
+        },
+        {
+          "w": "pg-1947",
+          "c": "part",
+          "r": "Questions 1, 2, 6, 17, 21, 22, 42, 60, 61 and 64",
+          "l": "Questions to Thalassius"
+        },
+        {
+          "w": "pg-3765",
+          "c": "part",
+          "r": "Opusculum 6",
+          "l": "Theological and Polemical Opuscula"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7063/images/9070/25_On_the_Cosmic_Mystery_front_cover__14995.1768521612.1280.1280.png?c=2",
+      "cover": "pps-025.webp",
+      "cw": 240,
+      "ch": 351
+    },
+    {
+      "id": "pps-026",
+      "s": "pps",
+      "n": 26,
+      "t": "Letters from the Desert",
+      "st": "A Selection of Questions and Responses",
+      "by": [
+        "Barsanuphius",
+        "John of Gaza"
+      ],
+      "tr": [
+        "John Chryssavgis"
+      ],
+      "y": 2003,
+      "isbn13": "9780881412543",
+      "works": [
+        {
+          "w": "po-76",
+          "c": "selection",
+          "r": "",
+          "l": "Letters I-CXXIV"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7014/images/3673/PB-LEFRBA__48775__97933.1339570931.1280.1280.jpg?c=2",
+      "cover": "pps-026.webp",
+      "cw": 240,
+      "ch": 352
+    },
+    {
+      "id": "pps-027",
+      "s": "pps",
+      "n": 27,
+      "t": "Four Desert Fathers",
+      "st": "Pambo, Evagrius, Macarius of Egypt, and Macarius of Alexandria: Coptic Texts Relating to the Lausiac History of Palladius",
+      "by": [
+        "Palladius (Coptic Palladiana)",
+        "Pambo",
+        "Evagrius Ponticus",
+        "Macarius of Egypt",
+        "Macarius of Alexandria"
+      ],
+      "tr": [
+        "Tim Vivian"
+      ],
+      "y": 2004,
+      "isbn13": "9780881412567",
+      "works": [],
+      "cover": "pps-027.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "pps-028",
+      "s": "pps",
+      "n": 28,
+      "t": "Saint Macarius the Spiritbearer",
+      "st": "Coptic Texts Relating to Saint Macarius the Great",
+      "by": [
+        "Macarius of Egypt"
+      ],
+      "tr": [
+        "Tim Vivian"
+      ],
+      "y": 2004,
+      "isbn13": "9780881412574",
+      "works": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7505/images/9772/PPS_28_St_Macarius_the_Spiritbearer_front_cover__16623.1783520042.1280.1280.jpg?c=2",
+      "cover": "pps-028.webp",
+      "cw": 240,
+      "ch": 353
+    },
+    {
+      "id": "pps-029",
+      "s": "pps",
+      "n": 29,
+      "t": "On the Lord's Prayer",
+      "st": "",
+      "by": [
+        "Tertullian",
+        "Cyprian of Carthage",
+        "Origen"
+      ],
+      "tr": [
+        "Alistair Stewart-Sykes"
+      ],
+      "y": 2004,
+      "isbn13": "9780881412611",
+      "works": [
+        {
+          "w": "pld-8509",
+          "c": "whole",
+          "r": "",
+          "l": "On Prayer (Tertullian)"
+        },
+        {
+          "w": "pld-3755",
+          "c": "whole",
+          "r": "",
+          "l": "On the Lord's Prayer (Cyprian)"
+        },
+        {
+          "w": "pg-194",
+          "c": "whole",
+          "r": "",
+          "l": "On Prayer (Origen)"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7144/images/9116/PPS_29_On_the_lords_prayer_front_cover__02674.1772583112.1280.1280.png?c=2",
+      "cover": "pps-029.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "pps-030",
+      "s": "pps",
+      "n": 30,
+      "t": "On the Human Condition",
+      "st": "",
+      "by": [
+        "Basil of Caesarea"
+      ],
+      "tr": [
+        "Nonna Verna Harrison"
+      ],
+      "y": 2005,
+      "isbn13": "9780881412949",
+      "works": [
+        {
+          "w": "pg-375",
+          "c": "whole",
+          "r": "",
+          "l": "On the Origin of Humanity, Discourse 1"
+        },
+        {
+          "w": "pg-376",
+          "c": "whole",
+          "r": "",
+          "l": "On the Origin of Humanity, Discourse 2"
+        },
+        {
+          "w": "pg-3077",
+          "c": "whole",
+          "r": "",
+          "l": "Homily Explaining that God Is Not the Cause of Evil"
+        },
+        {
+          "w": "pg-3065",
+          "c": "whole",
+          "r": "",
+          "l": "Homily against Anger"
+        },
+        {
+          "w": "pg-3722",
+          "c": "whole",
+          "r": "",
+          "l": "Homily on the Words 'Be Attentive to Yourself'"
+        },
+        {
+          "w": "pg-419",
+          "c": "part",
+          "r": "Letter 233 to Amphilochius",
+          "l": "Letters"
+        },
+        {
+          "w": "pg-3726",
+          "c": "selection",
+          "r": "",
+          "l": "Longer Rules"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/8255/images/4623/PB-HUCOBA__00149__20755.1339570974.1280.1280.jpg?c=2",
+      "cover": "pps-030.webp",
+      "cw": 240,
+      "ch": 347
+    },
+    {
+      "id": "pps-031",
+      "s": "pps",
+      "n": 31,
+      "t": "The Cult of the Saints",
+      "st": "Select Homilies and Letters",
+      "by": [
+        "John Chrysostom",
+        "Vigilius of Trent"
+      ],
+      "tr": [
+        "Wendy Mayer",
+        "Bronwen Neil"
+      ],
+      "y": 2006,
+      "isbn13": "9780881413021",
+      "works": [
+        {
+          "w": "pg-696",
+          "c": "whole",
+          "r": "",
+          "l": "On St Meletius"
+        },
+        {
+          "w": "pg-713",
+          "c": "whole",
+          "r": "",
+          "l": "On St Eustathius"
+        },
+        {
+          "w": "pg-3435",
+          "c": "whole",
+          "r": "",
+          "l": "On St Lucian"
+        },
+        {
+          "w": "pg-736",
+          "c": "whole",
+          "r": "",
+          "l": "On St Phocas"
+        },
+        {
+          "w": "pg-704",
+          "c": "whole",
+          "r": "",
+          "l": "On Sts Juventinus and Maximinus"
+        },
+        {
+          "w": "pg-709",
+          "c": "whole",
+          "r": "",
+          "l": "On the Holy Martyr Ignatius"
+        },
+        {
+          "w": "pg-3615",
+          "c": "whole",
+          "r": "",
+          "l": "On Eleazar and the Seven Boys"
+        },
+        {
+          "w": "pg-721",
+          "c": "part",
+          "r": "Homilies 1 and 2",
+          "l": "On the Holy Maccabees"
+        },
+        {
+          "w": "pg-3340",
+          "c": "whole",
+          "r": "",
+          "l": "On Sts Bernike, Prosdoke and Domnina"
+        },
+        {
+          "w": "pg-732",
+          "c": "whole",
+          "r": "",
+          "l": "On St Barlaam"
+        },
+        {
+          "w": "pg-734",
+          "c": "whole",
+          "r": "",
+          "l": "On St Drosis"
+        },
+        {
+          "w": "pg-3437",
+          "c": "whole",
+          "r": "",
+          "l": "Encomium on the Egyptian Martyrs"
+        },
+        {
+          "w": "pg-726",
+          "c": "whole",
+          "r": "",
+          "l": "On the Holy Martyrs"
+        },
+        {
+          "w": "pg-739",
+          "c": "whole",
+          "r": "",
+          "l": "On All the Martyrs"
+        },
+        {
+          "w": "pg-827",
+          "c": "part",
+          "r": "Letter 126 to Rufinus",
+          "l": "Letters to Various Persons"
+        },
+        {
+          "w": "pld-8733",
+          "c": "part",
+          "r": "Letter 2 to John Chrysostom",
+          "l": "Letters"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7539/images/4137/PB-CUSAJO__32989__39760.1339570951.1280.1280.jpg?c=2",
+      "cover": "pps-031.webp",
+      "cw": 240,
+      "ch": 348
+    },
+    {
+      "id": "pps-032",
+      "s": "pps",
+      "n": 32,
+      "t": "On the Church: Select Treatises",
+      "st": "",
+      "by": [
+        "Cyprian of Carthage"
+      ],
+      "tr": [
+        "Allen Brent"
+      ],
+      "y": 2006,
+      "isbn13": "9780881413120",
+      "works": [
+        {
+          "w": "pld-3762",
+          "c": "part",
+          "r": "Letter 1 to Donatus",
+          "l": "Letters"
+        },
+        {
+          "w": "pld-3747",
+          "c": "whole",
+          "r": "",
+          "l": "To Demetrian"
+        },
+        {
+          "w": "pld-3751",
+          "c": "whole",
+          "r": "",
+          "l": "The Fallen"
+        },
+        {
+          "w": "pld-3757",
+          "c": "whole",
+          "r": "",
+          "l": "The Unity of the Catholic Church"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/8589/images/4935/PB-CHSTCY__91919__71999.1339570985.1280.1280.jpg?c=2",
+      "cover": "pps-032.webp",
+      "cw": 240,
+      "ch": 348
+    },
+    {
+      "id": "pps-033",
+      "s": "pps",
+      "n": 33,
+      "t": "On the Church: Select Letters",
+      "st": "",
+      "by": [
+        "Cyprian of Carthage",
+        "Firmilian of Caesarea",
+        "Lucianus (confessor)",
+        "Roman presbyters"
+      ],
+      "tr": [
+        "Allen Brent"
+      ],
+      "y": 2006,
+      "isbn13": "9780881413137",
+      "works": [
+        {
+          "w": "pld-3762",
+          "c": "part",
+          "r": "Letters 8, 13, 15, 16, 21 to 24, 27, 33, 38, 39, 43, 55, 59, 63, 72, 73, 75, 80 and 81",
+          "l": "Letters"
+        },
+        {
+          "w": "pld-3763",
+          "c": "part",
+          "r": "Letters 73 and 75",
+          "l": "Letters on the baptism of heretics"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/8590/images/3455/PB-CHSLCY__16463__33475.1339549873.1280.1280.jpg?c=2",
+      "cover": "pps-033.webp",
+      "cw": 240,
+      "ch": 348
+    },
+    {
+      "id": "pps-034",
+      "s": "pps",
+      "n": 34,
+      "t": "The Book of Pastoral Rule",
+      "st": "",
+      "by": [
+        "Gregory the Great"
+      ],
+      "tr": [
+        "George E. Demacopoulos"
+      ],
+      "y": 2007,
+      "isbn13": "9780881413182",
+      "works": [
+        {
+          "w": "pld-5286",
+          "c": "whole",
+          "r": "",
+          "l": "Pastoral Rule"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/8641/images/8847/Book_of_pastoral_rule_25_05861.100_CVR_front_cover__82181.1756247786.1280.1280.png?c=2",
+      "cover": "pps-034.webp",
+      "cw": 240,
+      "ch": 350
+    },
+    {
+      "id": "pps-035",
+      "s": "pps",
+      "n": 35,
+      "t": "Wider Than Heaven",
+      "st": "Eighth-century Homilies on the Mother of God",
+      "by": [
+        "John of Damascus",
+        "Andrew of Crete",
+        "Kosmas Vestitor",
+        "Germanus of Constantinople",
+        "John of Euboea"
+      ],
+      "tr": [
+        "Mary B. Cunningham"
+      ],
+      "y": 2008,
+      "isbn13": "9780881413267",
+      "works": [
+        {
+          "w": "pg-3970",
+          "c": "part",
+          "r": "Homily on the Nativity of the Theotokos",
+          "l": "Homilies of John of Damascus"
+        },
+        {
+          "w": "pg-2011",
+          "c": "part",
+          "r": "Four homilies on the Nativity of the Theotokos and one on the Annunciation",
+          "l": "Works of Andrew of Crete"
+        },
+        {
+          "w": "pg-2106",
+          "c": "part",
+          "r": "Sermon on Joachim and Anna",
+          "l": "Works of Cosmas the Vestitor"
+        },
+        {
+          "w": "pg-2016",
+          "c": "part",
+          "r": "Homilies on the Entrance, the Annunciation and the dedication of a church of the Theotokos",
+          "l": "Works of Germanus"
+        },
+        {
+          "w": "pg-2006",
+          "c": "part",
+          "r": "Homily on the Conception of the Theotokos",
+          "l": "Sermons on the Conception of the Virgin and on the Holy Innocents"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9186/images/6518/index__74820.1446057926.1280.1280.jpg?c=2",
+      "cover": "pps-035.webp",
+      "cw": 240,
+      "ch": 348
+    },
+    {
+      "id": "pps-036",
+      "s": "pps",
+      "n": 36,
+      "t": "Festal Orations",
+      "st": "",
+      "by": [
+        "Gregory of Nazianzus"
+      ],
+      "tr": [
+        "Nonna Verna Harrison"
+      ],
+      "y": 2008,
+      "isbn13": "9780881413250",
+      "works": [
+        {
+          "w": "pg-3111",
+          "c": "whole",
+          "r": "",
+          "l": "On Pascha and on His Slowness"
+        },
+        {
+          "w": "pg-3308",
+          "c": "whole",
+          "r": "",
+          "l": "On the Nativity of Christ"
+        },
+        {
+          "w": "pg-3309",
+          "c": "whole",
+          "r": "",
+          "l": "On the Baptism of Christ"
+        },
+        {
+          "w": "pg-3310",
+          "c": "whole",
+          "r": "",
+          "l": "On Baptism"
+        },
+        {
+          "w": "pg-3311",
+          "c": "whole",
+          "r": "",
+          "l": "On Pentecost"
+        },
+        {
+          "w": "pg-3314",
+          "c": "whole",
+          "r": "",
+          "l": "On Holy Pascha"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/8894/images/8931/Festal_Orations_front_cover__15420.1763413456.1280.1280.png?c=2",
+      "cover": "pps-036.webp",
+      "cw": 240,
+      "ch": 356
+    },
+    {
+      "id": "pps-037",
+      "s": "pps",
+      "n": 37,
+      "t": "Counsels on the Spiritual Life",
+      "st": "Volumes One and Two",
+      "by": [
+        "Mark the Monk"
+      ],
+      "tr": [
+        "Tim Vivian",
+        "Augustine Casiday"
+      ],
+      "y": 2009,
+      "isbn13": "9780881410631",
+      "works": [
+        {
+          "w": "pg-1632",
+          "c": "part",
+          "r": "Opuscula 1 to 5 and 7 to 10 with Nicholas's reply",
+          "l": "Works of Mark the Monk"
+        }
+      ],
+      "cover": "pps-037.webp",
+      "cw": 240,
+      "ch": 359
+    },
+    {
+      "id": "pps-038",
+      "s": "pps",
+      "n": 38,
+      "t": "On Social Justice",
+      "st": "",
+      "by": [
+        "Basil of Caesarea"
+      ],
+      "tr": [
+        "C. Paul Schroeder"
+      ],
+      "y": 2009,
+      "isbn13": "9780881410532",
+      "works": [
+        {
+          "w": "pg-3723",
+          "c": "part",
+          "r": "Homilies 6 and 7",
+          "l": "On the Gospel of Luke and the Rich"
+        },
+        {
+          "w": "pg-3070",
+          "c": "whole",
+          "r": "",
+          "l": "In Time of Famine and Drought"
+        },
+        {
+          "w": "pg-2904",
+          "c": "part",
+          "r": "Second homily on Psalm 14",
+          "l": "Homilies on the Psalms"
+        },
+        {
+          "w": "pg-3424",
+          "c": "whole",
+          "r": "",
+          "l": "On Mercy and Justice (Pseudo-Basil)"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9177/images/5337/new_image__17241.1348602484.1280.1280.jpg?c=2",
+      "cover": "pps-038.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "pps-039",
+      "s": "pps",
+      "n": 39,
+      "t": "The Harp of Glory",
+      "st": "Enzira Sebhat: An Alphabetical Hymn of Praise for the Ever-Blessed Virgin Mary from the Ethiopian Orthodox Church",
+      "by": [
+        "Anonymous (Ethiopian)"
+      ],
+      "tr": [
+        "John Anthony McGuckin"
+      ],
+      "y": 2010,
+      "isbn13": "9780881410549",
+      "works": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9173/images/6517/index__29548.1445014057.1280.1280.jpg?c=2",
+      "cover": "pps-039.webp",
+      "cw": 240,
+      "ch": 353
+    },
+    {
+      "id": "pps-040",
+      "s": "pps",
+      "n": 40,
+      "t": "Divine Eros",
+      "st": "Hymns of St Symeon the New Theologian",
+      "by": [
+        "Symeon the New Theologian"
+      ],
+      "tr": [
+        "Daniel K. Griggs"
+      ],
+      "y": 2010,
+      "isbn13": "9780881413496",
+      "works": [
+        {
+          "w": "pg-2301",
+          "c": "part",
+          "r": "The hymns in a Latin version",
+          "l": "Works of Symeon the New Theologian"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9172/images/5326/new_image__25681.1347457675.1280.1280.jpg?c=2",
+      "cover": "pps-040.webp",
+      "cw": 240,
+      "ch": 348
+    },
+    {
+      "id": "pps-041",
+      "s": "pps",
+      "n": 41,
+      "t": "On the Two Ways",
+      "st": "Life or Death, Light or Darkness: Foundational Texts in the Tradition",
+      "by": [
+        "Anonymous (Didache, Epistle of Barnabas and related texts)"
+      ],
+      "tr": [
+        "Alistair Stewart"
+      ],
+      "y": 2011,
+      "isbn13": "9780881418507",
+      "works": [
+        {
+          "w": "pg-22",
+          "c": "part",
+          "r": "Chapters 18 to 20 (the Two Ways)",
+          "l": "Epistle of Barnabas"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9184/images/7591/PPS_41_on_the_two_ways__86070.1610657317.1280.1280.jpg?c=2",
+      "cover": "pps-041.webp",
+      "cw": 240,
+      "ch": 350
+    },
+    {
+      "id": "pps-042",
+      "s": "pps",
+      "n": 42,
+      "t": "On the Holy Spirit",
+      "st": "",
+      "by": [
+        "Basil of Caesarea"
+      ],
+      "tr": [
+        "Stephen Hildebrand"
+      ],
+      "y": 2011,
+      "isbn13": "9780881418767",
+      "works": [
+        {
+          "w": "pg-4045",
+          "c": "whole",
+          "r": "",
+          "l": "On the Holy Spirit"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9151/images/8594/Cover_On-the-Holy-Spirit_front_cover__87837.1742520863.1280.1280.png?c=2",
+      "cover": "pps-042.webp",
+      "cw": 240,
+      "ch": 350
+    },
+    {
+      "id": "pps-043",
+      "s": "pps",
+      "n": 43,
+      "t": "Works on the Spirit",
+      "st": "Athanasius's Letters to Serapion on the Holy Spirit and Didymus's On the Holy Spirit",
+      "by": [
+        "Athanasius of Alexandria",
+        "Didymus the Blind"
+      ],
+      "tr": [
+        "Mark DelCogliano",
+        "Andrew Radde-Gallwitz",
+        "Lewis Ayres"
+      ],
+      "y": 2011,
+      "isbn13": "9780881413793",
+      "works": [
+        {
+          "w": "pg-3041",
+          "c": "whole",
+          "r": "",
+          "l": "Letters to Serapion on the Holy Spirit"
+        },
+        {
+          "w": "pld-3804",
+          "c": "whole",
+          "r": "",
+          "l": "On the Holy Spirit (Didymus, in Latin)"
+        },
+        {
+          "w": "pg-3900",
+          "c": "whole",
+          "r": "",
+          "l": "On the Holy Spirit (Didymus, in Greek)"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9139/images/9537/PPS_43_works_on_the_spirit_5x7_front_cover__89455.1777916359.1280.1280.png?c=2",
+      "cover": "pps-043.webp",
+      "cw": 240,
+      "ch": 338
+    },
+    {
+      "id": "pps-044",
+      "s": "pps",
+      "n": 44,
+      "t": "On the Incarnation",
+      "st": "",
+      "by": [
+        "Athanasius of Alexandria"
+      ],
+      "tr": [
+        "John Behr"
+      ],
+      "y": 2011,
+      "isbn13": "9780881414097",
+      "works": [
+        {
+          "w": "pg-2880",
+          "c": "whole",
+          "r": "",
+          "l": "On the Incarnation of the Word"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9067/images/7805/9780881414097__90583.1646950793.1280.1280.png?c=2",
+      "cover": "pps-044.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "pps-045",
+      "s": "pps",
+      "n": 45,
+      "t": "Treasure-house of Mysteries",
+      "st": "Explorations of the Sacred Text through Poetry in the Syriac Tradition",
+      "by": [
+        "Ephrem the Syrian",
+        "Anonymous Syriac poets"
+      ],
+      "tr": [
+        "Sebastian Brock"
+      ],
+      "y": 2012,
+      "isbn13": "9780881414219",
+      "works": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9207/images/5374/TreasureHouse__55503.1352221372.1280.1280.jpg?c=2",
+      "cover": "pps-045.webp",
+      "cw": 240,
+      "ch": 350
+    },
+    {
+      "id": "pps-046",
+      "s": "pps",
+      "n": 46,
+      "t": "Poems on Scripture",
+      "st": "",
+      "by": [
+        "Gregory of Nazianzus"
+      ],
+      "tr": [
+        "Brian Dunkle"
+      ],
+      "y": 2012,
+      "isbn13": "9780881414332",
+      "works": [
+        {
+          "w": "pg-3426",
+          "c": "selection",
+          "r": "Biblical poems",
+          "l": "Dogmatic Poems"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9248/images/5419/PoemsScrip__92306.1355859125.1280.1280.jpg?c=2",
+      "cover": "pps-046.webp",
+      "cw": 240,
+      "ch": 347
+    },
+    {
+      "id": "pps-047",
+      "s": "pps",
+      "n": 47,
+      "t": "On Christian Doctrine and Practice",
+      "st": "",
+      "by": [
+        "Basil of Caesarea"
+      ],
+      "tr": [
+        "Mark DelCogliano"
+      ],
+      "y": 2012,
+      "isbn13": "9780881414585",
+      "works": [
+        {
+          "w": "pg-3069",
+          "c": "whole",
+          "r": "",
+          "l": "Homily on the Beginning of Proverbs"
+        },
+        {
+          "w": "pg-2904",
+          "c": "part",
+          "r": "First homily on Psalm 14",
+          "l": "Homilies on the Psalms"
+        },
+        {
+          "w": "pg-3420",
+          "c": "whole",
+          "r": "",
+          "l": "Homily on Humility"
+        },
+        {
+          "w": "pg-3066",
+          "c": "whole",
+          "r": "",
+          "l": "Homily on Envy"
+        },
+        {
+          "w": "pg-3074",
+          "c": "whole",
+          "r": "",
+          "l": "Homily on Detachment from Worldly Things"
+        },
+        {
+          "w": "pg-3061",
+          "c": "whole",
+          "r": "",
+          "l": "Homily Delivered in Lakizois"
+        },
+        {
+          "w": "pg-381",
+          "c": "whole",
+          "r": "",
+          "l": "Homily on Psalm 115"
+        },
+        {
+          "w": "pg-3062",
+          "c": "whole",
+          "r": "",
+          "l": "Homily on Faith"
+        },
+        {
+          "w": "pg-3076",
+          "c": "whole",
+          "r": "",
+          "l": "Homily on the Beginning of the Gospel of John"
+        },
+        {
+          "w": "pg-3057",
+          "c": "whole",
+          "r": "",
+          "l": "Homily on Not Three Gods"
+        },
+        {
+          "w": "pg-3063",
+          "c": "whole",
+          "r": "",
+          "l": "Homily against the Sabellians, Anomoians, and Pneumatomachians"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9249/images/5421/DoctrinePractise__70160.1355861357.1280.1280.jpg?c=2",
+      "cover": "pps-047.webp",
+      "cw": 240,
+      "ch": 350
+    },
+    {
+      "id": "pps-048",
+      "s": "pps",
+      "n": 48,
+      "t": "Light on the Mountain",
+      "st": "Greek Patristic and Byzantine Homilies on the Transfiguration of the Lord",
+      "by": [
+        "Origen",
+        "Gregory Palamas",
+        "various Greek fathers"
+      ],
+      "tr": [
+        "Brian E. Daley"
+      ],
+      "y": 2013,
+      "isbn13": "9780881414677",
+      "works": [
+        {
+          "w": "pg-237",
+          "c": "part",
+          "r": "Book 12, chapters 36 to 43 on the Transfiguration",
+          "l": "Commentary on the Gospel of Matthew"
+        },
+        {
+          "w": "pg-1432",
+          "c": "part",
+          "r": "Homily 56 on the Transfiguration",
+          "l": "Commentary on Matthew, Homilies 45–90"
+        },
+        {
+          "w": "pg-1626",
+          "c": "part",
+          "r": "Oration 8 on the Transfiguration",
+          "l": "Orations of Proclus"
+        },
+        {
+          "w": "pg-3834",
+          "c": "whole",
+          "r": "",
+          "l": "Homily on the Transfiguration (Proclus)"
+        },
+        {
+          "w": "pg-2020",
+          "c": "part",
+          "r": "One of the two Transfiguration sermons",
+          "l": "Sermons of Pantoleon"
+        },
+        {
+          "w": "pg-1939",
+          "c": "part",
+          "r": "Sermon 1 on the Transfiguration",
+          "l": "Orations and sermons of Anastasius of Antioch"
+        },
+        {
+          "w": "pg-2930",
+          "c": "whole",
+          "r": "",
+          "l": "Homily on the Cross and Transfiguration of Jesus (Timothy of Antioch)"
+        },
+        {
+          "w": "pg-2011",
+          "c": "part",
+          "r": "Oration 7 on the Transfiguration",
+          "l": "Works of Andrew of Crete"
+        },
+        {
+          "w": "pg-3220",
+          "c": "whole",
+          "r": "",
+          "l": "Homily for the Feast of the Transfiguration (John of Damascus)"
+        },
+        {
+          "w": "pg-2637",
+          "c": "part",
+          "r": "Homilies 34 and 35",
+          "l": "Homilies of Gregory Palamas"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9453/images/5658/Front_Cover_Light_on_the_Mountain__94258.1372772258.1280.1280.jpg?c=2",
+      "cover": "pps-048.webp",
+      "cw": 240,
+      "ch": 340
+    },
+    {
+      "id": "pps-049",
+      "s": "pps",
+      "n": 49,
+      "t": "The Letters",
+      "st": "",
+      "by": [
+        "Ignatius of Antioch",
+        "Pseudo-Ignatius"
+      ],
+      "tr": [
+        "Alistair Stewart"
+      ],
+      "y": 2013,
+      "isbn13": "9780881414646",
+      "works": [
+        {
+          "w": "pg-65",
+          "c": "whole",
+          "r": "",
+          "l": "Letters of Ignatius"
+        },
+        {
+          "w": "eebo-48545",
+          "c": "part",
+          "r": "The seven letters",
+          "l": "Letters of Ignatius (William Wake's 1693 English)"
+        },
+        {
+          "w": "pg-67",
+          "c": "part",
+          "r": "A selection",
+          "l": "Spurious letters of Ignatius"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9493/images/5705/9780881414646__89216.1380309866.1280.1280.jpg?c=2",
+      "cover": "pps-049.webp",
+      "cw": 240,
+      "ch": 347
+    },
+    {
+      "id": "pps-050",
+      "s": "pps",
+      "n": 50,
+      "t": "On Fasting and Feasts",
+      "st": "",
+      "by": [
+        "Basil of Caesarea"
+      ],
+      "tr": [
+        "Susan R. Holman",
+        "Mark DelCogliano"
+      ],
+      "y": 2013,
+      "isbn13": "9780881414806",
+      "works": [
+        {
+          "w": "pg-3417",
+          "c": "whole",
+          "r": "",
+          "l": "Homilies on Fasting (Homily 1)"
+        },
+        {
+          "w": "pg-3418",
+          "c": "whole",
+          "r": "",
+          "l": "Homilies on Fasting (Homily 2)"
+        },
+        {
+          "w": "pg-3075",
+          "c": "whole",
+          "r": "",
+          "l": "Against Drunkards"
+        },
+        {
+          "w": "pg-3073",
+          "c": "whole",
+          "r": "",
+          "l": "Exhortation to Baptism"
+        },
+        {
+          "w": "pg-3064",
+          "c": "whole",
+          "r": "",
+          "l": "On Giving Thanks"
+        },
+        {
+          "w": "pg-3419",
+          "c": "whole",
+          "r": "",
+          "l": "On the Martyr Julitta"
+        },
+        {
+          "w": "pg-3072",
+          "c": "whole",
+          "r": "",
+          "l": "On St Mamas"
+        },
+        {
+          "w": "pg-3067",
+          "c": "whole",
+          "r": "",
+          "l": "On the Martyr Barlaam"
+        },
+        {
+          "w": "pg-3059",
+          "c": "whole",
+          "r": "",
+          "l": "On the Holy Generation of Christ"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9526/images/8952/On_Fasting_and_Feasts__Saint_Basil_the_Great_front_cover__76690.1763413429.1280.1280.png?c=2",
+      "cover": "pps-050.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "pps-051",
+      "s": "pps",
+      "n": 51,
+      "t": "On Christian Ethics",
+      "st": "",
+      "by": [
+        "Basil of Caesarea"
+      ],
+      "tr": [
+        "Jacob N. Van Sickle"
+      ],
+      "y": 2014,
+      "isbn13": "9780881414936",
+      "works": [
+        {
+          "w": "pg-3295",
+          "c": "whole",
+          "r": "",
+          "l": "On the Judgment of God"
+        },
+        {
+          "w": "pg-3296",
+          "c": "whole",
+          "r": "",
+          "l": "On the Faith"
+        },
+        {
+          "w": "pg-398",
+          "c": "whole",
+          "r": "",
+          "l": "Morals"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9767/images/6046/9780881414936__98038.1417550845.1280.1280.jpg?c=2",
+      "cover": "pps-051.webp",
+      "cw": 240,
+      "ch": 347
+    },
+    {
+      "id": "pps-052",
+      "s": "pps",
+      "n": 52,
+      "t": "Give Me a Word",
+      "st": "The Alphabetical Sayings of the Desert Fathers",
+      "by": [
+        "Desert Fathers (Apophthegmata Patrum)"
+      ],
+      "tr": [
+        "John Wortley"
+      ],
+      "y": 2014,
+      "isbn13": "9780881414974",
+      "works": [
+        {
+          "w": "pg-1621",
+          "c": "whole",
+          "r": "",
+          "l": "Sayings of the Desert Fathers, Alphabetical Collection"
+        },
+        {
+          "w": "pg-3223",
+          "c": "part",
+          "r": "The sayings of Macarius the Egyptian",
+          "l": "Sayings of the Desert Fathers"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9666/images/5914/Give_Me_a_Word_Adjusted_Color_Final__80116.1405521301.1280.1280.jpg?c=2",
+      "cover": "pps-052.webp",
+      "cw": 240,
+      "ch": 347
+    },
+    {
+      "id": "pps-053",
+      "s": "pps",
+      "n": 53,
+      "t": "Two Hundred Chapters on Theology",
+      "st": "",
+      "by": [
+        "Maximus the Confessor"
+      ],
+      "tr": [
+        "Luis Joshua Salés"
+      ],
+      "y": 2015,
+      "isbn13": "9780881415186",
+      "works": [
+        {
+          "w": "pg-1953",
+          "c": "whole",
+          "r": "",
+          "l": "Chapters on Theology and the Economy"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9921/images/9079/Two_Hundred_Chapters_front_cover__48220.1768575090.1280.1280.png?c=2",
+      "cover": "pps-053.webp",
+      "cw": 240,
+      "ch": 351
+    },
+    {
+      "id": "pps-054",
+      "s": "pps",
+      "n": 54,
+      "t": "On the Apostolic Tradition",
+      "st": "Second Edition",
+      "by": [
+        "Hippolytus"
+      ],
+      "tr": [
+        "Alistair Stewart"
+      ],
+      "y": 2015,
+      "isbn13": "9780881415209",
+      "works": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9920/images/6288/ApTrad2Ed__17873.1434579515.1280.1280.jpg?c=2",
+      "cover": "pps-054.webp",
+      "cw": 240,
+      "ch": 348
+    },
+    {
+      "id": "pps-055",
+      "s": "pps",
+      "n": 55,
+      "t": "On Pascha",
+      "st": "With the Fragments of Melito and Other Material Related to the Quartodecimans",
+      "by": [
+        "Melito of Sardis"
+      ],
+      "tr": [
+        "Alistair Stewart"
+      ],
+      "y": 2016,
+      "isbn13": "9780881415544",
+      "works": [
+        {
+          "w": "pg-82",
+          "c": "part",
+          "r": "The fragments",
+          "l": "Notices and Fragments of Melito"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10241/images/6748/Melito_On_Paschs_Cover__82407.1480701296.1280.1280.jpg?c=2",
+      "cover": "pps-055.webp",
+      "cw": 240,
+      "ch": 354
+    },
+    {
+      "id": "pps-056",
+      "s": "pps",
+      "n": 56,
+      "t": "Letters to Saint Olympia",
+      "st": "",
+      "by": [
+        "John Chrysostom"
+      ],
+      "tr": [
+        "David C. Ford"
+      ],
+      "y": 2016,
+      "isbn13": "9780881415582",
+      "works": [
+        {
+          "w": "pg-825",
+          "c": "whole",
+          "r": "",
+          "l": "Letters to Olympias"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10255/images/6763/9780881415582__46677.1484077084.1280.1280.jpg?c=2",
+      "cover": "pps-056.webp",
+      "cw": 240,
+      "ch": 350
+    },
+    {
+      "id": "pps-057",
+      "s": "pps",
+      "n": 57,
+      "t": "Lectures on the Christian Sacraments",
+      "st": "The Procatechesis and the Five Mystagogical Catecheses Ascribed to St Cyril of Jerusalem",
+      "by": [
+        "Cyril of Jerusalem"
+      ],
+      "tr": [
+        "Maxwell E. Johnson"
+      ],
+      "y": 2017,
+      "isbn13": "9780881415643",
+      "works": [
+        {
+          "w": "pg-3741",
+          "c": "whole",
+          "r": "",
+          "l": "Procatechesis"
+        },
+        {
+          "w": "pg-429",
+          "c": "whole",
+          "r": "",
+          "l": "Mystagogical Catecheses"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10296/images/6809/cyrilrereleaseFullFinal_FOR_POSITIONING_ONLY1__43959.1494002732.1280.1280.jpg?c=2",
+      "cover": "pps-057.webp",
+      "cw": 240,
+      "ch": 345
+    },
+    {
+      "id": "pps-058",
+      "s": "pps",
+      "n": 58,
+      "t": "The Testament of the Lord",
+      "st": "Worship and Discipline in the Early Church",
+      "by": [
+        "Anonymous (church order)"
+      ],
+      "tr": [
+        "Alistair Stewart"
+      ],
+      "y": 2018,
+      "isbn13": "9780881416114",
+      "works": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10429/images/6972/testament_of_the_lord__83079.1544635122.1280.1280.png?c=2",
+      "cover": "pps-058.webp",
+      "cw": 240,
+      "ch": 348
+    },
+    {
+      "id": "pps-059",
+      "s": "pps",
+      "n": 59,
+      "t": "On the Ecclesiastical Mystagogy",
+      "st": "A Theological Vision of the Liturgy",
+      "by": [
+        "Maximus the Confessor"
+      ],
+      "tr": [
+        "Jonathan J. Armstrong"
+      ],
+      "y": 2019,
+      "isbn13": "9780881416473",
+      "works": [
+        {
+          "w": "pg-1960",
+          "c": "whole",
+          "r": "",
+          "l": "Mystagogy"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10564/images/9089/On_the_Ecclesiastical_Mystagogy_front_cover__31306.1768589209.1280.1280.png?c=2",
+      "cover": "pps-059.webp",
+      "cw": 240,
+      "ch": 350
+    },
+    {
+      "id": "pps-060",
+      "s": "pps",
+      "n": 60,
+      "t": "Catechetical Discourse",
+      "st": "A Handbook for Catechists",
+      "by": [
+        "Gregory of Nyssa"
+      ],
+      "tr": [
+        "Ignatius Green"
+      ],
+      "y": 2019,
+      "isbn13": "9780881416480",
+      "works": [
+        {
+          "w": "pg-593",
+          "c": "whole",
+          "r": "",
+          "l": "Catechetical Oration"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10565/images/7136/Catechetical_Discourse__79808.1565799203.1280.1280.jpg?c=2",
+      "cover": "pps-060.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "pps-061",
+      "s": "pps",
+      "n": 61,
+      "t": "Hymns of Repentance",
+      "st": "",
+      "by": [
+        "Romanos the Melodist"
+      ],
+      "tr": [
+        "Andrew Mellas"
+      ],
+      "y": 2020,
+      "isbn13": "9780881416572",
+      "works": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10612/images/7201/HymnsRepentance_full_OL1__37422.1742345073.1280.1280.jpg?c=2",
+      "cover": "pps-061.webp",
+      "cw": 240,
+      "ch": 355
+    },
+    {
+      "id": "pps-062",
+      "s": "pps",
+      "n": 62,
+      "t": "On the Orthodox Faith",
+      "st": "Volume 3 of the Fount of Knowledge",
+      "by": [
+        "John of Damascus"
+      ],
+      "tr": [
+        "Norman Russell"
+      ],
+      "y": 2022,
+      "isbn13": "9780881416947",
+      "works": [
+        {
+          "w": "pg-3518",
+          "c": "whole",
+          "r": "",
+          "l": "Exact Exposition of the Orthodox Faith"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10766/images/7721/PPS_62_On_the_Orthdox_Faith__20488.1631834108.1280.1280.png?c=2",
+      "cover": "pps-062.webp",
+      "cw": 240,
+      "ch": 376
+    },
+    {
+      "id": "pps-063",
+      "s": "pps",
+      "n": 63,
+      "t": "Headings on Spiritual Knowledge",
+      "st": "The Second Part, Chapters 1-3",
+      "by": [
+        "Isaac of Nineveh"
+      ],
+      "tr": [
+        "Sebastian Brock"
+      ],
+      "y": 2022,
+      "isbn13": "9780881417029",
+      "works": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10797/images/7798/Headings_on_SPiritual_Knowledge__68896.1645820616.1280.1280.jpg?c=2",
+      "cover": "pps-063.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "pps-064",
+      "s": "pps",
+      "n": 64,
+      "t": "On Death and Eternal Life",
+      "st": "",
+      "by": [
+        "Gregory of Nyssa"
+      ],
+      "tr": [
+        "Brian E. Daley"
+      ],
+      "y": 2022,
+      "isbn13": "9780881417098",
+      "works": [
+        {
+          "w": "pg-3554",
+          "c": "whole",
+          "r": "",
+          "l": "A Discourse on the Dead"
+        },
+        {
+          "w": "pg-613",
+          "c": "whole",
+          "r": "",
+          "l": "On Infants Taken Away before Their Time"
+        },
+        {
+          "w": "pg-587",
+          "c": "whole",
+          "r": "",
+          "l": "On the 'Final Subjection' of Christ"
+        },
+        {
+          "w": "pg-3556",
+          "c": "part",
+          "r": "Oration 3 on Pascha",
+          "l": "On the Resurrection of Christ"
+        },
+        {
+          "w": "pg-3648",
+          "c": "whole",
+          "r": "",
+          "l": "Homily for Meletius, Bishop of Antioch"
+        },
+        {
+          "w": "pg-3649",
+          "c": "whole",
+          "r": "",
+          "l": "Homily for the Princess Pulcheria"
+        },
+        {
+          "w": "pg-3650",
+          "c": "whole",
+          "r": "",
+          "l": "Homily for the Empress Flaccilla"
+        }
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10871/images/7950/OnDeathandEternalLife_front_cover___44169.1670270133.1280.1280.png?c=2",
+      "cover": "pps-064.webp",
+      "cw": 240,
+      "ch": 348
+    },
+    {
+      "id": "pps-065",
+      "s": "pps",
+      "n": 65,
+      "t": "The Prayers of Saint Sarapion, the Bishop of Thmuis",
+      "st": "A Revised Greek Text and Translation of the Euchologion Sarapionis",
+      "by": [
+        "Sarapion of Thmuis"
+      ],
+      "tr": [
+        "Maxwell E. Johnson"
+      ],
+      "y": 2023,
+      "isbn13": "9780881417524",
+      "works": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10989/images/8194/svs_sarapion5_720__44509.1695992591.1280.1280.png?c=2",
+      "cover": "pps-065.webp",
+      "cw": 240,
+      "ch": 341
+    }
+  ]
+}
