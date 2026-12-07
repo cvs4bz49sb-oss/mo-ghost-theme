@@ -276,13 +276,28 @@
         M.loadIndex().then((idx) => { if (idx && state.q.trim()) render(); });
       });
     }
-    return { read, write, start, paintControls };
+    return { read, write, start, paintControls, key: cfg.key, cardOf: (a) => card(a, [], "") };
   }
 
   /* ── Translations (2026-12-07, 2027 design only: the tab and panel are flip/new markup) ──────────────────────────────
      Published translations and modern editions of the library's works (editions.json). A card is the whole cover, the series and volume, the title,
      who wrote and who translated it, the works it translates (each a link into the reader, with how much of the work), and the book
      on Amazon. Grouped by series with no search; ?eq= and ?esort= keep the state. */
+  // The books data (editions.json), fetched once for the Books tab, the Featured tab and the tab count. A failed fetch is tried again on the next call.
+  let edP = null;
+  function loadEditions() {
+    if (!edP) {
+      const path = "/assets/data/faith-received/editions.json";
+      edP = fetch(window.moDataUrl ? window.moDataUrl(path) : path, { credentials: "omit" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => (d && Array.isArray(d.books) && d.series ? d : null))
+        .catch(() => null)
+        .then((d) => { if (!d) edP = null; return d; });
+    }
+    return edP;
+  }
+  const flip = () => document.documentElement.classList.contains("flip-2027");
+
   function createEditionsPanel() {
     // Staff who switch to the old design, or a cached staff page served to someone else, lose the tab and its panel (STAFF-SWITCH rule 3).
     if (!document.documentElement.classList.contains("flip-2027")) {
@@ -291,21 +306,32 @@
     }
     const $q = $("edQuery"), $clear = $("edClear"), $form = $("edForm"), $sort = $("edSort");
     const $count = $("edCount"), $results = $("edResults"), $empty = $("edEmpty"), $reset = $("edReset");
-    if (!$q || !$clear || !$form || !$sort || !$count || !$results || !$empty || !$reset) return null;
-    const state = { q: "", sort: "series" };
+    const $kind = $("edKind"), $format = $("edFormat"), $trad = $("edTrad"), $era = $("edEra"), $pub = $("edPub");
+    if (!$q || !$clear || !$form || !$sort || !$count || !$results || !$empty || !$reset || !$kind || !$format || !$trad || !$era || !$pub) return null;
+    // Filters (Ian, 2026-12-07): kind, single volume or set, tradition, era, publisher. The address keeps each: ?ek= ?ef= ?et= ?ee= ?ep=.
+    const FILTERS = { kind: "ek", format: "ef", trad: "et", era: "ee", pub: "ep" };
+    const blank = () => ({ q: "", sort: "series", kind: "", format: "", trad: "", era: "", pub: "" });
+    let state = blank();
     let data = null;
+    const KIND = [["t", "Translations"], ["e", "Editions"], ["s", "Contemporary"]];
+    const FORMAT = [["single", "Single volumes"], ["set", "Sets"]];
+    const ERA = [["patristic", "Patristic"], ["medieval", "Medieval"], ["reformation", "Reformation"], ["post-reformation", "Post-Reformation"], ["modern", "Modern"]];
+    const ERA_RANK = Object.fromEntries(ERA.map(([k], i) => [k, i]));
     const fold = (s) => String(s || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
     const terms = (q) => fold(q).match(/[a-z0-9]+/g) || [];
     const names = (l) => (l.length > 2 ? `${l.slice(0, -1).join(", ")} and ${l[l.length - 1]}` : l.join(" and "));
-    const howMuch = (c, r) => (c === "whole" ? "the whole work" : c === "part" ? r : r ? `selections: ${r}` : "selections");
+    const howMuch = (c, r) => (c === "whole" ? "the whole work" : c === "part" ? r : c === "about" ? "a study" : r ? `selections: ${r}` : "selections");
     const asset = (p) => (window.moAssetUrl ? window.moAssetUrl(`/assets/${p}`) : `/assets/${p}`);
     // A Patrologia Latina work (pld-) only honours a page anchor with every part loaded (pldpart=all); the reader adds it itself and loses the jump.
     const reader = (slug, p) => `/the-faith-received/read/?w=${encodeURIComponent(slug)}${p && slug.startsWith("pld-") ? "&pldpart=all" : ""}${p ? `#b${encodeURIComponent(p)}-0` : ""}`;
+    const pubOf = (b) => b.pub || (data.series[b.s] || {}).p || "";
+    const kindOf = (b) => b.k || "t";
+    const eraRank = (b) => Math.min(...(b.er || []).map((e) => ERA_RANK[e]).filter((n) => n !== undefined), 99);
 
     function card(b, ts, h) {
       const href = safeUrl(b.u);
       const s = data.series[b.s];
-      const vol = s ? (s.num === false ? s.short : `${s.short} ${b.n}`) : "";
+      const vol = [s ? (s.num === false ? s.short : `${s.short} ${b.n}`) : "", b.set ? `Volume ${b.set[1]} of ${b.set[2]}` : ""].filter(Boolean).join(" · ");
       const cover = b.c
         ? `<a class="fr-ed-cover" href="${esc(href)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${esc(asset(b.c))}" width="${Number(b.cw)}" height="${Number(b.ch)}" alt="" loading="lazy" decoding="async"></a>`
         : "";
@@ -330,25 +356,32 @@
       ].join("");
     }
 
+    const filtered = () => !!(state.kind || state.format || state.trad || state.era || state.pub);
     function results() {
       const ts = terms(state.q);
-      let list = data.books;
+      let list = data.books.filter((b) =>
+        (!state.kind || kindOf(b) === state.kind)
+        && (!state.format || (state.format === "set") === Boolean(b.set))
+        && (!state.trad || (b.td || []).includes(state.trad))
+        && (!state.era || (b.er || []).includes(state.era))
+        && (!state.pub || pubOf(b) === state.pub));
       if (ts.length) {
         const last = ts[ts.length - 1];
         list = list.filter((b) => {
-          const words = fold([b.t, b.st, b.by.join(" "), b.tr.join(" "), b.w.map((x) => x[3]).join(" "), String(b.n), (data.series[b.s] || {}).short].join(" ")).match(/[a-z0-9]+/g) || [];
+          const words = fold([b.t, b.st, b.by.join(" "), b.tr.join(" "), b.w.map((x) => x[3]).join(" "), String(b.n), (data.series[b.s] || {}).short, pubOf(b)].join(" ")).match(/[a-z0-9]+/g) || [];
           return ts.every((t) => (t === last ? words.some((w) => w.startsWith(t)) : words.includes(t)));
         });
       }
       if (state.sort === "title") list = list.slice().sort((x, y) => x.t.localeCompare(y.t));
       else if (state.sort === "new") list = list.slice().sort((x, y) => y.y - x.y || x.n - y.n);
+      else if (state.sort === "date") list = list.slice().sort((x, y) => eraRank(x) - eraRank(y) || x.by[0].localeCompare(y.by[0]) || x.n - y.n);
       return { list, ts };
     }
 
     function render() {
       const { list, ts } = results();
       let html = "";
-      if (!ts.length && state.sort === "series") {
+      if (!ts.length && !filtered() && state.sort === "series") {
         for (const [k, s] of Object.entries(data.series)) {
           const part = list.filter((b) => b.s === k);
           if (!part.length) continue;
@@ -363,8 +396,32 @@
       $clear.hidden = !$q.value;
     }
 
+    // The options are what the data holds: a tradition, era or publisher with no book is not offered.
+    const words = (host, key, opts, all) => {
+      host.innerHTML = [["", all]].concat(opts).map(([k, label]) => `<button type="button" class="fr-res-opt" data-${key}="${esc(k)}" aria-pressed="${state[key] === k ? "true" : "false"}">${esc(label)}</button>`).join("");
+    };
+    const select = (el, key, opts, any) => {
+      el.innerHTML = [["", any]].concat(opts).map(([k, label]) => `<option value="${esc(k)}"${state[key] === k ? " selected" : ""}>${esc(label)}</option>`).join("");
+    };
     function paintControls() {
       Array.prototype.forEach.call($sort.querySelectorAll("[data-sort]"), (b) => b.setAttribute("aria-pressed", b.dataset.sort === state.sort ? "true" : "false"));
+      if (!data) return;
+      const has = (fn) => new Set(data.books.flatMap(fn));
+      const kinds = has((b) => [kindOf(b)]);
+      // With no set in the data yet there is nothing to choose between, so the row is not drawn.
+      const sets = data.books.some((b) => b.set);
+      $format.hidden = !sets;
+      const eras = has((b) => b.er || []);
+      const trads = has((b) => b.td || []);
+      const pubs = has((b) => [pubOf(b)]);
+      // A value from the address that names nothing in the data is dropped, so a stale link shows every book, not none.
+      const ok = { kind: kinds, format: new Set(sets ? ["single", "set"] : []), trad: trads, era: eras, pub: pubs };
+      for (const key of Object.keys(ok)) if (state[key] && !ok[key].has(state[key])) state[key] = "";
+      words($kind, "kind", KIND.filter(([k]) => kinds.has(k)), "All");
+      words($format, "format", sets ? FORMAT : [], "All volumes");
+      select($trad, "trad", [...trads].sort().map((t) => [t, t]), "Any tradition");
+      select($era, "era", ERA.filter(([k]) => eras.has(k)), "Any era");
+      select($pub, "pub", [...pubs].filter(Boolean).sort().map((p) => [p, p]), "Any publisher");
     }
     function update() { paintControls(); if (data) render(); writeUrl(); }
 
@@ -380,33 +437,34 @@
     $form.addEventListener("submit", (e) => e.preventDefault());
     const clearAll = () => { $q.value = ""; window.clearTimeout(timer); state.q = ""; };
     $clear.addEventListener("click", () => { clearAll(); update(); $q.focus(); });
-    $reset.addEventListener("click", () => { clearAll(); state.sort = "series"; update(); $q.focus(); });
-    $sort.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-sort]");
+    $reset.addEventListener("click", () => { clearAll(); state = blank(); update(); $q.focus(); });
+    const pressed = (host, key) => host.addEventListener("click", (e) => {
+      const b = e.target.closest(`[data-${key}]`);
       if (!b) return;
-      state.sort = b.dataset.sort;
+      state[key] = b.dataset[key];
       update();
-      const again = $sort.querySelector(`[data-sort="${state.sort}"]`);
+      const again = host.querySelector(`[data-${key}="${window.CSS && CSS.escape ? CSS.escape(state[key]) : state[key]}"]`);
       if (again) again.focus();
     });
+    pressed($sort, "sort");
+    pressed($kind, "kind");
+    pressed($format, "format");
+    [[$trad, "trad"], [$era, "era"], [$pub, "pub"]].forEach(([el, key]) => el.addEventListener("change", () => { state[key] = el.value; update(); }));
 
     function read(p) {
       state.q = (p.get("eq") || "").slice(0, 200);
-      state.sort = ["title", "new"].includes(p.get("esort")) ? p.get("esort") : "series";
+      state.sort = ["title", "new", "date"].includes(p.get("esort")) ? p.get("esort") : "series";
+      for (const [key, param] of Object.entries(FILTERS)) state[key] = (p.get(param) || "").slice(0, 120);
       $q.value = state.q;
     }
     function write(p) {
       if (state.q.trim()) p.set("eq", state.q.trim());
       if (state.sort !== "series") p.set("esort", state.sort);
+      for (const [key, param] of Object.entries(FILTERS)) if (state[key]) p.set(param, state[key]);
     }
     function start() {
       $count.textContent = "Loading the books…";
-      const path = "/assets/data/faith-received/editions.json";
-      fetch(window.moDataUrl ? window.moDataUrl(path) : path, { credentials: "omit" })
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => (d && Array.isArray(d.books) && d.series ? d : null))
-        .catch(() => null)
-        .then((d) => {
+      loadEditions().then((d) => {
           if (!d) {
             $count.innerHTML = 'The books did not load. <button type="button" class="fr-res-link" data-retry>Try again</button>';
             const retry = $count.querySelector("[data-retry]");
@@ -414,13 +472,96 @@
             return;
           }
           data = d;
+          tabCount("editions", d.books.length);
+          paintControls();
           render();
         });
     }
-    return { read, write, start, paintControls };
+    return { read, write, start, paintControls, key: "editions", cardOf(b, d) { if (!data) data = d; return card(b, [], "h4"); } };
+  }
+
+  /* ── Featured (Ian, 2026-12-07; 2027 design only) ──────────────────────────────────────────────────────────────────
+     The tab a visitor lands on: hand-picked books, articles, podcast episodes and (later) videos from featured.json, in its order,
+     grouped by type in the order each type first appears. Each kind is drawn by its own tab's card, so a pick looks as it does there. */
+  function createFeaturedPanel(by) {
+    if (!flip()) {
+      ["res-tab-featured", "res-panel-featured"].forEach((id) => { const n = $(id); if (n) n.remove(); });
+      return null;
+    }
+    const $count = $("ftCount"), $results = $("ftResults");
+    if (!$count || !$results) return null;
+    const LABEL = { book: "Books", article: "Articles", podcast: "Podcasts", video: "Videos" };
+    const videoCard = (v) => {
+      const href = safeUrl(v.url);
+      const img = safeUrl(v.img);
+      if (!href) return "";
+      return `<li class="fr-res-card"><a class="fr-res-cardlink" href="${esc(href)}" target="_blank" rel="noopener">`
+        + `<span class="fr-res-img">${img ? `<img class="fr-res-photo" src="${esc(img)}" width="600" height="400" alt="" loading="lazy" decoding="async">` : '<span class="fr-res-ph" aria-hidden="true">Video</span>'}</span>`
+        + `<span class="fr-res-ctitle">${esc(v.t)}</span><span class="fr-res-cmeta">${esc([v.a, v.d ? niceMonth(v.d) : ""].filter(Boolean).join(" · "))}</span>`
+        + '<span class="fr-res-sr"> (opens in a new tab)</span></a></li>';
+    };
+    function start() {
+      $count.textContent = "Loading…";
+      const path = "/assets/data/faith-received/featured.json";
+      const featured = fetch(window.moDataUrl ? window.moDataUrl(path) : path, { credentials: "omit" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      Promise.all([featured, MA.load(), MA.podcasts ? MA.podcasts.load() : null, loadEditions()]).then(([f, a, p, ed]) => {
+        if (!f || !Array.isArray(f.items)) {
+          $count.innerHTML = 'Featured did not load. <button type="button" class="fr-res-link" data-retry>Try again</button>';
+          const retry = $count.querySelector("[data-retry]");
+          if (retry) retry.addEventListener("click", start);
+          return;
+        }
+        const find = {
+          book: (x) => (ed ? ed.books.find((b) => b.id === x.id) : null),
+          article: (x) => (a ? MA.all().find((e) => e.id === x.id) : null),
+          podcast: (x) => (p ? MA.podcasts.all().find((e) => e.id === x.id) : null),
+          video: (x) => x,
+        };
+        const groups = new Map();
+        for (const x of f.items) {
+          const hit = Object.hasOwn(find, x.type) && find[x.type](x);
+          if (!hit) continue;
+          if (!groups.has(x.type)) groups.set(x.type, []);
+          groups.get(x.type).push(hit);
+        }
+        let total = 0;
+        const html = [...groups].map(([type, items]) => {
+          total += items.length;
+          const list = type === "book" ? `<ul class="fr-ed-list">${items.map((b) => by.editions.cardOf(b, ed)).join("")}</ul>`
+            : `<ul class="fr-res-grid">${items.map((x) => (type === "video" ? videoCard(x) : by[type === "article" ? "articles" : "podcasts"].cardOf(x))).join("")}</ul>`;
+          return `<section class="fr-res-section" aria-labelledby="ft-g-${type}"><h3 class="fr-res-h" id="ft-g-${type}">${LABEL[type]}</h3>${list}</section>`;
+        }).join("");
+        $results.innerHTML = html;
+        $count.textContent = plural(total, "pick", "picks");
+        if (!ed || !a || (MA.podcasts && !p)) {
+          $count.innerHTML = `${esc(plural(total, "pick", "picks"))}. Some picks did not load. <button type="button" class="fr-res-link" data-retry>Try again</button>`;
+          const retry = $count.querySelector("[data-retry]");
+          if (retry) retry.addEventListener("click", start);
+        }
+      });
+    }
+    return { read() {}, write() {}, start, paintControls() {} };
   }
 
   const panels = Object.values(PANELS).map(createPanel).concat([createEditionsPanel()]).filter(Boolean);
+  const byKey = Object.fromEntries(panels.map((x) => [x.key, x]));
+  const featuredPanel = byKey.articles && byKey.podcasts && byKey.editions ? createFeaturedPanel(byKey) : null;
+  if (featuredPanel) panels.push(featuredPanel);
+  else ["res-tab-featured", "res-panel-featured"].forEach((id) => { const n = $(id); if (n) n.remove(); });
+
+  // Each tab but Featured carries how many it holds, set faint beside the label (Ian, 2026-12-07). 2027 design only.
+  function tabCount(key, n) {
+    const tab = root.querySelector(`[data-res-tabs] [data-k="${key}"]`);
+    if (!tab || !Number.isFinite(n)) return;
+    let el = tab.querySelector(".fr-res-tabn");
+    if (!el) { el = document.createElement("span"); el.className = "fr-res-tabn"; tab.append(" ", el); }
+    el.textContent = n.toLocaleString("en-US");
+  }
+  if (flip()) {
+    MA.load().then((d) => { if (d) tabCount("articles", MA.all().length); });
+    if (MA.podcasts) MA.podcasts.load().then((d) => { if (d) tabCount("podcasts", MA.podcasts.all().length); });
+    loadEditions().then((d) => { if (d) tabCount("editions", d.books.length); });
+  }
 
   function readUrl() {
     const p = new URLSearchParams(window.location.search);

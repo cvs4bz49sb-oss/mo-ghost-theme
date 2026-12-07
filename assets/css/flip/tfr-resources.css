@@ -38,6 +38,8 @@ html.flip-2027 .fr-res .fr-res-tab {
 }
 html.flip-2027 .fr-res .fr-res-tab:hover { color: var(--t-ink); border-bottom-color: transparent }
 html.flip-2027 .fr-res .fr-res-tab[aria-selected="true"] { color: var(--t-ink); border-bottom-color: var(--t-ochre) }
+/* How many each tab holds (Ian, 2026-12-07): the number only, a step fainter and lighter than the label */
+html.flip-2027 .fr-res .fr-res-tabn { margin-left: 2px; font-weight: 400; font-size: .78em; color: var(--t-fg-3); font-variant-numeric: tabular-nums lining-nums }
 html.flip-2027 .fr-res :is(.fr-res-tab, .fr-res-panel, .fr-res-opt, .fr-res-link, .fr-res-clear, .fr-res-cardlink):focus-visible { outline: 2px solid var(--t-ink); outline-offset: 3px }
 
 /* Search: the system's flat field */
@@ -113,6 +115,16 @@ html.flip-2027 .fr-res .fr-ed-buy { margin-top: 12px }
 html.flip-2027 .fr-res .fr-ed-works a:focus-visible { outline: 2px solid var(--t-ink); outline-offset: 3px }
 html.flip-2027 .fr-res .fr-ed-t mark, html.flip-2027 .fr-res .fr-ed-txt mark { color: inherit; background: rgba(196,152,63,.32); border-radius: 2px; padding: 0 1px }
 
+/* Books filters (2026-12-07): kind and format as quiet words (the Articles filters' style), tradition, era and publisher as three flat selects */
+html.flip-2027 .fr-res .fr-res-group[hidden] { display: none }
+html.flip-2027 .fr-res .fr-ed-selects { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 6px 0 4px }
+html.flip-2027 .fr-res .fr-ed-sel { display: flex; flex-direction: column; gap: 4px; min-width: 0; font: 600 12px/1.2 var(--t-ss); letter-spacing: .02em; color: var(--t-fg-2) }
+html.flip-2027 .fr-res .fr-ed-sel select {
+  min-height: 44px; min-width: 200px; max-width: 100%; padding: 0 36px 0 12px; font: 400 var(--t-s)/1.2 var(--t-ss); color: var(--t-ink);
+  background: #fff; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); appearance: auto;
+}
+html.flip-2027 .fr-res .fr-ed-sel select:focus-visible { outline: 2px solid var(--t-ink); outline-offset: 2px }
+
 @media (max-width: 640px) {
   html.flip-2027 .res-plate .t-art { width: 44%; margin-top: 20px }
   html.flip-2027 .fr-res .fr-res-controls { flex-direction: column; align-items: start; gap: 0 }
@@ -122,4 +134,6 @@ html.flip-2027 .fr-res .fr-ed-t mark, html.flip-2027 .fr-res .fr-ed-txt mark { c
   html.flip-2027 .fr-res .fr-res-cwhy { font-size: var(--t-s) }
   html.flip-2027 .fr-res .fr-ed-card { grid-template-columns: 76px minmax(0, 1fr); gap: 0 14px }
   html.flip-2027 .fr-res .fr-ed-cover { padding: 3px }
+  html.flip-2027 .fr-res .fr-ed-sel { flex: 1 1 100% }
+  html.flip-2027 .fr-res .fr-ed-sel select { width: 100%; min-width: 0 }
 }

@@ -402,7 +402,10 @@ test("every id the page script looks up is in the template, for both panels", ()
 });
 test("one real tablist with the Articles, Podcasts and Books tabs, each with its panel", () => {
   assert.equal((tpl.match(/role="tablist"/g) || []).length, 1);
-  assert.equal((tpl.match(/role="tab"/g) || []).length, 3);
+  assert.equal((tpl.match(/role="tab"/g) || []).length, 4);
+  // Featured (2026-12-07) is the first tab and, like Translations, 2027 design only.
+  assert.match(tpl, /role="tablist"[^>]*>\s*\{\{#> flip\/new\}\}<button type="button" role="tab"[^>]*data-k="featured">Featured<\/button>\{\{\/flip\/new\}\}/);
+  assert.match(tpl, /\{\{#> flip\/new\}\}\s*<div role="tabpanel"[^>]*id="res-panel-featured"[^>]*hidden/);
   // Books (2026-12-07) is 2027 design only until the flip: its tab and panel are flip/new markup.
   assert.match(tpl, /\{\{#> flip\/new\}\}<button type="button" role="tab"[^>]*data-k="editions">Books<\/button>\{\{\/flip\/new\}\}/);
   assert.match(tpl, /\{\{#> flip\/new\}\}\s*<div role="tabpanel"[^>]*id="res-panel-editions"[^>]*hidden/);

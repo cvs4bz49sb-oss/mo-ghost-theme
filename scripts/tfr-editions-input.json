@@ -5,6 +5,73 @@
       "short": "Popular Patristics",
       "p": "St Vladimir's Seminary Press"
     },
+    "fotc": {
+      "t": "The Fathers of the Church",
+      "short": "Fathers of the Church",
+      "p": "Catholic University of America Press"
+    },
+    "fotcmc": {
+      "t": "The Fathers of the Church, Mediaeval Continuation",
+      "short": "Mediaeval Continuation",
+      "p": "Catholic University of America Press"
+    },
+    "rhb": {
+      "t": "Reformation Heritage Books",
+      "short": "Reformation Heritage Books",
+      "p": "Reformation Heritage Books",
+      "num": false
+    },
+    "davenant": {
+      "t": "Davenant Press",
+      "short": "Davenant Press",
+      "p": "Davenant Press",
+      "num": false
+    },
+    "berith": {
+      "t": "Berith Press",
+      "short": "Berith Press",
+      "p": "Berith Press",
+      "num": false
+    },
+    "pp": {
+      "t": "Puritan Paperbacks",
+      "short": "Puritan Paperbacks",
+      "p": "Banner of Truth",
+      "num": false,
+      "kind": "edition"
+    },
+    "csc": {
+      "t": "Crossway Short Classics",
+      "short": "Crossway Short Classics",
+      "p": "Crossway",
+      "num": false
+    },
+    "lithos": {
+      "t": "Lithos",
+      "short": "Lithos",
+      "p": "Lithos",
+      "num": false
+    },
+    "crossway": {
+      "t": "Crossway",
+      "short": "Crossway",
+      "p": "Crossway",
+      "num": false
+    },
+    "toc": {
+      "t": "Theologians on the Christian Life",
+      "short": "Theologians on the Christian Life",
+      "p": "Crossway",
+      "num": false,
+      "kind": "study"
+    },
+    "bhtf": {
+      "t": "B&H Theological Foundations",
+      "short": "Theological Foundations",
+      "p": "B&H Academic",
+      "num": false,
+      "kind": "study"
+    },
     "vsc": {
       "t": "Vintage Spiritual Classics",
       "short": "Vintage Spiritual Classics",
@@ -41,6 +108,13 @@
           "l": "On the Priesthood"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7077/images/3736/PBPRIEJO__18093__75937.1339570934.1280.1280.jpg?c=2",
       "cover": "pps-001.webp",
       "cw": 240,
@@ -67,6 +141,13 @@
           "r": "",
           "l": "Sermon Upon Ordination as Presbyter"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/11009/images/8247/sermons_from_the_life_front_cover_720__75248.1701889008.1280.1280.jpg?c=2",
       "cover": "pps-002.webp",
@@ -139,6 +220,13 @@
           "p": "453"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/11057/images/8643/Sermons_on_the_Life_of_Christ_CVR_front_cover__51617.1745432539.1280.1280.png?c=2",
       "cover": "pps-003.webp",
       "cw": 240,
@@ -200,6 +288,14 @@
           "p": "2043"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/11031/images/8314/Screenshot_2024-04-23_at_12.22.35_PM__81735.1713889439.1280.1280.png?c=2",
       "cover": "pps-004.webp",
       "cw": 240,
@@ -221,6 +317,11 @@
       "y": 2026,
       "isbn13": "9780881418033",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/11089/images/9727/Cain_and_Abel_front__63070.1783451750.1280.1280.png?c=2",
       "cover": "pps-005.webp",
       "cw": 240,
@@ -247,6 +348,13 @@
           "r": "",
           "l": "Refutations of the Iconoclasts"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "medieval"
       ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7069/images/3014/PB-HOICTH__31447__98844.1339549800.1280.1280.jpg?c=2",
       "cover": "pps-006.webp",
@@ -303,6 +411,13 @@
           "l": "How to Choose a Wife"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7057/images/8709/PPS_7_On_Marriage_and_family_life_front_cover__55989.1747679762.1280.1280.png?c=2",
       "cover": "pps-007.webp",
       "cw": 240,
@@ -330,6 +445,13 @@
           "l": "Works of Germanus",
           "p": "383"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7065/images/9132/On_the_Divine_Liturgy_front_cover__10144.1772583988.1280.1280.png?c=2",
       "cover": "pps-008.webp",
@@ -359,6 +481,13 @@
           "p": "963"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10675/images/7540/On_Wealth_and_Poverty_FRONT_COVER_PNG__90466.1602784160.1280.1280.png?c=2",
       "cover": "pps-009.webp",
       "cw": 240,
@@ -379,6 +508,11 @@
       "y": 1990,
       "isbn13": "9780881410761",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/6983/images/10023/Hymns-on-Paradise_front_cover__69011.1791240508.1280.1280.jpg?c=2",
       "cover": "pps-010.webp",
       "cw": 240,
@@ -399,6 +533,11 @@
       "y": 1989,
       "isbn13": "9780881410778",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7054/images/3007/PBASLIIS__57121__16298.1339549799.1280.1280.jpg?c=2",
       "cover": "pps-011.webp",
       "cw": 240,
@@ -425,6 +564,13 @@
           "r": "",
           "l": "On the Soul and the Resurrection"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7078/images/3737/PBSOREGR__81489__04854.1339570934.1280.1280.jpg?c=2",
       "cover": "pps-012.webp",
@@ -453,6 +599,13 @@
           "l": "On the Unity of Christ"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7079/images/3738/PBUNCHCY__70486__35568.1339570934.1280.1280.jpg?c=2",
       "cover": "pps-013.webp",
       "cw": 240,
@@ -473,6 +626,11 @@
       "y": 1995,
       "isbn13": "9780881411423",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "medieval"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7073/images/8109/PPS_14_On_the_Mystical_Life_front_cover__94260.1684508844.1280.1280.png?c=2",
       "cover": "pps-014.webp",
       "cw": 240,
@@ -493,6 +651,11 @@
       "y": 0,
       "isbn13": "9780881411430",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "medieval"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7074/images/8806/On_the_Mystical_Life_2_CVR_front_cover__88334.1767807175.1280.1280.png?c=2",
       "cover": "pps-015.webp",
       "cw": 240,
@@ -513,6 +676,11 @@
       "y": 0,
       "isbn13": "9780881411447",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "medieval"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7075/images/8798/On_the_Mystical_Life_3_CVR_front_cover_1__65196.1753297555.1280.1280.jpg?c=2",
       "cover": "pps-016.webp",
       "cw": 240,
@@ -539,6 +707,13 @@
           "r": "",
           "l": "Demonstration of the Apostolic Preaching"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Eastern Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7060/images/3010/PBAPPRIR__29933__30649.1339549799.1280.1280.jpg?c=2",
       "cover": "pps-017.webp",
@@ -608,6 +783,15 @@
           "p": "719"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Eastern Fathers",
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic",
+        "medieval"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7066/images/3725/PBDOMADA__10945__39838.1339570933.1280.1280.jpg?c=2",
       "cover": "pps-018.webp",
       "cw": 240,
@@ -628,6 +812,11 @@
       "y": 1998,
       "isbn13": "9780881411843",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7071/images/8188/Screenshot_2023-08-31_at_11.31.47_AM__57197.1693496045.1280.1280.png?c=2",
       "cover": "pps-019.webp",
       "cw": 240,
@@ -655,6 +844,13 @@
           "l": "Letters I-XLV",
           "p": "459"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/11084/images/9461/SVS_PPS_ChristologicalLetters_front_cover_1__99497.1775661129.1280.1280.png?c=2",
       "cover": "pps-020.webp",
@@ -703,6 +899,13 @@
           "p": "71"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7056/images/7967/On_God_and_Man_Front_Cover__88304.1673986980.1280.1280.jpg?c=2",
       "cover": "pps-021.webp",
       "cw": 240,
@@ -729,6 +932,13 @@
           "r": "",
           "l": "Chapters on Love"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/11090/images/9729/Four_Hundred_Chapters_front__77994.1783452862.1280.1280.png?c=2",
       "cover": "pps-022.webp",
@@ -789,6 +999,13 @@
           "p": "175"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7055/images/8436/PPS_23_On_God_and_Christ_front_cover__41819.1736201908.1280.1280.png?c=2",
       "cover": "pps-023.webp",
       "cw": 240,
@@ -815,6 +1032,13 @@
           "r": "",
           "l": "Against Those Who Attack the Divine Images"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7151/images/9056/Three_Treatises_on_the_Divine_Images_front_cover__46619.1768510344.1280.1280.png?c=2",
       "cover": "pps-024.webp",
@@ -859,6 +1083,13 @@
           "p": "65"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7063/images/9070/25_On_the_Cosmic_Mystery_front_cover__14995.1768521612.1280.1280.png?c=2",
       "cover": "pps-025.webp",
       "cw": 240,
@@ -887,6 +1118,13 @@
           "l": "Letters I-CXXIV"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Eastern Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7014/images/3673/PB-LEFRBA__48775__97933.1339570931.1280.1280.jpg?c=2",
       "cover": "pps-026.webp",
       "cw": 240,
@@ -911,6 +1149,11 @@
       "y": 2004,
       "isbn13": "9780881412567",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
       "cover": "pps-027.webp",
       "cw": 240,
       "ch": 349
@@ -930,6 +1173,11 @@
       "y": 2004,
       "isbn13": "9780881412574",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7505/images/9772/PPS_28_St_Macarius_the_Spiritbearer_front_cover__16623.1783520042.1280.1280.jpg?c=2",
       "cover": "pps-028.webp",
       "cw": 240,
@@ -970,6 +1218,14 @@
           "r": "",
           "l": "On Prayer (Origen)"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7144/images/9116/PPS_29_On_the_lords_prayer_front_cover__02674.1772583112.1280.1280.png?c=2",
       "cover": "pps-029.webp",
@@ -1034,6 +1290,13 @@
           "r": "",
           "l": "Longer Rules"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/8255/images/4623/PB-HUCOBA__00149__20755.1339570974.1280.1280.jpg?c=2",
       "cover": "pps-030.webp",
@@ -1154,6 +1417,14 @@
           "l": "Letters"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7539/images/4137/PB-CUSAJO__32989__39760.1339570951.1280.1280.jpg?c=2",
       "cover": "pps-031.webp",
       "cw": 240,
@@ -1200,6 +1471,13 @@
           "l": "The Unity of the Catholic Church"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/8589/images/4935/PB-CHSTCY__91919__71999.1339570985.1280.1280.jpg?c=2",
       "cover": "pps-032.webp",
       "cw": 240,
@@ -1238,6 +1516,13 @@
           "p": "1109"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/8590/images/3455/PB-CHSLCY__16463__33475.1339549873.1280.1280.jpg?c=2",
       "cover": "pps-033.webp",
       "cw": 240,
@@ -1264,6 +1549,13 @@
           "r": "",
           "l": "Pastoral Rule"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/8641/images/8847/Book_of_pastoral_rule_25_05861.100_CVR_front_cover__82181.1756247786.1280.1280.png?c=2",
       "cover": "pps-034.webp",
@@ -1317,6 +1609,14 @@
           "l": "Sermons on the Conception of the Virgin and on the Holy Innocents",
           "p": "1479"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic",
+        "medieval"
       ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9186/images/6518/index__74820.1446057926.1280.1280.jpg?c=2",
       "cover": "pps-035.webp",
@@ -1375,6 +1675,13 @@
           "l": "On Holy Pascha"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/8894/images/8931/Festal_Orations_front_cover__15420.1763413456.1280.1280.png?c=2",
       "cover": "pps-036.webp",
       "cw": 240,
@@ -1403,6 +1710,13 @@
           "l": "Works of Mark the Monk",
           "p": "907"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover": "pps-037.webp",
       "cw": 240,
@@ -1450,6 +1764,13 @@
           "l": "On Mercy and Justice (Pseudo-Basil)"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9177/images/5337/new_image__17241.1348602484.1280.1280.jpg?c=2",
       "cover": "pps-038.webp",
       "cw": 240,
@@ -1470,6 +1791,11 @@
       "y": 2010,
       "isbn13": "9780881410549",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9173/images/6517/index__29548.1445014057.1280.1280.jpg?c=2",
       "cover": "pps-039.webp",
       "cw": 240,
@@ -1498,6 +1824,13 @@
           "p": "508"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9172/images/5326/new_image__25681.1347457675.1280.1280.jpg?c=2",
       "cover": "pps-040.webp",
       "cw": 240,
@@ -1525,6 +1858,13 @@
           "l": "Epistle of Barnabas"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9184/images/7591/PPS_41_on_the_two_ways__86070.1610657317.1280.1280.jpg?c=2",
       "cover": "pps-041.webp",
       "cw": 240,
@@ -1551,6 +1891,13 @@
           "r": "",
           "l": "On the Holy Spirit"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9151/images/8594/Cover_On-the-Holy-Spirit_front_cover__87837.1742520863.1280.1280.png?c=2",
       "cover": "pps-042.webp",
@@ -1594,6 +1941,14 @@
           "l": "On the Holy Spirit (Didymus, in Greek)"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9139/images/9537/PPS_43_works_on_the_spirit_5x7_front_cover__89455.1777916359.1280.1280.png?c=2",
       "cover": "pps-043.webp",
       "cw": 240,
@@ -1621,6 +1976,13 @@
           "l": "On the Incarnation of the Word"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9067/images/7805/9780881414097__90583.1646950793.1280.1280.png?c=2",
       "cover": "pps-044.webp",
       "cw": 240,
@@ -1642,6 +2004,11 @@
       "y": 2012,
       "isbn13": "9780881414219",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9207/images/5374/TreasureHouse__55503.1352221372.1280.1280.jpg?c=2",
       "cover": "pps-045.webp",
       "cw": 240,
@@ -1668,6 +2035,13 @@
           "r": "Biblical poems",
           "l": "Dogmatic Poems"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9248/images/5419/PoemsScrip__92306.1355859125.1280.1280.jpg?c=2",
       "cover": "pps-046.webp",
@@ -1757,6 +2131,13 @@
           "l": "Homily against the Sabellians, Anomoians, and Pneumatomachians"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9249/images/5421/DoctrinePractise__70160.1355861357.1280.1280.jpg?c=2",
       "cover": "pps-047.webp",
       "cw": 240,
@@ -1841,6 +2222,14 @@
           "l": "Homilies of Gregory Palamas"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic",
+        "medieval"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9453/images/5658/Front_Cover_Light_on_the_Mountain__94258.1372772258.1280.1280.jpg?c=2",
       "cover": "pps-048.webp",
       "cw": 240,
@@ -1880,6 +2269,15 @@
           "r": "A selection",
           "l": "Spurious letters of Ignatius"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "English Divines",
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic",
+        "post-reformation"
       ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9493/images/5705/9780881414646__89216.1380309866.1280.1280.jpg?c=2",
       "cover": "pps-049.webp",
@@ -1957,6 +2355,13 @@
           "l": "On the Holy Generation of Christ"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9526/images/8952/On_Fasting_and_Feasts__Saint_Basil_the_Great_front_cover__76690.1763413429.1280.1280.png?c=2",
       "cover": "pps-050.webp",
       "cw": 240,
@@ -1996,6 +2401,13 @@
           "l": "Morals"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9767/images/6046/9780881414936__98038.1417550845.1280.1280.jpg?c=2",
       "cover": "pps-051.webp",
       "cw": 240,
@@ -2029,6 +2441,13 @@
           "l": "Sayings of the Desert Fathers"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9666/images/5914/Give_Me_a_Word_Adjusted_Color_Final__80116.1405521301.1280.1280.jpg?c=2",
       "cover": "pps-052.webp",
       "cw": 240,
@@ -2056,6 +2475,13 @@
           "l": "Chapters on Theology and the Economy"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9921/images/9079/Two_Hundred_Chapters_front_cover__48220.1768575090.1280.1280.png?c=2",
       "cover": "pps-053.webp",
       "cw": 240,
@@ -2076,6 +2502,11 @@
       "y": 2015,
       "isbn13": "9780881415209",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/9920/images/6288/ApTrad2Ed__17873.1434579515.1280.1280.jpg?c=2",
       "cover": "pps-054.webp",
       "cw": 240,
@@ -2103,6 +2534,13 @@
           "l": "Notices and Fragments of Melito"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10241/images/6748/Melito_On_Paschs_Cover__82407.1480701296.1280.1280.jpg?c=2",
       "cover": "pps-055.webp",
       "cw": 240,
@@ -2129,6 +2567,13 @@
           "r": "",
           "l": "Letters to Olympias"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10255/images/6763/9780881415582__46677.1484077084.1280.1280.jpg?c=2",
       "cover": "pps-056.webp",
@@ -2163,6 +2608,13 @@
           "l": "Mystagogical Catecheses"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10296/images/6809/cyrilrereleaseFullFinal_FOR_POSITIONING_ONLY1__43959.1494002732.1280.1280.jpg?c=2",
       "cover": "pps-057.webp",
       "cw": 240,
@@ -2183,6 +2635,11 @@
       "y": 2018,
       "isbn13": "9780881416114",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10429/images/6972/testament_of_the_lord__83079.1544635122.1280.1280.png?c=2",
       "cover": "pps-058.webp",
       "cw": 240,
@@ -2209,6 +2666,13 @@
           "r": "",
           "l": "Mystagogy"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10564/images/9089/On_the_Ecclesiastical_Mystagogy_front_cover__31306.1768589209.1280.1280.png?c=2",
       "cover": "pps-059.webp",
@@ -2237,6 +2701,13 @@
           "l": "Catechetical Oration"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10565/images/7136/Catechetical_Discourse__79808.1565799203.1280.1280.jpg?c=2",
       "cover": "pps-060.webp",
       "cw": 240,
@@ -2257,6 +2728,11 @@
       "y": 2020,
       "isbn13": "9780881416572",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10612/images/7201/HymnsRepentance_full_OL1__37422.1742345073.1280.1280.jpg?c=2",
       "cover": "pps-061.webp",
       "cw": 240,
@@ -2284,6 +2760,13 @@
           "l": "Exact Exposition of the Orthodox Faith"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10766/images/7721/PPS_62_On_the_Orthdox_Faith__20488.1631834108.1280.1280.png?c=2",
       "cover": "pps-062.webp",
       "cw": 240,
@@ -2304,6 +2787,11 @@
       "y": 2022,
       "isbn13": "9780881417029",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10797/images/7798/Headings_on_SPiritual_Knowledge__68896.1645820616.1280.1280.jpg?c=2",
       "cover": "pps-063.webp",
       "cw": 240,
@@ -2367,6 +2855,13 @@
           "l": "Homily for the Empress Flaccilla"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10871/images/7950/OnDeathandEternalLife_front_cover___44169.1670270133.1280.1280.png?c=2",
       "cover": "pps-064.webp",
       "cw": 240,
@@ -2387,6 +2882,11 @@
       "y": 2023,
       "isbn13": "9780881417524",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/10989/images/8194/svs_sarapion5_720__44509.1695992591.1280.1280.png?c=2",
       "cover": "pps-065.webp",
       "cw": 240,
@@ -2493,6 +2993,14 @@
           "l": "The Life of St. Mary the Harlot"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375700194",
       "cover": "vsc-001.webp",
       "cw": 240,
@@ -2513,6 +3021,11 @@
       "y": 1998,
       "isbn13": "9780375700187",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "medieval"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375700187",
       "cover": "vsc-002.webp",
       "cw": 240,
@@ -2533,6 +3046,11 @@
       "y": 1998,
       "isbn13": "9780375700200",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "medieval"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375700200",
       "cover": "vsc-003.webp",
       "cw": 240,
@@ -2560,6 +3078,13 @@
           "l": "Rule of Benedict, with commentaries"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375700170",
       "cover": "vsc-004.webp",
       "cw": 240,
@@ -2578,6 +3103,9 @@
       "y": 1998,
       "isbn13": "9780375700224",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375700224",
       "cover": "vsc-005.webp",
       "cw": 240,
@@ -2605,6 +3133,13 @@
           "l": "The Confessions"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375700217",
       "cover": "vsc-006.webp",
       "cw": 240,
@@ -2623,6 +3158,11 @@
       "y": 1999,
       "isbn13": "9780375705519",
       "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "modern"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375705519",
       "cover": "vsc-009.webp",
       "cw": 240,
@@ -2662,6 +3202,13 @@
           "p": "5"
         }
       ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375705489",
       "cover": "vsc-010.webp",
       "cw": 240,
@@ -2680,6 +3227,9 @@
       "y": 2000,
       "isbn13": "9780375724947",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375724947",
       "cover": "vsc-012.webp",
       "cw": 240,
@@ -2700,6 +3250,11 @@
       "y": 2000,
       "isbn13": "9780375724923",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "reformation"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375724923",
       "cover": "vsc-013.webp",
       "cw": 240,
@@ -2718,6 +3273,11 @@
       "y": 2001,
       "isbn13": "9780375727320",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "modern"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375727320",
       "cover": "vsc-015.webp",
       "cw": 240,
@@ -2736,6 +3296,11 @@
       "y": 2002,
       "isbn13": "9780375725623",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "reformation"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725623",
       "cover": "vsc-016.webp",
       "cw": 240,
@@ -2761,6 +3326,13 @@
           "l": "Weimar Edition, Volume 7"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Lutheran"
+      ],
+      "era": [
+        "reformation"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375713767",
       "cover": "vsc-017.webp",
       "cw": 240,
@@ -2779,6 +3351,11 @@
       "y": 2002,
       "isbn13": "9780375725630",
       "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "post-reformation"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725630",
       "cover": "vsc-018.webp",
       "cw": 240,
@@ -2798,6 +3375,11 @@
       "y": 2003,
       "isbn13": "9780375725722",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "reformation"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725722",
       "cover": "vsc-020.webp",
       "cw": 240,
@@ -2816,6 +3398,11 @@
       "y": 2003,
       "isbn13": "9780375725708",
       "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "modern"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725708",
       "cover": "vsc-021.webp",
       "cw": 240,
@@ -2834,6 +3421,11 @@
       "y": 2003,
       "isbn13": "9780375725661",
       "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "modern"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725661",
       "cover": "vsc-022.webp",
       "cw": 240,
@@ -2865,6 +3457,13 @@
           "l": "Grace Abounding to the Chief of Sinners"
         }
       ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725685",
       "cover": "vsc-023.webp",
       "cw": 240,
@@ -2885,6 +3484,11 @@
       "y": 2004,
       "isbn13": "9780375725647",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "modern"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725647",
       "cover": "vsc-024.webp",
       "cw": 240,
@@ -2903,6 +3507,11 @@
       "y": 2005,
       "isbn13": "9780375725678",
       "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "post-reformation"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725678",
       "cover": "vsc-025.webp",
       "cw": 240,
@@ -3006,6 +3615,13 @@
           "p": "1158"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9781400096480",
       "cover": "vsc-026.webp",
       "cw": 240,
@@ -3027,6 +3643,11 @@
       "y": 2006,
       "isbn13": "9780307277428",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "modern"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780307277428",
       "cover": "vsc-027.webp",
       "cw": 240,
@@ -3129,6 +3750,13 @@
           "p": "1651"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725692",
       "cover": "vsc-028.webp",
       "cw": 240,
@@ -3153,6 +3781,13 @@
           "r": "",
           "l": "On Loving God"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
       ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780375725654",
       "cover": "vsc-029.webp",
@@ -3215,6 +3850,13 @@
           "p": "727"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140444759",
       "cover": "pc-001.webp",
       "cw": 240,
@@ -3242,6 +3884,13 @@
           "r": "",
           "l": "Ecclesiastical History"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140445350",
       "cover": "pc-002.webp",
@@ -3323,6 +3972,14 @@
           "l": "Dialogues"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140435269",
       "cover": "pc-003.webp",
       "cw": 240,
@@ -3356,6 +4013,13 @@
           "l": "Sayings of the Elders (Latin of Pelagius)"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140447316",
       "cover": "pc-004.webp",
       "cw": 240,
@@ -3379,6 +4043,11 @@
       "y": 2025,
       "isbn13": "9780241201374",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780241201374",
       "cover": "pc-005.webp",
       "cw": 240,
@@ -3434,6 +4103,14 @@
           "l": "Lausiac History"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780141441931",
       "cover": "pc-006.webp",
       "cw": 240,
@@ -3460,6 +4137,13 @@
           "r": "",
           "l": "The City of God"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140448948",
       "cover": "pc-007.webp",
@@ -3488,6 +4172,13 @@
           "l": "Confessions"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780143105701",
       "cover": "pc-008.webp",
       "cw": 240,
@@ -3514,6 +4205,13 @@
           "r": "",
           "l": "Confessions"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140441147",
       "cover": "pc-009.webp",
@@ -3542,6 +4240,13 @@
           "l": "The Consolation of Philosophy"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140447804",
       "cover": "pc-010.webp",
       "cw": 240,
@@ -3568,6 +4273,13 @@
           "r": "The Rule, without the commentaries",
           "l": "Rule of Benedict, with commentaries"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140449969",
       "cover": "pc-011.webp",
@@ -3596,6 +4308,13 @@
           "l": "History of the Franks"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140442953",
       "cover": "pc-012.webp",
       "cw": 240,
@@ -3622,6 +4341,13 @@
           "r": "",
           "l": "Life of Columba"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
       ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140444629",
       "cover": "pc-013.webp",
@@ -3664,6 +4390,13 @@
           "l": "Life of Bede"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140445657",
       "cover": "pc-014.webp",
       "cw": 240,
@@ -3699,6 +4432,13 @@
           "l": "Lives of the Abbots of Wearmouth and Jarrow (Bede)"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140447279",
       "cover": "pc-015.webp",
       "cw": 240,
@@ -3733,6 +4473,13 @@
           "l": "The Deeds of Charlemagne (Notker the Stammerer)"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140455052",
       "cover": "pc-016.webp",
       "cw": 240,
@@ -3753,6 +4500,11 @@
       "y": 1966,
       "isbn13": "9780140441697",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "medieval"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140441697",
       "cover": "pc-017.webp",
       "cw": 240,
@@ -3792,6 +4544,13 @@
           "l": "Meditations of Anselm"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140442786",
       "cover": "pc-018.webp",
       "cw": 240,
@@ -3821,6 +4580,13 @@
           "l": "Letters of Abelard and Heloise"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140448993",
       "cover": "pc-019.webp",
       "cw": 240,
@@ -3849,6 +4615,13 @@
           "l": "The Alexiad",
           "p": "59"
         }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [
+        "medieval"
       ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140455274",
       "cover": "pc-020.webp",
@@ -3953,6 +4726,13 @@
           "l": "Citeaux, the early years: the Little Exordium; Admonition of Stephen Harding"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140433562",
       "cover": "pc-021.webp",
       "cw": 240,
@@ -3992,6 +4772,13 @@
           "l": "Letters"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140436044",
       "cover": "pc-022.webp",
       "cw": 240,
@@ -4012,6 +4799,11 @@
       "y": 1998,
       "isbn13": "9780140436327",
       "works": [],
+      "kind": "translation",
+      "trad": [],
+      "era": [
+        "medieval"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140436327",
       "cover": "pc-023.webp",
       "cw": 240,
@@ -4093,6 +4885,13 @@
           "l": "Weimar Edition, volume 32"
         }
       ],
+      "kind": "translation",
+      "trad": [
+        "Lutheran"
+      ],
+      "era": [
+        "reformation"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780143107583",
       "cover": "pc-024.webp",
       "cw": 240,
@@ -4111,6 +4910,11 @@
       "y": 2012,
       "isbn13": "9780143106562",
       "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [
+        "reformation"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780143106562",
       "cover": "pc-025.webp",
       "cw": 240,
@@ -4136,6 +4940,13 @@
           "l": "Poems"
         }
       ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780141191577",
       "cover": "pc-026.webp",
       "cw": 240,
@@ -4160,6 +4971,13 @@
           "r": "",
           "l": "Poems"
         }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
       ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140424409",
       "cover": "pc-027.webp",
@@ -4210,6 +5028,13 @@
           "l": "Devotions upon Emergent Occasions"
         }
       ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780141396712",
       "cover": "pc-028.webp",
       "cw": 240,
@@ -4247,6 +5072,13 @@
           "l": "The First Anniversary"
         }
       ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "reformation"
+      ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140422092",
       "cover": "pc-029.webp",
       "cw": 240,
@@ -4271,6 +5103,13 @@
           "r": "",
           "l": "Grace Abounding to the Chief of Sinners"
         }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
       ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780140432800",
       "cover": "pc-030.webp",
@@ -4302,6 +5141,13 @@
           "r": "",
           "l": "The Pilgrim's Progress, Part 2"
         }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "era": [
+        "post-reformation"
       ],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780141439716",
       "cover": "pc-031.webp",
