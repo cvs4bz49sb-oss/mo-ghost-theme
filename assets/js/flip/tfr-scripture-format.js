@@ -65,7 +65,7 @@
     segs.forEach(([t, l], i) => {
       const s = document.createElement('span');
       s.className = `fx-ql fx-ql--${l}`;
-      s.textContent = (i === 0 ? lead : '') + t + ' ';
+      s.textContent = `${t} `;   // the number sits in the margin, so no space before the first line
       if (i === 0 && sup) s.prepend(sup);
       el.appendChild(s);
     });
