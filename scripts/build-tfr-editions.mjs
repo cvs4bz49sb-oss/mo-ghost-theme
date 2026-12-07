@@ -53,7 +53,8 @@ const clean = (s) => String(s == null ? "" : s).replace(/\s+/g, " ").trim();
 const series = {};
 for (const [k, s] of Object.entries(input.series || {})) {
   if (!/^[a-z]+$/.test(k) || !clean(s.t) || !clean(s.short) || !clean(s.p)) problems.push(`series ${k}: needs t, short and p`);
-  series[k] = { t: clean(s.t), short: clean(s.short), p: clean(s.p) };
+  // num false: the series has no volume numbers; n is then only its order (first publication), and the number is not shown.
+  series[k] = { t: clean(s.t), short: clean(s.short), p: clean(s.p), ...(s.num === false ? { num: false } : {}) };
 }
 
 const books = [];
