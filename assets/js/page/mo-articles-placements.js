@@ -105,7 +105,7 @@
   };
   const absAsset = (p) => { try { return new URL(window.moAssetUrl ? window.moAssetUrl(`/assets/${p}`) : `/assets/${p}`, window.location.href).href; } catch (e) { return ""; } };
   const names = (list) => (list.length > 2 ? `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}` : list.join(" and "));
-  const howMuch = (c, r) => (c === "whole" ? "The whole work" : c === "part" ? r : r ? `Selections: ${r}` : "Selections");
+  const howMuch = (c, r) => (c === "whole" ? "The whole work" : c === "part" ? r : c === "about" ? r || "A study" : r ? `Selections: ${r}` : "Selections");
   register({
     id: "editions",
     label: "Books in print",

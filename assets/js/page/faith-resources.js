@@ -320,7 +320,7 @@
     const fold = (s) => String(s || "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
     const terms = (q) => fold(q).match(/[a-z0-9]+/g) || [];
     const names = (l) => (l.length > 2 ? `${l.slice(0, -1).join(", ")} and ${l[l.length - 1]}` : l.join(" and "));
-    const howMuch = (c, r) => (c === "whole" ? "the whole work" : c === "part" ? r : c === "about" ? "a study" : r ? `selections: ${r}` : "selections");
+    const howMuch = (c, r) => (c === "whole" ? "the whole work" : c === "part" ? r : c === "about" ? (r || "a study") : r ? `selections: ${r}` : "selections");
     const asset = (p) => (window.moAssetUrl ? window.moAssetUrl(`/assets/${p}`) : `/assets/${p}`);
     // A Patrologia Latina work (pld-) only honours a page anchor with every part loaded (pldpart=all); the reader adds it itself and loses the jump.
     const reader = (slug, p) => `/the-faith-received/read/?w=${encodeURIComponent(slug)}${p && slug.startsWith("pld-") ? "&pldpart=all" : ""}${p ? `#b${encodeURIComponent(p)}-0` : ""}`;
