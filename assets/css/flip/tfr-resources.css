@@ -141,5 +141,3 @@ html.flip-2027 .fr-res .fr-ed-sel select:focus-visible { outline: 2px solid var(
   html.flip-2027 .fr-res .fr-ed-sel { flex: 1 1 100% }
   html.flip-2027 .fr-res .fr-ed-sel select { width: 100%; min-width: 0 }
 }
-/* Amazon Associates disclosure, required wherever tagged links appear (Books and Featured tabs). */
-html.flip-2027 .fr-res .fr-ed-disclose { margin: 28px 0 0; font-size: var(--t-s); color: var(--t-fg-2) }
