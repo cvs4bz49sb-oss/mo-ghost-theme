@@ -52,6 +52,12 @@
       "p": "Crossway",
       "num": false
     },
+    "rt": {
+      "t": "Reformation Trust",
+      "short": "Reformation Trust",
+      "p": "Reformation Trust",
+      "num": false
+    },
     "lithos": {
       "t": "Lithos",
       "short": "Lithos",
@@ -17354,6 +17360,41 @@
       "cover": "csc-012.webp",
       "cw": 240,
       "ch": 322
+    },
+    {
+      "id": "rt-001",
+      "s": "rt",
+      "n": 1,
+      "t": "A Little Book on the Christian Life",
+      "st": "",
+      "by": [
+        "John Calvin"
+      ],
+      "tr": [
+        "Aaron Clay Denlinger",
+        "Burk Parsons"
+      ],
+      "y": 2017,
+      "isbn13": "9781567697445",
+      "works": [
+        {
+          "w": "calvin-institutes-of-the-christian-religion",
+          "c": "part",
+          "r": "Book 3, chapters 6 to 10",
+          "l": "Institutes of the Christian Religion"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Reformed"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://covers.openlibrary.org/b/isbn/9781567697445-L.jpg",
+      "cover": "rt-001.webp",
+      "cw": 240,
+      "ch": 334
     },
     {
       "id": "lithos-001",
