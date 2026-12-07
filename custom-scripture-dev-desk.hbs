@@ -25,6 +25,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&display=swap">
 <link rel="stylesheet" href="{{asset "css/flip/tfr-core.css"}}&amp;frv=149525c72e38da31" />
 <link rel="stylesheet" href="{{asset "css/flip/tfr-scripture.css"}}&amp;frv=4f683cc3bb2ea74a" />
+{{!-- The Chapter Desk and the Book Desk (?ref=romans.9, ?ref=romans), drawn by js/flip/tfr-passage-desk.js. --}}
+<link rel="stylesheet" href="{{asset "css/flip/tfr-passage-desk.css"}}" />
 {{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/scripture/desk/?ref=<book>.<c>.<v> — the Verse Desk.
@@ -63,6 +65,8 @@
   </div>
 </header>
 {{/flip/new}}
+{{!-- Links from a verse to its Chapter Desk and Book Desk (js/flip/tfr-passage-desk.js fills it). --}}
+{{#> flip/new}}<p class="flip-new container pd-doors" data-pd-doors hidden></p>{{/flip/new}}
 
 
   <div class="container sd-viewbar" data-sd-viewbar>
@@ -74,6 +78,9 @@
   <div class="container sd-desk" data-sd-desk>
     <p class="bible-status" role="status">Loading the Verse Desk&hellip;</p>
   </div>
+  {{!-- The Chapter Desk and the Book Desk. A chapter or a book in ?ref= gets the live chooser above, which
+       js/flip/tfr-passage-desk.js hides before drawing the desk here. --}}
+  {{#> flip/new}}<section class="flip-new pd" data-pd hidden aria-label="Chapter and Book Desk"></section>{{/flip/new}}
 </main>
 
 <script src="{{asset "js/port/scripture-kinds.js"}}&amp;frv=45c55191e1820ff3"></script>
@@ -102,4 +109,5 @@
 {{!-- 2027: the Desk is free to read with an account, like Scripture (Ian, Dec 5), with the same gate and copy. Under flip/new only, so today's Desk stays open. --}}
 {{#> flip/new}}{{> "faith-received/_account-gate" source="feature-gate:tfr-scripture" description="Scripture, the Verse Desk and every citation are free to read with an account."}}{{/flip/new}}
 {{!-- The 2027 design's support band and beta strip, as _beta-band renders them. Only the new half: the old page never had the band. --}}
+{{#> flip/new}}<script defer src="{{asset "js/flip/tfr-passage-desk.js"}}"></script>{{/flip/new}}
 {{#> flip/new}}{{> "flip/tfr-support"}}{{/flip/new}}
