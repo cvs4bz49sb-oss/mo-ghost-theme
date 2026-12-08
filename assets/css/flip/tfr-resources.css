@@ -95,9 +95,10 @@ html.flip-2027 .fr-res .fr-res-link:hover { color: var(--t-madder) }
 /* ============ Translations (2026-12-07) ============
    Two across on a wide screen, one on a phone. Each card: the whole cover in a thin frame at the left, then the series and volume,
    the title (the book on Amazon), who wrote and translated it, the works it translates (each into the reader) and a hollow Amazon button. */
-html.flip-2027 .fr-res .fr-ed-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 0 clamp(24px, 3vw, 40px); margin: 0; padding: 0; border-top: 1px solid var(--t-rule) }
+html.flip-2027 .fr-res .fr-ed-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 clamp(22px, 2.4vw, 32px); margin: 0; padding: 0; border-top: 1px solid var(--t-rule) }
 html.flip-2027 .fr-res #edResults > .fr-ed-list { margin-top: 24px; border-top: 2px solid var(--t-rule-3) }
-html.flip-2027 .fr-res .fr-ed-card { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 0 18px; align-items: start; margin: 0; padding: 22px 0; border-bottom: 1px solid var(--t-rule); content-visibility: auto; contain-intrinsic-size: auto 220px }
+/* Three books to a row on a wide screen (Ian, 2026-12-07) */
+html.flip-2027 .fr-res .fr-ed-card { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 0 18px; align-items: start; margin: 0; padding: 22px 0; border-bottom: 1px solid var(--t-rule); content-visibility: auto; contain-intrinsic-size: auto 220px }
 html.flip-2027 .fr-res .fr-ed-card--nocover { grid-template-columns: minmax(0, 1fr) }
 html.flip-2027 .fr-res .fr-ed-cover { display: block; padding: 5px; border: 1px solid var(--t-rule-2); border-radius: 6px; background: none }
 html.flip-2027 .fr-res .fr-ed-cover img { display: block; width: 100%; height: auto; border-radius: 3px }
