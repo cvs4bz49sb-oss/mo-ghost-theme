@@ -349,6 +349,13 @@
       "short": "Holman Handbooks",
       "p": "Holman Bible Publishers",
       "num": false
+    },
+    "wax": {
+      "t": "Trevin Wax",
+      "short": "Trevin Wax",
+      "p": "B&H Books",
+      "num": false,
+      "bucket": true
     }
   },
   "books": [
@@ -51674,6 +51681,128 @@
       "cover": "csbhb-004.webp",
       "cw": 240,
       "ch": 282
+    },
+    {
+      "id": "wax-001",
+      "s": "wax",
+      "n": 1,
+      "t": "Psalms in 30 Days",
+      "st": "CSB Edition",
+      "by": [
+        "Trevin Wax"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781087749020",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "B&H Publishing Group",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.bhpublishinggroup.com/wp-content/uploads/2021/01/9781087749020-scaled-1024x1024.png",
+      "sc": [
+        "psalms"
+      ],
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "wax-001.webp",
+      "cw": 240,
+      "ch": 291
+    },
+    {
+      "id": "wax-002",
+      "s": "wax",
+      "n": 2,
+      "t": "Life of Jesus in 30 Days",
+      "st": "CSB Edition",
+      "by": [
+        "Trevin Wax"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781087780924",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "B&H Publishing Group",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://assets.lifeway.com/image/upload/d_noimage.jpg/c_limit,w_3840/f_auto/q_auto/v1/9781087780924?_a=BAVMn6ID0",
+      "sc": [
+        "matthew",
+        "mark",
+        "luke",
+        "john"
+      ],
+      "tp": [
+        "de-oratione",
+        "de-christo"
+      ],
+      "cover": "wax-002.webp",
+      "cw": 240,
+      "ch": 334
+    },
+    {
+      "id": "wax-003",
+      "s": "wax",
+      "n": 3,
+      "t": "Letters of Paul in 30 Days",
+      "st": "CSB Edition",
+      "by": [
+        "Trevin Wax"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781430094845",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "B&H Publishing Group",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.bhpublishinggroup.com/wp-content/uploads/2023/08/9781430094845-1024x1024.png",
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "wax-003.webp",
+      "cw": 240,
+      "ch": 285
+    },
+    {
+      "id": "wax-004",
+      "s": "wax",
+      "n": 4,
+      "t": "The Lord Is My Light",
+      "st": "A Liturgy for Daily Prayer",
+      "by": [
+        "Trevin Wax"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9798384547884",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "B&H Publishing Group",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.bhpublishinggroup.com/wp-content/uploads/2026/01/9798384547884-1024x1024.png",
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "wax-004.webp",
+      "cw": 240,
+      "ch": 300
     }
   ]
 }
