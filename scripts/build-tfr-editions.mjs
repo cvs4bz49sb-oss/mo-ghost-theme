@@ -33,8 +33,9 @@ const KIND = { translation: "t", edition: "e", study: "s" };
 const SUBS = new Set(["biography", "study", "retelling"]);
 const CREDIT = new Set(["Translated and edited by", "Edited by", "Adapted by", "Abridged by", "Compiled by", "Illustrated by"]);
 const ERAS = new Set(["patristic", "medieval", "reformation", "post-reformation", "modern"]);
-// A guard against a runaway build, not a page budget: the file is fetched gzipped (about 60 KB at 791 books, Dec 7).
-const MAX_BYTES = 640 * 1024;
+// A guard against a runaway build, not a page budget: the file is fetched gzipped (about 104 KB at 992 books with Scripture and
+// topics, Dec 7). Past about 1,500 books, split it (Books tab list vs. the work, Scripture and topic indexes) rather than raise this.
+const MAX_BYTES = 1024 * 1024;
 
 const input = JSON.parse(readFileSync(rel(IN), "utf8"));
 const problems = [];
@@ -62,9 +63,23 @@ const series = {};
 for (const [k, s] of Object.entries(input.series || {})) {
   if (!/^[a-z][a-z0-9]*$/.test(k) || !clean(s.t) || !clean(s.short) || !clean(s.p)) problems.push(`series ${k}: needs t, short and p`);
   // num false: the series has no volume numbers; n is then only its order (first publication), and the number is not shown.
-  series[k] = { t: clean(s.t), short: clean(s.short), p: clean(s.p), ...(s.num === false ? { num: false } : {}) };
+  // bucket: a shelf that gathers one author's books (Jen Wilkin), not a publisher's series; it is not offered as a series.
+  series[k] = { t: clean(s.t), short: clean(s.short), p: clean(s.p), ...(s.num === false ? { num: false } : {}), ...(s.bucket ? { bucket: true } : {}) };
   if (s.kind !== undefined && !KIND[s.kind]) problems.push(`series ${k}: kind must be translation, edition or study`);
 }
+
+// Scripture and topics (Ian, 2026-12-07): a book's sc refs ("genesis", "genesis.3", "genesis.1-11") use the reader's book slugs and
+// chapter counts (scripture-dev-core.js); its tp ids are loci.json topics. Both put the book on Scripture and topic pages.
+const BIBLE = (() => {
+  const src = readFileSync(rel("assets/js/page/scripture-dev-core.js"), "utf8");
+  const m = new Map();
+  for (const [, slug, name, ch] of src.matchAll(/\["([a-z0-9-]+)", "([^"]+)", (\d+)(?:, "[^"]*")?\]/g)) if (!m.has(slug)) m.set(slug, { name, ch: Number(ch), i: m.size });
+  return m;
+})();
+const LOCI = new Map(JSON.parse(readFileSync(rel("assets/data/faith-received/loci.json"), "utf8")).parts.flatMap((p) => p.loci.map((l) => [l.id, [l.label, p.label]])));
+const SC = /^([a-z0-9-]+)(?:\.(\d+)(?:-(\d+))?)?$/;
+const usedBooks = new Set();
+const usedTopics = new Set();
 
 const books = [];
 const byWork = {};
@@ -132,6 +147,16 @@ for (const b of input.books || []) {
   for (const e of b.era || []) if (!ERAS.has(e)) problems.push(`${where}: unknown era ${e}`);
   if (k === "s" && b.sub && !SUBS.has(b.sub)) problems.push(`${where}: a contemporary book's type must be biography, study or retelling`);
   if (b.family !== undefined && typeof b.family !== "boolean") problems.push(`${where}: family must be true or false`);
+  const sc = [];
+  for (const ref of b.sc || []) {
+    const m = SC.exec(ref), bk = m && BIBLE.get(m[1]);
+    const c1 = m && m[2] ? Number(m[2]) : 0, c2 = m && m[3] ? Number(m[3]) : c1;
+    if (!bk || c1 > bk.ch || c2 > bk.ch || c2 < c1 || (m[2] && c1 < 1)) { problems.push(`${where}: bad Scripture ref ${ref}`); continue; }
+    usedBooks.add(m[1]);
+    sc.push(ref);
+  }
+  const tp = [];
+  for (const id of b.tp || []) { if (!LOCI.has(id)) problems.push(`${where}: unknown topic ${id}`); else { usedTopics.add(id); tp.push(id); } }
   books.push({
     id: b.id, s: b.s, n: b.n, t: clean(b.t), st: clean(b.st), by: b.by.map(clean), tr: (b.tr || []).map(clean), ...((b.cr || []).length ? { cr: b.cr.map(([v, n]) => [v, n.map(clean)]) } : {}), y: b.y,
     i13, u, c, cw: c ? b.cw : 0, ch: c ? b.ch : 0, w, k,
@@ -141,6 +166,7 @@ for (const b of input.books || []) {
     // fm: for children and families (the Children & Families filter).
     ...(b.family ? { fm: 1 } : {}),
     td: (b.trad || []).map(clean), er: b.era || [],
+    ...(sc.length ? { sc } : {}), ...(tp.length ? { tp } : {}),
   });
 }
 books.sort((x, y) => (x.s < y.s ? -1 : x.s > y.s ? 1 : x.n - y.n));
@@ -148,8 +174,10 @@ books.forEach((b, i) => b.w.forEach(([slug]) => (byWork[slug] ||= []).push(i)));
 
 const out = {
   v: 1,
-  note: `Built by scripts/build-tfr-editions.mjs from ${IN}. Do not edit by hand. Published translations of the library's works. Book keys: k kind (t translation, e edition of an English work, s contemporary), sb a contemporary book's type (biography, study, retelling), set [name, vol, of], pub publisher when not the series', td traditions, er eras, s series, n volume, t title, st subtitle, by authors, tr translators, y year, i13 ISBN-13, u Amazon link, c cover, w [work slug, coverage, which part, link label, reader page where the part begins (when it is inside a larger work)]. byWork: work slug -> book indexes.`,
+  note: `Built by scripts/build-tfr-editions.mjs from ${IN}. Do not edit by hand. Published translations of the library's works. Book keys: k kind (t translation, e edition of an English work, s contemporary), sb a contemporary book's type (biography, study, retelling), set [name, vol, of], pub publisher when not the series', td traditions, er eras, s series, n volume, t title, st subtitle, by authors, tr translators, y year, i13 ISBN-13, u Amazon link, c cover, w [work slug, coverage, which part, link label, reader page where the part begins (when it is inside a larger work)], sc Scripture ("book", "book.chapter" or "book.first-last"), tp topics (loci ids). byWork: work slug -> book indexes. bible: [slug, name, ot|nt|ap] for the books of the Bible the books treat, in canonical order. topics: [id, label, part] in loci order.`,
   series,
+  bible: [...usedBooks].map((k) => [k, BIBLE.get(k)]).sort((a, b) => a[1].i - b[1].i).map(([k, v]) => [k, v.name, v.i < 39 ? "ot" : v.i < 66 ? "nt" : "ap"]),
+  topics: [...LOCI].filter(([id]) => usedTopics.has(id)).map(([id, [label, part]]) => [id, label, part]),
   books,
   byWork,
 };
@@ -174,6 +202,7 @@ if (process.argv.includes("--live")) {
 
 report.unshift(
   `${books.length} books, ${Object.keys(byWork).length} works, ${links} links (whole ${cov.whole}, part ${cov.part}, selection ${cov.selection})`,
+  `  Scripture on ${books.filter((b) => b.sc).length} books (${usedBooks.size} books of the Bible), topics on ${books.filter((b) => b.tp).length} (${usedTopics.size} topics)`,
   `  no library work yet: ${noWorks.length ? noWorks.join(", ") : "none"}`,
   `  no cover: ${noCover.length ? noCover.join(", ") : "none"}`,
   `  ${Buffer.byteLength(json).toLocaleString("en-US")} bytes`,
