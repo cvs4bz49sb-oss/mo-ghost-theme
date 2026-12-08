@@ -369,13 +369,22 @@
       const cover = b.c
         ? `<a class="fr-ed-cover" href="${esc(href)}" target="_blank" rel="${relOf(href)}" tabindex="-1" aria-hidden="true"><img src="${esc(asset(b.c))}" width="${Number(b.cw)}" height="${Number(b.ch)}" alt="" loading="lazy" decoding="async"></a>`
         : "";
-      const by = [names(b.by), b.tr.length ? `Translated by ${names(b.tr)}` : "", ...(b.cr || []).map(([v, n]) => `${v} ${names(n)}`), b.y ? String(b.y) : ""].filter(Boolean).join(" · ");
+      // A long author list (a homily anthology names nine Fathers) is cut to three and "N others" on the card; search still reads them all.
+      const few = (l) => (l.length > 4 ? `${l.slice(0, 3).join(", ")} and ${l.length - 3} others` : names(l));
+      const by = [few(b.by), b.tr.length ? `Translated by ${names(b.tr)}` : "", ...(b.cr || []).map(([v, n]) => `${v} ${names(n)}`), b.y ? String(b.y) : ""].filter(Boolean).join(" · ");
       // The note says how much of the work; it is left off when it only repeats the link's own words.
       const works = b.w.map(([slug, c, r, l, p]) => {
         const how = howMuch(c, r);
         const note = how && how.toLowerCase() !== l.toLowerCase() ? ` <span class="fr-ed-how">(${esc(how)})</span>` : "";
         return `<li><a href="${esc(reader(slug, p))}">${highlight(l, ts)}</a>${note}</li>`;
-      }).join("");
+      });
+      // A book that serves many works (a book of the Desert Fathers lists nine) made its whole row of cards tall and left gaps beside it
+      // (Ian, 2026-12-07). Three show; the rest fold under "N more in the library", open when the search matched one of them.
+      const FOLD = 3;
+      const shownWorks = works.slice(0, FOLD).join("");
+      const rest = works.slice(FOLD);
+      const restOpen = rest.some((x) => x.includes("<mark"));
+      const more = rest.length ? `<details class="fr-ed-more"${restOpen ? " open" : ""}><summary>${rest.length} more in the library</summary><ul class="fr-ed-works">${rest.join("")}</ul></details>` : "";
       return [
         `<li class="fr-ed-card${b.c ? "" : " fr-ed-card--nocover"}">`,
         cover,
@@ -384,7 +393,7 @@
         `<${h} class="fr-ed-t">${highlight(b.t, ts)}</${h}>`,
         b.st ? `<p class="fr-ed-st">${highlight(b.st, ts)}</p>` : "",
         `<p class="fr-ed-by">${highlight(by, ts)}</p>`,
-        works ? `<ul class="fr-ed-works" aria-label="In the library">${works}</ul>` : "",
+        shownWorks ? `<ul class="fr-ed-works" aria-label="In the library">${shownWorks}</ul>${more}` : "",
         href ? `<a class="t-btn fr-ed-buy" href="${esc(href)}" target="_blank" rel="${relOf(href)}">${esc(AMAZON.test(href) ? "Buy on Amazon" : `Buy from ${pubOf(b)}`)}<span class="fr-res-sr">: ${esc(b.t)}, opens in a new tab</span></a>` : "",
         "</div></li>",
       ].join("");
