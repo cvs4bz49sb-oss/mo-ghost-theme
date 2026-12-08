@@ -520,6 +520,20 @@
       "p": "HarperOne",
       "num": false,
       "bucket": true
+    },
+    "reeves": {
+      "t": "Michael Reeves",
+      "short": "Michael Reeves",
+      "p": "IVP Academic",
+      "num": false,
+      "bucket": true
+    },
+    "ward": {
+      "t": "Thomas M. Ward",
+      "short": "Thomas M. Ward",
+      "p": "Word on Fire Academic",
+      "num": false,
+      "bucket": true
     }
   },
   "books": [
@@ -15100,6 +15114,46 @@
       ]
     },
     {
+      "id": "davenant-030",
+      "s": "davenant",
+      "n": 30,
+      "t": "Protestant Social Teaching",
+      "st": "An Introduction",
+      "by": [
+        "Onsi A. Kamel",
+        "Jake Meador",
+        "Joseph Minich"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Onsi A. Kamel",
+            "Jake Meador",
+            "Joseph Minich"
+          ]
+        ]
+      ],
+      "y": 2022,
+      "isbn13": "9781949716139",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/Protestant-Social-Teaching-cover.jpg",
+      "tp": [
+        "de-magistratu",
+        "marriage",
+        "de-virtutibus"
+      ],
+      "cover": "davenant-030.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
       "id": "berith-001",
       "s": "berith",
       "n": 1,
@@ -20479,16 +20533,16 @@
         "post-reformation"
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/8534-01.jpg",
+      "cover": "pp-053.webp",
+      "cw": 240,
+      "ch": 361,
       "sc": [
         "john.6"
       ],
       "tp": [
         "de-evangelio",
         "de-gratia"
-      ],
-      "cover": "pp-053.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "pp-054",
@@ -60482,13 +60536,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/eabaf89d5b1ad5e8cbd0710086fe2acd9ecd5ccf.jpg",
+      "cover": "jgibson-001.webp",
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-christo",
         "de-praedestinatione"
-      ],
-      "cover": "jgibson-001.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "jgibson-002",
@@ -60510,15 +60564,15 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "jgibson-002.webp",
+      "cw": 240,
+      "ch": 356,
       "sc": [
         "malachi"
       ],
       "tp": [
         "de-foedere"
-      ],
-      "cover": "jgibson-002.webp",
-      "cw": 240,
-      "ch": 356
+      ]
     },
     {
       "id": "jgibson-003",
@@ -60569,12 +60623,12 @@
         "reformation"
       ],
       "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Reformation-Worship-Frontcover__29821.1753471446.1280.1280.jpg",
-      "tp": [
-        "de-religione"
-      ],
       "cover": "jgibson-003.webp",
       "cw": 240,
-      "ch": 352
+      "ch": 352,
+      "tp": [
+        "de-religione"
+      ]
     },
     {
       "id": "jgibson-004",
@@ -60632,13 +60686,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Acrostic-of-God-Frontcover__05732.1753471453.1280.1280.jpg",
+      "cover": "jgibson-005.webp",
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-deo",
         "de-attributis-distinctio"
-      ],
-      "cover": "jgibson-005.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "jgibson-006",
@@ -60666,13 +60720,13 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "jgibson-006.webp",
+      "cw": 240,
+      "ch": 335,
       "tp": [
         "de-ecclesia",
         "de-baptismo"
-      ],
-      "cover": "jgibson-006.webp",
-      "cw": 240,
-      "ch": 335
+      ]
     },
     {
       "id": "jgibson-007",
@@ -60694,13 +60748,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/c4dbecf38343ee056d343aac725a9be3faacad33.jpg",
+      "cover": "jgibson-007.webp",
+      "cw": 240,
+      "ch": 407,
       "tp": [
         "de-religione",
         "de-oratione"
-      ],
-      "cover": "jgibson-007.webp",
-      "cw": 240,
-      "ch": 407
+      ]
     },
     {
       "id": "jgibson-008",
@@ -60732,12 +60786,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Acrostic-of-Jesus-Frontcover__60842.1753471453.1280.1280.jpg",
-      "tp": [
-        "de-christo"
-      ],
       "cover": "jgibson-008.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 361,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "jgibson-009",
@@ -60769,13 +60823,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Acrostic-of-Salvation-Frontcover__81130.1753471453.1280.1280.jpg",
+      "cover": "jgibson-009.webp",
+      "cw": 240,
+      "ch": 371,
       "tp": [
         "de-gratia",
         "de-justificatione"
-      ],
-      "cover": "jgibson-009.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "jgibson-010",
@@ -60798,15 +60852,15 @@
       "au": [],
       "era": [],
       "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Isaiah-Front-Cover__72375.1753471435.1280.1280.jpg",
+      "cover": "jgibson-010.webp",
+      "cw": 240,
+      "ch": 360,
       "sc": [
         "isaiah"
       ],
       "tp": [
         "de-evangelio"
-      ],
-      "cover": "jgibson-010.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "jgibson-011",
@@ -60838,12 +60892,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Acrostic-of-Scripture-Frontcover__76503.1753471417.1280.1280.jpg",
-      "tp": [
-        "de-scriptura"
-      ],
       "cover": "jgibson-011.webp",
       "cw": 240,
-      "ch": 384
+      "ch": 384,
+      "tp": [
+        "de-scriptura"
+      ]
     },
     {
       "id": "jgibson-012",
@@ -60866,15 +60920,15 @@
       "au": [],
       "era": [],
       "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/2-Peter-Frontcover__26119.1753471401.1280.1280.jpg",
+      "cover": "jgibson-012.webp",
+      "cw": 240,
+      "ch": 360,
       "sc": [
         "2-peter"
       ],
       "tp": [
         "de-novissimis"
-      ],
-      "cover": "jgibson-012.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "jgibson-013",
@@ -60896,13 +60950,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/31965ecb5453f0db3b6c62783cfc6789c7501267.jpg",
+      "cover": "jgibson-013.webp",
+      "cw": 240,
+      "ch": 329,
       "tp": [
         "de-religione",
         "de-oratione"
-      ],
-      "cover": "jgibson-013.webp",
-      "cw": 240,
-      "ch": 329
+      ]
     },
     {
       "id": "jgibson-014",
@@ -60924,13 +60978,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/c203c8e87d5cfff7332fbb3836e47f8db355ce74.jpg",
+      "cover": "jgibson-014.webp",
+      "cw": 240,
+      "ch": 407,
       "tp": [
         "de-religione",
         "de-oratione"
-      ],
-      "cover": "jgibson-014.webp",
-      "cw": 240,
-      "ch": 407
+      ]
     },
     {
       "id": "jgibson-015",
@@ -60961,13 +61015,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/304b77cd318c93ea6895f48b1441ca642ce18169.jpg",
+      "cover": "jgibson-015.webp",
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-peccato",
         "de-libero-arbitrio"
-      ],
-      "cover": "jgibson-015.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "jgibson-016",
@@ -61056,15 +61110,15 @@
       "au": [],
       "era": [],
       "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Lamentations-frontcover__06366.1753471436.1280.1280.jpg",
+      "cover": "jgibson-018.webp",
+      "cw": 240,
+      "ch": 359,
       "sc": [
         "lamentations"
       ],
       "tp": [
         "de-peccato"
-      ],
-      "cover": "jgibson-018.webp",
-      "cw": 240,
-      "ch": 359
+      ]
     },
     {
       "id": "jgibson-019",
@@ -61163,13 +61217,13 @@
       "era": [
         "reformation"
       ],
+      "cover": "dgibson-002.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-praedestinatione",
         "de-christo"
-      ],
-      "cover": "dgibson-002.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "dgibson-003",
@@ -61191,15 +61245,15 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/484c852f58192ad4d6a0c654924e9bfb6320304e.jpg",
+      "cover": "dgibson-003.webp",
+      "cw": 240,
+      "ch": 393,
       "sc": [
         "ecclesiastes"
       ],
       "tp": [
         "de-novissimis"
-      ],
-      "cover": "dgibson-003.webp",
-      "cw": 240,
-      "ch": 393
+      ]
     },
     {
       "id": "dgibson-004",
@@ -61222,15 +61276,15 @@
       "au": [],
       "era": [],
       "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Ecclesiastes-Cover__30133.1753471423.1280.1280.jpg",
+      "cover": "dgibson-004.webp",
+      "cw": 240,
+      "ch": 362,
       "sc": [
         "ecclesiastes"
       ],
       "tp": [
         "de-novissimis"
-      ],
-      "cover": "dgibson-004.webp",
-      "cw": 240,
-      "ch": 362
+      ]
     },
     {
       "id": "dgibson-005",
@@ -61280,15 +61334,15 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/af89c08e5a1d214be74ac465cd07c1f82b117dba.jpg",
+      "cover": "dgibson-006.webp",
+      "cw": 240,
+      "ch": 368,
       "sc": [
         "psalms.23"
       ],
       "tp": [
         "de-christo"
-      ],
-      "cover": "dgibson-006.webp",
-      "cw": 240,
-      "ch": 368
+      ]
     },
     {
       "id": "dgibson-007",
@@ -61336,12 +61390,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-christo"
-      ],
       "cover": "treat-001.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 361,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "treat-002",
@@ -61362,12 +61416,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-evangelio"
-      ],
       "cover": "treat-002.webp",
       "cw": 240,
-      "ch": 362
+      "ch": 362,
+      "tp": [
+        "de-evangelio"
+      ]
     },
     {
       "id": "treat-003",
@@ -61389,12 +61443,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "treat-003.webp",
       "cw": 240,
-      "ch": 371
+      "ch": 371,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "heartaflame-001",
@@ -61416,13 +61470,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/fcadfafe9782bd4d5635efb6ec96329501b501f0.jpg",
+      "cover": "heartaflame-001.webp",
+      "cw": 240,
+      "ch": 363,
       "tp": [
         "de-sanctificatione",
         "de-religione"
-      ],
-      "cover": "heartaflame-001.webp",
-      "cw": 240,
-      "ch": 363
+      ]
     },
     {
       "id": "willard-001",
@@ -61443,12 +61497,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "willard-001.webp",
       "cw": 240,
-      "ch": 363
+      "ch": 363,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "willard-002",
@@ -61469,16 +61523,16 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "willard-002.webp",
+      "cw": 240,
+      "ch": 349,
       "sc": [
         "matthew.5-7"
       ],
       "tp": [
         "de-evangelio",
         "de-sanctificatione"
-      ],
-      "cover": "willard-002.webp",
-      "cw": 240,
-      "ch": 349
+      ]
     },
     {
       "id": "willard-003",
@@ -61502,13 +61556,13 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "willard-003.webp",
+      "cw": 240,
+      "ch": 371,
       "tp": [
         "de-oratione",
         "de-spiritu-sancto"
-      ],
-      "cover": "willard-003.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "willard-004",
@@ -61531,16 +61585,16 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "willard-004.webp",
+      "cw": 240,
+      "ch": 372,
       "sc": [
         "matthew.5-7"
       ],
       "tp": [
         "de-evangelio",
         "de-sanctificatione"
-      ],
-      "cover": "willard-004.webp",
-      "cw": 240,
-      "ch": 372
+      ]
     },
     {
       "id": "willard-005",
@@ -61563,13 +61617,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://files.tyndale.com/thpdata/images--covers/HiResJPG/978-1-64158-442-5.jpg",
+      "cover": "willard-005.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-sanctificatione",
         "de-homine"
-      ],
-      "cover": "willard-005.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "willard-006",
@@ -61591,12 +61645,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-oratione"
-      ],
       "cover": "willard-006.webp",
       "cw": 240,
-      "ch": 337
+      "ch": 337,
+      "tp": [
+        "de-oratione"
+      ]
     },
     {
       "id": "willard-007",
@@ -61620,13 +61674,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://files.tyndale.com/thpdata/images--covers/HiResJPG/978-1-64158-255-1.jpg",
+      "cover": "willard-007.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-sanctificatione",
         "de-homine"
-      ],
-      "cover": "willard-007.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "willard-008",
@@ -61650,13 +61704,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://files.tyndale.com/thpdata/images--covers/HiResJPG/978-1-57683-730-6.jpg",
+      "cover": "willard-008.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-sanctificatione",
         "de-homine"
-      ],
-      "cover": "willard-008.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "willard-009",
@@ -61680,12 +61734,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://files.tyndale.com/thpdata/images--covers/HiResJPG/978-1-57683-809-9.jpg",
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "willard-009.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 361,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "willard-010",
@@ -61706,12 +61760,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "willard-010.webp",
       "cw": 240,
-      "ch": 362
+      "ch": 362,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "willard-011",
@@ -61732,13 +61786,13 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "willard-011.webp",
+      "cw": 240,
+      "ch": 362,
       "tp": [
         "de-fide",
         "prolegomena"
-      ],
-      "cover": "willard-011.webp",
-      "cw": 240,
-      "ch": 362
+      ]
     },
     {
       "id": "willard-012",
@@ -61767,12 +61821,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-existentia-dei"
-      ],
       "cover": "willard-012.webp",
       "cw": 240,
-      "ch": 367
+      "ch": 367,
+      "tp": [
+        "de-existentia-dei"
+      ]
     },
     {
       "id": "willard-013",
@@ -61794,13 +61848,13 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "willard-013.webp",
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-vita-aeterna",
         "de-novissimis"
-      ],
-      "cover": "willard-013.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "willard-014",
@@ -61822,12 +61876,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "willard-014.webp",
       "cw": 240,
-      "ch": 379
+      "ch": 379,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "willard-015",
@@ -61855,13 +61909,13 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "willard-015.webp",
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-existentia-dei",
         "de-fide"
-      ],
-      "cover": "willard-015.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "willard-016",
@@ -61889,12 +61943,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "willard-016.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 361,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "willard-017",
@@ -61916,16 +61970,16 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "willard-017.webp",
+      "cw": 240,
+      "ch": 366,
       "sc": [
         "psalms.23"
       ],
       "tp": [
         "de-providentia",
         "de-fide"
-      ],
-      "cover": "willard-017.webp",
-      "cw": 240,
-      "ch": 366
+      ]
     },
     {
       "id": "willard-018",
@@ -61957,12 +62011,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://images.routledge.com/common/jackets/crclarge/978036750/9780367502294.jpg",
-      "tp": [
-        "de-virtutibus"
-      ],
       "cover": "willard-018.webp",
       "cw": 240,
-      "ch": 362
+      "ch": 362,
+      "tp": [
+        "de-virtutibus"
+      ]
     },
     {
       "id": "willard-019",
@@ -62009,12 +62063,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-oratione"
-      ],
       "cover": "willard-020.webp",
       "cw": 240,
-      "ch": 372
+      "ch": 372,
+      "tp": [
+        "de-oratione"
+      ]
     },
     {
       "id": "willard-021",
@@ -62036,15 +62090,15 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "willard-021.webp",
+      "cw": 240,
+      "ch": 366,
       "sc": [
         "matthew.13"
       ],
       "tp": [
         "de-evangelio"
-      ],
-      "cover": "willard-021.webp",
-      "cw": 240,
-      "ch": 366
+      ]
     },
     {
       "id": "willard-022",
@@ -62066,15 +62120,695 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "willard-022.webp",
+      "cw": 240,
+      "ch": 296,
       "sc": [
         "matthew.13"
       ],
       "tp": [
         "de-evangelio"
+      ]
+    },
+    {
+      "id": "reeves-001",
+      "s": "reeves",
+      "n": 1,
+      "t": "The Unquenchable Flame",
+      "st": "Discovering the Heart of the Reformation",
+      "by": [
+        "Michael Reeves"
       ],
-      "cover": "willard-022.webp",
+      "tr": [
+        "Mark Dever (foreword)"
+      ],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9781433669316",
+      "works": [
+        {
+          "w": "luther-wa-schriften-1",
+          "c": "about",
+          "r": "",
+          "l": "Weimar Edition, volume 1 (The Ninety-Five Theses)"
+        },
+        {
+          "w": "luther-wa-schriften-18",
+          "c": "about",
+          "r": "",
+          "l": "Weimar Edition, volume 18 (The Bondage of the Will)"
+        },
+        {
+          "w": "calvin-institutes-of-the-christian-religion",
+          "c": "about",
+          "r": "",
+          "l": "Institutes of the Christian Religion"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "pub": "B&H Academic",
+      "trad": [
+        "Lutheran",
+        "Reformed"
+      ],
+      "au": [
+        "Martin Luther",
+        "Huldrych Zwingli",
+        "John Calvin",
+        "Thomas Cranmer"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://www.bhpublishinggroup.com/wp-content/uploads/2018/10/9781433669316-656x1024.png",
+      "cover": "reeves-001.webp",
       "cw": 240,
-      "ch": 296
+      "ch": 375
+    },
+    {
+      "id": "reeves-002",
+      "s": "reeves",
+      "n": 2,
+      "t": "Delighting in the Trinity",
+      "st": "An Introduction to the Christian Faith",
+      "by": [
+        "Michael Reeves"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9780830847075",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-trinitate",
+        "de-deo"
+      ],
+      "cover": "reeves-002.webp",
+      "cw": 240,
+      "ch": 373
+    },
+    {
+      "id": "reeves-003",
+      "s": "reeves",
+      "n": 3,
+      "t": "Enjoy Your Prayer Life",
+      "st": "",
+      "by": [
+        "Michael Reeves"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2014,
+      "isbn13": "9781909611641",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "10Publishing",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "reeves-003.webp",
+      "cw": 240,
+      "ch": 386
+    },
+    {
+      "id": "reeves-004",
+      "s": "reeves",
+      "n": 4,
+      "t": "Adam, the Fall, and Original Sin",
+      "st": "Theological, Biblical, and Scientific Perspectives",
+      "by": [
+        "Hans Madueme",
+        "Michael Reeves"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Hans Madueme",
+            "Michael Reeves"
+          ]
+        ]
+      ],
+      "y": 2014,
+      "isbn13": "9780801039928",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Baker Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9780801039928.jpg?v=1771964793",
+      "sc": [
+        "genesis.2-3",
+        "romans.5"
+      ],
+      "tp": [
+        "de-peccato",
+        "de-homine"
+      ],
+      "cover": "reeves-004.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "reeves-005",
+      "s": "reeves",
+      "n": 5,
+      "t": "Rejoicing in Christ",
+      "st": "",
+      "by": [
+        "Michael Reeves"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9780830840229",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "reeves-005.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "reeves-006",
+      "s": "reeves",
+      "n": 6,
+      "t": "Why the Reformation Still Matters",
+      "st": "",
+      "by": [
+        "Michael Reeves",
+        "Tim Chester"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9781433545313",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-justificatione",
+        "de-scriptura",
+        "de-gratia"
+      ],
+      "cover": "reeves-006.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "reeves-007",
+      "s": "reeves",
+      "n": 7,
+      "t": "Freedom Movement",
+      "st": "500 Years of Reformation",
+      "by": [
+        "Michael Reeves"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9781911272489",
+      "works": [
+        {
+          "w": "luther-wa-schriften-1",
+          "c": "about",
+          "r": "",
+          "l": "Weimar Edition, volume 1 (The Ninety-Five Theses)"
+        }
+      ],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "10Publishing",
+      "trad": [
+        "Lutheran"
+      ],
+      "au": [
+        "Martin Luther"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "tp": [
+        "de-justificatione"
+      ]
+    },
+    {
+      "id": "reeves-008",
+      "s": "reeves",
+      "n": 8,
+      "t": "The Reformation",
+      "st": "What You Need to Know and Why",
+      "by": [
+        "John Stott",
+        "Michael Reeves"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9781683070276",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Hendrickson Publishers",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "reeves-008.webp",
+      "cw": 240,
+      "ch": 397
+    },
+    {
+      "id": "reeves-009",
+      "s": "reeves",
+      "n": 9,
+      "t": "Rejoice and Tremble",
+      "st": "The Surprising Good News of the Fear of the Lord",
+      "by": [
+        "Michael Reeves"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433565328",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-religione"
+      ],
+      "cover": "reeves-009.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "reeves-010",
+      "s": "reeves",
+      "n": 10,
+      "t": "What Does It Mean to Fear the Lord?",
+      "st": "",
+      "by": [
+        "Michael Reeves"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433565366",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-religione"
+      ],
+      "cover": "reeves-010.webp",
+      "cw": 240,
+      "ch": 337
+    },
+    {
+      "id": "reeves-011",
+      "s": "reeves",
+      "n": 11,
+      "t": "Overflow",
+      "st": "How the Joy of the Trinity Inspires Our Mission",
+      "by": [
+        "Michael Reeves"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9780802422613",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Moody Publishers",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-trinitate"
+      ],
+      "cover": "reeves-011.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "reeves-012",
+      "s": "reeves",
+      "n": 12,
+      "t": "Authentic Ministry",
+      "st": "Serving from the Heart",
+      "by": [
+        "Michael Reeves"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781916899506",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Union Publishing",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "reeves-012.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "reeves-013",
+      "s": "reeves",
+      "n": 13,
+      "t": "Gospel People",
+      "st": "A Call for Evangelical Integrity",
+      "by": [
+        "Michael Reeves"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433572937",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-evangelio",
+        "de-ecclesia"
+      ],
+      "cover": "reeves-013.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "reeves-014",
+      "s": "reeves",
+      "n": 14,
+      "t": "Following God Fully",
+      "st": "An Introduction to the Puritans",
+      "by": [
+        "Joel R. Beeke",
+        "Michael Reeves"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781601786524",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Reformation Heritage Books",
+      "trad": [],
+      "au": [],
+      "era": []
+    },
+    {
+      "id": "reeves-015",
+      "s": "reeves",
+      "n": 15,
+      "t": "Right with God",
+      "st": "",
+      "by": [
+        "Michael Reeves"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781739706210",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Union Publishing",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-justificatione"
+      ],
+      "cover": "reeves-015.webp",
+      "cw": 240,
+      "ch": 384
+    },
+    {
+      "id": "reeves-016",
+      "s": "reeves",
+      "n": 16,
+      "t": "God Shines Forth",
+      "st": "How the Nature of God Shapes and Drives the Mission of the Church",
+      "by": [
+        "Michael Reeves",
+        "Daniel Hames"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433575143",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-deo",
+        "de-ecclesia"
+      ],
+      "cover": "reeves-016.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "reeves-017",
+      "s": "reeves",
+      "n": 17,
+      "t": "What Fuels the Mission of the Church?",
+      "st": "",
+      "by": [
+        "Daniel Hames",
+        "Michael Reeves"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433575181",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-deo",
+        "de-ecclesia"
+      ],
+      "cover": "reeves-017.webp",
+      "cw": 240,
+      "ch": 337
+    },
+    {
+      "id": "reeves-018",
+      "s": "reeves",
+      "n": 18,
+      "t": "Evangelical Pharisees",
+      "st": "The Gospel as Cure for the Church's Hypocrisy",
+      "by": [
+        "Michael Reeves"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781433581175",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-evangelio",
+        "de-gratia"
+      ],
+      "cover": "reeves-018.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "reeves-019",
+      "s": "reeves",
+      "n": 19,
+      "t": "Preaching",
+      "st": "A God-Centred Vision",
+      "by": [
+        "Michael Reeves"
+      ],
+      "tr": [
+        "Sinclair B. Ferguson (foreword)"
+      ],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781738432448",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Union Publishing",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-ecclesia",
+        "de-scriptura"
+      ],
+      "cover": "reeves-019.webp",
+      "cw": 240,
+      "ch": 337
+    },
+    {
+      "id": "reeves-020",
+      "s": "reeves",
+      "n": 20,
+      "t": "Come You Weary",
+      "st": "Enjoy Christ's Comfort",
+      "by": [
+        "Michael Reeves"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781738432462",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Union Publishing",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "reeves-020.webp",
+      "cw": 240,
+      "ch": 390
+    },
+    {
+      "id": "reeves-021",
+      "s": "reeves",
+      "n": 21,
+      "t": "Guard the Gospel",
+      "st": "The Value and Treasure of Creeds",
+      "by": [
+        "Michael Reeves"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781068394645",
+      "works": [
+        {
+          "w": "nicene-creed",
+          "c": "about",
+          "r": "",
+          "l": "The Nicene Creed"
+        },
+        {
+          "w": "apostles-creed",
+          "c": "about",
+          "r": "",
+          "l": "The Apostles' Creed"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Union Publishing",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-fide"
+      ],
+      "cover": "reeves-021.webp",
+      "cw": 240,
+      "ch": 303
+    },
+    {
+      "id": "ward-001",
+      "s": "ward",
+      "n": 1,
+      "t": "After Stoicism",
+      "st": "Last Words of the Last Roman Philosopher",
+      "by": [
+        "Thomas M. Ward"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781685781330",
+      "works": [
+        {
+          "w": "pld-3278",
+          "c": "about",
+          "r": "",
+          "l": "The Consolation of Philosophy"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "au": [
+        "Boethius"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "tp": [
+        "de-providentia",
+        "de-virtutibus"
+      ],
+      "cover": "ward-001.webp",
+      "cw": 240,
+      "ch": 359
     }
   ]
 }
