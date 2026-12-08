@@ -356,6 +356,60 @@
       "p": "B&H Books",
       "num": false,
       "bucket": true
+    },
+    "fortyq": {
+      "t": "40 Questions",
+      "short": "40 Questions",
+      "p": "Kregel Academic",
+      "num": false
+    },
+    "tfep": {
+      "t": "Theology for Every Person",
+      "short": "Theology for Every Person",
+      "p": "B&H Academic",
+      "num": false
+    },
+    "ftof": {
+      "t": "Foundational Tools for Our Faith",
+      "short": "Foundational Tools for Our Faith",
+      "p": "Crossway",
+      "num": false
+    },
+    "tpg": {
+      "t": "Theology for the People of God",
+      "short": "Theology for the People of God",
+      "p": "B&H Academic",
+      "num": false
+    },
+    "ece": {
+      "t": "Essentials in Christian Ethics",
+      "short": "Essentials in Christian Ethics",
+      "p": "B&H Academic",
+      "num": false
+    },
+    "hobbs": {
+      "t": "Hobbs College Library",
+      "short": "Hobbs College Library",
+      "p": "B&H Academic",
+      "num": false
+    },
+    "nsd": {
+      "t": "New Studies in Dogmatics",
+      "short": "New Studies in Dogmatics",
+      "p": "Zondervan Academic",
+      "num": false
+    },
+    "ntt": {
+      "t": "New Testament Theology",
+      "short": "New Testament Theology",
+      "p": "Crossway",
+      "num": false
+    },
+    "scon": {
+      "t": "Scripture Connections",
+      "short": "Scripture Connections",
+      "p": "B&H Academic",
+      "num": false
     }
   },
   "books": [
@@ -10466,7 +10520,10 @@
       ],
       "era": [
         "patristic"
-      ]
+      ],
+      "cover": "fotc-127.webp",
+      "cw": 240,
+      "ch": 371
     },
     {
       "id": "fotc-128",
@@ -12922,7 +12979,10 @@
       ],
       "tp": [
         "de-foedere"
-      ]
+      ],
+      "cover": "rhb-008.webp",
+      "cw": 240,
+      "ch": 361
     },
     {
       "id": "rhb-009",
@@ -13126,7 +13186,10 @@
       ],
       "tp": [
         "prolegomena"
-      ]
+      ],
+      "cover": "rhb-012.webp",
+      "cw": 240,
+      "ch": 353
     },
     {
       "id": "rhb-013",
@@ -15147,7 +15210,10 @@
       "tp": [
         "de-fide",
         "de-ecclesia"
-      ]
+      ],
+      "cover": "berith-005.webp",
+      "cw": 240,
+      "ch": 361
     },
     {
       "id": "berith-006",
@@ -15191,7 +15257,10 @@
       "tp": [
         "de-religione",
         "de-attributis-distinctio"
-      ]
+      ],
+      "cover": "berith-006.webp",
+      "cw": 240,
+      "ch": 361
     },
     {
       "id": "berith-007",
@@ -19305,7 +19374,10 @@
       "era": [
         "post-reformation"
       ],
-      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/8814-01.jpg"
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/8814-01.jpg",
+      "cover": "pp-029.webp",
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "pp-030",
@@ -19439,7 +19511,10 @@
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/0702-01.jpg",
       "tp": [
         "de-christo"
-      ]
+      ],
+      "cover": "pp-032.webp",
+      "cw": 240,
+      "ch": 353
     },
     {
       "id": "pp-033",
@@ -19627,7 +19702,10 @@
       ],
       "tp": [
         "de-sanctificatione"
-      ]
+      ],
+      "cover": "pp-036.webp",
+      "cw": 240,
+      "ch": 361
     },
     {
       "id": "pp-037",
@@ -43922,7 +44000,10 @@
       "era": [],
       "tp": [
         "de-christo"
-      ]
+      ],
+      "cover": "guthrie-027.webp",
+      "cw": 240,
+      "ch": 280
     },
     {
       "id": "guthrie-028",
@@ -43954,7 +44035,10 @@
       "era": [],
       "tp": [
         "de-christo"
-      ]
+      ],
+      "cover": "guthrie-028.webp",
+      "cw": 240,
+      "ch": 280
     },
     {
       "id": "guthrie-029",
@@ -51703,15 +51787,15 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.bhpublishinggroup.com/wp-content/uploads/2021/01/9781087749020-scaled-1024x1024.png",
+      "cover": "wax-001.webp",
+      "cw": 240,
+      "ch": 291,
       "sc": [
         "psalms"
       ],
       "tp": [
         "de-oratione"
-      ],
-      "cover": "wax-001.webp",
-      "cw": 240,
-      "ch": 291
+      ]
     },
     {
       "id": "wax-002",
@@ -51734,6 +51818,9 @@
       "au": [],
       "era": [],
       "cover_src": "https://assets.lifeway.com/image/upload/d_noimage.jpg/c_limit,w_3840/f_auto/q_auto/v1/9781087780924?_a=BAVMn6ID0",
+      "cover": "wax-002.webp",
+      "cw": 240,
+      "ch": 334,
       "sc": [
         "matthew",
         "mark",
@@ -51743,10 +51830,7 @@
       "tp": [
         "de-oratione",
         "de-christo"
-      ],
-      "cover": "wax-002.webp",
-      "cw": 240,
-      "ch": 334
+      ]
     },
     {
       "id": "wax-003",
@@ -51769,12 +51853,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.bhpublishinggroup.com/wp-content/uploads/2023/08/9781430094845-1024x1024.png",
-      "tp": [
-        "de-oratione"
-      ],
       "cover": "wax-003.webp",
       "cw": 240,
-      "ch": 285
+      "ch": 285,
+      "tp": [
+        "de-oratione"
+      ]
     },
     {
       "id": "wax-004",
@@ -51797,12 +51881,2473 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.bhpublishinggroup.com/wp-content/uploads/2026/01/9798384547884-1024x1024.png",
+      "cover": "wax-004.webp",
+      "cw": 240,
+      "ch": 300,
+      "tp": [
+        "de-oratione"
+      ]
+    },
+    {
+      "id": "fortyq-001",
+      "s": "fortyq",
+      "n": 1,
+      "t": "40 Questions About Elders and Deacons",
+      "st": "",
+      "by": [
+        "Benjamin L. Merkle"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2007,
+      "isbn13": "9780825433641",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825433641.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "fortyq-001.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-002",
+      "s": "fortyq",
+      "n": 2,
+      "t": "40 Questions About Christians and Biblical Law",
+      "st": "",
+      "by": [
+        "Thomas R. Schreiner"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9780825438912",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825438912.jpg",
+      "tp": [
+        "de-lege",
+        "de-foedere"
+      ],
+      "cover": "fortyq-002.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-003",
+      "s": "fortyq",
+      "n": 3,
+      "t": "40 Questions About the End Times",
+      "st": "",
+      "by": [
+        "Eckhard Schnabel"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780825438967",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825438967.jpg",
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "fortyq-003.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-004",
+      "s": "fortyq",
+      "n": 4,
+      "t": "40 Questions About Creation and Evolution",
+      "st": "",
+      "by": [
+        "Kenneth Keathley",
+        "Mark F. Rooker"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2014,
+      "isbn13": "9780825429415",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825429415.jpg",
+      "tp": [
+        "de-creatione",
+        "de-homine"
+      ],
+      "cover": "fortyq-004.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-005",
+      "s": "fortyq",
+      "n": 5,
+      "t": "40 Questions About the Historical Jesus",
+      "st": "",
+      "by": [
+        "C. Marvin Pate"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9780825442841",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825442841.jpg",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "fortyq-005.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-006",
+      "s": "fortyq",
+      "n": 6,
+      "t": "40 Questions About Baptism and the Lord's Supper",
+      "st": "",
+      "by": [
+        "John S. Hammett"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9780825442773",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825442773.jpg",
+      "tp": [
+        "de-baptismo",
+        "de-coena",
+        "de-sacramentis"
+      ],
+      "cover": "fortyq-006.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-007",
+      "s": "fortyq",
+      "n": 7,
+      "t": "40 Questions About Church Membership and Discipline",
+      "st": "",
+      "by": [
+        "Jeremy M. Kimble"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780825444456",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825444456.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "fortyq-007.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-008",
+      "s": "fortyq",
+      "n": 8,
+      "t": "40 Questions About Salvation",
+      "st": "",
+      "by": [
+        "Matthew Barrett"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9780825442858",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825442858.jpg",
+      "tp": [
+        "de-gratia",
+        "de-justificatione",
+        "de-sanctificatione"
+      ],
+      "cover": "fortyq-008.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-009",
+      "s": "fortyq",
+      "n": 9,
+      "t": "40 Questions About Angels, Demons, and Spiritual Warfare",
+      "st": "",
+      "by": [
+        "John R. Gilhooly"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9780825444685",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825444685.jpg",
+      "tp": [
+        "de-angelis"
+      ],
+      "cover": "fortyq-009.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-010",
+      "s": "fortyq",
+      "n": 10,
+      "t": "40 Questions About Heaven and Hell",
+      "st": "",
+      "by": [
+        "Alan W. Gomes"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9780825442766",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825442766.jpg",
+      "tp": [
+        "de-novissimis",
+        "de-vita-aeterna"
+      ],
+      "cover": "fortyq-010.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-011",
+      "s": "fortyq",
+      "n": 11,
+      "t": "40 Questions About Calvinism",
+      "st": "",
+      "by": [
+        "Shawn D. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9780825442315",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825442315.jpg",
+      "tp": [
+        "de-praedestinatione",
+        "de-gratia",
+        "de-libero-arbitrio"
+      ],
+      "cover": "fortyq-011.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-012",
+      "s": "fortyq",
+      "n": 12,
+      "t": "40 Questions About the Great Commission",
+      "st": "",
+      "by": [
+        "Daniel L. Akin",
+        "Benjamin L. Merkle",
+        "George G. Robinson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9780825444487",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825444487.jpg",
+      "sc": [
+        "matthew.28"
+      ],
+      "tp": [
+        "de-ecclesia",
+        "de-evangelio"
+      ],
+      "cover": "fortyq-012.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-013",
+      "s": "fortyq",
+      "n": 13,
+      "t": "40 Questions About Islam",
+      "st": "",
+      "by": [
+        "Matthew Bennett"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9780825446221",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825446221.jpg",
+      "cover": "fortyq-013.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-014",
+      "s": "fortyq",
+      "n": 14,
+      "t": "40 Questions About Typology and Allegory",
+      "st": "",
+      "by": [
+        "Mitchell L. Chase"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9780825446382",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825446382.jpg",
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "fortyq-014.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "fortyq-015",
+      "s": "fortyq",
+      "n": 15,
+      "t": "40 Questions About Biblical Theology",
+      "st": "",
+      "by": [
+        "Jason S. DeRouchie",
+        "Oren R. Martin",
+        "Andrew David Naselli"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9780825445606",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825445606.jpg",
+      "tp": [
+        "de-scriptura",
+        "prolegomena"
+      ],
+      "cover": "fortyq-015.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "fortyq-016",
+      "s": "fortyq",
+      "n": 16,
+      "t": "40 Questions About Pastoral Ministry",
+      "st": "",
+      "by": [
+        "Phil A. Newton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9780825446566",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825446566.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "fortyq-016.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "fortyq-017",
+      "s": "fortyq",
+      "n": 17,
+      "t": "40 Questions About Interpreting the Bible",
+      "st": "",
+      "by": [
+        "Robert L. Plummer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9780825446665",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Kregel Publications",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825446665.jpg",
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "fortyq-017.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "fortyq-018",
+      "s": "fortyq",
+      "n": 18,
+      "t": "40 Questions About Roman Catholicism",
+      "st": "",
+      "by": [
+        "Gregg R. Allison"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9780825447167",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825447167.jpg",
+      "tp": [
+        "de-ecclesia",
+        "de-justificatione",
+        "de-sacramentis"
+      ],
+      "cover": "fortyq-018.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-019",
+      "s": "fortyq",
+      "n": 19,
+      "t": "40 Questions About Arminianism",
+      "st": "",
+      "by": [
+        "J. Matthew Pinson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9780825446856",
+      "works": [
+        {
+          "w": "jacobus-arminius-disputationes-publicae-et-privatae",
+          "c": "about",
+          "r": "",
+          "l": "Public and Private Disputations"
+        },
+        {
+          "w": "jacobus-arminius-orationes-et-tractatus",
+          "c": "about",
+          "r": "",
+          "l": "Orations and Treatises"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Reformed"
+      ],
+      "au": [
+        "Jacobus Arminius"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://www.kregel.com/books/9780825446856.jpg",
+      "tp": [
+        "de-praedestinatione",
+        "de-libero-arbitrio",
+        "de-gratia"
+      ],
+      "cover": "fortyq-019.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-020",
+      "s": "fortyq",
+      "n": 20,
+      "t": "40 Questions About Prayer",
+      "st": "",
+      "by": [
+        "Joseph C. Harrod"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9780825446924",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825446924.jpg",
       "tp": [
         "de-oratione"
       ],
-      "cover": "wax-004.webp",
+      "cover": "fortyq-020.webp",
       "cw": 240,
-      "ch": 300
+      "ch": 360
+    },
+    {
+      "id": "fortyq-021",
+      "s": "fortyq",
+      "n": 21,
+      "t": "40 Questions About Women in Ministry",
+      "st": "",
+      "by": [
+        "Sue Edwards",
+        "Kelley Mathews"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780825447259",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825447259.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "fortyq-021.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-022",
+      "s": "fortyq",
+      "n": 22,
+      "t": "40 Questions About the Text and Canon of the New Testament",
+      "st": "",
+      "by": [
+        "Charles L. Quarles",
+        "L. Scott Kellum"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780825442759",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825442759.jpg",
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "fortyq-022.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-023",
+      "s": "fortyq",
+      "n": 23,
+      "t": "40 Questions About Bible Translation",
+      "st": "",
+      "by": [
+        "Mark L. Strauss"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780825447501",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825447501.jpg",
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "fortyq-023.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-024",
+      "s": "fortyq",
+      "n": 24,
+      "t": "40 Questions About the Apostle Paul",
+      "st": "",
+      "by": [
+        "Miguel G. Echevarría",
+        "Benjamin P. Laird"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780825447525",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825447525.jpg",
+      "cover": "fortyq-024.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-025",
+      "s": "fortyq",
+      "n": 25,
+      "t": "40 Questions About Pentecostalism",
+      "st": "",
+      "by": [
+        "Jonathan Black"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9780825448249",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825448249.jpg",
+      "tp": [
+        "de-spiritu-sancto"
+      ],
+      "cover": "fortyq-025.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-026",
+      "s": "fortyq",
+      "n": 26,
+      "t": "40 Questions About Suffering and Evil",
+      "st": "",
+      "by": [
+        "Greg Welty"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9780825447990",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825447990.jpg",
+      "tp": [
+        "de-providentia"
+      ],
+      "cover": "fortyq-026.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-027",
+      "s": "fortyq",
+      "n": 27,
+      "t": "40 Questions About the Atonement",
+      "st": "",
+      "by": [
+        "Channing Crisler"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9780825445927",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825445927.jpg",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "fortyq-027.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-028",
+      "s": "fortyq",
+      "n": 28,
+      "t": "40 Questions About Divine Election",
+      "st": "",
+      "by": [
+        "Daniel Kirkpatrick"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9780825447976",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825447976.jpg",
+      "tp": [
+        "de-praedestinatione"
+      ],
+      "cover": "fortyq-028.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-029",
+      "s": "fortyq",
+      "n": 29,
+      "t": "40 Questions About the Trinity",
+      "st": "",
+      "by": [
+        "Matthew Y. Emerson",
+        "R. Lucas Stamps"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9780825447518",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825447518.jpg",
+      "tp": [
+        "de-trinitate"
+      ],
+      "cover": "fortyq-029.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-030",
+      "s": "fortyq",
+      "n": 30,
+      "t": "40 Questions About Mormonism",
+      "st": "",
+      "by": [
+        "Kyle Beshears"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9780825447495",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825447495.jpg",
+      "cover": "fortyq-030.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-031",
+      "s": "fortyq",
+      "n": 31,
+      "t": "40 Questions About Apologetics",
+      "st": "",
+      "by": [
+        "Timothy S. Yoder"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9780825448904",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825448904.jpg",
+      "tp": [
+        "de-existentia-dei",
+        "prolegomena"
+      ],
+      "cover": "fortyq-031.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fortyq-032",
+      "s": "fortyq",
+      "n": 32,
+      "t": "40 Questions About the Apocrypha and Pseudepigrapha",
+      "st": "",
+      "by": [
+        "Phillip J. Long"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9780825449185",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.kregel.com/books/9780825449185.jpg",
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "fortyq-032.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "tfep-001",
+      "s": "tfep",
+      "n": 1,
+      "t": "God",
+      "st": "",
+      "by": [
+        "Malcolm B. Yarnell III"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781087780689",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "B&H Books",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.bhpublishinggroup.com/wp-content/uploads/2023/05/9781087780689.png",
+      "tp": [
+        "de-deo",
+        "de-trinitate",
+        "de-attributis-distinctio"
+      ],
+      "cover": "tfep-001.webp",
+      "cw": 240,
+      "ch": 368
+    },
+    {
+      "id": "tfep-002",
+      "s": "tfep",
+      "n": 2,
+      "t": "Word",
+      "st": "",
+      "by": [
+        "Malcolm B. Yarnell III"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9781087780719",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "B&H Books",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.bhpublishinggroup.com/wp-content/uploads/2024/03/9781087780719.png",
+      "tp": [
+        "de-christo",
+        "de-creatione",
+        "de-homine"
+      ],
+      "cover": "tfep-002.webp",
+      "cw": 240,
+      "ch": 368
+    },
+    {
+      "id": "ftof-001",
+      "s": "ftof",
+      "n": 1,
+      "t": "The Ten Commandments",
+      "st": "What They Mean, Why They Matter, and Why We Should Obey Them",
+      "by": [
+        "Kevin DeYoung"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9781433559679",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/16d756831ffba6b06499c2a6ba63b923bd28d86c.jpg",
+      "sc": [
+        "exodus.20"
+      ],
+      "tp": [
+        "de-lege"
+      ],
+      "cover": "ftof-001.webp",
+      "cw": 240,
+      "ch": 373
+    },
+    {
+      "id": "ftof-002",
+      "s": "ftof",
+      "n": 2,
+      "t": "The Lord's Prayer",
+      "st": "Learning from Jesus on What, Why, and How to Pray",
+      "by": [
+        "Kevin DeYoung"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433559716",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/18de869c2a0cd1bf6535a868bc419fde67b7ecda.jpg",
+      "sc": [
+        "matthew.6"
+      ],
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "ftof-002.webp",
+      "cw": 240,
+      "ch": 380
+    },
+    {
+      "id": "tpg-001",
+      "s": "tpg",
+      "n": 1,
+      "t": "The Holy Spirit",
+      "st": "",
+      "by": [
+        "Gregg R. Allison",
+        "Andreas J. Köstenberger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781462757749",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2019/11/9781462757749-scaled-scaled-scaled-998x1500.png",
+      "tp": [
+        "de-spiritu-sancto"
+      ],
+      "cover": "tpg-001.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "tpg-002",
+      "s": "tpg",
+      "n": 2,
+      "t": "A Handbook of Theology",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Daniel L. Akin",
+            "David S. Dockery",
+            "Nathan A. Finn"
+          ]
+        ]
+      ],
+      "y": 2023,
+      "isbn13": "9781087700878",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2022/05/9781087700878-scaled-scaled-998x1500.png",
+      "cover": "tpg-002.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "tpg-003",
+      "s": "tpg",
+      "n": 3,
+      "t": "Humanity",
+      "st": "",
+      "by": [
+        "John S. Hammett",
+        "Katie J. McCoy"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781087730158",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2022/12/9781087730158-scaled-scaled-998x1500.png",
+      "tp": [
+        "de-homine"
+      ],
+      "cover": "tpg-003.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "tpg-004",
+      "s": "tpg",
+      "n": 4,
+      "t": "Salvation",
+      "st": "",
+      "by": [
+        "Christopher W. Morgan",
+        "Thomas R. Schreiner"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781462757725",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/04/9781462757725-scaled-scaled-998x1500.png",
+      "tp": [
+        "de-gratia",
+        "de-justificatione",
+        "de-sanctificatione"
+      ],
+      "cover": "tpg-004.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "tpg-005",
+      "s": "tpg",
+      "n": 5,
+      "t": "Special Revelation and Scripture",
+      "st": "",
+      "by": [
+        "David S. Dockery",
+        "Malcolm B. Yarnell III"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781462796182",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2019/11/9781462796182-scaled-scaled-998x1500.png",
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "tpg-005.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "tpg-006",
+      "s": "tpg",
+      "n": 6,
+      "t": "The Work of Christ",
+      "st": "",
+      "by": [
+        "Charles L. Quarles",
+        "John S. Hammett"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781462751181",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/11/9781462751181-998x1500.png",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "tpg-006.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "ece-001",
+      "s": "ece",
+      "n": 1,
+      "t": "Natural Law",
+      "st": "A Short Companion",
+      "by": [
+        "David VanDrunen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781087775418",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/02/9781087775418-970x1500.png",
+      "tp": [
+        "de-lege",
+        "de-virtutibus"
+      ],
+      "cover": "ece-001.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "ece-002",
+      "s": "ece",
+      "n": 2,
+      "t": "Christian Ethics",
+      "st": "A Short Companion",
+      "by": [
+        "Gilbert Meilaender"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781430087489",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/07/9781430087489-970x1500.png",
+      "tp": [
+        "de-virtutibus"
+      ],
+      "cover": "ece-002.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "ece-003",
+      "s": "ece",
+      "n": 3,
+      "t": "Biblical Ethics",
+      "st": "A Short Companion",
+      "by": [
+        "Jacob Shatzer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781087775449",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/07/9781087775449-970x1500.png",
+      "tp": [
+        "de-virtutibus"
+      ],
+      "cover": "ece-003.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "ece-004",
+      "s": "ece",
+      "n": 4,
+      "t": "Metaethics",
+      "st": "A Short Companion",
+      "by": [
+        "David A. Horner",
+        "J. P. Moreland"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781087784397",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/09/9781087784397-970x1500.png",
+      "tp": [
+        "de-virtutibus"
+      ],
+      "cover": "ece-004.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "ece-005",
+      "s": "ece",
+      "n": 5,
+      "t": "Ethics of War",
+      "st": "A Short Companion",
+      "by": [
+        "Paul D. Miller"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781087770123",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2024/04/9781087770123-970x1500.png",
+      "tp": [
+        "de-magistratu",
+        "de-virtutibus"
+      ],
+      "cover": "ece-005.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "ece-006",
+      "s": "ece",
+      "n": 6,
+      "t": "Bioethics and Medicine",
+      "st": "A Short Companion",
+      "by": [
+        "C. Ben Mitchell"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781087788883",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2024/11/9781087788883-970x1500.png",
+      "tp": [
+        "de-virtutibus"
+      ],
+      "cover": "ece-006.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "ece-007",
+      "s": "ece",
+      "n": 7,
+      "t": "Moral Apologetics",
+      "st": "A Short Companion",
+      "by": [
+        "James K. Dew Jr.",
+        "Jordan Steffaniak"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9781430089452",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2025/03/9781430089452-970x1500.png",
+      "tp": [
+        "de-virtutibus",
+        "de-homine"
+      ],
+      "cover": "ece-007.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "hobbs-001",
+      "s": "hobbs",
+      "n": 1,
+      "t": "The Story of Scripture",
+      "st": "An Introduction to Biblical Theology",
+      "by": [
+        "Matthew Y. Emerson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9798384517467",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2024/10/9798384517467-938x1500.png",
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "hobbs-001.webp",
+      "cw": 240,
+      "ch": 384
+    },
+    {
+      "id": "hobbs-002",
+      "s": "hobbs",
+      "n": 2,
+      "t": "Preaching by the Book",
+      "st": "Developing and Delivering Text-Driven Sermons",
+      "by": [
+        "R. Scott Pace"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9781462773343",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/9781462773343-966x1500.png",
+      "cover": "hobbs-002.webp",
+      "cw": 240,
+      "ch": 373
+    },
+    {
+      "id": "hobbs-003",
+      "s": "hobbs",
+      "n": 3,
+      "t": "Student Ministry by the Book",
+      "st": "Biblical Foundations for Student Ministry",
+      "by": [
+        "R. Scott Pace",
+        "Ed Newton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9781462791293",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/9781462791293-943x1500.png",
+      "cover": "hobbs-003.webp",
+      "cw": 240,
+      "ch": 382
+    },
+    {
+      "id": "hobbs-004",
+      "s": "hobbs",
+      "n": 4,
+      "t": "Who Is the Holy Spirit?",
+      "st": "Biblical Insights into His Divine Person",
+      "by": [
+        "Malcolm B. Yarnell III"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9798384500117",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2024/02/9798384500117-938x1500.png",
+      "tp": [
+        "de-spiritu-sancto",
+        "de-trinitate"
+      ],
+      "cover": "hobbs-004.webp",
+      "cw": 240,
+      "ch": 384
+    },
+    {
+      "id": "hobbs-005",
+      "s": "hobbs",
+      "n": 5,
+      "t": "Answering God's Call",
+      "st": "Finding, Following, and Fulfilling God's Will for Your Life",
+      "by": [
+        "R. Scott Pace"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781087703473",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2019/11/9781087703473-943x1500.png",
+      "cover": "hobbs-005.webp",
+      "cw": 240,
+      "ch": 382
+    },
+    {
+      "id": "hobbs-006",
+      "s": "hobbs",
+      "n": 6,
+      "t": "Big Themes of the Bible",
+      "st": "Grasping the Heart of Jesus's Message",
+      "by": [
+        "Jon Morales"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781087712987",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2020/02/9781087712987-966x1500.png",
+      "cover": "hobbs-006.webp",
+      "cw": 240,
+      "ch": 373
+    },
+    {
+      "id": "hobbs-007",
+      "s": "hobbs",
+      "n": 7,
+      "t": "Why Believe",
+      "st": "Christian Apologetics for a Skeptical Age",
+      "by": [
+        "Tawa J. Anderson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781087724232",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2020/08/9781087724232-966x1500.png",
+      "tp": [
+        "de-existentia-dei",
+        "prolegomena"
+      ],
+      "cover": "hobbs-007.webp",
+      "cw": 240,
+      "ch": 373
+    },
+    {
+      "id": "hobbs-008",
+      "s": "hobbs",
+      "n": 8,
+      "t": "Leadership by the Book",
+      "st": "Cultivating Spirit-Led Kingdom Leaders",
+      "by": [
+        "Galen W. Jones"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781087754017",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2021/09/9781087754017-938x1500.png",
+      "cover": "hobbs-008.webp",
+      "cw": 240,
+      "ch": 384
+    },
+    {
+      "id": "hobbs-009",
+      "s": "hobbs",
+      "n": 9,
+      "t": "Gospel Conversations Reimagined",
+      "st": "A Missional Framework for Today",
+      "by": [
+        "Cas Monaco"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781087776040",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/08/9781087776040-954x1500.png",
+      "tp": [
+        "de-evangelio"
+      ],
+      "cover": "hobbs-009.webp",
+      "cw": 240,
+      "ch": 378
+    },
+    {
+      "id": "hobbs-010",
+      "s": "hobbs",
+      "n": 10,
+      "t": "The Baptist Vision",
+      "st": "Faith and Practice for a Believers' Church",
+      "by": [
+        "Matthew Y. Emerson",
+        "R. Lucas Stamps"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781087754284",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2024/04/9781087754284-1060x1500.png",
+      "tp": [
+        "de-ecclesia",
+        "de-baptismo"
+      ],
+      "cover": "hobbs-010.webp",
+      "cw": 240,
+      "ch": 340
+    },
+    {
+      "id": "nsd-001",
+      "s": "nsd",
+      "n": 1,
+      "t": "The Holy Spirit",
+      "st": "",
+      "by": [
+        "Christopher R. J. Holmes"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9780310491705",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310597254_9d774b89831857b4dfc965837c0ae6fd.JPG",
+      "tp": [
+        "de-spiritu-sancto",
+        "de-trinitate"
+      ],
+      "cover": "nsd-001.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "nsd-002",
+      "s": "nsd",
+      "n": 2,
+      "t": "The Triune God",
+      "st": "",
+      "by": [
+        "Fred Sanders"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9780310491491",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/products/1250487/9780310491491_image_c25124cf117d5566842eaaf05a27d036.jpg",
+      "tp": [
+        "de-trinitate"
+      ],
+      "cover": "nsd-002.webp",
+      "cw": 240,
+      "ch": 357
+    },
+    {
+      "id": "nsd-003",
+      "s": "nsd",
+      "n": 3,
+      "t": "Sanctification",
+      "st": "",
+      "by": [
+        "Michael Allen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780310491460",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310491460_c25124cf117d5566842eaaf05a27d036.JPG",
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "nsd-003.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "nsd-004",
+      "s": "nsd",
+      "n": 4,
+      "t": "Justification, Volume 1",
+      "st": "",
+      "by": [
+        "Michael Horton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9780310491606",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Justification",
+        "vol": 1,
+        "of": 2
+      },
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310491606_c25124cf117d5566842eaaf05a27d036.JPG",
+      "tp": [
+        "de-justificatione"
+      ],
+      "cover": "nsd-004.webp",
+      "cw": 240,
+      "ch": 357
+    },
+    {
+      "id": "nsd-005",
+      "s": "nsd",
+      "n": 5,
+      "t": "Justification, Volume 2",
+      "st": "",
+      "by": [
+        "Michael Horton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9780310578383",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Justification",
+        "vol": 2,
+        "of": 2
+      },
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310578383_c25124cf117d5566842eaaf05a27d036.JPG",
+      "tp": [
+        "de-justificatione"
+      ],
+      "cover": "nsd-005.webp",
+      "cw": 240,
+      "ch": 357
+    },
+    {
+      "id": "nsd-006",
+      "s": "nsd",
+      "n": 6,
+      "t": "Lord Jesus Christ",
+      "st": "",
+      "by": [
+        "Daniel J. Treier"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780310491774",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310491774_c25124cf117d5566842eaaf05a27d036.jpg",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "nsd-006.webp",
+      "cw": 240,
+      "ch": 356
+    },
+    {
+      "id": "nsd-007",
+      "s": "nsd",
+      "n": 7,
+      "t": "Christian Life",
+      "st": "",
+      "by": [
+        "Kelly M. Kapic"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9780310523581",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310523581_c25124cf117d5566842eaaf05a27d036.jpg",
+      "tp": [
+        "de-sanctificatione",
+        "de-virtutibus"
+      ],
+      "cover": "nsd-007.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "ntt-001",
+      "s": "ntt",
+      "n": 1,
+      "t": "The Joy of Hearing",
+      "st": "A Theology of the Book of Revelation",
+      "by": [
+        "Thomas R. Schreiner"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433571329",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/22176569fc7eadafc8acfdd2aef8ef5064b02387.jpg",
+      "sc": [
+        "revelation"
+      ],
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "ntt-001.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "ntt-002",
+      "s": "ntt",
+      "n": 2,
+      "t": "The Mission of the Triune God",
+      "st": "A Theology of Acts",
+      "by": [
+        "Patrick Schreiner"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433574115",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/6fb85a93713080f54b190376c502e25d96bfe703.jpg",
+      "sc": [
+        "acts"
+      ],
+      "tp": [
+        "de-trinitate",
+        "de-ecclesia"
+      ],
+      "cover": "ntt-002.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "ntt-003",
+      "s": "ntt",
+      "n": 3,
+      "t": "United to Christ, Walking in the Spirit",
+      "st": "A Theology of Ephesians",
+      "by": [
+        "Benjamin L. Merkle"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433573699",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/5abdeaac2d56e4841b1e43b20188fdc601114b8b.jpg",
+      "sc": [
+        "ephesians"
+      ],
+      "tp": [
+        "de-ecclesia",
+        "de-spiritu-sancto"
+      ],
+      "cover": "ntt-003.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "ntt-004",
+      "s": "ntt",
+      "n": 4,
+      "t": "From the Manger to the Throne",
+      "st": "A Theology of Luke",
+      "by": [
+        "Benjamin L. Gladd"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433575235",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/eeb65cae1d4c053f8ac41b72c453f300c9a1e7e2.jpg",
+      "sc": [
+        "luke"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "ntt-004.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "ntt-005",
+      "s": "ntt",
+      "n": 5,
+      "t": "The Beginning of the Gospel",
+      "st": "A Theology of Mark",
+      "by": [
+        "Peter Orr"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781433575310",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/eebda27163fe3b5bb57ff188604da5b27b63956e.jpg",
+      "sc": [
+        "mark"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "ntt-005.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "ntt-006",
+      "s": "ntt",
+      "n": 6,
+      "t": "The God Who Judges and Saves",
+      "st": "A Theology of 2 Peter and Jude",
+      "by": [
+        "Matthew S. Harmon"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781433575655",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/f5d849e46f36144fe928fcd99ebafc27fb144f34.jpg",
+      "sc": [
+        "2-peter",
+        "jude"
+      ],
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "ntt-006.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "ntt-007",
+      "s": "ntt",
+      "n": 7,
+      "t": "Hidden with Christ in God",
+      "st": "A Theology of Colossians and Philemon",
+      "by": [
+        "Kevin W. McFadden"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781433576560",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/368a971d63d2ce2dcb560e1e66b7853e05bea671.jpg",
+      "sc": [
+        "colossians",
+        "philemon"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "ntt-007.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "ntt-008",
+      "s": "ntt",
+      "n": 8,
+      "t": "To Walk and to Please God",
+      "st": "A Theology of 1 and 2 Thessalonians",
+      "by": [
+        "Andrew Malone"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781433578311",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/4b5644bb3cb36f9e236f1fd3c2614b6bc4cc8585.jpg",
+      "sc": [
+        "1-thessalonians",
+        "2-thessalonians"
+      ],
+      "tp": [
+        "de-sanctificatione",
+        "de-novissimis"
+      ],
+      "cover": "ntt-008.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "ntt-009",
+      "s": "ntt",
+      "n": 9,
+      "t": "Christ Crucified",
+      "st": "A Theology of Galatians",
+      "by": [
+        "Thomas R. Schreiner"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781433581304",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/9651db390f79a7c2cb1f02cb3815efda4a48820b.jpg",
+      "sc": [
+        "galatians"
+      ],
+      "tp": [
+        "de-justificatione",
+        "de-evangelio"
+      ],
+      "cover": "ntt-009.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "ntt-010",
+      "s": "ntt",
+      "n": 10,
+      "t": "Perfect Priest for Weary Pilgrims",
+      "st": "A Theology of Hebrews",
+      "by": [
+        "Dennis E. Johnson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781433575532",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/a4f3d3ed857b425ddaefedbf447b186b78d066cd.jpg",
+      "sc": [
+        "hebrews"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "ntt-010.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "ntt-011",
+      "s": "ntt",
+      "n": 11,
+      "t": "The Appearing of God Our Savior",
+      "st": "A Theology of 1 and 2 Timothy and Titus",
+      "by": [
+        "Claire S. Smith"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781433576522",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/d9b9f792ed085ee308098f087302c02e6a12e707.jpg",
+      "sc": [
+        "1-timothy",
+        "2-timothy",
+        "titus"
+      ],
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "ntt-011.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "ntt-012",
+      "s": "ntt",
+      "n": 12,
+      "t": "Sharing Christ in Joy and Sorrow",
+      "st": "A Theology of Philippians",
+      "by": [
+        "Chris Bruno"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781433575273",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/6021014bcb3a3384a2cb33bc4c0a5318a0ef7cd4.jpg",
+      "sc": [
+        "philippians"
+      ],
+      "tp": [
+        "de-christo",
+        "de-sanctificatione"
+      ],
+      "cover": "ntt-012.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "ntt-013",
+      "s": "ntt",
+      "n": 13,
+      "t": "Strengthened by the Gospel",
+      "st": "A Theology of Romans",
+      "by": [
+        "Brian S. Rosner"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781433572555",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/ffc7c203c0a426a5748253d5e16ebcd521cfc33c.jpg",
+      "sc": [
+        "romans"
+      ],
+      "tp": [
+        "de-evangelio",
+        "de-justificatione"
+      ],
+      "cover": "ntt-013.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "ntt-014",
+      "s": "ntt",
+      "n": 14,
+      "t": "Living Faith",
+      "st": "A Theology of James",
+      "by": [
+        "Robert L. Plummer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781433574191",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/2d1ae641e2ac39f48838e0e7cff637098a9d0e3a.jpg",
+      "sc": [
+        "james"
+      ],
+      "tp": [
+        "de-fide",
+        "de-sanctificatione"
+      ],
+      "cover": "ntt-014.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "scon-001",
+      "s": "scon",
+      "n": 1,
+      "t": "Old Testament Narrative Books",
+      "st": "The Israel Story",
+      "by": [
+        "Gary Edward Schnittjer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781087747521",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/02/9781087747521-scaled-scaled-1050x1500.png",
+      "cover": "scon-001.webp",
+      "cw": 240,
+      "ch": 343
+    },
+    {
+      "id": "scon-002",
+      "s": "scon",
+      "n": 2,
+      "t": "The Pentateuch",
+      "st": "Life in the Presence of God",
+      "by": [
+        "J. Daniel Hays"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781087742212",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/03/9781087742212-scaled-1050x1500.png",
+      "sc": [
+        "genesis",
+        "exodus",
+        "leviticus",
+        "numbers",
+        "deuteronomy"
+      ],
+      "tp": [
+        "de-lege",
+        "de-foedere"
+      ],
+      "cover": "scon-002.webp",
+      "cw": 240,
+      "ch": 343
+    },
+    {
+      "id": "scon-003",
+      "s": "scon",
+      "n": 3,
+      "t": "The Four Gospels",
+      "st": "Jesus, the Hope of the World",
+      "by": [
+        "Patrick Schreiner"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781087746364",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/03/9781087746364-scaled-1050x1500.png",
+      "sc": [
+        "matthew",
+        "mark",
+        "luke",
+        "john"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "scon-003.webp",
+      "cw": 240,
+      "ch": 343
+    },
+    {
+      "id": "scon-004",
+      "s": "scon",
+      "n": 4,
+      "t": "Old Testament Wisdom and Poetry",
+      "st": "Contemplating a Lived Faith",
+      "by": [
+        "Norah Caudill"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781087746449",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2024/04/9781087746449-1050x1500.png",
+      "sc": [
+        "job",
+        "psalms",
+        "proverbs",
+        "ecclesiastes",
+        "song-of-solomon"
+      ],
+      "cover": "scon-004.webp",
+      "cw": 240,
+      "ch": 343
+    },
+    {
+      "id": "scon-005",
+      "s": "scon",
+      "n": 5,
+      "t": "Acts and Paul's Letters",
+      "st": "The Gospel to the Ends of the Earth",
+      "by": [
+        "Mark L. Strauss"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781087747507",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2024/11/9781087747507-1050x1500.png",
+      "tp": [
+        "de-evangelio",
+        "de-ecclesia"
+      ],
+      "cover": "scon-005.webp",
+      "cw": 240,
+      "ch": 343
+    },
+    {
+      "id": "scon-006",
+      "s": "scon",
+      "n": 6,
+      "t": "Old Testament Prophets",
+      "st": "The Covenant Conscience of God's People",
+      "by": [
+        "Wendy L. Widder"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9781087747392",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2025/05/9781087747392-1050x1500.png",
+      "tp": [
+        "de-foedere"
+      ],
+      "cover": "scon-006.webp",
+      "cw": 240,
+      "ch": 343
     }
   ]
 }
