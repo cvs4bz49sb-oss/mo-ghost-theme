@@ -194,7 +194,7 @@
       MOD.mountAt((host) => {
         const after = $desk.querySelector('[data-moa-host="moa-verse"]') || $desk.querySelector('[aria-labelledby="sd-h-trans"]') || $desk.querySelector('[data-vd="modules"]');
         if (after) after.after(host); else $desk.append(host);
-      }, items, { id: "moa-verse-books", title: "Books on this passage", eyebrow: "", image: imageOf, tag: "h2", moreHref: `/the-faith-received/resources/?esc=${encodeURIComponent(ref.slug)}#editions`, moreLabel: `All books on ${bibleName(d, ref.slug)}` });
+      }, items, { id: "moa-verse-books", title: "Books on this passage", eyebrow: "", image: imageOf, tag: "h2", limit: 6, allHref: `/the-faith-received/resources/?esc=${encodeURIComponent(ref.slug)}#editions`, allLabel: `All books on ${bibleName(d, ref.slug)}` });
     }).catch(() => {});
   }
 
@@ -220,7 +220,7 @@
       MOD.mountAt((el) => {
         const after = host.querySelector('[data-moa-host="moa-topic"]') || host.querySelector("#tdk-chron");
         if (after) after.after(el); else host.append(el);
-      }, items, { id: "moa-topic-books", title: "Books on this topic", image: imageOf, tag: "h3", moreHref: `/the-faith-received/resources/?etp=${encodeURIComponent(id)}#editions`, moreLabel: "All books on this topic" });
+      }, items, { id: "moa-topic-books", title: "Books on this topic", eyebrow: "", image: imageOf, tag: "h3", limit: 6, allHref: `/the-faith-received/resources/?etp=${encodeURIComponent(id)}#editions`, allLabel: "All books on this topic" });
     }).catch(() => {});
   }
 
