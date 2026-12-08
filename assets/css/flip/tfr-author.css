@@ -101,8 +101,17 @@ html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .
 html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > * { grid-column: 1 / -1; }
 html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > :is(.crumbs, .ridbar, .rx-profile, .rx-note) { grid-column: 1; }
 html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .moa-host { grid-row: 12; }
-/* Books in print (mo-articles-placements.js) sits under the essays; sharing row 12 drew one over the other (Ian, 2026-12-07). */
-html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .moa-host[data-moa-host="moa-author-books"] { grid-row: 13; }
+/* Books in print comes first and "Mere Orthodoxy on <author>" goes to the bottom, in smaller cards, more to a row, ten before
+   "Show all" (Ian, 2026-12-07). Each has its own row: sharing one drew one module over the other. */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .moa-host[data-moa-host="moa-author-books"] { grid-row: 12; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .moa-host[data-moa-host="moa-author"] { grid-row: 13; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > [data-moa-host="moa-author"] .moa--cards .moa-list { gap: 24px 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@container moa (min-width: 560px) { html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > [data-moa-host="moa-author"] .moa--cards .moa-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container moa (min-width: 800px) { html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > [data-moa-host="moa-author"] .moa--cards .moa-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container moa (min-width: 1000px) { html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > [data-moa-host="moa-author"] .moa--cards .moa-list { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > [data-moa-host="moa-author"] .moa .moa-t { margin: 10px 0 3px; font-size: 15px; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > [data-moa-host="moa-author"] .moa :is(.moa-meta, .moa-why) { font-size: 13px; }
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > [data-moa-host="moa-author"] .moa .moa-x { display: none; }
 
 /* Crumbs: caps, linen, quiet underlines. */
 html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .crumbs {
