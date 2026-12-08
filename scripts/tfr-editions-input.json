@@ -541,6 +541,25 @@
       "p": "Crossway",
       "num": false,
       "bucket": true
+    },
+    "lexcl": {
+      "t": "Lexham Classics",
+      "short": "Lexham Classics",
+      "p": "Lexham Press",
+      "num": false
+    },
+    "fivesolas": {
+      "t": "The Five Solas",
+      "short": "The Five Solas",
+      "p": "Zondervan",
+      "num": false
+    },
+    "kidd": {
+      "t": "Thomas S. Kidd",
+      "short": "Thomas S. Kidd",
+      "p": "Yale University Press",
+      "num": false,
+      "bucket": true
     }
   },
   "books": [
@@ -27138,96 +27157,6 @@
         "patristic"
       ],
       "cover": "baker-010.webp",
-      "cw": 200,
-      "ch": 300
-    },
-    {
-      "id": "baker-011",
-      "s": "baker",
-      "n": 11,
-      "t": "The Apostolic Fathers",
-      "st": "",
-      "by": [
-        "Clement of Rome",
-        "Ignatius of Antioch",
-        "Polycarp Bishop of Smyrna",
-        "Barnabas",
-        "Hermas",
-        "Anonymous"
-      ],
-      "tr": [
-        "Rick Brannan"
-      ],
-      "cr": [],
-      "y": 2026,
-      "isbn13": "9781540972873",
-      "works": [
-        {
-          "w": "pg-5",
-          "c": "whole",
-          "r": "",
-          "l": "First Letter of Clement"
-        },
-        {
-          "w": "pg-6",
-          "c": "whole",
-          "r": "",
-          "l": "Second Letter of Clement"
-        },
-        {
-          "w": "pg-65",
-          "c": "whole",
-          "r": "",
-          "l": "Letters of Ignatius"
-        },
-        {
-          "w": "pg-70",
-          "c": "whole",
-          "r": "",
-          "l": "Letter of Polycarp to the Philippians"
-        },
-        {
-          "w": "pg-72",
-          "c": "whole",
-          "r": "",
-          "l": "Martyrdom of Polycarp"
-        },
-        {
-          "w": "pg-22",
-          "c": "whole",
-          "r": "",
-          "l": "Letter of Barnabas"
-        },
-        {
-          "w": "pg-27",
-          "c": "whole",
-          "r": "",
-          "l": "Shepherd of Hermas"
-        },
-        {
-          "w": "pg-29",
-          "c": "whole",
-          "r": "",
-          "l": "Letter to Diognetus"
-        }
-      ],
-      "kind": "translation",
-      "trad": [
-        "Greek Fathers"
-      ],
-      "au": [
-        "Clement of Rome",
-        "Ignatius of Antioch",
-        "Polycarp Bishop of Smyrna",
-        "Barnabas",
-        "Hermas",
-        "Anonymous",
-        "Anonymous (Church of Smyrna)"
-      ],
-      "era": [
-        "patristic"
-      ],
-      "cover": "baker-011.webp",
       "cw": 200,
       "ch": 300
     },
@@ -59992,34 +59921,6 @@
       ]
     },
     {
-      "id": "trueman-015",
-      "s": "trueman",
-      "n": 15,
-      "t": "Grace Alone",
-      "st": "Salvation as a Gift of God",
-      "by": [
-        "Carl R. Trueman"
-      ],
-      "tr": [],
-      "cr": [],
-      "y": 2017,
-      "isbn13": "9780310515760",
-      "works": [],
-      "kind": "study",
-      "sub": "study",
-      "pub": "Zondervan",
-      "trad": [],
-      "au": [],
-      "era": [],
-      "cover": "trueman-015.webp",
-      "cw": 240,
-      "ch": 366,
-      "tp": [
-        "de-gratia",
-        "de-justificatione"
-      ]
-    },
-    {
       "id": "trueman-016",
       "s": "trueman",
       "n": 16,
@@ -62846,14 +62747,14 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/ff0d5f138b30cba1299cd21ef607d6b69f5a8a55.jpg",
+      "cover": "beeke-001.webp",
+      "cw": 240,
+      "ch": 363,
       "tp": [
         "prolegomena",
         "de-scriptura",
         "de-deo"
-      ],
-      "cover": "beeke-001.webp",
-      "cw": 240,
-      "ch": 363
+      ]
     },
     {
       "id": "beeke-002",
@@ -62881,14 +62782,14 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/82cae535e74ba71a340b42bdd6e9d010b8788cfc.jpg",
+      "cover": "beeke-002.webp",
+      "cw": 240,
+      "ch": 363,
       "tp": [
         "de-homine",
         "de-christo",
         "de-peccato"
-      ],
-      "cover": "beeke-002.webp",
-      "cw": 240,
-      "ch": 363
+      ]
     },
     {
       "id": "beeke-003",
@@ -62916,14 +62817,14 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/e1f4a658b8ef6065843e6061dad5dc94e9be1007.jpg",
+      "cover": "beeke-003.webp",
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-spiritu-sancto",
         "de-justificatione",
         "de-sanctificatione"
-      ],
-      "cover": "beeke-003.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "beeke-004",
@@ -62951,14 +62852,14 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/521097cda63cbd5c26940175e03b0b9d8f636ef3.jpg",
+      "cover": "beeke-004.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-ecclesia",
         "de-sacramentis",
         "de-novissimis"
-      ],
-      "cover": "beeke-004.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "beeke-005",
@@ -62984,6 +62885,1031 @@
       "cover": "beeke-005.webp",
       "cw": 240,
       "ch": 363
+    },
+    {
+      "id": "lexcl-001",
+      "s": "lexcl",
+      "n": 1,
+      "t": "The Truth, Inspiration, and Authority of Scripture",
+      "st": "",
+      "by": [
+        "Archibald Alexander"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9781577997870",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781577997870.jpg?v=1790710085",
+      "cover": "lexcl-001.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-scriptura"
+      ]
+    },
+    {
+      "id": "lexcl-002",
+      "s": "lexcl",
+      "n": 2,
+      "t": "Heretics and Orthodoxy",
+      "st": "Two Volumes in One",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9781577997894",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781577997894.jpg?v=1795187825",
+      "cover": "lexcl-002.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "lexcl-003",
+      "s": "lexcl",
+      "n": 3,
+      "t": "A Puritan Catechism for Families",
+      "st": "",
+      "by": [
+        "Richard Baxter"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9781577997986",
+      "works": [
+        {
+          "w": "eebo-40579",
+          "c": "whole",
+          "r": "",
+          "l": "The Catechizing of Families"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "au": [
+        "Richard Baxter"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781577997986.jpg?v=1795187826",
+      "cover": "lexcl-003.webp",
+      "cw": 240,
+      "ch": 360,
+      "sc": [
+        "exodus.20",
+        "matthew.6"
+      ],
+      "tp": [
+        "de-fide",
+        "de-lege",
+        "de-oratione"
+      ]
+    },
+    {
+      "id": "lexcl-004",
+      "s": "lexcl",
+      "n": 4,
+      "t": "Christian Parenting",
+      "st": "52 Daily Devotionals for Parents",
+      "by": [
+        "Andrew Murray"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9781577997856",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781577997856.jpg?v=1790710085",
+      "cover": "lexcl-004.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "lexcl-005",
+      "s": "lexcl",
+      "n": 5,
+      "t": "Commentary on the Sermon on the Mount",
+      "st": "",
+      "by": [
+        "Martin Luther"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9781577997955",
+      "works": [
+        {
+          "w": "luther-wa-schriften-32",
+          "c": "part",
+          "r": "Sermons on Matthew 5 to 7",
+          "l": "Weimar Edition, volume 32"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Lutheran"
+      ],
+      "au": [
+        "Martin Luther"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781577997955.jpg?v=1795187826",
+      "cover": "lexcl-005.webp",
+      "cw": 240,
+      "ch": 360,
+      "sc": [
+        "matthew.5-7"
+      ],
+      "tp": [
+        "de-lege",
+        "de-evangelio"
+      ]
+    },
+    {
+      "id": "lexcl-006",
+      "s": "lexcl",
+      "n": 6,
+      "t": "Christian Unity",
+      "st": "",
+      "by": [
+        "Richard Baxter"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9781683590064",
+      "works": [
+        {
+          "w": "eebo-27979",
+          "c": "part",
+          "r": "Two treatises on Ephesians 4:3 and Romans 14:1",
+          "l": "Catholic Unity"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "au": [
+        "Richard Baxter"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683590064.jpg?v=1790710086",
+      "cover": "lexcl-006.webp",
+      "cw": 240,
+      "ch": 360,
+      "sc": [
+        "ephesians.4",
+        "romans.14"
+      ],
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "lexcl-007",
+      "s": "lexcl",
+      "n": 7,
+      "t": "The Divine Life",
+      "st": "Knowing and Walking with God",
+      "by": [
+        "Richard Baxter"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9781577997993",
+      "works": [
+        {
+          "w": "eebo-31088",
+          "c": "whole",
+          "r": "",
+          "l": "The Divine Life"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "au": [
+        "Richard Baxter"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781577997993.jpg?v=1771964729",
+      "cover": "lexcl-007.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-deo",
+        "de-sanctificatione"
+      ]
+    },
+    {
+      "id": "lexcl-008",
+      "s": "lexcl",
+      "n": 8,
+      "t": "Plain Theology for Plain People",
+      "st": "",
+      "by": [
+        "Charles Octavius Boothe"
+      ],
+      "tr": [
+        "Walter R. Strickland II (introduction)"
+      ],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9781683590347",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683590347.jpg?v=1771964783",
+      "cover": "lexcl-008.webp",
+      "cw": 240,
+      "ch": 386
+    },
+    {
+      "id": "lexcl-009",
+      "s": "lexcl",
+      "n": 9,
+      "t": "Greek Apocryphal Gospels, Fragments, and Agrapha",
+      "st": "A New Translation",
+      "by": [
+        "Anonymous"
+      ],
+      "tr": [
+        "Rick Brannan"
+      ],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9781683590651",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "au": [
+        "Anonymous"
+      ],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683590651.jpg?v=1771964745",
+      "cover": "lexcl-009.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "lexcl-010",
+      "s": "lexcl",
+      "n": 10,
+      "t": "The Apostolic Fathers",
+      "st": "A New Translation",
+      "by": [
+        "Clement of Rome",
+        "Ignatius of Antioch",
+        "Polycarp Bishop of Smyrna",
+        "Barnabas",
+        "Hermas",
+        "Anonymous"
+      ],
+      "tr": [
+        "Rick Brannan"
+      ],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9781540972873",
+      "works": [
+        {
+          "w": "pg-5",
+          "c": "whole",
+          "r": "",
+          "l": "First Clement"
+        },
+        {
+          "w": "pg-6",
+          "c": "whole",
+          "r": "",
+          "l": "Second Clement"
+        },
+        {
+          "w": "pg-65",
+          "c": "whole",
+          "r": "",
+          "l": "Letters of Ignatius"
+        },
+        {
+          "w": "pg-70",
+          "c": "whole",
+          "r": "",
+          "l": "Polycarp to the Philippians"
+        },
+        {
+          "w": "pg-72",
+          "c": "whole",
+          "r": "",
+          "l": "Martyrdom of Polycarp"
+        },
+        {
+          "w": "pg-22",
+          "c": "whole",
+          "r": "",
+          "l": "Epistle of Barnabas"
+        },
+        {
+          "w": "pg-27",
+          "c": "whole",
+          "r": "",
+          "l": "The Shepherd of Hermas"
+        },
+        {
+          "w": "pg-29",
+          "c": "whole",
+          "r": "",
+          "l": "Epistle to Diognetus"
+        }
+      ],
+      "kind": "translation",
+      "pub": "Baker Academic",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "au": [
+        "Clement of Rome",
+        "Ignatius of Antioch",
+        "Polycarp Bishop of Smyrna",
+        "Barnabas",
+        "Hermas",
+        "Anonymous",
+        "Anonymous (Church of Smyrna)"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781540972873.jpg?v=1796403066",
+      "cover": "lexcl-010.webp",
+      "cw": 200,
+      "ch": 300
+    },
+    {
+      "id": "lexcl-011",
+      "s": "lexcl",
+      "n": 11,
+      "t": "Theological Institutes",
+      "st": "",
+      "by": [
+        "Richard Watson"
+      ],
+      "tr": [
+        "Ben Witherington III (introduction)"
+      ],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9781683591207",
+      "works": [
+        {
+          "w": "richard-watson-theological-institutes-vol-1",
+          "c": "whole",
+          "r": "",
+          "l": "Theological Institutes, volume 1"
+        },
+        {
+          "w": "richard-watson-theological-institutes-vol-2",
+          "c": "whole",
+          "r": "",
+          "l": "Theological Institutes, volume 2"
+        },
+        {
+          "w": "richard-watson-theological-institutes-vol-3",
+          "c": "whole",
+          "r": "",
+          "l": "Theological Institutes, volume 3"
+        }
+      ],
+      "kind": "edition",
+      "trad": [
+        "English Divines"
+      ],
+      "au": [
+        "Richard Watson"
+      ],
+      "era": [
+        "modern"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683591207.jpg?v=1771964805",
+      "cover": "lexcl-011.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "lexcl-012",
+      "s": "lexcl",
+      "n": 12,
+      "t": "Introduction to Dogmatic Theology",
+      "st": "",
+      "by": [
+        "E. A. Litton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9781683591238",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683591238.jpg?v=1771964755",
+      "cover": "lexcl-012.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "lexcl-013",
+      "s": "lexcl",
+      "n": 13,
+      "t": "Unbelief and Revolution",
+      "st": "",
+      "by": [
+        "Guillaume Groen van Prinsterer"
+      ],
+      "tr": [
+        "Harry Van Dyke"
+      ],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9781683592280",
+      "works": [],
+      "kind": "translation",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683592280.jpg?v=1795187825",
+      "cover": "lexcl-013.webp",
+      "cw": 240,
+      "ch": 384,
+      "tp": [
+        "de-magistratu"
+      ]
+    },
+    {
+      "id": "fivesolas-001",
+      "s": "fivesolas",
+      "n": 1,
+      "t": "Faith Alone",
+      "st": "The Doctrine of Justification: What the Reformers Taught...and Why It Still Matters",
+      "by": [
+        "Thomas R. Schreiner"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9780310515784",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://faithgateway.com/cdn/shop/products/9780310515784_5f272f4a-595a-4188-a385-d7b1b751ed44_1024x.jpg",
+      "tp": [
+        "de-justificatione",
+        "de-fide"
+      ],
+      "cover": "fivesolas-001.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "fivesolas-002",
+      "s": "fivesolas",
+      "n": 2,
+      "t": "God's Glory Alone",
+      "st": "The Majestic Heart of Christian Faith and Life: What the Reformers Taught...and Why It Still Matters",
+      "by": [
+        "David VanDrunen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9780310515807",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://faithgateway.com/cdn/shop/products/9780310515807_88f6408e-6275-46d5-a9c4-974ebf46f720_1024x.jpg",
+      "tp": [
+        "de-deo",
+        "de-religione"
+      ],
+      "cover": "fivesolas-002.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "fivesolas-003",
+      "s": "fivesolas",
+      "n": 3,
+      "t": "God's Word Alone",
+      "st": "The Authority of Scripture: What the Reformers Taught...and Why It Still Matters",
+      "by": [
+        "Matthew Barrett"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9780310515722",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://faithgateway.com/cdn/shop/products/9780310515722_1024x.jpg",
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "fivesolas-003.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "fivesolas-004",
+      "s": "fivesolas",
+      "n": 4,
+      "t": "Christ Alone",
+      "st": "The Uniqueness of Jesus as Savior: What the Reformers Taught...and Why It Still Matters",
+      "by": [
+        "Stephen J. Wellum"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780310515746",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://faithgateway.com/cdn/shop/products/9780310515746_1024x.jpg",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "fivesolas-004.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "fivesolas-005",
+      "s": "fivesolas",
+      "n": 5,
+      "t": "Grace Alone",
+      "st": "Salvation as a Gift of God: What the Reformers Taught...and Why It Still Matters",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780310515760",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://faithgateway.com/cdn/shop/products/9780310515760_0cd2ad81-bcc4-4f61-8244-b61e3cd95364_1024x.jpg",
+      "tp": [
+        "de-gratia"
+      ],
+      "cover": "fivesolas-005.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "kidd-001",
+      "s": "kidd",
+      "n": 1,
+      "t": "The Protestant Interest",
+      "st": "New England after Puritanism",
+      "by": [
+        "Thomas S. Kidd"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2004,
+      "isbn13": "9780300205046",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://yale-press-us.imgix.net/covers/9780300205046.jpg",
+      "cover": "kidd-001.webp",
+      "cw": 240,
+      "ch": 348
+    },
+    {
+      "id": "kidd-002",
+      "s": "kidd",
+      "n": 2,
+      "t": "The Great Awakening",
+      "st": "The Roots of Evangelical Christianity in Colonial America",
+      "by": [
+        "Thomas S. Kidd"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2007,
+      "isbn13": "9780300158465",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://yale-press-us.imgix.net/covers/9780300158465.jpg",
+      "cover": "kidd-002.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "kidd-003",
+      "s": "kidd",
+      "n": 3,
+      "t": "The Great Awakening",
+      "st": "A Brief History with Documents",
+      "by": [
+        "Thomas S. Kidd"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2008,
+      "isbn13": "9780312452254",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Bedford/St. Martin's",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "kidd-003.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "kidd-004",
+      "s": "kidd",
+      "n": 4,
+      "t": "American Christians and Islam",
+      "st": "Evangelical Culture and Muslims from the Colonial Period to the Age of Terrorism",
+      "by": [
+        "Thomas S. Kidd"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780691162300",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Princeton University Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://pup-assets.imgix.net/onix/images/9780691162300.jpg",
+      "cover": "kidd-004.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "kidd-005",
+      "s": "kidd",
+      "n": 5,
+      "t": "God of Liberty",
+      "st": "A Religious History of the American Revolution",
+      "by": [
+        "Thomas S. Kidd"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9780465028900",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Basic Books",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "kidd-005.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "kidd-006",
+      "s": "kidd",
+      "n": 6,
+      "t": "Patrick Henry",
+      "st": "First Among Patriots",
+      "by": [
+        "Thomas S. Kidd"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2011,
+      "isbn13": "9780465009282",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Basic Books",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "kidd-006.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "kidd-007",
+      "s": "kidd",
+      "n": 7,
+      "t": "George Whitefield",
+      "st": "America's Spiritual Founding Father",
+      "by": [
+        "Thomas S. Kidd"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2014,
+      "isbn13": "9780300223583",
+      "works": [
+        {
+          "w": "george-whitefield-a-brief-and-general-account-of-the-life-of",
+          "c": "about",
+          "r": "",
+          "l": "A Brief and General Account of the Life of George Whitefield"
+        },
+        {
+          "w": "george-whitefield-journal-continuation-1741-n03932",
+          "c": "about",
+          "r": "",
+          "l": "Whitefield's Journal (1740 American tour)"
+        },
+        {
+          "w": "george-whitefield-a-further-account-of-god-s-dealings-with-t",
+          "c": "about",
+          "r": "",
+          "l": "A Further Account of God's Dealings with George Whitefield"
+        },
+        {
+          "w": "george-whitefield-sermons-on-various-subjects-1740",
+          "c": "about",
+          "r": "",
+          "l": "Sermons on Various Subjects"
+        }
+      ],
+      "kind": "study",
+      "sub": "biography",
+      "trad": [
+        "English Divines"
+      ],
+      "au": [
+        "George Whitefield"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://yale-press-us.imgix.net/covers/9780300223583.jpg",
+      "cover": "kidd-007.webp",
+      "cw": 240,
+      "ch": 364
+    },
+    {
+      "id": "kidd-008",
+      "s": "kidd",
+      "n": 8,
+      "t": "Baptists in America",
+      "st": "A History",
+      "by": [
+        "Thomas S. Kidd",
+        "Barry Hankins"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9780190919450",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Oxford University Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "kidd-008.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "kidd-009",
+      "s": "kidd",
+      "n": 9,
+      "t": "American Colonial History",
+      "st": "Clashing Cultures and Faiths",
+      "by": [
+        "Thomas S. Kidd"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9780300187328",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://yale-press-us.imgix.net/covers/9780300187328.jpg",
+      "cover": "kidd-009.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "kidd-010",
+      "s": "kidd",
+      "n": 10,
+      "t": "Benjamin Franklin",
+      "st": "The Religious Life of a Founding Father",
+      "by": [
+        "Thomas S. Kidd"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780300240177",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://yale-press-us.imgix.net/covers/9780300240177.jpg",
+      "cover": "kidd-010.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "kidd-011",
+      "s": "kidd",
+      "n": 11,
+      "t": "Who Is an Evangelical?",
+      "st": "The History of a Movement in Crisis",
+      "by": [
+        "Thomas S. Kidd"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9780300255331",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://yale-press-us.imgix.net/covers/9780300255331.jpg",
+      "cover": "kidd-011.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "kidd-012",
+      "s": "kidd",
+      "n": 12,
+      "t": "America's Religious History",
+      "st": "Faith, Politics, and the Shaping of a Nation",
+      "by": [
+        "Thomas S. Kidd"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9780310586173",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://faithgateway.com/cdn/shop/products/9780310586173_1024x.jpg",
+      "cover": "kidd-012.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "kidd-013",
+      "s": "kidd",
+      "n": 13,
+      "t": "Thomas Jefferson",
+      "st": "A Biography of Spirit and Flesh",
+      "by": [
+        "Thomas S. Kidd"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9780300271058",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://yale-press-us.imgix.net/covers/9780300271058.jpg",
+      "cover": "kidd-013.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "kidd-014",
+      "s": "kidd",
+      "n": 14,
+      "t": "Christian History, Volume 2",
+      "st": "From the Reformation to the Present",
+      "by": [
+        "Thomas S. Kidd"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781087737010",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Christian History",
+        "vol": 2,
+        "of": 2
+      },
+      "sub": "study",
+      "pub": "B&H Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "kidd-014.webp",
+      "cw": 240,
+      "ch": 298
+    },
+    {
+      "id": "kidd-015",
+      "s": "kidd",
+      "n": 15,
+      "t": "American History, Combined, 2nd Edition",
+      "st": "1492–Present",
+      "by": [
+        "Thomas S. Kidd"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9781430088042",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "B&H Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2025/08/9781430088042-1050x1500.png",
+      "cover": "kidd-015.webp",
+      "cw": 240,
+      "ch": 343
     }
   ]
 }
