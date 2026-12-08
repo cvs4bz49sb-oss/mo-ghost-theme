@@ -534,6 +534,13 @@
       "p": "Word on Fire Academic",
       "num": false,
       "bucket": true
+    },
+    "beeke": {
+      "t": "Joel R. Beeke",
+      "short": "Joel R. Beeke",
+      "p": "Crossway",
+      "num": false,
+      "bucket": true
     }
   },
   "books": [
@@ -15144,14 +15151,14 @@
       "au": [],
       "era": [],
       "cover_src": "https://davenantinstitute.org/wp-content/uploads/2026/05/Protestant-Social-Teaching-cover.jpg",
+      "cover": "davenant-030.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-magistratu",
         "marriage",
         "de-virtutibus"
-      ],
-      "cover": "davenant-030.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "berith-001",
@@ -62206,13 +62213,13 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "reeves-002.webp",
+      "cw": 240,
+      "ch": 373,
       "tp": [
         "de-trinitate",
         "de-deo"
-      ],
-      "cover": "reeves-002.webp",
-      "cw": 240,
-      "ch": 373
+      ]
     },
     {
       "id": "reeves-003",
@@ -62234,12 +62241,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-oratione"
-      ],
       "cover": "reeves-003.webp",
       "cw": 240,
-      "ch": 386
+      "ch": 386,
+      "tp": [
+        "de-oratione"
+      ]
     },
     {
       "id": "reeves-004",
@@ -62271,6 +62278,9 @@
       "au": [],
       "era": [],
       "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9780801039928.jpg?v=1771964793",
+      "cover": "reeves-004.webp",
+      "cw": 240,
+      "ch": 361,
       "sc": [
         "genesis.2-3",
         "romans.5"
@@ -62278,10 +62288,7 @@
       "tp": [
         "de-peccato",
         "de-homine"
-      ],
-      "cover": "reeves-004.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "reeves-005",
@@ -62303,12 +62310,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-christo"
-      ],
       "cover": "reeves-005.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 361,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "reeves-006",
@@ -62331,14 +62338,14 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "reeves-006.webp",
+      "cw": 240,
+      "ch": 366,
       "tp": [
         "de-justificatione",
         "de-scriptura",
         "de-gratia"
-      ],
-      "cover": "reeves-006.webp",
-      "cw": 240,
-      "ch": 366
+      ]
     },
     {
       "id": "reeves-007",
@@ -62422,12 +62429,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-religione"
-      ],
       "cover": "reeves-009.webp",
       "cw": 240,
-      "ch": 371
+      "ch": 371,
+      "tp": [
+        "de-religione"
+      ]
     },
     {
       "id": "reeves-010",
@@ -62449,12 +62456,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-religione"
-      ],
       "cover": "reeves-010.webp",
       "cw": 240,
-      "ch": 337
+      "ch": 337,
+      "tp": [
+        "de-religione"
+      ]
     },
     {
       "id": "reeves-011",
@@ -62476,12 +62483,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-trinitate"
-      ],
       "cover": "reeves-011.webp",
       "cw": 240,
-      "ch": 366
+      "ch": 366,
+      "tp": [
+        "de-trinitate"
+      ]
     },
     {
       "id": "reeves-012",
@@ -62503,12 +62510,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "reeves-012.webp",
       "cw": 240,
-      "ch": 372
+      "ch": 372,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "reeves-013",
@@ -62530,13 +62537,13 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "reeves-013.webp",
+      "cw": 240,
+      "ch": 371,
       "tp": [
         "de-evangelio",
         "de-ecclesia"
-      ],
-      "cover": "reeves-013.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "reeves-014",
@@ -62558,7 +62565,10 @@
       "pub": "Reformation Heritage Books",
       "trad": [],
       "au": [],
-      "era": []
+      "era": [],
+      "cover": "reeves-014.webp",
+      "cw": 240,
+      "ch": 313
     },
     {
       "id": "reeves-015",
@@ -62580,12 +62590,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-justificatione"
-      ],
       "cover": "reeves-015.webp",
       "cw": 240,
-      "ch": 384
+      "ch": 384,
+      "tp": [
+        "de-justificatione"
+      ]
     },
     {
       "id": "reeves-016",
@@ -62608,13 +62618,13 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "reeves-016.webp",
+      "cw": 240,
+      "ch": 370,
       "tp": [
         "de-deo",
         "de-ecclesia"
-      ],
-      "cover": "reeves-016.webp",
-      "cw": 240,
-      "ch": 370
+      ]
     },
     {
       "id": "reeves-017",
@@ -62637,13 +62647,13 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "reeves-017.webp",
+      "cw": 240,
+      "ch": 337,
       "tp": [
         "de-deo",
         "de-ecclesia"
-      ],
-      "cover": "reeves-017.webp",
-      "cw": 240,
-      "ch": 337
+      ]
     },
     {
       "id": "reeves-018",
@@ -62665,13 +62675,13 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "reeves-018.webp",
+      "cw": 240,
+      "ch": 366,
       "tp": [
         "de-evangelio",
         "de-gratia"
-      ],
-      "cover": "reeves-018.webp",
-      "cw": 240,
-      "ch": 366
+      ]
     },
     {
       "id": "reeves-019",
@@ -62695,13 +62705,13 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "reeves-019.webp",
+      "cw": 240,
+      "ch": 337,
       "tp": [
         "de-ecclesia",
         "de-scriptura"
-      ],
-      "cover": "reeves-019.webp",
-      "cw": 240,
-      "ch": 337
+      ]
     },
     {
       "id": "reeves-020",
@@ -62723,12 +62733,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-christo"
-      ],
       "cover": "reeves-020.webp",
       "cw": 240,
-      "ch": 390
+      "ch": 390,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "reeves-021",
@@ -62763,12 +62773,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-fide"
-      ],
       "cover": "reeves-021.webp",
       "cw": 240,
-      "ch": 303
+      "ch": 303,
+      "tp": [
+        "de-fide"
+      ]
     },
     {
       "id": "ward-001",
@@ -62802,13 +62812,178 @@
       "era": [
         "patristic"
       ],
+      "cover": "ward-001.webp",
+      "cw": 240,
+      "ch": 359,
       "tp": [
         "de-providentia",
         "de-virtutibus"
+      ]
+    },
+    {
+      "id": "beeke-001",
+      "s": "beeke",
+      "n": 1,
+      "t": "Reformed Systematic Theology, Volume 1",
+      "st": "Revelation and God",
+      "by": [
+        "Joel R. Beeke",
+        "Paul M. Smalley"
       ],
-      "cover": "ward-001.webp",
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9781433559839",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Reformed Systematic Theology",
+        "vol": 1,
+        "of": 4
+      },
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/ff0d5f138b30cba1299cd21ef607d6b69f5a8a55.jpg",
+      "tp": [
+        "prolegomena",
+        "de-scriptura",
+        "de-deo"
+      ],
+      "cover": "beeke-001.webp",
       "cw": 240,
-      "ch": 359
+      "ch": 363
+    },
+    {
+      "id": "beeke-002",
+      "s": "beeke",
+      "n": 2,
+      "t": "Reformed Systematic Theology, Volume 2",
+      "st": "Man and Christ",
+      "by": [
+        "Joel R. Beeke",
+        "Paul M. Smalley"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781433559877",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Reformed Systematic Theology",
+        "vol": 2,
+        "of": 4
+      },
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/82cae535e74ba71a340b42bdd6e9d010b8788cfc.jpg",
+      "tp": [
+        "de-homine",
+        "de-christo",
+        "de-peccato"
+      ],
+      "cover": "beeke-002.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "beeke-003",
+      "s": "beeke",
+      "n": 3,
+      "t": "Reformed Systematic Theology, Volume 3",
+      "st": "Spirit and Salvation",
+      "by": [
+        "Joel R. Beeke",
+        "Paul M. Smalley"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433559914",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Reformed Systematic Theology",
+        "vol": 3,
+        "of": 4
+      },
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/e1f4a658b8ef6065843e6061dad5dc94e9be1007.jpg",
+      "tp": [
+        "de-spiritu-sancto",
+        "de-justificatione",
+        "de-sanctificatione"
+      ],
+      "cover": "beeke-003.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "beeke-004",
+      "s": "beeke",
+      "n": 4,
+      "t": "Reformed Systematic Theology, Volume 4",
+      "st": "Church and Last Things",
+      "by": [
+        "Joel R. Beeke",
+        "Paul M. Smalley"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781433559952",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Reformed Systematic Theology",
+        "vol": 4,
+        "of": 4
+      },
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/521097cda63cbd5c26940175e03b0b9d8f636ef3.jpg",
+      "tp": [
+        "de-ecclesia",
+        "de-sacramentis",
+        "de-novissimis"
+      ],
+      "cover": "beeke-004.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "beeke-005",
+      "s": "beeke",
+      "n": 5,
+      "t": "Essentials of Reformed Systematic Theology",
+      "st": "",
+      "by": [
+        "Joel R. Beeke",
+        "Paul M. Smalley"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781433590917",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/848140dfff2346a2d7e4e85d09b1ec1383ff6c68.jpg",
+      "cover": "beeke-005.webp",
+      "cw": 240,
+      "ch": 363
     }
   ]
 }
