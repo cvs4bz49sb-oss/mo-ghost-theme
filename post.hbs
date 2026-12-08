@@ -8,6 +8,7 @@
 
 {{!-- Phone and tablet layout from the approved app mockup (840px and below). It loads after screen.min.css to win the cascade. --}}
 <link rel="stylesheet" href="{{asset "css/app-essay.css"}}" />
+{{#has tag="Books"}}<link rel="stylesheet" href="{{asset "css/review-buy.css"}}" />{{/has}}
 <link rel="stylesheet" href="{{asset "css/app-player.css"}}" />
 <article>
     <header class="article-header" data-hm-section="header-block">
@@ -308,6 +309,10 @@
 
         </div>
 
+        {{#has tag="Books"}}
+        <aside class="container-narrow review-buy" aria-label="Buy the book" data-review-buy data-slug="{{slug}}" data-src="{{asset "data/review-books.json"}}" hidden></aside>
+        {{/has}}
+
         <div class="container-narrow" data-hm-section="author-bio">
             {{!-- Contributor bio block mirrors the byline override: any author- tag replaces
                  the staff author bio. One bio block per contributor tag on the post. --}}
@@ -468,6 +473,7 @@
 <script src="{{asset "built/post.min.js"}}"></script>
 <script src="{{asset "js/page/legacy-donation-strip.js"}}"></script>
 <script src="{{asset "js/app-essay.js"}}" defer></script>
+{{#has tag="Books"}}<script src="{{asset "js/page/review-buy.js"}}" defer></script>{{/has}}
 <script src="{{asset "js/app-player.js"}}" defer></script>
 
 {{!-- Plausible custom event — "Article Read" — fires once per

@@ -1,0 +1,39 @@
+/* Amazon links under a book review (post.hbs, tag "Books"). Sits outside .article-content so the post gate never removes it. Filled by js/page/review-buy.js. */
+.review-buy {
+  --rb-link: #c1593c;
+  --rb-rule: #d9c6a7;
+  margin-top: 8px;
+  margin-bottom: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rb-rule);
+  font-family: var(--font-body, inherit);
+}
+html[data-theme="dark"] .review-buy {
+  --rb-link: #ee7d51;
+  --rb-rule: rgba(233, 222, 200, 0.2);
+}
+.review-buy-item {
+  margin: 0 0 4px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.review-buy-title { font-weight: 600; }
+.review-buy-by { opacity: 0.75; }
+.review-buy-by::before { content: "by "; }
+.review-buy-link {
+  display: inline-block;
+  padding: 10px 0;
+  margin-left: 8px;
+  white-space: nowrap;
+  color: var(--rb-link);
+  text-decoration: underline;
+  text-decoration-color: rgba(193, 89, 60, 0.35);
+  text-underline-offset: 3px;
+}
+.review-buy-link::after { content: " \2197"; }
+@media (max-width: 840px) {
+  .review-buy { border-top: 0; padding-top: 0; }
+}
+@media (max-width: 640px) {
+  .review-buy-link { display: block; margin-left: 0; padding: 6px 0 10px; }
+}
