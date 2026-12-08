@@ -337,6 +337,18 @@
       "p": "IVP Kids",
       "num": false,
       "series": true
+    },
+    "ebtc": {
+      "t": "Evangelical Biblical Theology Commentary",
+      "short": "Evangelical Biblical Theology Commentary",
+      "p": "Lexham Academic",
+      "num": false
+    },
+    "csbhb": {
+      "t": "Holman Handbook Series",
+      "short": "Holman Handbooks",
+      "p": "Holman Bible Publishers",
+      "num": false
     }
   },
   "books": [
@@ -51215,6 +51227,453 @@
       "cover": "bustard-003.webp",
       "cw": 240,
       "ch": 233
+    },
+    {
+      "id": "ebtc-001",
+      "s": "ebtc",
+      "n": 1,
+      "t": "Genesis",
+      "st": "",
+      "by": [
+        "T. Desmond Alexander"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9781683598244",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683598244.jpg",
+      "cover": "ebtc-001.webp",
+      "cw": 240,
+      "ch": 371,
+      "sc": [
+        "genesis"
+      ],
+      "tp": [
+        "de-creatione",
+        "de-foedere"
+      ]
+    },
+    {
+      "id": "ebtc-002",
+      "s": "ebtc",
+      "n": 2,
+      "t": "Deuteronomy",
+      "st": "",
+      "by": [
+        "J. Gary Millar"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781683598220",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683598220.jpg",
+      "cover": "ebtc-002.webp",
+      "cw": 240,
+      "ch": 371,
+      "sc": [
+        "deuteronomy"
+      ],
+      "tp": [
+        "de-foedere",
+        "de-lege"
+      ]
+    },
+    {
+      "id": "ebtc-003",
+      "s": "ebtc",
+      "n": 3,
+      "t": "Joshua",
+      "st": "",
+      "by": [
+        "David G. Firth"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781683594406",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Lexham Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683594406.jpg",
+      "cover": "ebtc-003.webp",
+      "cw": 240,
+      "ch": 357,
+      "sc": [
+        "joshua"
+      ],
+      "tp": [
+        "de-foedere"
+      ]
+    },
+    {
+      "id": "ebtc-004",
+      "s": "ebtc",
+      "n": 4,
+      "t": "Job",
+      "st": "",
+      "by": [
+        "Barry G. Webb"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781683596592",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683596592.jpg",
+      "cover": "ebtc-004.webp",
+      "cw": 240,
+      "ch": 357,
+      "sc": [
+        "job"
+      ],
+      "tp": [
+        "de-providentia"
+      ]
+    },
+    {
+      "id": "ebtc-005",
+      "s": "ebtc",
+      "n": 5,
+      "t": "Daniel",
+      "st": "",
+      "by": [
+        "Joe M. Sprinkle"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781683594246",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Lexham Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683594246.jpg",
+      "cover": "ebtc-005.webp",
+      "cw": 240,
+      "ch": 358,
+      "sc": [
+        "daniel"
+      ],
+      "tp": [
+        "de-providentia",
+        "de-novissimis"
+      ]
+    },
+    {
+      "id": "ebtc-006",
+      "s": "ebtc",
+      "n": 6,
+      "t": "Matthew",
+      "st": "",
+      "by": [
+        "Charles L. Quarles"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781683596585",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683596585.jpg",
+      "cover": "ebtc-006.webp",
+      "cw": 240,
+      "ch": 357,
+      "sc": [
+        "matthew"
+      ],
+      "tp": [
+        "de-christo",
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "ebtc-007",
+      "s": "ebtc",
+      "n": 7,
+      "t": "Romans",
+      "st": "",
+      "by": [
+        "David G. Peterson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781683594277",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Lexham Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683594277.jpg",
+      "cover": "ebtc-007.webp",
+      "cw": 240,
+      "ch": 360,
+      "sc": [
+        "romans"
+      ],
+      "tp": [
+        "de-justificatione",
+        "de-evangelio"
+      ]
+    },
+    {
+      "id": "ebtc-008",
+      "s": "ebtc",
+      "n": 8,
+      "t": "1 Corinthians",
+      "st": "",
+      "by": [
+        "David I. Starling"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781683598183",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683598183.jpg",
+      "cover": "ebtc-008.webp",
+      "cw": 240,
+      "ch": 371,
+      "sc": [
+        "1-corinthians"
+      ],
+      "tp": [
+        "de-ecclesia",
+        "de-resurrectione"
+      ]
+    },
+    {
+      "id": "ebtc-009",
+      "s": "ebtc",
+      "n": 9,
+      "t": "Galatians",
+      "st": "",
+      "by": [
+        "Matthew S. Harmon"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781683595632",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683595632.jpg",
+      "cover": "ebtc-009.webp",
+      "cw": 240,
+      "ch": 359,
+      "sc": [
+        "galatians"
+      ],
+      "tp": [
+        "de-justificatione",
+        "de-lege"
+      ]
+    },
+    {
+      "id": "ebtc-010",
+      "s": "ebtc",
+      "n": 10,
+      "t": "1-2 Timothy and Titus",
+      "st": "",
+      "by": [
+        "Andreas J. Köstenberger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781683594314",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Lexham Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683594314.jpg",
+      "cover": "ebtc-010.webp",
+      "cw": 240,
+      "ch": 360,
+      "sc": [
+        "1-timothy",
+        "2-timothy",
+        "titus"
+      ],
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "ebtc-011",
+      "s": "ebtc",
+      "n": 11,
+      "t": "Hebrews",
+      "st": "",
+      "by": [
+        "Thomas R. Schreiner"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781683594307",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Lexham Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683594307.jpg",
+      "cover": "ebtc-011.webp",
+      "cw": 240,
+      "ch": 357,
+      "sc": [
+        "hebrews"
+      ],
+      "tp": [
+        "de-christo",
+        "de-foedere"
+      ]
+    },
+    {
+      "id": "csbhb-001",
+      "s": "csbhb",
+      "n": 1,
+      "t": "The Old Testament Handbook",
+      "st": "A Visual Guide Through the Old Testament",
+      "by": [
+        "Holman Bible Publishers"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781430085829",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.bhpublishinggroup.com/wp-content/uploads/2023/02/9781430085829-scaled.png",
+      "cover": "csbhb-001.webp",
+      "cw": 240,
+      "ch": 296,
+      "tp": [
+        "de-scriptura"
+      ]
+    },
+    {
+      "id": "csbhb-002",
+      "s": "csbhb",
+      "n": 2,
+      "t": "The New Testament Handbook",
+      "st": "A Visual Guide Through the New Testament",
+      "by": [
+        "Holman Bible Publishers"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781087791357",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.bhpublishinggroup.com/wp-content/uploads/2023/05/9781087791357.png",
+      "cover": "csbhb-002.webp",
+      "cw": 240,
+      "ch": 234,
+      "tp": [
+        "de-scriptura"
+      ]
+    },
+    {
+      "id": "csbhb-003",
+      "s": "csbhb",
+      "n": 3,
+      "t": "The Church History Handbook",
+      "st": "",
+      "by": [
+        "Holman Bible Publishers"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9798384518099",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.bhpublishinggroup.com/wp-content/uploads/2024/05/9798384518099.png",
+      "cover": "csbhb-003.webp",
+      "cw": 240,
+      "ch": 298
+    },
+    {
+      "id": "csbhb-004",
+      "s": "csbhb",
+      "n": 4,
+      "t": "The Christian Theology Handbook",
+      "st": "",
+      "by": [
+        "Holman Bible Publishers"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9798384540656",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.bhpublishinggroup.com/wp-content/uploads/2025/08/9798384540656.png",
+      "cover": "csbhb-004.webp",
+      "cw": 240,
+      "ch": 282
     }
   ]
 }
