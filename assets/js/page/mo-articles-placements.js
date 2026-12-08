@@ -322,16 +322,17 @@
             MOD.mountAt((el) => now.append(el), booksOnAuthor(d, who), { id: "moa-author-books", title: "Books in print", eyebrow: "", image: imageOf, tag: "h2", limit: 6, allHref: `/the-faith-received/resources/?eq=${encodeURIComponent(who)}#editions`, allLabel: `All books on ${who}` });
           }).catch(() => {});
         }
+        // The essays close the page, after the books (Ian, 2026-12-07); the engine appends its own blocks as it draws.
+        if (haveBooks && haveBooks.nextElementSibling !== haveRoom && room.lastElementChild !== haveBooks) room.append(haveBooks);
         if (haveRoom) {
-          if (room.lastElementChild !== haveRoom && room.lastElementChild !== haveBooks) room.append(haveRoom);
-          if (haveBooks && room.lastElementChild !== haveBooks) room.append(haveBooks);
+          if (room.lastElementChild !== haveRoom) room.append(haveRoom);
         } else if (room && bar && grid) {
           const name = bar.textContent.trim();
           const key = `${name}|none`;
           if (name && !/^Compare\b/.test(name) && state.room !== key) {
             const items = P.author(ALL, name);
             if (!items.length) state.room = key;
-            else MOD.mountAt((el) => room.append(el), items, { id: "moa-author", title: `Mere Orthodoxy on ${name}`, context: "", image: imageOf, tag: "h2" });
+            else MOD.mountAt((el) => room.append(el), items, { id: "moa-author", title: `Mere Orthodoxy on ${name}`, context: "", image: imageOf, tag: "h2", ...(flip() ? { limit: 10 } : {}) });
           }
         }
         const work = document.querySelector("main.research-work");
