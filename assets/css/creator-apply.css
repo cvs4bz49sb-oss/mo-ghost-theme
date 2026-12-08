@@ -18,7 +18,9 @@
   text-wrap: balance;
 }
 .creator-intro p { margin: 20px 0 0; max-width: 32em; font-size: 19px; line-height: 1.6; }
-.creator-frame { max-width: 460px; margin: 32px 0 0; }
+.creator-list { margin: 16px 0 0; padding: 0 0 0 1.2em; max-width: 32em; font-size: 19px; line-height: 1.5; }
+.creator-list li { margin: 6px 0 0; padding-left: 4px; }
+.creator-list li::marker { color: var(--g-terra); }
 
 .creator .gather-form { gap: 12px; }
 .creator .gather-pair { align-items: start; }

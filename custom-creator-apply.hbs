@@ -1,16 +1,16 @@
 {{!< default}}
 {{#contentFor "moHead"}}
 <title>Creators | Mere Orthodoxy</title>
-<meta name="description" content="Apply for a personal link that gives your audience their first year of Mere Orthodoxy membership for $80. You earn $10 for each new member." />
+<meta name="description" content="Apply for a referral link that gives your audience 20% off their first year of Mere Orthodoxy membership. You earn $10 for each new member and every renewal." />
 <meta property="og:title" content="Share Mere Orthodoxy with your audience" />
-<meta property="og:description" content="Apply for a personal link that gives your audience their first year of Mere Orthodoxy membership for $80. You earn $10 for each new member." />
+<meta property="og:description" content="Apply for a referral link that gives your audience 20% off their first year of Mere Orthodoxy membership. You earn $10 for each new member and every renewal." />
 <meta name="twitter:title" content="Share Mere Orthodoxy with your audience" />
-<meta name="twitter:description" content="Apply for a personal link that gives your audience their first year of Mere Orthodoxy membership for $80. You earn $10 for each new member." />
+<meta name="twitter:description" content="Apply for a referral link that gives your audience 20% off their first year of Mere Orthodoxy membership. You earn $10 for each new member and every renewal." />
 {{/contentFor}}
 {{!-- Creator applications at /creators/ (2026-12-07). Make a Ghost Page with slug "creators" and pick this
-     template. Every word on the page is in this file, so the page body in Ghost stays empty. Its feature image,
-     if set, shows framed under the intro. site-forms.js (kind "creator") posts the form to mo-forms
-     /creators/apply, which writes D1 creator_applications. Contract: website/moos/CREATORS.md in MOCA.
+     template. Every word on the page is in this file, so the page body in Ghost stays empty. No image: the
+     intro and list fill the column, and one would push the section past a 1280x720 screen. site-forms.js
+     (kind "creator") posts the form to mo-forms /creators/apply, which writes D1 creator_applications. Contract: website/moos/CREATORS.md in MOCA.
      The fields and panel reuse the gathering page's styles (gathering.css) so the two forms match. --}}
 <link rel="stylesheet" href="{{asset "css/gathering.css"}}" />
 <link rel="stylesheet" href="{{asset "css/creator-apply.css"}}" />
@@ -20,15 +20,14 @@
     <div class="creator-grid">
       <div class="creator-intro">
         <h1 class="creator-title">Share Mere&nbsp;Orthodoxy with your audience</h1>
-        <p>Your own link gives your listeners and readers their first year of membership for $80 instead of $100. You earn $10 for each new member and $10 every year they renew for as long as we work together.</p>
-        <p>Bring in 25 new members in a year and we'll share your work on our channels every month.</p>
-        {{#post}}
-          {{#if feature_image}}
-            <div class="gather-frame creator-frame">
-              <img class="gather-art" src="{{img_url feature_image}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" width="1600" height="900" />
-            </div>
-          {{/if}}
-        {{/post}}
+        <p>Your referral link gives your audience 20% off their first year of membership. You earn $10 for each new member and $10 every year they renew as long as our partnership remains.</p>
+        <ul class="creator-list">
+          <li>Your work shared with Mere&nbsp;Orthodoxy's readers</li>
+          <li>Invitations to our online forums and gatherings</li>
+          <li>Early looks at what we're publishing</li>
+          <li>A place among writers, pastors and scholars who take ideas seriously</li>
+          <li>Something worth recommending to the people who trust you</li>
+        </ul>
       </div>
 
       <div class="gather-panel creator-panel">
