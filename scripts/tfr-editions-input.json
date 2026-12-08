@@ -423,6 +423,40 @@
       "short": "Church Questions",
       "p": "Crossway",
       "num": false
+    },
+    "fsanders": {
+      "t": "Fred Sanders",
+      "short": "Fred Sanders",
+      "p": "Crossway",
+      "num": false,
+      "bucket": true
+    },
+    "frame": {
+      "t": "John M. Frame",
+      "short": "John M. Frame",
+      "p": "P&R Publishing",
+      "num": false,
+      "bucket": true
+    },
+    "know": {
+      "t": "KNOW Series",
+      "short": "KNOW Series",
+      "p": "Zondervan Academic",
+      "num": false
+    },
+    "baptiststory": {
+      "t": "The Baptist Story",
+      "short": "The Baptist Story",
+      "p": "B&H Academic",
+      "num": false,
+      "bucket": true
+    },
+    "confchrist": {
+      "t": "Confessing Christ",
+      "short": "Confessing Christ",
+      "p": "B&H Academic",
+      "num": false,
+      "bucket": true
     }
   },
   "books": [
@@ -18865,7 +18899,10 @@
       "tp": [
         "de-libertate-christiana",
         "de-lege"
-      ]
+      ],
+      "cover": "pp-015.webp",
+      "cw": 240,
+      "ch": 361
     },
     {
       "id": "pp-016",
@@ -21343,12 +21380,12 @@
       "era": [
         "post-reformation"
       ],
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "lithos-004.webp",
       "cw": 240,
-      "ch": 335
+      "ch": 335,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "lithos-005",
@@ -50009,13 +50046,13 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "hamilton-005.webp",
+      "cw": 240,
+      "ch": 360,
       "sc": [
         "ezra",
         "nehemiah"
-      ],
-      "cover": "hamilton-005.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "hamilton-006",
@@ -50652,12 +50689,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "sc": [
-        "mark"
-      ],
       "cover": "mkruger-015.webp",
       "cw": 240,
-      "ch": 270
+      "ch": 270,
+      "sc": [
+        "mark"
+      ]
     },
     {
       "id": "melkruger-001",
@@ -54382,13 +54419,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683596332.jpg",
+      "cover": "cary-001.webp",
+      "cw": 240,
+      "ch": 355,
       "tp": [
         "de-trinitate",
         "de-christo"
-      ],
-      "cover": "cary-001.webp",
-      "cw": 240,
-      "ch": 355
+      ]
     },
     {
       "id": "ccq-001",
@@ -54411,14 +54448,14 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433571794.jpg",
+      "cover": "ccq-001.webp",
+      "cw": 240,
+      "ch": 421,
       "tp": [
         "de-ecclesia",
         "de-libertate-christiana",
         "de-magistratu"
-      ],
-      "cover": "ccq-001.webp",
-      "cw": 240,
-      "ch": 421
+      ]
     },
     {
       "id": "ccq-002",
@@ -54440,12 +54477,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433568053.jpg",
-      "tp": [
-        "de-oratione"
-      ],
       "cover": "ccq-002.webp",
       "cw": 240,
-      "ch": 420
+      "ch": 420,
+      "tp": [
+        "de-oratione"
+      ]
     },
     {
       "id": "ccq-003",
@@ -54467,12 +54504,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433568206.jpg",
-      "tp": [
-        "de-evangelio"
-      ],
       "cover": "ccq-003.webp",
       "cw": 240,
-      "ch": 422
+      "ch": 422,
+      "tp": [
+        "de-evangelio"
+      ]
     },
     {
       "id": "ccq-004",
@@ -54494,13 +54531,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433568107.jpg",
+      "cover": "ccq-004.webp",
+      "cw": 240,
+      "ch": 421,
       "tp": [
         "de-sanctificatione",
         "de-ecclesia"
-      ],
-      "cover": "ccq-004.webp",
-      "cw": 240,
-      "ch": 421
+      ]
     },
     {
       "id": "ccq-005",
@@ -54522,12 +54559,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433568152.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "ccq-005.webp",
       "cw": 240,
-      "ch": 420
+      "ch": 420,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "ccq-006",
@@ -54549,13 +54586,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433568893.jpg",
+      "cover": "ccq-006.webp",
+      "cw": 240,
+      "ch": 420,
       "tp": [
         "de-ecclesia",
         "de-religione"
-      ],
-      "cover": "ccq-006.webp",
-      "cw": 240,
-      "ch": 420
+      ]
     },
     {
       "id": "ccq-007",
@@ -54577,12 +54614,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433570209.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "ccq-007.webp",
       "cw": 240,
-      "ch": 421
+      "ch": 421,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "ccq-008",
@@ -54604,12 +54641,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433570254.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "ccq-008.webp",
       "cw": 240,
-      "ch": 420
+      "ch": 420,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "ccq-009",
@@ -54631,13 +54668,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433570308.jpg",
+      "cover": "ccq-009.webp",
+      "cw": 240,
+      "ch": 420,
       "tp": [
         "de-baptismo",
         "de-sacramentis"
-      ],
-      "cover": "ccq-009.webp",
-      "cw": 240,
-      "ch": 420
+      ]
     },
     {
       "id": "ccq-010",
@@ -54659,13 +54696,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433572159.jpg",
+      "cover": "ccq-010.webp",
+      "cw": 240,
+      "ch": 421,
       "tp": [
         "de-attributis-distinctio",
         "de-deo"
-      ],
-      "cover": "ccq-010.webp",
-      "cw": 240,
-      "ch": 421
+      ]
     },
     {
       "id": "ccq-011",
@@ -54687,13 +54724,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433572395.jpg",
+      "cover": "ccq-011.webp",
+      "cw": 240,
+      "ch": 421,
       "tp": [
         "de-sanctificatione",
         "de-ecclesia"
-      ],
-      "cover": "ccq-011.webp",
-      "cw": 240,
-      "ch": 421
+      ]
     },
     {
       "id": "ccq-012",
@@ -54715,12 +54752,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433572197.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "ccq-012.webp",
       "cw": 240,
-      "ch": 421
+      "ch": 421,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "ccq-013",
@@ -54742,12 +54779,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433572432.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "ccq-013.webp",
       "cw": 240,
-      "ch": 421
+      "ch": 421,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "ccq-014",
@@ -54769,12 +54806,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433572357.jpg",
-      "tp": [
-        "de-scriptura"
-      ],
       "cover": "ccq-014.webp",
       "cw": 240,
-      "ch": 421
+      "ch": 421,
+      "tp": [
+        "de-scriptura"
+      ]
     },
     {
       "id": "ccq-015",
@@ -54796,12 +54833,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433572111.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "ccq-015.webp",
       "cw": 240,
-      "ch": 420
+      "ch": 420,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "ccq-016",
@@ -54823,13 +54860,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433572234.jpg",
+      "cover": "ccq-016.webp",
+      "cw": 240,
+      "ch": 420,
       "tp": [
         "de-coena",
         "de-sacramentis"
-      ],
-      "cover": "ccq-016.webp",
-      "cw": 240,
-      "ch": 420
+      ]
     },
     {
       "id": "ccq-017",
@@ -54851,12 +54888,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433572517.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "ccq-017.webp",
       "cw": 240,
-      "ch": 421
+      "ch": 421,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "ccq-018",
@@ -54878,13 +54915,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433572319.jpg",
+      "cover": "ccq-018.webp",
+      "cw": 240,
+      "ch": 421,
       "tp": [
         "de-ecclesia",
         "de-evangelio"
-      ],
-      "cover": "ccq-018.webp",
-      "cw": 240,
-      "ch": 421
+      ]
     },
     {
       "id": "ccq-019",
@@ -54906,12 +54943,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433572272.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "ccq-019.webp",
       "cw": 240,
-      "ch": 421
+      "ch": 421,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "ccq-020",
@@ -54933,12 +54970,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433579080.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "ccq-020.webp",
       "cw": 240,
-      "ch": 422
+      "ch": 422,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "ccq-021",
@@ -54960,12 +54997,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433578519.jpg",
-      "tp": [
-        "de-evangelio"
-      ],
       "cover": "ccq-021.webp",
       "cw": 240,
-      "ch": 422
+      "ch": 422,
+      "tp": [
+        "de-evangelio"
+      ]
     },
     {
       "id": "ccq-022",
@@ -54987,12 +55024,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433579004.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "ccq-022.webp",
       "cw": 240,
-      "ch": 422
+      "ch": 422,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "ccq-023",
@@ -55014,13 +55051,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433578670.jpg",
+      "cover": "ccq-023.webp",
+      "cw": 240,
+      "ch": 422,
       "tp": [
         "de-fide",
         "de-justificatione"
-      ],
-      "cover": "ccq-023.webp",
-      "cw": 240,
-      "ch": 422
+      ]
     },
     {
       "id": "ccq-024",
@@ -55042,13 +55079,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433578557.jpg",
+      "cover": "ccq-024.webp",
+      "cw": 240,
+      "ch": 421,
       "tp": [
         "de-ecclesia",
         "de-evangelio"
-      ],
-      "cover": "ccq-024.webp",
-      "cw": 240,
-      "ch": 421
+      ]
     },
     {
       "id": "ccq-025",
@@ -55070,12 +55107,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433578717.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "ccq-025.webp",
       "cw": 240,
-      "ch": 422
+      "ch": 422,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "ccq-026",
@@ -55097,12 +55134,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433579042.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "ccq-026.webp",
       "cw": 240,
-      "ch": 421
+      "ch": 421,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "ccq-027",
@@ -55124,12 +55161,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433579127.jpg",
-      "tp": [
-        "prolegomena"
-      ],
       "cover": "ccq-027.webp",
       "cw": 240,
-      "ch": 420
+      "ch": 420,
+      "tp": [
+        "prolegomena"
+      ]
     },
     {
       "id": "ccq-028",
@@ -55151,14 +55188,14 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433578595.jpg",
+      "cover": "ccq-028.webp",
+      "cw": 240,
+      "ch": 422,
       "tp": [
         "de-providentia",
         "de-deo",
         "de-praedestinatione"
-      ],
-      "cover": "ccq-028.webp",
-      "cw": 240,
-      "ch": 422
+      ]
     },
     {
       "id": "ccq-029",
@@ -55180,13 +55217,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433591419.jpg",
+      "cover": "ccq-029.webp",
+      "cw": 240,
+      "ch": 421,
       "tp": [
         "de-scriptura",
         "de-christo"
-      ],
-      "cover": "ccq-029.webp",
-      "cw": 240,
-      "ch": 421
+      ]
     },
     {
       "id": "ccq-030",
@@ -55208,13 +55245,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433591785.jpg",
+      "cover": "ccq-030.webp",
+      "cw": 240,
+      "ch": 421,
       "tp": [
         "de-sanctificatione",
         "de-peccato"
-      ],
-      "cover": "ccq-030.webp",
-      "cw": 240,
-      "ch": 421
+      ]
     },
     {
       "id": "ccq-031",
@@ -55236,12 +55273,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433591440.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "ccq-031.webp",
       "cw": 240,
-      "ch": 421
+      "ch": 421,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "ccq-032",
@@ -55263,13 +55300,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433592010.jpg",
+      "cover": "ccq-032.webp",
+      "cw": 240,
+      "ch": 421,
       "tp": [
         "de-ecclesia",
         "de-virtutibus"
-      ],
-      "cover": "ccq-032.webp",
-      "cw": 240,
-      "ch": 421
+      ]
     },
     {
       "id": "ccq-033",
@@ -55291,12 +55328,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433591723.jpg",
-      "tp": [
-        "de-evangelio"
-      ],
       "cover": "ccq-033.webp",
       "cw": 240,
-      "ch": 421
+      "ch": 421,
+      "tp": [
+        "de-evangelio"
+      ]
     },
     {
       "id": "ccq-034",
@@ -55318,12 +55355,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433592331.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "ccq-034.webp",
       "cw": 240,
-      "ch": 421
+      "ch": 421,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "ccq-035",
@@ -55345,12 +55382,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433591471.jpg",
-      "tp": [
-        "de-scriptura"
-      ],
       "cover": "ccq-035.webp",
       "cw": 240,
-      "ch": 421
+      "ch": 421,
+      "tp": [
+        "de-scriptura"
+      ]
     },
     {
       "id": "ccq-036",
@@ -55372,13 +55409,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433591532.jpg",
+      "cover": "ccq-036.webp",
+      "cw": 240,
+      "ch": 421,
       "tp": [
         "de-ecclesia",
         "de-evangelio"
-      ],
-      "cover": "ccq-036.webp",
-      "cw": 240,
-      "ch": 421
+      ]
     },
     {
       "id": "ccq-037",
@@ -55400,13 +55437,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433591501.jpg",
+      "cover": "ccq-037.webp",
+      "cw": 240,
+      "ch": 421,
       "tp": [
         "de-religione",
         "de-ecclesia"
-      ],
-      "cover": "ccq-037.webp",
-      "cw": 240,
-      "ch": 421
+      ]
     },
     {
       "id": "ccq-038",
@@ -55428,13 +55465,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433596094.jpg",
+      "cover": "ccq-038.webp",
+      "cw": 240,
+      "ch": 421,
       "tp": [
         "de-sanctificatione",
         "de-ecclesia"
-      ],
-      "cover": "ccq-038.webp",
-      "cw": 240,
-      "ch": 421
+      ]
     },
     {
       "id": "ccq-039",
@@ -55456,12 +55493,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9781433592041.jpg",
-      "tp": [
-        "de-religione"
-      ],
       "cover": "ccq-039.webp",
       "cw": 240,
-      "ch": 421
+      "ch": 421,
+      "tp": [
+        "de-religione"
+      ]
     },
     {
       "id": "ccq-040",
@@ -55483,13 +55520,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/products/medium/9798874909222.jpg",
+      "cover": "ccq-040.webp",
+      "cw": 240,
+      "ch": 421,
       "tp": [
         "de-scriptura",
         "de-ecclesia"
-      ],
-      "cover": "ccq-040.webp",
-      "cw": 240,
-      "ch": 421
+      ]
     },
     {
       "id": "ccq-041",
@@ -55511,12 +55548,1606 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/5b276cc3f8ba407fb1e0fde33a7b5b9bcad2dc8c.jpg",
-      "tp": [
-        "de-novissimis"
-      ],
       "cover": "ccq-041.webp",
       "cw": 240,
-      "ch": 422
+      "ch": 422,
+      "tp": [
+        "de-novissimis"
+      ]
+    },
+    {
+      "id": "fsanders-001",
+      "s": "fsanders",
+      "n": 1,
+      "t": "The Image of the Immanent Trinity",
+      "st": "Rahner's Rule and the Theological Interpretation of Scripture",
+      "by": [
+        "Fred Sanders"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2005,
+      "isbn13": "9780820467108",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Peter Lang",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.openpublishing.com/thumbnail/products/1098501/large.webp",
+      "tp": [
+        "de-trinitate",
+        "de-scriptura"
+      ],
+      "cover": "fsanders-001.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "fsanders-002",
+      "s": "fsanders",
+      "n": 2,
+      "t": "Jesus in Trinitarian Perspective",
+      "st": "An Introductory Christology",
+      "by": [
+        "Fred Sanders",
+        "Klaus Issler"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Fred Sanders",
+            "Klaus Issler"
+          ]
+        ]
+      ],
+      "y": 2007,
+      "isbn13": "9780805444223",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "B&H Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-christo",
+        "de-trinitate"
+      ],
+      "cover": "fsanders-002.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "fsanders-003",
+      "s": "fsanders",
+      "n": 3,
+      "t": "The Deep Things of God",
+      "st": "How the Trinity Changes Everything",
+      "by": [
+        "Fred Sanders"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9781433556371",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/f8a45f39257f111631a9194b21b8e56dd0d583b2.jpg",
+      "tp": [
+        "de-trinitate",
+        "de-evangelio"
+      ],
+      "cover": "fsanders-003.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "fsanders-004",
+      "s": "fsanders",
+      "n": 4,
+      "t": "Embracing the Trinity",
+      "st": "Life with God in the Gospel",
+      "by": [
+        "Fred Sanders"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9781844744831",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP (UK)",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-trinitate",
+        "de-evangelio"
+      ],
+      "cover": "fsanders-004.webp",
+      "cw": 240,
+      "ch": 376
+    },
+    {
+      "id": "fsanders-005",
+      "s": "fsanders",
+      "n": 5,
+      "t": "Christology, Ancient and Modern",
+      "st": "Explorations in Constructive Dogmatics",
+      "by": [
+        "Oliver D. Crisp",
+        "Fred Sanders"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Oliver D. Crisp",
+            "Fred Sanders"
+          ]
+        ]
+      ],
+      "y": 2013,
+      "isbn13": "9780310514961",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://faithgateway.com/cdn/shop/products/9780310514961_1024x.jpg?v=1762442757",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "fsanders-005.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fsanders-006",
+      "s": "fsanders",
+      "n": 6,
+      "t": "Advancing Trinitarian Theology",
+      "st": "Explorations in Constructive Dogmatics",
+      "by": [
+        "Oliver D. Crisp",
+        "Fred Sanders"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Oliver D. Crisp",
+            "Fred Sanders"
+          ]
+        ]
+      ],
+      "y": 2014,
+      "isbn13": "9780310517092",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://faithgateway.com/cdn/shop/files/9780310517092_1024x.jpg?v=1762444573",
+      "tp": [
+        "de-trinitate"
+      ],
+      "cover": "fsanders-006.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fsanders-007",
+      "s": "fsanders",
+      "n": 7,
+      "t": "Theology and California",
+      "st": "Theological Refractions on California's Culture",
+      "by": [
+        "Fred Sanders",
+        "Jason S. Sexton"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Fred Sanders",
+            "Jason S. Sexton"
+          ]
+        ]
+      ],
+      "y": 2014,
+      "isbn13": "9781472409478",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Routledge",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://images.routledge.com/common/jackets/crclarge/978147240/9781472409478.jpg",
+      "cover": "fsanders-007.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "fsanders-008",
+      "s": "fsanders",
+      "n": 8,
+      "t": "Locating Atonement",
+      "st": "Explorations in Constructive Dogmatics",
+      "by": [
+        "Oliver D. Crisp",
+        "Fred Sanders"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Oliver D. Crisp",
+            "Fred Sanders"
+          ]
+        ]
+      ],
+      "y": 2015,
+      "isbn13": "9780310521167",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://faithgateway.com/cdn/shop/products/9780310521167_b40f80f8-b94c-4dee-8da0-09678294128e_1024x.jpg?v=1774384129",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "fsanders-008.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fsanders-009",
+      "s": "fsanders",
+      "n": 9,
+      "t": "How God Used R. A. Torrey",
+      "st": "A Short Biography as Told Through His Sermons",
+      "by": [
+        "Fred Sanders"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9780802412683",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Moody Publishers",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "fsanders-009.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "fsanders-010",
+      "s": "fsanders",
+      "n": 10,
+      "t": "The Voice of God in the Text of Scripture",
+      "st": "Explorations in Constructive Dogmatics",
+      "by": [
+        "Oliver D. Crisp",
+        "Fred Sanders"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Oliver D. Crisp",
+            "Fred Sanders"
+          ]
+        ]
+      ],
+      "y": 2016,
+      "isbn13": "9780310527763",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://faithgateway.com/cdn/shop/products/9780310527763_1af3798c-9c38-429b-a65b-38d73ee0395a_1024x.jpg?v=1762440390",
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "fsanders-010.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fsanders-011",
+      "s": "fsanders",
+      "n": 11,
+      "t": "Retrieving Eternal Generation",
+      "st": "",
+      "by": [
+        "Fred Sanders",
+        "Scott R. Swain"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Fred Sanders",
+            "Scott R. Swain"
+          ]
+        ]
+      ],
+      "y": 2017,
+      "isbn13": "9780310537878",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://faithgateway.com/cdn/shop/products/9780310537878_c806e643-91cf-4f54-94e7-56b99034f247_1024x.jpg?v=1774384147",
+      "tp": [
+        "de-trinitate"
+      ],
+      "cover": "fsanders-011.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fsanders-012",
+      "s": "fsanders",
+      "n": 12,
+      "t": "The Task of Dogmatics",
+      "st": "Explorations in Theological Method",
+      "by": [
+        "Oliver D. Crisp",
+        "Fred Sanders"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Oliver D. Crisp",
+            "Fred Sanders"
+          ]
+        ]
+      ],
+      "y": 2017,
+      "isbn13": "9780310535492",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://faithgateway.com/cdn/shop/products/9780310535492_51168904-f839-40d2-98fc-a42561ff9398_1024x.jpg?v=1774384126",
+      "tp": [
+        "prolegomena"
+      ],
+      "cover": "fsanders-012.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fsanders-013",
+      "s": "fsanders",
+      "n": 13,
+      "t": "The Christian Doctrine of Humanity",
+      "st": "Explorations in Constructive Dogmatics",
+      "by": [
+        "Oliver D. Crisp",
+        "Fred Sanders"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Oliver D. Crisp",
+            "Fred Sanders"
+          ]
+        ]
+      ],
+      "y": 2018,
+      "isbn13": "9780310595472",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://faithgateway.com/cdn/shop/products/9780310595472_cdd6e19d-21c8-4b65-b267-44469807bc84_1024x.jpg?v=1762440060",
+      "tp": [
+        "de-homine"
+      ],
+      "cover": "fsanders-013.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fsanders-014",
+      "s": "fsanders",
+      "n": 14,
+      "t": "Divine Action and Providence",
+      "st": "Explorations in Constructive Dogmatics",
+      "by": [
+        "Oliver D. Crisp",
+        "Fred Sanders"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Oliver D. Crisp",
+            "Fred Sanders"
+          ]
+        ]
+      ],
+      "y": 2019,
+      "isbn13": "9780310106883",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://faithgateway.com/cdn/shop/products/9780310106883_1024x.jpg?v=1774379658",
+      "tp": [
+        "de-providentia",
+        "de-deo"
+      ],
+      "cover": "fsanders-014.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fsanders-015",
+      "s": "fsanders",
+      "n": 15,
+      "t": "The Third Person of the Trinity",
+      "st": "Explorations in Constructive Dogmatics",
+      "by": [
+        "Oliver D. Crisp",
+        "Fred Sanders"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Oliver D. Crisp",
+            "Fred Sanders"
+          ]
+        ]
+      ],
+      "y": 2020,
+      "isbn13": "9780310106913",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://faithgateway.com/cdn/shop/products/9780310106913_1024x.jpg?v=1762447086",
+      "tp": [
+        "de-spiritu-sancto",
+        "de-trinitate"
+      ],
+      "cover": "fsanders-015.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "fsanders-016",
+      "s": "fsanders",
+      "n": 16,
+      "t": "Fountain of Salvation",
+      "st": "Trinity and Soteriology",
+      "by": [
+        "Fred Sanders"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9780802878106",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Eerdmans",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://eerdmans-publishing-us.imgix.net/covers/9780802878106.jpg",
+      "tp": [
+        "de-trinitate",
+        "de-gratia"
+      ],
+      "cover": "fsanders-016.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "fsanders-017",
+      "s": "fsanders",
+      "n": 17,
+      "t": "Confessing the Church",
+      "st": "Explorations in Constructive Dogmatics",
+      "by": [
+        "Oliver D. Crisp",
+        "Fred Sanders"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Oliver D. Crisp",
+            "Fred Sanders"
+          ]
+        ]
+      ],
+      "y": 2024,
+      "isbn13": "9780310106968",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://faithgateway.com/cdn/shop/files/9780310106968_1024x.jpg?v=1774379719",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "fsanders-017.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "fsanders-018",
+      "s": "fsanders",
+      "n": 18,
+      "t": "Union with Christ and the Life of Faith",
+      "st": "",
+      "by": [
+        "Fred Sanders"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781540961723",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Baker Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bakeracademic.com/cdn/shop/files/9781540961723.jpg",
+      "tp": [
+        "de-sanctificatione",
+        "de-gratia"
+      ],
+      "cover": "fsanders-018.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "fsanders-019",
+      "s": "fsanders",
+      "n": 19,
+      "t": "Receiving Redemption",
+      "st": "Explorations in Constructive Dogmatics",
+      "by": [
+        "Fred Sanders",
+        "Uche Anizor"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Fred Sanders",
+            "Uche Anizor"
+          ]
+        ]
+      ],
+      "y": 2026,
+      "isbn13": "9780310178804",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://faithgateway.com/cdn/shop/files/9780310178804_1024x.jpg?v=1772169825",
+      "tp": [
+        "de-gratia",
+        "de-justificatione"
+      ],
+      "cover": "fsanders-019.webp",
+      "cw": 240,
+      "ch": 364
+    },
+    {
+      "id": "frame-001",
+      "s": "frame",
+      "n": 1,
+      "t": "The Doctrine of the Knowledge of God",
+      "st": "A Theology of Lordship, Volume 1",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1987,
+      "isbn13": "9798887792002",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "A Theology of Lordship",
+        "of": 4,
+        "vol": 1
+      },
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9798887792002.jpg",
+      "tp": [
+        "prolegomena"
+      ],
+      "cover": "frame-001.webp",
+      "cw": 240,
+      "ch": 356
+    },
+    {
+      "id": "frame-002",
+      "s": "frame",
+      "n": 2,
+      "t": "Perspectives on the Word of God",
+      "st": "An Introduction to Christian Ethics",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1990,
+      "isbn13": "9781579102579",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Wipf and Stock",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-scriptura",
+        "de-lege"
+      ],
+      "cover": "frame-002.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "frame-003",
+      "s": "frame",
+      "n": 3,
+      "t": "Cornelius Van Til",
+      "st": "An Analysis of His Thought",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1995,
+      "isbn13": "9780875522456",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9780875522456.jpg",
+      "tp": [
+        "prolegomena",
+        "de-existentia-dei"
+      ],
+      "cover": "frame-003.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "frame-004",
+      "s": "frame",
+      "n": 4,
+      "t": "Worship in Spirit and Truth",
+      "st": "A Refreshing Study of the Principles and Practice of Biblical Worship",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1996,
+      "isbn13": "9780875522425",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9780875522425.jpg",
+      "tp": [
+        "de-religione"
+      ],
+      "cover": "frame-004.webp",
+      "cw": 240,
+      "ch": 393
+    },
+    {
+      "id": "frame-005",
+      "s": "frame",
+      "n": 5,
+      "t": "Contemporary Worship Music",
+      "st": "A Biblical Defense",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1997,
+      "isbn13": "9780875522128",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9780875522128.jpg",
+      "tp": [
+        "de-religione"
+      ],
+      "cover": "frame-005.webp",
+      "cw": 240,
+      "ch": 358
+    },
+    {
+      "id": "frame-006",
+      "s": "frame",
+      "n": 6,
+      "t": "No Other God",
+      "st": "A Response to Open Theism",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2001,
+      "isbn13": "9780875521855",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9780875521855.jpg",
+      "tp": [
+        "de-attributis-distinctio",
+        "de-providentia"
+      ],
+      "cover": "frame-006.webp",
+      "cw": 240,
+      "ch": 382
+    },
+    {
+      "id": "frame-007",
+      "s": "frame",
+      "n": 7,
+      "t": "The Doctrine of God",
+      "st": "A Theology of Lordship, Volume 2",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2002,
+      "isbn13": "9798887792019",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "A Theology of Lordship",
+        "of": 4,
+        "vol": 2
+      },
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9798887792019.jpg",
+      "tp": [
+        "de-deo",
+        "de-attributis-distinctio",
+        "de-trinitate"
+      ],
+      "cover": "frame-007.webp",
+      "cw": 240,
+      "ch": 356
+    },
+    {
+      "id": "frame-008",
+      "s": "frame",
+      "n": 8,
+      "t": "The Doctrine of the Christian Life",
+      "st": "A Theology of Lordship, Volume 3",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2008,
+      "isbn13": "9798887792026",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "A Theology of Lordship",
+        "of": 4,
+        "vol": 3
+      },
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9798887792026.jpg",
+      "tp": [
+        "de-lege",
+        "de-virtutibus",
+        "de-sanctificatione"
+      ],
+      "cover": "frame-008.webp",
+      "cw": 240,
+      "ch": 355
+    },
+    {
+      "id": "frame-009",
+      "s": "frame",
+      "n": 9,
+      "t": "The Doctrine of the Word of God",
+      "st": "A Theology of Lordship, Volume 4",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9798887792033",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "A Theology of Lordship",
+        "of": 4,
+        "vol": 4
+      },
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9798887792033.jpg",
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "frame-009.webp",
+      "cw": 240,
+      "ch": 356
+    },
+    {
+      "id": "frame-010",
+      "s": "frame",
+      "n": 10,
+      "t": "The Escondido Theology",
+      "st": "A Reformed Response to Two Kingdom Theology",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2011,
+      "isbn13": "9781937300005",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Whitefield Media",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-magistratu",
+        "de-ecclesia"
+      ],
+      "cover": "frame-010.webp",
+      "cw": 240,
+      "ch": 311
+    },
+    {
+      "id": "frame-011",
+      "s": "frame",
+      "n": 11,
+      "t": "Systematic Theology",
+      "st": "An Introduction to Christian Belief",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2013,
+      "isbn13": "9781596382176",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9781596382176.jpg",
+      "cover": "frame-011.webp",
+      "cw": 240,
+      "ch": 344
+    },
+    {
+      "id": "frame-012",
+      "s": "frame",
+      "n": 12,
+      "t": "John Frame's Selected Shorter Writings, Volume 1",
+      "st": "",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2014,
+      "isbn13": "9781596387317",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9781596387317.jpg",
+      "cover": "frame-012.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "frame-013",
+      "s": "frame",
+      "n": 13,
+      "t": "John Frame's Selected Shorter Writings, Volume 2",
+      "st": "",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9781629950785",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9781629950785.jpg",
+      "cover": "frame-013.webp",
+      "cw": 240,
+      "ch": 356
+    },
+    {
+      "id": "frame-014",
+      "s": "frame",
+      "n": 14,
+      "t": "Apologetics",
+      "st": "A Justification of Christian Belief",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Joseph E. Torres"
+          ]
+        ]
+      ],
+      "y": 2015,
+      "isbn13": "9781596389380",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9781596389380.jpg",
+      "tp": [
+        "de-existentia-dei",
+        "prolegomena"
+      ],
+      "cover": "frame-014.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "frame-015",
+      "s": "frame",
+      "n": 15,
+      "t": "A History of Western Philosophy and Theology",
+      "st": "",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9781629950846",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9781629950846.jpg",
+      "cover": "frame-015.webp",
+      "cw": 240,
+      "ch": 344
+    },
+    {
+      "id": "frame-016",
+      "s": "frame",
+      "n": 16,
+      "t": "John Frame's Selected Shorter Writings, Volume 3",
+      "st": "",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9781629951898",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9781629951898.jpg",
+      "cover": "frame-016.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "frame-017",
+      "s": "frame",
+      "n": 17,
+      "t": "Theology in Three Dimensions",
+      "st": "A Guide to Triperspectivalism and Its Significance",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9781629953229",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9781629953229.jpg",
+      "tp": [
+        "prolegomena"
+      ],
+      "cover": "frame-017.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "frame-018",
+      "s": "frame",
+      "n": 18,
+      "t": "Theology of My Life",
+      "st": "A Theological and Apologetic Memoir",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9781532613760",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Cascade Books",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "frame-018.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "frame-019",
+      "s": "frame",
+      "n": 19,
+      "t": "Redeeming the Life of the Mind",
+      "st": "Essays in Honor of Vern Poythress",
+      "by": [
+        "John M. Frame",
+        "Wayne Grudem",
+        "John J. Hughes"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "John M. Frame",
+            "Wayne Grudem",
+            "John J. Hughes"
+          ]
+        ]
+      ],
+      "y": 2017,
+      "isbn13": "9781433553035",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433553035.jpg",
+      "cover": "frame-019.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "frame-020",
+      "s": "frame",
+      "n": 20,
+      "t": "Christianity Considered",
+      "st": "A Guide for Skeptics and Seekers",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9781683590866",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Lexham Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-evangelio",
+        "de-existentia-dei"
+      ],
+      "cover": "frame-020.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "frame-021",
+      "s": "frame",
+      "n": 21,
+      "t": "Nature's Case for God",
+      "st": "A Brief Biblical Argument",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9781683591320",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Lexham Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-existentia-dei"
+      ],
+      "cover": "frame-021.webp",
+      "cw": 240,
+      "ch": 337
+    },
+    {
+      "id": "frame-022",
+      "s": "frame",
+      "n": 22,
+      "t": "We Are All Philosophers",
+      "st": "A Christian Introduction to Seven Fundamental Questions",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9781683593102",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Lexham Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "prolegomena"
+      ],
+      "cover": "frame-022.webp",
+      "cw": 240,
+      "ch": 332
+    },
+    {
+      "id": "frame-023",
+      "s": "frame",
+      "n": 23,
+      "t": "On Theology",
+      "st": "Explorations and Controversies",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781683596394",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Lexham Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "prolegomena"
+      ],
+      "cover": "frame-023.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "frame-024",
+      "s": "frame",
+      "n": 24,
+      "t": "Concise Systematic Theology",
+      "st": "An Introduction to Christian Belief",
+      "by": [
+        "John M. Frame"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9798887790183",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9798887790183.jpg",
+      "cover": "frame-024.webp",
+      "cw": 240,
+      "ch": 382
+    },
+    {
+      "id": "know-001",
+      "s": "know",
+      "n": 1,
+      "t": "Know the Creeds and Councils",
+      "st": "",
+      "by": [
+        "Justin S. Holcomb"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9780310178071",
+      "works": [
+        {
+          "w": "nicene-creed",
+          "c": "about",
+          "r": "",
+          "l": "The Nicene Creed"
+        },
+        {
+          "w": "pld-3683",
+          "c": "about",
+          "r": "",
+          "l": "Definition of Faith (Chalcedon)"
+        },
+        {
+          "w": "pld-3678",
+          "c": "about",
+          "r": "",
+          "l": "Canons of the Second Council of Orange"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "au": [
+        "Concilium Chalcedonense",
+        "Concilium Arausicanum II"
+      ],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0484/3175/9509/files/9780310178071_3b5345ce-69e8-49b1-9d25-70ce07dd66c3.jpg",
+      "tp": [
+        "de-fide",
+        "de-trinitate",
+        "de-christo"
+      ],
+      "cover": "know-001.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "know-002",
+      "s": "know",
+      "n": 2,
+      "t": "Know the Heretics",
+      "st": "",
+      "by": [
+        "Justin S. Holcomb"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9780310178064",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan",
+      "trad": [],
+      "au": [
+        "Valentinus",
+        "Apollinaris of Laodicea",
+        "Pelagius"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0484/3175/9509/files/9780310178064_d86ea8f9-6df2-419d-b63f-6ced35453b5e.jpg",
+      "tp": [
+        "de-christo",
+        "de-trinitate"
+      ],
+      "cover": "know-002.webp",
+      "cw": 240,
+      "ch": 341
+    },
+    {
+      "id": "know-003",
+      "s": "know",
+      "n": 3,
+      "t": "Know Why You Believe",
+      "st": "",
+      "by": [
+        "K. Scott Oliphint"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9780310178095",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0484/3175/9509/files/9780310178095_4cd9289a-eedb-4e93-b851-8bddb202d01e.jpg",
+      "tp": [
+        "de-existentia-dei",
+        "de-scriptura"
+      ],
+      "cover": "know-003.webp",
+      "cw": 240,
+      "ch": 340
+    },
+    {
+      "id": "know-004",
+      "s": "know",
+      "n": 4,
+      "t": "Know How We Got Our Bible",
+      "st": "",
+      "by": [
+        "Ryan Matthew Reeves",
+        "Charles E. Hill"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9780310178057",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0484/3175/9509/files/9780310178057_8beae7b7-be11-438b-8f1f-afea7f8de193.jpg",
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "know-004.webp",
+      "cw": 240,
+      "ch": 341
+    },
+    {
+      "id": "know-005",
+      "s": "know",
+      "n": 5,
+      "t": "Know the Theologians",
+      "st": "",
+      "by": [
+        "Jennifer Powell McNutt",
+        "David W. McNutt"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9780310114413",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [
+        "Irenaeus of Lyon",
+        "Athanasius of Alexandria",
+        "Basil the Great",
+        "Gregory of Nazianzus",
+        "Gregory of Nyssa",
+        "Augustine of Hippo",
+        "John of Damascus",
+        "Anselm of Canterbury",
+        "Thomas Aquinas",
+        "Martin Luther",
+        "John Calvin",
+        "John Wesley",
+        "Charles Wesley"
+      ],
+      "era": [
+        "patristic",
+        "medieval",
+        "reformation",
+        "post-reformation"
+      ],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310114413_c25124cf117d5566842eaaf05a27d036.jpg",
+      "cover": "know-005.webp",
+      "cw": 240,
+      "ch": 344
+    },
+    {
+      "id": "baptiststory-001",
+      "s": "baptiststory",
+      "n": 1,
+      "t": "The Baptist Story",
+      "st": "From English Sect to Global Movement",
+      "by": [
+        "Anthony L. Chute",
+        "Nathan A. Finn",
+        "Michael A. G. Haykin"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781430087144",
+      "works": [
+        {
+          "w": "rc-108-london-baptist-confession-1644",
+          "c": "about",
+          "r": "",
+          "l": "The First London Confession (1644)"
+        },
+        {
+          "w": "rc-126-london-baptist-confession-1677",
+          "c": "about",
+          "r": "",
+          "l": "The Second London Baptist Confession (1689)"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2024/11/9781430087144-994x1500.png",
+      "tp": [
+        "de-ecclesia",
+        "de-baptismo"
+      ],
+      "cover": "baptiststory-001.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "confchrist-001",
+      "s": "confchrist",
+      "n": 1,
+      "t": "Confessing Christ",
+      "st": "An Invitation to Baptist Dogmatics",
+      "by": [
+        "Steven A. McKinion",
+        "Christine E. Thornton",
+        "Keith S. Whitfield"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Steven A. McKinion",
+            "Christine E. Thornton",
+            "Keith S. Whitfield"
+          ]
+        ]
+      ],
+      "y": 2024,
+      "isbn13": "9781087782478",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/12/9781087782478-994x1500.png",
+      "tp": [
+        "prolegomena",
+        "de-ecclesia"
+      ],
+      "cover": "confchrist-001.webp",
+      "cw": 240,
+      "ch": 363
     }
   ]
 }
