@@ -1840,8 +1840,8 @@
         "patristic"
       ],
       "cover": "pps-027.webp",
-      "cw": 240,
-      "ch": 349
+      "cw": 128,
+      "ch": 198
     },
     {
       "id": "pps-028",
@@ -10680,7 +10680,7 @@
       ],
       "cover": "fotc-127.webp",
       "cw": 240,
-      "ch": 371
+      "ch": 372
     },
     {
       "id": "fotc-128",
@@ -13055,7 +13055,7 @@
       ],
       "cover": "rhb-006.webp",
       "cw": 240,
-      "ch": 402,
+      "ch": 371,
       "tp": [
         "prolegomena"
       ]
@@ -18497,9 +18497,6 @@
         "reformation"
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1037-01.jpg",
-      "cover": "pp-002.webp",
-      "cw": 128,
-      "ch": 193,
       "tp": [
         "de-ecclesia",
         "de-scriptura"
@@ -18579,9 +18576,6 @@
         "reformation"
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2024/07/9781800403109.jpg",
-      "cover": "pp-004.webp",
-      "cw": 128,
-      "ch": 192,
       "sc": [
         "2-corinthians.3"
       ],
@@ -18614,8 +18608,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/7374-01.jpg",
       "cover": "pp-005.webp",
-      "cw": 128,
-      "ch": 192,
+      "cw": 240,
+      "ch": 361,
       "sc": [
         "2-kings.22",
         "2-chronicles.34"
@@ -18702,8 +18696,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/0900-01.jpg",
       "cover": "pp-007.webp",
-      "cw": 128,
-      "ch": 194,
+      "cw": 240,
+      "ch": 364,
       "sc": [
         "isaiah.25"
       ],
@@ -18744,8 +18738,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/3086-01.jpg",
       "cover": "pp-008.webp",
-      "cw": 128,
-      "ch": 192,
+      "cw": 240,
+      "ch": 360,
       "sc": [
         "song-of-solomon.4-6"
       ],
@@ -18932,8 +18926,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/5585-01.jpg",
       "cover": "pp-012.webp",
-      "cw": 128,
-      "ch": 192,
+      "cw": 240,
+      "ch": 361,
       "sc": [
         "romans.8"
       ],
@@ -18975,8 +18969,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2119-01-1.jpg",
       "cover": "pp-013.webp",
-      "cw": 128,
-      "ch": 192,
+      "cw": 240,
+      "ch": 360,
       "sc": [
         "hebrews.4"
       ],
@@ -19007,9 +19001,6 @@
         "post-reformation"
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/08/6858-01.jpg",
-      "cover": "pp-014.webp",
-      "cw": 128,
-      "ch": 193,
       "sc": [
         "psalms.42"
       ]
@@ -19087,8 +19078,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/5738-01.jpg",
       "cover": "pp-016.webp",
-      "cw": 128,
-      "ch": 193,
+      "cw": 240,
+      "ch": 363,
       "sc": [
         "lamentations.3"
       ]
@@ -19126,8 +19117,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2966-01.jpg",
       "cover": "pp-017.webp",
-      "cw": 128,
-      "ch": 192,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-fide",
         "de-sanctificatione"
@@ -19166,8 +19157,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1679-01.jpg",
       "cover": "pp-018.webp",
-      "cw": 128,
-      "ch": 192,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-sanctificatione",
         "de-peccato"
@@ -19205,7 +19196,7 @@
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1136-01.jpg",
       "cover": "pp-019.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "pp-020",
@@ -19240,8 +19231,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/9996-01.jpg",
       "cover": "pp-020.webp",
-      "cw": 128,
-      "ch": 188,
+      "cw": 240,
+      "ch": 353,
       "tp": [
         "de-oratione"
       ]
@@ -19363,8 +19354,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1587-01.jpg",
       "cover": "pp-023.webp",
-      "cw": 128,
-      "ch": 192,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-sanctificatione"
       ]
@@ -19506,8 +19497,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/3291-01.jpg",
       "cover": "pp-027.webp",
-      "cw": 128,
-      "ch": 192,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-ecclesia"
       ]
@@ -19545,8 +19536,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2218-01.jpg",
       "cover": "pp-028.webp",
-      "cw": 128,
-      "ch": 192,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-peccato",
         "de-sanctificatione"
@@ -19574,10 +19565,7 @@
       "era": [
         "post-reformation"
       ],
-      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/8814-01.jpg",
-      "cover": "pp-029.webp",
-      "cw": 240,
-      "ch": 360
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/8814-01.jpg"
     },
     {
       "id": "pp-030",
@@ -19619,8 +19607,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1600-01.jpg",
       "cover": "pp-030.webp",
-      "cw": 128,
-      "ch": 192,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-sanctificatione"
       ]
@@ -19664,9 +19652,6 @@
         "post-reformation"
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1563-01.jpg",
-      "cover": "pp-031.webp",
-      "cw": 128,
-      "ch": 194,
       "tp": [
         "de-sanctificatione"
       ]
@@ -19709,9 +19694,6 @@
         "post-reformation"
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/0702-01.jpg",
-      "cover": "pp-032.webp",
-      "cw": 240,
-      "ch": 353,
       "tp": [
         "de-christo"
       ]
@@ -19857,8 +19839,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1594-01.jpg",
       "cover": "pp-035.webp",
-      "cw": 128,
-      "ch": 192,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-spiritu-sancto",
         "de-scriptura",
@@ -19897,9 +19879,6 @@
         "post-reformation"
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2026/06/9781800405684.jpg",
-      "cover": "pp-036.webp",
-      "cw": 240,
-      "ch": 361,
       "sc": [
         "ephesians.6"
       ],
@@ -19938,8 +19917,8 @@
       "era": [],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1068-01.jpg",
       "cover": "pp-037.webp",
-      "cw": 128,
-      "ch": 193,
+      "cw": 240,
+      "ch": 362,
       "sc": [
         "romans.8"
       ],
@@ -19978,8 +19957,8 @@
       "era": [],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2025/08/9781800405523.jpg",
       "cover": "pp-038.webp",
-      "cw": 128,
-      "ch": 192,
+      "cw": 240,
+      "ch": 360,
       "sc": [
         "matthew.11"
       ],
@@ -20096,8 +20075,8 @@
       "era": [],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/3093-01.jpg",
       "cover": "pp-041.webp",
-      "cw": 128,
-      "ch": 192,
+      "cw": 240,
+      "ch": 360,
       "sc": [
         "malachi.3"
       ],
@@ -20136,8 +20115,8 @@
       "era": [],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2026/04/9781800405820.jpg",
       "cover": "pp-042.webp",
-      "cw": 128,
-      "ch": 192,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-coena"
       ]
@@ -20294,8 +20273,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/5363-01.jpg",
       "cover": "pp-046.webp",
-      "cw": 128,
-      "ch": 195,
+      "cw": 240,
+      "ch": 366,
       "tp": [
         "de-deo",
         "de-attributis-distinctio"
@@ -20410,8 +20389,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2157-01.jpg",
       "cover": "pp-049.webp",
-      "cw": 128,
-      "ch": 192,
+      "cw": 240,
+      "ch": 361,
       "sc": [
         "luke.7"
       ],
@@ -20452,8 +20431,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/0672-01.jpg",
       "cover": "pp-050.webp",
-      "cw": 128,
-      "ch": 192,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-sanctificatione",
         "de-providentia"
@@ -20492,8 +20471,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2188-01.jpg",
       "cover": "pp-051.webp",
-      "cw": 128,
-      "ch": 192,
+      "cw": 240,
+      "ch": 360,
       "sc": [
         "psalms.57"
       ],
@@ -20526,7 +20505,7 @@
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2911-01.jpg",
       "cover": "pp-052.webp",
       "cw": 240,
-      "ch": 370,
+      "ch": 361,
       "sc": [
         "ephesians.3"
       ],
@@ -20609,9 +20588,6 @@
         "post-reformation"
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/2706-01.jpg",
-      "cover": "pp-054.webp",
-      "cw": 128,
-      "ch": 197,
       "sc": [
         "1-corinthians.14"
       ],
@@ -20653,7 +20629,7 @@
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/8527-01.jpg",
       "cover": "pp-055.webp",
       "cw": 240,
-      "ch": 362,
+      "ch": 361,
       "sc": [
         "psalms.51"
       ],
@@ -20695,7 +20671,7 @@
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/8180-01.jpg",
       "cover": "pp-056.webp",
       "cw": 240,
-      "ch": 359,
+      "ch": 360,
       "tp": [
         "de-religione",
         "de-virtutibus"
@@ -20734,8 +20710,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/9142-01-1.jpg",
       "cover": "pp-057.webp",
-      "cw": 128,
-      "ch": 191,
+      "cw": 240,
+      "ch": 359,
       "sc": [
         "luke.24"
       ],
@@ -20817,8 +20793,8 @@
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/1808-01.jpg",
       "cover": "pp-059.webp",
-      "cw": 128,
-      "ch": 192,
+      "cw": 240,
+      "ch": 362,
       "tp": [
         "de-fide"
       ]
@@ -20869,8 +20845,8 @@
       "era": [],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/8494-01.jpg",
       "cover": "pp-061.webp",
-      "cw": 128,
-      "ch": 192
+      "cw": 240,
+      "ch": 361
     },
     {
       "id": "pp-062",
@@ -20891,9 +20867,6 @@
       "au": [],
       "era": [],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2024/06/4373-01.jpg",
-      "cover": "pp-062.webp",
-      "cw": 128,
-      "ch": 192,
       "sc": [
         "ecclesiastes.7"
       ],
@@ -20991,7 +20964,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/82e07e38f0fe4ea3b3b03ea87ca5d1ae0979fd02.jpg",
       "cover": "csc-002.webp",
       "cw": 240,
-      "ch": 346,
+      "ch": 347,
       "sc": [
         "1-john.2"
       ],
@@ -21049,7 +21022,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/22369bfa7316c103dae54ba1074f59e102584d91.jpg",
       "cover": "csc-004.webp",
       "cw": 240,
-      "ch": 346,
+      "ch": 347,
       "tp": [
         "de-christo"
       ]
@@ -21108,7 +21081,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/167270e92f7a8da1fe60dbafaf115096bf518a7b.jpg",
       "cover": "csc-006.webp",
       "cw": 240,
-      "ch": 346,
+      "ch": 347,
       "tp": [
         "de-sanctificatione",
         "de-religione"
@@ -21173,7 +21146,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/33ac06d688502b0a0942c8035d2f48f33bb62eda.jpg",
       "cover": "csc-008.webp",
       "cw": 240,
-      "ch": 346,
+      "ch": 347,
       "tp": [
         "de-libertate-christiana",
         "de-justificatione",
@@ -21201,7 +21174,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/00a25fedee73339dd358103c5fa564fd69f9e219.jpg",
       "cover": "csc-009.webp",
       "cw": 240,
-      "ch": 346
+      "ch": 347
     },
     {
       "id": "csc-010",
@@ -21224,7 +21197,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/bce0327f2ed1c8fb4227d83fad1cd508d2c26aa5.jpg",
       "cover": "csc-010.webp",
       "cw": 240,
-      "ch": 346,
+      "ch": 347,
       "tp": [
         "de-christo"
       ]
@@ -21263,7 +21236,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/04f048164d382ffb342f3c430532055168b9518c.jpg",
       "cover": "csc-011.webp",
       "cw": 240,
-      "ch": 346,
+      "ch": 347,
       "tp": [
         "de-christo"
       ]
@@ -21435,7 +21408,7 @@
       "cover_src": "https://cdn.shopify.com/s/files/1/0397/1429/1869/files/4_3be1e545-a8f6-4e00-80d3-1dcdd7184d3d.png?v=1773326825",
       "cover": "lithos-002.webp",
       "cw": 240,
-      "ch": 279,
+      "ch": 280,
       "tp": [
         "de-sanctificatione"
       ]
@@ -21718,7 +21691,7 @@
       "cover_src": "https://cdn.shopify.com/s/files/1/0397/1429/1869/files/Christian_s_Quest_Pilgrim_s_Progress_graphic_novel_cover.png?v=1790365328",
       "cover": "lithos-008.webp",
       "cw": 240,
-      "ch": 354,
+      "ch": 357,
       "tp": [
         "de-sanctificatione"
       ]
@@ -21805,9 +21778,6 @@
         "post-reformation"
       ],
       "cover_src": "https://static.crossway.org/studio-files/media/e36b05264a830b1377c13cfc57fcb07d96f7453d.jpg",
-      "cover": "crossway-001.webp",
-      "cw": 240,
-      "ch": 344,
       "tp": [
         "de-sanctificatione"
       ]
@@ -21941,7 +21911,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/89e4a1ed51e4c18563e4b458d218a86650217ed6.jpg",
       "cover": "crossway-004.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-sanctificatione"
       ]
@@ -22087,7 +22057,7 @@
       "era": [],
       "cover": "catechesis-001.webp",
       "cw": 240,
-      "ch": 240
+      "ch": 241
     },
     {
       "id": "catechesis-002",
@@ -22140,7 +22110,7 @@
       "era": [],
       "cover": "catechesis-003.webp",
       "cw": 240,
-      "ch": 240,
+      "ch": 241,
       "sc": [
         "genesis.1"
       ],
@@ -22171,7 +22141,7 @@
       "era": [],
       "cover": "catechesis-004.webp",
       "cw": 240,
-      "ch": 240
+      "ch": 241
     },
     {
       "id": "catechesis-005",
@@ -22196,7 +22166,7 @@
       "era": [],
       "cover": "catechesis-005.webp",
       "cw": 240,
-      "ch": 240,
+      "ch": 241,
       "tp": [
         "de-christo"
       ]
@@ -22223,8 +22193,8 @@
       "au": [],
       "era": [],
       "cover": "catechesis-006.webp",
-      "cw": 128,
-      "ch": 128
+      "cw": 240,
+      "ch": 241
     },
     {
       "id": "catechesis-007",
@@ -22262,7 +22232,7 @@
       "era": [],
       "cover": "catechesis-007.webp",
       "cw": 240,
-      "ch": 313,
+      "ch": 316,
       "tp": [
         "de-fide"
       ]
@@ -22318,8 +22288,8 @@
       "au": [],
       "era": [],
       "cover": "catechesis-009.webp",
-      "cw": 128,
-      "ch": 128,
+      "cw": 240,
+      "ch": 240,
       "sc": [
         "psalms.23"
       ]
@@ -22346,8 +22316,8 @@
       "au": [],
       "era": [],
       "cover": "catechesis-010.webp",
-      "cw": 128,
-      "ch": 128
+      "cw": 240,
+      "ch": 240
     },
     {
       "id": "catechesis-011",
@@ -22371,8 +22341,8 @@
       "au": [],
       "era": [],
       "cover": "catechesis-011.webp",
-      "cw": 128,
-      "ch": 144,
+      "cw": 240,
+      "ch": 270,
       "tp": [
         "de-religione"
       ]
@@ -22399,8 +22369,8 @@
       "au": [],
       "era": [],
       "cover": "catechesis-012.webp",
-      "cw": 128,
-      "ch": 128
+      "cw": 240,
+      "ch": 240
     },
     {
       "id": "catechesis-013",
@@ -22776,8 +22746,8 @@
       "au": [],
       "era": [],
       "cover": "fatcat-002.webp",
-      "cw": 128,
-      "ch": 166,
+      "cw": 240,
+      "ch": 311,
       "tp": [
         "de-fide"
       ]
@@ -23129,7 +23099,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/78119fbe429568fe816cc211ca3a5f6b83703515.jpg",
       "cover": "toc-001.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-sanctificatione"
       ]
@@ -23183,7 +23153,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/c4fc265bdc40c2a3826a5a6f5bee91f426f4ec0d.jpg",
       "cover": "toc-003.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-sanctificatione"
       ]
@@ -23269,7 +23239,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/c9da6bfc94a0e9bda2718d1810a57f19561995e2.jpg",
       "cover": "toc-005.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-sanctificatione"
       ]
@@ -23296,7 +23266,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/c23320413f16554ffac5bb7f6a4d0be14201326e.jpg",
       "cover": "toc-006.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-sanctificatione"
       ]
@@ -23342,7 +23312,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/1836a45d1517a498267df504a3fd2a2632382808.jpg",
       "cover": "toc-007.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-sanctificatione",
         "de-libertate-christiana"
@@ -23370,7 +23340,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/6c42f293e4e3b136089aa2d720589547b9983fc6.jpg",
       "cover": "toc-008.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-sanctificatione"
       ]
@@ -23397,7 +23367,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/8f33add462f24adb3fa0e48b62a782035ab655c1.jpg",
       "cover": "toc-009.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-sanctificatione"
       ]
@@ -23525,7 +23495,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/c4cb2d68a903e391aa32eace5deb7bd05419d62e.jpg",
       "cover": "toc-012.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-sanctificatione"
       ]
@@ -23552,7 +23522,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/258fc42a69f17b5e18c9553216ad7d41aba778b1.jpg",
       "cover": "toc-013.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-sanctificatione"
       ]
@@ -23660,7 +23630,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/e462225d77cbfd90a9281457ea8399142d85fe6f.jpg",
       "cover": "toc-017.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-sanctificatione"
       ]
@@ -23707,7 +23677,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/4cca07481a6640e96e501ef41b546791fcdbf27b.jpg",
       "cover": "toc-018.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-sanctificatione"
       ]
@@ -23734,7 +23704,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/7eb5df1da4338a7cd303223bcea2ce443a902d38.jpg",
       "cover": "toc-019.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-sanctificatione"
       ]
@@ -23886,7 +23856,7 @@
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2025/08/9781087770437-1000x1500.png",
       "cover": "bhtf-003.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-fide",
         "de-ecclesia"
@@ -23956,7 +23926,7 @@
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2025/08/9781087770475-1000x1500.png",
       "cover": "bhtf-004.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "bhtf-005",
@@ -26668,8 +26638,8 @@
       ],
       "era": [],
       "cover": "baker-001.webp",
-      "cw": 200,
-      "ch": 300
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "baker-002",
@@ -26709,8 +26679,8 @@
       ],
       "era": [],
       "cover": "baker-002.webp",
-      "cw": 200,
-      "ch": 299
+      "cw": 240,
+      "ch": 359
     },
     {
       "id": "baker-003",
@@ -26759,8 +26729,8 @@
         "reformation"
       ],
       "cover": "baker-003.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-libero-arbitrio",
         "de-gratia"
@@ -26806,8 +26776,8 @@
         "reformation"
       ],
       "cover": "baker-004.webp",
-      "cw": 200,
-      "ch": 293,
+      "cw": 240,
+      "ch": 352,
       "tp": [
         "de-justificatione",
         "de-ecclesia"
@@ -26848,8 +26818,8 @@
         "reformation"
       ],
       "cover": "baker-005.webp",
-      "cw": 200,
-      "ch": 305
+      "cw": 240,
+      "ch": 366
     },
     {
       "id": "baker-006",
@@ -26886,8 +26856,8 @@
         "reformation"
       ],
       "cover": "baker-006.webp",
-      "cw": 200,
-      "ch": 290,
+      "cw": 240,
+      "ch": 348,
       "tp": [
         "de-sanctificatione"
       ]
@@ -26927,8 +26897,8 @@
         "reformation"
       ],
       "cover": "baker-007.webp",
-      "cw": 200,
-      "ch": 310,
+      "cw": 240,
+      "ch": 371,
       "tp": [
         "de-libero-arbitrio",
         "de-gratia"
@@ -27066,8 +27036,8 @@
         "patristic"
       ],
       "cover": "baker-009.webp",
-      "cw": 200,
-      "ch": 290
+      "cw": 240,
+      "ch": 348
     },
     {
       "id": "baker-010",
@@ -27164,8 +27134,8 @@
         "patristic"
       ],
       "cover": "baker-010.webp",
-      "cw": 200,
-      "ch": 300
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "baker-012",
@@ -27208,8 +27178,8 @@
       ],
       "era": [],
       "cover": "baker-012.webp",
-      "cw": 200,
-      "ch": 301
+      "cw": 240,
+      "ch": 361
     },
     {
       "id": "baker-013",
@@ -27251,8 +27221,8 @@
         "patristic"
       ],
       "cover": "baker-013.webp",
-      "cw": 200,
-      "ch": 304
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "baker-014",
@@ -27296,8 +27266,8 @@
       ],
       "era": [],
       "cover": "baker-014.webp",
-      "cw": 200,
-      "ch": 300,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-trinitate",
         "de-christo"
@@ -27355,8 +27325,8 @@
         "medieval"
       ],
       "cover": "baker-015.webp",
-      "cw": 200,
-      "ch": 301
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "baker-016",
@@ -27397,8 +27367,8 @@
         "patristic"
       ],
       "cover": "baker-016.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-providentia",
         "de-ecclesia"
@@ -27438,8 +27408,8 @@
       ],
       "era": [],
       "cover": "baker-017.webp",
-      "cw": 200,
-      "ch": 302,
+      "cw": 170,
+      "ch": 256,
       "tp": [
         "de-fide"
       ]
@@ -27486,8 +27456,8 @@
         "reformation"
       ],
       "cover": "baker-018.webp",
-      "cw": 200,
-      "ch": 269,
+      "cw": 240,
+      "ch": 322,
       "tp": [
         "de-fide"
       ]
@@ -27514,8 +27484,8 @@
       "au": [],
       "era": [],
       "cover": "baker-019.webp",
-      "cw": 200,
-      "ch": 300
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "baker-020",
@@ -27563,8 +27533,8 @@
         "post-reformation"
       ],
       "cover": "baker-020.webp",
-      "cw": 200,
-      "ch": 300,
+      "cw": 240,
+      "ch": 363,
       "tp": [
         "prolegomena"
       ]
@@ -27615,8 +27585,8 @@
         "post-reformation"
       ],
       "cover": "baker-021.webp",
-      "cw": 200,
-      "ch": 300,
+      "cw": 240,
+      "ch": 363,
       "tp": [
         "de-scriptura"
       ]
@@ -27674,8 +27644,8 @@
         "post-reformation"
       ],
       "cover": "baker-022.webp",
-      "cw": 200,
-      "ch": 300,
+      "cw": 240,
+      "ch": 362,
       "tp": [
         "de-deo",
         "de-attributis-distinctio"
@@ -27734,8 +27704,8 @@
         "post-reformation"
       ],
       "cover": "baker-023.webp",
-      "cw": 200,
-      "ch": 300,
+      "cw": 240,
+      "ch": 363,
       "tp": [
         "de-trinitate"
       ]
@@ -27795,8 +27765,8 @@
         "reformation"
       ],
       "cover": "baker-024.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-christo",
         "de-praedestinatione"
@@ -27843,8 +27813,8 @@
         "reformation"
       ],
       "cover": "baker-025.webp",
-      "cw": 200,
-      "ch": 300,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-christo",
         "de-gratia"
@@ -27883,8 +27853,8 @@
         "reformation"
       ],
       "cover": "baker-026.webp",
-      "cw": 200,
-      "ch": 300
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "baker-027",
@@ -27943,8 +27913,8 @@
         "reformation"
       ],
       "cover": "baker-027.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "sc": [
         "psalms"
       ],
@@ -27986,8 +27956,8 @@
         "reformation"
       ],
       "cover": "baker-028.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-foedere"
       ]
@@ -28025,8 +27995,8 @@
         "reformation"
       ],
       "cover": "baker-029.webp",
-      "cw": 200,
-      "ch": 310
+      "cw": 240,
+      "ch": 372
     },
     {
       "id": "baker-030",
@@ -28067,8 +28037,8 @@
         "reformation"
       ],
       "cover": "baker-030.webp",
-      "cw": 200,
-      "ch": 301
+      "cw": 240,
+      "ch": 361
     },
     {
       "id": "baker-031",
@@ -28103,8 +28073,8 @@
         "reformation"
       ],
       "cover": "baker-031.webp",
-      "cw": 200,
-      "ch": 301
+      "cw": 240,
+      "ch": 361
     },
     {
       "id": "baker-032",
@@ -28139,8 +28109,8 @@
         "reformation"
       ],
       "cover": "baker-032.webp",
-      "cw": 200,
-      "ch": 301
+      "cw": 240,
+      "ch": 361
     },
     {
       "id": "baker-033",
@@ -28187,8 +28157,8 @@
         "reformation"
       ],
       "cover": "baker-033.webp",
-      "cw": 200,
-      "ch": 298
+      "cw": 240,
+      "ch": 358
     },
     {
       "id": "baker-034",
@@ -28223,8 +28193,8 @@
         "reformation"
       ],
       "cover": "baker-034.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-magistratu"
       ]
@@ -28275,8 +28245,8 @@
         "reformation"
       ],
       "cover": "baker-035.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-justificatione"
       ]
@@ -28326,8 +28296,8 @@
         "reformation"
       ],
       "cover": "baker-036.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "sc": [
         "genesis"
       ]
@@ -28371,8 +28341,8 @@
         "reformation"
       ],
       "cover": "baker-037.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-scriptura"
       ]
@@ -28422,8 +28392,8 @@
         "reformation"
       ],
       "cover": "baker-038.webp",
-      "cw": 200,
-      "ch": 309
+      "cw": 240,
+      "ch": 371
     },
     {
       "id": "baker-039",
@@ -28458,8 +28428,8 @@
         "reformation"
       ],
       "cover": "baker-039.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-sacramentis"
       ]
@@ -28503,8 +28473,8 @@
         "reformation"
       ],
       "cover": "baker-040.webp",
-      "cw": 200,
-      "ch": 309,
+      "cw": 240,
+      "ch": 371,
       "tp": [
         "de-scriptura"
       ]
@@ -28542,8 +28512,8 @@
         "reformation"
       ],
       "cover": "baker-041.webp",
-      "cw": 200,
-      "ch": 300,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "prolegomena"
       ]
@@ -28593,8 +28563,8 @@
         "reformation"
       ],
       "cover": "baker-042.webp",
-      "cw": 200,
-      "ch": 300,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-christo"
       ]
@@ -28632,8 +28602,8 @@
         "reformation"
       ],
       "cover": "baker-043.webp",
-      "cw": 200,
-      "ch": 300,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-deo"
       ]
@@ -28680,8 +28650,8 @@
         "reformation"
       ],
       "cover": "baker-044.webp",
-      "cw": 200,
-      "ch": 301
+      "cw": 240,
+      "ch": 361
     },
     {
       "id": "baker-045",
@@ -28716,8 +28686,8 @@
         "medieval"
       ],
       "cover": "baker-045.webp",
-      "cw": 200,
-      "ch": 300,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-justificatione",
         "de-gratia"
@@ -28768,8 +28738,8 @@
         "post-reformation"
       ],
       "cover": "baker-046.webp",
-      "cw": 200,
-      "ch": 319,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-homine",
         "de-trinitate"
@@ -28820,8 +28790,8 @@
         "patristic"
       ],
       "cover": "baker-047.webp",
-      "cw": 200,
-      "ch": 300
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "baker-048",
@@ -28874,8 +28844,8 @@
         "patristic"
       ],
       "cover": "baker-048.webp",
-      "cw": 200,
-      "ch": 301
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "baker-049",
@@ -28917,8 +28887,8 @@
         "patristic"
       ],
       "cover": "baker-049.webp",
-      "cw": 200,
-      "ch": 300
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "baker-050",
@@ -28960,8 +28930,8 @@
         "patristic"
       ],
       "cover": "baker-050.webp",
-      "cw": 200,
-      "ch": 310
+      "cw": 240,
+      "ch": 372
     },
     {
       "id": "baker-051",
@@ -28997,8 +28967,8 @@
         "patristic"
       ],
       "cover": "baker-051.webp",
-      "cw": 200,
-      "ch": 295
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "baker-052",
@@ -29039,8 +29009,8 @@
         "patristic"
       ],
       "cover": "baker-052.webp",
-      "cw": 200,
-      "ch": 301
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "baker-053",
@@ -29087,8 +29057,8 @@
         "medieval"
       ],
       "cover": "baker-053.webp",
-      "cw": 200,
-      "ch": 300,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-virtutibus",
         "de-magistratu"
@@ -29139,8 +29109,8 @@
         "patristic"
       ],
       "cover": "baker-054.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-trinitate",
         "de-christo"
@@ -29191,8 +29161,8 @@
         "patristic"
       ],
       "cover": "baker-055.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-trinitate"
       ]
@@ -29251,8 +29221,8 @@
         "patristic"
       ],
       "cover": "baker-056.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-trinitate"
       ]
@@ -29277,8 +29247,8 @@
       "au": [],
       "era": [],
       "cover": "baker-057.webp",
-      "cw": 200,
-      "ch": 300,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-novissimis",
         "de-resurrectione",
@@ -29305,8 +29275,8 @@
       "au": [],
       "era": [],
       "cover": "baker-058.webp",
-      "cw": 200,
-      "ch": 301
+      "cw": 240,
+      "ch": 361
     },
     {
       "id": "baker-059",
@@ -29329,8 +29299,8 @@
       "au": [],
       "era": [],
       "cover": "baker-059.webp",
-      "cw": 200,
-      "ch": 310,
+      "cw": 240,
+      "ch": 371,
       "tp": [
         "de-scriptura"
       ]
@@ -29389,8 +29359,8 @@
         "patristic"
       ],
       "cover": "baker-060.webp",
-      "cw": 200,
-      "ch": 301
+      "cw": 240,
+      "ch": 361
     },
     {
       "id": "baker-061",
@@ -29430,8 +29400,8 @@
       ],
       "era": [],
       "cover": "baker-061.webp",
-      "cw": 200,
-      "ch": 300,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-christo",
         "de-trinitate"
@@ -29457,8 +29427,8 @@
       "au": [],
       "era": [],
       "cover": "baker-062.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-scriptura"
       ]
@@ -29483,8 +29453,8 @@
       "au": [],
       "era": [],
       "cover": "baker-063.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-scriptura"
       ]
@@ -29550,8 +29520,8 @@
         "reformation"
       ],
       "cover": "baker-064.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "sc": [
         "romans"
       ],
@@ -29579,8 +29549,8 @@
       "au": [],
       "era": [],
       "cover": "baker-065.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-scriptura"
       ]
@@ -29613,8 +29583,8 @@
       "au": [],
       "era": [],
       "cover": "baker-066.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-trinitate",
         "de-christo",
@@ -29668,8 +29638,8 @@
         "reformation"
       ],
       "cover": "crossway3-001.webp",
-      "cw": 200,
-      "ch": 280,
+      "cw": 240,
+      "ch": 336,
       "tp": [
         "de-providentia",
         "de-praedestinatione"
@@ -29713,8 +29683,8 @@
         "reformation"
       ],
       "cover": "crossway3-002.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 344,
       "sc": [
         "galatians"
       ],
@@ -29761,8 +29731,8 @@
         "reformation"
       ],
       "cover": "crossway3-003.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 344,
       "sc": [
         "genesis"
       ],
@@ -29820,8 +29790,8 @@
         "reformation"
       ],
       "cover": "crossway3-004.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 344,
       "sc": [
         "isaiah"
       ]
@@ -29882,8 +29852,8 @@
         "reformation"
       ],
       "cover": "crossway3-005.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 344,
       "sc": [
         "jeremiah",
         "lamentations"
@@ -29927,8 +29897,8 @@
         "reformation"
       ],
       "cover": "crossway3-006.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 344,
       "sc": [
         "john"
       ],
@@ -29974,8 +29944,8 @@
         "reformation"
       ],
       "cover": "crossway3-007.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 345,
       "sc": [
         "acts"
       ],
@@ -30016,8 +29986,8 @@
         "reformation"
       ],
       "cover": "crossway3-008.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 344,
       "sc": [
         "1-timothy",
         "2-timothy",
@@ -30059,8 +30029,8 @@
         "reformation"
       ],
       "cover": "crossway3-009.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 344,
       "sc": [
         "1-thessalonians",
         "2-thessalonians"
@@ -30104,8 +30074,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-010.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 344,
       "sc": [
         "1-john",
         "2-john",
@@ -30156,8 +30126,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-011.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 344,
       "sc": [
         "hebrews"
       ],
@@ -30210,8 +30180,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-012.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 344,
       "sc": [
         "james"
       ],
@@ -30252,8 +30222,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-013.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 344,
       "sc": [
         "jude"
       ]
@@ -30281,8 +30251,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-014.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 344,
       "sc": [
         "revelation"
       ],
@@ -30353,8 +30323,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-015.webp",
-      "cw": 200,
-      "ch": 292,
+      "cw": 240,
+      "ch": 351,
       "tp": [
         "de-peccato",
         "de-sanctificatione"
@@ -30404,8 +30374,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-016.webp",
-      "cw": 200,
-      "ch": 292,
+      "cw": 240,
+      "ch": 351,
       "tp": [
         "de-christo"
       ]
@@ -30454,8 +30424,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-017.webp",
-      "cw": 200,
-      "ch": 310,
+      "cw": 240,
+      "ch": 372,
       "tp": [
         "de-spiritu-sancto",
         "de-scriptura"
@@ -30511,8 +30481,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-018.webp",
-      "cw": 200,
-      "ch": 306,
+      "cw": 240,
+      "ch": 368,
       "tp": [
         "de-spiritu-sancto",
         "de-oratione"
@@ -30574,8 +30544,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-019.webp",
-      "cw": 200,
-      "ch": 310,
+      "cw": 240,
+      "ch": 372,
       "tp": [
         "de-evangelio",
         "de-sanctificatione"
@@ -30631,8 +30601,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-020.webp",
-      "cw": 200,
-      "ch": 292,
+      "cw": 240,
+      "ch": 351,
       "tp": [
         "de-ecclesia",
         "de-scriptura",
@@ -30701,8 +30671,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-021.webp",
-      "cw": 200,
-      "ch": 292
+      "cw": 240,
+      "ch": 351
     },
     {
       "id": "crossway3-022",
@@ -30784,8 +30754,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-022.webp",
-      "cw": 200,
-      "ch": 293
+      "cw": 240,
+      "ch": 352
     },
     {
       "id": "crossway3-023",
@@ -30843,8 +30813,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-023.webp",
-      "cw": 200,
-      "ch": 292
+      "cw": 240,
+      "ch": 351
     },
     {
       "id": "crossway3-024",
@@ -30890,8 +30860,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-024.webp",
-      "cw": 200,
-      "ch": 292,
+      "cw": 240,
+      "ch": 351,
       "sc": [
         "psalms.130"
       ],
@@ -30952,8 +30922,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-025.webp",
-      "cw": 200,
-      "ch": 280,
+      "cw": 240,
+      "ch": 334,
       "tp": [
         "de-peccato",
         "de-sanctificatione"
@@ -30999,8 +30969,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-026.webp",
-      "cw": 200,
-      "ch": 272,
+      "cw": 240,
+      "ch": 325,
       "tp": [
         "de-trinitate"
       ]
@@ -31043,8 +31013,8 @@
       ],
       "era": [],
       "cover": "crossway3-027.webp",
-      "cw": 200,
-      "ch": 251,
+      "cw": 240,
+      "ch": 301,
       "tp": [
         "de-existentia-dei",
         "de-attributis-distinctio",
@@ -31090,8 +31060,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-028.webp",
-      "cw": 200,
-      "ch": 286,
+      "cw": 240,
+      "ch": 343,
       "tp": [
         "de-ecclesia"
       ]
@@ -31135,8 +31105,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-029.webp",
-      "cw": 200,
-      "ch": 286,
+      "cw": 240,
+      "ch": 343,
       "tp": [
         "de-vita-aeterna"
       ]
@@ -31180,8 +31150,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-030.webp",
-      "cw": 200,
-      "ch": 280,
+      "cw": 240,
+      "ch": 335,
       "tp": [
         "marriage"
       ]
@@ -31231,8 +31201,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-031.webp",
-      "cw": 200,
-      "ch": 284
+      "cw": 240,
+      "ch": 339
     },
     {
       "id": "crossway3-032",
@@ -31286,8 +31256,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-032.webp",
-      "cw": 200,
-      "ch": 288
+      "cw": 240,
+      "ch": 345
     },
     {
       "id": "crossway3-033",
@@ -31329,8 +31299,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-033.webp",
-      "cw": 200,
-      "ch": 284
+      "cw": 240,
+      "ch": 340
     },
     {
       "id": "crossway3-034",
@@ -31377,8 +31347,8 @@
         "reformation"
       ],
       "cover": "crossway3-034.webp",
-      "cw": 200,
-      "ch": 272
+      "cw": 240,
+      "ch": 325
     },
     {
       "id": "crossway3-035",
@@ -31419,8 +31389,8 @@
         "reformation"
       ],
       "cover": "crossway3-035.webp",
-      "cw": 200,
-      "ch": 284
+      "cw": 240,
+      "ch": 339
     },
     {
       "id": "crossway3-036",
@@ -31515,8 +31485,8 @@
         "reformation"
       ],
       "cover": "crossway3-037.webp",
-      "cw": 200,
-      "ch": 288
+      "cw": 240,
+      "ch": 344
     },
     {
       "id": "crossway3-038",
@@ -31558,8 +31528,8 @@
         "reformation"
       ],
       "cover": "crossway3-038.webp",
-      "cw": 200,
-      "ch": 280
+      "cw": 240,
+      "ch": 335
     },
     {
       "id": "crossway3-039",
@@ -31612,8 +31582,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-039.webp",
-      "cw": 200,
-      "ch": 275
+      "cw": 240,
+      "ch": 329
     },
     {
       "id": "crossway3-040",
@@ -31663,8 +31633,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-040.webp",
-      "cw": 200,
-      "ch": 281
+      "cw": 240,
+      "ch": 336
     },
     {
       "id": "crossway3-041",
@@ -31728,8 +31698,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-041.webp",
-      "cw": 200,
-      "ch": 290
+      "cw": 240,
+      "ch": 346
     },
     {
       "id": "crossway3-042",
@@ -31845,8 +31815,8 @@
         "patristic"
       ],
       "cover": "crossway3-043.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 344,
       "tp": [
         "de-ecclesia"
       ]
@@ -31908,8 +31878,8 @@
         "patristic"
       ],
       "cover": "crossway3-044.webp",
-      "cw": 200,
-      "ch": 280
+      "cw": 240,
+      "ch": 335
     },
     {
       "id": "crossway3-045",
@@ -31961,8 +31931,8 @@
       ],
       "era": [],
       "cover": "crossway3-045.webp",
-      "cw": 200,
-      "ch": 282
+      "cw": 240,
+      "ch": 337
     },
     {
       "id": "crossway3-046",
@@ -32011,8 +31981,8 @@
         "patristic"
       ],
       "cover": "crossway3-046.webp",
-      "cw": 200,
-      "ch": 287,
+      "cw": 240,
+      "ch": 342,
       "tp": [
         "de-trinitate",
         "de-christo",
@@ -32058,8 +32028,8 @@
         "medieval"
       ],
       "cover": "crossway3-047.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 344,
       "tp": [
         "de-peccato",
         "de-justificatione",
@@ -32130,8 +32100,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-048.webp",
-      "cw": 200,
-      "ch": 280
+      "cw": 240,
+      "ch": 335
     },
     {
       "id": "crossway3-049",
@@ -32173,8 +32143,8 @@
         "reformation"
       ],
       "cover": "crossway3-049.webp",
-      "cw": 200,
-      "ch": 281
+      "cw": 240,
+      "ch": 336
     },
     {
       "id": "crossway3-050",
@@ -32209,8 +32179,8 @@
         "post-reformation"
       ],
       "cover": "crossway3-050.webp",
-      "cw": 200,
-      "ch": 284,
+      "cw": 240,
+      "ch": 340,
       "tp": [
         "de-trinitate"
       ]
@@ -32309,8 +32279,8 @@
         "reformation"
       ],
       "cover": "crossway3-052.webp",
-      "cw": 200,
-      "ch": 288
+      "cw": 240,
+      "ch": 343
     },
     {
       "id": "crossway3-053",
@@ -32382,8 +32352,8 @@
         "medieval"
       ],
       "cover": "crossway3-053.webp",
-      "cw": 200,
-      "ch": 284
+      "cw": 240,
+      "ch": 340
     },
     {
       "id": "crossway3-054",
@@ -32426,8 +32396,8 @@
         "reformation"
       ],
       "cover": "crossway3-054.webp",
-      "cw": 200,
-      "ch": 292
+      "cw": 240,
+      "ch": 350
     },
     {
       "id": "crossway3-055",
@@ -32513,8 +32483,8 @@
         "reformation"
       ],
       "cover": "crossway3-056.webp",
-      "cw": 200,
-      "ch": 205,
+      "cw": 240,
+      "ch": 246,
       "tp": [
         "de-oratione"
       ]
@@ -32554,8 +32524,8 @@
         "patristic"
       ],
       "cover": "crossway3-057.webp",
-      "cw": 200,
-      "ch": 257
+      "cw": 240,
+      "ch": 309
     },
     {
       "id": "crossway3-058",
@@ -32590,8 +32560,8 @@
         "reformation"
       ],
       "cover": "crossway3-058.webp",
-      "cw": 200,
-      "ch": 186
+      "cw": 240,
+      "ch": 223
     },
     {
       "id": "crossway3-059",
@@ -32621,8 +32591,8 @@
       "au": [],
       "era": [],
       "cover": "crossway3-059.webp",
-      "cw": 200,
-      "ch": 291
+      "cw": 240,
+      "ch": 349
     },
     {
       "id": "crossway3-060",
@@ -32659,8 +32629,8 @@
       "au": [],
       "era": [],
       "cover": "crossway3-060.webp",
-      "cw": 200,
-      "ch": 205
+      "cw": 240,
+      "ch": 247
     },
     {
       "id": "ivp-001",
@@ -32713,8 +32683,8 @@
         "patristic"
       ],
       "cover": "ivp-001.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 346,
       "sc": [
         "romans",
         "1-corinthians",
@@ -32814,8 +32784,8 @@
         "patristic"
       ],
       "cover": "ivp-002.webp",
-      "cw": 200,
-      "ch": 288
+      "cw": 240,
+      "ch": 346
     },
     {
       "id": "ivp-003",
@@ -32858,8 +32828,8 @@
         "patristic"
       ],
       "cover": "ivp-003.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 343,
       "sc": [
         "numbers"
       ]
@@ -32908,8 +32878,8 @@
       ],
       "era": [],
       "cover": "ivp-004.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 346,
       "sc": [
         "matthew"
       ],
@@ -32961,8 +32931,8 @@
       ],
       "era": [],
       "cover": "ivp-005.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 346,
       "sc": [
         "matthew"
       ],
@@ -33022,8 +32992,8 @@
         "patristic"
       ],
       "cover": "ivp-006.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 360,
       "sc": [
         "genesis.1-3"
       ],
@@ -33073,8 +33043,8 @@
         "patristic"
       ],
       "cover": "ivp-007.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 346,
       "sc": [
         "john"
       ],
@@ -33126,8 +33096,8 @@
         "patristic"
       ],
       "cover": "ivp-008.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 349,
       "sc": [
         "revelation"
       ],
@@ -33187,8 +33157,8 @@
         "patristic"
       ],
       "cover": "ivp-009.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 360,
       "sc": [
         "revelation"
       ],
@@ -33237,8 +33207,8 @@
         "patristic"
       ],
       "cover": "ivp-010.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 346,
       "sc": [
         "jeremiah"
       ]
@@ -33284,8 +33254,8 @@
         "patristic"
       ],
       "cover": "ivp-011.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 346,
       "sc": [
         "isaiah"
       ]
@@ -33336,8 +33306,8 @@
         "patristic"
       ],
       "cover": "ivp-012.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 346,
       "sc": [
         "john"
       ],
@@ -33397,8 +33367,8 @@
         "patristic"
       ],
       "cover": "ivp-013.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 346,
       "sc": [
         "john"
       ],
@@ -33486,8 +33456,8 @@
         "patristic"
       ],
       "cover": "ivp-014.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 345,
       "sc": [
         "nahum",
         "micah",
@@ -33566,8 +33536,8 @@
         "patristic"
       ],
       "cover": "ivp-015.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 346,
       "sc": [
         "zechariah",
         "malachi",
@@ -33626,8 +33596,8 @@
       ],
       "era": [],
       "cover": "ivp-016.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 346,
       "sc": [
         "job",
         "hosea",
@@ -33694,8 +33664,8 @@
         "patristic"
       ],
       "cover": "ivp-017.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 346,
       "sc": [
         "romans",
         "1-corinthians",
@@ -33742,8 +33712,8 @@
         "patristic"
       ],
       "cover": "ivp-018.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 346,
       "sc": [
         "isaiah"
       ]
@@ -33801,8 +33771,8 @@
         "patristic"
       ],
       "cover": "ivp-019.webp",
-      "cw": 200,
-      "ch": 286,
+      "cw": 240,
+      "ch": 343,
       "sc": [
         "psalms"
       ]
@@ -33872,8 +33842,8 @@
         "patristic"
       ],
       "cover": "ivp-020.webp",
-      "cw": 200,
-      "ch": 286
+      "cw": 240,
+      "ch": 343
     },
     {
       "id": "ivp-021",
@@ -34052,7 +34022,7 @@
       ],
       "cover": "ivp-023.webp",
       "cw": 240,
-      "ch": 358,
+      "ch": 346,
       "sc": [
         "1-samuel",
         "2-samuel",
@@ -34124,7 +34094,7 @@
       ],
       "cover": "ivp-024.webp",
       "cw": 240,
-      "ch": 345,
+      "ch": 346,
       "sc": [
         "psalms.1-72"
       ],
@@ -34461,7 +34431,7 @@
       ],
       "cover": "ivp-029.webp",
       "cw": 240,
-      "ch": 342,
+      "ch": 343,
       "sc": [
         "ezekiel",
         "daniel"
@@ -34738,7 +34708,7 @@
       ],
       "cover": "ivp-033.webp",
       "cw": 240,
-      "ch": 346,
+      "ch": 345,
       "sc": [
         "john.13-21"
       ],
@@ -34811,7 +34781,7 @@
       ],
       "cover": "ivp-034.webp",
       "cw": 240,
-      "ch": 345,
+      "ch": 346,
       "sc": [
         "acts"
       ],
@@ -34954,7 +34924,7 @@
       ],
       "cover": "ivp-036.webp",
       "cw": 240,
-      "ch": 342,
+      "ch": 343,
       "sc": [
         "romans.9-16"
       ],
@@ -35024,7 +34994,7 @@
       ],
       "cover": "ivp-037.webp",
       "cw": 240,
-      "ch": 345,
+      "ch": 346,
       "sc": [
         "1-corinthians"
       ],
@@ -35164,7 +35134,7 @@
       ],
       "cover": "ivp-039.webp",
       "cw": 240,
-      "ch": 339,
+      "ch": 340,
       "sc": [
         "galatians",
         "ephesians"
@@ -35237,7 +35207,7 @@
       ],
       "cover": "ivp-040.webp",
       "cw": 240,
-      "ch": 345,
+      "ch": 346,
       "sc": [
         "philippians",
         "colossians"
@@ -35383,7 +35353,7 @@
       ],
       "cover": "ivp-042.webp",
       "cw": 240,
-      "ch": 348,
+      "ch": 347,
       "sc": [
         "hebrews",
         "james"
@@ -35516,8 +35486,8 @@
         "patristic"
       ],
       "cover": "ivp-044.webp",
-      "cw": 200,
-      "ch": 288,
+      "cw": 240,
+      "ch": 346,
       "tp": [
         "de-deo",
         "de-trinitate",
@@ -35572,8 +35542,8 @@
         "patristic"
       ],
       "cover": "ivp-045.webp",
-      "cw": 200,
-      "ch": 286,
+      "cw": 240,
+      "ch": 343,
       "tp": [
         "de-christo"
       ]
@@ -35620,8 +35590,8 @@
         "patristic"
       ],
       "cover": "ivp-046.webp",
-      "cw": 200,
-      "ch": 286,
+      "cw": 240,
+      "ch": 343,
       "tp": [
         "de-christo",
         "de-resurrectione"
@@ -35677,8 +35647,8 @@
         "patristic"
       ],
       "cover": "ivp-047.webp",
-      "cw": 200,
-      "ch": 285,
+      "cw": 240,
+      "ch": 343,
       "tp": [
         "de-spiritu-sancto"
       ]
@@ -35725,8 +35695,8 @@
         "patristic"
       ],
       "cover": "ivp-048.webp",
-      "cw": 200,
-      "ch": 285,
+      "cw": 240,
+      "ch": 343,
       "tp": [
         "de-ecclesia",
         "de-baptismo",
@@ -35785,8 +35755,8 @@
         "reformation"
       ],
       "cover": "ivp-049.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-religione",
         "de-oratione"
@@ -35851,8 +35821,8 @@
         "patristic"
       ],
       "cover": "ivp-050.webp",
-      "cw": 200,
-      "ch": 298,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-scriptura"
       ]
@@ -35912,8 +35882,8 @@
         "patristic"
       ],
       "cover": "ivp-051.webp",
-      "cw": 200,
-      "ch": 299
+      "cw": 240,
+      "ch": 359
     },
     {
       "id": "ivp-052",
@@ -35956,8 +35926,8 @@
         "patristic"
       ],
       "cover": "ivp-052.webp",
-      "cw": 200,
-      "ch": 331,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-religione",
         "de-sacramentis"
@@ -35989,8 +35959,8 @@
         "patristic"
       ],
       "cover": "ivp-053.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-virtutibus"
       ]
@@ -36020,8 +35990,8 @@
         "patristic"
       ],
       "cover": "ivp-054.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-trinitate"
       ]
@@ -36052,8 +36022,8 @@
         "reformation"
       ],
       "cover": "ivp-055.webp",
-      "cw": 200,
-      "ch": 310,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-scriptura"
       ]
@@ -36084,8 +36054,8 @@
         "reformation"
       ],
       "cover": "ivp-056.webp",
-      "cw": 200,
-      "ch": 300
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "ivp-057",
@@ -36113,8 +36083,8 @@
         "reformation"
       ],
       "cover": "ivp-057.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-religione"
       ]
@@ -36184,8 +36154,8 @@
         "post-reformation"
       ],
       "cover": "ivp-058.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-sanctificatione"
       ]
@@ -36313,8 +36283,8 @@
         "patristic"
       ],
       "cover": "ivp-061.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "sc": [
         "genesis.1-3"
       ],
@@ -36361,8 +36331,8 @@
         "patristic"
       ],
       "cover": "ivp-062.webp",
-      "cw": 200,
-      "ch": 313
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "ivp-063",
@@ -36403,8 +36373,8 @@
         "patristic"
       ],
       "cover": "ivp-063.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-angelis",
         "de-libero-arbitrio",
@@ -36458,8 +36428,8 @@
         "patristic"
       ],
       "cover": "ivp-064.webp",
-      "cw": 200,
-      "ch": 300,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-magistratu"
       ]
@@ -36515,8 +36485,8 @@
         "reformation"
       ],
       "cover": "ivp-065.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-religione",
         "de-fide"
@@ -36548,8 +36518,8 @@
         "reformation"
       ],
       "cover": "ivp-066.webp",
-      "cw": 200,
-      "ch": 311,
+      "cw": 240,
+      "ch": 372,
       "tp": [
         "de-religione",
         "de-oratione"
@@ -36602,8 +36572,8 @@
         "post-reformation"
       ],
       "cover": "ivp-067.webp",
-      "cw": 200,
-      "ch": 301
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "ivp-068",
@@ -36650,8 +36620,8 @@
         "post-reformation"
       ],
       "cover": "ivp-068.webp",
-      "cw": 200,
-      "ch": 301
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "ivp-069",
@@ -36754,8 +36724,8 @@
       ],
       "era": [],
       "cover": "ivp-070.webp",
-      "cw": 200,
-      "ch": 301
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "ivp-071",
@@ -36798,8 +36768,8 @@
         "patristic"
       ],
       "cover": "ivp-071.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "sc": [
         "genesis.1"
       ],
@@ -36840,8 +36810,8 @@
         "reformation"
       ],
       "cover": "ivp-072.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-scriptura"
       ]
@@ -36893,8 +36863,8 @@
         "patristic"
       ],
       "cover": "ivp-073.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-lege",
         "de-justificatione"
@@ -36982,8 +36952,8 @@
         "medieval"
       ],
       "cover": "ivp-075.webp",
-      "cw": 200,
-      "ch": 301
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "bh-001",
@@ -37039,8 +37009,8 @@
         "reformation"
       ],
       "cover": "bh-001.webp",
-      "cw": 200,
-      "ch": 302
+      "cw": 240,
+      "ch": 362
     },
     {
       "id": "bh-002",
@@ -37095,8 +37065,8 @@
         "patristic"
       ],
       "cover": "bh-002.webp",
-      "cw": 200,
-      "ch": 309,
+      "cw": 240,
+      "ch": 372,
       "tp": [
         "de-trinitate",
         "de-christo"
@@ -37227,8 +37197,8 @@
         "post-reformation"
       ],
       "cover": "bh-005.webp",
-      "cw": 200,
-      "ch": 301,
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-sanctificatione"
       ]
@@ -37266,8 +37236,8 @@
         "reformation"
       ],
       "cover": "bh-006.webp",
-      "cw": 200,
-      "ch": 309,
+      "cw": 240,
+      "ch": 372,
       "tp": [
         "de-fide",
         "de-justificatione",
@@ -37320,8 +37290,8 @@
         "patristic"
       ],
       "cover": "bh-007.webp",
-      "cw": 200,
-      "ch": 300
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "bh-008",
@@ -41620,7 +41590,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/7e084b4a75da1ec1dc8869badc6d93dd5e319312.jpg",
       "cover": "ssbt-001.webp",
       "cw": 240,
-      "ch": 366,
+      "ch": 367,
       "tp": [
         "de-christo",
         "de-creatione"
@@ -41675,7 +41645,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/60981eb931f5b9b5da84191346dd0928ebf4fe46.jpg",
       "cover": "ssbt-003.webp",
       "cw": 240,
-      "ch": 366,
+      "ch": 367,
       "tp": [
         "de-homine"
       ]
@@ -41702,7 +41672,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/6bfe3410d0a61b2f94460bcb60fdd2167f3de42e.jpg",
       "cover": "ssbt-004.webp",
       "cw": 240,
-      "ch": 365,
+      "ch": 366,
       "tp": [
         "de-foedere"
       ]
@@ -42180,7 +42150,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/6b75ea223932cf79fe3b7999b2ca797f1d33b7d9.jpg",
       "cover": "ssst-003.webp",
       "cw": 240,
-      "ch": 366,
+      "ch": 367,
       "tp": [
         "de-attributis-distinctio",
         "de-deo"
@@ -42829,7 +42799,7 @@
       "era": [],
       "cover": "foster-002.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 362,
       "tp": [
         "de-virtutibus"
       ]
@@ -42855,7 +42825,7 @@
       "era": [],
       "cover": "foster-003.webp",
       "cw": 240,
-      "ch": 366,
+      "ch": 362,
       "tp": [
         "de-sanctificatione"
       ]
@@ -42881,7 +42851,7 @@
       "era": [],
       "cover": "foster-004.webp",
       "cw": 240,
-      "ch": 366,
+      "ch": 362,
       "tp": [
         "de-virtutibus"
       ]
@@ -42954,7 +42924,7 @@
       ],
       "cover": "foster-005.webp",
       "cw": 240,
-      "ch": 240,
+      "ch": 298,
       "tp": [
         "de-sanctificatione",
         "de-oratione"
@@ -43008,7 +42978,7 @@
       "era": [],
       "cover": "foster-007.webp",
       "cw": 240,
-      "ch": 304,
+      "ch": 301,
       "tp": [
         "de-sanctificatione"
       ]
@@ -43034,7 +43004,7 @@
       "era": [],
       "cover": "foster-008.webp",
       "cw": 240,
-      "ch": 365,
+      "ch": 388,
       "tp": [
         "de-sanctificatione"
       ]
@@ -43060,7 +43030,7 @@
       "era": [],
       "cover": "foster-009.webp",
       "cw": 240,
-      "ch": 359,
+      "ch": 360,
       "tp": [
         "de-sanctificatione",
         "de-ecclesia"
@@ -43096,7 +43066,7 @@
       "era": [],
       "cover": "foster-010.webp",
       "cw": 240,
-      "ch": 299,
+      "ch": 302,
       "tp": [
         "de-sanctificatione",
         "de-oratione"
@@ -43124,7 +43094,7 @@
       "era": [],
       "cover": "foster-011.webp",
       "cw": 240,
-      "ch": 366,
+      "ch": 362,
       "tp": [
         "de-scriptura",
         "de-sanctificatione"
@@ -43153,7 +43123,7 @@
       "era": [],
       "cover": "foster-012.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-oratione",
         "de-sanctificatione"
@@ -43179,9 +43149,6 @@
       "trad": [],
       "au": [],
       "era": [],
-      "cover": "foster-013.webp",
-      "cw": 240,
-      "ch": 337,
       "tp": [
         "de-oratione"
       ]
@@ -43208,7 +43175,7 @@
       "era": [],
       "cover": "foster-014.webp",
       "cw": 240,
-      "ch": 369,
+      "ch": 370,
       "tp": [
         "de-virtutibus"
       ]
@@ -43357,7 +43324,7 @@
       "era": [],
       "cover": "guthrie-001.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "sc": [
         "job.1-2"
       ],
@@ -43387,7 +43354,7 @@
       "era": [],
       "cover": "guthrie-002.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-providentia"
       ]
@@ -43445,7 +43412,7 @@
       "era": [],
       "cover": "guthrie-004.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-novissimis"
       ]
@@ -43502,7 +43469,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/dee7679a9a868a162cb09a56bbf29509d16723d0.jpg",
       "cover": "guthrie-006.webp",
       "cw": 240,
-      "ch": 354,
+      "ch": 355,
       "tp": [
         "de-christo"
       ]
@@ -43534,7 +43501,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/9ee9a0cc49ad8fbcef77aeb1798cb9a0b20e66cd.jpg",
       "cover": "guthrie-007.webp",
       "cw": 240,
-      "ch": 354,
+      "ch": 355,
       "tp": [
         "de-christo"
       ]
@@ -43561,7 +43528,7 @@
       "era": [],
       "cover": "guthrie-008.webp",
       "cw": 240,
-      "ch": 370,
+      "ch": 361,
       "tp": [
         "de-providentia"
       ]
@@ -43593,7 +43560,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/abb6b63a3e86dc25f148d4559921bbe5ca3f5fc9.jpg",
       "cover": "guthrie-009.webp",
       "cw": 240,
-      "ch": 354,
+      "ch": 355,
       "tp": [
         "de-providentia"
       ]
@@ -43620,7 +43587,7 @@
       "era": [],
       "cover": "guthrie-010.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-christo"
       ]
@@ -43652,7 +43619,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/371a4df7924758dea7d90dbc0907990f751e629b.jpg",
       "cover": "guthrie-011.webp",
       "cw": 240,
-      "ch": 354,
+      "ch": 355,
       "tp": [
         "de-novissimis",
         "de-vita-aeterna"
@@ -43744,7 +43711,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/14a87ec5088139c4b5800af147eaffdea278835d.jpg",
       "cover": "guthrie-014.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "sc": [
         "exodus",
         "leviticus",
@@ -43777,7 +43744,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/91688152f427b3e2b0e8b520f13631b2699e7589.jpg",
       "cover": "guthrie-015.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-christo"
       ]
@@ -43855,7 +43822,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/d6579d03753f757d400fb008c824f89a5894c556.jpg",
       "cover": "guthrie-018.webp",
       "cw": 240,
-      "ch": 327,
+      "ch": 326,
       "tp": [
         "de-novissimis"
       ]
@@ -43882,7 +43849,7 @@
       "era": [],
       "cover": "guthrie-019.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-oratione"
       ]
@@ -43972,7 +43939,7 @@
       "era": [],
       "cover": "guthrie-022.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-gratia"
       ]
@@ -44027,7 +43994,7 @@
       "era": [],
       "cover": "guthrie-024.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "guthrie-025",
@@ -44049,9 +44016,6 @@
       "trad": [],
       "au": [],
       "era": [],
-      "cover": "guthrie-025.webp",
-      "cw": 240,
-      "ch": 341,
       "tp": [
         "de-oratione"
       ]
@@ -44078,7 +44042,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/94e9fac7cfd9c84e4d1720ad1e2a5953992fe951.jpg",
       "cover": "guthrie-026.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "sc": [
         "revelation"
       ],
@@ -44114,9 +44078,6 @@
       "trad": [],
       "au": [],
       "era": [],
-      "cover": "guthrie-027.webp",
-      "cw": 240,
-      "ch": 280,
       "tp": [
         "de-christo"
       ]
@@ -44149,9 +44110,6 @@
       "trad": [],
       "au": [],
       "era": [],
-      "cover": "guthrie-028.webp",
-      "cw": 240,
-      "ch": 280,
       "tp": [
         "de-christo"
       ]
@@ -44178,7 +44136,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/c06f5c8d14f7074d3c4b9246691ccec31d5ed71d.jpg",
       "cover": "guthrie-029.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "sc": [
         "acts"
       ],
@@ -44265,7 +44223,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/486956254a4dba02e9b1bdc21f293b6ad4ba71fe.jpg",
       "cover": "gortlund-001.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "sc": [
         "1-kings",
         "2-kings"
@@ -44374,7 +44332,7 @@
       ],
       "cover": "gortlund-003.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 372,
       "tp": [
         "de-existentia-dei",
         "de-attributis-distinctio"
@@ -44572,7 +44530,7 @@
       "era": [],
       "cover": "dortlund-001.webp",
       "cw": 240,
-      "ch": 386,
+      "ch": 385,
       "tp": [
         "de-sanctificatione",
         "de-gratia"
@@ -44633,7 +44591,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/9e066091924929acc9b6bfab0041d6d81d1c7f90.jpg",
       "cover": "dortlund-003.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "sc": [
         "mark"
       ],
@@ -44663,7 +44621,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/4fd6974ec149fb032330650006b6f44331ee2342.jpg",
       "cover": "dortlund-004.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "sc": [
         "2-corinthians"
       ],
@@ -44693,7 +44651,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/f2a2b3eb5b4dd66372e942a49efcc036dcbce03c.jpg",
       "cover": "dortlund-005.webp",
       "cw": 240,
-      "ch": 369,
+      "ch": 370,
       "sc": [
         "matthew.11"
       ],
@@ -44840,7 +44798,7 @@
       "era": [],
       "cover": "dortlund-010.webp",
       "cw": 240,
-      "ch": 378,
+      "ch": 373,
       "sc": [
         "matthew",
         "mark",
@@ -44902,7 +44860,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/8c7080a7d24c1d837639f98308d1e41559b47190.jpg",
       "cover": "dortlund-013.webp",
       "cw": 240,
-      "ch": 371,
+      "ch": 346,
       "sc": [
         "2-corinthians"
       ],
@@ -44933,7 +44891,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/946a4ad6fa2a0c7fbbe18d5276eac1c3644d185c.jpg",
       "cover": "dortlund-014.webp",
       "cw": 240,
-      "ch": 337,
+      "ch": 312,
       "tp": [
         "de-christo",
         "de-gratia"
@@ -44961,7 +44919,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/ee0f3b5e7596b334ceb93f1ed2a2a24ecae10b62.jpg",
       "cover": "dortlund-015.webp",
       "cw": 240,
-      "ch": 366,
+      "ch": 341,
       "tp": [
         "de-vita-aeterna",
         "de-resurrectione"
@@ -45625,7 +45583,7 @@
       "era": [],
       "cover": "chesterton-021.webp",
       "cw": 240,
-      "ch": 365
+      "ch": 366
     },
     {
       "id": "chesterton-022",
@@ -47278,7 +47236,7 @@
       "era": [],
       "cover": "lewis-052.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "lewis-053",
@@ -47500,7 +47458,7 @@
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/9780805443837-1009x1500.png",
       "cover": "nacsbt-001.webp",
       "cw": 240,
-      "ch": 359,
+      "ch": 357,
       "tp": [
         "de-spiritu-sancto"
       ]
@@ -47536,7 +47494,7 @@
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/001317633-1001x1500.png",
       "cover": "nacsbt-002.webp",
       "cw": 240,
-      "ch": 365,
+      "ch": 366,
       "tp": [
         "de-baptismo",
         "de-foedere"
@@ -47564,7 +47522,7 @@
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/005076542.png",
       "cover": "nacsbt-003.webp",
       "cw": 240,
-      "ch": 379,
+      "ch": 352,
       "tp": [
         "de-foedere",
         "de-ecclesia"
@@ -47592,7 +47550,7 @@
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/9781433669552-970x1500.png",
       "cover": "nacsbt-004.webp",
       "cw": 240,
-      "ch": 371,
+      "ch": 372,
       "tp": [
         "de-religione"
       ]
@@ -47619,7 +47577,7 @@
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/9780805464610-998x1500.png",
       "cover": "nacsbt-005.webp",
       "cw": 240,
-      "ch": 388,
+      "ch": 361,
       "sc": [
         "1-john"
       ],
@@ -47714,7 +47672,7 @@
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/9780805447149-986x1500.png",
       "cover": "nacsbt-008.webp",
       "cw": 240,
-      "ch": 349,
+      "ch": 366,
       "sc": [
         "hebrews",
         "luke",
@@ -47743,7 +47701,7 @@
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/9781433672972-973x1500.png",
       "cover": "nacsbt-009.webp",
       "cw": 240,
-      "ch": 377,
+      "ch": 370,
       "tp": [
         "de-christo",
         "de-scriptura"
@@ -47780,7 +47738,7 @@
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/9780805447576-986x1500.png",
       "cover": "nacsbt-010.webp",
       "cw": 240,
-      "ch": 377,
+      "ch": 366,
       "tp": [
         "de-coena",
         "de-sacramentis"
@@ -47808,7 +47766,7 @@
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/9780805447156-960x1500.png",
       "cover": "nacsbt-011.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 375,
       "sc": [
         "matthew.5-7"
       ],
@@ -50000,7 +49958,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/bd1f84a6b591fce5feb05d8b9a0b3c2587d26907.jpg",
       "cover": "hamilton-001.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-scriptura",
         "de-deo"
@@ -50139,7 +50097,7 @@
       "era": [],
       "cover": "hamilton-006.webp",
       "cw": 240,
-      "ch": 423,
+      "ch": 376,
       "sc": [
         "song-of-solomon"
       ],
@@ -50393,7 +50351,7 @@
       "era": [],
       "cover": "mkruger-002.webp",
       "cw": 240,
-      "ch": 389
+      "ch": 388
     },
     {
       "id": "mkruger-003",
@@ -50443,7 +50401,7 @@
       "era": [],
       "cover": "mkruger-004.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-scriptura"
       ]
@@ -50567,7 +50525,7 @@
       "era": [],
       "cover": "mkruger-008.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "mkruger-009",
@@ -50724,8 +50682,8 @@
       "au": [],
       "era": [],
       "cover": "mkruger-014.webp",
-      "cw": 240,
-      "ch": 363,
+      "cw": 128,
+      "ch": 193,
       "tp": [
         "de-scriptura"
       ]
@@ -50782,7 +50740,7 @@
       "cover_src": "https://www.christianfocus.com/img/paths/assets/product_media/1452/9781845507756.jpg/a73fccf5d4cbf8446daa9b8a727c71a3/9781845507756.webp",
       "cover": "melkruger-001.webp",
       "cw": 240,
-      "ch": 377,
+      "ch": 376,
       "tp": [
         "de-peccato",
         "de-virtutibus"
@@ -50926,7 +50884,7 @@
       "era": [],
       "cover": "melkruger-006.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 348
     },
     {
       "id": "melkruger-007",
@@ -51007,7 +50965,7 @@
       "era": [],
       "cover": "melkruger-009.webp",
       "cw": 240,
-      "ch": 309,
+      "ch": 318,
       "tp": [
         "de-evangelio"
       ]
@@ -51041,7 +50999,7 @@
       "era": [],
       "cover": "melkruger-010.webp",
       "cw": 240,
-      "ch": 389,
+      "ch": 390,
       "tp": [
         "de-christo"
       ]
@@ -51076,7 +51034,7 @@
       "era": [],
       "cover": "melkruger-011.webp",
       "cw": 240,
-      "ch": 327,
+      "ch": 328,
       "tp": [
         "de-gratia"
       ]
@@ -51191,7 +51149,7 @@
       "era": [],
       "cover": "melkruger-015.webp",
       "cw": 240,
-      "ch": 367
+      "ch": 371
     },
     {
       "id": "melkruger-016",
@@ -51217,7 +51175,7 @@
       "era": [],
       "cover": "melkruger-016.webp",
       "cw": 240,
-      "ch": 327,
+      "ch": 326,
       "sc": [
         "ephesians"
       ],
@@ -51397,8 +51355,8 @@
         "patristic"
       ],
       "cover": "bustard-002.webp",
-      "cw": 200,
-      "ch": 198
+      "cw": 240,
+      "ch": 238
     },
     {
       "id": "bustard-003",
@@ -51569,9 +51527,6 @@
       "au": [],
       "era": [],
       "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683594246.jpg",
-      "cover": "ebtc-005.webp",
-      "cw": 240,
-      "ch": 358,
       "sc": [
         "daniel"
       ],
@@ -51792,7 +51747,7 @@
       "cover_src": "https://www.bhpublishinggroup.com/wp-content/uploads/2023/02/9781430085829-scaled.png",
       "cover": "csbhb-001.webp",
       "cw": 240,
-      "ch": 296,
+      "ch": 294,
       "tp": [
         "de-scriptura"
       ]
@@ -52979,7 +52934,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/16d756831ffba6b06499c2a6ba63b923bd28d86c.jpg",
       "cover": "ftof-001.webp",
       "cw": 240,
-      "ch": 373,
+      "ch": 366,
       "sc": [
         "exodus.20"
       ],
@@ -53009,7 +52964,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/18de869c2a0cd1bf6535a868bc419fde67b7ecda.jpg",
       "cover": "ftof-002.webp",
       "cw": 240,
-      "ch": 380,
+      "ch": 366,
       "sc": [
         "matthew.6"
       ],
@@ -54113,7 +54068,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/9651db390f79a7c2cb1f02cb3815efda4a48820b.jpg",
       "cover": "ntt-009.webp",
       "cw": 240,
-      "ch": 371,
+      "ch": 346,
       "sc": [
         "galatians"
       ],
@@ -54237,7 +54192,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/ffc7c203c0a426a5748253d5e16ebcd521cfc33c.jpg",
       "cover": "ntt-013.webp",
       "cw": 240,
-      "ch": 371,
+      "ch": 346,
       "sc": [
         "romans"
       ],
@@ -55613,7 +55568,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/5b276cc3f8ba407fb1e0fde33a7b5b9bcad2dc8c.jpg",
       "cover": "ccq-041.webp",
       "cw": 240,
-      "ch": 422,
+      "ch": 420,
       "tp": [
         "de-novissimis"
       ]
@@ -56556,9 +56511,6 @@
       "trad": [],
       "au": [],
       "era": [],
-      "cover": "frame-010.webp",
-      "cw": 240,
-      "ch": 311,
       "tp": [
         "de-magistratu",
         "de-ecclesia"
@@ -56768,7 +56720,7 @@
       "era": [],
       "cover": "frame-018.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "frame-019",
@@ -56828,7 +56780,7 @@
       "era": [],
       "cover": "frame-020.webp",
       "cw": 240,
-      "ch": 372,
+      "ch": 371,
       "tp": [
         "de-evangelio",
         "de-existentia-dei"
@@ -56856,7 +56808,7 @@
       "era": [],
       "cover": "frame-021.webp",
       "cw": 240,
-      "ch": 337,
+      "ch": 336,
       "tp": [
         "de-existentia-dei"
       ]
@@ -56910,7 +56862,7 @@
       "era": [],
       "cover": "frame-023.webp",
       "cw": 240,
-      "ch": 365,
+      "ch": 366,
       "tp": [
         "prolegomena"
       ]
@@ -57329,7 +57281,7 @@
       "era": [],
       "cover": "chhist-004.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-ecclesia"
       ]
@@ -57361,7 +57313,7 @@
       "era": [],
       "cover": "chhist-005.webp",
       "cw": 240,
-      "ch": 370,
+      "ch": 360,
       "tp": [
         "de-ecclesia"
       ]
@@ -57442,8 +57394,8 @@
       "au": [],
       "era": [],
       "cover": "chhist-008.webp",
-      "cw": 240,
-      "ch": 361,
+      "cw": 185,
+      "ch": 278,
       "tp": [
         "de-ecclesia"
       ]
@@ -57542,7 +57494,7 @@
       "cover_src": "https://www.christianfocus.com/img/paths/assets/product_media/1764/9781781917800_V2.jpg/02a9d38cdaef6d6971ec5d471cfcca6c/9781781917800_V2.webp",
       "cover": "chhist-011.webp",
       "cw": 240,
-      "ch": 377,
+      "ch": 376,
       "tp": [
         "de-ecclesia"
       ]
@@ -57607,7 +57559,7 @@
       "era": [],
       "cover": "chhist-013.webp",
       "cw": 240,
-      "ch": 373,
+      "ch": 374,
       "tp": [
         "de-ecclesia"
       ]
@@ -57672,7 +57624,7 @@
       "era": [],
       "cover": "chhist-015.webp",
       "cw": 240,
-      "ch": 304,
+      "ch": 315,
       "tp": [
         "de-ecclesia"
       ]
@@ -57699,7 +57651,7 @@
       "era": [],
       "cover": "chhist-016.webp",
       "cw": 240,
-      "ch": 385,
+      "ch": 374,
       "tp": [
         "de-ecclesia"
       ]
@@ -57726,7 +57678,7 @@
       "era": [],
       "cover": "chhist-017.webp",
       "cw": 240,
-      "ch": 301,
+      "ch": 300,
       "tp": [
         "prolegomena"
       ]
@@ -58006,7 +57958,7 @@
       "era": [],
       "cover": "chhist-027.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-ecclesia"
       ]
@@ -58145,7 +58097,7 @@
       "era": [],
       "cover": "packer-002.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-praedestinatione",
         "de-evangelio"
@@ -58201,7 +58153,7 @@
       "era": [],
       "cover": "packer-004.webp",
       "cw": 240,
-      "ch": 373,
+      "ch": 372,
       "tp": [
         "de-deo",
         "de-attributis-distinctio"
@@ -58229,7 +58181,7 @@
       "era": [],
       "cover": "packer-005.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-deo",
         "de-attributis-distinctio"
@@ -58265,7 +58217,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/9570effa5bd7bd3b9ea67ce0cb6f30ad133bd9c3.jpg",
       "cover": "packer-006.webp",
       "cw": 240,
-      "ch": 373,
+      "ch": 374,
       "sc": [
         "exodus.20",
         "matthew.6"
@@ -58298,7 +58250,7 @@
       "era": [],
       "cover": "packer-007.webp",
       "cw": 240,
-      "ch": 385
+      "ch": 384
     },
     {
       "id": "packer-008",
@@ -58379,7 +58331,7 @@
       "era": [],
       "cover": "packer-010.webp",
       "cw": 240,
-      "ch": 365,
+      "ch": 360,
       "tp": [
         "de-deo"
       ]
@@ -58434,7 +58386,7 @@
       "era": [],
       "cover": "packer-012.webp",
       "cw": 240,
-      "ch": 359
+      "ch": 360
     },
     {
       "id": "packer-013",
@@ -58459,7 +58411,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/ddfff53b5b753df0b3a8c61fe9b1650346fb10dc.jpg",
       "cover": "packer-013.webp",
       "cw": 240,
-      "ch": 374,
+      "ch": 371,
       "sc": [
         "nehemiah"
       ]
@@ -58486,7 +58438,7 @@
       "era": [],
       "cover": "packer-014.webp",
       "cw": 240,
-      "ch": 371
+      "ch": 372
     },
     {
       "id": "packer-015",
@@ -58510,7 +58462,7 @@
       "era": [],
       "cover": "packer-015.webp",
       "cw": 240,
-      "ch": 371,
+      "ch": 372,
       "tp": [
         "de-scriptura"
       ]
@@ -58551,7 +58503,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/75fa0f8f8c3da2364bbc46789f4eee1c17ac6206.jpg",
       "cover": "packer-016.webp",
       "cw": 240,
-      "ch": 372,
+      "ch": 371,
       "tp": [
         "de-novissimis",
         "de-vita-aeterna"
@@ -58580,7 +58532,7 @@
       "era": [],
       "cover": "packer-017.webp",
       "cw": 240,
-      "ch": 357,
+      "ch": 356,
       "tp": [
         "de-gratia"
       ]
@@ -58808,7 +58760,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/805c994aeade357d6113018af0d9cc16981982bd.jpg",
       "cover": "packer-024.webp",
       "cw": 240,
-      "ch": 377,
+      "ch": 371,
       "tp": [
         "de-providentia"
       ]
@@ -58950,7 +58902,7 @@
       "era": [],
       "cover": "packer-029.webp",
       "cw": 240,
-      "ch": 371,
+      "ch": 372,
       "tp": [
         "de-oratione"
       ]
@@ -59076,7 +59028,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/5c9cd4b6596b242ec794f85e2acb96c957035cd0.jpg",
       "cover": "packer-033.webp",
       "cw": 240,
-      "ch": 372,
+      "ch": 360,
       "tp": [
         "de-christo"
       ]
@@ -59133,7 +59085,7 @@
       "era": [],
       "cover": "packer-035.webp",
       "cw": 240,
-      "ch": 386,
+      "ch": 360,
       "tp": [
         "de-sanctificatione"
       ]
@@ -59189,7 +59141,7 @@
       "era": [],
       "cover": "packer-037.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-scriptura"
       ]
@@ -59404,7 +59356,7 @@
       "era": [],
       "cover": "packer-044.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-deo",
         "de-attributis-distinctio"
@@ -59539,7 +59491,7 @@
       ],
       "cover": "trueman-002.webp",
       "cw": 240,
-      "ch": 371,
+      "ch": 372,
       "tp": [
         "de-trinitate",
         "de-christo"
@@ -59573,7 +59525,7 @@
       "era": [],
       "cover": "trueman-003.webp",
       "cw": 240,
-      "ch": 352,
+      "ch": 360,
       "tp": [
         "prolegomena"
       ]
@@ -59713,8 +59665,8 @@
         "post-reformation"
       ],
       "cover": "trueman-007.webp",
-      "cw": 240,
-      "ch": 363,
+      "cw": 180,
+      "ch": 272,
       "tp": [
         "de-trinitate",
         "de-christo"
@@ -59786,7 +59738,7 @@
       ],
       "cover": "trueman-009.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "trueman-010",
@@ -59810,7 +59762,7 @@
       "era": [],
       "cover": "trueman-010.webp",
       "cw": 240,
-      "ch": 381,
+      "ch": 372,
       "tp": [
         "de-magistratu"
       ]
@@ -59861,7 +59813,7 @@
       "era": [],
       "cover": "trueman-012.webp",
       "cw": 240,
-      "ch": 365,
+      "ch": 366,
       "tp": [
         "de-ecclesia"
       ]
@@ -59888,7 +59840,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/88515147235fea2aebd7a1e544024b94743f002d.jpg",
       "cover": "trueman-013.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-fide",
         "de-ecclesia"
@@ -60073,7 +60025,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/a3e3eac7e568ef8f7302848072ad390db8231ac6.jpg",
       "cover": "trueman-020.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-fide",
         "de-ecclesia"
@@ -60296,7 +60248,7 @@
       "era": [],
       "cover": "pschreiner-005.webp",
       "cw": 240,
-      "ch": 363,
+      "ch": 240,
       "sc": [
         "acts"
       ],
@@ -60416,7 +60368,7 @@
       "era": [],
       "cover": "pschreiner-009.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-scriptura",
         "prolegomena"
@@ -60540,7 +60492,7 @@
       "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Reformation-Worship-Frontcover__29821.1753471446.1280.1280.jpg",
       "cover": "jgibson-003.webp",
       "cw": 240,
-      "ch": 352,
+      "ch": 353,
       "tp": [
         "de-religione"
       ]
@@ -60603,7 +60555,7 @@
       "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Acrostic-of-God-Frontcover__05732.1753471453.1280.1280.jpg",
       "cover": "jgibson-005.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-deo",
         "de-attributis-distinctio"
@@ -60703,7 +60655,7 @@
       "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Acrostic-of-Jesus-Frontcover__60842.1753471453.1280.1280.jpg",
       "cover": "jgibson-008.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 372,
       "tp": [
         "de-christo"
       ]
@@ -60740,7 +60692,7 @@
       "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Acrostic-of-Salvation-Frontcover__81130.1753471453.1280.1280.jpg",
       "cover": "jgibson-009.webp",
       "cw": 240,
-      "ch": 371,
+      "ch": 372,
       "tp": [
         "de-gratia",
         "de-justificatione"
@@ -61002,7 +60954,7 @@
       "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/My-First-123-Book-of-Bible-Numbers-frontcover__77795.1753471440.1280.1280.jpg",
       "cover": "jgibson-017.webp",
       "cw": 240,
-      "ch": 290
+      "ch": 289
     },
     {
       "id": "jgibson-018",
@@ -61162,7 +61114,7 @@
       "cover_src": "https://static.crossway.org/studio-files/media/484c852f58192ad4d6a0c654924e9bfb6320304e.jpg",
       "cover": "dgibson-003.webp",
       "cw": 240,
-      "ch": 393,
+      "ch": 372,
       "sc": [
         "ecclesiastes"
       ],
@@ -61193,7 +61145,7 @@
       "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Ecclesiastes-Cover__30133.1753471423.1280.1280.jpg",
       "cover": "dgibson-004.webp",
       "cw": 240,
-      "ch": 362,
+      "ch": 360,
       "sc": [
         "ecclesiastes"
       ],
@@ -61333,7 +61285,7 @@
       "era": [],
       "cover": "treat-002.webp",
       "cw": 240,
-      "ch": 362,
+      "ch": 361,
       "tp": [
         "de-evangelio"
       ]
@@ -61360,7 +61312,7 @@
       "era": [],
       "cover": "treat-003.webp",
       "cw": 240,
-      "ch": 371,
+      "ch": 372,
       "tp": [
         "de-sanctificatione"
       ]
@@ -61473,7 +61425,7 @@
       "era": [],
       "cover": "willard-003.webp",
       "cw": 240,
-      "ch": 371,
+      "ch": 372,
       "tp": [
         "de-oratione",
         "de-spiritu-sancto"
@@ -61738,7 +61690,7 @@
       "era": [],
       "cover": "willard-012.webp",
       "cw": 240,
-      "ch": 367,
+      "ch": 360,
       "tp": [
         "de-existentia-dei"
       ]
@@ -61765,7 +61717,7 @@
       "era": [],
       "cover": "willard-013.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-vita-aeterna",
         "de-novissimis"
@@ -61826,7 +61778,7 @@
       "era": [],
       "cover": "willard-015.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-existentia-dei",
         "de-fide"
@@ -61952,10 +61904,7 @@
       "pub": "Dallas Willard Ministries",
       "trad": [],
       "au": [],
-      "era": [],
-      "cover": "willard-019.webp",
-      "cw": 240,
-      "ch": 384
+      "era": []
     },
     {
       "id": "willard-020",
@@ -62123,7 +62072,7 @@
       "era": [],
       "cover": "reeves-002.webp",
       "cw": 240,
-      "ch": 373,
+      "ch": 371,
       "tp": [
         "de-trinitate",
         "de-deo"
@@ -62220,7 +62169,7 @@
       "era": [],
       "cover": "reeves-005.webp",
       "cw": 240,
-      "ch": 361,
+      "ch": 360,
       "tp": [
         "de-christo"
       ]
@@ -62315,7 +62264,7 @@
       "era": [],
       "cover": "reeves-008.webp",
       "cw": 240,
-      "ch": 397
+      "ch": 396
     },
     {
       "id": "reeves-009",
@@ -62498,9 +62447,6 @@
       "trad": [],
       "au": [],
       "era": [],
-      "cover": "reeves-015.webp",
-      "cw": 240,
-      "ch": 384,
       "tp": [
         "de-justificatione"
       ]
@@ -62613,9 +62559,6 @@
       "trad": [],
       "au": [],
       "era": [],
-      "cover": "reeves-019.webp",
-      "cw": 240,
-      "ch": 337,
       "tp": [
         "de-ecclesia",
         "de-scriptura"
@@ -62641,9 +62584,6 @@
       "trad": [],
       "au": [],
       "era": [],
-      "cover": "reeves-020.webp",
-      "cw": 240,
-      "ch": 390,
       "tp": [
         "de-christo"
       ]
@@ -63637,7 +63577,7 @@
       "era": [],
       "cover": "kidd-005.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "kidd-006",
@@ -64708,7 +64648,7 @@
       ],
       "cover": "wright-023.webp",
       "cw": 240,
-      "ch": 395
+      "ch": 360
     },
     {
       "id": "wright-024",
@@ -64739,7 +64679,7 @@
       ],
       "cover": "wright-024.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "wright-025",
@@ -64770,7 +64710,7 @@
       ],
       "cover": "wright-025.webp",
       "cw": 240,
-      "ch": 352
+      "ch": 360
     },
     {
       "id": "wright-026",
@@ -64801,7 +64741,7 @@
       ],
       "cover": "wright-026.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "wright-027",
@@ -64833,7 +64773,7 @@
       ],
       "cover": "wright-027.webp",
       "cw": 240,
-      "ch": 402
+      "ch": 360
     },
     {
       "id": "wright-028",
@@ -64864,7 +64804,7 @@
       ],
       "cover": "wright-028.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "wright-029",
@@ -64896,7 +64836,7 @@
       ],
       "cover": "wright-029.webp",
       "cw": 240,
-      "ch": 380
+      "ch": 360
     },
     {
       "id": "wright-030",
@@ -64927,7 +64867,7 @@
       ],
       "cover": "wright-030.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "wright-031",
@@ -64959,7 +64899,7 @@
       ],
       "cover": "wright-031.webp",
       "cw": 240,
-      "ch": 394
+      "ch": 360
     },
     {
       "id": "wright-032",
@@ -64990,7 +64930,7 @@
       ],
       "cover": "wright-032.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "wright-033",
@@ -65022,7 +64962,7 @@
       ],
       "cover": "wright-033.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "wright-034",
@@ -65055,7 +64995,7 @@
       ],
       "cover": "wright-034.webp",
       "cw": 240,
-      "ch": 369
+      "ch": 360
     },
     {
       "id": "wright-035",
@@ -65087,7 +65027,7 @@
       ],
       "cover": "wright-035.webp",
       "cw": 240,
-      "ch": 374
+      "ch": 360
     },
     {
       "id": "wright-036",
@@ -65120,7 +65060,7 @@
       ],
       "cover": "wright-036.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "wright-037",
@@ -65151,7 +65091,7 @@
       ],
       "cover": "wright-037.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "wright-038",
@@ -65182,7 +65122,7 @@
       ],
       "cover": "wright-038.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "wright-039",
@@ -65247,7 +65187,7 @@
       ],
       "cover": "wright-040.webp",
       "cw": 240,
-      "ch": 365
+      "ch": 360
     },
     {
       "id": "wright-041",
@@ -65278,7 +65218,7 @@
       ],
       "cover": "wright-041.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "wright-042",
@@ -65709,7 +65649,7 @@
       ],
       "cover": "wright-056.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "wright-057",
@@ -65854,7 +65794,7 @@
       ],
       "cover": "wright-061.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 360
     },
     {
       "id": "wright-062",
@@ -66540,7 +66480,7 @@
       ],
       "cover": "wright-085.webp",
       "cw": 240,
-      "ch": 357
+      "ch": 358
     },
     {
       "id": "wright-086",
@@ -66568,7 +66508,7 @@
       ],
       "cover": "wright-086.webp",
       "cw": 240,
-      "ch": 358
+      "ch": 357
     },
     {
       "id": "wright-087",
@@ -66680,7 +66620,7 @@
       ],
       "cover": "wright-090.webp",
       "cw": 240,
-      "ch": 365
+      "ch": 366
     },
     {
       "id": "wright-091",
@@ -66707,7 +66647,7 @@
       ],
       "cover": "wright-091.webp",
       "cw": 240,
-      "ch": 365
+      "ch": 366
     },
     {
       "id": "wright-092",
