@@ -39607,35 +39607,6 @@
       ]
     },
     {
-      "id": "wilkin-001",
-      "s": "wilkin",
-      "n": 1,
-      "t": "Sermon on the Mount",
-      "st": "",
-      "by": [
-        "Jen Wilkin"
-      ],
-      "tr": [],
-      "cr": [],
-      "y": 2024,
-      "isbn13": "9781087788364",
-      "works": [],
-      "kind": "study",
-      "sub": "study",
-      "trad": [],
-      "era": [],
-      "cover_src": "https://assets.lifeway.com/image/upload/t_base/f_auto/005842837",
-      "cover": "wilkin-001.webp",
-      "cw": 240,
-      "ch": 326,
-      "sc": [
-        "matthew.5-7"
-      ],
-      "tp": [
-        "de-virtutibus"
-      ]
-    },
-    {
       "id": "wilkin-002",
       "s": "wilkin",
       "n": 2,
@@ -39660,35 +39631,6 @@
       "ch": 341,
       "tp": [
         "de-scriptura"
-      ]
-    },
-    {
-      "id": "wilkin-003",
-      "s": "wilkin",
-      "n": 3,
-      "t": "1 Peter",
-      "st": "A Living Hope in Christ",
-      "by": [
-        "Jen Wilkin"
-      ],
-      "tr": [],
-      "cr": [],
-      "y": 2024,
-      "isbn13": "9798384521112",
-      "works": [],
-      "kind": "study",
-      "sub": "study",
-      "trad": [],
-      "era": [],
-      "cover_src": "https://assets.lifeway.com/image/upload/t_base/f_auto/005851139",
-      "cover": "wilkin-003.webp",
-      "cw": 240,
-      "ch": 326,
-      "sc": [
-        "1-peter"
-      ],
-      "tp": [
-        "de-sanctificatione"
       ]
     },
     {
@@ -39720,35 +39662,6 @@
       ]
     },
     {
-      "id": "wilkin-005",
-      "s": "wilkin",
-      "n": 5,
-      "t": "God of Creation",
-      "st": "A Study of Genesis 1–11",
-      "by": [
-        "Jen Wilkin"
-      ],
-      "tr": [],
-      "cr": [],
-      "y": 2024,
-      "isbn13": "9798384521082",
-      "works": [],
-      "kind": "study",
-      "sub": "study",
-      "trad": [],
-      "era": [],
-      "cover_src": "https://assets.lifeway.com/image/upload/t_base/f_auto/005851136",
-      "cover": "wilkin-005.webp",
-      "cw": 240,
-      "ch": 326,
-      "sc": [
-        "genesis.1-11"
-      ],
-      "tp": [
-        "de-creatione"
-      ]
-    },
-    {
       "id": "wilkin-006",
       "s": "wilkin",
       "n": 6,
@@ -39774,64 +39687,6 @@
       "tp": [
         "de-sanctificatione",
         "de-attributis-distinctio"
-      ]
-    },
-    {
-      "id": "wilkin-007",
-      "s": "wilkin",
-      "n": 7,
-      "t": "God of Covenant",
-      "st": "A Study of Genesis 12–50",
-      "by": [
-        "Jen Wilkin"
-      ],
-      "tr": [],
-      "cr": [],
-      "y": 2024,
-      "isbn13": "9798384521099",
-      "works": [],
-      "kind": "study",
-      "sub": "study",
-      "trad": [],
-      "era": [],
-      "cover_src": "https://assets.lifeway.com/image/upload/t_base/f_auto/005851137",
-      "cover": "wilkin-007.webp",
-      "cw": 240,
-      "ch": 326,
-      "sc": [
-        "genesis.12-50"
-      ],
-      "tp": [
-        "de-foedere"
-      ]
-    },
-    {
-      "id": "wilkin-008",
-      "s": "wilkin",
-      "n": 8,
-      "t": "Better",
-      "st": "A Study of Hebrews",
-      "by": [
-        "Jen Wilkin"
-      ],
-      "tr": [],
-      "cr": [],
-      "y": 2024,
-      "isbn13": "9798384521105",
-      "works": [],
-      "kind": "study",
-      "sub": "study",
-      "trad": [],
-      "era": [],
-      "cover_src": "https://assets.lifeway.com/image/upload/t_base/f_auto/005851138",
-      "cover": "wilkin-008.webp",
-      "cw": 240,
-      "ch": 326,
-      "sc": [
-        "hebrews"
-      ],
-      "tp": [
-        "de-christo"
       ]
     },
     {
@@ -39866,127 +39721,6 @@
       ]
     },
     {
-      "id": "wilkin-010",
-      "s": "wilkin",
-      "n": 10,
-      "t": "God of Deliverance",
-      "st": "A Study of Exodus 1–18",
-      "by": [
-        "Jen Wilkin"
-      ],
-      "tr": [],
-      "cr": [],
-      "y": 2022,
-      "isbn13": "9781087765549",
-      "works": [],
-      "kind": "study",
-      "sub": "study",
-      "trad": [],
-      "era": [],
-      "cover_src": "https://assets.lifeway.com/image/upload/t_base/f_auto/005837831",
-      "cover": "wilkin-010.webp",
-      "cw": 240,
-      "ch": 326,
-      "sc": [
-        "exodus.1-18"
-      ],
-      "tp": [
-        "de-foedere"
-      ]
-    },
-    {
-      "id": "wilkin-011",
-      "s": "wilkin",
-      "n": 11,
-      "t": "God of Freedom",
-      "st": "A Study of Exodus 19–40",
-      "by": [
-        "Jen Wilkin"
-      ],
-      "tr": [],
-      "cr": [],
-      "y": 2022,
-      "isbn13": "9781087713298",
-      "works": [],
-      "kind": "study",
-      "sub": "study",
-      "trad": [],
-      "era": [],
-      "cover_src": "https://assets.lifeway.com/image/upload/t_base/f_auto/005826386",
-      "cover": "wilkin-011.webp",
-      "cw": 240,
-      "ch": 326,
-      "sc": [
-        "exodus.19-40"
-      ],
-      "tp": [
-        "de-lege",
-        "de-religione"
-      ]
-    },
-    {
-      "id": "wilkin-012",
-      "s": "wilkin",
-      "n": 12,
-      "t": "Abide",
-      "st": "A Study of 1, 2, and 3 John",
-      "by": [
-        "Jen Wilkin"
-      ],
-      "tr": [],
-      "cr": [],
-      "y": 2023,
-      "isbn13": "9781087768809",
-      "works": [],
-      "kind": "study",
-      "sub": "study",
-      "trad": [],
-      "era": [],
-      "cover_src": "https://assets.lifeway.com/image/upload/t_base/f_auto/005838414",
-      "cover": "wilkin-012.webp",
-      "cw": 240,
-      "ch": 326,
-      "sc": [
-        "1-john",
-        "2-john",
-        "3-john"
-      ],
-      "tp": [
-        "de-sanctificatione"
-      ]
-    },
-    {
-      "id": "wilkin-013",
-      "s": "wilkin",
-      "n": 13,
-      "t": "When You Pray",
-      "st": "A Study of Six Prayers in the Bible",
-      "by": [
-        "Kelly Minter",
-        "Jackie Hill Perry",
-        "Jen Wilkin",
-        "Jennifer Rothschild",
-        "Jada Edwards",
-        "Kristi McLelland"
-      ],
-      "tr": [],
-      "cr": [],
-      "y": 2023,
-      "isbn13": "9781087763491",
-      "works": [],
-      "kind": "study",
-      "sub": "study",
-      "trad": [],
-      "era": [],
-      "cover_src": "https://assets.lifeway.com/image/upload/t_base/f_auto/005837641",
-      "cover": "wilkin-013.webp",
-      "cw": 240,
-      "ch": 326,
-      "tp": [
-        "de-oratione"
-      ]
-    },
-    {
       "id": "wilkin-014",
       "s": "wilkin",
       "n": 14,
@@ -40012,98 +39746,6 @@
       "ch": 374,
       "tp": [
         "prolegomena"
-      ]
-    },
-    {
-      "id": "wilkin-015",
-      "s": "wilkin",
-      "n": 15,
-      "t": "Revelation",
-      "st": "Eternal King, Everlasting Kingdom",
-      "by": [
-        "Jen Wilkin"
-      ],
-      "tr": [],
-      "cr": [],
-      "y": 2024,
-      "isbn13": "9781087776071",
-      "works": [],
-      "kind": "study",
-      "sub": "study",
-      "trad": [],
-      "era": [],
-      "cover_src": "https://assets.lifeway.com/image/upload/t_base/f_auto/005840612",
-      "cover": "wilkin-015.webp",
-      "cw": 240,
-      "ch": 326,
-      "sc": [
-        "revelation"
-      ],
-      "tp": [
-        "de-novissimis"
-      ]
-    },
-    {
-      "id": "wilkin-016",
-      "s": "wilkin",
-      "n": 16,
-      "t": "The Way of Wisdom",
-      "st": "A Study of the Book of Proverbs",
-      "by": [
-        "Jen Wilkin",
-        "Ruth Chou Simons",
-        "Kelly Minter",
-        "Adrienne Camp",
-        "Elizabeth Woodson",
-        "Courtney Doctor"
-      ],
-      "tr": [],
-      "cr": [],
-      "y": 2025,
-      "isbn13": "9798384506874",
-      "works": [],
-      "kind": "study",
-      "sub": "study",
-      "trad": [],
-      "era": [],
-      "cover_src": "https://assets.lifeway.com/image/upload/t_base/f_auto/005849259",
-      "cover": "wilkin-016.webp",
-      "cw": 240,
-      "ch": 326,
-      "sc": [
-        "proverbs"
-      ],
-      "tp": [
-        "de-virtutibus"
-      ]
-    },
-    {
-      "id": "wilkin-017",
-      "s": "wilkin",
-      "n": 17,
-      "t": "Joshua",
-      "st": "Every Good Promise Fulfilled",
-      "by": [
-        "Jen Wilkin"
-      ],
-      "tr": [],
-      "cr": [],
-      "y": 2026,
-      "isbn13": "9798384516217",
-      "works": [],
-      "kind": "study",
-      "sub": "study",
-      "trad": [],
-      "era": [],
-      "cover_src": "https://assets.lifeway.com/image/upload/t_base/f_auto/9798384516217",
-      "cover": "wilkin-017.webp",
-      "cw": 240,
-      "ch": 326,
-      "sc": [
-        "joshua"
-      ],
-      "tp": [
-        "de-foedere"
       ]
     },
     {
