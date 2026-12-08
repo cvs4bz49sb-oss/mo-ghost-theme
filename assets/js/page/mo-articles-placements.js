@@ -94,10 +94,11 @@
   /* Published translations of the work (editions.json, scripts/build-tfr-editions.mjs). 2027 design only until the flip. Each row is
      the book on Amazon, its whole cover, the series and volume, and how much of this work it translates. */
   let edP = null;
+  const ED_V = "ac3ad3f4dd14c98c";
   const editions = () => {
     if (!edP) {
       const p = "/assets/data/faith-received/editions.json";
-      const url = SELF_V ? `${p}?v=${SELF_V}` : (window.moDataUrl ? window.moDataUrl(p) : p);
+      const url = `${p}?v=${ED_V}`; // ED_V: editions.json's fingerprint, stamped by scripts/build-tfr-editions.mjs
       edP = fetch(url, { credentials: "omit" }).then((r) => (r.ok ? r.json() : null))
         .then((d) => (d && Array.isArray(d.books) && d.byWork && d.series ? d : null)).catch(() => null);
     }
