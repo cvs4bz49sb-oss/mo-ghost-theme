@@ -31,7 +31,7 @@ const COVERAGE = new Set(["whole", "part", "selection", "about"]);
 // What the Books tab filters on (2026-12-07). Kind: a translation, a modern edition of an English work, or a contemporary study.
 const KIND = { translation: "t", edition: "e", study: "s" };
 const SUBS = new Set(["biography", "study", "retelling"]);
-const CREDIT = new Set(["Translated and edited by", "Edited by", "Adapted by", "Abridged by", "Compiled by", "Illustrated by"]);
+const CREDIT = new Set(["Translated and edited by", "Edited by", "Adapted by", "Abridged by", "Compiled by", "Illustrated by", "Annotated by"]);
 const ERAS = new Set(["patristic", "medieval", "reformation", "post-reformation", "modern"]);
 // A guard against a runaway build, not a page budget: the file is fetched gzipped (about 104 KB at 992 books with Scripture and
 // topics, Dec 7). Past about 1,500 books, split it (Books tab list vs. the work, Scripture and topic indexes) rather than raise this.
