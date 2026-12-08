@@ -32834,6 +32834,40 @@
       "ch": 247
     },
     {
+      "id": "crossway3-061",
+      "s": "crossway3",
+      "n": 61,
+      "t": "The Concise Bible Commentary",
+      "st": "A One-Volume Commentary on the Whole Bible",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Douglas Sean O’Donnell",
+            "Iain M. Duguid",
+            "Andreas J. Köstenberger"
+          ]
+        ]
+      ],
+      "y": 2026,
+      "isbn13": "9781433599354",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/90a823828de655fe35ca95b2619d71410df84303.png",
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "crossway3-061.webp",
+      "cw": 240,
+      "ch": 358
+    },
+    {
       "id": "ivp-001",
       "s": "ivp",
       "n": 1,
