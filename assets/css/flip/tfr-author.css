@@ -108,7 +108,7 @@ html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .
 html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > [data-moa-host="moa-author"] .moa--cards .moa-list { gap: 24px 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @container moa (min-width: 560px) { html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > [data-moa-host="moa-author"] .moa--cards .moa-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @container moa (min-width: 800px) { html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > [data-moa-host="moa-author"] .moa--cards .moa-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@container moa (min-width: 1000px) { html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > [data-moa-host="moa-author"] .moa--cards .moa-list { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@container moa (min-width: 900px) { html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > [data-moa-host="moa-author"] .moa--cards .moa-list { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > [data-moa-host="moa-author"] .moa .moa-t { margin: 10px 0 3px; font-size: 15px; }
 html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > [data-moa-host="moa-author"] .moa :is(.moa-meta, .moa-why) { font-size: 13px; }
 html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > [data-moa-host="moa-author"] .moa .moa-x { display: none; }
