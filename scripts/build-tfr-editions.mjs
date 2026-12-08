@@ -33,7 +33,8 @@ const KIND = { translation: "t", edition: "e", study: "s" };
 const SUBS = new Set(["biography", "study", "retelling"]);
 const CREDIT = new Set(["Translated and edited by", "Edited by", "Adapted by", "Abridged by", "Compiled by", "Illustrated by"]);
 const ERAS = new Set(["patristic", "medieval", "reformation", "post-reformation", "modern"]);
-const MAX_BYTES = 400 * 1024;
+// A guard against a runaway build, not a page budget: the file is fetched gzipped (about 60 KB at 791 books, Dec 7).
+const MAX_BYTES = 640 * 1024;
 
 const input = JSON.parse(readFileSync(rel(IN), "utf8"));
 const problems = [];
