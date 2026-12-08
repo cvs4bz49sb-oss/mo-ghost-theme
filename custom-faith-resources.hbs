@@ -130,18 +130,9 @@
             </div>
           </form>
 
-          <div class="fr-res-controls">
-            <div class="fr-res-group" role="group" aria-label="Kind of book" id="edKind"></div>
-            <div class="fr-res-group" role="group" aria-label="Kind of contemporary book" id="edSub" hidden></div>
-            <div class="fr-res-group" role="group" aria-label="Readers" id="edAud" hidden></div>
-            <div class="fr-res-group" role="group" aria-label="Format" id="edFormat"></div>
-          </div>
-          <div class="fr-ed-selects">
-            <label class="fr-ed-sel"><span>Tradition</span><select id="edTrad"></select></label>
-            <label class="fr-ed-sel"><span>Era</span><select id="edEra"></select></label>
-            <label class="fr-ed-sel"><span>Publisher</span><select id="edPub"></select></label>
-          </div>
-          <div class="fr-res-controls">
+          {{!-- Filters (Ian, 2026-12-07): one button opens every filter in its own panel, so the list is not crowded as the shelf grows. --}}
+          <div class="fr-ed-bar">
+            <button type="button" class="fr-ed-toggle" id="edToggle" aria-expanded="false" aria-controls="edPanel">Filters<span class="fr-ed-on" id="edOn"></span></button>
             <div class="fr-res-group fr-res-group--sort" role="group" aria-label="Sort" id="edSort">
               <span class="fr-res-grouplabel" aria-hidden="true">Sort</span>
               <button type="button" class="fr-res-opt" data-sort="series" aria-pressed="true">Series order</button>
@@ -150,6 +141,21 @@
               <button type="button" class="fr-res-opt" data-sort="new" aria-pressed="false">Newest</button>
             </div>
           </div>
+          <div class="fr-ed-panel" id="edPanel" role="group" aria-label="Filters" hidden>
+            <div class="fr-ed-selects">
+              <label class="fr-ed-sel"><span>Kind</span><select id="edKind"></select></label>
+              <label class="fr-ed-sel" hidden><span>Contemporary</span><select id="edSub"></select></label>
+              <label class="fr-ed-sel" hidden><span>Readers</span><select id="edAud"></select></label>
+              <label class="fr-ed-sel"><span>Tradition</span><select id="edTrad"></select></label>
+              <label class="fr-ed-sel"><span>Era</span><select id="edEra"></select></label>
+              <label class="fr-ed-sel"><span>Publisher</span><select id="edPub"></select></label>
+              <label class="fr-ed-sel"><span>Series</span><select id="edSer"></select></label>
+              <label class="fr-ed-sel" hidden><span>Format</span><select id="edFormat"></select></label>
+              <label class="fr-ed-sel"><span>In the library</span><select id="edLib"></select></label>
+            </div>
+            <button type="button" class="fr-res-link fr-ed-clearf" id="edClearF" hidden>Clear filters</button>
+          </div>
+          <p class="fr-ed-active" id="edActive" hidden></p>
 
           <p class="fr-res-count" id="edCount" role="status" aria-live="polite">Loading the books&hellip;</p>
           <div class="fr-res-results" id="edResults"></div>

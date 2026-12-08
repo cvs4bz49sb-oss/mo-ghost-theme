@@ -311,11 +311,15 @@
     const $q = $("edQuery"), $clear = $("edClear"), $form = $("edForm"), $sort = $("edSort");
     const $count = $("edCount"), $results = $("edResults"), $empty = $("edEmpty"), $reset = $("edReset");
     const $kind = $("edKind"), $sub = $("edSub"), $aud = $("edAud"), $format = $("edFormat"), $trad = $("edTrad"), $era = $("edEra"), $pub = $("edPub");
-    if (!$q || !$clear || !$form || !$sort || !$count || !$results || !$empty || !$reset || !$kind || !$sub || !$aud || !$format || !$trad || !$era || !$pub) return null;
-    // Filters (Ian, 2026-12-07): kind, readers (Children & Families), single volume or set, tradition, era, publisher.
-    // The address keeps each: ?ek= ?es= ?ea= ?ef= ?et= ?ee= ?ep=.
-    const FILTERS = { kind: "ek", sub: "es", aud: "ea", format: "ef", trad: "et", era: "ee", pub: "ep" };
-    const blank = () => ({ q: "", sort: "series", kind: "", sub: "", aud: "", format: "", trad: "", era: "", pub: "" });
+    const $ser = $("edSer"), $lib = $("edLib"), $toggle = $("edToggle"), $panel = $("edPanel"), $on = $("edOn"), $active = $("edActive"), $clearF = $("edClearF");
+    if (!$q || !$clear || !$form || !$sort || !$count || !$results || !$empty || !$reset || !$kind || !$sub || !$aud || !$format || !$trad || !$era || !$pub
+      || !$ser || !$lib || !$toggle || !$panel || !$on || !$active || !$clearF) return null;
+    // Filters (Ian, 2026-12-07): kind, readers (Children & Families), tradition, era, publisher, series, single volume or set, and whether a
+    // book is tied to a work in the library. All of them live in one panel behind the Filters button ("its own dropdown section").
+    // The address keeps each: ?ek= ?es= ?ea= ?ef= ?et= ?ee= ?ep= ?esr= ?el=.
+    const FILTERS = { kind: "ek", sub: "es", aud: "ea", format: "ef", trad: "et", era: "ee", pub: "ep", ser: "esr", lib: "el" };
+    const SELECTS = { kind: $kind, sub: $sub, aud: $aud, trad: $trad, era: $era, pub: $pub, ser: $ser, format: $format, lib: $lib };
+    const blank = () => ({ q: "", sort: "series", kind: "", sub: "", aud: "", format: "", trad: "", era: "", pub: "", ser: "", lib: "" });
     const AUD = [["family", "Children & Families"]];
     let state = blank();
     let data = null;
@@ -334,6 +338,13 @@
     // A Patrologia Latina work (pld-) only honours a page anchor with every part loaded (pldpart=all); the reader adds it itself and loses the jump.
     const reader = (slug, p) => `/the-faith-received/read/?w=${encodeURIComponent(slug)}${p && slug.startsWith("pld-") ? "&pldpart=all" : ""}${p ? `#b${encodeURIComponent(p)}-0` : ""}`;
     const pubOf = (b) => b.pub || (data.series[b.s] || {}).p || "";
+    // A publishing house and its imprints: "Baker Academic" and "Lexham Press" are both Baker; "B&H Kids" is B&H. A co-publication
+    // ("B&H Español with Catechesis Books") belongs to the first house named.
+    const HOUSES = [[/^(Baker|Brazos|Lexham|Revell|Bethany)/, "Baker Publishing Group"], [/^(IVP|InterVarsity)/, "InterVarsity Press"], [/^B&H/, "B&H Publishing Group"], [/^Harvest House/, "Harvest House"]];
+    const houseOf = (p) => { const own = String(p).split(" with ")[0]; const h = HOUSES.find(([re]) => re.test(own)); return h ? h[1] : own; };
+    const pubMatch = (b) => (state.pub.startsWith("h:") ? houseOf(pubOf(b)) === state.pub.slice(2) : pubOf(b) === state.pub);
+    // A series is a publisher's named series; a shelf that only gathers one publisher's books (Crossway, Reformation Heritage Books) is not.
+    const seriesOf = (b) => { const s = data.series[b.s]; return s && s.t !== s.p && s.t !== houseOf(s.p) && !s.bucket ? s.t : ""; };
     const kindOf = (b) => b.k || "t";
     const eraRank = (b) => Math.min(...(b.er || []).map((e) => ERA_RANK[e]).filter((n) => n !== undefined), 99);
 
@@ -365,7 +376,7 @@
       ].join("");
     }
 
-    const filtered = () => !!(state.kind || state.sub || state.aud || state.format || state.trad || state.era || state.pub);
+    const filtered = () => Object.keys(FILTERS).some((k) => state[k]);
     function results() {
       const ts = terms(state.q);
       let list = data.books.filter((b) =>
@@ -375,7 +386,9 @@
         && (!state.format || (state.format === "set") === Boolean(b.set))
         && (!state.trad || (b.td || []).includes(state.trad))
         && (!state.era || (b.er || []).includes(state.era))
-        && (!state.pub || pubOf(b) === state.pub));
+        && (!state.pub || pubMatch(b))
+        && (!state.ser || seriesOf(b) === state.ser)
+        && (!state.lib || b.w.length > 0));
       if (ts.length) {
         const last = ts[ts.length - 1];
         list = list.filter((b) => {
@@ -398,11 +411,13 @@
           const ofKind = list.filter((b) => kindOf(b) === kk);
           if (!ofKind.length) continue;
           let inner = "";
-          for (const [k, s] of Object.entries(data.series)) {
-            const part = ofKind.filter((b) => b.s === k);
-            if (!part.length) continue;
-            inner += `<section class="fr-ed-series" aria-labelledby="ed-g-${esc(kk)}-${esc(k)}"><h4 class="fr-ed-sh" id="ed-g-${esc(kk)}-${esc(k)}">${esc(s.t)} <span class="fr-res-n">${part.length.toLocaleString("en-US")}</span></h4><ul class="fr-ed-list">${part.map((b) => card(b, ts, "h5")).join("")}</ul></section>`;
-          }
+          // Shelves with one name (three Crossway shelves) are shown as one.
+          const titles = [...new Set(Object.values(data.series).map((s) => s.t))];
+          titles.forEach((t, i) => {
+            const part = ofKind.filter((b) => (data.series[b.s] || {}).t === t);
+            if (!part.length) return;
+            inner += `<section class="fr-ed-series" aria-labelledby="ed-g-${esc(kk)}-${i}"><h4 class="fr-ed-sh" id="ed-g-${esc(kk)}-${i}">${esc(t)} <span class="fr-res-n">${part.length.toLocaleString("en-US")}</span></h4><ul class="fr-ed-list">${part.map((b) => card(b, ts, "h5")).join("")}</ul></section>`;
+          });
           html += `<section class="fr-res-section" aria-labelledby="ed-k-${esc(kk)}"><h3 class="fr-res-h" id="ed-k-${esc(kk)}">${esc(kl)} <span class="fr-res-n">${ofKind.length.toLocaleString("en-US")}</span></h3>${inner}</section>`;
         }
       } else {
@@ -415,12 +430,28 @@
     }
 
     // The options are what the data holds: a tradition, era or publisher with no book is not offered.
-    const words = (host, key, opts, all) => {
-      host.innerHTML = [["", all]].concat(opts).map(([k, label]) => `<button type="button" class="fr-res-opt" data-${key}="${esc(k)}" aria-pressed="${state[key] === k ? "true" : "false"}">${esc(label)}</button>`).join("");
-    };
-    const select = (el, key, opts, any) => {
-      el.innerHTML = [["", any]].concat(opts).map(([k, label]) => `<option value="${esc(k)}"${state[key] === k ? " selected" : ""}>${esc(label)}</option>`).join("");
-    };
+    const option = (key, [k, label]) => `<option value="${esc(k)}"${state[key] === k ? " selected" : ""}>${esc(label)}</option>`;
+    const select = (el, key, opts, any) => { el.innerHTML = [["", any]].concat(opts).map((o) => option(key, o)).join(""); };
+    // Publishers by house: a house with several imprints offers the whole house first, then each imprint.
+    function publishers(pubs) {
+      const byHouse = new Map();
+      for (const p of [...pubs].filter(Boolean).sort()) { const h = houseOf(p); if (!byHouse.has(h)) byHouse.set(h, []); byHouse.get(h).push(p); }
+      $pub.innerHTML = option("pub", ["", "Any publisher"]) + [...byHouse.keys()].sort().map((h) => {
+        const ims = byHouse.get(h);
+        if (ims.length === 1 && ims[0] === h) return option("pub", [h, h]);
+        return `<optgroup label="${esc(h)}">${option("pub", [`h:${h}`, `All of ${h}`])}${ims.map((p) => option("pub", [p, p])).join("")}</optgroup>`;
+      }).join("");
+    }
+    const show = (el, on) => { el.closest("label").hidden = !on; };
+    // With the panel shut, one plain line says what is filtered.
+    function summary() {
+      const on = Object.keys(FILTERS).filter((k) => state[k]);
+      $on.textContent = on.length ? ` (${on.length})` : "";
+      $clearF.hidden = !on.length;
+      const picked = on.map((k) => { const el = SELECTS[k]; return el.selectedIndex > 0 ? el.options[el.selectedIndex].text : ""; }).filter(Boolean);
+      $active.hidden = !picked.length || !$panel.hidden;
+      $active.innerHTML = picked.length ? `Filtered by ${esc(picked.join(", "))}. <button type="button" class="fr-res-link" data-clearf>Clear filters</button>` : "";
+    }
     function paintControls() {
       Array.prototype.forEach.call($sort.querySelectorAll("[data-sort]"), (b) => b.setAttribute("aria-pressed", b.dataset.sort === state.sort ? "true" : "false"));
       if (!data) return;
@@ -428,25 +459,32 @@
       const kinds = has((b) => [kindOf(b)]);
       // With no set in the data yet there is nothing to choose between, so the row is not drawn.
       const sets = data.books.some((b) => b.set);
-      $format.hidden = !sets;
       const eras = has((b) => b.er || []);
       const trads = has((b) => b.td || []);
       const pubs = has((b) => [pubOf(b)]);
+      const sers = has((b) => [seriesOf(b)]);
       // A value from the address that names nothing in the data is dropped, so a stale link shows every book, not none.
       const family = data.books.some((b) => b.fm === 1);
-      const ok = { kind: kinds, sub: has((b) => (kindOf(b) === "s" ? [b.sb] : [])), aud: new Set(family ? ["family"] : []), format: new Set(sets ? ["single", "set"] : []), trad: trads, era: eras, pub: pubs };
+      const houses = new Set([...pubs].map((p) => `h:${houseOf(p)}`));
+      const linked = data.books.some((b) => b.w.length) && data.books.some((b) => !b.w.length);
+      const ok = { kind: kinds, sub: has((b) => (kindOf(b) === "s" ? [b.sb] : [])), aud: new Set(family ? ["family"] : []), format: new Set(sets ? ["single", "set"] : []), trad: trads, era: eras, pub: new Set([...pubs, ...houses]), ser: sers, lib: new Set(linked ? ["linked"] : []) };
       for (const key of Object.keys(ok)) if (state[key] && !ok[key].has(state[key])) state[key] = "";
-      words($kind, "kind", KIND.filter(([k]) => kinds.has(k)), "All");
+      select($kind, "kind", KIND.filter(([k]) => kinds.has(k)), "Any kind");
       const subs = has((b) => (kindOf(b) === "s" ? [b.sb] : []));
       if (state.kind !== "s") state.sub = "";
-      words($sub, "sub", SUB.filter(([k]) => subs.has(k)), "All contemporary");
-      $sub.hidden = state.kind !== "s" || subs.size < 2;
-      words($aud, "aud", family ? AUD : [], "All readers");
-      $aud.hidden = !family;
-      words($format, "format", sets ? FORMAT : [], "All volumes");
+      select($sub, "sub", SUB.filter(([k]) => subs.has(k)), "Any contemporary book");
+      show($sub, state.kind === "s" && subs.size > 1);
+      select($aud, "aud", family ? AUD : [], "All readers");
+      show($aud, family);
+      select($format, "format", sets ? FORMAT : [], "All volumes");
+      show($format, sets);
       select($trad, "trad", [...trads].sort().map((t) => [t, t]), "Any tradition");
       select($era, "era", ERA.filter(([k]) => eras.has(k)), "Any era");
-      select($pub, "pub", [...pubs].filter(Boolean).sort().map((p) => [p, p]), "Any publisher");
+      publishers(pubs);
+      select($ser, "ser", [...sers].filter(Boolean).sort().map((t) => [t, t]), "Any series");
+      select($lib, "lib", linked ? [["linked", "Tied to a work in the library"]] : [], "Any book");
+      show($lib, linked);
+      summary();
     }
     function update() { paintControls(); if (data) render(); writeUrl(); }
 
@@ -472,11 +510,13 @@
       if (again) again.focus();
     });
     pressed($sort, "sort");
-    pressed($kind, "kind");
-    pressed($sub, "sub");
-    pressed($aud, "aud");
-    pressed($format, "format");
-    [[$trad, "trad"], [$era, "era"], [$pub, "pub"]].forEach(([el, key]) => el.addEventListener("change", () => { state[key] = el.value; update(); }));
+    for (const [key, el] of Object.entries(SELECTS)) el.addEventListener("change", () => { state[key] = el.value; update(); });
+    const openPanel = (open) => { $panel.hidden = !open; $toggle.setAttribute("aria-expanded", String(open)); summary(); };
+    $toggle.addEventListener("click", () => { openPanel($panel.hidden); if (!$panel.hidden) $kind.focus(); });
+    $panel.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); openPanel(false); $toggle.focus(); } });
+    const clearFilters = () => { for (const k of Object.keys(FILTERS)) state[k] = ""; update(); };
+    $clearF.addEventListener("click", () => { clearFilters(); $kind.focus(); });
+    $active.addEventListener("click", (e) => { if (e.target.closest("[data-clearf]")) { clearFilters(); $toggle.focus(); } });
 
     function read(p) {
       state.q = (p.get("eq") || "").slice(0, 200);

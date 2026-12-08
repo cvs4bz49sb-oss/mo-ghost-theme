@@ -128,6 +128,23 @@ html.flip-2027 .fr-res .fr-ed-sel select {
   background: #fff; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); appearance: auto;
 }
 html.flip-2027 .fr-res .fr-ed-sel select:focus-visible { outline: 2px solid var(--t-ink); outline-offset: 2px }
+/* Books filters (Ian, 2026-12-07): one Filters button opens every filter in a panel; sort stays beside it */
+html.flip-2027 .fr-res .fr-ed-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; margin: 14px 0 0 }
+html.flip-2027 .fr-res .fr-ed-toggle {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px; font: 600 var(--t-s)/1.2 var(--t-ss); color: var(--t-ink);
+  background: #fff; border: 1px solid var(--t-rule-2); border-radius: var(--t-r); cursor: pointer;
+}
+html.flip-2027 .fr-res .fr-ed-toggle::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform var(--t-dur) var(--t-ease) }
+html.flip-2027 .fr-res .fr-ed-toggle[aria-expanded="true"]::after { margin-top: 3px; transform: rotate(-135deg) }
+html.flip-2027 .fr-res .fr-ed-toggle:hover { border-color: var(--t-ink) }
+html.flip-2027 .fr-res .fr-ed-toggle:focus-visible { outline: 2px solid var(--t-ink); outline-offset: 3px }
+html.flip-2027 .fr-res .fr-ed-on { font-weight: 400; color: var(--t-fg-2) }
+html.flip-2027 .fr-res .fr-ed-panel { margin: 10px 0 0; padding: 20px; background: var(--t-well); border: 1px solid var(--t-rule); border-radius: var(--t-r) }
+html.flip-2027 .fr-res .fr-ed-panel[hidden], html.flip-2027 .fr-res .fr-ed-sel[hidden], html.flip-2027 .fr-res .fr-ed-active[hidden] { display: none }
+html.flip-2027 .fr-res .fr-ed-panel .fr-ed-selects { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin: 0 }
+html.flip-2027 .fr-res .fr-ed-panel .fr-ed-sel select { width: 100%; min-width: 0 }
+html.flip-2027 .fr-res .fr-ed-clearf { margin-top: 16px }
+html.flip-2027 .fr-res .fr-ed-active { margin: 12px 0 0; font: 400 var(--t-s)/1.5 var(--t-ss); color: var(--t-fg-2) }
 
 @media (max-width: 640px) {
   html.flip-2027 .res-plate .t-art { width: 44%; margin-top: 20px }
@@ -140,4 +157,5 @@ html.flip-2027 .fr-res .fr-ed-sel select:focus-visible { outline: 2px solid var(
   html.flip-2027 .fr-res .fr-ed-cover { padding: 3px }
   html.flip-2027 .fr-res .fr-ed-sel { flex: 1 1 100% }
   html.flip-2027 .fr-res .fr-ed-sel select { width: 100%; min-width: 0 }
+  html.flip-2027 .fr-res .fr-ed-panel { padding: 16px }
 }
