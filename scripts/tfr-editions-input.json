@@ -457,6 +457,69 @@
       "p": "B&H Academic",
       "num": false,
       "bucket": true
+    },
+    "chhist": {
+      "t": "Church History",
+      "short": "Church History",
+      "p": "Baker Academic",
+      "num": false,
+      "bucket": true
+    },
+    "packer": {
+      "t": "J. I. Packer",
+      "short": "J. I. Packer",
+      "p": "IVP",
+      "num": false,
+      "bucket": true
+    },
+    "trueman": {
+      "t": "Carl R. Trueman",
+      "short": "Carl R. Trueman",
+      "p": "Crossway",
+      "num": false,
+      "bucket": true
+    },
+    "pschreiner": {
+      "t": "Patrick Schreiner",
+      "short": "Patrick Schreiner",
+      "p": "Crossway",
+      "num": false,
+      "bucket": true
+    },
+    "jgibson": {
+      "t": "Jonathan Gibson",
+      "short": "Jonathan Gibson",
+      "p": "Crossway",
+      "num": false,
+      "bucket": true
+    },
+    "dgibson": {
+      "t": "David Gibson",
+      "short": "David Gibson",
+      "p": "Crossway",
+      "num": false,
+      "bucket": true
+    },
+    "treat": {
+      "t": "Jeremy Treat",
+      "short": "Jeremy Treat",
+      "p": "Zondervan",
+      "num": false,
+      "bucket": true
+    },
+    "heartaflame": {
+      "t": "Matthew C. Bingham",
+      "short": "Matthew C. Bingham",
+      "p": "Crossway",
+      "num": false,
+      "bucket": true
+    },
+    "willard": {
+      "t": "Dallas Willard",
+      "short": "Dallas Willard",
+      "p": "HarperOne",
+      "num": false,
+      "bucket": true
     }
   },
   "books": [
@@ -18896,13 +18959,13 @@
         "post-reformation"
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2013/07/9781800402997.jpg",
+      "cover": "pp-015.webp",
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-libertate-christiana",
         "de-lege"
-      ],
-      "cover": "pp-015.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "pp-016",
@@ -20422,7 +20485,10 @@
       "tp": [
         "de-evangelio",
         "de-gratia"
-      ]
+      ],
+      "cover": "pp-053.webp",
+      "cw": 240,
+      "ch": 361
     },
     {
       "id": "pp-054",
@@ -55576,13 +55642,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://cdn.openpublishing.com/thumbnail/products/1098501/large.webp",
+      "cover": "fsanders-001.webp",
+      "cw": 240,
+      "ch": 369,
       "tp": [
         "de-trinitate",
         "de-scriptura"
-      ],
-      "cover": "fsanders-001.webp",
-      "cw": 240,
-      "ch": 369
+      ]
     },
     {
       "id": "fsanders-002",
@@ -55613,13 +55679,13 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "fsanders-002.webp",
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-christo",
         "de-trinitate"
-      ],
-      "cover": "fsanders-002.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "fsanders-003",
@@ -55641,13 +55707,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/f8a45f39257f111631a9194b21b8e56dd0d583b2.jpg",
+      "cover": "fsanders-003.webp",
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-trinitate",
         "de-evangelio"
-      ],
-      "cover": "fsanders-003.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "fsanders-004",
@@ -55669,13 +55735,13 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "fsanders-004.webp",
+      "cw": 240,
+      "ch": 376,
       "tp": [
         "de-trinitate",
         "de-evangelio"
-      ],
-      "cover": "fsanders-004.webp",
-      "cw": 240,
-      "ch": 376
+      ]
     },
     {
       "id": "fsanders-005",
@@ -55707,12 +55773,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://faithgateway.com/cdn/shop/products/9780310514961_1024x.jpg?v=1762442757",
-      "tp": [
-        "de-christo"
-      ],
       "cover": "fsanders-005.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "fsanders-006",
@@ -55744,12 +55810,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://faithgateway.com/cdn/shop/files/9780310517092_1024x.jpg?v=1762444573",
-      "tp": [
-        "de-trinitate"
-      ],
       "cover": "fsanders-006.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-trinitate"
+      ]
     },
     {
       "id": "fsanders-007",
@@ -55815,12 +55881,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://faithgateway.com/cdn/shop/products/9780310521167_b40f80f8-b94c-4dee-8da0-09678294128e_1024x.jpg?v=1774384129",
-      "tp": [
-        "de-christo"
-      ],
       "cover": "fsanders-008.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "fsanders-009",
@@ -55876,12 +55942,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://faithgateway.com/cdn/shop/products/9780310527763_1af3798c-9c38-429b-a65b-38d73ee0395a_1024x.jpg?v=1762440390",
-      "tp": [
-        "de-scriptura"
-      ],
       "cover": "fsanders-010.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-scriptura"
+      ]
     },
     {
       "id": "fsanders-011",
@@ -55913,12 +55979,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://faithgateway.com/cdn/shop/products/9780310537878_c806e643-91cf-4f54-94e7-56b99034f247_1024x.jpg?v=1774384147",
-      "tp": [
-        "de-trinitate"
-      ],
       "cover": "fsanders-011.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-trinitate"
+      ]
     },
     {
       "id": "fsanders-012",
@@ -55950,12 +56016,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://faithgateway.com/cdn/shop/products/9780310535492_51168904-f839-40d2-98fc-a42561ff9398_1024x.jpg?v=1774384126",
-      "tp": [
-        "prolegomena"
-      ],
       "cover": "fsanders-012.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "prolegomena"
+      ]
     },
     {
       "id": "fsanders-013",
@@ -55987,12 +56053,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://faithgateway.com/cdn/shop/products/9780310595472_cdd6e19d-21c8-4b65-b267-44469807bc84_1024x.jpg?v=1762440060",
-      "tp": [
-        "de-homine"
-      ],
       "cover": "fsanders-013.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-homine"
+      ]
     },
     {
       "id": "fsanders-014",
@@ -56024,13 +56090,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://faithgateway.com/cdn/shop/products/9780310106883_1024x.jpg?v=1774379658",
+      "cover": "fsanders-014.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-providentia",
         "de-deo"
-      ],
-      "cover": "fsanders-014.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "fsanders-015",
@@ -56062,13 +56128,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://faithgateway.com/cdn/shop/products/9780310106913_1024x.jpg?v=1762447086",
+      "cover": "fsanders-015.webp",
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-spiritu-sancto",
         "de-trinitate"
-      ],
-      "cover": "fsanders-015.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "fsanders-016",
@@ -56091,13 +56157,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://eerdmans-publishing-us.imgix.net/covers/9780802878106.jpg",
+      "cover": "fsanders-016.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-trinitate",
         "de-gratia"
-      ],
-      "cover": "fsanders-016.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "fsanders-017",
@@ -56129,12 +56195,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://faithgateway.com/cdn/shop/files/9780310106968_1024x.jpg?v=1774379719",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "fsanders-017.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 361,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "fsanders-018",
@@ -56157,13 +56223,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://bakeracademic.com/cdn/shop/files/9781540961723.jpg",
+      "cover": "fsanders-018.webp",
+      "cw": 240,
+      "ch": 371,
       "tp": [
         "de-sanctificatione",
         "de-gratia"
-      ],
-      "cover": "fsanders-018.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "fsanders-019",
@@ -56195,13 +56261,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://faithgateway.com/cdn/shop/files/9780310178804_1024x.jpg?v=1772169825",
+      "cover": "fsanders-019.webp",
+      "cw": 240,
+      "ch": 364,
       "tp": [
         "de-gratia",
         "de-justificatione"
-      ],
-      "cover": "fsanders-019.webp",
-      "cw": 240,
-      "ch": 364
+      ]
     },
     {
       "id": "frame-001",
@@ -56228,12 +56294,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9798887792002.jpg",
-      "tp": [
-        "prolegomena"
-      ],
       "cover": "frame-001.webp",
       "cw": 240,
-      "ch": 356
+      "ch": 356,
+      "tp": [
+        "prolegomena"
+      ]
     },
     {
       "id": "frame-002",
@@ -56255,13 +56321,13 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "frame-002.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-scriptura",
         "de-lege"
-      ],
-      "cover": "frame-002.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "frame-003",
@@ -56283,13 +56349,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9780875522456.jpg",
+      "cover": "frame-003.webp",
+      "cw": 240,
+      "ch": 362,
       "tp": [
         "prolegomena",
         "de-existentia-dei"
-      ],
-      "cover": "frame-003.webp",
-      "cw": 240,
-      "ch": 362
+      ]
     },
     {
       "id": "frame-004",
@@ -56311,12 +56377,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9780875522425.jpg",
-      "tp": [
-        "de-religione"
-      ],
       "cover": "frame-004.webp",
       "cw": 240,
-      "ch": 393
+      "ch": 393,
+      "tp": [
+        "de-religione"
+      ]
     },
     {
       "id": "frame-005",
@@ -56338,12 +56404,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9780875522128.jpg",
-      "tp": [
-        "de-religione"
-      ],
       "cover": "frame-005.webp",
       "cw": 240,
-      "ch": 358
+      "ch": 358,
+      "tp": [
+        "de-religione"
+      ]
     },
     {
       "id": "frame-006",
@@ -56365,13 +56431,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9780875521855.jpg",
+      "cover": "frame-006.webp",
+      "cw": 240,
+      "ch": 382,
       "tp": [
         "de-attributis-distinctio",
         "de-providentia"
-      ],
-      "cover": "frame-006.webp",
-      "cw": 240,
-      "ch": 382
+      ]
     },
     {
       "id": "frame-007",
@@ -56398,14 +56464,14 @@
       "au": [],
       "era": [],
       "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9798887792019.jpg",
+      "cover": "frame-007.webp",
+      "cw": 240,
+      "ch": 356,
       "tp": [
         "de-deo",
         "de-attributis-distinctio",
         "de-trinitate"
-      ],
-      "cover": "frame-007.webp",
-      "cw": 240,
-      "ch": 356
+      ]
     },
     {
       "id": "frame-008",
@@ -56432,14 +56498,14 @@
       "au": [],
       "era": [],
       "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9798887792026.jpg",
+      "cover": "frame-008.webp",
+      "cw": 240,
+      "ch": 355,
       "tp": [
         "de-lege",
         "de-virtutibus",
         "de-sanctificatione"
-      ],
-      "cover": "frame-008.webp",
-      "cw": 240,
-      "ch": 355
+      ]
     },
     {
       "id": "frame-009",
@@ -56466,12 +56532,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9798887792033.jpg",
-      "tp": [
-        "de-scriptura"
-      ],
       "cover": "frame-009.webp",
       "cw": 240,
-      "ch": 356
+      "ch": 356,
+      "tp": [
+        "de-scriptura"
+      ]
     },
     {
       "id": "frame-010",
@@ -56493,13 +56559,13 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "frame-010.webp",
+      "cw": 240,
+      "ch": 311,
       "tp": [
         "de-magistratu",
         "de-ecclesia"
-      ],
-      "cover": "frame-010.webp",
-      "cw": 240,
-      "ch": 311
+      ]
     },
     {
       "id": "frame-011",
@@ -56600,13 +56666,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9781596389380.jpg",
+      "cover": "frame-014.webp",
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-existentia-dei",
         "prolegomena"
-      ],
-      "cover": "frame-014.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "frame-015",
@@ -56676,12 +56742,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://storage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Fmd%2F9781629953229.jpg",
-      "tp": [
-        "prolegomena"
-      ],
       "cover": "frame-017.webp",
       "cw": 240,
-      "ch": 372
+      "ch": 372,
+      "tp": [
+        "prolegomena"
+      ]
     },
     {
       "id": "frame-018",
@@ -56763,13 +56829,13 @@
       "trad": [],
       "au": [],
       "era": [],
+      "cover": "frame-020.webp",
+      "cw": 240,
+      "ch": 372,
       "tp": [
         "de-evangelio",
         "de-existentia-dei"
-      ],
-      "cover": "frame-020.webp",
-      "cw": 240,
-      "ch": 372
+      ]
     },
     {
       "id": "frame-021",
@@ -56791,12 +56857,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-existentia-dei"
-      ],
       "cover": "frame-021.webp",
       "cw": 240,
-      "ch": 337
+      "ch": 337,
+      "tp": [
+        "de-existentia-dei"
+      ]
     },
     {
       "id": "frame-022",
@@ -56818,12 +56884,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "prolegomena"
-      ],
       "cover": "frame-022.webp",
       "cw": 240,
-      "ch": 332
+      "ch": 332,
+      "tp": [
+        "prolegomena"
+      ]
     },
     {
       "id": "frame-023",
@@ -56845,12 +56911,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "prolegomena"
-      ],
       "cover": "frame-023.webp",
       "cw": 240,
-      "ch": 365
+      "ch": 365,
+      "tp": [
+        "prolegomena"
+      ]
     },
     {
       "id": "frame-024",
@@ -56921,14 +56987,14 @@
       ],
       "era": [],
       "cover_src": "https://cdn.shopify.com/s/files/1/0484/3175/9509/files/9780310178071_3b5345ce-69e8-49b1-9d25-70ce07dd66c3.jpg",
+      "cover": "know-001.webp",
+      "cw": 240,
+      "ch": 342,
       "tp": [
         "de-fide",
         "de-trinitate",
         "de-christo"
-      ],
-      "cover": "know-001.webp",
-      "cw": 240,
-      "ch": 342
+      ]
     },
     {
       "id": "know-002",
@@ -56957,13 +57023,13 @@
         "patristic"
       ],
       "cover_src": "https://cdn.shopify.com/s/files/1/0484/3175/9509/files/9780310178064_d86ea8f9-6df2-419d-b63f-6ced35453b5e.jpg",
+      "cover": "know-002.webp",
+      "cw": 240,
+      "ch": 341,
       "tp": [
         "de-christo",
         "de-trinitate"
-      ],
-      "cover": "know-002.webp",
-      "cw": 240,
-      "ch": 341
+      ]
     },
     {
       "id": "know-003",
@@ -56986,13 +57052,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://cdn.shopify.com/s/files/1/0484/3175/9509/files/9780310178095_4cd9289a-eedb-4e93-b851-8bddb202d01e.jpg",
+      "cover": "know-003.webp",
+      "cw": 240,
+      "ch": 340,
       "tp": [
         "de-existentia-dei",
         "de-scriptura"
-      ],
-      "cover": "know-003.webp",
-      "cw": 240,
-      "ch": 340
+      ]
     },
     {
       "id": "know-004",
@@ -57016,12 +57082,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://cdn.shopify.com/s/files/1/0484/3175/9509/files/9780310178057_8beae7b7-be11-438b-8f1f-afea7f8de193.jpg",
-      "tp": [
-        "de-scriptura"
-      ],
       "cover": "know-004.webp",
       "cw": 240,
-      "ch": 341
+      "ch": 341,
+      "tp": [
+        "de-scriptura"
+      ]
     },
     {
       "id": "know-005",
@@ -57102,13 +57168,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2024/11/9781430087144-994x1500.png",
+      "cover": "baptiststory-001.webp",
+      "cw": 240,
+      "ch": 363,
       "tp": [
         "de-ecclesia",
         "de-baptismo"
-      ],
-      "cover": "baptiststory-001.webp",
-      "cw": 240,
-      "ch": 363
+      ]
     },
     {
       "id": "confchrist-001",
@@ -57141,13 +57207,4874 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/12/9781087782478-994x1500.png",
+      "cover": "confchrist-001.webp",
+      "cw": 240,
+      "ch": 363,
       "tp": [
         "prolegomena",
         "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-001",
+      "s": "chhist",
+      "n": 1,
+      "t": "Turning Points",
+      "st": "Decisive Moments in the History of Christianity",
+      "by": [
+        "Mark A. Noll",
+        "David Komline",
+        "Han-luen Kantzer Komline"
       ],
-      "cover": "confchrist-001.webp",
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781540964885",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781540964885.jpg",
+      "cover": "chhist-001.webp",
+      "cw": 240,
+      "ch": 361,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-002",
+      "s": "chhist",
+      "n": 2,
+      "t": "The Triumph of Christianity",
+      "st": "How the Jesus Movement Became the World's Largest Religion",
+      "by": [
+        "Rodney Stark"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780062007698",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "HarperOne",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-002.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-003",
+      "s": "chhist",
+      "n": 3,
+      "t": "Church History in Plain Language",
+      "st": "",
+      "by": [
+        "Bruce L. Shelley"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Marshall Shelley"
+          ]
+        ]
+      ],
+      "y": 2021,
+      "isbn13": "9780310115960",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-003.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-004",
+      "s": "chhist",
+      "n": 4,
+      "t": "The Story of Christianity",
+      "st": "Volume 1: The Early Church to the Dawn of the Reformation",
+      "by": [
+        "Justo L. González"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9780061855887",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "The Story of Christianity",
+        "vol": 1,
+        "of": 2
+      },
+      "sub": "study",
+      "pub": "HarperOne",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-004.webp",
+      "cw": 240,
+      "ch": 361,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-005",
+      "s": "chhist",
+      "n": 5,
+      "t": "The Story of Christianity",
+      "st": "Volume 2: The Reformation to the Present Day",
+      "by": [
+        "Justo L. González"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9780061855894",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "The Story of Christianity",
+        "vol": 2,
+        "of": 2
+      },
+      "sub": "study",
+      "pub": "HarperOne",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-005.webp",
+      "cw": 240,
+      "ch": 370,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-006",
+      "s": "chhist",
+      "n": 6,
+      "t": "30 Key Moments in the History of Christianity",
+      "st": "Inspiring True Stories from the Early Church Around the World",
+      "by": [
+        "Mark W. Graham"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9781540905017",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Baker Books",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781540905017.jpg",
+      "cover": "chhist-006.webp",
+      "cw": 240,
+      "ch": 371,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-007",
+      "s": "chhist",
+      "n": 7,
+      "t": "The First Thousand Years",
+      "st": "A Global History of Christianity",
+      "by": [
+        "Robert Louis Wilken"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2013,
+      "isbn13": "9780300198386",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Yale University Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-007.webp",
+      "cw": 240,
+      "ch": 365,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-008",
+      "s": "chhist",
+      "n": 8,
+      "t": "Christianity",
+      "st": "The First Three Thousand Years",
+      "by": [
+        "Diarmaid MacCulloch"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2011,
+      "isbn13": "9780143118695",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Penguin Books",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-008.webp",
+      "cw": 240,
+      "ch": 361,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-009",
+      "s": "chhist",
+      "n": 9,
+      "t": "2,000 Years of Christ's Power Vol. 1",
+      "st": "The Age of the Early Church Fathers",
+      "by": [
+        "Nick Needham"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9781781917787",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "2,000 Years of Christ's Power",
+        "vol": 1,
+        "of": 5
+      },
+      "sub": "study",
+      "pub": "Christian Focus",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.christianfocus.com/img/paths/assets/product_media/1762/9781781917787.jpg/f3da38224257fd1e196d39a53ddf67a1/9781781917787.webp",
+      "cover": "chhist-009.webp",
+      "cw": 240,
+      "ch": 361,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-010",
+      "s": "chhist",
+      "n": 10,
+      "t": "2,000 Years of Christ's Power Vol. 2",
+      "st": "The Middle Ages",
+      "by": [
+        "Nick Needham"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9781781917794",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "2,000 Years of Christ's Power",
+        "vol": 2,
+        "of": 5
+      },
+      "sub": "study",
+      "pub": "Christian Focus",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.christianfocus.com/img/paths/assets/product_media/1763/9781781917794.jpg/6062ed4ddcbcbf4cac7fcc0eb85a200c/9781781917794.webp",
+      "cover": "chhist-010.webp",
+      "cw": 240,
+      "ch": 361,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-011",
+      "s": "chhist",
+      "n": 11,
+      "t": "2,000 Years of Christ's Power Vol. 3",
+      "st": "Renaissance and Reformation",
+      "by": [
+        "Nick Needham"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9781781917800",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "2,000 Years of Christ's Power",
+        "vol": 3,
+        "of": 5
+      },
+      "sub": "study",
+      "pub": "Christian Focus",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.christianfocus.com/img/paths/assets/product_media/1764/9781781917800_V2.jpg/02a9d38cdaef6d6971ec5d471cfcca6c/9781781917800_V2.webp",
+      "cover": "chhist-011.webp",
+      "cw": 240,
+      "ch": 377,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-012",
+      "s": "chhist",
+      "n": 12,
+      "t": "2,000 Years of Christ's Power Vol. 4",
+      "st": "The Age of Religious Conflict",
+      "by": [
+        "Nick Needham"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9781781917817",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "2,000 Years of Christ's Power",
+        "vol": 4,
+        "of": 5
+      },
+      "sub": "study",
+      "pub": "Christian Focus",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.christianfocus.com/img/paths/assets/product_media/1765/9781781917817.jpg/8665e2424852281829001a14f1728505/9781781917817.webp",
+      "cover": "chhist-012.webp",
+      "cw": 240,
+      "ch": 361,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-013",
+      "s": "chhist",
+      "n": 13,
+      "t": "2,000 Years of Christ's Power Vol. 5",
+      "st": "The Age of Enlightenment and Awakening",
+      "by": [
+        "Nick Needham"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781527109735",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "2,000 Years of Christ's Power",
+        "vol": 5,
+        "of": 5
+      },
+      "sub": "study",
+      "pub": "Christian Focus",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-013.webp",
+      "cw": 240,
+      "ch": 373,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-014",
+      "s": "chhist",
+      "n": 14,
+      "t": "Church History, Volume One",
+      "st": "From Christ to the Pre-Reformation: The Rise and Growth of the Church in Its Cultural, Intellectual, and Political Context",
+      "by": [
+        "Everett Ferguson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2013,
+      "isbn13": "9780310516569",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Church History",
+        "vol": 1,
+        "of": 2
+      },
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-014.webp",
+      "cw": 240,
+      "ch": 300,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-015",
+      "s": "chhist",
+      "n": 15,
+      "t": "Church History, Volume Two",
+      "st": "From Pre-Reformation to the Present Day: The Rise and Growth of the Church in Its Cultural, Intellectual, and Political Context",
+      "by": [
+        "John D. Woodbridge",
+        "Frank A. James III"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2013,
+      "isbn13": "9780310257431",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Church History",
+        "vol": 2,
+        "of": 2
+      },
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-015.webp",
+      "cw": 240,
+      "ch": 304,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-016",
+      "s": "chhist",
+      "n": 16,
+      "t": "Pages from Church History",
+      "st": "A Guided Tour of Christian Classics",
+      "by": [
+        "Stephen J. Nichols"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2006,
+      "isbn13": "9780875526362",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "P&R Publishing",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-016.webp",
+      "cw": 240,
+      "ch": 385,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-017",
+      "s": "chhist",
+      "n": 17,
+      "t": "Historical Theology",
+      "st": "An Introduction to Christian Doctrine",
+      "by": [
+        "Gregg R. Allison"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2011,
+      "isbn13": "9780310230137",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-017.webp",
+      "cw": 240,
+      "ch": 301,
+      "tp": [
+        "prolegomena"
+      ]
+    },
+    {
+      "id": "chhist-018",
+      "s": "chhist",
+      "n": 18,
+      "t": "The Early Church",
+      "st": "",
+      "by": [
+        "Henry Chadwick"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1993,
+      "isbn13": "9780140231991",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Penguin Books",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-018.webp",
+      "cw": 240,
+      "ch": 378,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-019",
+      "s": "chhist",
+      "n": 19,
+      "t": "The Reformation",
+      "st": "",
+      "by": [
+        "Owen Chadwick"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1990,
+      "isbn13": "9780140137576",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Penguin Books",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-019.webp",
+      "cw": 240,
+      "ch": 374,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-020",
+      "s": "chhist",
+      "n": 20,
+      "t": "A History of Christianity",
+      "st": "Volume 1: Beginnings to 1500",
+      "by": [
+        "Kenneth Scott Latourette"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1997,
+      "isbn13": "9781565633285",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "A History of Christianity",
+        "vol": 1,
+        "of": 2
+      },
+      "sub": "study",
+      "pub": "Prince Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-020.webp",
+      "cw": 240,
+      "ch": 391,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-021",
+      "s": "chhist",
+      "n": 21,
+      "t": "A History of Christianity",
+      "st": "Volume 2: Reformation to the Present",
+      "by": [
+        "Kenneth Scott Latourette"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1997,
+      "isbn13": "9781565633292",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "A History of Christianity",
+        "vol": 2,
+        "of": 2
+      },
+      "sub": "study",
+      "pub": "Prince Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-021.webp",
+      "cw": 240,
+      "ch": 387,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-022",
+      "s": "chhist",
+      "n": 22,
+      "t": "America's God",
+      "st": "From Jonathan Edwards to Abraham Lincoln",
+      "by": [
+        "Mark A. Noll"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2005,
+      "isbn13": "9780195182996",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Oxford University Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-022.webp",
+      "cw": 240,
+      "ch": 369,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-023",
+      "s": "chhist",
+      "n": 23,
+      "t": "A History of Christianity in the United States and Canada",
+      "st": "",
+      "by": [
+        "Mark A. Noll"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9780802874900",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Eerdmans",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-023.webp",
+      "cw": 240,
+      "ch": 363,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-024",
+      "s": "chhist",
+      "n": 24,
+      "t": "The European Reformations",
+      "st": "",
+      "by": [
+        "Carter Lindberg"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781119640813",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Wiley-Blackwell",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-024.webp",
+      "cw": 240,
+      "ch": 345,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-025",
+      "s": "chhist",
+      "n": 25,
+      "t": "Christianity Through the Centuries",
+      "st": "A History of the Christian Church",
+      "by": [
+        "Earle E. Cairns"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1996,
+      "isbn13": "9780310208129",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-025.webp",
+      "cw": 240,
+      "ch": 306,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-026",
+      "s": "chhist",
+      "n": 26,
+      "t": "Introduction to the History of Christianity",
+      "st": "Third Edition",
+      "by": [
+        "Tim Dowley"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9781506445960",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Fortress Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-026.webp",
+      "cw": 240,
+      "ch": 297,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-027",
+      "s": "chhist",
+      "n": 27,
+      "t": "Christian History Made Easy",
+      "st": "",
+      "by": [
+        "Timothy Paul Jones"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9781596363281",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Rose Publishing",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-027.webp",
+      "cw": 240,
+      "ch": 361,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chhist-028",
+      "s": "chhist",
+      "n": 28,
+      "t": "Historical Theology",
+      "st": "An Introduction to the History of Christian Thought",
+      "by": [
+        "Alister E. McGrath"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781119870340",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Wiley-Blackwell",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-028.webp",
+      "cw": 240,
+      "ch": 343,
+      "tp": [
+        "prolegomena"
+      ]
+    },
+    {
+      "id": "chhist-029",
+      "s": "chhist",
+      "n": 29,
+      "t": "A History of Christian Thought",
+      "st": "In One Volume",
+      "by": [
+        "Justo L. González"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2014,
+      "isbn13": "9781426757778",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Abingdon Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "chhist-029.webp",
+      "cw": 240,
+      "ch": 359,
+      "tp": [
+        "prolegomena"
+      ]
+    },
+    {
+      "id": "chhist-030",
+      "s": "chhist",
+      "n": 30,
+      "t": "The 100 Most Important Events in Christian History",
+      "st": "",
+      "by": [
+        "A. Kenneth Curtis",
+        "J. Stephen Lang",
+        "Randy Petersen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9780800739065",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Revell",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9780800739065.jpg",
+      "cover": "chhist-030.webp",
+      "cw": 240,
+      "ch": 318,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "packer-001",
+      "s": "packer",
+      "n": 1,
+      "t": "\"Fundamentalism\" and the Word of God",
+      "st": "",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1958,
+      "isbn13": "9780802811479",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Eerdmans",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://eerdmans-publishing-us.imgix.net/covers/9780802811479.jpg",
+      "cover": "packer-001.webp",
+      "cw": 240,
+      "ch": 397,
+      "tp": [
+        "de-scriptura"
+      ]
+    },
+    {
+      "id": "packer-002",
+      "s": "packer",
+      "n": 2,
+      "t": "Evangelism and the Sovereignty of God",
+      "st": "",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780830837991",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "InterVarsity Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-002.webp",
+      "cw": 240,
+      "ch": 361,
+      "tp": [
+        "de-praedestinatione",
+        "de-evangelio"
+      ]
+    },
+    {
+      "id": "packer-003",
+      "s": "packer",
+      "n": 3,
+      "t": "God Has Spoken",
+      "st": "Revelation and the Bible",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1994,
+      "isbn13": "9780801071287",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Baker Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9780801071287.jpg",
+      "cover": "packer-003.webp",
+      "cw": 240,
+      "ch": 358,
+      "tp": [
+        "de-scriptura"
+      ]
+    },
+    {
+      "id": "packer-004",
+      "s": "packer",
+      "n": 4,
+      "t": "Knowing God",
+      "st": "",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781514007761",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "InterVarsity Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-004.webp",
+      "cw": 240,
+      "ch": 373,
+      "tp": [
+        "de-deo",
+        "de-attributis-distinctio"
+      ]
+    },
+    {
+      "id": "packer-005",
+      "s": "packer",
+      "n": 5,
+      "t": "Knowing God Study Guide",
+      "st": "",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781514007808",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "InterVarsity Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-005.webp",
+      "cw": 240,
+      "ch": 361,
+      "tp": [
+        "de-deo",
+        "de-attributis-distinctio"
+      ]
+    },
+    {
+      "id": "packer-006",
+      "s": "packer",
+      "n": 6,
+      "t": "Growing in Christ",
+      "st": "",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433581212",
+      "works": [
+        {
+          "w": "apostles-creed",
+          "c": "about",
+          "r": "",
+          "l": "The Apostles' Creed"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/9570effa5bd7bd3b9ea67ce0cb6f30ad133bd9c3.jpg",
+      "cover": "packer-006.webp",
+      "cw": 240,
+      "ch": 373,
+      "sc": [
+        "exodus.20",
+        "matthew.6"
+      ],
+      "tp": [
+        "de-fide",
+        "de-lege",
+        "de-oratione"
+      ]
+    },
+    {
+      "id": "packer-007",
+      "s": "packer",
+      "n": 7,
+      "t": "18 Words",
+      "st": "The Most Important Words You Will Ever Know",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2008,
+      "isbn13": "9781845503277",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Christian Focus",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-007.webp",
+      "cw": 240,
+      "ch": 385
+    },
+    {
+      "id": "packer-008",
+      "s": "packer",
+      "n": 8,
+      "t": "The Thirty-Nine Articles",
+      "st": "Their Place and Use Today",
+      "by": [
+        "J. I. Packer",
+        "R. T. Beckwith"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2006,
+      "isbn13": "9780946307562",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Latimer Trust",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-008.webp",
+      "cw": 240,
+      "ch": 343,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "packer-009",
+      "s": "packer",
+      "n": 9,
+      "t": "Keep in Step with the Spirit",
+      "st": "Finding Fullness in Our Walk with God",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2005,
+      "isbn13": "9780801065583",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Baker Books",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9780801065583.jpg",
+      "cover": "packer-009.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-spiritu-sancto",
+        "de-sanctificatione"
+      ]
+    },
+    {
+      "id": "packer-010",
+      "s": "packer",
+      "n": 10,
+      "t": "Meeting God",
+      "st": "12 Studies for Individuals or Groups",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2001,
+      "isbn13": "9780830830572",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "InterVarsity Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-010.webp",
+      "cw": 240,
+      "ch": 365,
+      "tp": [
+        "de-deo"
+      ]
+    },
+    {
+      "id": "packer-011",
+      "s": "packer",
+      "n": 11,
+      "t": "Rediscovering Holiness",
+      "st": "Know the Fullness of Life with God",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780801018138",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Baker Books",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9780801018138.jpg",
+      "cover": "packer-011.webp",
+      "cw": 240,
+      "ch": 372,
+      "tp": [
+        "de-sanctificatione"
+      ]
+    },
+    {
+      "id": "packer-012",
+      "s": "packer",
+      "n": 12,
+      "t": "Concise Theology",
+      "st": "A Guide to Historic Christian Beliefs",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2001,
+      "isbn13": "9780842339605",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Tyndale House",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-012.webp",
+      "cw": 240,
+      "ch": 359
+    },
+    {
+      "id": "packer-013",
+      "s": "packer",
+      "n": 13,
+      "t": "A Passion for Faithfulness",
+      "st": "Wisdom From the Book of Nehemiah",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2000,
+      "isbn13": "9781581342468",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/ddfff53b5b753df0b3a8c61fe9b1650346fb10dc.jpg",
+      "cover": "packer-013.webp",
+      "cw": 240,
+      "ch": 374,
+      "sc": [
+        "nehemiah"
+      ]
+    },
+    {
+      "id": "packer-014",
+      "s": "packer",
+      "n": 14,
+      "t": "Knowing Christianity",
+      "st": "",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9781514017180",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "InterVarsity Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-014.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "packer-015",
+      "s": "packer",
+      "n": 15,
+      "t": "Truth and Power",
+      "st": "The Place of Scripture in the Christian Life",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9781514017425",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "InterVarsity Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-015.webp",
+      "cw": 240,
+      "ch": 371,
+      "tp": [
+        "de-scriptura"
+      ]
+    },
+    {
+      "id": "packer-016",
+      "s": "packer",
+      "n": 16,
+      "t": "A Grief Sanctified",
+      "st": "Through Sorrow to Eternal Hope",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2002,
+      "isbn13": "9781581344400",
+      "works": [
+        {
+          "w": "baxter-breviate-life-margaret-daughter-francis-charlton",
+          "c": "whole",
+          "r": "",
+          "l": "A Breviate of the Life of Margaret Baxter"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [
+        "English Divines"
+      ],
+      "au": [
+        "Richard Baxter"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://static.crossway.org/studio-files/media/75fa0f8f8c3da2364bbc46789f4eee1c17ac6206.jpg",
+      "cover": "packer-016.webp",
+      "cw": 240,
+      "ch": 372,
+      "tp": [
+        "de-novissimis",
+        "de-vita-aeterna"
+      ]
+    },
+    {
+      "id": "packer-017",
+      "s": "packer",
+      "n": 17,
+      "t": "Never Beyond Hope",
+      "st": "",
+      "by": [
+        "J. I. Packer",
+        "Carolyn Nystrom"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781514005064",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "InterVarsity Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-017.webp",
+      "cw": 240,
+      "ch": 357,
+      "tp": [
+        "de-gratia"
+      ]
+    },
+    {
+      "id": "packer-018",
+      "s": "packer",
+      "n": 18,
+      "t": "The Way of Wisdom",
+      "st": "Essays in Honor of Bruce K. Waltke",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "J. I. Packer",
+            "Sven K. Soderlund"
+          ]
+        ]
+      ],
+      "y": 2000,
+      "isbn13": "9780310227281",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-018.webp",
+      "cw": 240,
+      "ch": 356
+    },
+    {
+      "id": "packer-019",
+      "s": "packer",
+      "n": 19,
+      "t": "Puritan Papers",
+      "st": "Volume 1, 1956–1959",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "J. I. Packer"
+          ]
+        ]
+      ],
+      "y": 2000,
+      "isbn13": "9780875524665",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Puritan Papers",
+        "vol": 1,
+        "of": 5
+      },
+      "sub": "study",
+      "pub": "P&R Publishing",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-019.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "packer-020",
+      "s": "packer",
+      "n": 20,
+      "t": "Puritan Papers",
+      "st": "Volume 2, 1960–1962",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "J. I. Packer"
+          ]
+        ]
+      ],
+      "y": 2001,
+      "isbn13": "9780875524672",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Puritan Papers",
+        "vol": 2,
+        "of": 5
+      },
+      "sub": "study",
+      "pub": "P&R Publishing",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-020.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "packer-021",
+      "s": "packer",
+      "n": 21,
+      "t": "Puritan Papers",
+      "st": "Volume 3, 1963–1964",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "J. I. Packer"
+          ]
+        ]
+      ],
+      "y": 2001,
+      "isbn13": "9780875524689",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Puritan Papers",
+        "vol": 3,
+        "of": 5
+      },
+      "sub": "study",
+      "pub": "P&R Publishing",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-021.webp",
+      "cw": 240,
+      "ch": 374
+    },
+    {
+      "id": "packer-022",
+      "s": "packer",
+      "n": 22,
+      "t": "Puritan Papers",
+      "st": "Volume 4, 1965–1967",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "J. I. Packer"
+          ]
+        ]
+      ],
+      "y": 2004,
+      "isbn13": "9780875524696",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Puritan Papers",
+        "vol": 4,
+        "of": 5
+      },
+      "sub": "study",
+      "pub": "P&R Publishing",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-022.webp",
+      "cw": 240,
+      "ch": 367
+    },
+    {
+      "id": "packer-023",
+      "s": "packer",
+      "n": 23,
+      "t": "Puritan Papers",
+      "st": "Volume 5, 1968–1969",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "J. I. Packer"
+          ]
+        ]
+      ],
+      "y": 2005,
+      "isbn13": "9780875524702",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Puritan Papers",
+        "vol": 5,
+        "of": 5
+      },
+      "sub": "study",
+      "pub": "P&R Publishing",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-023.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "packer-024",
+      "s": "packer",
+      "n": 24,
+      "t": "God's Plans for You",
+      "st": "",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2001,
+      "isbn13": "9781581342901",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/805c994aeade357d6113018af0d9cc16981982bd.jpg",
+      "cover": "packer-024.webp",
+      "cw": 240,
+      "ch": 377,
+      "tp": [
+        "de-providentia"
+      ]
+    },
+    {
+      "id": "packer-025",
+      "s": "packer",
+      "n": 25,
+      "t": "The Redemption and Restoration of Man in the Thought of Richard Baxter",
+      "st": "A Study in Puritan Theology",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2003,
+      "isbn13": "9781573831741",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Regent College Publishing",
+      "trad": [],
+      "au": [
+        "Richard Baxter"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover": "packer-025.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-homine",
+        "de-christo",
+        "de-sanctificatione"
+      ]
+    },
+    {
+      "id": "packer-026",
+      "s": "packer",
+      "n": 26,
+      "t": "Faithfulness and Holiness",
+      "st": "The Witness of J. C. Ryle",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2011,
+      "isbn13": "9781433515828",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/cfba113956678f929d37e7e2a77b55ff4e157eb3.jpg",
+      "cover": "packer-026.webp",
+      "cw": 240,
+      "ch": 372,
+      "tp": [
+        "de-sanctificatione"
+      ]
+    },
+    {
+      "id": "packer-027",
+      "s": "packer",
+      "n": 27,
+      "t": "One Faith",
+      "st": "The Evangelical Consensus",
+      "by": [
+        "J. I. Packer",
+        "Thomas C. Oden"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9780830814220",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "InterVarsity Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-027.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "packer-028",
+      "s": "packer",
+      "n": 28,
+      "t": "Knowing God Through the Year",
+      "st": "A 365-Day Devotional",
+      "by": [
+        "J. I. Packer",
+        "Carolyn Nystrom"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780830844920",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "InterVarsity Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-028.webp",
+      "cw": 240,
+      "ch": 337,
+      "tp": [
+        "de-deo"
+      ]
+    },
+    {
+      "id": "packer-029",
+      "s": "packer",
+      "n": 29,
+      "t": "Praying",
+      "st": "Finding Our Way Through Duty to Delight",
+      "by": [
+        "J. I. Packer",
+        "Carolyn Nystrom"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781514007884",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "InterVarsity Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-029.webp",
+      "cw": 240,
+      "ch": 371,
+      "tp": [
+        "de-oratione"
+      ]
+    },
+    {
+      "id": "packer-030",
+      "s": "packer",
+      "n": 30,
+      "t": "Praying the Lord's Prayer",
+      "st": "",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2007,
+      "isbn13": "9781581349634",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/2bd97fef68a935b96d40078404c929c68d806d6c.jpg",
+      "cover": "packer-030.webp",
+      "cw": 240,
+      "ch": 332,
+      "sc": [
+        "matthew.6"
+      ],
+      "tp": [
+        "de-oratione"
+      ]
+    },
+    {
+      "id": "packer-031",
+      "s": "packer",
+      "n": 31,
+      "t": "Keeping the Ten Commandments",
+      "st": "",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2008,
+      "isbn13": "9781581349832",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/925a7fb8c886b40ebe1baf26fcf492a9e1ea06ae.jpg",
+      "cover": "packer-031.webp",
+      "cw": 240,
+      "ch": 337,
+      "sc": [
+        "exodus.20"
+      ],
+      "tp": [
+        "de-lege"
+      ]
+    },
+    {
+      "id": "packer-032",
+      "s": "packer",
+      "n": 32,
+      "t": "Affirming the Apostles' Creed",
+      "st": "",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2008,
+      "isbn13": "9781433502101",
+      "works": [
+        {
+          "w": "apostles-creed",
+          "c": "about",
+          "r": "",
+          "l": "The Apostles' Creed"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/2f50ec0ffd8f14f3009afe1d76f566b800325962.jpg",
+      "cover": "packer-032.webp",
+      "cw": 240,
+      "ch": 337,
+      "tp": [
+        "de-fide"
+      ]
+    },
+    {
+      "id": "packer-033",
+      "s": "packer",
+      "n": 33,
+      "t": "In My Place Condemned He Stood",
+      "st": "Celebrating the Glory of the Atonement",
+      "by": [
+        "J. I. Packer",
+        "Mark Dever"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2008,
+      "isbn13": "9781433502002",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/5c9cd4b6596b242ec794f85e2acb96c957035cd0.jpg",
+      "cover": "packer-033.webp",
+      "cw": 240,
+      "ch": 372,
+      "tp": [
+        "de-christo"
+      ]
+    },
+    {
+      "id": "packer-034",
+      "s": "packer",
+      "n": 34,
+      "t": "God's Will",
+      "st": "Finding Guidance for Everyday Decisions",
+      "by": [
+        "J. I. Packer",
+        "Carolyn Nystrom"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780801014413",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Baker Books",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9780801014413.jpg",
+      "cover": "packer-034.webp",
+      "cw": 240,
+      "ch": 371,
+      "tp": [
+        "de-providentia"
+      ]
+    },
+    {
+      "id": "packer-035",
+      "s": "packer",
+      "n": 35,
+      "t": "Abiding in Christ",
+      "st": "8 Studies for Individuals and Groups",
+      "by": [
+        "J. I. Packer",
+        "Carolyn Nystrom"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780830831258",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "InterVarsity Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-035.webp",
+      "cw": 240,
+      "ch": 386,
+      "tp": [
+        "de-sanctificatione"
+      ]
+    },
+    {
+      "id": "packer-036",
+      "s": "packer",
+      "n": 36,
+      "t": "Grounded in the Gospel",
+      "st": "Building Believers the Old-Fashioned Way",
+      "by": [
+        "J. I. Packer",
+        "Gary A. Parrett"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9780801068386",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Baker Books",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9780801068386.jpg",
+      "cover": "packer-036.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "packer-037",
+      "s": "packer",
+      "n": 37,
+      "t": "Engaging the Written Word of God",
+      "st": "",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9781598569612",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Hendrickson",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-037.webp",
+      "cw": 240,
+      "ch": 361,
+      "tp": [
+        "de-scriptura"
+      ]
+    },
+    {
+      "id": "packer-038",
+      "s": "packer",
+      "n": 38,
+      "t": "Puritan Portraits",
+      "st": "J. I. Packer on Selected Classic Pastors and Pastoral Classics",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9781845507008",
+      "works": [
+        {
+          "w": "eebo-32524",
+          "c": "about",
+          "r": "",
+          "l": "Of the Mortification of Sin in Believers"
+        },
+        {
+          "w": "eebo-32449",
+          "c": "about",
+          "r": "",
+          "l": "A Saint Indeed (Keeping the Heart)"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Christian Focus",
+      "trad": [
+        "English Divines"
+      ],
+      "au": [
+        "Stephen Charnock",
+        "John Bunyan",
+        "Matthew Henry",
+        "John Owen",
+        "John Flavel",
+        "William Perkins",
+        "Richard Baxter"
+      ],
+      "era": [
+        "post-reformation",
+        "reformation"
+      ],
+      "cover_src": "https://www.christianfocus.com/img/paths/assets/product_media/1495/9781845507008.jpg/067ef73aac8774b4193d8890ede2e8e6/9781845507008.webp",
+      "cover": "packer-038.webp",
+      "cw": 240,
+      "ch": 377
+    },
+    {
+      "id": "packer-039",
+      "s": "packer",
+      "n": 39,
+      "t": "Taking God Seriously",
+      "st": "Vital Things We Need to Know",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2013,
+      "isbn13": "9781433533273",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/c5a12ce0159f6d4f8cfd26c0d9756d9718846700.jpg",
+      "cover": "packer-039.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "packer-040",
+      "s": "packer",
+      "n": 40,
+      "t": "Weakness Is the Way",
+      "st": "Life with Christ Our Strength",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9781433563836",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/584e26a1f5a157f82074ad5b370528e1867310fb.jpg",
+      "cover": "packer-040.webp",
+      "cw": 240,
+      "ch": 337,
+      "sc": [
+        "2-corinthians"
+      ],
+      "tp": [
+        "de-sanctificatione"
+      ]
+    },
+    {
+      "id": "packer-041",
+      "s": "packer",
+      "n": 41,
+      "t": "Finishing Our Course with Joy",
+      "st": "Guidance from God for Engaging with Our Aging",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2014,
+      "isbn13": "9781433541063",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/83ec3d2133a02e4fea933eca1882ccaa0237db53.jpg",
+      "cover": "packer-041.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "packer-042",
+      "s": "packer",
+      "n": 42,
+      "t": "Christianity and Pluralism",
+      "st": "",
+      "by": [
+        "Ron Dart",
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9781683592877",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Lexham Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683592877.jpg",
+      "cover": "packer-042.webp",
+      "cw": 240,
+      "ch": 384,
+      "tp": [
+        "de-religione"
+      ]
+    },
+    {
+      "id": "packer-043",
+      "s": "packer",
+      "n": 43,
+      "t": "Pointing to the Pasturelands",
+      "st": "Reflections on Evangelicalism, Doctrine, and Culture",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781683595434",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Lexham Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683595434.jpg",
+      "cover": "packer-043.webp",
+      "cw": 240,
+      "ch": 384
+    },
+    {
+      "id": "packer-044",
+      "s": "packer",
+      "n": 44,
+      "t": "Knowing God Bible Study",
+      "st": "",
+      "by": [
+        "J. I. Packer",
+        "Dale Larsen",
+        "Sandy Larsen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781514007815",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "InterVarsity Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "packer-044.webp",
+      "cw": 240,
+      "ch": 361,
+      "tp": [
+        "de-deo",
+        "de-attributis-distinctio"
+      ]
+    },
+    {
+      "id": "packer-045",
+      "s": "packer",
+      "n": 45,
+      "t": "Proclaiming Christ in a Pluralistic Age",
+      "st": "The 1978 Lectures",
+      "by": [
+        "J. I. Packer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781433585302",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossway",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/486484f61451d5586a74340cf4fc3bf1ae49d2a6.jpg",
+      "cover": "packer-045.webp",
+      "cw": 240,
+      "ch": 363,
+      "tp": [
+        "de-christo",
+        "de-religione"
+      ]
+    },
+    {
+      "id": "trueman-001",
+      "s": "trueman",
+      "n": 1,
+      "t": "Luther's Legacy",
+      "st": "Salvation and English Reformers, 1525–1556",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1994,
+      "isbn13": "9780198263524",
+      "works": [
+        {
+          "w": "luther-wa-schriften-7",
+          "c": "about",
+          "r": "",
+          "l": "Weimar Edition, volume 7 (The Freedom of a Christian)"
+        },
+        {
+          "w": "luther-wa-schriften-2",
+          "c": "about",
+          "r": "",
+          "l": "Weimar Edition, volume 2 (Galatians 1519, Two Kinds of Righteousness)"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Clarendon Press",
+      "trad": [
+        "Lutheran"
+      ],
+      "au": [
+        "Martin Luther"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover": "trueman-001.webp",
+      "cw": 240,
+      "ch": 372,
+      "tp": [
+        "de-justificatione",
+        "de-gratia"
+      ]
+    },
+    {
+      "id": "trueman-002",
+      "s": "trueman",
+      "n": 2,
+      "t": "The Claims of Truth",
+      "st": "John Owen's Trinitarian Theology",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781601788818",
+      "works": [
+        {
+          "w": "eebo-26109",
+          "c": "about",
+          "r": "",
+          "l": "Of Communion with God"
+        },
+        {
+          "w": "owen-vindiciae-evangelicae-1655",
+          "c": "about",
+          "r": "",
+          "l": "Vindiciae Evangelicae"
+        },
+        {
+          "w": "eebo-22283",
+          "c": "about",
+          "r": "",
+          "l": "Of the Death of Christ"
+        },
+        {
+          "w": "eebo-35726",
+          "c": "about",
+          "r": "",
+          "l": "A Discourse concerning the Holy Spirit"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Reformation Heritage Books",
+      "trad": [
+        "English Divines"
+      ],
+      "au": [
+        "John Owen"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover": "trueman-002.webp",
+      "cw": 240,
+      "ch": 371,
+      "tp": [
+        "de-trinitate",
+        "de-christo"
+      ]
+    },
+    {
+      "id": "trueman-003",
+      "s": "trueman",
+      "n": 3,
+      "t": "Protestant Scholasticism",
+      "st": "Essays in Reassessment",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Carl R. Trueman",
+            "R. Scott Clark"
+          ]
+        ]
+      ],
+      "y": 2007,
+      "isbn13": "9781597527880",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Wipf & Stock",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "trueman-003.webp",
+      "cw": 240,
+      "ch": 352,
+      "tp": [
+        "prolegomena"
+      ]
+    },
+    {
+      "id": "trueman-004",
+      "s": "trueman",
+      "n": 4,
+      "t": "Reformation",
+      "st": "Yesterday, Today and Tomorrow",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2011,
+      "isbn13": "9781845507015",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Christian Focus",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.christianfocus.com/img/paths/assets/product_media/1388/9781845507015.jpg/0721f336b7499ce1367c559885f820e1/9781845507015.webp",
+      "cover": "trueman-004.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "trueman-005",
+      "s": "trueman",
+      "n": 5,
+      "t": "The Trustworthiness of God",
+      "st": "Perspectives on the Nature of Scripture",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Paul Helm",
+            "Carl R. Trueman"
+          ]
+        ]
+      ],
+      "y": 2002,
+      "isbn13": "9780802849519",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Eerdmans",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "trueman-005.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-scriptura"
+      ]
+    },
+    {
+      "id": "trueman-006",
+      "s": "trueman",
+      "n": 6,
+      "t": "The Wages of Spin",
+      "st": "Critical Writings on Historic and Contemporary Evangelicalism",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2004,
+      "isbn13": "9781857929942",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Mentor",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.christianfocus.com/img/paths/assets/product_media/846/9781857929942.jpg/b5d2a09e87ac0838d69a91b3594cbd4d/9781857929942.webp",
+      "cover": "trueman-006.webp",
+      "cw": 240,
+      "ch": 376
+    },
+    {
+      "id": "trueman-007",
+      "s": "trueman",
+      "n": 7,
+      "t": "John Owen",
+      "st": "Reformed Catholic, Renaissance Man",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2007,
+      "isbn13": "9780754614708",
+      "works": [
+        {
+          "w": "owen-vindiciae-evangelicae-1655",
+          "c": "about",
+          "r": "",
+          "l": "Vindiciae Evangelicae"
+        },
+        {
+          "w": "eebo-22283",
+          "c": "about",
+          "r": "",
+          "l": "Of the Death of Christ"
+        },
+        {
+          "w": "eebo-36111",
+          "c": "about",
+          "r": "",
+          "l": "The Doctrine of Justification by Faith"
+        },
+        {
+          "w": "eebo-26109",
+          "c": "about",
+          "r": "",
+          "l": "Of Communion with God"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Routledge",
+      "trad": [
+        "English Divines"
+      ],
+      "au": [
+        "John Owen"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover": "trueman-007.webp",
+      "cw": 240,
+      "ch": 363,
+      "tp": [
+        "de-trinitate",
+        "de-christo"
+      ]
+    },
+    {
+      "id": "trueman-008",
+      "s": "trueman",
+      "n": 8,
+      "t": "Minority Report",
+      "st": "Unpopular Thoughts on Everything from Ancient Christianity to Zen Calvinism",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2008,
+      "isbn13": "9781845503178",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Mentor",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.christianfocus.com/img/paths/assets/product_media/2404/9781845503178.jpg/72d8fe293581bb941bb1bae05d32cbd2/9781845503178.webp",
+      "cover": "trueman-008.webp",
+      "cw": 240,
+      "ch": 376
+    },
+    {
+      "id": "trueman-009",
+      "s": "trueman",
+      "n": 9,
+      "t": "Calvin, Barth, and Reformed Theology",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Neil B. MacDonald",
+            "Carl R. Trueman"
+          ]
+        ]
+      ],
+      "y": 2008,
+      "isbn13": "9781498251785",
+      "works": [
+        {
+          "w": "calvin-institutes-of-the-christian-religion",
+          "c": "about",
+          "r": "",
+          "l": "Institutes of the Christian Religion"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Wipf & Stock",
+      "trad": [
+        "Reformed"
+      ],
+      "au": [
+        "John Calvin"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover": "trueman-009.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "trueman-010",
+      "s": "trueman",
+      "n": 10,
+      "t": "Republocrat",
+      "st": "Confessions of a Liberal Conservative",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9781596381834",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "P&R Publishing",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "trueman-010.webp",
+      "cw": 240,
+      "ch": 381,
+      "tp": [
+        "de-magistratu"
+      ]
+    },
+    {
+      "id": "trueman-011",
+      "s": "trueman",
+      "n": 11,
+      "t": "Histories and Fallacies",
+      "st": "Problems Faced in the Writing of History",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9781581349238",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/6554a3f3fcd83d623a1206bd38544bd3c578d485.jpg",
+      "cover": "trueman-011.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "trueman-012",
+      "s": "trueman",
+      "n": 12,
+      "t": "The Real Scandal of the Evangelical Mind",
+      "st": "",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780802405746",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Moody Publishers",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "trueman-012.webp",
+      "cw": 240,
+      "ch": 365,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "trueman-013",
+      "s": "trueman",
+      "n": 13,
+      "t": "The Creedal Imperative",
+      "st": "",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9781433521904",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/88515147235fea2aebd7a1e544024b94743f002d.jpg",
+      "cover": "trueman-013.webp",
+      "cw": 240,
+      "ch": 361,
+      "tp": [
+        "de-fide",
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "trueman-014",
+      "s": "trueman",
+      "n": 14,
+      "t": "The Essential Trinity",
+      "st": "New Testament Foundations and Practical Relevance",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Brandon D. Crowe",
+            "Carl R. Trueman"
+          ]
+        ]
+      ],
+      "y": 2017,
+      "isbn13": "9781629952987",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "P&R Publishing",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "trueman-014.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-trinitate"
+      ]
+    },
+    {
+      "id": "trueman-015",
+      "s": "trueman",
+      "n": 15,
+      "t": "Grace Alone",
+      "st": "Salvation as a Gift of God",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780310515760",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "trueman-015.webp",
+      "cw": 240,
+      "ch": 366,
+      "tp": [
+        "de-gratia",
+        "de-justificatione"
+      ]
+    },
+    {
+      "id": "trueman-016",
+      "s": "trueman",
+      "n": 16,
+      "t": "The Rise and Triumph of the Modern Self",
+      "st": "Cultural Amnesia, Expressive Individualism, and the Road to Sexual Revolution",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781433556333",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/00b5ea6f9751564b7fd60eea9ba515f47c5e80b2.jpg",
+      "cover": "trueman-016.webp",
+      "cw": 240,
+      "ch": 361,
+      "tp": [
+        "de-homine"
+      ]
+    },
+    {
+      "id": "trueman-017",
+      "s": "trueman",
+      "n": 17,
+      "t": "The Oxford Handbook of Calvin and Calvinism",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Bruce Gordon",
+            "Carl R. Trueman"
+          ]
+        ]
+      ],
+      "y": 2021,
+      "isbn13": "9780198728818",
+      "works": [
+        {
+          "w": "calvin-institutes-of-the-christian-religion",
+          "c": "about",
+          "r": "",
+          "l": "Institutes of the Christian Religion"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Oxford University Press",
+      "trad": [
+        "Reformed"
+      ],
+      "au": [
+        "John Calvin"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover": "trueman-017.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "trueman-018",
+      "s": "trueman",
+      "n": 18,
+      "t": "Strange New World",
+      "st": "How Thinkers and Activists Redefined Identity and Sparked the Sexual Revolution",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433579301",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/58e7191c760d29c07e64053c5fdf146830af2789.jpg",
+      "cover": "trueman-018.webp",
+      "cw": 240,
+      "ch": 370,
+      "tp": [
+        "de-homine"
+      ]
+    },
+    {
+      "id": "trueman-019",
+      "s": "trueman",
+      "n": 19,
+      "t": "Strange New World Study Guide",
+      "st": "",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433582967",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/0601983cced5e947fb63b922e35ff19c1c15635d.jpg",
+      "cover": "trueman-019.webp",
+      "cw": 240,
+      "ch": 301,
+      "tp": [
+        "de-homine"
+      ]
+    },
+    {
+      "id": "trueman-020",
+      "s": "trueman",
+      "n": 20,
+      "t": "Crisis of Confidence",
+      "st": "Reclaiming the Historic Faith in a Culture Consumed with Individualism and Identity",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781433590016",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/a3e3eac7e568ef8f7302848072ad390db8231ac6.jpg",
+      "cover": "trueman-020.webp",
+      "cw": 240,
+      "ch": 361,
+      "tp": [
+        "de-fide",
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "trueman-021",
+      "s": "trueman",
+      "n": 21,
+      "t": "To Change All Worlds",
+      "st": "Critical Theory from Marx to Marcuse",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781087754390",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "B&H Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "trueman-021.webp",
       "cw": 240,
       "ch": 363
+    },
+    {
+      "id": "trueman-022",
+      "s": "trueman",
+      "n": 22,
+      "t": "The Desecration of Man",
+      "st": "How the Rejection of God Degrades Our Humanity",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9780593713853",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Sentinel",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "trueman-022.webp",
+      "cw": 240,
+      "ch": 363,
+      "tp": [
+        "de-homine",
+        "de-existentia-dei"
+      ]
+    },
+    {
+      "id": "trueman-023",
+      "s": "trueman",
+      "n": 23,
+      "t": "Classical Theology for the Modern Mind",
+      "st": "",
+      "by": [
+        "Carl R. Trueman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9798874906207",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/ac9b104e3ff66c88ce2008bd5b7fc38692d868f4.jpg",
+      "tp": [
+        "de-ecclesia",
+        "de-fide"
+      ]
+    },
+    {
+      "id": "pschreiner-001",
+      "s": "pschreiner",
+      "n": 1,
+      "t": "The Body of Jesus",
+      "st": "A Spatial Analysis of the Kingdom in Matthew",
+      "by": [
+        "Patrick Schreiner"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9780567685896",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "T&T Clark",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "pschreiner-001.webp",
+      "cw": 240,
+      "ch": 356,
+      "sc": [
+        "matthew"
+      ],
+      "tp": [
+        "de-christo"
+      ]
+    },
+    {
+      "id": "pschreiner-002",
+      "s": "pschreiner",
+      "n": 2,
+      "t": "Matthew, Disciple and Scribe",
+      "st": "The First Gospel and Its Portrait of Jesus",
+      "by": [
+        "Patrick Schreiner"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9780801099489",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Baker Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "pschreiner-002.webp",
+      "cw": 240,
+      "ch": 356,
+      "sc": [
+        "matthew"
+      ],
+      "tp": [
+        "de-christo"
+      ]
+    },
+    {
+      "id": "pschreiner-003",
+      "s": "pschreiner",
+      "n": 3,
+      "t": "The Ascension of Christ",
+      "st": "Recovering a Neglected Doctrine",
+      "by": [
+        "Patrick Schreiner"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781683593973",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Lexham Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "pschreiner-003.webp",
+      "cw": 240,
+      "ch": 384,
+      "tp": [
+        "de-christo"
+      ]
+    },
+    {
+      "id": "pschreiner-004",
+      "s": "pschreiner",
+      "n": 4,
+      "t": "The Visual Word",
+      "st": "Illustrated Outlines of the New Testament Books",
+      "by": [
+        "Patrick Schreiner"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Anthony M. Benedetto"
+          ]
+        ]
+      ],
+      "y": 2021,
+      "isbn13": "9780802419279",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Moody Publishers",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "pschreiner-004.webp",
+      "cw": 240,
+      "ch": 318
+    },
+    {
+      "id": "pschreiner-005",
+      "s": "pschreiner",
+      "n": 5,
+      "t": "Acts",
+      "st": "",
+      "by": [
+        "Patrick Schreiner"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781535914949",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "B&H Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "pschreiner-005.webp",
+      "cw": 240,
+      "ch": 363,
+      "sc": [
+        "acts"
+      ],
+      "tp": [
+        "de-ecclesia",
+        "de-spiritu-sancto"
+      ]
+    },
+    {
+      "id": "pschreiner-006",
+      "s": "pschreiner",
+      "n": 6,
+      "t": "Political Gospel",
+      "st": "Public Witness in a Politically Crazy World",
+      "by": [
+        "Patrick Schreiner"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781087755175",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "B&H Publishing",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "pschreiner-006.webp",
+      "cw": 240,
+      "ch": 372,
+      "tp": [
+        "de-magistratu"
+      ]
+    },
+    {
+      "id": "pschreiner-007",
+      "s": "pschreiner",
+      "n": 7,
+      "t": "The Transfiguration of Christ",
+      "st": "An Exegetical and Theological Reading",
+      "by": [
+        "Patrick Schreiner"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781540965967",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Baker Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "pschreiner-007.webp",
+      "cw": 240,
+      "ch": 361,
+      "sc": [
+        "matthew.17",
+        "mark.9",
+        "luke.9"
+      ],
+      "tp": [
+        "de-christo"
+      ]
+    },
+    {
+      "id": "pschreiner-008",
+      "s": "pschreiner",
+      "n": 8,
+      "t": "Matthew, Volume 1",
+      "st": "",
+      "by": [
+        "Patrick Schreiner"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9780310126829",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "pschreiner-008.webp",
+      "cw": 240,
+      "ch": 367,
+      "sc": [
+        "matthew"
+      ],
+      "tp": [
+        "de-christo"
+      ]
+    },
+    {
+      "id": "pschreiner-009",
+      "s": "pschreiner",
+      "n": 9,
+      "t": "The Four Senses of Scripture",
+      "st": "Learning from Ancient Ways of Reading the Bible",
+      "by": [
+        "Patrick Schreiner"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9781540968791",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Baker Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "pschreiner-009.webp",
+      "cw": 240,
+      "ch": 361,
+      "tp": [
+        "de-scriptura",
+        "prolegomena"
+      ]
+    },
+    {
+      "id": "jgibson-001",
+      "s": "jgibson",
+      "n": 1,
+      "t": "From Heaven He Came and Sought Her",
+      "st": "Definite Atonement in Historical, Biblical, Theological, and Pastoral Perspective",
+      "by": [
+        "David Gibson",
+        "Jonathan Gibson"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "David Gibson",
+            "Jonathan Gibson"
+          ]
+        ]
+      ],
+      "y": 2013,
+      "isbn13": "9781433512766",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/eabaf89d5b1ad5e8cbd0710086fe2acd9ecd5ccf.jpg",
+      "tp": [
+        "de-christo",
+        "de-praedestinatione"
+      ],
+      "cover": "jgibson-001.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "jgibson-002",
+      "s": "jgibson",
+      "n": 2,
+      "t": "Covenant Continuity and Fidelity",
+      "st": "A Study of Inner-Biblical Allusion and Exegesis in Malachi",
+      "by": [
+        "Jonathan Gibson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9780567686961",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "T&T Clark",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "malachi"
+      ],
+      "tp": [
+        "de-foedere"
+      ],
+      "cover": "jgibson-002.webp",
+      "cw": 240,
+      "ch": 356
+    },
+    {
+      "id": "jgibson-003",
+      "s": "jgibson",
+      "n": 3,
+      "t": "Reformation Worship",
+      "st": "Liturgies from the Past for the Present",
+      "by": [
+        "Jonathan Gibson",
+        "Mark Earngey"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Jonathan Gibson",
+            "Mark Earngey"
+          ]
+        ]
+      ],
+      "y": 2018,
+      "isbn13": "9781948130219",
+      "works": [
+        {
+          "w": "luther-wa-schriften-12",
+          "c": "selection",
+          "r": "",
+          "l": "Form of the Mass"
+        },
+        {
+          "w": "luther-wa-schriften-19",
+          "c": "selection",
+          "r": "",
+          "l": "German Mass"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "pub": "New Growth Press",
+      "trad": [
+        "Lutheran"
+      ],
+      "au": [
+        "Martin Luther"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Reformation-Worship-Frontcover__29821.1753471446.1280.1280.jpg",
+      "tp": [
+        "de-religione"
+      ],
+      "cover": "jgibson-003.webp",
+      "cw": 240,
+      "ch": 352
+    },
+    {
+      "id": "jgibson-004",
+      "s": "jgibson",
+      "n": 4,
+      "t": "The Moon Is Always Round",
+      "st": "",
+      "by": [
+        "Jonathan Gibson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9781645070276",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "New Growth Press",
+      "family": true,
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Moon-is-Always-Round_cover__88282.1753471458.1280.1280.jpg",
+      "tp": [
+        "de-providentia"
+      ]
+    },
+    {
+      "id": "jgibson-005",
+      "s": "jgibson",
+      "n": 5,
+      "t": "The Acrostic of God",
+      "st": "A Rhyming Theology for Kids",
+      "by": [
+        "Jonathan Gibson",
+        "Timothy Brindle"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "C. S. Fritz"
+          ]
+        ]
+      ],
+      "y": 2021,
+      "isbn13": "9781645071846",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "New Growth Press",
+      "family": true,
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Acrostic-of-God-Frontcover__05732.1753471453.1280.1280.jpg",
+      "tp": [
+        "de-deo",
+        "de-attributis-distinctio"
+      ],
+      "cover": "jgibson-005.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "jgibson-006",
+      "s": "jgibson",
+      "n": 6,
+      "t": "I Will Build My Church",
+      "st": "Selected Writings on Church Polity, Baptism, and the Sabbath",
+      "by": [
+        "Thomas Witherow"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Jonathan Gibson"
+          ]
+        ]
+      ],
+      "y": 2021,
+      "isbn13": "9781733627269",
+      "works": [],
+      "kind": "edition",
+      "pub": "Westminster Seminary Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-ecclesia",
+        "de-baptismo"
+      ],
+      "cover": "jgibson-006.webp",
+      "cw": 240,
+      "ch": 335
+    },
+    {
+      "id": "jgibson-007",
+      "s": "jgibson",
+      "n": 7,
+      "t": "Be Thou My Vision",
+      "st": "A Liturgy for Daily Worship",
+      "by": [
+        "Jonathan Gibson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433578199",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/c4dbecf38343ee056d343aac725a9be3faacad33.jpg",
+      "tp": [
+        "de-religione",
+        "de-oratione"
+      ],
+      "cover": "jgibson-007.webp",
+      "cw": 240,
+      "ch": 407
+    },
+    {
+      "id": "jgibson-008",
+      "s": "jgibson",
+      "n": 8,
+      "t": "The Acrostic of Jesus",
+      "st": "A Rhyming Christology for Kids",
+      "by": [
+        "Jonathan Gibson",
+        "Timothy Brindle"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "C. S. Fritz"
+          ]
+        ]
+      ],
+      "y": 2022,
+      "isbn13": "9781645072041",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "New Growth Press",
+      "family": true,
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Acrostic-of-Jesus-Frontcover__60842.1753471453.1280.1280.jpg",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "jgibson-008.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "jgibson-009",
+      "s": "jgibson",
+      "n": 9,
+      "t": "The Acrostic of Salvation",
+      "st": "A Rhyming Soteriology for Kids",
+      "by": [
+        "Jonathan Gibson",
+        "Timothy Brindle"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "C. S. Fritz"
+          ]
+        ]
+      ],
+      "y": 2022,
+      "isbn13": "9781645072065",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "New Growth Press",
+      "family": true,
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Acrostic-of-Salvation-Frontcover__81130.1753471453.1280.1280.jpg",
+      "tp": [
+        "de-gratia",
+        "de-justificatione"
+      ],
+      "cover": "jgibson-009.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "jgibson-010",
+      "s": "jgibson",
+      "n": 10,
+      "t": "Isaiah",
+      "st": "Good News for the Wayward and Wandering",
+      "by": [
+        "Jonathan Gibson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781645072164",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "New Growth Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Isaiah-Front-Cover__72375.1753471435.1280.1280.jpg",
+      "sc": [
+        "isaiah"
+      ],
+      "tp": [
+        "de-evangelio"
+      ],
+      "cover": "jgibson-010.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "jgibson-011",
+      "s": "jgibson",
+      "n": 11,
+      "t": "The Acrostic of Scripture",
+      "st": "A Rhyming Biblical Theology for Kids",
+      "by": [
+        "Jonathan Gibson",
+        "Timothy Brindle"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "C. S. Fritz"
+          ]
+        ]
+      ],
+      "y": 2023,
+      "isbn13": "9781645073376",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "New Growth Press",
+      "family": true,
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Acrostic-of-Scripture-Frontcover__76503.1753471417.1280.1280.jpg",
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "jgibson-011.webp",
+      "cw": 240,
+      "ch": 384
+    },
+    {
+      "id": "jgibson-012",
+      "s": "jgibson",
+      "n": 12,
+      "t": "2 Peter",
+      "st": "Living with the End in Mind",
+      "by": [
+        "Jonathan Gibson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781645073277",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "New Growth Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/2-Peter-Frontcover__26119.1753471401.1280.1280.jpg",
+      "sc": [
+        "2-peter"
+      ],
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "jgibson-012.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "jgibson-013",
+      "s": "jgibson",
+      "n": 13,
+      "t": "O Come, O Come, Emmanuel",
+      "st": "A Liturgy for Daily Worship from Advent to Epiphany",
+      "by": [
+        "Jonathan Gibson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781433587948",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/31965ecb5453f0db3b6c62783cfc6789c7501267.jpg",
+      "tp": [
+        "de-religione",
+        "de-oratione"
+      ],
+      "cover": "jgibson-013.webp",
+      "cw": 240,
+      "ch": 329
+    },
+    {
+      "id": "jgibson-014",
+      "s": "jgibson",
+      "n": 14,
+      "t": "O Sacred Head, Now Wounded",
+      "st": "A Liturgy for Daily Worship from Pascha to Pentecost",
+      "by": [
+        "Jonathan Gibson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781433587900",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/c203c8e87d5cfff7332fbb3836e47f8db355ce74.jpg",
+      "tp": [
+        "de-religione",
+        "de-oratione"
+      ],
+      "cover": "jgibson-014.webp",
+      "cw": 240,
+      "ch": 407
+    },
+    {
+      "id": "jgibson-015",
+      "s": "jgibson",
+      "n": 15,
+      "t": "Ruined Sinners to Reclaim",
+      "st": "Sin and Depravity in Historical, Biblical, Theological, and Pastoral Perspective",
+      "by": [
+        "David Gibson",
+        "Jonathan Gibson"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "David Gibson",
+            "Jonathan Gibson"
+          ]
+        ]
+      ],
+      "y": 2024,
+      "isbn13": "9781433557057",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/304b77cd318c93ea6895f48b1441ca642ce18169.jpg",
+      "tp": [
+        "de-peccato",
+        "de-libero-arbitrio"
+      ],
+      "cover": "jgibson-015.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "jgibson-016",
+      "s": "jgibson",
+      "n": 16,
+      "t": "My First ABC Book of Bible Verses",
+      "st": "",
+      "by": [
+        "Jonathan Gibson"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Michael Mullan"
+          ]
+        ]
+      ],
+      "y": 2024,
+      "isbn13": "9781645074090",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "New Growth Press",
+      "family": true,
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/My-First-ABC-Book-of-Bible-Verses-frontcover__96061.1753471412.1280.1280.jpg",
+      "cover": "jgibson-016.webp",
+      "cw": 240,
+      "ch": 288
+    },
+    {
+      "id": "jgibson-017",
+      "s": "jgibson",
+      "n": 17,
+      "t": "My First 123 Book of Bible Numbers",
+      "st": "",
+      "by": [
+        "Jonathan Gibson"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Michael Mullan"
+          ]
+        ]
+      ],
+      "y": 2025,
+      "isbn13": "9781645074953",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "New Growth Press",
+      "family": true,
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/My-First-123-Book-of-Bible-Numbers-frontcover__77795.1753471440.1280.1280.jpg",
+      "cover": "jgibson-017.webp",
+      "cw": 240,
+      "ch": 290
+    },
+    {
+      "id": "jgibson-018",
+      "s": "jgibson",
+      "n": 18,
+      "t": "Lamentations",
+      "st": "How Christ Lifts the Burden of Sin and Sorrow",
+      "by": [
+        "Jonathan Gibson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781645075158",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "New Growth Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Lamentations-frontcover__06366.1753471436.1280.1280.jpg",
+      "sc": [
+        "lamentations"
+      ],
+      "tp": [
+        "de-peccato"
+      ],
+      "cover": "jgibson-018.webp",
+      "cw": 240,
+      "ch": 359
+    },
+    {
+      "id": "jgibson-019",
+      "s": "jgibson",
+      "n": 19,
+      "t": "Come, Thou Fount of Every Blessing",
+      "st": "A Liturgy for Daily Worship with the Psalms",
+      "by": [
+        "Jonathan Gibson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9798874908331",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/3e292b25b54cb7f9e78a6bd34795047ce9c9ac06.jpg",
+      "tp": [
+        "de-religione",
+        "de-oratione"
+      ]
+    },
+    {
+      "id": "dgibson-001",
+      "s": "dgibson",
+      "n": 1,
+      "t": "Engaging with Barth",
+      "st": "Contemporary Evangelical Critiques",
+      "by": [
+        "David Gibson",
+        "Daniel Strange"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "David Gibson",
+            "Daniel Strange"
+          ]
+        ]
+      ],
+      "y": 2008,
+      "isbn13": "9780567442963",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "T&T Clark",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "dgibson-001.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "dgibson-002",
+      "s": "dgibson",
+      "n": 2,
+      "t": "Reading the Decree",
+      "st": "Exegesis, Election and Christology in Calvin and Barth",
+      "by": [
+        "David Gibson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780567129178",
+      "works": [
+        {
+          "w": "calvin-institutes-of-the-christian-religion",
+          "c": "about",
+          "r": "",
+          "l": "Institutes of the Christian Religion"
+        },
+        {
+          "w": "calvin-commentary-on-romans",
+          "c": "about",
+          "r": "",
+          "l": "Commentary on Romans"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "pub": "T&T Clark",
+      "trad": [
+        "Reformed"
+      ],
+      "au": [
+        "John Calvin"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "tp": [
+        "de-praedestinatione",
+        "de-christo"
+      ],
+      "cover": "dgibson-002.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "dgibson-003",
+      "s": "dgibson",
+      "n": 3,
+      "t": "Living Life Backward",
+      "st": "How Ecclesiastes Teaches Us to Live in Light of the End",
+      "by": [
+        "David Gibson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9781433556272",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/484c852f58192ad4d6a0c654924e9bfb6320304e.jpg",
+      "sc": [
+        "ecclesiastes"
+      ],
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "dgibson-003.webp",
+      "cw": 240,
+      "ch": 393
+    },
+    {
+      "id": "dgibson-004",
+      "s": "dgibson",
+      "n": 4,
+      "t": "Ecclesiastes",
+      "st": "Life in the Light of Eternity",
+      "by": [
+        "David Gibson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781645071884",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "New Growth Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0807/5617/9173/files/Ecclesiastes-Cover__30133.1753471423.1280.1280.jpg",
+      "sc": [
+        "ecclesiastes"
+      ],
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "dgibson-004.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "dgibson-005",
+      "s": "dgibson",
+      "n": 5,
+      "t": "The Undivided Life",
+      "st": "A Guide to Wholehearted Faith from the Book of James",
+      "by": [
+        "David Gibson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9798874908249",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/23ed5e70b9eff0ea737e36edacf3efa59b012223.jpg",
+      "sc": [
+        "james"
+      ],
+      "tp": [
+        "de-sanctificatione",
+        "de-fide"
+      ]
+    },
+    {
+      "id": "dgibson-006",
+      "s": "dgibson",
+      "n": 6,
+      "t": "The Lord of Psalm 23",
+      "st": "Jesus Our Shepherd, Companion, and Host",
+      "by": [
+        "David Gibson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9798874905910",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/af89c08e5a1d214be74ac465cd07c1f82b117dba.jpg",
+      "sc": [
+        "psalms.23"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "dgibson-006.webp",
+      "cw": 240,
+      "ch": 368
+    },
+    {
+      "id": "dgibson-007",
+      "s": "dgibson",
+      "n": 7,
+      "t": "With Me in the Valley",
+      "st": "The Comforting Presence of God in Psalm 23",
+      "by": [
+        "David Gibson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9798874909109",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/15eb65b3c785b8584ce6e1e11fe4cab5e82a0aaa.jpg",
+      "sc": [
+        "psalms.23"
+      ],
+      "tp": [
+        "de-christo"
+      ]
+    },
+    {
+      "id": "treat-001",
+      "s": "treat",
+      "n": 1,
+      "t": "The Crucified King",
+      "st": "Atonement and Kingdom in Biblical and Systematic Theology",
+      "by": [
+        "Jeremy R. Treat"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2014,
+      "isbn13": "9780310516743",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "treat-001.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "treat-002",
+      "s": "treat",
+      "n": 2,
+      "t": "Seek First",
+      "st": "How the Kingdom of God Changes Everything",
+      "by": [
+        "Jeremy R. Treat"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9780310586029",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-evangelio"
+      ],
+      "cover": "treat-002.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "treat-003",
+      "s": "treat",
+      "n": 3,
+      "t": "Everyday Discipleship",
+      "st": "How Faith Shapes the Most Practical Areas of Life",
+      "by": [
+        "Jeremy Treat"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9781514014349",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "treat-003.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "heartaflame-001",
+      "s": "heartaflame",
+      "n": 1,
+      "t": "A Heart Aflame for God",
+      "st": "A Reformed Approach to Spiritual Formation",
+      "by": [
+        "Matthew C. Bingham"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781433592621",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/fcadfafe9782bd4d5635efb6ec96329501b501f0.jpg",
+      "tp": [
+        "de-sanctificatione",
+        "de-religione"
+      ],
+      "cover": "heartaflame-001.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "willard-001",
+      "s": "willard",
+      "n": 1,
+      "t": "The Spirit of the Disciplines",
+      "st": "Understanding How God Changes Lives",
+      "by": [
+        "Dallas Willard"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1990,
+      "isbn13": "9780060694425",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "willard-001.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "willard-002",
+      "s": "willard",
+      "n": 2,
+      "t": "The Divine Conspiracy",
+      "st": "Rediscovering Our Hidden Life in God",
+      "by": [
+        "Dallas Willard"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9780060693329",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "matthew.5-7"
+      ],
+      "tp": [
+        "de-evangelio",
+        "de-sanctificatione"
+      ],
+      "cover": "willard-002.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "willard-003",
+      "s": "willard",
+      "n": 3,
+      "t": "Hearing God",
+      "st": "Developing a Conversational Relationship with God",
+      "by": [
+        "Dallas Willard"
+      ],
+      "tr": [
+        "James Bryan Smith (foreword)"
+      ],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781514011577",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Formatio",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-oratione",
+        "de-spiritu-sancto"
+      ],
+      "cover": "willard-003.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "willard-004",
+      "s": "willard",
+      "n": 4,
+      "t": "Dallas Willard's Study Guide to The Divine Conspiracy",
+      "st": "",
+      "by": [
+        "Jan Johnson",
+        "Keith Matthews",
+        "Dallas Willard"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2001,
+      "isbn13": "9780060641009",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "matthew.5-7"
+      ],
+      "tp": [
+        "de-evangelio",
+        "de-sanctificatione"
+      ],
+      "cover": "willard-004.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "willard-005",
+      "s": "willard",
+      "n": 5,
+      "t": "Renovation of the Heart",
+      "st": "Putting on the Character of Christ",
+      "by": [
+        "Dallas Willard"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781641584425",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "NavPress",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://files.tyndale.com/thpdata/images--covers/HiResJPG/978-1-64158-442-5.jpg",
+      "tp": [
+        "de-sanctificatione",
+        "de-homine"
+      ],
+      "cover": "willard-005.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "willard-006",
+      "s": "willard",
+      "n": 6,
+      "t": "Hearing God Through the Year",
+      "st": "A 365-Day Devotional",
+      "by": [
+        "Dallas Willard"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9780830846160",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Books",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "willard-006.webp",
+      "cw": 240,
+      "ch": 337
+    },
+    {
+      "id": "willard-007",
+      "s": "willard",
+      "n": 7,
+      "t": "Revolution of Character",
+      "st": "Discovering Christ's Pattern for Spiritual Transformation",
+      "by": [
+        "Dallas Willard",
+        "Don Simpson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781641582551",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "NavPress",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://files.tyndale.com/thpdata/images--covers/HiResJPG/978-1-64158-255-1.jpg",
+      "tp": [
+        "de-sanctificatione",
+        "de-homine"
+      ],
+      "cover": "willard-007.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "willard-008",
+      "s": "willard",
+      "n": 8,
+      "t": "Renovation of the Heart: An Interactive Student Edition",
+      "st": "Putting on the Character of Christ",
+      "by": [
+        "Dallas Willard",
+        "Randy Frazee"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2005,
+      "isbn13": "9781576837306",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "NavPress",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://files.tyndale.com/thpdata/images--covers/HiResJPG/978-1-57683-730-6.jpg",
+      "tp": [
+        "de-sanctificatione",
+        "de-homine"
+      ],
+      "cover": "willard-008.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "willard-009",
+      "s": "willard",
+      "n": 9,
+      "t": "Renovation of the Heart in Daily Practice",
+      "st": "Experiments in Spiritual Transformation",
+      "by": [
+        "Dallas Willard",
+        "Jan Johnson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2006,
+      "isbn13": "9781576838099",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "NavPress",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://files.tyndale.com/thpdata/images--covers/HiResJPG/978-1-57683-809-9.jpg",
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "willard-009.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "willard-010",
+      "s": "willard",
+      "n": 10,
+      "t": "The Great Omission",
+      "st": "Reclaiming Jesus's Essential Teachings on Discipleship",
+      "by": [
+        "Dallas Willard"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2014,
+      "isbn13": "9780062311757",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "willard-010.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "willard-011",
+      "s": "willard",
+      "n": 11,
+      "t": "Knowing Christ Today",
+      "st": "Why We Can Trust Spiritual Knowledge",
+      "by": [
+        "Dallas Willard"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2014,
+      "isbn13": "9780062311795",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-fide",
+        "prolegomena"
+      ],
+      "cover": "willard-011.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "willard-012",
+      "s": "willard",
+      "n": 12,
+      "t": "A Place for Truth",
+      "st": "Leading Thinkers Explore Life's Hardest Questions",
+      "by": [
+        "Dallas Willard"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Dallas Willard"
+          ]
+        ]
+      ],
+      "y": 2010,
+      "isbn13": "9780830838455",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Books",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-existentia-dei"
+      ],
+      "cover": "willard-012.webp",
+      "cw": 240,
+      "ch": 367
+    },
+    {
+      "id": "willard-013",
+      "s": "willard",
+      "n": 13,
+      "t": "Living in Christ's Presence",
+      "st": "Final Words on Heaven and the Kingdom of God",
+      "by": [
+        "Dallas Willard"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780830846337",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Formatio",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-vita-aeterna",
+        "de-novissimis"
+      ],
+      "cover": "willard-013.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "willard-014",
+      "s": "willard",
+      "n": 14,
+      "t": "The Divine Conspiracy Continued",
+      "st": "Fulfilling God's Kingdom on Earth",
+      "by": [
+        "Dallas Willard",
+        "Gary Black Jr."
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9780062296122",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "willard-014.webp",
+      "cw": 240,
+      "ch": 379
+    },
+    {
+      "id": "willard-015",
+      "s": "willard",
+      "n": 15,
+      "t": "The Allure of Gentleness",
+      "st": "Defending the Faith in the Manner of Jesus",
+      "by": [
+        "Dallas Willard"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Rebecca Willard Heatley"
+          ]
+        ]
+      ],
+      "y": 2016,
+      "isbn13": "9780062114099",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-existentia-dei",
+        "de-fide"
+      ],
+      "cover": "willard-015.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "willard-016",
+      "s": "willard",
+      "n": 16,
+      "t": "Renewing the Christian Mind",
+      "st": "Essays, Interviews, and Talks",
+      "by": [
+        "Dallas Willard"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Gary Black Jr."
+          ]
+        ]
+      ],
+      "y": 2016,
+      "isbn13": "9780062296139",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "willard-016.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "willard-017",
+      "s": "willard",
+      "n": 17,
+      "t": "Life Without Lack",
+      "st": "Living in the Fullness of Psalm 23",
+      "by": [
+        "Dallas Willard"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9781400208210",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Thomas Nelson",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "psalms.23"
+      ],
+      "tp": [
+        "de-providentia",
+        "de-fide"
+      ],
+      "cover": "willard-017.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "willard-018",
+      "s": "willard",
+      "n": 18,
+      "t": "The Disappearance of Moral Knowledge",
+      "st": "",
+      "by": [
+        "Dallas Willard"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Steven L. Porter",
+            "Aaron Preston",
+            "Gregg A. Ten Elshof"
+          ]
+        ]
+      ],
+      "y": 2020,
+      "isbn13": "9780367502294",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Routledge",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://images.routledge.com/common/jackets/crclarge/978036750/9780367502294.jpg",
+      "tp": [
+        "de-virtutibus"
+      ],
+      "cover": "willard-018.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "willard-019",
+      "s": "willard",
+      "n": 19,
+      "t": "Called to Business",
+      "st": "God's Way of Loving People Through Business and the Professions",
+      "by": [
+        "Dallas Willard"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9781790130030",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Dallas Willard Ministries",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "willard-019.webp",
+      "cw": 240,
+      "ch": 384
+    },
+    {
+      "id": "willard-020",
+      "s": "willard",
+      "n": 20,
+      "t": "Hearing God Bible Study",
+      "st": "",
+      "by": [
+        "Dallas Willard",
+        "Jan Johnson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9780830848478",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "willard-020.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "willard-021",
+      "s": "willard",
+      "n": 21,
+      "t": "The Scandal of the Kingdom",
+      "st": "How the Parables of Jesus Revolutionize Life with God",
+      "by": [
+        "Dallas Willard"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9780310367949",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "matthew.13"
+      ],
+      "tp": [
+        "de-evangelio"
+      ],
+      "cover": "willard-021.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "willard-022",
+      "s": "willard",
+      "n": 22,
+      "t": "The Scandal of the Kingdom Workbook",
+      "st": "How the Parables of Jesus Revolutionize Life with God",
+      "by": [
+        "Dallas Willard"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9780310170358",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "HarperChristian Resources",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "matthew.13"
+      ],
+      "tp": [
+        "de-evangelio"
+      ],
+      "cover": "willard-022.webp",
+      "cw": 240,
+      "ch": 296
     }
   ]
 }
