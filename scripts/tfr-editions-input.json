@@ -260,6 +260,20 @@
       "p": "Fortress Press",
       "num": false,
       "bucket": true
+    },
+    "guthrie": {
+      "t": "Nancy Guthrie",
+      "short": "Nancy Guthrie",
+      "p": "Crossway",
+      "num": false,
+      "bucket": true
+    },
+    "nouwen": {
+      "t": "Henri J. M. Nouwen",
+      "short": "Henri Nouwen",
+      "p": "HarperOne",
+      "num": false,
+      "bucket": true
     }
   },
   "books": [
@@ -40798,6 +40812,2971 @@
       "tp": [
         "de-trinitate"
       ]
+    },
+    {
+      "id": "guthrie-001",
+      "s": "guthrie",
+      "n": 1,
+      "t": "Holding On to Hope",
+      "st": "A Pathway through Suffering to the Heart of God",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2002,
+      "isbn13": "9781414312965",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Tyndale House",
+      "trad": [],
+      "era": [],
+      "sc": [
+        "job.1-2"
+      ],
+      "tp": [
+        "de-providentia"
+      ],
+      "cover": "guthrie-001.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "guthrie-002",
+      "s": "guthrie",
+      "n": 2,
+      "t": "The One Year Book of Hope",
+      "st": "",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2005,
+      "isbn13": "9781414301334",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Tyndale House",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-providentia"
+      ],
+      "cover": "guthrie-002.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "guthrie-003",
+      "s": "guthrie",
+      "n": 3,
+      "t": "Hoping for Something Better",
+      "st": "Refusing to Settle for Life as Usual",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2007,
+      "isbn13": "9781414313078",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "SaltRiver",
+      "trad": [],
+      "era": [],
+      "sc": [
+        "hebrews"
+      ],
+      "tp": [
+        "de-fide"
+      ],
+      "cover": "guthrie-003.webp",
+      "cw": 240,
+      "ch": 305
+    },
+    {
+      "id": "guthrie-004",
+      "s": "guthrie",
+      "n": 4,
+      "t": "When Your Family's Lost a Loved One",
+      "st": "Finding Hope Together",
+      "by": [
+        "David Guthrie",
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2008,
+      "isbn13": "9781589974807",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Focus on the Family",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "guthrie-004.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "guthrie-005",
+      "s": "guthrie",
+      "n": 5,
+      "t": "One Year of Dinner Table Devotions and Discussion Starters",
+      "st": "365 Opportunities to Grow Closer to God as a Family",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2008,
+      "isbn13": "9781414318950",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Tyndale House",
+      "family": true,
+      "trad": [],
+      "era": [],
+      "cover": "guthrie-005.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "guthrie-006",
+      "s": "guthrie",
+      "n": 6,
+      "t": "Come, Thou Long-Expected Jesus",
+      "st": "Experiencing the Peace and Promise of Christmas",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Nancy Guthrie"
+          ]
+        ]
+      ],
+      "y": 2008,
+      "isbn13": "9781433573118",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/dee7679a9a868a162cb09a56bbf29509d16723d0.jpg",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "guthrie-006.webp",
+      "cw": 240,
+      "ch": 330
+    },
+    {
+      "id": "guthrie-007",
+      "s": "guthrie",
+      "n": 7,
+      "t": "Jesus, Keep Me Near the Cross",
+      "st": "Experiencing the Passion and Power of Easter",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Nancy Guthrie"
+          ]
+        ]
+      ],
+      "y": 2009,
+      "isbn13": "9781433573125",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/9ee9a0cc49ad8fbcef77aeb1798cb9a0b20e66cd.jpg",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "guthrie-007.webp",
+      "cw": 240,
+      "ch": 330
+    },
+    {
+      "id": "guthrie-008",
+      "s": "guthrie",
+      "n": 8,
+      "t": "Hearing Jesus Speak into Your Sorrow",
+      "st": "",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9781414325484",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Tyndale House",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-providentia"
+      ],
+      "cover": "guthrie-008.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "guthrie-009",
+      "s": "guthrie",
+      "n": 9,
+      "t": "Be Still, My Soul",
+      "st": "Embracing God's Purpose and Provision in Suffering",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Nancy Guthrie"
+          ]
+        ]
+      ],
+      "y": 2010,
+      "isbn13": "9781433511851",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/abb6b63a3e86dc25f148d4559921bbe5ca3f5fc9.jpg",
+      "tp": [
+        "de-providentia"
+      ],
+      "cover": "guthrie-009.webp",
+      "cw": 240,
+      "ch": 330
+    },
+    {
+      "id": "guthrie-010",
+      "s": "guthrie",
+      "n": 10,
+      "t": "The One Year Book of Discovering Jesus in the Old Testament",
+      "st": "",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9781414335902",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Tyndale House",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "guthrie-010.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "guthrie-011",
+      "s": "guthrie",
+      "n": 11,
+      "t": "O Love That Will Not Let Me Go",
+      "st": "Facing Death with Courageous Confidence in God",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Nancy Guthrie"
+          ]
+        ]
+      ],
+      "y": 2011,
+      "isbn13": "9781433516184",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/371a4df7924758dea7d90dbc0907990f751e629b.jpg",
+      "tp": [
+        "de-novissimis",
+        "de-vita-aeterna"
+      ],
+      "cover": "guthrie-011.webp",
+      "cw": 240,
+      "ch": 330
+    },
+    {
+      "id": "guthrie-012",
+      "s": "guthrie",
+      "n": 12,
+      "t": "The Promised One",
+      "st": "Seeing Jesus in Genesis",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2011,
+      "isbn13": "9781433526251",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/622f81c77cf59043272abbb3c3e19057f039f996.jpg",
+      "sc": [
+        "genesis"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "guthrie-012.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "guthrie-013",
+      "s": "guthrie",
+      "n": 13,
+      "t": "The Wisdom of God",
+      "st": "Seeing Jesus in the Psalms and Wisdom Books",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9781433526329",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/5f8e17ceebde1f02712b65e356aa0d32010c585f.jpg",
+      "sc": [
+        "job",
+        "psalms",
+        "proverbs",
+        "ecclesiastes",
+        "song-of-solomon"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "guthrie-013.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "guthrie-014",
+      "s": "guthrie",
+      "n": 14,
+      "t": "The Lamb of God",
+      "st": "Seeing Jesus in Exodus, Leviticus, Numbers, and Deuteronomy",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9781433532986",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/14a87ec5088139c4b5800af147eaffdea278835d.jpg",
+      "sc": [
+        "exodus",
+        "leviticus",
+        "numbers",
+        "deuteronomy"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "guthrie-014.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "guthrie-015",
+      "s": "guthrie",
+      "n": 15,
+      "t": "The Son of David",
+      "st": "Seeing Jesus in the Historical Books",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2013,
+      "isbn13": "9781433536564",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/91688152f427b3e2b0e8b520f13631b2699e7589.jpg",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "guthrie-015.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "guthrie-016",
+      "s": "guthrie",
+      "n": 16,
+      "t": "The Word of the Lord",
+      "st": "Seeing Jesus in the Prophets",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2014,
+      "isbn13": "9781433536601",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/03303d925375e821b75bdb0073a8706ba79ffcd2.jpg",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "guthrie-016.webp",
+      "cw": 240,
+      "ch": 337
+    },
+    {
+      "id": "guthrie-017",
+      "s": "guthrie",
+      "n": 17,
+      "t": "Abundant Life in Jesus",
+      "st": "Devotions for Every Day of the Year",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9781496409485",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Tyndale House",
+      "trad": [],
+      "era": [],
+      "cover": "guthrie-017.webp",
+      "cw": 240,
+      "ch": 343
+    },
+    {
+      "id": "guthrie-018",
+      "s": "guthrie",
+      "n": 18,
+      "t": "What Grieving People Wish You Knew about What Really Helps (and What Really Hurts)",
+      "st": "",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9781433552359",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/d6579d03753f757d400fb008c824f89a5894c556.jpg",
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "guthrie-018.webp",
+      "cw": 240,
+      "ch": 303
+    },
+    {
+      "id": "guthrie-019",
+      "s": "guthrie",
+      "n": 19,
+      "t": "The One Year Praying through the Bible for Your Kids",
+      "st": "",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9781496413369",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Tyndale Momentum",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "guthrie-019.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "guthrie-020",
+      "s": "guthrie",
+      "n": 20,
+      "t": "Even Better than Eden",
+      "st": "Nine Ways the Bible's Story Changes Everything about Your Story",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9781433561252",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/c83ee5a4226acacc42307446200d463a3c722764.jpg",
+      "tp": [
+        "de-creatione",
+        "de-vita-aeterna"
+      ],
+      "cover": "guthrie-020.webp",
+      "cw": 240,
+      "ch": 346
+    },
+    {
+      "id": "guthrie-021",
+      "s": "guthrie",
+      "n": 21,
+      "t": "What Every Child Should Know About Prayer",
+      "st": "",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Jenny Brake"
+          ]
+        ]
+      ],
+      "y": 2018,
+      "isbn13": "9781912373284",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "10Publishing",
+      "family": true,
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "guthrie-021.webp",
+      "cw": 240,
+      "ch": 288
+    },
+    {
+      "id": "guthrie-022",
+      "s": "guthrie",
+      "n": 22,
+      "t": "God Does His Best Work with Empty",
+      "st": "",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781496439697",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Tyndale Momentum",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-gratia"
+      ],
+      "cover": "guthrie-022.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "guthrie-023",
+      "s": "guthrie",
+      "n": 23,
+      "t": "Saints and Scoundrels in the Story of Jesus",
+      "st": "",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781433566097",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/44c548d1ec0c0ee25e3f850c2506ca9cd765b604.jpg",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "guthrie-023.webp",
+      "cw": 240,
+      "ch": 344
+    },
+    {
+      "id": "guthrie-024",
+      "s": "guthrie",
+      "n": 24,
+      "t": "Dinner Table Devotions",
+      "st": "40 Days of Spiritual Nourishment for Your Family",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781496450876",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Tyndale Momentum",
+      "family": true,
+      "trad": [],
+      "era": [],
+      "cover": "guthrie-024.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "guthrie-025",
+      "s": "guthrie",
+      "n": 25,
+      "t": "I'm Praying for You",
+      "st": "40 Days of Praying the Bible for Someone Who Is Suffering",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781913896256",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "10Publishing",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "guthrie-025.webp",
+      "cw": 240,
+      "ch": 341
+    },
+    {
+      "id": "guthrie-026",
+      "s": "guthrie",
+      "n": 26,
+      "t": "Blessed",
+      "st": "Experiencing the Promise of the Book of Revelation",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433580208",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/94e9fac7cfd9c84e4d1720ad1e2a5953992fe951.jpg",
+      "sc": [
+        "revelation"
+      ],
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "guthrie-026.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "guthrie-027",
+      "s": "guthrie",
+      "n": 27,
+      "t": "I See Jesus",
+      "st": "",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Jenny Brake"
+          ]
+        ]
+      ],
+      "y": 2022,
+      "isbn13": "9781913896980",
+      "works": [],
+      "kind": "study",
+      "sub": "retelling",
+      "pub": "10Publishing",
+      "family": true,
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-christo"
+      ]
+    },
+    {
+      "id": "guthrie-028",
+      "s": "guthrie",
+      "n": 28,
+      "t": "The True King",
+      "st": "",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Jenny Brake"
+          ]
+        ]
+      ],
+      "y": 2022,
+      "isbn13": "9781914966194",
+      "works": [],
+      "kind": "study",
+      "sub": "retelling",
+      "pub": "10Publishing",
+      "family": true,
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-christo"
+      ]
+    },
+    {
+      "id": "guthrie-029",
+      "s": "guthrie",
+      "n": 29,
+      "t": "Saved",
+      "st": "Experiencing the Promise of the Book of Acts",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781433592867",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/c06f5c8d14f7074d3c4b9246691ccec31d5ed71d.jpg",
+      "sc": [
+        "acts"
+      ],
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "guthrie-029.webp",
+      "cw": 240,
+      "ch": 337
+    },
+    {
+      "id": "guthrie-030",
+      "s": "guthrie",
+      "n": 30,
+      "t": "Saved Personal Bible Study",
+      "st": "Experiencing the Promise of the Book of Acts",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781433594946",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/aa896a33152ed147abbf814ec9edcbb5ac255569.jpg",
+      "sc": [
+        "acts"
+      ],
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "guthrie-030.webp",
+      "cw": 240,
+      "ch": 344
+    },
+    {
+      "id": "guthrie-031",
+      "s": "guthrie",
+      "n": 31,
+      "t": "Beholding Christ",
+      "st": "A Daily Guide to Seeing Jesus in All of Scripture",
+      "by": [
+        "Nancy Guthrie"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9798874901394",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/5b18c6ad283950ce3fcc16f77165de1f89fd2c1a.jpg",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "guthrie-031.webp",
+      "cw": 240,
+      "ch": 338
+    },
+    {
+      "id": "nouwen-001",
+      "s": "nouwen",
+      "n": 1,
+      "t": "Intimacy",
+      "st": "",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1969,
+      "isbn13": "9780060663230",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-homine",
+        "de-ecclesia"
+      ],
+      "cover": "nouwen-001.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "nouwen-002",
+      "s": "nouwen",
+      "n": 2,
+      "t": "Creative Ministry",
+      "st": "",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1971,
+      "isbn13": "9780385126168",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Image",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780385126168",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "nouwen-002.webp",
+      "cw": 240,
+      "ch": 353
+    },
+    {
+      "id": "nouwen-003",
+      "s": "nouwen",
+      "n": 3,
+      "t": "Encounters with Merton",
+      "st": "Spiritual Reflections",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1972,
+      "isbn13": "9780824521493",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossroad",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824521493.jpg",
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "nouwen-003.webp",
+      "cw": 240,
+      "ch": 356
+    },
+    {
+      "id": "nouwen-004",
+      "s": "nouwen",
+      "n": 4,
+      "t": "The Wounded Healer",
+      "st": "Ministry in Contemporary Society",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1972,
+      "isbn13": "9780385148030",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Image",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780385148030",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "nouwen-004.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "nouwen-005",
+      "s": "nouwen",
+      "n": 5,
+      "t": "With Open Hands",
+      "st": "",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1972,
+      "isbn13": "9781594710643",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Ave Maria Press",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "nouwen-005.webp",
+      "cw": 240,
+      "ch": 337
+    },
+    {
+      "id": "nouwen-006",
+      "s": "nouwen",
+      "n": 6,
+      "t": "Aging",
+      "st": "The Fulfillment of Life",
+      "by": [
+        "Henri J. M. Nouwen",
+        "Walter J. Gaffney"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1974,
+      "isbn13": "9780385009188",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Image",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780385009188",
+      "tp": [
+        "de-homine",
+        "de-novissimis"
+      ],
+      "cover": "nouwen-006.webp",
+      "cw": 240,
+      "ch": 373
+    },
+    {
+      "id": "nouwen-007",
+      "s": "nouwen",
+      "n": 7,
+      "t": "Out of Solitude",
+      "st": "Three Meditations on the Christian Life",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1974,
+      "isbn13": "9780877934950",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Ave Maria Press",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-oratione",
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-007.webp",
+      "cw": 240,
+      "ch": 337
+    },
+    {
+      "id": "nouwen-008",
+      "s": "nouwen",
+      "n": 8,
+      "t": "Reaching Out",
+      "st": "The Three Movements of the Spiritual Life",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1975,
+      "isbn13": "9780385236829",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Image",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780385236829",
+      "tp": [
+        "de-sanctificatione",
+        "de-oratione"
+      ],
+      "cover": "nouwen-008.webp",
+      "cw": 240,
+      "ch": 359
+    },
+    {
+      "id": "nouwen-009",
+      "s": "nouwen",
+      "n": 9,
+      "t": "The Genesee Diary",
+      "st": "Report from a Trappist Monastery",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1976,
+      "isbn13": "9780385174466",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Image",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780385174466",
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "nouwen-009.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "nouwen-010",
+      "s": "nouwen",
+      "n": 10,
+      "t": "The Living Reminder",
+      "st": "Service and Prayer in Memory of Jesus Christ",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1977,
+      "isbn13": "9780866839150",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-ecclesia",
+        "de-oratione"
+      ],
+      "cover": "nouwen-010.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "nouwen-011",
+      "s": "nouwen",
+      "n": 11,
+      "t": "Clowning in Rome",
+      "st": "Reflections on Solitude, Celibacy, Prayer, and Contemplation",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1979,
+      "isbn13": "9780385499996",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Image",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780385499996",
+      "tp": [
+        "de-oratione",
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-011.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "nouwen-012",
+      "s": "nouwen",
+      "n": 12,
+      "t": "A Cry for Mercy",
+      "st": "Prayers from the Genesee",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1981,
+      "isbn13": "9780385503891",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Image",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780385503891",
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "nouwen-012.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "nouwen-013",
+      "s": "nouwen",
+      "n": 13,
+      "t": "Making All Things New",
+      "st": "An Invitation to the Spiritual Life",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1981,
+      "isbn13": "9780060663261",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "sc": [
+        "matthew.6"
+      ],
+      "tp": [
+        "de-sanctificatione",
+        "de-oratione"
+      ],
+      "cover": "nouwen-013.webp",
+      "cw": 240,
+      "ch": 347
+    },
+    {
+      "id": "nouwen-014",
+      "s": "nouwen",
+      "n": 14,
+      "t": "The Way of the Heart",
+      "st": "Connecting with God Through Prayer, Wisdom, and Silence",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1981,
+      "isbn13": "9780345463357",
+      "works": [
+        {
+          "w": "pg-1621",
+          "c": "about",
+          "r": "",
+          "l": "Sayings of the Desert Fathers"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Ballantine Books",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "era": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780345463357",
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "nouwen-014.webp",
+      "cw": 240,
+      "ch": 341
+    },
+    {
+      "id": "nouwen-015",
+      "s": "nouwen",
+      "n": 15,
+      "t": "A Letter of Consolation",
+      "st": "",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1982,
+      "isbn13": "9780060663148",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "nouwen-015.webp",
+      "cw": 240,
+      "ch": 368
+    },
+    {
+      "id": "nouwen-016",
+      "s": "nouwen",
+      "n": 16,
+      "t": "Compassion",
+      "st": "A Reflection on the Christian Life",
+      "by": [
+        "Henri J. M. Nouwen",
+        "Donald P. McNeill",
+        "Douglas A. Morrison"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1982,
+      "isbn13": "9780385517522",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Image",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780385517522",
+      "tp": [
+        "de-virtutibus",
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-016.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "nouwen-017",
+      "s": "nouwen",
+      "n": 17,
+      "t": "Gracias!",
+      "st": "A Latin American Journal",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1983,
+      "isbn13": "9780883448519",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Orbis Books",
+      "trad": [],
+      "era": [],
+      "cover": "nouwen-017.webp",
+      "cw": 240,
+      "ch": 368
+    },
+    {
+      "id": "nouwen-018",
+      "s": "nouwen",
+      "n": 18,
+      "t": "Love in a Fearful Land",
+      "st": "A Guatemalan Story",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1985,
+      "isbn13": "9781570756429",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Orbis Books",
+      "trad": [],
+      "era": [],
+      "cover": "nouwen-018.webp",
+      "cw": 240,
+      "ch": 380
+    },
+    {
+      "id": "nouwen-019",
+      "s": "nouwen",
+      "n": 19,
+      "t": "Lifesigns",
+      "st": "Intimacy, Fecundity, and Ecstasy in Christian Perspective",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1986,
+      "isbn13": "9780385236287",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Image",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780385236287",
+      "tp": [
+        "de-virtutibus",
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-019.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "nouwen-020",
+      "s": "nouwen",
+      "n": 20,
+      "t": "Behold the Beauty of the Lord",
+      "st": "Praying with Icons",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1987,
+      "isbn13": "9781594711367",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Ave Maria Press",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "nouwen-020.webp",
+      "cw": 240,
+      "ch": 337
+    },
+    {
+      "id": "nouwen-021",
+      "s": "nouwen",
+      "n": 21,
+      "t": "Letters to Marc About Jesus",
+      "st": "Living a Spiritual Life in a Material World",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1988,
+      "isbn13": "9780060663674",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "nouwen-021.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "nouwen-022",
+      "s": "nouwen",
+      "n": 22,
+      "t": "The Road to Daybreak",
+      "st": "A Spiritual Journey",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1988,
+      "isbn13": "9780385416078",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Image",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780385416078",
+      "cover": "nouwen-022.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "nouwen-023",
+      "s": "nouwen",
+      "n": 23,
+      "t": "Heart Speaks to Heart",
+      "st": "Three Gospel Meditations on Jesus",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1989,
+      "isbn13": "9781594711169",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Ave Maria Press",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-christo",
+        "de-oratione"
+      ],
+      "cover": "nouwen-023.webp",
+      "cw": 240,
+      "ch": 340
+    },
+    {
+      "id": "nouwen-024",
+      "s": "nouwen",
+      "n": 24,
+      "t": "In the Name of Jesus",
+      "st": "Reflections on Christian Leadership",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1989,
+      "isbn13": "9780824512590",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossroad",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824512590.jpg",
+      "sc": [
+        "matthew.4",
+        "john.21"
+      ],
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "nouwen-024.webp",
+      "cw": 240,
+      "ch": 348
+    },
+    {
+      "id": "nouwen-025",
+      "s": "nouwen",
+      "n": 25,
+      "t": "Beyond the Mirror",
+      "st": "Reflections on Death and Life",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1990,
+      "isbn13": "9780824519612",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossroad",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824519612.jpg",
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "nouwen-025.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "nouwen-026",
+      "s": "nouwen",
+      "n": 26,
+      "t": "Walk with Jesus",
+      "st": "Stations of the Cross",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Helen David Brancato"
+          ]
+        ]
+      ],
+      "y": 1990,
+      "isbn13": "9781626981164",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Orbis Books",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "nouwen-026.webp",
+      "cw": 240,
+      "ch": 389
+    },
+    {
+      "id": "nouwen-027",
+      "s": "nouwen",
+      "n": 27,
+      "t": "Life of the Beloved",
+      "st": "Spiritual Living in a Secular World",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1992,
+      "isbn13": "9780824519865",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossroad",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824519865.jpg",
+      "tp": [
+        "de-sanctificatione",
+        "de-gratia"
+      ],
+      "cover": "nouwen-027.webp",
+      "cw": 240,
+      "ch": 359
+    },
+    {
+      "id": "nouwen-028",
+      "s": "nouwen",
+      "n": 28,
+      "t": "Show Me the Way",
+      "st": "Daily Lenten Readings",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1992,
+      "isbn13": "9780824513535",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossroad",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824513535.jpg",
+      "tp": [
+        "repentance",
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-028.webp",
+      "cw": 240,
+      "ch": 354
+    },
+    {
+      "id": "nouwen-029",
+      "s": "nouwen",
+      "n": 29,
+      "t": "The Return of the Prodigal Son",
+      "st": "A Story of Homecoming",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1992,
+      "isbn13": "9780385473071",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Image",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780385473071",
+      "sc": [
+        "luke.15"
+      ],
+      "tp": [
+        "repentance",
+        "de-gratia"
+      ],
+      "cover": "nouwen-029.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "nouwen-030",
+      "s": "nouwen",
+      "n": 30,
+      "t": "Here and Now",
+      "st": "Living in the Spirit",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1994,
+      "isbn13": "9780824519674",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossroad",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824519674.jpg",
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-030.webp",
+      "cw": 240,
+      "ch": 350
+    },
+    {
+      "id": "nouwen-031",
+      "s": "nouwen",
+      "n": 31,
+      "t": "Our Greatest Gift",
+      "st": "A Meditation on Dying and Caring",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1994,
+      "isbn13": "9780061800269",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "nouwen-031.webp",
+      "cw": 240,
+      "ch": 417
+    },
+    {
+      "id": "nouwen-032",
+      "s": "nouwen",
+      "n": 32,
+      "t": "With Burning Hearts",
+      "st": "A Meditation on the Eucharistic Life",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1994,
+      "isbn13": "9781570755088",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Orbis Books",
+      "trad": [],
+      "era": [],
+      "sc": [
+        "luke.24"
+      ],
+      "tp": [
+        "de-coena"
+      ]
+    },
+    {
+      "id": "nouwen-033",
+      "s": "nouwen",
+      "n": 33,
+      "t": "The Path of Freedom",
+      "st": "",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1995,
+      "isbn13": "9780824520014",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossroad",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2026/05/9780824520014_cover_R2.jpg",
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-033.webp",
+      "cw": 240,
+      "ch": 354
+    },
+    {
+      "id": "nouwen-034",
+      "s": "nouwen",
+      "n": 34,
+      "t": "The Path of Peace",
+      "st": "",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1995,
+      "isbn13": "9780824520021",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossroad",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2026/05/9780824520021_cover_R2.jpg",
+      "tp": [
+        "de-virtutibus"
+      ],
+      "cover": "nouwen-034.webp",
+      "cw": 240,
+      "ch": 354
+    },
+    {
+      "id": "nouwen-035",
+      "s": "nouwen",
+      "n": 35,
+      "t": "The Path of Power",
+      "st": "",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1995,
+      "isbn13": "9780824520038",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossroad",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2026/05/9780824520038_cover_R2.jpg",
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-035.webp",
+      "cw": 240,
+      "ch": 357
+    },
+    {
+      "id": "nouwen-036",
+      "s": "nouwen",
+      "n": 36,
+      "t": "The Path of Waiting",
+      "st": "",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1995,
+      "isbn13": "9780824520007",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossroad",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2026/05/9780824520007_cover_R2.jpg",
+      "sc": [
+        "luke.1"
+      ],
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-036.webp",
+      "cw": 240,
+      "ch": 353
+    },
+    {
+      "id": "nouwen-037",
+      "s": "nouwen",
+      "n": 37,
+      "t": "Can You Drink the Cup?",
+      "st": "",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1996,
+      "isbn13": "9781594710995",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Ave Maria Press",
+      "trad": [],
+      "era": [],
+      "sc": [
+        "matthew.20"
+      ],
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-037.webp",
+      "cw": 240,
+      "ch": 338
+    },
+    {
+      "id": "nouwen-038",
+      "s": "nouwen",
+      "n": 38,
+      "t": "The Inner Voice of Love",
+      "st": "A Journey Through Anguish to Freedom",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1996,
+      "isbn13": "9780385483483",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Image",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780385483483",
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-038.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "nouwen-039",
+      "s": "nouwen",
+      "n": 39,
+      "t": "Adam",
+      "st": "God's Beloved",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1997,
+      "isbn13": "9781626984936",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Orbis Books",
+      "trad": [],
+      "era": [],
+      "cover": "nouwen-039.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "nouwen-040",
+      "s": "nouwen",
+      "n": 40,
+      "t": "Bread for the Journey",
+      "st": "A Daybook of Wisdom and Faith",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1997,
+      "isbn13": "9780060663599",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-040.webp",
+      "cw": 240,
+      "ch": 326
+    },
+    {
+      "id": "nouwen-041",
+      "s": "nouwen",
+      "n": 41,
+      "t": "Henri Nouwen",
+      "st": "Writings Selected with an Introduction by Robert A. Jonas",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Robert A. Jonas"
+          ]
+        ]
+      ],
+      "y": 1998,
+      "isbn13": "9781570751974",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Orbis Books",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-041.webp",
+      "cw": 240,
+      "ch": 378
+    },
+    {
+      "id": "nouwen-042",
+      "s": "nouwen",
+      "n": 42,
+      "t": "Sabbatical Journey",
+      "st": "The Diary of His Final Year",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1998,
+      "isbn13": "9780824518783",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossroad",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824518783.jpg",
+      "cover": "nouwen-042.webp",
+      "cw": 240,
+      "ch": 379
+    },
+    {
+      "id": "nouwen-043",
+      "s": "nouwen",
+      "n": 43,
+      "t": "The Road to Peace",
+      "st": "Writings on Peace and Justice",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "John Dear"
+          ]
+        ]
+      ],
+      "y": 1998,
+      "isbn13": "9781570751929",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Orbis Books",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-virtutibus",
+        "de-magistratu"
+      ],
+      "cover": "nouwen-043.webp",
+      "cw": 240,
+      "ch": 394
+    },
+    {
+      "id": "nouwen-044",
+      "s": "nouwen",
+      "n": 44,
+      "t": "The Only Necessary Thing",
+      "st": "Living a Prayerful Life",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Wendy Wilson Greer"
+          ]
+        ]
+      ],
+      "y": 1999,
+      "isbn13": "9780824524937",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossroad",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824524937.jpg",
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "nouwen-044.webp",
+      "cw": 240,
+      "ch": 352
+    },
+    {
+      "id": "nouwen-045",
+      "s": "nouwen",
+      "n": 45,
+      "t": "Finding My Way Home",
+      "st": "Pathways to Life and the Spirit",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2001,
+      "isbn13": "9780824521653",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossroad",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824521653.jpg",
+      "tp": [
+        "de-sanctificatione",
+        "de-novissimis"
+      ],
+      "cover": "nouwen-045.webp",
+      "cw": 240,
+      "ch": 358
+    },
+    {
+      "id": "nouwen-046",
+      "s": "nouwen",
+      "n": 46,
+      "t": "Jesus",
+      "st": "A Gospel",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Michael O'Laughlin"
+          ]
+        ]
+      ],
+      "y": 2001,
+      "isbn13": "9781626980143",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Orbis Books",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "nouwen-046.webp",
+      "cw": 240,
+      "ch": 296
+    },
+    {
+      "id": "nouwen-047",
+      "s": "nouwen",
+      "n": 47,
+      "t": "Turn My Mourning into Dancing",
+      "st": "Finding Hope in Hard Times",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Timothy Jones"
+          ]
+        ]
+      ],
+      "y": 2001,
+      "isbn13": "9780849945090",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Thomas Nelson",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-sanctificatione",
+        "de-providentia"
+      ],
+      "cover": "nouwen-047.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "nouwen-048",
+      "s": "nouwen",
+      "n": 48,
+      "t": "The Heart of Henri Nouwen",
+      "st": "His Words of Blessing",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Rebecca Laird",
+            "Michael J. Christensen"
+          ]
+        ]
+      ],
+      "y": 2003,
+      "isbn13": "9780824519858",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossroad",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824519858.jpg",
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-048.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "nouwen-049",
+      "s": "nouwen",
+      "n": 49,
+      "t": "A Spirituality of Fundraising",
+      "st": "",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2004,
+      "isbn13": "9780835810449",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Upper Room Books",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "nouwen-049.webp",
+      "cw": 240,
+      "ch": 410
+    },
+    {
+      "id": "nouwen-050",
+      "s": "nouwen",
+      "n": 50,
+      "t": "Advent and Christmas Wisdom from Henri J. M. Nouwen",
+      "st": "Daily Scripture and Prayers Together with Nouwen's Own Words",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2004,
+      "isbn13": "9780764812187",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Liguori Publications",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "nouwen-050.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "nouwen-051",
+      "s": "nouwen",
+      "n": 51,
+      "t": "Lent and Easter Wisdom from Henri J. M. Nouwen",
+      "st": "Daily Scripture and Prayers Together with Nouwen's Own Words",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2005,
+      "isbn13": "9780764812866",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Liguori Publications",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-christo",
+        "repentance"
+      ],
+      "cover": "nouwen-051.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "nouwen-052",
+      "s": "nouwen",
+      "n": 52,
+      "t": "Peacework",
+      "st": "Prayer, Resistance, Community",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2005,
+      "isbn13": "9781626980648",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Orbis Books",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-virtutibus",
+        "de-oratione"
+      ],
+      "cover": "nouwen-052.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "nouwen-053",
+      "s": "nouwen",
+      "n": 53,
+      "t": "Our Second Birth",
+      "st": "Christian Reflections on Death and New Life",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2006,
+      "isbn13": "9780824522094",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Crossroad",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824522094-663x1024.jpg",
+      "tp": [
+        "de-novissimis",
+        "de-resurrectione"
+      ],
+      "cover": "nouwen-053.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "nouwen-054",
+      "s": "nouwen",
+      "n": 54,
+      "t": "Spiritual Direction",
+      "st": "Wisdom for the Long Walk of Faith",
+      "by": [
+        "Henri J. M. Nouwen",
+        "Michael J. Christensen",
+        "Rebecca J. Laird"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2006,
+      "isbn13": "9780060872748",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-sanctificatione",
+        "de-oratione"
+      ],
+      "cover": "nouwen-054.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "nouwen-055",
+      "s": "nouwen",
+      "n": 55,
+      "t": "Beloved",
+      "st": "Henri Nouwen in Conversation",
+      "by": [
+        "Henri J. M. Nouwen",
+        "Philip Roderick"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2007,
+      "isbn13": "9780802862860",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Eerdmans",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-055.webp",
+      "cw": 240,
+      "ch": 351
+    },
+    {
+      "id": "nouwen-056",
+      "s": "nouwen",
+      "n": 56,
+      "t": "The Selfless Way of Christ",
+      "st": "Downward Mobility and the Spiritual Life",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2007,
+      "isbn13": "9781570759437",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Orbis Books",
+      "trad": [],
+      "era": [],
+      "sc": [
+        "philippians.2"
+      ],
+      "tp": [
+        "de-christo",
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-056.webp",
+      "cw": 240,
+      "ch": 337
+    },
+    {
+      "id": "nouwen-057",
+      "s": "nouwen",
+      "n": 57,
+      "t": "A Book of Hours",
+      "st": "",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Robert Waldron"
+          ]
+        ]
+      ],
+      "y": 2009,
+      "isbn13": "9781596271128",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Seabury Books",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "nouwen-057.webp",
+      "cw": 240,
+      "ch": 344
+    },
+    {
+      "id": "nouwen-058",
+      "s": "nouwen",
+      "n": 58,
+      "t": "Home Tonight",
+      "st": "Further Reflections on the Parable of the Prodigal Son",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780385524445",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Image",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780385524445",
+      "sc": [
+        "luke.15"
+      ],
+      "tp": [
+        "repentance",
+        "de-gratia"
+      ],
+      "cover": "nouwen-058.webp",
+      "cw": 240,
+      "ch": 314
+    },
+    {
+      "id": "nouwen-059",
+      "s": "nouwen",
+      "n": 59,
+      "t": "The Essential Henri Nouwen",
+      "st": "",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Robert A. Jonas"
+          ]
+        ]
+      ],
+      "y": 2009,
+      "isbn13": "9781590306642",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Shambhala",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9781590306642",
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-059.webp",
+      "cw": 240,
+      "ch": 382
+    },
+    {
+      "id": "nouwen-060",
+      "s": "nouwen",
+      "n": 60,
+      "t": "A Sorrow Shared",
+      "st": "A Combined Edition of the Nouwen Classics In Memoriam and A Letter of Consolation",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9781594712531",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Ave Maria Press",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "nouwen-060.webp",
+      "cw": 240,
+      "ch": 337
+    },
+    {
+      "id": "nouwen-061",
+      "s": "nouwen",
+      "n": 61,
+      "t": "Spiritual Formation",
+      "st": "Following the Movements of the Spirit",
+      "by": [
+        "Henri J. M. Nouwen",
+        "Michael J. Christensen",
+        "Rebecca J. Laird"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9780061686139",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-061.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "nouwen-062",
+      "s": "nouwen",
+      "n": 62,
+      "t": "A Spirituality of Caregiving",
+      "st": "",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2011,
+      "isbn13": "9780835810456",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Upper Room Books",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-virtutibus"
+      ],
+      "cover": "nouwen-062.webp",
+      "cw": 240,
+      "ch": 384
+    },
+    {
+      "id": "nouwen-063",
+      "s": "nouwen",
+      "n": 63,
+      "t": "A Spirituality of Homecoming",
+      "st": "",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780835811149",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Upper Room Books",
+      "trad": [],
+      "era": [],
+      "sc": [
+        "luke.15"
+      ],
+      "tp": [
+        "repentance",
+        "de-gratia"
+      ],
+      "cover": "nouwen-063.webp",
+      "cw": 240,
+      "ch": 384
+    },
+    {
+      "id": "nouwen-064",
+      "s": "nouwen",
+      "n": 64,
+      "t": "A Spirituality of Living",
+      "st": "",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780835810883",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Upper Room Books",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-sanctificatione",
+        "de-oratione"
+      ],
+      "cover": "nouwen-064.webp",
+      "cw": 240,
+      "ch": 414
+    },
+    {
+      "id": "nouwen-065",
+      "s": "nouwen",
+      "n": 65,
+      "t": "Discernment",
+      "st": "Reading the Signs of Daily Life",
+      "by": [
+        "Henri J. M. Nouwen",
+        "Michael J. Christensen",
+        "Rebecca J. Laird"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2013,
+      "isbn13": "9780061686160",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-sanctificatione",
+        "de-spiritu-sancto"
+      ],
+      "cover": "nouwen-065.webp",
+      "cw": 240,
+      "ch": 386
+    },
+    {
+      "id": "nouwen-066",
+      "s": "nouwen",
+      "n": 66,
+      "t": "Love, Henri",
+      "st": "Letters on the Spiritual Life",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Gabrielle Earnshaw"
+          ]
+        ]
+      ],
+      "y": 2016,
+      "isbn13": "9780525573951",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Image",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780525573951",
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-066.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "nouwen-067",
+      "s": "nouwen",
+      "n": 67,
+      "t": "The Spiritual Life",
+      "st": "Eight Essential Titles by Henri Nouwen",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9780062440105",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-sanctificatione",
+        "de-oratione"
+      ],
+      "cover": "nouwen-067.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "nouwen-068",
+      "s": "nouwen",
+      "n": 68,
+      "t": "You Are the Beloved",
+      "st": "365 Daily Readings and Meditations for Spiritual Living: A Devotional",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Gabrielle Earnshaw"
+          ]
+        ]
+      ],
+      "y": 2017,
+      "isbn13": "9780593443873",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Image",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780593443873",
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-068.webp",
+      "cw": 240,
+      "ch": 357
+    },
+    {
+      "id": "nouwen-069",
+      "s": "nouwen",
+      "n": 69,
+      "t": "A Spirituality of Fundraising Workbook Edition",
+      "st": "",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [
+        "Nathan Ball (commentary)"
+      ],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9780835818803",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Upper Room Books",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "nouwen-069.webp",
+      "cw": 240,
+      "ch": 315
+    },
+    {
+      "id": "nouwen-070",
+      "s": "nouwen",
+      "n": 70,
+      "t": "Following Jesus",
+      "st": "Finding Our Way Home in an Age of Anxiety",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Gabrielle Earnshaw"
+          ]
+        ]
+      ],
+      "y": 2019,
+      "isbn13": "9781101906415",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Image",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9781101906415",
+      "tp": [
+        "de-sanctificatione",
+        "de-christo"
+      ],
+      "cover": "nouwen-070.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "nouwen-071",
+      "s": "nouwen",
+      "n": 71,
+      "t": "Draw Ever Closer",
+      "st": "",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781594719639",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Ave Maria Press",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "nouwen-071.webp",
+      "cw": 240,
+      "ch": 335
+    },
+    {
+      "id": "nouwen-072",
+      "s": "nouwen",
+      "n": 72,
+      "t": "Flying, Falling, Catching",
+      "st": "An Unlikely Story of Finding Freedom",
+      "by": [
+        "Henri J. M. Nouwen",
+        "Carolyn Whitney-Brown"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9780063113534",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-novissimis",
+        "de-fide"
+      ],
+      "cover": "nouwen-072.webp",
+      "cw": 240,
+      "ch": 364
+    },
+    {
+      "id": "nouwen-073",
+      "s": "nouwen",
+      "n": 73,
+      "t": "Hope for Caregivers",
+      "st": "A 42-Day Devotional in Company with Henri J. M. Nouwen",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Susan Martins Miller"
+          ]
+        ]
+      ],
+      "y": 2022,
+      "isbn13": "9781514015872",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Formatio",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-virtutibus"
+      ],
+      "cover": "nouwen-073.webp",
+      "cw": 240,
+      "ch": 337
+    },
+    {
+      "id": "nouwen-074",
+      "s": "nouwen",
+      "n": 74,
+      "t": "Ukraine Diary",
+      "st": "",
+      "by": [
+        "Henri J. M. Nouwen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781626985179",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Orbis Books",
+      "trad": [],
+      "era": [],
+      "cover": "nouwen-074.webp",
+      "cw": 240,
+      "ch": 369
     }
   ]
 }
