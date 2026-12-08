@@ -410,6 +410,19 @@
       "short": "Scripture Connections",
       "p": "B&H Academic",
       "num": false
+    },
+    "cary": {
+      "t": "Phillip Cary",
+      "short": "Phillip Cary",
+      "p": "Lexham Press",
+      "num": false,
+      "bucket": true
+    },
+    "ccq": {
+      "t": "Church Questions",
+      "short": "Church Questions",
+      "p": "Crossway",
+      "num": false
     }
   },
   "books": [
@@ -12977,12 +12990,12 @@
       "era": [
         "post-reformation"
       ],
-      "tp": [
-        "de-foedere"
-      ],
       "cover": "rhb-008.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 361,
+      "tp": [
+        "de-foedere"
+      ]
     },
     {
       "id": "rhb-009",
@@ -13184,12 +13197,12 @@
       "era": [
         "post-reformation"
       ],
-      "tp": [
-        "prolegomena"
-      ],
       "cover": "rhb-012.webp",
       "cw": 240,
-      "ch": 353
+      "ch": 353,
+      "tp": [
+        "prolegomena"
+      ]
     },
     {
       "id": "rhb-013",
@@ -15207,13 +15220,13 @@
       "era": [
         "reformation"
       ],
+      "cover": "berith-005.webp",
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-fide",
         "de-ecclesia"
-      ],
-      "cover": "berith-005.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "berith-006",
@@ -15254,13 +15267,13 @@
       "era": [
         "reformation"
       ],
+      "cover": "berith-006.webp",
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-religione",
         "de-attributis-distinctio"
-      ],
-      "cover": "berith-006.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "berith-007",
@@ -19509,12 +19522,12 @@
         "post-reformation"
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/10/0702-01.jpg",
-      "tp": [
-        "de-christo"
-      ],
       "cover": "pp-032.webp",
       "cw": 240,
-      "ch": 353
+      "ch": 353,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "pp-033",
@@ -19697,15 +19710,15 @@
         "post-reformation"
       ],
       "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2026/06/9781800405684.jpg",
+      "cover": "pp-036.webp",
+      "cw": 240,
+      "ch": 361,
       "sc": [
         "ephesians.6"
       ],
       "tp": [
         "de-sanctificatione"
-      ],
-      "cover": "pp-036.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "pp-037",
@@ -21332,7 +21345,10 @@
       ],
       "tp": [
         "de-sanctificatione"
-      ]
+      ],
+      "cover": "lithos-004.webp",
+      "cw": 240,
+      "ch": 335
     },
     {
       "id": "lithos-005",
@@ -43998,12 +44014,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-christo"
-      ],
       "cover": "guthrie-027.webp",
       "cw": 240,
-      "ch": 280
+      "ch": 280,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "guthrie-028",
@@ -44033,12 +44049,12 @@
       "trad": [],
       "au": [],
       "era": [],
-      "tp": [
-        "de-christo"
-      ],
       "cover": "guthrie-028.webp",
       "cw": 240,
-      "ch": 280
+      "ch": 280,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "guthrie-029",
@@ -44737,33 +44753,6 @@
       ]
     },
     {
-      "id": "dortlund-011",
-      "s": "dortlund",
-      "n": 11,
-      "t": "Is Hell Real?",
-      "st": "",
-      "by": [
-        "Dane C. Ortlund"
-      ],
-      "tr": [],
-      "cr": [],
-      "y": 2022,
-      "isbn13": "9781433578632",
-      "works": [],
-      "kind": "study",
-      "sub": "study",
-      "trad": [],
-      "au": [],
-      "era": [],
-      "cover_src": "https://static.crossway.org/studio-files/media/5b276cc3f8ba407fb1e0fde33a7b5b9bcad2dc8c.jpg",
-      "cover": "dortlund-011.webp",
-      "cw": 240,
-      "ch": 422,
-      "tp": [
-        "de-novissimis"
-      ]
-    },
-    {
       "id": "dortlund-012",
       "s": "dortlund",
       "n": 12,
@@ -45002,23 +44991,31 @@
       "s": "chesterton",
       "n": 4,
       "t": "Orthodoxy",
-      "st": "",
+      "st": "With Annotations and Guided Reading by Trevin Wax",
       "by": [
         "G. K. Chesterton"
       ],
       "tr": [],
-      "cr": [],
-      "y": 1995,
-      "isbn13": "9780898705522",
+      "cr": [
+        [
+          "Annotated by",
+          [
+            "Trevin Wax"
+          ]
+        ]
+      ],
+      "y": 2022,
+      "isbn13": "9781535995672",
       "works": [],
       "kind": "edition",
+      "pub": "B&H Publishing Group",
       "trad": [],
       "au": [],
       "era": [],
-      "cover_src": "https://cdn11.bigcommerce.com/s-cvc90x9929/products/1925/images/2112/OP_r__45419.1617024191.386.513.jpg?c=1",
+      "cover_src": "https://www.bhpublishinggroup.com/wp-content/uploads/2021/07/9781535995672-scaled-scaled.png",
       "cover": "chesterton-004.webp",
       "cw": 240,
-      "ch": 362,
+      "ch": 363,
       "tp": [
         "de-fide",
         "prolegomena"
@@ -50015,7 +50012,10 @@
       "sc": [
         "ezra",
         "nehemiah"
-      ]
+      ],
+      "cover": "hamilton-005.webp",
+      "cw": 240,
+      "ch": 360
     },
     {
       "id": "hamilton-006",
@@ -50654,7 +50654,10 @@
       "era": [],
       "sc": [
         "mark"
-      ]
+      ],
+      "cover": "mkruger-015.webp",
+      "cw": 240,
+      "ch": 270
     },
     {
       "id": "melkruger-001",
@@ -51033,7 +51036,10 @@
       "family": true,
       "trad": [],
       "au": [],
-      "era": []
+      "era": [],
+      "cover": "melkruger-013.webp",
+      "cw": 240,
+      "ch": 241
     },
     {
       "id": "melkruger-014",
@@ -51908,12 +51914,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825433641.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "fortyq-001.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "fortyq-002",
@@ -51935,13 +51941,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825438912.jpg",
+      "cover": "fortyq-002.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-lege",
         "de-foedere"
-      ],
-      "cover": "fortyq-002.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "fortyq-003",
@@ -51963,12 +51969,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825438967.jpg",
-      "tp": [
-        "de-novissimis"
-      ],
       "cover": "fortyq-003.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-novissimis"
+      ]
     },
     {
       "id": "fortyq-004",
@@ -51991,13 +51997,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825429415.jpg",
+      "cover": "fortyq-004.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-creatione",
         "de-homine"
-      ],
-      "cover": "fortyq-004.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "fortyq-005",
@@ -52019,12 +52025,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825442841.jpg",
-      "tp": [
-        "de-christo"
-      ],
       "cover": "fortyq-005.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "fortyq-006",
@@ -52046,14 +52052,14 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825442773.jpg",
+      "cover": "fortyq-006.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-baptismo",
         "de-coena",
         "de-sacramentis"
-      ],
-      "cover": "fortyq-006.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "fortyq-007",
@@ -52075,12 +52081,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825444456.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "fortyq-007.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "fortyq-008",
@@ -52102,14 +52108,14 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825442858.jpg",
+      "cover": "fortyq-008.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-gratia",
         "de-justificatione",
         "de-sanctificatione"
-      ],
-      "cover": "fortyq-008.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "fortyq-009",
@@ -52131,12 +52137,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825444685.jpg",
-      "tp": [
-        "de-angelis"
-      ],
       "cover": "fortyq-009.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-angelis"
+      ]
     },
     {
       "id": "fortyq-010",
@@ -52158,13 +52164,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825442766.jpg",
+      "cover": "fortyq-010.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-novissimis",
         "de-vita-aeterna"
-      ],
-      "cover": "fortyq-010.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "fortyq-011",
@@ -52186,14 +52192,14 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825442315.jpg",
+      "cover": "fortyq-011.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-praedestinatione",
         "de-gratia",
         "de-libero-arbitrio"
-      ],
-      "cover": "fortyq-011.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "fortyq-012",
@@ -52217,16 +52223,16 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825444487.jpg",
+      "cover": "fortyq-012.webp",
+      "cw": 240,
+      "ch": 360,
       "sc": [
         "matthew.28"
       ],
       "tp": [
         "de-ecclesia",
         "de-evangelio"
-      ],
-      "cover": "fortyq-012.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "fortyq-013",
@@ -52272,12 +52278,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825446382.jpg",
-      "tp": [
-        "de-scriptura"
-      ],
       "cover": "fortyq-014.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 361,
+      "tp": [
+        "de-scriptura"
+      ]
     },
     {
       "id": "fortyq-015",
@@ -52301,13 +52307,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825445606.jpg",
+      "cover": "fortyq-015.webp",
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-scriptura",
         "prolegomena"
-      ],
-      "cover": "fortyq-015.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "fortyq-016",
@@ -52329,12 +52335,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825446566.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "fortyq-016.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 361,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "fortyq-017",
@@ -52357,12 +52363,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825446665.jpg",
-      "tp": [
-        "de-scriptura"
-      ],
       "cover": "fortyq-017.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 361,
+      "tp": [
+        "de-scriptura"
+      ]
     },
     {
       "id": "fortyq-018",
@@ -52384,14 +52390,14 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825447167.jpg",
+      "cover": "fortyq-018.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-ecclesia",
         "de-justificatione",
         "de-sacramentis"
-      ],
-      "cover": "fortyq-018.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "fortyq-019",
@@ -52432,14 +52438,14 @@
         "reformation"
       ],
       "cover_src": "https://www.kregel.com/books/9780825446856.jpg",
+      "cover": "fortyq-019.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-praedestinatione",
         "de-libero-arbitrio",
         "de-gratia"
-      ],
-      "cover": "fortyq-019.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "fortyq-020",
@@ -52461,12 +52467,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825446924.jpg",
-      "tp": [
-        "de-oratione"
-      ],
       "cover": "fortyq-020.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-oratione"
+      ]
     },
     {
       "id": "fortyq-021",
@@ -52489,12 +52495,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825447259.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "fortyq-021.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "fortyq-022",
@@ -52517,12 +52523,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825442759.jpg",
-      "tp": [
-        "de-scriptura"
-      ],
       "cover": "fortyq-022.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-scriptura"
+      ]
     },
     {
       "id": "fortyq-023",
@@ -52544,12 +52550,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825447501.jpg",
-      "tp": [
-        "de-scriptura"
-      ],
       "cover": "fortyq-023.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-scriptura"
+      ]
     },
     {
       "id": "fortyq-024",
@@ -52596,12 +52602,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825448249.jpg",
-      "tp": [
-        "de-spiritu-sancto"
-      ],
       "cover": "fortyq-025.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-spiritu-sancto"
+      ]
     },
     {
       "id": "fortyq-026",
@@ -52623,12 +52629,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825447990.jpg",
-      "tp": [
-        "de-providentia"
-      ],
       "cover": "fortyq-026.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-providentia"
+      ]
     },
     {
       "id": "fortyq-027",
@@ -52650,12 +52656,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825445927.jpg",
-      "tp": [
-        "de-christo"
-      ],
       "cover": "fortyq-027.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "fortyq-028",
@@ -52677,12 +52683,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825447976.jpg",
-      "tp": [
-        "de-praedestinatione"
-      ],
       "cover": "fortyq-028.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-praedestinatione"
+      ]
     },
     {
       "id": "fortyq-029",
@@ -52705,12 +52711,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825447518.jpg",
-      "tp": [
-        "de-trinitate"
-      ],
       "cover": "fortyq-029.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-trinitate"
+      ]
     },
     {
       "id": "fortyq-030",
@@ -52756,13 +52762,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825448904.jpg",
+      "cover": "fortyq-031.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-existentia-dei",
         "prolegomena"
-      ],
-      "cover": "fortyq-031.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "fortyq-032",
@@ -52784,12 +52790,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.kregel.com/books/9780825449185.jpg",
-      "tp": [
-        "de-scriptura"
-      ],
       "cover": "fortyq-032.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-scriptura"
+      ]
     },
     {
       "id": "tfep-001",
@@ -52812,14 +52818,14 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.bhpublishinggroup.com/wp-content/uploads/2023/05/9781087780689.png",
+      "cover": "tfep-001.webp",
+      "cw": 240,
+      "ch": 368,
       "tp": [
         "de-deo",
         "de-trinitate",
         "de-attributis-distinctio"
-      ],
-      "cover": "tfep-001.webp",
-      "cw": 240,
-      "ch": 368
+      ]
     },
     {
       "id": "tfep-002",
@@ -52842,14 +52848,14 @@
       "au": [],
       "era": [],
       "cover_src": "https://www.bhpublishinggroup.com/wp-content/uploads/2024/03/9781087780719.png",
+      "cover": "tfep-002.webp",
+      "cw": 240,
+      "ch": 368,
       "tp": [
         "de-christo",
         "de-creatione",
         "de-homine"
-      ],
-      "cover": "tfep-002.webp",
-      "cw": 240,
-      "ch": 368
+      ]
     },
     {
       "id": "ftof-001",
@@ -52871,15 +52877,15 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/16d756831ffba6b06499c2a6ba63b923bd28d86c.jpg",
+      "cover": "ftof-001.webp",
+      "cw": 240,
+      "ch": 373,
       "sc": [
         "exodus.20"
       ],
       "tp": [
         "de-lege"
-      ],
-      "cover": "ftof-001.webp",
-      "cw": 240,
-      "ch": 373
+      ]
     },
     {
       "id": "ftof-002",
@@ -52901,15 +52907,15 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/18de869c2a0cd1bf6535a868bc419fde67b7ecda.jpg",
+      "cover": "ftof-002.webp",
+      "cw": 240,
+      "ch": 380,
       "sc": [
         "matthew.6"
       ],
       "tp": [
         "de-oratione"
-      ],
-      "cover": "ftof-002.webp",
-      "cw": 240,
-      "ch": 380
+      ]
     },
     {
       "id": "tpg-001",
@@ -52932,12 +52938,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2019/11/9781462757749-scaled-scaled-scaled-998x1500.png",
-      "tp": [
-        "de-spiritu-sancto"
-      ],
       "cover": "tpg-001.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 361,
+      "tp": [
+        "de-spiritu-sancto"
+      ]
     },
     {
       "id": "tpg-002",
@@ -52991,12 +52997,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2022/12/9781087730158-scaled-scaled-998x1500.png",
-      "tp": [
-        "de-homine"
-      ],
       "cover": "tpg-003.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 361,
+      "tp": [
+        "de-homine"
+      ]
     },
     {
       "id": "tpg-004",
@@ -53019,14 +53025,14 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/04/9781462757725-scaled-scaled-998x1500.png",
+      "cover": "tpg-004.webp",
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-gratia",
         "de-justificatione",
         "de-sanctificatione"
-      ],
-      "cover": "tpg-004.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "tpg-005",
@@ -53049,12 +53055,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2019/11/9781462796182-scaled-scaled-998x1500.png",
-      "tp": [
-        "de-scriptura"
-      ],
       "cover": "tpg-005.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 361,
+      "tp": [
+        "de-scriptura"
+      ]
     },
     {
       "id": "tpg-006",
@@ -53077,12 +53083,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/11/9781462751181-998x1500.png",
-      "tp": [
-        "de-christo"
-      ],
       "cover": "tpg-006.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 361,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "ece-001",
@@ -53104,13 +53110,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/02/9781087775418-970x1500.png",
+      "cover": "ece-001.webp",
+      "cw": 240,
+      "ch": 372,
       "tp": [
         "de-lege",
         "de-virtutibus"
-      ],
-      "cover": "ece-001.webp",
-      "cw": 240,
-      "ch": 372
+      ]
     },
     {
       "id": "ece-002",
@@ -53132,12 +53138,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/07/9781430087489-970x1500.png",
-      "tp": [
-        "de-virtutibus"
-      ],
       "cover": "ece-002.webp",
       "cw": 240,
-      "ch": 372
+      "ch": 372,
+      "tp": [
+        "de-virtutibus"
+      ]
     },
     {
       "id": "ece-003",
@@ -53159,12 +53165,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/07/9781087775449-970x1500.png",
-      "tp": [
-        "de-virtutibus"
-      ],
       "cover": "ece-003.webp",
       "cw": 240,
-      "ch": 372
+      "ch": 372,
+      "tp": [
+        "de-virtutibus"
+      ]
     },
     {
       "id": "ece-004",
@@ -53187,12 +53193,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/09/9781087784397-970x1500.png",
-      "tp": [
-        "de-virtutibus"
-      ],
       "cover": "ece-004.webp",
       "cw": 240,
-      "ch": 372
+      "ch": 372,
+      "tp": [
+        "de-virtutibus"
+      ]
     },
     {
       "id": "ece-005",
@@ -53214,13 +53220,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2024/04/9781087770123-970x1500.png",
+      "cover": "ece-005.webp",
+      "cw": 240,
+      "ch": 372,
       "tp": [
         "de-magistratu",
         "de-virtutibus"
-      ],
-      "cover": "ece-005.webp",
-      "cw": 240,
-      "ch": 372
+      ]
     },
     {
       "id": "ece-006",
@@ -53242,12 +53248,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2024/11/9781087788883-970x1500.png",
-      "tp": [
-        "de-virtutibus"
-      ],
       "cover": "ece-006.webp",
       "cw": 240,
-      "ch": 372
+      "ch": 372,
+      "tp": [
+        "de-virtutibus"
+      ]
     },
     {
       "id": "ece-007",
@@ -53270,13 +53276,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2025/03/9781430089452-970x1500.png",
+      "cover": "ece-007.webp",
+      "cw": 240,
+      "ch": 372,
       "tp": [
         "de-virtutibus",
         "de-homine"
-      ],
-      "cover": "ece-007.webp",
-      "cw": 240,
-      "ch": 372
+      ]
     },
     {
       "id": "hobbs-001",
@@ -53298,12 +53304,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2024/10/9798384517467-938x1500.png",
-      "tp": [
-        "de-scriptura"
-      ],
       "cover": "hobbs-001.webp",
       "cw": 240,
-      "ch": 384
+      "ch": 384,
+      "tp": [
+        "de-scriptura"
+      ]
     },
     {
       "id": "hobbs-002",
@@ -53374,13 +53380,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2024/02/9798384500117-938x1500.png",
+      "cover": "hobbs-004.webp",
+      "cw": 240,
+      "ch": 384,
       "tp": [
         "de-spiritu-sancto",
         "de-trinitate"
-      ],
-      "cover": "hobbs-004.webp",
-      "cw": 240,
-      "ch": 384
+      ]
     },
     {
       "id": "hobbs-005",
@@ -53450,13 +53456,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2020/08/9781087724232-966x1500.png",
+      "cover": "hobbs-007.webp",
+      "cw": 240,
+      "ch": 373,
       "tp": [
         "de-existentia-dei",
         "prolegomena"
-      ],
-      "cover": "hobbs-007.webp",
-      "cw": 240,
-      "ch": 373
+      ]
     },
     {
       "id": "hobbs-008",
@@ -53502,12 +53508,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/08/9781087776040-954x1500.png",
-      "tp": [
-        "de-evangelio"
-      ],
       "cover": "hobbs-009.webp",
       "cw": 240,
-      "ch": 378
+      "ch": 378,
+      "tp": [
+        "de-evangelio"
+      ]
     },
     {
       "id": "hobbs-010",
@@ -53530,13 +53536,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2024/04/9781087754284-1060x1500.png",
+      "cover": "hobbs-010.webp",
+      "cw": 240,
+      "ch": 340,
       "tp": [
         "de-ecclesia",
         "de-baptismo"
-      ],
-      "cover": "hobbs-010.webp",
-      "cw": 240,
-      "ch": 340
+      ]
     },
     {
       "id": "nsd-001",
@@ -53558,13 +53564,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310597254_9d774b89831857b4dfc965837c0ae6fd.JPG",
+      "cover": "nsd-001.webp",
+      "cw": 240,
+      "ch": 362,
       "tp": [
         "de-spiritu-sancto",
         "de-trinitate"
-      ],
-      "cover": "nsd-001.webp",
-      "cw": 240,
-      "ch": 362
+      ]
     },
     {
       "id": "nsd-002",
@@ -53586,12 +53592,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/products/1250487/9780310491491_image_c25124cf117d5566842eaaf05a27d036.jpg",
-      "tp": [
-        "de-trinitate"
-      ],
       "cover": "nsd-002.webp",
       "cw": 240,
-      "ch": 357
+      "ch": 357,
+      "tp": [
+        "de-trinitate"
+      ]
     },
     {
       "id": "nsd-003",
@@ -53613,12 +53619,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310491460_c25124cf117d5566842eaaf05a27d036.JPG",
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "nsd-003.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "nsd-004",
@@ -53645,12 +53651,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310491606_c25124cf117d5566842eaaf05a27d036.JPG",
-      "tp": [
-        "de-justificatione"
-      ],
       "cover": "nsd-004.webp",
       "cw": 240,
-      "ch": 357
+      "ch": 357,
+      "tp": [
+        "de-justificatione"
+      ]
     },
     {
       "id": "nsd-005",
@@ -53677,12 +53683,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310578383_c25124cf117d5566842eaaf05a27d036.JPG",
-      "tp": [
-        "de-justificatione"
-      ],
       "cover": "nsd-005.webp",
       "cw": 240,
-      "ch": 357
+      "ch": 357,
+      "tp": [
+        "de-justificatione"
+      ]
     },
     {
       "id": "nsd-006",
@@ -53704,12 +53710,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310491774_c25124cf117d5566842eaaf05a27d036.jpg",
-      "tp": [
-        "de-christo"
-      ],
       "cover": "nsd-006.webp",
       "cw": 240,
-      "ch": 356
+      "ch": 356,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "nsd-007",
@@ -53731,13 +53737,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310523581_c25124cf117d5566842eaaf05a27d036.jpg",
+      "cover": "nsd-007.webp",
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-sanctificatione",
         "de-virtutibus"
-      ],
-      "cover": "nsd-007.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "ntt-001",
@@ -53759,15 +53765,15 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/22176569fc7eadafc8acfdd2aef8ef5064b02387.jpg",
+      "cover": "ntt-001.webp",
+      "cw": 240,
+      "ch": 371,
       "sc": [
         "revelation"
       ],
       "tp": [
         "de-novissimis"
-      ],
-      "cover": "ntt-001.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "ntt-002",
@@ -53789,16 +53795,16 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/6fb85a93713080f54b190376c502e25d96bfe703.jpg",
+      "cover": "ntt-002.webp",
+      "cw": 240,
+      "ch": 371,
       "sc": [
         "acts"
       ],
       "tp": [
         "de-trinitate",
         "de-ecclesia"
-      ],
-      "cover": "ntt-002.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "ntt-003",
@@ -53820,16 +53826,16 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/5abdeaac2d56e4841b1e43b20188fdc601114b8b.jpg",
+      "cover": "ntt-003.webp",
+      "cw": 240,
+      "ch": 371,
       "sc": [
         "ephesians"
       ],
       "tp": [
         "de-ecclesia",
         "de-spiritu-sancto"
-      ],
-      "cover": "ntt-003.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "ntt-004",
@@ -53851,15 +53857,15 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/eeb65cae1d4c053f8ac41b72c453f300c9a1e7e2.jpg",
+      "cover": "ntt-004.webp",
+      "cw": 240,
+      "ch": 371,
       "sc": [
         "luke"
       ],
       "tp": [
         "de-christo"
-      ],
-      "cover": "ntt-004.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "ntt-005",
@@ -53881,15 +53887,15 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/eebda27163fe3b5bb57ff188604da5b27b63956e.jpg",
+      "cover": "ntt-005.webp",
+      "cw": 240,
+      "ch": 371,
       "sc": [
         "mark"
       ],
       "tp": [
         "de-christo"
-      ],
-      "cover": "ntt-005.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "ntt-006",
@@ -53911,16 +53917,16 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/f5d849e46f36144fe928fcd99ebafc27fb144f34.jpg",
+      "cover": "ntt-006.webp",
+      "cw": 240,
+      "ch": 371,
       "sc": [
         "2-peter",
         "jude"
       ],
       "tp": [
         "de-novissimis"
-      ],
-      "cover": "ntt-006.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "ntt-007",
@@ -53942,16 +53948,16 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/368a971d63d2ce2dcb560e1e66b7853e05bea671.jpg",
+      "cover": "ntt-007.webp",
+      "cw": 240,
+      "ch": 371,
       "sc": [
         "colossians",
         "philemon"
       ],
       "tp": [
         "de-christo"
-      ],
-      "cover": "ntt-007.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "ntt-008",
@@ -53973,6 +53979,9 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/4b5644bb3cb36f9e236f1fd3c2614b6bc4cc8585.jpg",
+      "cover": "ntt-008.webp",
+      "cw": 240,
+      "ch": 371,
       "sc": [
         "1-thessalonians",
         "2-thessalonians"
@@ -53980,10 +53989,7 @@
       "tp": [
         "de-sanctificatione",
         "de-novissimis"
-      ],
-      "cover": "ntt-008.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "ntt-009",
@@ -54005,16 +54011,16 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/9651db390f79a7c2cb1f02cb3815efda4a48820b.jpg",
+      "cover": "ntt-009.webp",
+      "cw": 240,
+      "ch": 371,
       "sc": [
         "galatians"
       ],
       "tp": [
         "de-justificatione",
         "de-evangelio"
-      ],
-      "cover": "ntt-009.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "ntt-010",
@@ -54036,15 +54042,15 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/a4f3d3ed857b425ddaefedbf447b186b78d066cd.jpg",
+      "cover": "ntt-010.webp",
+      "cw": 240,
+      "ch": 371,
       "sc": [
         "hebrews"
       ],
       "tp": [
         "de-christo"
-      ],
-      "cover": "ntt-010.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "ntt-011",
@@ -54066,6 +54072,9 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/d9b9f792ed085ee308098f087302c02e6a12e707.jpg",
+      "cover": "ntt-011.webp",
+      "cw": 240,
+      "ch": 371,
       "sc": [
         "1-timothy",
         "2-timothy",
@@ -54073,10 +54082,7 @@
       ],
       "tp": [
         "de-ecclesia"
-      ],
-      "cover": "ntt-011.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "ntt-012",
@@ -54098,16 +54104,16 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/6021014bcb3a3384a2cb33bc4c0a5318a0ef7cd4.jpg",
+      "cover": "ntt-012.webp",
+      "cw": 240,
+      "ch": 371,
       "sc": [
         "philippians"
       ],
       "tp": [
         "de-christo",
         "de-sanctificatione"
-      ],
-      "cover": "ntt-012.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "ntt-013",
@@ -54129,16 +54135,16 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/ffc7c203c0a426a5748253d5e16ebcd521cfc33c.jpg",
+      "cover": "ntt-013.webp",
+      "cw": 240,
+      "ch": 371,
       "sc": [
         "romans"
       ],
       "tp": [
         "de-evangelio",
         "de-justificatione"
-      ],
-      "cover": "ntt-013.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "ntt-014",
@@ -54160,16 +54166,16 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/2d1ae641e2ac39f48838e0e7cff637098a9d0e3a.jpg",
+      "cover": "ntt-014.webp",
+      "cw": 240,
+      "ch": 371,
       "sc": [
         "james"
       ],
       "tp": [
         "de-fide",
         "de-sanctificatione"
-      ],
-      "cover": "ntt-014.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "scon-001",
@@ -54215,6 +54221,9 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/03/9781087742212-scaled-1050x1500.png",
+      "cover": "scon-002.webp",
+      "cw": 240,
+      "ch": 343,
       "sc": [
         "genesis",
         "exodus",
@@ -54225,10 +54234,7 @@
       "tp": [
         "de-lege",
         "de-foedere"
-      ],
-      "cover": "scon-002.webp",
-      "cw": 240,
-      "ch": 343
+      ]
     },
     {
       "id": "scon-003",
@@ -54250,6 +54256,9 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2023/03/9781087746364-scaled-1050x1500.png",
+      "cover": "scon-003.webp",
+      "cw": 240,
+      "ch": 343,
       "sc": [
         "matthew",
         "mark",
@@ -54258,10 +54267,7 @@
       ],
       "tp": [
         "de-christo"
-      ],
-      "cover": "scon-003.webp",
-      "cw": 240,
-      "ch": 343
+      ]
     },
     {
       "id": "scon-004",
@@ -54283,16 +54289,16 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2024/04/9781087746449-1050x1500.png",
+      "cover": "scon-004.webp",
+      "cw": 240,
+      "ch": 343,
       "sc": [
         "job",
         "psalms",
         "proverbs",
         "ecclesiastes",
         "song-of-solomon"
-      ],
-      "cover": "scon-004.webp",
-      "cw": 240,
-      "ch": 343
+      ]
     },
     {
       "id": "scon-005",
@@ -54314,13 +54320,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2024/11/9781087747507-1050x1500.png",
+      "cover": "scon-005.webp",
+      "cw": 240,
+      "ch": 343,
       "tp": [
         "de-evangelio",
         "de-ecclesia"
-      ],
-      "cover": "scon-005.webp",
-      "cw": 240,
-      "ch": 343
+      ]
     },
     {
       "id": "scon-006",
@@ -54342,12 +54348,1175 @@
       "au": [],
       "era": [],
       "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2025/05/9781087747392-1050x1500.png",
-      "tp": [
-        "de-foedere"
-      ],
       "cover": "scon-006.webp",
       "cw": 240,
-      "ch": 343
+      "ch": 343,
+      "tp": [
+        "de-foedere"
+      ]
+    },
+    {
+      "id": "cary-001",
+      "s": "cary",
+      "n": 1,
+      "t": "The Nicene Creed",
+      "st": "An Introduction",
+      "by": [
+        "Phillip Cary"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781683596332",
+      "works": [
+        {
+          "w": "nicene-creed",
+          "c": "about",
+          "r": "",
+          "l": "Nicene Creed"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683596332.jpg",
+      "tp": [
+        "de-trinitate",
+        "de-christo"
+      ],
+      "cover": "cary-001.webp",
+      "cw": 240,
+      "ch": 355
+    },
+    {
+      "id": "ccq-001",
+      "s": "ccq",
+      "n": 1,
+      "t": "How Can I Love Church Members with Different Politics?",
+      "st": "",
+      "by": [
+        "Jonathan Leeman",
+        "Andrew David Naselli"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781433571794",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433571794.jpg",
+      "tp": [
+        "de-ecclesia",
+        "de-libertate-christiana",
+        "de-magistratu"
+      ],
+      "cover": "ccq-001.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-002",
+      "s": "ccq",
+      "n": 2,
+      "t": "What If I Don't Desire to Pray?",
+      "st": "",
+      "by": [
+        "John Onwuchekwa"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781433568053",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433568053.jpg",
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "ccq-002.webp",
+      "cw": 240,
+      "ch": 420
+    },
+    {
+      "id": "ccq-003",
+      "s": "ccq",
+      "n": 3,
+      "t": "What If I'm Discouraged in My Evangelism?",
+      "st": "",
+      "by": [
+        "Isaac Adams"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781433568206",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433568206.jpg",
+      "tp": [
+        "de-evangelio"
+      ],
+      "cover": "ccq-003.webp",
+      "cw": 240,
+      "ch": 422
+    },
+    {
+      "id": "ccq-004",
+      "s": "ccq",
+      "n": 4,
+      "t": "What Should I Do Now That I'm a Christian?",
+      "st": "",
+      "by": [
+        "Sam Emadi"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781433568107",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433568107.jpg",
+      "tp": [
+        "de-sanctificatione",
+        "de-ecclesia"
+      ],
+      "cover": "ccq-004.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-005",
+      "s": "ccq",
+      "n": 5,
+      "t": "Why Should I Join a Church?",
+      "st": "",
+      "by": [
+        "Mark Dever"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781433568152",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433568152.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "ccq-005.webp",
+      "cw": 240,
+      "ch": 420
+    },
+    {
+      "id": "ccq-006",
+      "s": "ccq",
+      "n": 6,
+      "t": "What If I Don't Feel Like Going to Church?",
+      "st": "",
+      "by": [
+        "Gunner Gundersen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781433568893",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433568893.jpg",
+      "tp": [
+        "de-ecclesia",
+        "de-religione"
+      ],
+      "cover": "ccq-006.webp",
+      "cw": 240,
+      "ch": 420
+    },
+    {
+      "id": "ccq-007",
+      "s": "ccq",
+      "n": 7,
+      "t": "How Can Our Church Find a Faithful Pastor?",
+      "st": "",
+      "by": [
+        "Mark Dever"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781433570209",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433570209.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "ccq-007.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-008",
+      "s": "ccq",
+      "n": 8,
+      "t": "Is It Loving to Practice Church Discipline?",
+      "st": "",
+      "by": [
+        "Jonathan Leeman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781433570254",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433570254.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "ccq-008.webp",
+      "cw": 240,
+      "ch": 420
+    },
+    {
+      "id": "ccq-009",
+      "s": "ccq",
+      "n": 9,
+      "t": "Why Should I Be Baptized?",
+      "st": "",
+      "by": [
+        "Bobby Jamieson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781433570308",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433570308.jpg",
+      "tp": [
+        "de-baptismo",
+        "de-sacramentis"
+      ],
+      "cover": "ccq-009.webp",
+      "cw": 240,
+      "ch": 420
+    },
+    {
+      "id": "ccq-010",
+      "s": "ccq",
+      "n": 10,
+      "t": "Does God Love Everyone?",
+      "st": "",
+      "by": [
+        "Matthew McCullough"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433572159",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433572159.jpg",
+      "tp": [
+        "de-attributis-distinctio",
+        "de-deo"
+      ],
+      "cover": "ccq-010.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-011",
+      "s": "ccq",
+      "n": 11,
+      "t": "How Can I Find Someone to Disciple Me?",
+      "st": "",
+      "by": [
+        "J. Garrett Kell"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433572395",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433572395.jpg",
+      "tp": [
+        "de-sanctificatione",
+        "de-ecclesia"
+      ],
+      "cover": "ccq-011.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-012",
+      "s": "ccq",
+      "n": 12,
+      "t": "How Can Women Thrive in the Local Church?",
+      "st": "",
+      "by": [
+        "Keri Folmar"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433572197",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433572197.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "ccq-012.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-013",
+      "s": "ccq",
+      "n": 13,
+      "t": "Why Should I Give to My Church?",
+      "st": "",
+      "by": [
+        "Jamie Dunlop"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433572432",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433572432.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "ccq-013.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-014",
+      "s": "ccq",
+      "n": 14,
+      "t": "How Can I Get More out of My Bible Reading?",
+      "st": "",
+      "by": [
+        "Jeremy M. Kimble"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433572357",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433572357.jpg",
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "ccq-014.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-015",
+      "s": "ccq",
+      "n": 15,
+      "t": "How Can I Serve My Church?",
+      "st": "",
+      "by": [
+        "Matthew Emadi"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433572111",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433572111.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "ccq-015.webp",
+      "cw": 240,
+      "ch": 420
+    },
+    {
+      "id": "ccq-016",
+      "s": "ccq",
+      "n": 16,
+      "t": "Why Is the Lord's Supper So Important?",
+      "st": "",
+      "by": [
+        "Aubrey M. Sequeira"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433572234",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433572234.jpg",
+      "tp": [
+        "de-coena",
+        "de-sacramentis"
+      ],
+      "cover": "ccq-016.webp",
+      "cw": 240,
+      "ch": 420
+    },
+    {
+      "id": "ccq-017",
+      "s": "ccq",
+      "n": 17,
+      "t": "Am I Called to Ministry?",
+      "st": "",
+      "by": [
+        "Brad Wheeler"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433572517",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433572517.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "ccq-017.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-018",
+      "s": "ccq",
+      "n": 18,
+      "t": "How Can I Support International Missions?",
+      "st": "",
+      "by": [
+        "Mark Collins"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433572319",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433572319.jpg",
+      "tp": [
+        "de-ecclesia",
+        "de-evangelio"
+      ],
+      "cover": "ccq-018.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-019",
+      "s": "ccq",
+      "n": 19,
+      "t": "What Should We Do about Members Who Won't Attend?",
+      "st": "",
+      "by": [
+        "Alex Duke"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433572272",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433572272.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "ccq-019.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-020",
+      "s": "ccq",
+      "n": 20,
+      "t": "Can Women Be Pastors?",
+      "st": "",
+      "by": [
+        "Greg Gilbert"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433579080",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433579080.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "ccq-020.webp",
+      "cw": 240,
+      "ch": 422
+    },
+    {
+      "id": "ccq-021",
+      "s": "ccq",
+      "n": 21,
+      "t": "Does the Gospel Promise Health and Prosperity?",
+      "st": "",
+      "by": [
+        "Sean DeMars"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433578519",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433578519.jpg",
+      "tp": [
+        "de-evangelio"
+      ],
+      "cover": "ccq-021.webp",
+      "cw": 240,
+      "ch": 422
+    },
+    {
+      "id": "ccq-022",
+      "s": "ccq",
+      "n": 22,
+      "t": "What Do Deacons Do?",
+      "st": "",
+      "by": [
+        "Juan R. Sanchez"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433579004",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433579004.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "ccq-022.webp",
+      "cw": 240,
+      "ch": 422
+    },
+    {
+      "id": "ccq-023",
+      "s": "ccq",
+      "n": 23,
+      "t": "How Can I Be Sure I'm Saved?",
+      "st": "",
+      "by": [
+        "Jeremy Pierre"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433578670",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433578670.jpg",
+      "tp": [
+        "de-fide",
+        "de-justificatione"
+      ],
+      "cover": "ccq-023.webp",
+      "cw": 240,
+      "ch": 422
+    },
+    {
+      "id": "ccq-024",
+      "s": "ccq",
+      "n": 24,
+      "t": "What Is the Church's Mission?",
+      "st": "",
+      "by": [
+        "Jonathan Leeman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433578557",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433578557.jpg",
+      "tp": [
+        "de-ecclesia",
+        "de-evangelio"
+      ],
+      "cover": "ccq-024.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-025",
+      "s": "ccq",
+      "n": 25,
+      "t": "Who's in Charge of the Church?",
+      "st": "",
+      "by": [
+        "Sam Emadi"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433578717",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433578717.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "ccq-025.webp",
+      "cw": 240,
+      "ch": 422
+    },
+    {
+      "id": "ccq-026",
+      "s": "ccq",
+      "n": 26,
+      "t": "What Should I Look For in a Church?",
+      "st": "",
+      "by": [
+        "Alex Duke"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433579042",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433579042.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "ccq-026.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-027",
+      "s": "ccq",
+      "n": 27,
+      "t": "Does It Matter What I Believe?",
+      "st": "",
+      "by": [
+        "Samuel D. James"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781433579127",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433579127.jpg",
+      "tp": [
+        "prolegomena"
+      ],
+      "cover": "ccq-027.webp",
+      "cw": 240,
+      "ch": 420
+    },
+    {
+      "id": "ccq-028",
+      "s": "ccq",
+      "n": 28,
+      "t": "Is God Really Sovereign?",
+      "st": "",
+      "by": [
+        "Conrad Mbewe"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781433578595",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433578595.jpg",
+      "tp": [
+        "de-providentia",
+        "de-deo",
+        "de-praedestinatione"
+      ],
+      "cover": "ccq-028.webp",
+      "cw": 240,
+      "ch": 422
+    },
+    {
+      "id": "ccq-029",
+      "s": "ccq",
+      "n": 29,
+      "t": "Does the Old Testament Really Point to Jesus?",
+      "st": "",
+      "by": [
+        "David M. King"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781433591419",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433591419.jpg",
+      "tp": [
+        "de-scriptura",
+        "de-christo"
+      ],
+      "cover": "ccq-029.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-030",
+      "s": "ccq",
+      "n": 30,
+      "t": "How Do I Fight Sin and Temptation?",
+      "st": "",
+      "by": [
+        "J. Garrett Kell"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781433591785",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433591785.jpg",
+      "tp": [
+        "de-sanctificatione",
+        "de-peccato"
+      ],
+      "cover": "ccq-030.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-031",
+      "s": "ccq",
+      "n": 31,
+      "t": "What If I've Been Hurt by My Church?",
+      "st": "",
+      "by": [
+        "Daniel P. Miller"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781433591440",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433591440.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "ccq-031.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-032",
+      "s": "ccq",
+      "n": 32,
+      "t": "How Can I Grow in Hospitality?",
+      "st": "",
+      "by": [
+        "Keri Folmar"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781433592010",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433592010.jpg",
+      "tp": [
+        "de-ecclesia",
+        "de-virtutibus"
+      ],
+      "cover": "ccq-032.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-033",
+      "s": "ccq",
+      "n": 33,
+      "t": "How Do I Get Started in Evangelism?",
+      "st": "",
+      "by": [
+        "J. Mack Stiles"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781433591723",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433591723.jpg",
+      "tp": [
+        "de-evangelio"
+      ],
+      "cover": "ccq-033.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-034",
+      "s": "ccq",
+      "n": 34,
+      "t": "What Is a Church?",
+      "st": "",
+      "by": [
+        "Matthew Emadi"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781433592331",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433592331.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "ccq-034.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-035",
+      "s": "ccq",
+      "n": 35,
+      "t": "How Can I Begin to Teach the Bible?",
+      "st": "",
+      "by": [
+        "David R. Helm"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781433591471",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433591471.jpg",
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "ccq-035.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-036",
+      "s": "ccq",
+      "n": 36,
+      "t": "Should I Be a Missionary?",
+      "st": "",
+      "by": [
+        "Andy Johnson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781433591532",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433591532.jpg",
+      "tp": [
+        "de-ecclesia",
+        "de-evangelio"
+      ],
+      "cover": "ccq-036.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-037",
+      "s": "ccq",
+      "n": 37,
+      "t": "How Can I Make the Most of Sunday Services?",
+      "st": "",
+      "by": [
+        "Erin Wheeler"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781433591501",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433591501.jpg",
+      "tp": [
+        "de-religione",
+        "de-ecclesia"
+      ],
+      "cover": "ccq-037.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-038",
+      "s": "ccq",
+      "n": 38,
+      "t": "How Do I Disciple Others?",
+      "st": "",
+      "by": [
+        "J. Garrett Kell"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781433596094",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433596094.jpg",
+      "tp": [
+        "de-sanctificatione",
+        "de-ecclesia"
+      ],
+      "cover": "ccq-038.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-039",
+      "s": "ccq",
+      "n": 39,
+      "t": "What If I Don't Like My Church's Music?",
+      "st": "",
+      "by": [
+        "Matthew Boswell"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781433592041",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9781433592041.jpg",
+      "tp": [
+        "de-religione"
+      ],
+      "cover": "ccq-039.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-040",
+      "s": "ccq",
+      "n": 40,
+      "t": "How Do I Get the Most from My Pastor's Sermons?",
+      "st": "",
+      "by": [
+        "Gunner Gundersen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9798874909222",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/products/medium/9798874909222.jpg",
+      "tp": [
+        "de-scriptura",
+        "de-ecclesia"
+      ],
+      "cover": "ccq-040.webp",
+      "cw": 240,
+      "ch": 421
+    },
+    {
+      "id": "ccq-041",
+      "s": "ccq",
+      "n": 41,
+      "t": "Is Hell Real?",
+      "st": "",
+      "by": [
+        "Dane C. Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433578632",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/5b276cc3f8ba407fb1e0fde33a7b5b9bcad2dc8c.jpg",
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "ccq-041.webp",
+      "cw": 240,
+      "ch": 422
     }
   ]
 }
