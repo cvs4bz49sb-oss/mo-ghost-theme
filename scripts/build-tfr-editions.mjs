@@ -19,6 +19,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { createHash } from "node:crypto";
 
 const AMAZON_TAG = "mereorthodo01-20";
 
@@ -211,11 +212,29 @@ report.unshift(
   `  ${Buffer.byteLength(json).toLocaleString("en-US")} bytes`,
 );
 
+// Pages fetch editions.json?v=<fingerprint of the file>, so a new shelf is a new address for browsers and the CDN (both key it on ?v=).
+const FP = createHash("sha256").update(json).digest("hex").slice(0, 16);
+const STAMPS = [
+  ["assets/js/page/faith-resources.js", /(const ED_V = ")[0-9a-f]{16}(";)/],
+  ["assets/js/page/mo-articles-placements.js", /(const ED_V = ")[0-9a-f]{16}(";)/],
+  ["partials/flip/bookshelf.hbs", /(data\/faith-received\/editions\.json\?v=)[0-9a-f]{16}(")/],
+];
 if (process.argv.includes("--check")) {
   const now = existsSync(rel(OUT)) ? readFileSync(rel(OUT), "utf8") : "";
   if (now !== json) problems.push(`${OUT} is stale: run node scripts/build-tfr-editions.mjs`);
+  for (const [f, re] of STAMPS) {
+    const m = re.exec(readFileSync(rel(f), "utf8"));
+    if (!m) problems.push(`${f}: no editions.json fingerprint to stamp`);
+    else if (!readFileSync(rel(f), "utf8").includes(`${m[1]}${FP}${m[2]}`)) problems.push(`${f}: editions.json fingerprint is stale: run node scripts/build-tfr-editions.mjs`);
+  }
 } else if (!problems.length) {
   writeFileSync(rel(OUT), json);
+  for (const [f, re] of STAMPS) {
+    const src = readFileSync(rel(f), "utf8");
+    if (!re.test(src)) { problems.push(`${f}: no editions.json fingerprint to stamp`); continue; }
+    writeFileSync(rel(f), src.replace(re, `$1${FP}$2`));
+  }
+  report.push(`  fingerprint ${FP}`);
 }
 console.log(report.join("\n"));
 if (problems.length) {
