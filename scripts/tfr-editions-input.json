@@ -59,10 +59,11 @@
       "num": false
     },
     "lithos": {
-      "t": "Lithos",
-      "short": "Lithos",
+      "t": "Lithos Kids",
+      "short": "Lithos Kids",
       "p": "Lithos",
-      "num": false
+      "num": false,
+      "series": true
     },
     "crossway": {
       "t": "Crossway",
@@ -80,7 +81,8 @@
       "t": "Catechesis Books",
       "short": "Catechesis Books",
       "p": "Catechesis Books",
-      "num": false
+      "num": false,
+      "series": true
     },
     "fatcat": {
       "t": "A FatCat Book",
@@ -293,6 +295,39 @@
       "t": "C. S. Lewis",
       "short": "C. S. Lewis",
       "p": "HarperOne",
+      "num": false,
+      "bucket": true
+    },
+    "nacsbt": {
+      "t": "NAC Studies in Bible & Theology",
+      "short": "NAC Studies in Bible & Theology",
+      "p": "B&H Academic",
+      "num": false
+    },
+    "accs": {
+      "t": "Ancient Christian Commentary on Scripture",
+      "short": "Ancient Christian Commentary",
+      "p": "IVP Academic",
+      "num": false
+    },
+    "hamilton": {
+      "t": "James M. Hamilton Jr.",
+      "short": "James M. Hamilton Jr.",
+      "p": "Crossway",
+      "num": false,
+      "bucket": true
+    },
+    "mkruger": {
+      "t": "Michael J. Kruger",
+      "short": "Michael J. Kruger",
+      "p": "Crossway",
+      "num": false,
+      "bucket": true
+    },
+    "melkruger": {
+      "t": "Melissa B. Kruger",
+      "short": "Melissa Kruger",
+      "p": "Crossway",
       "num": false,
       "bucket": true
     }
@@ -47279,6 +47314,3851 @@
       "cover": "lewis-058.webp",
       "cw": 240,
       "ch": 369
+    },
+    {
+      "id": "nacsbt-001",
+      "s": "nacsbt",
+      "n": 1,
+      "t": "God's Indwelling Presence",
+      "st": "The Holy Spirit in the Old and New Testaments",
+      "by": [
+        "James M. Hamilton Jr."
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2006,
+      "isbn13": "9780805443837",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/9780805443837-1009x1500.png",
+      "tp": [
+        "de-spiritu-sancto"
+      ],
+      "cover": "nacsbt-001.webp",
+      "cw": 240,
+      "ch": 357
+    },
+    {
+      "id": "nacsbt-002",
+      "s": "nacsbt",
+      "n": 2,
+      "t": "Believer's Baptism",
+      "st": "Sign of the New Covenant in Christ",
+      "by": [
+        "Thomas R. Schreiner",
+        "Shawn D. Wright"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Thomas R. Schreiner",
+            "Shawn D. Wright"
+          ]
+        ]
+      ],
+      "y": 2007,
+      "isbn13": "9780805432497",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/001317633-1001x1500.png",
+      "tp": [
+        "de-baptismo",
+        "de-foedere"
+      ],
+      "cover": "nacsbt-002.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "nacsbt-003",
+      "s": "nacsbt",
+      "n": 3,
+      "t": "Future Israel",
+      "st": "Why Christian Anti-Judaism Must Be Challenged",
+      "by": [
+        "Barry E. Horner"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2007,
+      "isbn13": "9780805446272",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/005076542.png",
+      "tp": [
+        "de-foedere",
+        "de-ecclesia"
+      ],
+      "cover": "nacsbt-003.webp",
+      "cw": 240,
+      "ch": 352
+    },
+    {
+      "id": "nacsbt-004",
+      "s": "nacsbt",
+      "n": 4,
+      "t": "Enthroned on Our Praise",
+      "st": "An Old Testament Theology of Worship",
+      "by": [
+        "Timothy M. Pierce"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2008,
+      "isbn13": "9780805443844",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/9781433669552-970x1500.png",
+      "tp": [
+        "de-religione"
+      ],
+      "cover": "nacsbt-004.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "nacsbt-005",
+      "s": "nacsbt",
+      "n": 5,
+      "t": "That You May Know",
+      "st": "Assurance of Salvation in 1 John",
+      "by": [
+        "Christopher D. Bass"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2008,
+      "isbn13": "9780805447613",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/9780805464610-998x1500.png",
+      "sc": [
+        "1-john"
+      ],
+      "tp": [
+        "de-fide"
+      ],
+      "cover": "nacsbt-005.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "nacsbt-006",
+      "s": "nacsbt",
+      "n": 6,
+      "t": "The End of the Law",
+      "st": "Mosaic Covenant in Pauline Theology",
+      "by": [
+        "Jason C. Meyer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780805448429",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/9780805448429.png",
+      "sc": [
+        "2-corinthians.3",
+        "galatians.3-4",
+        "romans.9-10"
+      ],
+      "tp": [
+        "de-foedere",
+        "de-lege"
+      ],
+      "cover": "nacsbt-006.webp",
+      "cw": 240,
+      "ch": 357
+    },
+    {
+      "id": "nacsbt-007",
+      "s": "nacsbt",
+      "n": 7,
+      "t": "The Ten Commandments",
+      "st": "Ethics for the Twenty-First Century",
+      "by": [
+        "Mark F. Rooker"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9780805447163",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/9781433671562-995x1500.png",
+      "sc": [
+        "exodus.20",
+        "deuteronomy.5"
+      ],
+      "tp": [
+        "de-lege",
+        "de-virtutibus"
+      ],
+      "cover": "nacsbt-007.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "nacsbt-008",
+      "s": "nacsbt",
+      "n": 8,
+      "t": "Lukan Authorship of Hebrews",
+      "st": "",
+      "by": [
+        "David L. Allen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9780805447149",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/9780805447149-986x1500.png",
+      "sc": [
+        "hebrews",
+        "luke",
+        "acts"
+      ],
+      "cover": "nacsbt-008.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "nacsbt-009",
+      "s": "nacsbt",
+      "n": 9,
+      "t": "The Messianic Hope",
+      "st": "Is the Hebrew Bible Really Messianic?",
+      "by": [
+        "Michael Rydelnik"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9780805446548",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/9781433672972-973x1500.png",
+      "tp": [
+        "de-christo",
+        "de-scriptura"
+      ],
+      "cover": "nacsbt-009.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "nacsbt-010",
+      "s": "nacsbt",
+      "n": 10,
+      "t": "The Lord's Supper",
+      "st": "Remembering and Proclaiming Christ Until He Comes",
+      "by": [
+        "Thomas R. Schreiner",
+        "Matthew R. Crawford"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Thomas R. Schreiner",
+            "Matthew R. Crawford"
+          ]
+        ]
+      ],
+      "y": 2011,
+      "isbn13": "9780805447576",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/9780805447576-986x1500.png",
+      "tp": [
+        "de-coena",
+        "de-sacramentis"
+      ],
+      "cover": "nacsbt-010.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "nacsbt-011",
+      "s": "nacsbt",
+      "n": 11,
+      "t": "Sermon on the Mount",
+      "st": "Restoring Christ's Message to the Modern Church",
+      "by": [
+        "Charles L. Quarles"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2011,
+      "isbn13": "9780805447156",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://bhacademic.bhpublishinggroup.com/wp-content/uploads/2018/10/9780805447156-960x1500.png",
+      "sc": [
+        "matthew.5-7"
+      ],
+      "tp": [
+        "de-virtutibus",
+        "de-lege"
+      ],
+      "cover": "nacsbt-011.webp",
+      "cw": 240,
+      "ch": 375
+    },
+    {
+      "id": "accs-001",
+      "s": "accs",
+      "n": 1,
+      "t": "Genesis 1–11",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Andrew Louth"
+          ]
+        ]
+      ],
+      "y": 2001,
+      "isbn13": "9780830814718",
+      "works": [
+        {
+          "w": "pld-2741",
+          "c": "selection",
+          "r": "",
+          "l": "Augustine, The Literal Meaning of Genesis"
+        },
+        {
+          "w": "pg-2894",
+          "c": "selection",
+          "r": "",
+          "l": "Basil, Homilies on the Hexaemeron"
+        },
+        {
+          "w": "pld-374",
+          "c": "selection",
+          "r": "",
+          "l": "Ambrose, Hexaemeron"
+        },
+        {
+          "w": "pg-3347",
+          "c": "selection",
+          "r": "",
+          "l": "Chrysostom, Homilies on Genesis 1 to 41"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 1,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Basil the Great",
+        "Ambrose of Milan",
+        "Augustine of Hippo",
+        "John Chrysostom"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1471.webp?v=639211252373238957",
+      "sc": [
+        "genesis.1-11"
+      ],
+      "tp": [
+        "de-creatione",
+        "de-peccato"
+      ],
+      "cover": "accs-001.webp",
+      "cw": 240,
+      "ch": 347
+    },
+    {
+      "id": "accs-002",
+      "s": "accs",
+      "n": 2,
+      "t": "Genesis 12–50",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Mark Sheridan"
+          ]
+        ]
+      ],
+      "y": 2002,
+      "isbn13": "9780830814725",
+      "works": [
+        {
+          "w": "pg-3757",
+          "c": "selection",
+          "r": "",
+          "l": "Chrysostom, Homilies on Genesis 42 to 67"
+        },
+        {
+          "w": "pg-207",
+          "c": "selection",
+          "r": "",
+          "l": "Origen, Homilies on Genesis"
+        },
+        {
+          "w": "pld-336",
+          "c": "selection",
+          "r": "",
+          "l": "Ambrose, On Abraham"
+        },
+        {
+          "w": "pld-341",
+          "c": "selection",
+          "r": "",
+          "l": "Ambrose, On Joseph"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 2,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Origen",
+        "Didymus the Blind",
+        "John Chrysostom",
+        "Cyril of Alexandria",
+        "Ambrose of Milan",
+        "Augustine of Hippo",
+        "Caesarius of Arles",
+        "Bede the Venerable"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1472.webp?v=639211215768029241",
+      "sc": [
+        "genesis.12-50"
+      ],
+      "tp": [
+        "de-foedere",
+        "de-providentia"
+      ],
+      "cover": "accs-002.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "accs-003",
+      "s": "accs",
+      "n": 3,
+      "t": "Exodus, Leviticus, Numbers, Deuteronomy",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Joseph T. Lienhard"
+          ]
+        ]
+      ],
+      "y": 2001,
+      "isbn13": "9780830814732",
+      "works": [
+        {
+          "w": "pg-209",
+          "c": "selection",
+          "r": "",
+          "l": "Origen, Homilies on Exodus"
+        },
+        {
+          "w": "pg-211",
+          "c": "selection",
+          "r": "",
+          "l": "Origen, Homilies on Leviticus"
+        },
+        {
+          "w": "pg-213",
+          "c": "selection",
+          "r": "",
+          "l": "Origen, Homilies on Numbers"
+        },
+        {
+          "w": "pld-2837",
+          "c": "selection",
+          "r": "",
+          "l": "Augustine, Questions on the Heptateuch"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 3,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Origen",
+        "John Chrysostom",
+        "Basil the Great",
+        "Gregory of Nyssa",
+        "Cyril of Alexandria",
+        "Theodoret of Cyrus",
+        "Augustine of Hippo",
+        "Ambrose of Milan",
+        "Jerome"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1473.webp?v=639211296302749718",
+      "sc": [
+        "exodus",
+        "leviticus",
+        "numbers",
+        "deuteronomy"
+      ],
+      "tp": [
+        "de-lege",
+        "de-foedere"
+      ],
+      "cover": "accs-003.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "accs-004",
+      "s": "accs",
+      "n": 4,
+      "t": "Joshua, Judges, Ruth, 1–2 Samuel",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "John R. Franke"
+          ]
+        ]
+      ],
+      "y": 2005,
+      "isbn13": "9780830814749",
+      "works": [
+        {
+          "w": "pg-216",
+          "c": "selection",
+          "r": "",
+          "l": "Origen, Homilies on Joshua"
+        },
+        {
+          "w": "pld-2837",
+          "c": "selection",
+          "r": "",
+          "l": "Augustine, Questions on the Heptateuch"
+        },
+        {
+          "w": "pg-3740",
+          "c": "selection",
+          "r": "On Joshua, Judges and Ruth",
+          "l": "Theodoret, Questions on the Octateuch"
+        },
+        {
+          "w": "pld-3005",
+          "c": "selection",
+          "r": "",
+          "l": "Bede, On Samuel"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 4,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Origen",
+        "Augustine of Hippo",
+        "Theodoret of Cyrus",
+        "Bede the Venerable"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1474.webp?v=639211338235749995",
+      "sc": [
+        "joshua",
+        "judges",
+        "ruth",
+        "1-samuel",
+        "2-samuel"
+      ],
+      "cover": "accs-004.webp",
+      "cw": 240,
+      "ch": 351
+    },
+    {
+      "id": "accs-005",
+      "s": "accs",
+      "n": 5,
+      "t": "1–2 Kings, 1–2 Chronicles, Ezra, Nehemiah, Esther",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Marco Conti"
+          ]
+        ]
+      ],
+      "y": 2008,
+      "isbn13": "9780830814756",
+      "works": [
+        {
+          "w": "pld-3003",
+          "c": "selection",
+          "r": "",
+          "l": "Bede, On Ezra and Nehemiah"
+        },
+        {
+          "w": "pld-3021",
+          "c": "selection",
+          "r": "On 1 Kings 5 to 7",
+          "l": "Bede, On the Temple"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 5,
+        "of": 29
+      },
+      "trad": [
+        "Latin Fathers"
+      ],
+      "au": [
+        "Origen",
+        "John Chrysostom",
+        "Theodoret of Cyrus",
+        "Ambrose of Milan",
+        "Jerome",
+        "Augustine of Hippo",
+        "Pope Gregory I",
+        "Bede the Venerable"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1475.webp?v=639211361896646080",
+      "sc": [
+        "1-kings",
+        "2-kings",
+        "1-chronicles",
+        "2-chronicles",
+        "ezra",
+        "nehemiah",
+        "esther"
+      ],
+      "cover": "accs-005.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "accs-006",
+      "s": "accs",
+      "n": 6,
+      "t": "Job",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Manlio Simonetti",
+            "Marco Conti"
+          ]
+        ]
+      ],
+      "y": 2006,
+      "isbn13": "9780830814763",
+      "works": [
+        {
+          "w": "pld-5284",
+          "c": "selection",
+          "r": "",
+          "l": "Gregory the Great, Morals on Job"
+        },
+        {
+          "w": "pg-3602",
+          "c": "selection",
+          "r": "",
+          "l": "Olympiodorus, Commentary on Job"
+        },
+        {
+          "w": "pg-1598",
+          "c": "selection",
+          "r": "",
+          "l": "Chrysostom, Commentary on Job (fragments)"
+        },
+        {
+          "w": "pld-5596",
+          "c": "selection",
+          "r": "",
+          "l": "Philip the Priest, Commentary on Job (printed under Jerome)"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 6,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Origen",
+        "Didymus the Blind",
+        "John Chrysostom",
+        "Hesychius of Jerusalem",
+        "Olympiodorus of Alexandria",
+        "Julian of Eclanum",
+        "Pope Gregory I",
+        "Jerome"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1476.webp?v=639211452780597128",
+      "sc": [
+        "job"
+      ],
+      "tp": [
+        "de-providentia"
+      ],
+      "cover": "accs-006.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "accs-007",
+      "s": "accs",
+      "n": 7,
+      "t": "Psalms 1–50",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Craig A. Blaising",
+            "Carmen S. Hardin"
+          ]
+        ]
+      ],
+      "y": 2008,
+      "isbn13": "9780830814770",
+      "works": [
+        {
+          "w": "pld-2809",
+          "c": "selection",
+          "r": "On Psalms 1 to 50",
+          "l": "Augustine, Expositions of the Psalms"
+        },
+        {
+          "w": "pld-3507",
+          "c": "selection",
+          "r": "On Psalms 1 to 50",
+          "l": "Cassiodorus, Exposition of the Psalms"
+        },
+        {
+          "w": "pg-1244",
+          "c": "selection",
+          "r": "",
+          "l": "Chrysostom, Expositions on the Psalms"
+        },
+        {
+          "w": "pg-1837",
+          "c": "selection",
+          "r": "On Psalms 1 to 50",
+          "l": "Theodoret, Commentary on the Psalms"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 7,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Origen",
+        "Eusebius of Caesarea",
+        "Athanasius of Alexandria",
+        "Basil the Great",
+        "Didymus the Blind",
+        "John Chrysostom",
+        "Theodoret of Cyrus",
+        "Hilary of Poitiers",
+        "Augustine of Hippo",
+        "Cassiodorus"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1477.webp?v=639211365606020456",
+      "sc": [
+        "psalms.1-50"
+      ],
+      "tp": [
+        "de-oratione",
+        "de-christo"
+      ],
+      "cover": "accs-007.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "accs-008",
+      "s": "accs",
+      "n": 8,
+      "t": "Psalms 51–150",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Quentin F. Wesselschmidt"
+          ]
+        ]
+      ],
+      "y": 2007,
+      "isbn13": "9780830814787",
+      "works": [
+        {
+          "w": "pld-2809",
+          "c": "selection",
+          "r": "On Psalms 51 to 150",
+          "l": "Augustine, Expositions of the Psalms"
+        },
+        {
+          "w": "pld-3507",
+          "c": "selection",
+          "r": "On Psalms 51 to 150",
+          "l": "Cassiodorus, Exposition of the Psalms"
+        },
+        {
+          "w": "pld-5718",
+          "c": "selection",
+          "r": "",
+          "l": "Hilary, Tractates on the Psalms"
+        },
+        {
+          "w": "pg-1837",
+          "c": "selection",
+          "r": "On Psalms 51 to 150",
+          "l": "Theodoret, Commentary on the Psalms"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 8,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Augustine of Hippo",
+        "Cassiodorus",
+        "Hilary of Poitiers",
+        "Athanasius of Alexandria",
+        "Basil the Great",
+        "Pope Gregory I",
+        "Theodoret of Cyrus"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1478.webp?v=639211365641432682",
+      "sc": [
+        "psalms.51-150"
+      ],
+      "tp": [
+        "de-oratione",
+        "de-christo"
+      ],
+      "cover": "accs-008.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "accs-009",
+      "s": "accs",
+      "n": 9,
+      "t": "Proverbs, Ecclesiastes, Song of Solomon",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "J. Robert Wright"
+          ]
+        ]
+      ],
+      "y": 2005,
+      "isbn13": "9780830814794",
+      "works": [
+        {
+          "w": "pg-583",
+          "c": "selection",
+          "r": "",
+          "l": "Gregory of Nyssa, Homilies on Ecclesiastes"
+        },
+        {
+          "w": "pg-584",
+          "c": "selection",
+          "r": "",
+          "l": "Gregory of Nyssa, Homilies on the Song of Songs"
+        },
+        {
+          "w": "pld-5606",
+          "c": "selection",
+          "r": "",
+          "l": "Jerome, Commentary on Ecclesiastes"
+        },
+        {
+          "w": "pld-3004",
+          "c": "selection",
+          "r": "",
+          "l": "Bede, On Proverbs"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 9,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Gregory of Nyssa",
+        "Augustine of Hippo",
+        "Ambrose of Milan",
+        "Pope Gregory I",
+        "Origen",
+        "John Chrysostom",
+        "Bede the Venerable",
+        "Jerome"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1479.webp?v=639211365550682112",
+      "sc": [
+        "proverbs",
+        "ecclesiastes",
+        "song-of-solomon"
+      ],
+      "tp": [
+        "de-virtutibus"
+      ],
+      "cover": "accs-009.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "accs-010",
+      "s": "accs",
+      "n": 10,
+      "t": "Isaiah 1–39",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Steven A. McKinion"
+          ]
+        ]
+      ],
+      "y": 2004,
+      "isbn13": "9780830814800",
+      "works": [
+        {
+          "w": "pld-5594",
+          "c": "selection",
+          "r": "On Isaiah 1 to 39",
+          "l": "Jerome, Commentary on Isaiah"
+        },
+        {
+          "w": "pg-335",
+          "c": "selection",
+          "r": "On Isaiah 1 to 39",
+          "l": "Eusebius, Commentary on Isaiah"
+        },
+        {
+          "w": "pg-3923",
+          "c": "selection",
+          "r": "",
+          "l": "Chrysostom, Commentary on Isaiah"
+        },
+        {
+          "w": "pg-383",
+          "c": "selection",
+          "r": "",
+          "l": "Commentary on Isaiah (attributed to Basil)"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 10,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Eusebius of Caesarea",
+        "Jerome",
+        "Cyril of Alexandria",
+        "Theodoret of Cyrus",
+        "John Chrysostom",
+        "Basil the Great"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1480.webp?v=639211195278501633",
+      "sc": [
+        "isaiah.1-39"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "accs-010.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "accs-011",
+      "s": "accs",
+      "n": 11,
+      "t": "Isaiah 40–66",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Mark W. Elliott"
+          ]
+        ]
+      ],
+      "y": 2007,
+      "isbn13": "9780830814817",
+      "works": [
+        {
+          "w": "pld-5594",
+          "c": "selection",
+          "r": "On Isaiah 40 to 66",
+          "l": "Jerome, Commentary on Isaiah"
+        },
+        {
+          "w": "pg-1844",
+          "c": "selection",
+          "r": "On Isaiah 40 to 66",
+          "l": "Theodoret, Commentary on Isaiah"
+        },
+        {
+          "w": "pg-335",
+          "c": "selection",
+          "r": "On Isaiah 40 to 66",
+          "l": "Eusebius, Commentary on Isaiah"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 11,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Theodoret of Cyrus",
+        "Eusebius of Caesarea",
+        "Cyril of Alexandria",
+        "Jerome",
+        "Augustine of Hippo"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1481.webp?v=639211208896079808",
+      "sc": [
+        "isaiah.40-66"
+      ],
+      "tp": [
+        "de-christo",
+        "de-evangelio"
+      ],
+      "cover": "accs-011.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "accs-012",
+      "s": "accs",
+      "n": 12,
+      "t": "Jeremiah, Lamentations",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Dean O. Wenthe"
+          ]
+        ]
+      ],
+      "y": 2009,
+      "isbn13": "9780830814824",
+      "works": [
+        {
+          "w": "pld-5595",
+          "c": "selection",
+          "r": "",
+          "l": "Jerome, Commentary on Jeremiah"
+        },
+        {
+          "w": "pg-230",
+          "c": "selection",
+          "r": "",
+          "l": "Origen, Homilies on Jeremiah"
+        },
+        {
+          "w": "pg-1845",
+          "c": "selection",
+          "r": "",
+          "l": "Theodoret, Commentary on Jeremiah"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 12,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Origen",
+        "Theodoret of Cyrus",
+        "Jerome",
+        "Cyril of Alexandria"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1482.webp?v=639211418782064177",
+      "sc": [
+        "jeremiah",
+        "lamentations"
+      ],
+      "tp": [
+        "repentance"
+      ],
+      "cover": "accs-012.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "accs-013",
+      "s": "accs",
+      "n": 13,
+      "t": "Ezekiel, Daniel",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Kenneth Stevenson",
+            "Michael Glerup"
+          ]
+        ]
+      ],
+      "y": 2008,
+      "isbn13": "9780830814831",
+      "works": [
+        {
+          "w": "pld-5593",
+          "c": "selection",
+          "r": "",
+          "l": "Jerome, Commentary on Ezekiel"
+        },
+        {
+          "w": "pld-5279",
+          "c": "selection",
+          "r": "",
+          "l": "Gregory the Great, Homilies on Ezekiel"
+        },
+        {
+          "w": "pld-5588",
+          "c": "selection",
+          "r": "",
+          "l": "Jerome, Commentary on Daniel"
+        },
+        {
+          "w": "pg-1847",
+          "c": "selection",
+          "r": "",
+          "l": "Theodoret, Commentary on Daniel"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 13,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Origen",
+        "Pope Gregory I",
+        "Jerome",
+        "Theodoret of Cyrus",
+        "Hippolytus of Rome"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1483.webp?v=639211302391446114",
+      "sc": [
+        "ezekiel",
+        "daniel"
+      ],
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "accs-013.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "accs-014",
+      "s": "accs",
+      "n": 14,
+      "t": "The Twelve Prophets",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Alberto Ferreiro"
+          ]
+        ]
+      ],
+      "y": 2003,
+      "isbn13": "9780830814848",
+      "works": [
+        {
+          "w": "pld-5603",
+          "c": "selection",
+          "r": "",
+          "l": "Jerome, Commentary on Hosea"
+        },
+        {
+          "w": "pld-5605",
+          "c": "selection",
+          "r": "",
+          "l": "Jerome, Commentary on Zechariah"
+        },
+        {
+          "w": "pg-1695",
+          "c": "selection",
+          "r": "",
+          "l": "Cyril of Alexandria, Commentary on Hosea"
+        },
+        {
+          "w": "pg-1707",
+          "c": "selection",
+          "r": "",
+          "l": "Cyril of Alexandria, Commentary on the Twelve Prophets"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 14,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Jerome",
+        "Cyril of Alexandria",
+        "Theodore of Mopsuestia",
+        "Theodoret of Cyrus",
+        "Augustine of Hippo"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1484.webp?v=639211236920647014",
+      "sc": [
+        "hosea",
+        "joel",
+        "amos",
+        "obadiah",
+        "jonah",
+        "micah",
+        "nahum",
+        "habakkuk",
+        "zephaniah",
+        "haggai",
+        "zechariah",
+        "malachi"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "accs-014.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "accs-015",
+      "s": "accs",
+      "n": 15,
+      "t": "Apocrypha",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Sever J. Voicu"
+          ]
+        ]
+      ],
+      "y": 2010,
+      "isbn13": "9780830814855",
+      "works": [
+        {
+          "w": "pld-345",
+          "c": "selection",
+          "r": "",
+          "l": "Ambrose, On Tobias"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 15,
+        "of": 29
+      },
+      "trad": [
+        "Latin Fathers"
+      ],
+      "au": [
+        "Origen",
+        "John Chrysostom",
+        "Theodoret of Cyrus",
+        "Hippolytus of Rome",
+        "Jerome",
+        "Augustine of Hippo",
+        "Ambrose of Milan"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1485.webp?v=639211517149839592",
+      "sc": [
+        "tobit",
+        "wisdom",
+        "sirach",
+        "baruch"
+      ],
+      "tp": [
+        "de-virtutibus"
+      ],
+      "cover": "accs-015.webp",
+      "cw": 240,
+      "ch": 352
+    },
+    {
+      "id": "accs-016",
+      "s": "accs",
+      "n": 16,
+      "t": "Matthew 1–13",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Manlio Simonetti"
+          ]
+        ]
+      ],
+      "y": 2001,
+      "isbn13": "9780830814862",
+      "works": [
+        {
+          "w": "pg-1429",
+          "c": "selection",
+          "r": "",
+          "l": "Chrysostom, Homilies on Matthew 1 to 44"
+        },
+        {
+          "w": "pld-5600",
+          "c": "selection",
+          "r": "On Matthew 1 to 13",
+          "l": "Jerome, Commentary on Matthew"
+        },
+        {
+          "w": "pld-5704",
+          "c": "selection",
+          "r": "On Matthew 1 to 13",
+          "l": "Hilary, Commentary on Matthew"
+        },
+        {
+          "w": "pld-2800",
+          "c": "selection",
+          "r": "",
+          "l": "Augustine, On the Sermon on the Mount"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 16,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Origen",
+        "Hilary of Poitiers",
+        "Jerome",
+        "John Chrysostom",
+        "Chromatius of Aquileia",
+        "Augustine of Hippo",
+        "Pope Gregory I"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1486.webp?v=639211279687298874",
+      "sc": [
+        "matthew.1-13"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "accs-016.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "accs-017",
+      "s": "accs",
+      "n": 17,
+      "t": "Matthew 14–28",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Manlio Simonetti"
+          ]
+        ]
+      ],
+      "y": 2002,
+      "isbn13": "9780830814695",
+      "works": [
+        {
+          "w": "pg-1432",
+          "c": "selection",
+          "r": "",
+          "l": "Chrysostom, Homilies on Matthew 45 to 90"
+        },
+        {
+          "w": "pld-5600",
+          "c": "selection",
+          "r": "On Matthew 14 to 28",
+          "l": "Jerome, Commentary on Matthew"
+        },
+        {
+          "w": "pg-237",
+          "c": "selection",
+          "r": "",
+          "l": "Origen, Commentary on Matthew"
+        },
+        {
+          "w": "pld-5704",
+          "c": "selection",
+          "r": "On Matthew 14 to 28",
+          "l": "Hilary, Commentary on Matthew"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 17,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Origen",
+        "Hilary of Poitiers",
+        "Jerome",
+        "John Chrysostom",
+        "Chromatius of Aquileia",
+        "Augustine of Hippo",
+        "Pope Gregory I"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1469.webp?v=639211239619420304",
+      "sc": [
+        "matthew.14-28"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "accs-017.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "accs-018",
+      "s": "accs",
+      "n": 18,
+      "t": "Mark",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Christopher A. Hall"
+          ]
+        ]
+      ],
+      "y": 2005,
+      "isbn13": "9780830814183",
+      "works": [],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 18,
+        "of": 29
+      },
+      "trad": [],
+      "au": [
+        "Augustine of Hippo",
+        "Clement of Alexandria",
+        "Cyril of Jerusalem"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1418.webp?v=639211249571077964",
+      "sc": [
+        "mark"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "accs-018.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "accs-019",
+      "s": "accs",
+      "n": 19,
+      "t": "Luke",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Arthur A. Just Jr."
+          ]
+        ]
+      ],
+      "y": 2003,
+      "isbn13": "9780830814886",
+      "works": [
+        {
+          "w": "pld-370",
+          "c": "selection",
+          "r": "",
+          "l": "Ambrose, Exposition of Luke"
+        },
+        {
+          "w": "pg-1709",
+          "c": "selection",
+          "r": "",
+          "l": "Cyril of Alexandria, Commentary on Luke"
+        },
+        {
+          "w": "pg-240",
+          "c": "selection",
+          "r": "",
+          "l": "Origen, Homilies on Luke"
+        },
+        {
+          "w": "pld-3034",
+          "c": "selection",
+          "r": "",
+          "l": "Bede, On Luke"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 19,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Origen",
+        "Cyril of Alexandria",
+        "Ambrose of Milan",
+        "Augustine of Hippo",
+        "John Chrysostom",
+        "Bede the Venerable"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1488.webp?v=639211232168589602",
+      "sc": [
+        "luke"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "accs-019.webp",
+      "cw": 240,
+      "ch": 339
+    },
+    {
+      "id": "accs-020",
+      "s": "accs",
+      "n": 20,
+      "t": "John 1–10",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Joel C. Elowsky"
+          ]
+        ]
+      ],
+      "y": 2007,
+      "isbn13": "9780830814893",
+      "works": [
+        {
+          "w": "pg-1438",
+          "c": "selection",
+          "r": "On John 1 to 10",
+          "l": "Chrysostom, Homilies on John"
+        },
+        {
+          "w": "pld-2824",
+          "c": "selection",
+          "r": "On John 1 to 10",
+          "l": "Augustine, Tractates on John"
+        },
+        {
+          "w": "pg-1712",
+          "c": "selection",
+          "r": "",
+          "l": "Cyril of Alexandria, Commentary on John, Books 1 to 6"
+        },
+        {
+          "w": "pg-247",
+          "c": "selection",
+          "r": "",
+          "l": "Origen, Commentary on John"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 20,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "John Chrysostom",
+        "Origen",
+        "Theodore of Mopsuestia",
+        "Cyril of Alexandria",
+        "Augustine of Hippo"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1489.webp?v=639211214919755677",
+      "sc": [
+        "john.1-10"
+      ],
+      "tp": [
+        "de-christo",
+        "de-trinitate"
+      ],
+      "cover": "accs-020.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "accs-021",
+      "s": "accs",
+      "n": 21,
+      "t": "John 11–21",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Joel C. Elowsky"
+          ]
+        ]
+      ],
+      "y": 2007,
+      "isbn13": "9780830810994",
+      "works": [
+        {
+          "w": "pg-1438",
+          "c": "selection",
+          "r": "On John 11 to 21",
+          "l": "Chrysostom, Homilies on John"
+        },
+        {
+          "w": "pld-2824",
+          "c": "selection",
+          "r": "On John 11 to 21",
+          "l": "Augustine, Tractates on John"
+        },
+        {
+          "w": "pg-1715",
+          "c": "selection",
+          "r": "",
+          "l": "Cyril of Alexandria, Commentary on John, Books 7 to 12"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 21,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "John Chrysostom",
+        "Origen",
+        "Theodore of Mopsuestia",
+        "Cyril of Alexandria",
+        "Augustine of Hippo"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1099.webp?v=639211208466688441",
+      "sc": [
+        "john.11-21"
+      ],
+      "tp": [
+        "de-christo",
+        "de-spiritu-sancto"
+      ],
+      "cover": "accs-021.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "accs-022",
+      "s": "accs",
+      "n": 22,
+      "t": "Acts",
+      "st": "",
+      "by": [
+        "John Chrysostom",
+        "Bede the Venerable"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Francis Martin"
+          ]
+        ]
+      ],
+      "y": 2006,
+      "isbn13": "9780830814909",
+      "works": [
+        {
+          "w": "pg-1445",
+          "c": "selection",
+          "r": "",
+          "l": "Chrysostom, Homilies on Acts"
+        },
+        {
+          "w": "pld-3026",
+          "c": "selection",
+          "r": "",
+          "l": "Bede, On Acts"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 22,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "John Chrysostom",
+        "Bede the Venerable"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1490.webp?v=639211466967987161",
+      "sc": [
+        "acts"
+      ],
+      "tp": [
+        "de-ecclesia",
+        "de-spiritu-sancto"
+      ],
+      "cover": "accs-022.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "accs-023",
+      "s": "accs",
+      "n": 23,
+      "t": "Romans",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Gerald L. Bray"
+          ]
+        ]
+      ],
+      "y": 2005,
+      "isbn13": "9780830813568",
+      "works": [
+        {
+          "w": "pld-322",
+          "c": "selection",
+          "r": "",
+          "l": "Ambrosiaster, Commentary on Romans"
+        },
+        {
+          "w": "pg-250",
+          "c": "selection",
+          "r": "",
+          "l": "Origen, Commentary on Romans"
+        },
+        {
+          "w": "pg-1446",
+          "c": "selection",
+          "r": "",
+          "l": "Chrysostom, Homilies on Romans"
+        },
+        {
+          "w": "pg-1866",
+          "c": "selection",
+          "r": "On Romans",
+          "l": "Theodoret, Commentary on the Letters of Paul"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 23,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Ambrosiaster",
+        "Origen",
+        "John Chrysostom",
+        "Theodore of Mopsuestia",
+        "Augustine of Hippo",
+        "Theodoret of Cyrus"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1356.webp?v=639211216829801984",
+      "sc": [
+        "romans"
+      ],
+      "tp": [
+        "de-justificatione",
+        "de-gratia"
+      ],
+      "cover": "accs-023.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "accs-024",
+      "s": "accs",
+      "n": 24,
+      "t": "1–2 Corinthians",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Gerald L. Bray"
+          ]
+        ]
+      ],
+      "y": 2006,
+      "isbn13": "9780830824922",
+      "works": [
+        {
+          "w": "pg-1460",
+          "c": "selection",
+          "r": "",
+          "l": "Chrysostom, Homilies on 1 Corinthians"
+        },
+        {
+          "w": "pg-1462",
+          "c": "selection",
+          "r": "",
+          "l": "Chrysostom, Homilies on 2 Corinthians"
+        },
+        {
+          "w": "pld-316",
+          "c": "selection",
+          "r": "",
+          "l": "Ambrosiaster, Commentary on 1 Corinthians"
+        },
+        {
+          "w": "pld-317",
+          "c": "selection",
+          "r": "",
+          "l": "Ambrosiaster, Commentary on 2 Corinthians"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 24,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Ambrosiaster",
+        "John Chrysostom",
+        "Didymus the Blind",
+        "Severian of Gabala",
+        "Theodore of Mopsuestia",
+        "Theodoret of Cyrus",
+        "Origen",
+        "Pelagius"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/2492.webp?v=639211232098745495",
+      "sc": [
+        "1-corinthians",
+        "2-corinthians"
+      ],
+      "tp": [
+        "de-ecclesia",
+        "de-resurrectione"
+      ],
+      "cover": "accs-024.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "accs-025",
+      "s": "accs",
+      "n": 25,
+      "t": "Galatians, Ephesians, Philippians",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Mark J. Edwards"
+          ]
+        ]
+      ],
+      "y": 2005,
+      "isbn13": "9780830824939",
+      "works": [
+        {
+          "w": "pld-5590",
+          "c": "selection",
+          "r": "",
+          "l": "Jerome, Commentary on Galatians"
+        },
+        {
+          "w": "pld-5589",
+          "c": "selection",
+          "r": "",
+          "l": "Jerome, Commentary on Ephesians"
+        },
+        {
+          "w": "pld-6764",
+          "c": "selection",
+          "r": "",
+          "l": "Marius Victorinus, On Galatians"
+        },
+        {
+          "w": "pg-1463",
+          "c": "selection",
+          "r": "",
+          "l": "Chrysostom, Commentary on Galatians"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 25,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Jerome",
+        "Origen",
+        "Augustine of Hippo",
+        "John Chrysostom",
+        "Ambrosiaster",
+        "Theodoret of Cyrus",
+        "Marius Victorinus",
+        "Theodore of Mopsuestia"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/2493.webp?v=639211387445246507",
+      "sc": [
+        "galatians",
+        "ephesians",
+        "philippians"
+      ],
+      "tp": [
+        "de-justificatione",
+        "de-christo"
+      ],
+      "cover": "accs-025.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "accs-026",
+      "s": "accs",
+      "n": 26,
+      "t": "Colossians, 1–2 Thessalonians, 1–2 Timothy, Titus, Philemon",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Peter J. Gorday"
+          ]
+        ]
+      ],
+      "y": 2000,
+      "isbn13": "9780830814947",
+      "works": [
+        {
+          "w": "pg-1467",
+          "c": "selection",
+          "r": "",
+          "l": "Chrysostom, Homilies on Colossians"
+        },
+        {
+          "w": "pg-1471",
+          "c": "selection",
+          "r": "",
+          "l": "Chrysostom, Homilies on 1 Timothy"
+        },
+        {
+          "w": "pld-315",
+          "c": "selection",
+          "r": "",
+          "l": "Ambrosiaster, Commentary on Colossians"
+        },
+        {
+          "w": "pg-1866",
+          "c": "selection",
+          "r": "On Colossians to Philemon",
+          "l": "Theodoret, Commentary on the Letters of Paul"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 26,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "John Chrysostom",
+        "Theodoret of Cyrus",
+        "Theodore of Mopsuestia",
+        "Severian of Gabala",
+        "Augustine of Hippo",
+        "Ambrosiaster",
+        "Pelagius",
+        "Jerome"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1494.webp?v=639211804654275045",
+      "sc": [
+        "colossians",
+        "1-thessalonians",
+        "2-thessalonians",
+        "1-timothy",
+        "2-timothy",
+        "titus",
+        "philemon"
+      ],
+      "tp": [
+        "de-christo",
+        "de-ecclesia"
+      ],
+      "cover": "accs-026.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "accs-027",
+      "s": "accs",
+      "n": 27,
+      "t": "Hebrews",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Erik M. Heen",
+            "Philip D. W. Krey"
+          ]
+        ]
+      ],
+      "y": 2005,
+      "isbn13": "9780830814954",
+      "works": [
+        {
+          "w": "pg-1479",
+          "c": "selection",
+          "r": "",
+          "l": "Chrysostom, Homilies on Hebrews"
+        },
+        {
+          "w": "pg-1866",
+          "c": "selection",
+          "r": "On Hebrews",
+          "l": "Theodoret, Commentary on the Letters of Paul"
+        },
+        {
+          "w": "pg-3695",
+          "c": "selection",
+          "r": "",
+          "l": "Cyril of Alexandria, On Hebrews"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 27,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers"
+      ],
+      "au": [
+        "John Chrysostom",
+        "Theodoret of Cyrus",
+        "Cyril of Alexandria",
+        "Theodore of Mopsuestia",
+        "Origen"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1495.webp?v=639211267855714746",
+      "sc": [
+        "hebrews"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "accs-027.webp",
+      "cw": 240,
+      "ch": 340
+    },
+    {
+      "id": "accs-028",
+      "s": "accs",
+      "n": 28,
+      "t": "James, 1–2 Peter, 1–3 John, Jude",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Gerald L. Bray"
+          ]
+        ]
+      ],
+      "y": 2000,
+      "isbn13": "9780830814961",
+      "works": [
+        {
+          "w": "pld-3047",
+          "c": "selection",
+          "r": "",
+          "l": "Bede, On the Catholic Epistles"
+        },
+        {
+          "w": "pld-2823",
+          "c": "selection",
+          "r": "",
+          "l": "Augustine, Tractates on 1 John"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 28,
+        "of": 29
+      },
+      "trad": [
+        "Latin Fathers"
+      ],
+      "au": [
+        "Bede the Venerable",
+        "Clement of Alexandria",
+        "Didymus the Blind",
+        "Augustine of Hippo"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1496.webp?v=639211232269150020",
+      "sc": [
+        "james",
+        "1-peter",
+        "2-peter",
+        "1-john",
+        "2-john",
+        "3-john",
+        "jude"
+      ],
+      "tp": [
+        "de-sanctificatione",
+        "de-fide"
+      ],
+      "cover": "accs-028.webp",
+      "cw": 240,
+      "ch": 342
+    },
+    {
+      "id": "accs-029",
+      "s": "accs",
+      "n": 29,
+      "t": "Revelation",
+      "st": "",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "William C. Weinrich"
+          ]
+        ]
+      ],
+      "y": 2005,
+      "isbn13": "9780830814978",
+      "works": [
+        {
+          "w": "pg-2103",
+          "c": "selection",
+          "r": "",
+          "l": "Andrew of Caesarea, Commentary on the Apocalypse"
+        },
+        {
+          "w": "pld-7731",
+          "c": "selection",
+          "r": "",
+          "l": "Primasius, Commentary on the Apocalypse"
+        },
+        {
+          "w": "pld-8721",
+          "c": "selection",
+          "r": "",
+          "l": "Victorinus of Pettau, On the Apocalypse"
+        },
+        {
+          "w": "pld-3025",
+          "c": "selection",
+          "r": "",
+          "l": "Bede, Explanation of the Apocalypse"
+        }
+      ],
+      "kind": "translation",
+      "set": {
+        "name": "Ancient Christian Commentary on Scripture",
+        "vol": 29,
+        "of": 29
+      },
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "au": [
+        "Oecumenius, Bishop of Trikka",
+        "Andrew, Archbishop of Caesarea in Cappadocia",
+        "Victorinus of Pettau",
+        "Tyconius",
+        "Primasius of Hadrumetum",
+        "Caesarius of Arles",
+        "Bede the Venerable"
+      ],
+      "era": [
+        "medieval",
+        "patristic"
+      ],
+      "cover_src": "https://www.ivpress.com/Media/Default/_Profiles/ed33b54/53f3c03/1497.webp?v=639211366918427321",
+      "sc": [
+        "revelation"
+      ],
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "accs-029.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "hamilton-001",
+      "s": "hamilton",
+      "n": 1,
+      "t": "God's Glory in Salvation through Judgment",
+      "st": "A Biblical Theology",
+      "by": [
+        "James M. Hamilton Jr."
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9781581349764",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/bd1f84a6b591fce5feb05d8b9a0b3c2587d26907.jpg",
+      "tp": [
+        "de-scriptura",
+        "de-deo"
+      ],
+      "cover": "hamilton-001.webp",
+      "cw": 240,
+      "ch": 336
+    },
+    {
+      "id": "hamilton-002",
+      "s": "hamilton",
+      "n": 2,
+      "t": "Revelation",
+      "st": "The Spirit Speaks to the Churches",
+      "by": [
+        "James M. Hamilton Jr."
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9781433505416",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/bf775a8714256000242c33065717d587acdf9056.jpg",
+      "sc": [
+        "revelation"
+      ],
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "hamilton-002.webp",
+      "cw": 240,
+      "ch": 333
+    },
+    {
+      "id": "hamilton-003",
+      "s": "hamilton",
+      "n": 3,
+      "t": "The Bible's Big Story",
+      "st": "Salvation History for Kids",
+      "by": [
+        "James M. Hamilton Jr."
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2013,
+      "isbn13": "9781781911624",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "CF4Kids",
+      "family": true,
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "hamilton-003.webp",
+      "cw": 240,
+      "ch": 254
+    },
+    {
+      "id": "hamilton-004",
+      "s": "hamilton",
+      "n": 4,
+      "t": "What Is Biblical Theology?",
+      "st": "A Guide to the Bible's Story, Symbolism, and Patterns",
+      "by": [
+        "James M. Hamilton Jr."
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2013,
+      "isbn13": "9781433537714",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/9f8e4f4aa2471b111f3e77c7a20e2d9b3f2f12be.jpg",
+      "tp": [
+        "de-scriptura",
+        "prolegomena"
+      ],
+      "cover": "hamilton-004.webp",
+      "cw": 240,
+      "ch": 346
+    },
+    {
+      "id": "hamilton-005",
+      "s": "hamilton",
+      "n": 5,
+      "t": "Exalting Jesus in Ezra and Nehemiah",
+      "st": "",
+      "by": [
+        "James M. Hamilton Jr."
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2014,
+      "isbn13": "9780805496741",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "B&H Publishing Group",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "ezra",
+        "nehemiah"
+      ]
+    },
+    {
+      "id": "hamilton-006",
+      "s": "hamilton",
+      "n": 6,
+      "t": "Song of Songs",
+      "st": "A Biblical-Theological, Allegorical, Christological Interpretation",
+      "by": [
+        "James M. Hamilton Jr."
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9781781915608",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Christian Focus",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "song-of-solomon"
+      ],
+      "tp": [
+        "de-christo",
+        "marriage"
+      ],
+      "cover": "hamilton-006.webp",
+      "cw": 240,
+      "ch": 423
+    },
+    {
+      "id": "hamilton-007",
+      "s": "hamilton",
+      "n": 7,
+      "t": "Psalms Volume I",
+      "st": "",
+      "by": [
+        "James M. Hamilton Jr."
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781683595694",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Psalms (Evangelical Biblical Theology Commentary)",
+        "vol": 1,
+        "of": 2
+      },
+      "sub": "study",
+      "pub": "Lexham Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683595694.jpg",
+      "sc": [
+        "psalms.1-72"
+      ],
+      "tp": [
+        "de-oratione",
+        "de-christo"
+      ],
+      "cover": "hamilton-007.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "hamilton-008",
+      "s": "hamilton",
+      "n": 8,
+      "t": "Psalms Volume II",
+      "st": "",
+      "by": [
+        "James M. Hamilton Jr."
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781683595700",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Psalms (Evangelical Biblical Theology Commentary)",
+        "vol": 2,
+        "of": 2
+      },
+      "sub": "study",
+      "pub": "Lexham Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683595700.jpg",
+      "sc": [
+        "psalms.73-150"
+      ],
+      "tp": [
+        "de-oratione",
+        "de-christo"
+      ],
+      "cover": "hamilton-008.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "hamilton-009",
+      "s": "hamilton",
+      "n": 9,
+      "t": "Typology",
+      "st": "Understanding the Bible's Promise-Shaped Patterns: How Old Testament Expectations Are Fulfilled in Christ",
+      "by": [
+        "James M. Hamilton Jr."
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9780310534402",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310534402_c25124cf117d5566842eaaf05a27d036.JPG",
+      "tp": [
+        "de-scriptura",
+        "de-christo"
+      ],
+      "cover": "hamilton-009.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "hamilton-010",
+      "s": "hamilton",
+      "n": 10,
+      "t": "Reading the Psalms as Scripture",
+      "st": "",
+      "by": [
+        "James M. Hamilton Jr.",
+        "Matthew Damico"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781683597766",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Lexham Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781683597766.jpg",
+      "sc": [
+        "psalms"
+      ],
+      "tp": [
+        "de-oratione",
+        "de-scriptura"
+      ],
+      "cover": "hamilton-010.webp",
+      "cw": 240,
+      "ch": 377
+    },
+    {
+      "id": "hamilton-011",
+      "s": "hamilton",
+      "n": 11,
+      "t": "In the Beginning Was the Word",
+      "st": "Finding Meaning in the Literary Structure of the Gospel of John",
+      "by": [
+        "James M. Hamilton Jr."
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781540904867",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Baker Books",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781540904867.jpg",
+      "sc": [
+        "john"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "hamilton-011.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "hamilton-012",
+      "s": "hamilton",
+      "n": 12,
+      "t": "The Book of Psalms",
+      "st": "A Transparent Translation for Daily Meditation",
+      "by": [
+        "James M. Hamilton Jr."
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9781540905994",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Baker Books",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781540905994.jpg",
+      "sc": [
+        "psalms"
+      ],
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "hamilton-012.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "mkruger-001",
+      "s": "mkruger",
+      "n": 1,
+      "t": "The Gospel of the Savior",
+      "st": "An Analysis of P.Oxy. 840 and Its Place in the Gospel Traditions of Early Christianity",
+      "by": [
+        "Michael J. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2005,
+      "isbn13": "9789004143937",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Brill",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "mkruger-001.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "mkruger-002",
+      "s": "mkruger",
+      "n": 2,
+      "t": "Gospel Fragments",
+      "st": "",
+      "by": [
+        "Thomas J. Kraus",
+        "Michael J. Kruger",
+        "Tobias Nicklas"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780199208159",
+      "works": [],
+      "kind": "edition",
+      "pub": "Oxford University Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "mkruger-002.webp",
+      "cw": 240,
+      "ch": 389
+    },
+    {
+      "id": "mkruger-003",
+      "s": "mkruger",
+      "n": 3,
+      "t": "The Heresy of Orthodoxy",
+      "st": "How Contemporary Culture's Fascination with Diversity Has Reshaped Our Understanding of Early Christianity",
+      "by": [
+        "Andreas J. Köstenberger",
+        "Michael J. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9781433501432",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "mkruger-003.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "mkruger-004",
+      "s": "mkruger",
+      "n": 4,
+      "t": "Canon Revisited",
+      "st": "Establishing the Origins and Authority of the New Testament Books",
+      "by": [
+        "Michael J. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9781433505003",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "mkruger-004.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "mkruger-005",
+      "s": "mkruger",
+      "n": 5,
+      "t": "The Early Text of the New Testament",
+      "st": "",
+      "by": [
+        "Charles E. Hill",
+        "Michael J. Kruger"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Charles E. Hill",
+            "Michael J. Kruger"
+          ]
+        ]
+      ],
+      "y": 2012,
+      "isbn13": "9780198709695",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Oxford University Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "mkruger-005.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "mkruger-006",
+      "s": "mkruger",
+      "n": 6,
+      "t": "The Question of Canon",
+      "st": "Challenging the Status Quo in the New Testament Debate",
+      "by": [
+        "Michael J. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2013,
+      "isbn13": "9780830840311",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "mkruger-006.webp",
+      "cw": 240,
+      "ch": 359
+    },
+    {
+      "id": "mkruger-007",
+      "s": "mkruger",
+      "n": 7,
+      "t": "A Biblical-Theological Introduction to the New Testament",
+      "st": "The Gospel Realized",
+      "by": [
+        "Michael J. Kruger"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Michael J. Kruger"
+          ]
+        ]
+      ],
+      "y": 2016,
+      "isbn13": "9781433536762",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/3a5c3107d33193a1e550e1421cc1a5669741044a.jpg",
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "mkruger-007.webp",
+      "cw": 240,
+      "ch": 319
+    },
+    {
+      "id": "mkruger-008",
+      "s": "mkruger",
+      "n": 8,
+      "t": "Christianity at the Crossroads",
+      "st": "How the Second Century Shaped the Future of the Church",
+      "by": [
+        "Michael J. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9780830852031",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "mkruger-008.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "mkruger-009",
+      "s": "mkruger",
+      "n": 9,
+      "t": "The Ten Commandments of Progressive Christianity",
+      "st": "",
+      "by": [
+        "Michael J. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9781949253214",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Cruciform Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "mkruger-009.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "mkruger-010",
+      "s": "mkruger",
+      "n": 10,
+      "t": "Hebrews For You",
+      "st": "Giving You an Anchor for the Soul",
+      "by": [
+        "Michael J. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781784986056",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "The Good Book Company",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "hebrews"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "mkruger-010.webp",
+      "cw": 240,
+      "ch": 383
+    },
+    {
+      "id": "mkruger-011",
+      "s": "mkruger",
+      "n": 11,
+      "t": "Hebrews: An Anchor for the Soul",
+      "st": "8-Session Bible Study",
+      "by": [
+        "Michael J. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781784986049",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "The Good Book Company",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "hebrews"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "mkruger-011.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "mkruger-012",
+      "s": "mkruger",
+      "n": 12,
+      "t": "Surviving Religion 101",
+      "st": "Letters to a Christian Student on Keeping the Faith in College",
+      "by": [
+        "Michael J. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433572074",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "mkruger-012.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "mkruger-013",
+      "s": "mkruger",
+      "n": 13,
+      "t": "Bully Pulpit",
+      "st": "Confronting the Problem of Spiritual Abuse in the Church",
+      "by": [
+        "Michael J. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9780310136385",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Reflective",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "mkruger-013.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "mkruger-014",
+      "s": "mkruger",
+      "n": 14,
+      "t": "Miniature Codices in Early Christianity",
+      "st": "",
+      "by": [
+        "Michael J. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9780198940395",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Oxford University Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "mkruger-014.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "mkruger-015",
+      "s": "mkruger",
+      "n": 15,
+      "t": "The Good News Family Devotional",
+      "st": "52 Weeks Through the Gospel of Mark",
+      "by": [
+        "Michael J. Kruger",
+        "Melissa B. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9780736990462",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Harvest House",
+      "family": true,
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "mark"
+      ]
+    },
+    {
+      "id": "melkruger-001",
+      "s": "melkruger",
+      "n": 1,
+      "t": "The Envy of Eve",
+      "st": "Finding Contentment in a Covetous World",
+      "by": [
+        "Melissa B. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9781845507756",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Christian Focus",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.christianfocus.com/img/paths/assets/product_media/1452/9781845507756.jpg/a73fccf5d4cbf8446daa9b8a727c71a3/9781845507756.webp",
+      "tp": [
+        "de-peccato",
+        "de-virtutibus"
+      ],
+      "cover": "melkruger-001.webp",
+      "cw": 240,
+      "ch": 377
+    },
+    {
+      "id": "melkruger-002",
+      "s": "melkruger",
+      "n": 2,
+      "t": "Walking with God in the Season of Motherhood",
+      "st": "An Eleven-Week Devotional Bible Study",
+      "by": [
+        "Melissa B. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9781601426505",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "WaterBrook",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "melkruger-002.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "melkruger-003",
+      "s": "melkruger",
+      "n": 3,
+      "t": "Identity Theft",
+      "st": "Reclaiming the Truth of Our Identity in Christ",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Melissa B. Kruger"
+          ]
+        ]
+      ],
+      "y": 2018,
+      "isbn13": "9780692134665",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "The Gospel Coalition",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-homine"
+      ],
+      "cover": "melkruger-003.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "melkruger-004",
+      "s": "melkruger",
+      "n": 4,
+      "t": "In All Things",
+      "st": "A Nine-Week Devotional Bible Study on Unshakeable Joy",
+      "by": [
+        "Melissa B. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9780735291140",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Multnomah",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-virtutibus"
+      ],
+      "cover": "melkruger-004.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "melkruger-005",
+      "s": "melkruger",
+      "n": 5,
+      "t": "5 Things to Pray for Your Kids",
+      "st": "Prayers That Change Things for the Next Generation",
+      "by": [
+        "Melissa B. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9781784982928",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "The Good Book Company",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "melkruger-005.webp",
+      "cw": 240,
+      "ch": 389
+    },
+    {
+      "id": "melkruger-006",
+      "s": "melkruger",
+      "n": 6,
+      "t": "12 Faithful Women",
+      "st": "Portraits of Steadfast Endurance",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Melissa B. Kruger",
+            "Kristen Wetherell"
+          ]
+        ]
+      ],
+      "y": 2020,
+      "isbn13": "9781733458528",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "The Gospel Coalition",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "melkruger-006.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "melkruger-007",
+      "s": "melkruger",
+      "n": 7,
+      "t": "Growing Together",
+      "st": "Taking Mentoring beyond Small Talk and Prayer Requests",
+      "by": [
+        "Melissa B. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781433568015",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "melkruger-007.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "melkruger-008",
+      "s": "melkruger",
+      "n": 8,
+      "t": "Wherever You Go, I Want You to Know...",
+      "st": "",
+      "by": [
+        "Melissa B. Kruger"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Isobel Lundie"
+          ]
+        ]
+      ],
+      "y": 2020,
+      "isbn13": "9781784985356",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "The Good Book Company",
+      "family": true,
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://d3d7wiqvcv31di.cloudfront.net/img/1UZf0ktip6qH1j7kWoEOR4IzlMcUltWXo/w700h500.cfc48de1.a76ed779.webp",
+      "cover": "melkruger-008.webp",
+      "cw": 240,
+      "ch": 327
+    },
+    {
+      "id": "melkruger-009",
+      "s": "melkruger",
+      "n": 9,
+      "t": "Remember Your Joy",
+      "st": "A Bible Study on Old Testament Salvation Stories",
+      "by": [
+        "Courtney Doctor",
+        "Melissa B. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781733458597",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "The Gospel Coalition",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-evangelio"
+      ],
+      "cover": "melkruger-009.webp",
+      "cw": 240,
+      "ch": 309
+    },
+    {
+      "id": "melkruger-010",
+      "s": "melkruger",
+      "n": 10,
+      "t": "The Weary World Rejoices",
+      "st": "Daily Devotions for Advent",
+      "by": [
+        "Melissa B. Kruger"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Melissa B. Kruger"
+          ]
+        ]
+      ],
+      "y": 2021,
+      "isbn13": "9781956593006",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "The Gospel Coalition",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "melkruger-010.webp",
+      "cw": 240,
+      "ch": 389
+    },
+    {
+      "id": "melkruger-011",
+      "s": "melkruger",
+      "n": 11,
+      "t": "His Grace Is Enough",
+      "st": "How God Makes It Right When We've Got It Wrong",
+      "by": [
+        "Melissa B. Kruger"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Isobel Lundie"
+          ]
+        ]
+      ],
+      "y": 2022,
+      "isbn13": "9781784987510",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "The Good Book Company",
+      "family": true,
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-gratia"
+      ],
+      "cover": "melkruger-011.webp",
+      "cw": 240,
+      "ch": 327
+    },
+    {
+      "id": "melkruger-012",
+      "s": "melkruger",
+      "n": 12,
+      "t": "5 Things to Pray for Your Spouse",
+      "st": "Prayers That Change and Strengthen Your Marriage",
+      "by": [
+        "Melissa B. Kruger",
+        "Michael J. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781784986629",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "The Good Book Company",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-oratione",
+        "marriage"
+      ],
+      "cover": "melkruger-012.webp",
+      "cw": 240,
+      "ch": 389
+    },
+    {
+      "id": "melkruger-013",
+      "s": "melkruger",
+      "n": 13,
+      "t": "Lucy and the Saturday Surprise",
+      "st": "",
+      "by": [
+        "Melissa B. Kruger"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Samara Hardy"
+          ]
+        ]
+      ],
+      "y": 2023,
+      "isbn13": "9781433584411",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "family": true,
+      "trad": [],
+      "au": [],
+      "era": []
+    },
+    {
+      "id": "melkruger-014",
+      "s": "melkruger",
+      "n": 14,
+      "t": "Parenting with Hope",
+      "st": "Raising Teens for Christ in a Secular Age",
+      "by": [
+        "Laura Wifler",
+        "Emily A. Jensen",
+        "Melissa B. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9780736986267",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Harvest House",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "melkruger-014.webp",
+      "cw": 240,
+      "ch": 320
+    },
+    {
+      "id": "melkruger-015",
+      "s": "melkruger",
+      "n": 15,
+      "t": "Parenting with Hope Study Guide",
+      "st": "Raising Teens for Christ in a Secular Age",
+      "by": [
+        "Laura Wifler",
+        "Emily A. Jensen",
+        "Melissa B. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9780736988049",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Harvest House",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover": "melkruger-015.webp",
+      "cw": 240,
+      "ch": 367
+    },
+    {
+      "id": "melkruger-016",
+      "s": "melkruger",
+      "n": 16,
+      "t": "Ephesians",
+      "st": "A Study of Faith and Practice",
+      "by": [
+        "Jackie Hill Perry",
+        "Jasmine Holmes",
+        "Melissa B. Kruger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781087790312",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Lifeway Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "ephesians"
+      ],
+      "tp": [
+        "de-gratia",
+        "de-ecclesia"
+      ],
+      "cover": "melkruger-016.webp",
+      "cw": 240,
+      "ch": 327
+    },
+    {
+      "id": "melkruger-017",
+      "s": "melkruger",
+      "n": 17,
+      "t": "Fruitful",
+      "st": "Cultivating a Spiritual Harvest That Won't Leave You Empty",
+      "by": [],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Megan Hill",
+            "Melissa B. Kruger"
+          ]
+        ]
+      ],
+      "y": 2024,
+      "isbn13": "9781433592218",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "galatians.5"
+      ],
+      "tp": [
+        "de-spiritu-sancto",
+        "de-sanctificatione"
+      ],
+      "cover": "melkruger-017.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "melkruger-018",
+      "s": "melkruger",
+      "n": 18,
+      "t": "Gift of All Gifts",
+      "st": "Celebrating God's Special Christmas Present for You",
+      "by": [
+        "Melissa B. Kruger"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Melissa Fischer"
+          ]
+        ]
+      ],
+      "y": 2025,
+      "isbn13": "9780736991957",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Harvest House",
+      "family": true,
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "melkruger-018.webp",
+      "cw": 240,
+      "ch": 297
+    },
+    {
+      "id": "melkruger-019",
+      "s": "melkruger",
+      "n": 19,
+      "t": "Count It All Joy",
+      "st": "Helping Kids Trust God Through Life's Hurts",
+      "by": [
+        "Melissa B. Kruger"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Melissa Fischer"
+          ]
+        ]
+      ],
+      "y": 2026,
+      "isbn13": "9780736993005",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Harvest House",
+      "family": true,
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-providentia"
+      ],
+      "cover": "melkruger-019.webp",
+      "cw": 240,
+      "ch": 297
     }
   ]
 }

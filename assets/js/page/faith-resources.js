@@ -358,7 +358,7 @@
     // A series is a publisher's named series; a shelf that only gathers one publisher's books (Crossway, Reformation Heritage Books) is not.
     // A book's Scripture and topics as words, so a search for "Hebrews" or "Baptism" finds the books on them.
     const tagWords = (b) => [...(b.sc || []).map((r) => ((data.bible || []).find((x) => x[0] === r.split(".")[0]) || [])[1]), ...(b.tp || []).map((t) => ((data.topics || []).find((x) => x[0] === t) || [])[1]), ...(b.au || [])].filter(Boolean).join(" ");
-    const seriesOf = (b) => { const s = data.series[b.s]; return s && s.t !== s.p && s.t !== houseOf(s.p) && !s.bucket ? s.t : ""; };
+    const seriesOf = (b) => { const s = data.series[b.s]; return s && !s.bucket && (s.series || (s.t !== s.p && s.t !== houseOf(s.p))) ? s.t : ""; };
     const kindOf = (b) => b.k || "t";
     const eraRank = (b) => Math.min(...(b.er || []).map((e) => ERA_RANK[e]).filter((n) => n !== undefined), 99);
 
