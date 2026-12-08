@@ -138,6 +138,13 @@
     const seen = new Set();
     return hits.sort((x, y) => x[0] - y[0] || x[1].t.localeCompare(y[1].t)).filter(([, b]) => !seen.has(b.id) && seen.add(b.id)).map(([, b, ref]) => bookItem(d, b, `On ${scSpan(d, ref)}`));
   }
+  // An author's books (Ian, 2026-12-07): translations and editions of the author's own works first, then books about the author.
+  const KIND_WHY = { t: "Translation", e: "Edition", s: "" };
+  const SUB_WHY = { biography: "Biography", study: "Study", retelling: "Retelling" };
+  function booksOnAuthor(d, name) {
+    return d.books.filter((b) => (b.au || []).includes(name)).sort((x, y) => (x.k === "s") - (y.k === "s") || x.t.localeCompare(y.t))
+      .map((b) => bookItem(d, b, KIND_WHY[b.k] || SUB_WHY[b.sb] || ""));
+  }
   function booksOnTopic(d, id) {
     return d.books.map((b) => [(b.tp || []).indexOf(id), b]).filter(([i]) => i >= 0).sort((x, y) => x[0] - y[0] || x[1].t.localeCompare(y[1].t)).map(([, b]) => bookItem(d, b, ""));
   }
@@ -292,7 +299,7 @@
   const hashWork = () => { const m = /^#w\/([^/?]+)/.exec(window.location.hash); return m ? internal(decodeURIComponent(m[1])) : ""; };
   function rooms() {
     if (!/^\/the-faith-received\/author\/?$/.test(window.location.pathname)) return;
-    const state = { room: "", work: "", busy: "" };
+    const state = { room: "", work: "", busy: "", books: "" };
     let queued = false;
     const scan = () => {
       queued = false;
@@ -303,8 +310,21 @@
         const bar = room && room.querySelector(".ridbar h1");
         const grid = room && room.querySelector(".rgrid");
         const haveRoom = room && room.querySelector('[data-moa-host="moa-author"]');
+        const haveBooks = room && room.querySelector('[data-moa-host="moa-author-books"]');
+        // The author's books in print, after the essays (2027 design). Asked once per name; a name with none is remembered.
+        if (room && bar && grid && flip() && !haveBooks && state.books !== bar.textContent.trim()) {
+          const who = bar.textContent.trim();
+          state.books = who;
+          editions().then((d) => {
+            const now = document.querySelector("main.research-room");
+            const h1 = now && now.querySelector(".ridbar h1");
+            if (!d || !now || !h1 || h1.textContent.trim() !== who || now.querySelector('[data-moa-host="moa-author-books"]')) return;
+            MOD.mountAt((el) => now.append(el), booksOnAuthor(d, who), { id: "moa-author-books", title: "Books in print", eyebrow: "", image: imageOf, tag: "h2", limit: 6, allHref: `/the-faith-received/resources/?eq=${encodeURIComponent(who)}#editions`, allLabel: `All books on ${who}` });
+          }).catch(() => {});
+        }
         if (haveRoom) {
-          if (room.lastElementChild !== haveRoom) room.append(haveRoom);
+          if (room.lastElementChild !== haveRoom && room.lastElementChild !== haveBooks) room.append(haveRoom);
+          if (haveBooks && room.lastElementChild !== haveBooks) room.append(haveBooks);
         } else if (room && bar && grid) {
           const name = bar.textContent.trim();
           const key = `${name}|none`;

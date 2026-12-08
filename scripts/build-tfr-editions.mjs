@@ -167,6 +167,8 @@ for (const b of input.books || []) {
     ...(b.family ? { fm: 1 } : {}),
     td: (b.trad || []).map(clean), er: b.era || [],
     ...(sc.length ? { sc } : {}), ...(tp.length ? { tp } : {}),
+    // au: the library authors the book serves, for their author pages (merge-series.mjs).
+    ...((b.au || []).length ? { au: b.au.map(clean) } : {}),
   });
 }
 books.sort((x, y) => (x.s < y.s ? -1 : x.s > y.s ? 1 : x.n - y.n));
@@ -174,7 +176,7 @@ books.forEach((b, i) => b.w.forEach(([slug]) => (byWork[slug] ||= []).push(i)));
 
 const out = {
   v: 1,
-  note: `Built by scripts/build-tfr-editions.mjs from ${IN}. Do not edit by hand. Published translations of the library's works. Book keys: k kind (t translation, e edition of an English work, s contemporary), sb a contemporary book's type (biography, study, retelling), set [name, vol, of], pub publisher when not the series', td traditions, er eras, s series, n volume, t title, st subtitle, by authors, tr translators, y year, i13 ISBN-13, u Amazon link, c cover, w [work slug, coverage, which part, link label, reader page where the part begins (when it is inside a larger work)], sc Scripture ("book", "book.chapter" or "book.first-last"), tp topics (loci ids). byWork: work slug -> book indexes. bible: [slug, name, ot|nt|ap] for the books of the Bible the books treat, in canonical order. topics: [id, label, part] in loci order.`,
+  note: `Built by scripts/build-tfr-editions.mjs from ${IN}. Do not edit by hand. Published translations of the library's works. Book keys: k kind (t translation, e edition of an English work, s contemporary), sb a contemporary book's type (biography, study, retelling), set [name, vol, of], pub publisher when not the series', td traditions, er eras, s series, n volume, t title, st subtitle, by authors, tr translators, y year, i13 ISBN-13, u Amazon link, c cover, w [work slug, coverage, which part, link label, reader page where the part begins (when it is inside a larger work)], sc Scripture ("book", "book.chapter" or "book.first-last"), tp topics (loci ids), au library authors the book serves (their author pages). byWork: work slug -> book indexes. bible: [slug, name, ot|nt|ap] for the books of the Bible the books treat, in canonical order. topics: [id, label, part] in loci order.`,
   series,
   bible: [...usedBooks].map((k) => [k, BIBLE.get(k)]).sort((a, b) => a[1].i - b[1].i).map(([k, v]) => [k, v.name, v.i < 39 ? "ot" : v.i < 66 ? "nt" : "ap"]),
   topics: [...LOCI].filter(([id]) => usedTopics.has(id)).map(([id, [label, part]]) => [id, label, part]),
