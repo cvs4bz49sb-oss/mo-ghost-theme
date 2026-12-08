@@ -365,7 +365,7 @@
     function card(b, ts, h) {
       const href = safeUrl(b.u);
       const s = data.series[b.s];
-      const vol = [s ? (s.num === false ? s.short : `${s.short} ${b.n}`) : "", b.set ? `Volume ${b.set[1]}${b.set[2] ? ` of ${b.set[2]}` : ""}` : "", kindOf(b) === "s" ? SUB_ONE[b.sb] || "" : ""].filter(Boolean).join(" · ");
+      const vol = [s ? (s.num === false ? s.short : `${s.short} ${b.n}`) : "", b.set ? `Volume ${b.set[1]}${b.set[2] ? ` of ${b.set[2]}` : ""}` : "", b.fm === 1 ? "Children's" : kindOf(b) === "s" ? SUB_ONE[b.sb] || "" : ""].filter(Boolean).join(" · ");
       const cover = b.c
         ? `<a class="fr-ed-cover" href="${esc(href)}" target="_blank" rel="${relOf(href)}" tabindex="-1" aria-hidden="true"><img src="${esc(asset(b.c))}" width="${Number(b.cw)}" height="${Number(b.ch)}" alt="" loading="lazy" decoding="async"></a>`
         : "";

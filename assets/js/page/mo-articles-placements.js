@@ -143,7 +143,7 @@
   const SUB_WHY = { biography: "Biography", study: "Study", retelling: "Retelling" };
   function booksOnAuthor(d, name) {
     return d.books.filter((b) => (b.au || []).includes(name)).sort((x, y) => (x.k === "s") - (y.k === "s") || x.t.localeCompare(y.t))
-      .map((b) => bookItem(d, b, KIND_WHY[b.k] || SUB_WHY[b.sb] || ""));
+      .map((b) => bookItem(d, b, b.fm === 1 ? "Children's" : KIND_WHY[b.k] || SUB_WHY[b.sb] || ""));
   }
   function booksOnTopic(d, id) {
     return d.books.map((b) => [(b.tp || []).indexOf(id), b]).filter(([i]) => i >= 0).sort((x, y) => x[0] - y[0] || x[1].t.localeCompare(y[1].t)).map(([, b]) => bookItem(d, b, ""));
