@@ -291,10 +291,15 @@
      on Amazon. Grouped by series with no search; ?eq= and ?esort= keep the state. */
   // The books data (editions.json), fetched once for the Books tab, the Featured tab and the tab count. A failed fetch is tried again on the next call.
   let edP = null;
+  // The theme hash this script was loaded under (Ghost changes it on every deploy). The CDN keys editions.json on ?v= alone, and
+  // moDataUrl's hourly key served the pre-deploy shelf for up to an hour (Ian, 2026-12-07: removed books still showing).
+  const SELF_V = (() => {
+    try { const m = /[?&]v=([a-z0-9]+)/i.exec((document.currentScript && document.currentScript.src) || ""); return m ? m[1] : ""; } catch (e) { return ""; }
+  })();
   function loadEditions() {
     if (!edP) {
       const path = "/assets/data/faith-received/editions.json";
-      edP = fetch(window.moDataUrl ? window.moDataUrl(path) : path, { credentials: "omit" })
+      edP = fetch(SELF_V ? `${path}?v=${SELF_V}` : (window.moDataUrl ? window.moDataUrl(path) : path), { credentials: "omit" })
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => (d && Array.isArray(d.books) && d.series ? d : null))
         .catch(() => null)
