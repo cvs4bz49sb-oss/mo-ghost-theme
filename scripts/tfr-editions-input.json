@@ -274,6 +274,34 @@
       "p": "HarperOne",
       "num": false,
       "bucket": true
+    },
+    "gortlund": {
+      "t": "Gavin Ortlund",
+      "short": "Gavin Ortlund",
+      "p": "Crossway",
+      "num": false,
+      "bucket": true
+    },
+    "dortlund": {
+      "t": "Dane C. Ortlund",
+      "short": "Dane Ortlund",
+      "p": "Crossway",
+      "num": false,
+      "bucket": true
+    },
+    "chesterton": {
+      "t": "G. K. Chesterton",
+      "short": "G. K. Chesterton",
+      "p": "Ignatius Press",
+      "num": false,
+      "bucket": true
+    },
+    "lewis": {
+      "t": "C. S. Lewis",
+      "short": "C. S. Lewis",
+      "p": "HarperOne",
+      "num": false,
+      "bucket": true
     }
   },
   "books": [
@@ -40832,15 +40860,15 @@
       "pub": "Tyndale House",
       "trad": [],
       "era": [],
+      "cover": "guthrie-001.webp",
+      "cw": 240,
+      "ch": 361,
       "sc": [
         "job.1-2"
       ],
       "tp": [
         "de-providentia"
-      ],
-      "cover": "guthrie-001.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "guthrie-002",
@@ -40861,12 +40889,12 @@
       "pub": "Tyndale House",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-providentia"
-      ],
       "cover": "guthrie-002.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 361,
+      "tp": [
+        "de-providentia"
+      ]
     },
     {
       "id": "guthrie-003",
@@ -40887,15 +40915,15 @@
       "pub": "SaltRiver",
       "trad": [],
       "era": [],
+      "cover": "guthrie-003.webp",
+      "cw": 240,
+      "ch": 305,
       "sc": [
         "hebrews"
       ],
       "tp": [
         "de-fide"
-      ],
-      "cover": "guthrie-003.webp",
-      "cw": 240,
-      "ch": 305
+      ]
     },
     {
       "id": "guthrie-004",
@@ -40917,12 +40945,12 @@
       "pub": "Focus on the Family",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-novissimis"
-      ],
       "cover": "guthrie-004.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 361,
+      "tp": [
+        "de-novissimis"
+      ]
     },
     {
       "id": "guthrie-005",
@@ -40972,12 +41000,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/dee7679a9a868a162cb09a56bbf29509d16723d0.jpg",
-      "tp": [
-        "de-christo"
-      ],
       "cover": "guthrie-006.webp",
       "cw": 240,
-      "ch": 330
+      "ch": 330,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "guthrie-007",
@@ -41003,12 +41031,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/9ee9a0cc49ad8fbcef77aeb1798cb9a0b20e66cd.jpg",
-      "tp": [
-        "de-christo"
-      ],
       "cover": "guthrie-007.webp",
       "cw": 240,
-      "ch": 330
+      "ch": 330,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "guthrie-008",
@@ -41029,12 +41057,12 @@
       "pub": "Tyndale House",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-providentia"
-      ],
       "cover": "guthrie-008.webp",
       "cw": 240,
-      "ch": 370
+      "ch": 370,
+      "tp": [
+        "de-providentia"
+      ]
     },
     {
       "id": "guthrie-009",
@@ -41060,12 +41088,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/abb6b63a3e86dc25f148d4559921bbe5ca3f5fc9.jpg",
-      "tp": [
-        "de-providentia"
-      ],
       "cover": "guthrie-009.webp",
       "cw": 240,
-      "ch": 330
+      "ch": 330,
+      "tp": [
+        "de-providentia"
+      ]
     },
     {
       "id": "guthrie-010",
@@ -41086,12 +41114,12 @@
       "pub": "Tyndale House",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-christo"
-      ],
       "cover": "guthrie-010.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 361,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "guthrie-011",
@@ -41117,13 +41145,13 @@
       "trad": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/371a4df7924758dea7d90dbc0907990f751e629b.jpg",
+      "cover": "guthrie-011.webp",
+      "cw": 240,
+      "ch": 330,
       "tp": [
         "de-novissimis",
         "de-vita-aeterna"
-      ],
-      "cover": "guthrie-011.webp",
-      "cw": 240,
-      "ch": 330
+      ]
     },
     {
       "id": "guthrie-012",
@@ -41144,15 +41172,15 @@
       "trad": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/622f81c77cf59043272abbb3c3e19057f039f996.jpg",
+      "cover": "guthrie-012.webp",
+      "cw": 240,
+      "ch": 336,
       "sc": [
         "genesis"
       ],
       "tp": [
         "de-christo"
-      ],
-      "cover": "guthrie-012.webp",
-      "cw": 240,
-      "ch": 336
+      ]
     },
     {
       "id": "guthrie-013",
@@ -41173,6 +41201,9 @@
       "trad": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/5f8e17ceebde1f02712b65e356aa0d32010c585f.jpg",
+      "cover": "guthrie-013.webp",
+      "cw": 240,
+      "ch": 336,
       "sc": [
         "job",
         "psalms",
@@ -41182,10 +41213,7 @@
       ],
       "tp": [
         "de-christo"
-      ],
-      "cover": "guthrie-013.webp",
-      "cw": 240,
-      "ch": 336
+      ]
     },
     {
       "id": "guthrie-014",
@@ -41206,6 +41234,9 @@
       "trad": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/14a87ec5088139c4b5800af147eaffdea278835d.jpg",
+      "cover": "guthrie-014.webp",
+      "cw": 240,
+      "ch": 336,
       "sc": [
         "exodus",
         "leviticus",
@@ -41214,10 +41245,7 @@
       ],
       "tp": [
         "de-christo"
-      ],
-      "cover": "guthrie-014.webp",
-      "cw": 240,
-      "ch": 336
+      ]
     },
     {
       "id": "guthrie-015",
@@ -41238,12 +41266,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/91688152f427b3e2b0e8b520f13631b2699e7589.jpg",
-      "tp": [
-        "de-christo"
-      ],
       "cover": "guthrie-015.webp",
       "cw": 240,
-      "ch": 336
+      "ch": 336,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "guthrie-016",
@@ -41264,12 +41292,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/03303d925375e821b75bdb0073a8706ba79ffcd2.jpg",
-      "tp": [
-        "de-christo"
-      ],
       "cover": "guthrie-016.webp",
       "cw": 240,
-      "ch": 337
+      "ch": 337,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "guthrie-017",
@@ -41313,12 +41341,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/d6579d03753f757d400fb008c824f89a5894c556.jpg",
-      "tp": [
-        "de-novissimis"
-      ],
       "cover": "guthrie-018.webp",
       "cw": 240,
-      "ch": 303
+      "ch": 303,
+      "tp": [
+        "de-novissimis"
+      ]
     },
     {
       "id": "guthrie-019",
@@ -41339,12 +41367,12 @@
       "pub": "Tyndale Momentum",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-oratione"
-      ],
       "cover": "guthrie-019.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 361,
+      "tp": [
+        "de-oratione"
+      ]
     },
     {
       "id": "guthrie-020",
@@ -41365,13 +41393,13 @@
       "trad": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/c83ee5a4226acacc42307446200d463a3c722764.jpg",
+      "cover": "guthrie-020.webp",
+      "cw": 240,
+      "ch": 346,
       "tp": [
         "de-creatione",
         "de-vita-aeterna"
-      ],
-      "cover": "guthrie-020.webp",
-      "cw": 240,
-      "ch": 346
+      ]
     },
     {
       "id": "guthrie-021",
@@ -41400,12 +41428,12 @@
       "family": true,
       "trad": [],
       "era": [],
-      "tp": [
-        "de-oratione"
-      ],
       "cover": "guthrie-021.webp",
       "cw": 240,
-      "ch": 288
+      "ch": 288,
+      "tp": [
+        "de-oratione"
+      ]
     },
     {
       "id": "guthrie-022",
@@ -41426,12 +41454,12 @@
       "pub": "Tyndale Momentum",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-gratia"
-      ],
       "cover": "guthrie-022.webp",
       "cw": 240,
-      "ch": 361
+      "ch": 361,
+      "tp": [
+        "de-gratia"
+      ]
     },
     {
       "id": "guthrie-023",
@@ -41452,12 +41480,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/44c548d1ec0c0ee25e3f850c2506ca9cd765b604.jpg",
-      "tp": [
-        "de-christo"
-      ],
       "cover": "guthrie-023.webp",
       "cw": 240,
-      "ch": 344
+      "ch": 344,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "guthrie-024",
@@ -41502,12 +41530,12 @@
       "pub": "10Publishing",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-oratione"
-      ],
       "cover": "guthrie-025.webp",
       "cw": 240,
-      "ch": 341
+      "ch": 341,
+      "tp": [
+        "de-oratione"
+      ]
     },
     {
       "id": "guthrie-026",
@@ -41528,15 +41556,15 @@
       "trad": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/94e9fac7cfd9c84e4d1720ad1e2a5953992fe951.jpg",
+      "cover": "guthrie-026.webp",
+      "cw": 240,
+      "ch": 336,
       "sc": [
         "revelation"
       ],
       "tp": [
         "de-novissimis"
-      ],
-      "cover": "guthrie-026.webp",
-      "cw": 240,
-      "ch": 336
+      ]
     },
     {
       "id": "guthrie-027",
@@ -41619,15 +41647,15 @@
       "trad": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/c06f5c8d14f7074d3c4b9246691ccec31d5ed71d.jpg",
+      "cover": "guthrie-029.webp",
+      "cw": 240,
+      "ch": 337,
       "sc": [
         "acts"
       ],
       "tp": [
         "de-ecclesia"
-      ],
-      "cover": "guthrie-029.webp",
-      "cw": 240,
-      "ch": 337
+      ]
     },
     {
       "id": "guthrie-030",
@@ -41648,15 +41676,15 @@
       "trad": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/aa896a33152ed147abbf814ec9edcbb5ac255569.jpg",
+      "cover": "guthrie-030.webp",
+      "cw": 240,
+      "ch": 344,
       "sc": [
         "acts"
       ],
       "tp": [
         "de-ecclesia"
-      ],
-      "cover": "guthrie-030.webp",
-      "cw": 240,
-      "ch": 344
+      ]
     },
     {
       "id": "guthrie-031",
@@ -41677,12 +41705,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/5b18c6ad283950ce3fcc16f77165de1f89fd2c1a.jpg",
-      "tp": [
-        "de-christo"
-      ],
       "cover": "guthrie-031.webp",
       "cw": 240,
-      "ch": 338
+      "ch": 338,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "nouwen-001",
@@ -41702,13 +41730,13 @@
       "sub": "study",
       "trad": [],
       "era": [],
+      "cover": "nouwen-001.webp",
+      "cw": 240,
+      "ch": 365,
       "tp": [
         "de-homine",
         "de-ecclesia"
-      ],
-      "cover": "nouwen-001.webp",
-      "cw": 240,
-      "ch": 365
+      ]
     },
     {
       "id": "nouwen-002",
@@ -41730,12 +41758,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780385126168",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "nouwen-002.webp",
       "cw": 240,
-      "ch": 353
+      "ch": 353,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "nouwen-003",
@@ -41757,12 +41785,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824521493.jpg",
-      "tp": [
-        "de-oratione"
-      ],
       "cover": "nouwen-003.webp",
       "cw": 240,
-      "ch": 356
+      "ch": 356,
+      "tp": [
+        "de-oratione"
+      ]
     },
     {
       "id": "nouwen-004",
@@ -41784,12 +41812,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780385148030",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "nouwen-004.webp",
       "cw": 240,
-      "ch": 362
+      "ch": 362,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "nouwen-005",
@@ -41810,12 +41838,12 @@
       "pub": "Ave Maria Press",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-oratione"
-      ],
       "cover": "nouwen-005.webp",
       "cw": 240,
-      "ch": 337
+      "ch": 337,
+      "tp": [
+        "de-oratione"
+      ]
     },
     {
       "id": "nouwen-006",
@@ -41838,13 +41866,13 @@
       "trad": [],
       "era": [],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780385009188",
+      "cover": "nouwen-006.webp",
+      "cw": 240,
+      "ch": 373,
       "tp": [
         "de-homine",
         "de-novissimis"
-      ],
-      "cover": "nouwen-006.webp",
-      "cw": 240,
-      "ch": 373
+      ]
     },
     {
       "id": "nouwen-007",
@@ -41865,13 +41893,13 @@
       "pub": "Ave Maria Press",
       "trad": [],
       "era": [],
+      "cover": "nouwen-007.webp",
+      "cw": 240,
+      "ch": 337,
       "tp": [
         "de-oratione",
         "de-sanctificatione"
-      ],
-      "cover": "nouwen-007.webp",
-      "cw": 240,
-      "ch": 337
+      ]
     },
     {
       "id": "nouwen-008",
@@ -41893,13 +41921,13 @@
       "trad": [],
       "era": [],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780385236829",
+      "cover": "nouwen-008.webp",
+      "cw": 240,
+      "ch": 359,
       "tp": [
         "de-sanctificatione",
         "de-oratione"
-      ],
-      "cover": "nouwen-008.webp",
-      "cw": 240,
-      "ch": 359
+      ]
     },
     {
       "id": "nouwen-009",
@@ -41921,12 +41949,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780385174466",
-      "tp": [
-        "de-oratione"
-      ],
       "cover": "nouwen-009.webp",
       "cw": 240,
-      "ch": 369
+      "ch": 369,
+      "tp": [
+        "de-oratione"
+      ]
     },
     {
       "id": "nouwen-010",
@@ -41946,13 +41974,13 @@
       "sub": "study",
       "trad": [],
       "era": [],
+      "cover": "nouwen-010.webp",
+      "cw": 240,
+      "ch": 371,
       "tp": [
         "de-ecclesia",
         "de-oratione"
-      ],
-      "cover": "nouwen-010.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "nouwen-011",
@@ -41974,13 +42002,13 @@
       "trad": [],
       "era": [],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780385499996",
+      "cover": "nouwen-011.webp",
+      "cw": 240,
+      "ch": 369,
       "tp": [
         "de-oratione",
         "de-sanctificatione"
-      ],
-      "cover": "nouwen-011.webp",
-      "cw": 240,
-      "ch": 369
+      ]
     },
     {
       "id": "nouwen-012",
@@ -42002,12 +42030,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780385503891",
-      "tp": [
-        "de-oratione"
-      ],
       "cover": "nouwen-012.webp",
       "cw": 240,
-      "ch": 363
+      "ch": 363,
+      "tp": [
+        "de-oratione"
+      ]
     },
     {
       "id": "nouwen-013",
@@ -42027,16 +42055,16 @@
       "sub": "study",
       "trad": [],
       "era": [],
+      "cover": "nouwen-013.webp",
+      "cw": 240,
+      "ch": 347,
       "sc": [
         "matthew.6"
       ],
       "tp": [
         "de-sanctificatione",
         "de-oratione"
-      ],
-      "cover": "nouwen-013.webp",
-      "cw": 240,
-      "ch": 347
+      ]
     },
     {
       "id": "nouwen-014",
@@ -42067,12 +42095,12 @@
       ],
       "era": [],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780345463357",
-      "tp": [
-        "de-oratione"
-      ],
       "cover": "nouwen-014.webp",
       "cw": 240,
-      "ch": 341
+      "ch": 341,
+      "tp": [
+        "de-oratione"
+      ]
     },
     {
       "id": "nouwen-015",
@@ -42092,12 +42120,12 @@
       "sub": "study",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-novissimis"
-      ],
       "cover": "nouwen-015.webp",
       "cw": 240,
-      "ch": 368
+      "ch": 368,
+      "tp": [
+        "de-novissimis"
+      ]
     },
     {
       "id": "nouwen-016",
@@ -42121,13 +42149,13 @@
       "trad": [],
       "era": [],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780385517522",
+      "cover": "nouwen-016.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-virtutibus",
         "de-sanctificatione"
-      ],
-      "cover": "nouwen-016.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "nouwen-017",
@@ -42195,13 +42223,13 @@
       "trad": [],
       "era": [],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780385236287",
+      "cover": "nouwen-019.webp",
+      "cw": 240,
+      "ch": 360,
       "tp": [
         "de-virtutibus",
         "de-sanctificatione"
-      ],
-      "cover": "nouwen-019.webp",
-      "cw": 240,
-      "ch": 360
+      ]
     },
     {
       "id": "nouwen-020",
@@ -42222,12 +42250,12 @@
       "pub": "Ave Maria Press",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-oratione"
-      ],
       "cover": "nouwen-020.webp",
       "cw": 240,
-      "ch": 337
+      "ch": 337,
+      "tp": [
+        "de-oratione"
+      ]
     },
     {
       "id": "nouwen-021",
@@ -42247,12 +42275,12 @@
       "sub": "study",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-christo"
-      ],
       "cover": "nouwen-021.webp",
       "cw": 240,
-      "ch": 369
+      "ch": 369,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "nouwen-022",
@@ -42297,13 +42325,13 @@
       "pub": "Ave Maria Press",
       "trad": [],
       "era": [],
+      "cover": "nouwen-023.webp",
+      "cw": 240,
+      "ch": 340,
       "tp": [
         "de-christo",
         "de-oratione"
-      ],
-      "cover": "nouwen-023.webp",
-      "cw": 240,
-      "ch": 340
+      ]
     },
     {
       "id": "nouwen-024",
@@ -42325,16 +42353,16 @@
       "trad": [],
       "era": [],
       "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824512590.jpg",
+      "cover": "nouwen-024.webp",
+      "cw": 240,
+      "ch": 348,
       "sc": [
         "matthew.4",
         "john.21"
       ],
       "tp": [
         "de-ecclesia"
-      ],
-      "cover": "nouwen-024.webp",
-      "cw": 240,
-      "ch": 348
+      ]
     },
     {
       "id": "nouwen-025",
@@ -42356,12 +42384,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824519612.jpg",
-      "tp": [
-        "de-novissimis"
-      ],
       "cover": "nouwen-025.webp",
       "cw": 240,
-      "ch": 349
+      "ch": 349,
+      "tp": [
+        "de-novissimis"
+      ]
     },
     {
       "id": "nouwen-026",
@@ -42389,12 +42417,12 @@
       "pub": "Orbis Books",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-christo"
-      ],
       "cover": "nouwen-026.webp",
       "cw": 240,
-      "ch": 389
+      "ch": 389,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "nouwen-027",
@@ -42416,13 +42444,13 @@
       "trad": [],
       "era": [],
       "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824519865.jpg",
+      "cover": "nouwen-027.webp",
+      "cw": 240,
+      "ch": 359,
       "tp": [
         "de-sanctificatione",
         "de-gratia"
-      ],
-      "cover": "nouwen-027.webp",
-      "cw": 240,
-      "ch": 359
+      ]
     },
     {
       "id": "nouwen-028",
@@ -42444,13 +42472,13 @@
       "trad": [],
       "era": [],
       "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824513535.jpg",
+      "cover": "nouwen-028.webp",
+      "cw": 240,
+      "ch": 354,
       "tp": [
         "repentance",
         "de-sanctificatione"
-      ],
-      "cover": "nouwen-028.webp",
-      "cw": 240,
-      "ch": 354
+      ]
     },
     {
       "id": "nouwen-029",
@@ -42472,16 +42500,16 @@
       "trad": [],
       "era": [],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780385473071",
+      "cover": "nouwen-029.webp",
+      "cw": 240,
+      "ch": 362,
       "sc": [
         "luke.15"
       ],
       "tp": [
         "repentance",
         "de-gratia"
-      ],
-      "cover": "nouwen-029.webp",
-      "cw": 240,
-      "ch": 362
+      ]
     },
     {
       "id": "nouwen-030",
@@ -42503,12 +42531,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824519674.jpg",
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "nouwen-030.webp",
       "cw": 240,
-      "ch": 350
+      "ch": 350,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "nouwen-031",
@@ -42528,12 +42556,12 @@
       "sub": "study",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-novissimis"
-      ],
       "cover": "nouwen-031.webp",
       "cw": 240,
-      "ch": 417
+      "ch": 417,
+      "tp": [
+        "de-novissimis"
+      ]
     },
     {
       "id": "nouwen-032",
@@ -42581,12 +42609,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2026/05/9780824520014_cover_R2.jpg",
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "nouwen-033.webp",
       "cw": 240,
-      "ch": 354
+      "ch": 354,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "nouwen-034",
@@ -42608,12 +42636,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2026/05/9780824520021_cover_R2.jpg",
-      "tp": [
-        "de-virtutibus"
-      ],
       "cover": "nouwen-034.webp",
       "cw": 240,
-      "ch": 354
+      "ch": 354,
+      "tp": [
+        "de-virtutibus"
+      ]
     },
     {
       "id": "nouwen-035",
@@ -42635,12 +42663,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2026/05/9780824520038_cover_R2.jpg",
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "nouwen-035.webp",
       "cw": 240,
-      "ch": 357
+      "ch": 357,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "nouwen-036",
@@ -42662,15 +42690,15 @@
       "trad": [],
       "era": [],
       "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2026/05/9780824520007_cover_R2.jpg",
+      "cover": "nouwen-036.webp",
+      "cw": 240,
+      "ch": 353,
       "sc": [
         "luke.1"
       ],
       "tp": [
         "de-sanctificatione"
-      ],
-      "cover": "nouwen-036.webp",
-      "cw": 240,
-      "ch": 353
+      ]
     },
     {
       "id": "nouwen-037",
@@ -42691,15 +42719,15 @@
       "pub": "Ave Maria Press",
       "trad": [],
       "era": [],
+      "cover": "nouwen-037.webp",
+      "cw": 240,
+      "ch": 338,
       "sc": [
         "matthew.20"
       ],
       "tp": [
         "de-sanctificatione"
-      ],
-      "cover": "nouwen-037.webp",
-      "cw": 240,
-      "ch": 338
+      ]
     },
     {
       "id": "nouwen-038",
@@ -42721,12 +42749,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780385483483",
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "nouwen-038.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "nouwen-039",
@@ -42769,12 +42797,12 @@
       "sub": "study",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "nouwen-040.webp",
       "cw": 240,
-      "ch": 326
+      "ch": 326,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "nouwen-041",
@@ -42802,12 +42830,12 @@
       "pub": "Orbis Books",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "nouwen-041.webp",
       "cw": 240,
-      "ch": 378
+      "ch": 378,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "nouwen-042",
@@ -42859,13 +42887,13 @@
       "pub": "Orbis Books",
       "trad": [],
       "era": [],
+      "cover": "nouwen-043.webp",
+      "cw": 240,
+      "ch": 394,
       "tp": [
         "de-virtutibus",
         "de-magistratu"
-      ],
-      "cover": "nouwen-043.webp",
-      "cw": 240,
-      "ch": 394
+      ]
     },
     {
       "id": "nouwen-044",
@@ -42894,12 +42922,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824524937.jpg",
-      "tp": [
-        "de-oratione"
-      ],
       "cover": "nouwen-044.webp",
       "cw": 240,
-      "ch": 352
+      "ch": 352,
+      "tp": [
+        "de-oratione"
+      ]
     },
     {
       "id": "nouwen-045",
@@ -42921,13 +42949,13 @@
       "trad": [],
       "era": [],
       "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824521653.jpg",
+      "cover": "nouwen-045.webp",
+      "cw": 240,
+      "ch": 358,
       "tp": [
         "de-sanctificatione",
         "de-novissimis"
-      ],
-      "cover": "nouwen-045.webp",
-      "cw": 240,
-      "ch": 358
+      ]
     },
     {
       "id": "nouwen-046",
@@ -42955,12 +42983,12 @@
       "pub": "Orbis Books",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-christo"
-      ],
       "cover": "nouwen-046.webp",
       "cw": 240,
-      "ch": 296
+      "ch": 296,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "nouwen-047",
@@ -42988,13 +43016,13 @@
       "pub": "Thomas Nelson",
       "trad": [],
       "era": [],
+      "cover": "nouwen-047.webp",
+      "cw": 240,
+      "ch": 369,
       "tp": [
         "de-sanctificatione",
         "de-providentia"
-      ],
-      "cover": "nouwen-047.webp",
-      "cw": 240,
-      "ch": 369
+      ]
     },
     {
       "id": "nouwen-048",
@@ -43024,12 +43052,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824519858.jpg",
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "nouwen-048.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "nouwen-049",
@@ -43050,12 +43078,12 @@
       "pub": "Upper Room Books",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "nouwen-049.webp",
       "cw": 240,
-      "ch": 410
+      "ch": 410,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "nouwen-050",
@@ -43076,12 +43104,12 @@
       "pub": "Liguori Publications",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-christo"
-      ],
       "cover": "nouwen-050.webp",
       "cw": 240,
-      "ch": 365
+      "ch": 365,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "nouwen-051",
@@ -43102,13 +43130,13 @@
       "pub": "Liguori Publications",
       "trad": [],
       "era": [],
+      "cover": "nouwen-051.webp",
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-christo",
         "repentance"
-      ],
-      "cover": "nouwen-051.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "nouwen-052",
@@ -43129,13 +43157,13 @@
       "pub": "Orbis Books",
       "trad": [],
       "era": [],
+      "cover": "nouwen-052.webp",
+      "cw": 240,
+      "ch": 369,
       "tp": [
         "de-virtutibus",
         "de-oratione"
-      ],
-      "cover": "nouwen-052.webp",
-      "cw": 240,
-      "ch": 369
+      ]
     },
     {
       "id": "nouwen-053",
@@ -43157,13 +43185,13 @@
       "trad": [],
       "era": [],
       "cover_src": "https://crossroadpublishing.com/wp-content/uploads/2021/02/9780824522094-663x1024.jpg",
+      "cover": "nouwen-053.webp",
+      "cw": 240,
+      "ch": 371,
       "tp": [
         "de-novissimis",
         "de-resurrectione"
-      ],
-      "cover": "nouwen-053.webp",
-      "cw": 240,
-      "ch": 371
+      ]
     },
     {
       "id": "nouwen-054",
@@ -43185,13 +43213,13 @@
       "sub": "study",
       "trad": [],
       "era": [],
+      "cover": "nouwen-054.webp",
+      "cw": 240,
+      "ch": 362,
       "tp": [
         "de-sanctificatione",
         "de-oratione"
-      ],
-      "cover": "nouwen-054.webp",
-      "cw": 240,
-      "ch": 362
+      ]
     },
     {
       "id": "nouwen-055",
@@ -43213,12 +43241,12 @@
       "pub": "Eerdmans",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "nouwen-055.webp",
       "cw": 240,
-      "ch": 351
+      "ch": 351,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "nouwen-056",
@@ -43239,16 +43267,16 @@
       "pub": "Orbis Books",
       "trad": [],
       "era": [],
+      "cover": "nouwen-056.webp",
+      "cw": 240,
+      "ch": 337,
       "sc": [
         "philippians.2"
       ],
       "tp": [
         "de-christo",
         "de-sanctificatione"
-      ],
-      "cover": "nouwen-056.webp",
-      "cw": 240,
-      "ch": 337
+      ]
     },
     {
       "id": "nouwen-057",
@@ -43276,12 +43304,12 @@
       "pub": "Seabury Books",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-oratione"
-      ],
       "cover": "nouwen-057.webp",
       "cw": 240,
-      "ch": 344
+      "ch": 344,
+      "tp": [
+        "de-oratione"
+      ]
     },
     {
       "id": "nouwen-058",
@@ -43303,16 +43331,16 @@
       "trad": [],
       "era": [],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780385524445",
+      "cover": "nouwen-058.webp",
+      "cw": 240,
+      "ch": 314,
       "sc": [
         "luke.15"
       ],
       "tp": [
         "repentance",
         "de-gratia"
-      ],
-      "cover": "nouwen-058.webp",
-      "cw": 240,
-      "ch": 314
+      ]
     },
     {
       "id": "nouwen-059",
@@ -43341,12 +43369,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9781590306642",
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "nouwen-059.webp",
       "cw": 240,
-      "ch": 382
+      "ch": 382,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "nouwen-060",
@@ -43367,12 +43395,12 @@
       "pub": "Ave Maria Press",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-novissimis"
-      ],
       "cover": "nouwen-060.webp",
       "cw": 240,
-      "ch": 337
+      "ch": 337,
+      "tp": [
+        "de-novissimis"
+      ]
     },
     {
       "id": "nouwen-061",
@@ -43394,12 +43422,12 @@
       "sub": "study",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "nouwen-061.webp",
       "cw": 240,
-      "ch": 362
+      "ch": 362,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "nouwen-062",
@@ -43420,12 +43448,12 @@
       "pub": "Upper Room Books",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-virtutibus"
-      ],
       "cover": "nouwen-062.webp",
       "cw": 240,
-      "ch": 384
+      "ch": 384,
+      "tp": [
+        "de-virtutibus"
+      ]
     },
     {
       "id": "nouwen-063",
@@ -43446,16 +43474,16 @@
       "pub": "Upper Room Books",
       "trad": [],
       "era": [],
+      "cover": "nouwen-063.webp",
+      "cw": 240,
+      "ch": 384,
       "sc": [
         "luke.15"
       ],
       "tp": [
         "repentance",
         "de-gratia"
-      ],
-      "cover": "nouwen-063.webp",
-      "cw": 240,
-      "ch": 384
+      ]
     },
     {
       "id": "nouwen-064",
@@ -43476,13 +43504,13 @@
       "pub": "Upper Room Books",
       "trad": [],
       "era": [],
+      "cover": "nouwen-064.webp",
+      "cw": 240,
+      "ch": 414,
       "tp": [
         "de-sanctificatione",
         "de-oratione"
-      ],
-      "cover": "nouwen-064.webp",
-      "cw": 240,
-      "ch": 414
+      ]
     },
     {
       "id": "nouwen-065",
@@ -43504,13 +43532,13 @@
       "sub": "study",
       "trad": [],
       "era": [],
+      "cover": "nouwen-065.webp",
+      "cw": 240,
+      "ch": 386,
       "tp": [
         "de-sanctificatione",
         "de-spiritu-sancto"
-      ],
-      "cover": "nouwen-065.webp",
-      "cw": 240,
-      "ch": 386
+      ]
     },
     {
       "id": "nouwen-066",
@@ -43539,12 +43567,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780525573951",
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "nouwen-066.webp",
       "cw": 240,
-      "ch": 370
+      "ch": 370,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "nouwen-067",
@@ -43564,13 +43592,13 @@
       "sub": "study",
       "trad": [],
       "era": [],
+      "cover": "nouwen-067.webp",
+      "cw": 240,
+      "ch": 361,
       "tp": [
         "de-sanctificatione",
         "de-oratione"
-      ],
-      "cover": "nouwen-067.webp",
-      "cw": 240,
-      "ch": 361
+      ]
     },
     {
       "id": "nouwen-068",
@@ -43599,12 +43627,12 @@
       "trad": [],
       "era": [],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9780593443873",
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "nouwen-068.webp",
       "cw": 240,
-      "ch": 357
+      "ch": 357,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "nouwen-069",
@@ -43627,12 +43655,12 @@
       "pub": "Upper Room Books",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "nouwen-069.webp",
       "cw": 240,
-      "ch": 315
+      "ch": 315,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "nouwen-070",
@@ -43661,13 +43689,13 @@
       "trad": [],
       "era": [],
       "cover_src": "https://images.penguinrandomhouse.com/cover/9781101906415",
+      "cover": "nouwen-070.webp",
+      "cw": 240,
+      "ch": 363,
       "tp": [
         "de-sanctificatione",
         "de-christo"
-      ],
-      "cover": "nouwen-070.webp",
-      "cw": 240,
-      "ch": 363
+      ]
     },
     {
       "id": "nouwen-071",
@@ -43688,12 +43716,12 @@
       "pub": "Ave Maria Press",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-sanctificatione"
-      ],
       "cover": "nouwen-071.webp",
       "cw": 240,
-      "ch": 335
+      "ch": 335,
+      "tp": [
+        "de-sanctificatione"
+      ]
     },
     {
       "id": "nouwen-072",
@@ -43714,13 +43742,13 @@
       "sub": "study",
       "trad": [],
       "era": [],
+      "cover": "nouwen-072.webp",
+      "cw": 240,
+      "ch": 364,
       "tp": [
         "de-novissimis",
         "de-fide"
-      ],
-      "cover": "nouwen-072.webp",
-      "cw": 240,
-      "ch": 364
+      ]
     },
     {
       "id": "nouwen-073",
@@ -43748,12 +43776,12 @@
       "pub": "IVP Formatio",
       "trad": [],
       "era": [],
-      "tp": [
-        "de-virtutibus"
-      ],
       "cover": "nouwen-073.webp",
       "cw": 240,
-      "ch": 337
+      "ch": 337,
+      "tp": [
+        "de-virtutibus"
+      ]
     },
     {
       "id": "nouwen-074",
@@ -43775,6 +43803,3136 @@
       "trad": [],
       "era": [],
       "cover": "nouwen-074.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "gortlund-001",
+      "s": "gortlund",
+      "n": 1,
+      "t": "1–2 Kings",
+      "st": "A 12-Week Study",
+      "by": [
+        "Gavin Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9781433553707",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/486956254a4dba02e9b1bdc21f293b6ad4ba71fe.jpg",
+      "cover": "gortlund-001.webp",
+      "cw": 240,
+      "ch": 336,
+      "sc": [
+        "1-kings",
+        "2-kings"
+      ],
+      "tp": [
+        "de-religione"
+      ]
+    },
+    {
+      "id": "gortlund-002",
+      "s": "gortlund",
+      "n": 2,
+      "t": "Theological Retrieval for Evangelicals",
+      "st": "Why We Need Our Past to Have a Future",
+      "by": [
+        "Gavin Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9781433565267",
+      "works": [
+        {
+          "w": "pld-5286",
+          "c": "about",
+          "r": "",
+          "l": "Pastoral Rule"
+        },
+        {
+          "w": "pld-433",
+          "c": "about",
+          "r": "",
+          "l": "Why God Became Man"
+        },
+        {
+          "w": "pg-2880",
+          "c": "about",
+          "r": "",
+          "l": "On the Incarnation"
+        },
+        {
+          "w": "pg-2847",
+          "c": "about",
+          "r": "",
+          "l": "Against Heresies"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic",
+        "medieval"
+      ],
+      "cover_src": "https://static.crossway.org/studio-files/media/1aceffb3ad847a5a33c2f3d5530a73b3cbf122e5.jpg",
+      "cover": "gortlund-002.webp",
+      "cw": 240,
+      "ch": 336,
+      "tp": [
+        "prolegomena",
+        "de-attributis-distinctio",
+        "de-christo"
+      ]
+    },
+    {
+      "id": "gortlund-003",
+      "s": "gortlund",
+      "n": 3,
+      "t": "Anselm's Pursuit of Joy",
+      "st": "A Commentary on the Proslogion",
+      "by": [
+        "Gavin Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9780813240510",
+      "works": [
+        {
+          "w": "pld-459",
+          "c": "about",
+          "r": "",
+          "l": "Proslogion"
+        }
+      ],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Catholic University of America Press",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover": "gortlund-003.webp",
+      "cw": 240,
+      "ch": 361,
+      "tp": [
+        "de-existentia-dei",
+        "de-attributis-distinctio"
+      ]
+    },
+    {
+      "id": "gortlund-004",
+      "s": "gortlund",
+      "n": 4,
+      "t": "Finding the Right Hills to Die On",
+      "st": "The Case for Theological Triage",
+      "by": [
+        "Gavin Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781433567421",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/a70806ca7607b191149173e76b3c274110b89b44.jpg",
+      "cover": "gortlund-004.webp",
+      "cw": 240,
+      "ch": 344,
+      "tp": [
+        "prolegomena",
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "gortlund-005",
+      "s": "gortlund",
+      "n": 5,
+      "t": "Why God Makes Sense in a World That Doesn't",
+      "st": "The Beauty of Christian Theism",
+      "by": [
+        "Gavin Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781540964090",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Baker Academic",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0627/8532/3085/files/9781540964090.jpg?v=1771964696",
+      "cover": "gortlund-005.webp",
+      "cw": 240,
+      "ch": 371,
+      "tp": [
+        "de-existentia-dei"
+      ]
+    },
+    {
+      "id": "gortlund-006",
+      "s": "gortlund",
+      "n": 6,
+      "t": "Humility",
+      "st": "The Joy of Self-Forgetfulness",
+      "by": [
+        "Gavin Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781433582301",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/aaa334f9a409d68879901d5a8f1dc34395b3bbd2.jpg",
+      "cover": "gortlund-006.webp",
+      "cw": 240,
+      "ch": 312,
+      "tp": [
+        "de-virtutibus",
+        "de-sanctificatione"
+      ]
+    },
+    {
+      "id": "gortlund-007",
+      "s": "gortlund",
+      "n": 7,
+      "t": "What It Means to Be Protestant",
+      "st": "The Case for an Always-Reforming Church",
+      "by": [
+        "Gavin Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9780310156321",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Reflective",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/products/9780310156321_image-1.jpg",
+      "cover": "gortlund-007.webp",
+      "cw": 240,
+      "ch": 366,
+      "tp": [
+        "de-ecclesia",
+        "de-scriptura"
+      ]
+    },
+    {
+      "id": "gortlund-008",
+      "s": "gortlund",
+      "n": 8,
+      "t": "The Art of Disagreeing",
+      "st": "How to Keep Calm and Stay Friends in Hard Conversations",
+      "by": [
+        "Gavin Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781802541403",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "The Good Book Company",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://d3d7wiqvcv31di.cloudfront.net/img/1gmkR42hk6IKGEEEGSjI1xWr6dVsYng4d/w700h500.de7f2404.36ac6421.webp",
+      "cover": "gortlund-008.webp",
+      "cw": 240,
+      "ch": 369,
+      "tp": [
+        "de-virtutibus"
+      ]
+    },
+    {
+      "id": "gortlund-009",
+      "s": "gortlund",
+      "n": 9,
+      "t": "Why Christianity Makes Sense",
+      "st": "A Book About Jesus, the Mysteries of the World, and the Longings in Your Heart",
+      "by": [
+        "Gavin Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9780310182207",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310182207_c25124cf117d5566842eaaf05a27d036.jpg",
+      "cover": "gortlund-009.webp",
+      "cw": 240,
+      "ch": 366,
+      "tp": [
+        "de-existentia-dei",
+        "de-christo"
+      ]
+    },
+    {
+      "id": "dortlund-001",
+      "s": "dortlund",
+      "n": 1,
+      "t": "A New Inner Relish",
+      "st": "Christian Motivation in the Thought of Jonathan Edwards",
+      "by": [
+        "Dane C. Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2008,
+      "isbn13": "9781845503499",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Christian Focus",
+      "trad": [],
+      "era": [],
+      "cover": "dortlund-001.webp",
+      "cw": 240,
+      "ch": 386,
+      "tp": [
+        "de-sanctificatione",
+        "de-gratia"
+      ]
+    },
+    {
+      "id": "dortlund-002",
+      "s": "dortlund",
+      "n": 2,
+      "t": "Zeal without Knowledge",
+      "st": "The Concept of Zeal in Romans 10, Galatians 1, and Philippians 3",
+      "by": [
+        "Dane C. Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780567459084",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "T&T Clark",
+      "trad": [],
+      "era": [],
+      "cover": "dortlund-002.webp",
+      "cw": 240,
+      "ch": 356,
+      "sc": [
+        "romans.10",
+        "galatians.1",
+        "philippians.3"
+      ],
+      "tp": [
+        "de-lege",
+        "de-justificatione"
+      ]
+    },
+    {
+      "id": "dortlund-003",
+      "s": "dortlund",
+      "n": 3,
+      "t": "Mark",
+      "st": "A 12-Week Study",
+      "by": [
+        "Dane C. Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2013,
+      "isbn13": "9781433533716",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/9e066091924929acc9b6bfab0041d6d81d1c7f90.jpg",
+      "cover": "dortlund-003.webp",
+      "cw": 240,
+      "ch": 336,
+      "sc": [
+        "mark"
+      ],
+      "tp": [
+        "de-christo"
+      ]
+    },
+    {
+      "id": "dortlund-004",
+      "s": "dortlund",
+      "n": 4,
+      "t": "2 Corinthians",
+      "st": "A 12-Week Study",
+      "by": [
+        "Dane C. Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9781433547928",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/4fd6974ec149fb032330650006b6f44331ee2342.jpg",
+      "cover": "dortlund-004.webp",
+      "cw": 240,
+      "ch": 336,
+      "sc": [
+        "2-corinthians"
+      ],
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "dortlund-005",
+      "s": "dortlund",
+      "n": 5,
+      "t": "Gentle and Lowly",
+      "st": "The Heart of Christ for Sinners and Sufferers",
+      "by": [
+        "Dane C. Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781433566134",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/f2a2b3eb5b4dd66372e942a49efcc036dcbce03c.jpg",
+      "cover": "dortlund-005.webp",
+      "cw": 240,
+      "ch": 348,
+      "sc": [
+        "matthew.11"
+      ],
+      "tp": [
+        "de-christo",
+        "de-gratia"
+      ]
+    },
+    {
+      "id": "dortlund-006",
+      "s": "dortlund",
+      "n": 6,
+      "t": "Deeper",
+      "st": "Real Change for Real Sinners",
+      "by": [
+        "Dane C. Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433573996",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/9027748f1d7b82e29c6bdb5954a80d3d83865346.jpg",
+      "cover": "dortlund-006.webp",
+      "cw": 240,
+      "ch": 408,
+      "tp": [
+        "de-sanctificatione",
+        "de-gratia"
+      ]
+    },
+    {
+      "id": "dortlund-007",
+      "s": "dortlund",
+      "n": 7,
+      "t": "How Does God Change Us?",
+      "st": "",
+      "by": [
+        "Dane C. Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433574030",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/a75e3bad5f28ed537063c046bf4742d313c7cd1e.jpg",
+      "cover": "dortlund-007.webp",
+      "cw": 240,
+      "ch": 312,
+      "tp": [
+        "de-sanctificatione"
+      ]
+    },
+    {
+      "id": "dortlund-008",
+      "s": "dortlund",
+      "n": 8,
+      "t": "In the Lord I Take Refuge",
+      "st": "150 Daily Devotions through the Psalms",
+      "by": [
+        "Dane C. Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433577703",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/35acc1907c3209f17b6bede5e5ec4fa9f7a16d62.jpg",
+      "cover": "dortlund-008.webp",
+      "cw": 240,
+      "ch": 336,
+      "sc": [
+        "psalms"
+      ],
+      "tp": [
+        "de-oratione"
+      ]
+    },
+    {
+      "id": "dortlund-009",
+      "s": "dortlund",
+      "n": 9,
+      "t": "Gentle and Lowly Study Guide",
+      "st": "",
+      "by": [
+        "Dane C. Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781433580130",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/573f1ac072c02613392105d6d1ae88c620e0c859.jpg",
+      "cover": "dortlund-009.webp",
+      "cw": 240,
+      "ch": 344,
+      "sc": [
+        "matthew.11"
+      ],
+      "tp": [
+        "de-christo",
+        "de-gratia"
+      ]
+    },
+    {
+      "id": "dortlund-010",
+      "s": "dortlund",
+      "n": 10,
+      "t": "Surprised by Jesus",
+      "st": "Subversive Grace in the Four Gospels",
+      "by": [
+        "Dane C. Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781783973163",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Evangelical Press",
+      "trad": [],
+      "era": [],
+      "cover": "dortlund-010.webp",
+      "cw": 240,
+      "ch": 378,
+      "sc": [
+        "matthew",
+        "mark",
+        "luke",
+        "john"
+      ],
+      "tp": [
+        "de-christo",
+        "de-gratia"
+      ]
+    },
+    {
+      "id": "dortlund-011",
+      "s": "dortlund",
+      "n": 11,
+      "t": "Is Hell Real?",
+      "st": "",
+      "by": [
+        "Dane C. Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781433578632",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/5b276cc3f8ba407fb1e0fde33a7b5b9bcad2dc8c.jpg",
+      "cover": "dortlund-011.webp",
+      "cw": 240,
+      "ch": 392,
+      "tp": [
+        "de-novissimis"
+      ]
+    },
+    {
+      "id": "dortlund-012",
+      "s": "dortlund",
+      "n": 12,
+      "t": "Deeper Study Guide",
+      "st": "Real Change for Real Sinners",
+      "by": [
+        "Dane C. Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781433590887",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/1e141e52abf755ea62158ddec0d8bd84ec1328b3.jpg",
+      "cover": "dortlund-012.webp",
+      "cw": 240,
+      "ch": 346,
+      "tp": [
+        "de-sanctificatione",
+        "de-gratia"
+      ]
+    },
+    {
+      "id": "dortlund-013",
+      "s": "dortlund",
+      "n": 13,
+      "t": "Ministry in the New Realm",
+      "st": "A Theology of 2 Corinthians",
+      "by": [
+        "Dane C. Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781433574153",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/8c7080a7d24c1d837639f98308d1e41559b47190.jpg",
+      "cover": "dortlund-013.webp",
+      "cw": 240,
+      "ch": 346,
+      "sc": [
+        "2-corinthians"
+      ],
+      "tp": [
+        "de-ecclesia",
+        "de-foedere"
+      ]
+    },
+    {
+      "id": "dortlund-014",
+      "s": "dortlund",
+      "n": 14,
+      "t": "The Heart of Jesus",
+      "st": "How He Really Feels about You",
+      "by": [
+        "Dane C. Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781433593734",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/946a4ad6fa2a0c7fbbe18d5276eac1c3644d185c.jpg",
+      "cover": "dortlund-014.webp",
+      "cw": 240,
+      "ch": 312,
+      "tp": [
+        "de-christo",
+        "de-gratia"
+      ]
+    },
+    {
+      "id": "dortlund-015",
+      "s": "dortlund",
+      "n": 15,
+      "t": "Finally Home",
+      "st": "The Christian Hope of Heaven",
+      "by": [
+        "Dane C. Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9781433591259",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/ee0f3b5e7596b334ceb93f1ed2a2a24ecae10b62.jpg",
+      "cover": "dortlund-015.webp",
+      "cw": 240,
+      "ch": 341,
+      "tp": [
+        "de-vita-aeterna",
+        "de-resurrectione"
+      ]
+    },
+    {
+      "id": "dortlund-016",
+      "s": "dortlund",
+      "n": 16,
+      "t": "Finally Home Study Guide",
+      "st": "The Christian Hope of Heaven",
+      "by": [
+        "Dane C. Ortlund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9781433591280",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://static.crossway.org/studio-files/media/7b42f492ef03b553878d0ce168abb85234e0f57f.jpg",
+      "cover": "dortlund-016.webp",
+      "cw": 240,
+      "ch": 341,
+      "tp": [
+        "de-vita-aeterna",
+        "de-resurrectione"
+      ]
+    },
+    {
+      "id": "chesterton-001",
+      "s": "chesterton",
+      "n": 1,
+      "t": "The Defendant",
+      "st": "",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Dale Ahlquist"
+          ]
+        ]
+      ],
+      "y": 2012,
+      "isbn13": "9780486486024",
+      "works": [],
+      "kind": "edition",
+      "pub": "Dover Publications",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0812/3262/5985/files/9780486486024_f2490790-15bc-4935-ad2b-34f8dc187137.jpg?v=1720198184",
+      "cover": "chesterton-001.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "chesterton-002",
+      "s": "chesterton",
+      "n": 2,
+      "t": "The Napoleon of Notting Hill",
+      "st": "",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [
+        "Martin Gardner (introduction)"
+      ],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "W. Graham Robertson"
+          ]
+        ]
+      ],
+      "y": 1991,
+      "isbn13": "9780486265513",
+      "works": [],
+      "kind": "edition",
+      "pub": "Dover Publications",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0812/3262/5985/files/9780486265513.jpg?v=1715714142",
+      "cover": "chesterton-002.webp",
+      "cw": 240,
+      "ch": 382
+    },
+    {
+      "id": "chesterton-003",
+      "s": "chesterton",
+      "n": 3,
+      "t": "Heretics",
+      "st": "",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2006,
+      "isbn13": "9780486449142",
+      "works": [],
+      "kind": "edition",
+      "pub": "Dover Publications",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0812/3262/5985/products/9780486449142.jpg?v=1710176497",
+      "cover": "chesterton-003.webp",
+      "cw": 240,
+      "ch": 372,
+      "tp": [
+        "de-fide"
+      ]
+    },
+    {
+      "id": "chesterton-004",
+      "s": "chesterton",
+      "n": 4,
+      "t": "Orthodoxy",
+      "st": "",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1995,
+      "isbn13": "9780898705522",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-cvc90x9929/products/1925/images/2112/OP_r__45419.1617024191.386.513.jpg?c=1",
+      "cover": "chesterton-004.webp",
+      "cw": 240,
+      "ch": 362,
+      "tp": [
+        "de-fide",
+        "prolegomena"
+      ]
+    },
+    {
+      "id": "chesterton-005",
+      "s": "chesterton",
+      "n": 5,
+      "t": "The Man Who Was Thursday",
+      "st": "",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Martin Gardner"
+          ]
+        ]
+      ],
+      "y": 2004,
+      "isbn13": "9781586170424",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-cvc90x9929/products/1878/images/2066/MWWTP_r__34484.1617024161.386.513.jpg?c=1",
+      "cover": "chesterton-005.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "chesterton-006",
+      "s": "chesterton",
+      "n": 6,
+      "t": "Tremendous Trifles",
+      "st": "",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2007,
+      "isbn13": "9780486454757",
+      "works": [],
+      "kind": "edition",
+      "pub": "Dover Publications",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0812/3262/5985/products/9780486454757.jpg?v=1710176882",
+      "cover": "chesterton-006.webp",
+      "cw": 240,
+      "ch": 380
+    },
+    {
+      "id": "chesterton-007",
+      "s": "chesterton",
+      "n": 7,
+      "t": "The Ball and the Cross",
+      "st": "",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [
+        "Martin Gardner (introduction)"
+      ],
+      "cr": [],
+      "y": 1995,
+      "isbn13": "9780486288055",
+      "works": [],
+      "kind": "edition",
+      "pub": "Dover Publications",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0812/3262/5985/products/9780486288055_9c43078a-76db-4208-94a0-8db5d0241e6e.jpg?v=1710193166",
+      "cover": "chesterton-007.webp",
+      "cw": 240,
+      "ch": 378,
+      "tp": [
+        "de-fide"
+      ]
+    },
+    {
+      "id": "chesterton-008",
+      "s": "chesterton",
+      "n": 8,
+      "t": "What's Wrong with the World",
+      "st": "",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1994,
+      "isbn13": "9780898704891",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-cvc90x9929/products/2734/images/2894/WWWP_r__57636.1617024715.386.513.jpg?c=1",
+      "cover": "chesterton-008.webp",
+      "cw": 240,
+      "ch": 365,
+      "tp": [
+        "marriage",
+        "de-magistratu"
+      ]
+    },
+    {
+      "id": "chesterton-009",
+      "s": "chesterton",
+      "n": 9,
+      "t": "The Ballad of the White Horse",
+      "st": "",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Bernadette Sheridan"
+          ]
+        ],
+        [
+          "Illustrated by",
+          [
+            "Robert Austin"
+          ]
+        ]
+      ],
+      "y": 2022,
+      "isbn13": "9781621645962",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-cvc90x9929/products/3815/images/4373/BWHE__45510.1668028548.386.513.jpg?c=1",
+      "cover": "chesterton-009.webp",
+      "cw": 240,
+      "ch": 356
+    },
+    {
+      "id": "chesterton-010",
+      "s": "chesterton",
+      "n": 10,
+      "t": "The Complete Father Brown Stories",
+      "st": "",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Michael D. Hurley"
+          ]
+        ]
+      ],
+      "y": 2012,
+      "isbn13": "9780141193854",
+      "works": [],
+      "kind": "edition",
+      "pub": "Penguin Classics",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn.penguin.co.uk/dam-assets/books/9780141193854/9780141193854-jacket-large.jpg",
+      "cover": "chesterton-010.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "chesterton-011",
+      "s": "chesterton",
+      "n": 11,
+      "t": "Manalive",
+      "st": "",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [
+        "Dale Ahlquist (introduction)"
+      ],
+      "cr": [],
+      "y": 2011,
+      "isbn13": "9781586174798",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-cvc90x9929/products/1711/images/1907/MAP_r__20836.1617024054.386.513.jpg?c=1",
+      "cover": "chesterton-011.webp",
+      "cw": 240,
+      "ch": 367
+    },
+    {
+      "id": "chesterton-012",
+      "s": "chesterton",
+      "n": 12,
+      "t": "The Flying Inn",
+      "st": "",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9781621641032",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-cvc90x9929/products/887/images/1116/FLYIP_r__28990.1617023508.386.513.jpg?c=1",
+      "cover": "chesterton-012.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "chesterton-013",
+      "s": "chesterton",
+      "n": 13,
+      "t": "Lepanto",
+      "st": "",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Dale Ahlquist"
+          ]
+        ]
+      ],
+      "y": 2004,
+      "isbn13": "9781586170301",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-cvc90x9929/products/1538/images/1740/LEPP_r__00195.1617023945.386.513.jpg?c=1",
+      "cover": "chesterton-013.webp",
+      "cw": 240,
+      "ch": 367
+    },
+    {
+      "id": "chesterton-014",
+      "s": "chesterton",
+      "n": 14,
+      "t": "What I Saw in America",
+      "st": "Special Semiquincentennial Edition",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Dale Ahlquist",
+            "Joe Grabowski"
+          ]
+        ]
+      ],
+      "y": 2026,
+      "isbn13": "9798994594803",
+      "works": [],
+      "kind": "edition",
+      "pub": "ACS Books",
+      "trad": [],
+      "era": [],
+      "cover": "chesterton-014.webp",
+      "cw": 240,
+      "ch": 385,
+      "tp": [
+        "de-magistratu"
+      ]
+    },
+    {
+      "id": "chesterton-015",
+      "s": "chesterton",
+      "n": 15,
+      "t": "St. Francis of Assisi",
+      "st": "",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2008,
+      "isbn13": "9780486469232",
+      "works": [],
+      "kind": "edition",
+      "pub": "Dover Publications",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0812/3262/5985/products/9780486469232.jpg?v=1710176039",
+      "cover": "chesterton-015.webp",
+      "cw": 240,
+      "ch": 380,
+      "tp": [
+        "de-sanctificatione"
+      ]
+    },
+    {
+      "id": "chesterton-016",
+      "s": "chesterton",
+      "n": 16,
+      "t": "The Everlasting Man",
+      "st": "",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1993,
+      "isbn13": "9780898704440",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-cvc90x9929/products/697/images/936/ELMP_r__92012.1617023389.386.513.jpg?c=1",
+      "cover": "chesterton-016.webp",
+      "cw": 240,
+      "ch": 367,
+      "tp": [
+        "de-christo",
+        "de-existentia-dei"
+      ]
+    },
+    {
+      "id": "chesterton-017",
+      "s": "chesterton",
+      "n": 17,
+      "t": "The Outline of Sanity",
+      "st": "",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [
+        "Dale Ahlquist (foreword)",
+        "Joseph Pearce (afterword)"
+      ],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Joe Grabowski"
+          ]
+        ]
+      ],
+      "y": 2026,
+      "isbn13": "9798994594827",
+      "works": [],
+      "kind": "edition",
+      "pub": "ACS Books",
+      "trad": [],
+      "era": [],
+      "tp": [
+        "de-magistratu"
+      ]
+    },
+    {
+      "id": "chesterton-018",
+      "s": "chesterton",
+      "n": 18,
+      "t": "The Catholic Church and Conversion",
+      "st": "",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [
+        "Hilaire Belloc (foreword)",
+        "Dale Ahlquist (foreword)"
+      ],
+      "cr": [],
+      "y": 2006,
+      "isbn13": "9781586170738",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-cvc90x9929/products/341/images/597/CCACP_r__38909.1617023164.386.513.jpg?c=1",
+      "cover": "chesterton-018.webp",
+      "cw": 240,
+      "ch": 367,
+      "tp": [
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "chesterton-019",
+      "s": "chesterton",
+      "n": 19,
+      "t": "The Poet and the Lunatics",
+      "st": "Episodes in the Life of Gabriel Gale",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9780486478432",
+      "works": [],
+      "kind": "edition",
+      "pub": "Dover Publications",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0812/3262/5985/products/9780486478432.jpg?v=1710177199",
+      "cover": "chesterton-019.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "chesterton-020",
+      "s": "chesterton",
+      "n": 20,
+      "t": "St. Thomas Aquinas",
+      "st": "",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780486471457",
+      "works": [
+        {
+          "w": "aq-st-i-15",
+          "c": "about",
+          "r": "",
+          "l": "Summa of Theology, Part I (questions 1 to 49)"
+        },
+        {
+          "w": "aq-scg1-11",
+          "c": "about",
+          "r": "",
+          "l": "Summa against the Gentiles, Book I"
+        },
+        {
+          "w": "aq-deunitate-98",
+          "c": "about",
+          "r": "",
+          "l": "On the Unity of the Intellect against the Averroists"
+        }
+      ],
+      "kind": "edition",
+      "pub": "Dover Publications",
+      "trad": [
+        "Medieval"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0812/3262/5985/products/9780486471457.jpg?v=1710176258",
+      "cover": "chesterton-020.webp",
+      "cw": 240,
+      "ch": 382,
+      "tp": [
+        "prolegomena",
+        "de-deo"
+      ]
+    },
+    {
+      "id": "chesterton-021",
+      "s": "chesterton",
+      "n": 21,
+      "t": "The Autobiography of G. K. Chesterton",
+      "st": "",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [
+        "Randall Paine (introduction)"
+      ],
+      "cr": [],
+      "y": 2006,
+      "isbn13": "9781586170714",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover": "chesterton-021.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "chesterton-022",
+      "s": "chesterton",
+      "n": 22,
+      "t": "The Collected Works of G. K. Chesterton",
+      "st": "Volume III",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [
+        "James J. Thompson Jr. (introduction and notes)"
+      ],
+      "cr": [],
+      "y": 1990,
+      "isbn13": "9780898703115",
+      "works": [],
+      "kind": "edition",
+      "set": {
+        "name": "The Collected Works of G. K. Chesterton",
+        "vol": 3,
+        "of": null
+      },
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-cvc90x9929/products/1010/images/1236/83P_r__16188.1617023587.386.513.jpg?c=1",
+      "cover": "chesterton-022.webp",
+      "cw": 240,
+      "ch": 353
+    },
+    {
+      "id": "chesterton-023",
+      "s": "chesterton",
+      "n": 23,
+      "t": "The Collected Works of G. K. Chesterton",
+      "st": "Volume IV",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1987,
+      "isbn13": "9780898701470",
+      "works": [],
+      "kind": "edition",
+      "set": {
+        "name": "The Collected Works of G. K. Chesterton",
+        "vol": 4,
+        "of": null
+      },
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-cvc90x9929/products/1011/images/1237/84P_r__99472.1617023588.386.513.jpg?c=1",
+      "cover": "chesterton-023.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "chesterton-024",
+      "s": "chesterton",
+      "n": 24,
+      "t": "The Collected Works of G. K. Chesterton",
+      "st": "Volume V",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [
+        "Michael Novak (introduction)",
+        "John P. McCarthy (introduction)"
+      ],
+      "cr": [],
+      "y": 1987,
+      "isbn13": "9780898701708",
+      "works": [],
+      "kind": "edition",
+      "set": {
+        "name": "The Collected Works of G. K. Chesterton",
+        "vol": 5,
+        "of": null
+      },
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-cvc90x9929/products/3327/images/3416/85P_r__77915.1633034405.386.513.jpg?c=1",
+      "cover": "chesterton-024.webp",
+      "cw": 240,
+      "ch": 367
+    },
+    {
+      "id": "chesterton-025",
+      "s": "chesterton",
+      "n": 25,
+      "t": "The Collected Works of G. K. Chesterton",
+      "st": "Volume VI",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [
+        "Denis J. Conlon (introduction)"
+      ],
+      "cr": [],
+      "y": 1991,
+      "isbn13": "9780898703658",
+      "works": [],
+      "kind": "edition",
+      "set": {
+        "name": "The Collected Works of G. K. Chesterton",
+        "vol": 6,
+        "of": null
+      },
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-cvc90x9929/products/3328/images/3417/86P_r__77476.1633034406.386.513.jpg?c=1",
+      "cover": "chesterton-025.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "chesterton-026",
+      "s": "chesterton",
+      "n": 26,
+      "t": "The Collected Works of G. K. Chesterton",
+      "st": "Volume VIII",
+      "by": [
+        "G. K. Chesterton"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "George J. Marlin"
+          ]
+        ]
+      ],
+      "y": 1999,
+      "isbn13": "9780898706888",
+      "works": [],
+      "kind": "edition",
+      "set": {
+        "name": "The Collected Works of G. K. Chesterton",
+        "vol": 8,
+        "of": null
+      },
+      "trad": [],
+      "era": [],
+      "cover_src": "https://cdn11.bigcommerce.com/s-cvc90x9929/products/3720/images/4315/88H__10144.1662653406.386.513.jpg?c=1",
+      "cover": "chesterton-026.webp",
+      "cw": 240,
+      "ch": 373
+    },
+    {
+      "id": "lewis-001",
+      "s": "lewis",
+      "n": 1,
+      "t": "Spirits in Bondage",
+      "st": "A Cycle of Lyrics",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780062643612",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062643612/x400.jpg",
+      "cover": "lewis-001.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "lewis-002",
+      "s": "lewis",
+      "n": 2,
+      "t": "The Pilgrim's Regress",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9780008254582",
+      "works": [],
+      "kind": "edition",
+      "pub": "William Collins",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/hcuk/covers/9780008254582/x400.jpg",
+      "cover": "lewis-002.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "lewis-003",
+      "s": "lewis",
+      "n": 3,
+      "t": "The Allegory of Love",
+      "st": "A Study in Medieval Tradition",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2013,
+      "isbn13": "9781107659438",
+      "works": [
+        {
+          "w": "pld-7771",
+          "c": "about",
+          "r": "",
+          "l": "Psychomachia"
+        },
+        {
+          "w": "pld-203",
+          "c": "about",
+          "r": "",
+          "l": "The Complaint of Nature"
+        },
+        {
+          "w": "pld-198",
+          "c": "about",
+          "r": "",
+          "l": "Anticlaudianus"
+        }
+      ],
+      "kind": "edition",
+      "pub": "Cambridge University Press",
+      "trad": [
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic",
+        "medieval"
+      ],
+      "cover_src": "https://assets.cambridge.org/97811076/59438/cover/9781107659438.jpg",
+      "cover": "lewis-003.webp",
+      "cw": 240,
+      "ch": 376
+    },
+    {
+      "id": "lewis-004",
+      "s": "lewis",
+      "n": 4,
+      "t": "Out of the Silent Planet",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2003,
+      "isbn13": "9780743234900",
+      "works": [],
+      "kind": "edition",
+      "pub": "Scribner",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9780743234900/out-of-the-silent-planet-9780743234900_hr.jpg",
+      "cover": "lewis-004.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "lewis-005",
+      "s": "lewis",
+      "n": 5,
+      "t": "The Personal Heresy",
+      "st": "A Controversy",
+      "by": [
+        "C. S. Lewis",
+        "E. M. W. Tillyard"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780062565624",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062565624/x400.jpg",
+      "cover": "lewis-005.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "lewis-006",
+      "s": "lewis",
+      "n": 6,
+      "t": "The Problem of Pain",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2001,
+      "isbn13": "9780060652968",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780060652968/x400.jpg",
+      "cover": "lewis-006.webp",
+      "cw": 240,
+      "ch": 363,
+      "tp": [
+        "de-providentia",
+        "de-peccato"
+      ]
+    },
+    {
+      "id": "lewis-007",
+      "s": "lewis",
+      "n": 7,
+      "t": "A Preface to Paradise Lost",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9780008584511",
+      "works": [],
+      "kind": "edition",
+      "pub": "William Collins",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/hcuk/covers/9780008584511/x400.jpg",
+      "cover": "lewis-007.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "lewis-008",
+      "s": "lewis",
+      "n": 8,
+      "t": "The Screwtape Letters",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2001,
+      "isbn13": "9780060652937",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780060652937/x400.jpg",
+      "cover": "lewis-008.webp",
+      "cw": 240,
+      "ch": 363,
+      "tp": [
+        "de-peccato",
+        "de-sanctificatione"
+      ]
+    },
+    {
+      "id": "lewis-009",
+      "s": "lewis",
+      "n": 9,
+      "t": "Perelandra",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2003,
+      "isbn13": "9780743234917",
+      "works": [],
+      "kind": "edition",
+      "pub": "Scribner",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9780743234917/perelandra-9780743234917_hr.jpg",
+      "cover": "lewis-009.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "lewis-010",
+      "s": "lewis",
+      "n": 10,
+      "t": "The Abolition of Man",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2001,
+      "isbn13": "9780060652944",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780060652944/x400.jpg",
+      "cover": "lewis-010.webp",
+      "cw": 240,
+      "ch": 363,
+      "tp": [
+        "de-virtutibus",
+        "de-lege"
+      ]
+    },
+    {
+      "id": "lewis-011",
+      "s": "lewis",
+      "n": 11,
+      "t": "That Hideous Strength",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2003,
+      "isbn13": "9780743234924",
+      "works": [],
+      "kind": "edition",
+      "pub": "Scribner",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9780743234924/that-hideous-strength-9780743234924_hr.jpg",
+      "cover": "lewis-011.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "lewis-012",
+      "s": "lewis",
+      "n": 12,
+      "t": "The Great Divorce",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2001,
+      "isbn13": "9780060652951",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780060652951/x400.jpg",
+      "cover": "lewis-012.webp",
+      "cw": 240,
+      "ch": 363,
+      "tp": [
+        "de-novissimis",
+        "de-vita-aeterna"
+      ]
+    },
+    {
+      "id": "lewis-013",
+      "s": "lewis",
+      "n": 13,
+      "t": "Miracles",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2001,
+      "isbn13": "9780060653019",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780060653019/x400.jpg",
+      "cover": "lewis-013.webp",
+      "cw": 240,
+      "ch": 363,
+      "tp": [
+        "de-providentia",
+        "de-creatione"
+      ]
+    },
+    {
+      "id": "lewis-014",
+      "s": "lewis",
+      "n": 14,
+      "t": "The Weight of Glory",
+      "st": "And Other Addresses",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Walter Hooper"
+          ]
+        ]
+      ],
+      "y": 2001,
+      "isbn13": "9780060653200",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780060653200/x400.jpg",
+      "cover": "lewis-014.webp",
+      "cw": 240,
+      "ch": 363,
+      "tp": [
+        "de-vita-aeterna"
+      ]
+    },
+    {
+      "id": "lewis-015",
+      "s": "lewis",
+      "n": 15,
+      "t": "The Lion, the Witch and the Wardrobe",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Pauline Baynes"
+          ]
+        ]
+      ],
+      "y": 1994,
+      "isbn13": "9780064404990",
+      "works": [],
+      "kind": "edition",
+      "pub": "HarperCollins",
+      "family": true,
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780064404990/x400.jpg",
+      "cover": "lewis-015.webp",
+      "cw": 240,
+      "ch": 358
+    },
+    {
+      "id": "lewis-016",
+      "s": "lewis",
+      "n": 16,
+      "t": "Prince Caspian",
+      "st": "The Return to Narnia",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Pauline Baynes"
+          ]
+        ]
+      ],
+      "y": 1994,
+      "isbn13": "9780064405003",
+      "works": [],
+      "kind": "edition",
+      "pub": "HarperCollins",
+      "family": true,
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780064405003/x400.jpg",
+      "cover": "lewis-016.webp",
+      "cw": 240,
+      "ch": 358
+    },
+    {
+      "id": "lewis-017",
+      "s": "lewis",
+      "n": 17,
+      "t": "The Voyage of the Dawn Treader",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Pauline Baynes"
+          ]
+        ]
+      ],
+      "y": 1994,
+      "isbn13": "9780064405027",
+      "works": [],
+      "kind": "edition",
+      "pub": "HarperCollins",
+      "family": true,
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780064405027/x400.jpg",
+      "cover": "lewis-017.webp",
+      "cw": 240,
+      "ch": 358
+    },
+    {
+      "id": "lewis-018",
+      "s": "lewis",
+      "n": 18,
+      "t": "Mere Christianity",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2001,
+      "isbn13": "9780060652920",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780060652920/x400.jpg",
+      "cover": "lewis-018.webp",
+      "cw": 240,
+      "ch": 363,
+      "tp": [
+        "de-fide",
+        "de-christo",
+        "de-virtutibus"
+      ]
+    },
+    {
+      "id": "lewis-019",
+      "s": "lewis",
+      "n": 19,
+      "t": "The Silver Chair",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Pauline Baynes"
+          ]
+        ]
+      ],
+      "y": 1994,
+      "isbn13": "9780064405041",
+      "works": [],
+      "kind": "edition",
+      "pub": "HarperCollins",
+      "family": true,
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780064405041/x400.jpg",
+      "cover": "lewis-019.webp",
+      "cw": 240,
+      "ch": 358
+    },
+    {
+      "id": "lewis-020",
+      "s": "lewis",
+      "n": 20,
+      "t": "The Horse and His Boy",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Pauline Baynes"
+          ]
+        ]
+      ],
+      "y": 1994,
+      "isbn13": "9780064405010",
+      "works": [],
+      "kind": "edition",
+      "pub": "HarperCollins",
+      "family": true,
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780064405010/x400.jpg",
+      "cover": "lewis-020.webp",
+      "cw": 240,
+      "ch": 358
+    },
+    {
+      "id": "lewis-021",
+      "s": "lewis",
+      "n": 21,
+      "t": "English Literature in the Sixteenth Century",
+      "st": "Excluding Drama",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9780063222175",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780063222175/x400.jpg",
+      "cover": "lewis-021.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "lewis-022",
+      "s": "lewis",
+      "n": 22,
+      "t": "The Magician's Nephew",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Pauline Baynes"
+          ]
+        ]
+      ],
+      "y": 1994,
+      "isbn13": "9780064405058",
+      "works": [],
+      "kind": "edition",
+      "pub": "HarperCollins",
+      "family": true,
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780064405058/x400.jpg",
+      "cover": "lewis-022.webp",
+      "cw": 240,
+      "ch": 358
+    },
+    {
+      "id": "lewis-023",
+      "s": "lewis",
+      "n": 23,
+      "t": "Surprised by Joy",
+      "st": "The Shape of My Early Life",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780062565433",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062565433/x400.jpg",
+      "cover": "lewis-023.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "lewis-024",
+      "s": "lewis",
+      "n": 24,
+      "t": "The Last Battle",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Pauline Baynes"
+          ]
+        ]
+      ],
+      "y": 1994,
+      "isbn13": "9780064405034",
+      "works": [],
+      "kind": "edition",
+      "pub": "HarperCollins",
+      "family": true,
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780064405034/x400.jpg",
+      "cover": "lewis-024.webp",
+      "cw": 240,
+      "ch": 358
+    },
+    {
+      "id": "lewis-025",
+      "s": "lewis",
+      "n": 25,
+      "t": "Till We Have Faces",
+      "st": "A Myth Retold",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780062565419",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062565419/x400.jpg",
+      "cover": "lewis-025.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "lewis-026",
+      "s": "lewis",
+      "n": 26,
+      "t": "Reflections on the Psalms",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780062565488",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062565488/x400.jpg",
+      "cover": "lewis-026.webp",
+      "cw": 240,
+      "ch": 362,
+      "sc": [
+        "psalms"
+      ],
+      "tp": [
+        "de-religione",
+        "de-scriptura"
+      ]
+    },
+    {
+      "id": "lewis-027",
+      "s": "lewis",
+      "n": 27,
+      "t": "The Four Loves",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780062565396",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062565396/x400.jpg",
+      "cover": "lewis-027.webp",
+      "cw": 240,
+      "ch": 363,
+      "tp": [
+        "de-virtutibus"
+      ]
+    },
+    {
+      "id": "lewis-028",
+      "s": "lewis",
+      "n": 28,
+      "t": "Studies in Words",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2013,
+      "isbn13": "9781107688650",
+      "works": [],
+      "kind": "edition",
+      "pub": "Cambridge University Press",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://assets.cambridge.org/97811076/88650/cover/9781107688650.jpg",
+      "cover": "lewis-028.webp",
+      "cw": 240,
+      "ch": 376
+    },
+    {
+      "id": "lewis-029",
+      "s": "lewis",
+      "n": 29,
+      "t": "The World's Last Night",
+      "st": "And Other Essays",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780062643513",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062643513/x400.jpg",
+      "cover": "lewis-029.webp",
+      "cw": 240,
+      "ch": 362,
+      "tp": [
+        "de-novissimis",
+        "de-oratione"
+      ]
+    },
+    {
+      "id": "lewis-030",
+      "s": "lewis",
+      "n": 30,
+      "t": "A Grief Observed",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2001,
+      "isbn13": "9780060652388",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780060652388/x400.jpg",
+      "cover": "lewis-030.webp",
+      "cw": 240,
+      "ch": 363,
+      "tp": [
+        "de-providentia",
+        "de-novissimis"
+      ]
+    },
+    {
+      "id": "lewis-031",
+      "s": "lewis",
+      "n": 31,
+      "t": "An Experiment in Criticism",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9781107604728",
+      "works": [],
+      "kind": "edition",
+      "pub": "Cambridge University Press",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://assets.cambridge.org/97811076/04728/cover/9781107604728.jpg",
+      "cover": "lewis-031.webp",
+      "cw": 240,
+      "ch": 376
+    },
+    {
+      "id": "lewis-032",
+      "s": "lewis",
+      "n": 32,
+      "t": "The Discarded Image",
+      "st": "An Introduction to Medieval and Renaissance Literature",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9781107604704",
+      "works": [
+        {
+          "w": "pld-3278",
+          "c": "about",
+          "r": "",
+          "l": "The Consolation of Philosophy"
+        },
+        {
+          "w": "pg-36",
+          "c": "about",
+          "r": "",
+          "l": "The Celestial Hierarchy"
+        }
+      ],
+      "kind": "edition",
+      "pub": "Cambridge University Press",
+      "trad": [
+        "Greek Fathers",
+        "Latin Fathers"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://assets.cambridge.org/97811076/04704/cover/9781107604704.jpg",
+      "cover": "lewis-032.webp",
+      "cw": 240,
+      "ch": 379
+    },
+    {
+      "id": "lewis-033",
+      "s": "lewis",
+      "n": 33,
+      "t": "Letters to Malcolm, Chiefly on Prayer",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780062565471",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062565471/x400.jpg",
+      "cover": "lewis-033.webp",
+      "cw": 240,
+      "ch": 362,
+      "tp": [
+        "de-oratione"
+      ]
+    },
+    {
+      "id": "lewis-034",
+      "s": "lewis",
+      "n": 34,
+      "t": "Poems",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Walter Hooper"
+          ]
+        ]
+      ],
+      "y": 2017,
+      "isbn13": "9780062643520",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062643520/x400.jpg",
+      "cover": "lewis-034.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "lewis-035",
+      "s": "lewis",
+      "n": 35,
+      "t": "Screwtape Proposes a Toast",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780008192532",
+      "works": [],
+      "kind": "edition",
+      "pub": "William Collins",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/hcuk/covers/9780008192532/x400.jpg",
+      "cover": "lewis-035.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "lewis-036",
+      "s": "lewis",
+      "n": 36,
+      "t": "Studies in Medieval and Renaissance Literature",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Walter Hooper"
+          ]
+        ]
+      ],
+      "y": 2013,
+      "isbn13": "9781107658929",
+      "works": [],
+      "kind": "edition",
+      "pub": "Cambridge University Press",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://assets.cambridge.org/97811076/58929/cover/9781107658929.jpg",
+      "cover": "lewis-036.webp",
+      "cw": 240,
+      "ch": 376
+    },
+    {
+      "id": "lewis-037",
+      "s": "lewis",
+      "n": 37,
+      "t": "Letters of C. S. Lewis",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "W. H. Lewis",
+            "Walter Hooper"
+          ]
+        ]
+      ],
+      "y": 2017,
+      "isbn13": "9780062643568",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062643568/x400.jpg",
+      "cover": "lewis-037.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "lewis-038",
+      "s": "lewis",
+      "n": 38,
+      "t": "Of Other Worlds",
+      "st": "Essays and Stories",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Walter Hooper"
+          ]
+        ]
+      ],
+      "y": 2017,
+      "isbn13": "9780062643544",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062643544/x400.jpg",
+      "cover": "lewis-038.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "lewis-039",
+      "s": "lewis",
+      "n": 39,
+      "t": "Christian Reflections",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Walter Hooper"
+          ]
+        ]
+      ],
+      "y": 2014,
+      "isbn13": "9780802871848",
+      "works": [],
+      "kind": "edition",
+      "pub": "Eerdmans",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://eerdmans-publishing-us.imgix.net/covers/9780802871848.jpg",
+      "cover": "lewis-039.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "lewis-040",
+      "s": "lewis",
+      "n": 40,
+      "t": "Spenser's Images of Life",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Alastair Fowler"
+          ]
+        ]
+      ],
+      "y": 2013,
+      "isbn13": "9781107691131",
+      "works": [],
+      "kind": "edition",
+      "pub": "Cambridge University Press",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://assets.cambridge.org/97811076/91131/cover/9781107691131.jpg",
+      "cover": "lewis-040.webp",
+      "cw": 240,
+      "ch": 376
+    },
+    {
+      "id": "lewis-041",
+      "s": "lewis",
+      "n": 41,
+      "t": "Letters to an American Lady",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Clyde S. Kilby"
+          ]
+        ]
+      ],
+      "y": 2014,
+      "isbn13": "9780802871824",
+      "works": [],
+      "kind": "edition",
+      "pub": "Eerdmans",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://eerdmans-publishing-us.imgix.net/covers/9780802871824.jpg",
+      "cover": "lewis-041.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "lewis-042",
+      "s": "lewis",
+      "n": 42,
+      "t": "Narrative Poems",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Walter Hooper"
+          ]
+        ]
+      ],
+      "y": 2017,
+      "isbn13": "9780062643681",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062643681/x400.jpg",
+      "cover": "lewis-042.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "lewis-043",
+      "s": "lewis",
+      "n": 43,
+      "t": "Selected Literary Essays",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Walter Hooper"
+          ]
+        ]
+      ],
+      "y": 2013,
+      "isbn13": "9781107685383",
+      "works": [],
+      "kind": "edition",
+      "pub": "Cambridge University Press",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://assets.cambridge.org/97811076/85383/cover/9781107685383.jpg",
+      "cover": "lewis-043.webp",
+      "cw": 240,
+      "ch": 376
+    },
+    {
+      "id": "lewis-044",
+      "s": "lewis",
+      "n": 44,
+      "t": "God in the Dock",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Walter Hooper"
+          ]
+        ]
+      ],
+      "y": 2014,
+      "isbn13": "9780802871831",
+      "works": [],
+      "kind": "edition",
+      "pub": "Eerdmans",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://eerdmans-publishing-us.imgix.net/covers/9780802871831.jpg",
+      "cover": "lewis-044.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "lewis-045",
+      "s": "lewis",
+      "n": 45,
+      "t": "The Dark Tower",
+      "st": "And Other Stories",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Walter Hooper"
+          ]
+        ]
+      ],
+      "y": 2017,
+      "isbn13": "9780062643537",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062643537/x400.jpg",
+      "cover": "lewis-045.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "lewis-046",
+      "s": "lewis",
+      "n": 46,
+      "t": "On Stories",
+      "st": "And Other Essays on Literature",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Walter Hooper"
+          ]
+        ]
+      ],
+      "y": 2017,
+      "isbn13": "9780062643605",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062643605/x400.jpg",
+      "cover": "lewis-046.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "lewis-047",
+      "s": "lewis",
+      "n": 47,
+      "t": "Boxen",
+      "st": "Childhood Chronicles Before Narnia",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Walter Hooper"
+          ]
+        ]
+      ],
+      "y": 2008,
+      "isbn13": "9780007260768",
+      "works": [],
+      "kind": "edition",
+      "pub": "HarperCollins",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/hcuk/covers/9780007260768/x400.jpg",
+      "cover": "lewis-047.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "lewis-048",
+      "s": "lewis",
+      "n": 48,
+      "t": "C. S. Lewis' Letters to Children",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Lyle W. Dorsett",
+            "Marjorie Lamp Mead"
+          ]
+        ]
+      ],
+      "y": 1996,
+      "isbn13": "9780684823720",
+      "works": [],
+      "kind": "edition",
+      "pub": "Scribner",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://d28hgpri8am2if.cloudfront.net/book_images/onix/cvr9780684823720/c-s-lewis-letters-to-children-9780684823720_hr.jpg",
+      "cover": "lewis-048.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "lewis-049",
+      "s": "lewis",
+      "n": 49,
+      "t": "Present Concerns",
+      "st": "Journalistic Essays",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Walter Hooper"
+          ]
+        ]
+      ],
+      "y": 2017,
+      "isbn13": "9780062643599",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062643599/x400.jpg",
+      "cover": "lewis-049.webp",
+      "cw": 240,
+      "ch": 364
+    },
+    {
+      "id": "lewis-050",
+      "s": "lewis",
+      "n": 50,
+      "t": "All My Road Before Me",
+      "st": "The Diary of C. S. Lewis, 1922–1927",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Walter Hooper"
+          ]
+        ]
+      ],
+      "y": 2017,
+      "isbn13": "9780062643582",
+      "works": [],
+      "kind": "edition",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062643582/x400.jpg",
+      "cover": "lewis-050.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "lewis-051",
+      "s": "lewis",
+      "n": 51,
+      "t": "Compelling Reason",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780008220884",
+      "works": [],
+      "kind": "edition",
+      "pub": "William Collins",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/hcuk/covers/9780008220884/x400.jpg",
+      "cover": "lewis-051.webp",
+      "cw": 240,
+      "ch": 368
+    },
+    {
+      "id": "lewis-052",
+      "s": "lewis",
+      "n": 52,
+      "t": "The Latin Letters of C. S. Lewis",
+      "st": "",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [
+        "Martin Moynihan"
+      ],
+      "cr": [],
+      "y": 1998,
+      "isbn13": "9781890318345",
+      "works": [],
+      "kind": "translation",
+      "pub": "St. Augustine's Press",
+      "trad": [],
+      "era": [],
+      "cover": "lewis-052.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "lewis-053",
+      "s": "lewis",
+      "n": 53,
+      "t": "The Collected Letters of C. S. Lewis, Volume 1",
+      "st": "Family Letters, 1905–1931",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Walter Hooper"
+          ]
+        ]
+      ],
+      "y": 2004,
+      "isbn13": "9780060727635",
+      "works": [],
+      "kind": "edition",
+      "set": {
+        "name": "The Collected Letters of C. S. Lewis",
+        "vol": 1,
+        "of": 3
+      },
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780060727635/x400.jpg",
+      "cover": "lewis-053.webp",
+      "cw": 240,
+      "ch": 386
+    },
+    {
+      "id": "lewis-054",
+      "s": "lewis",
+      "n": 54,
+      "t": "The Collected Letters of C. S. Lewis, Volume 2",
+      "st": "Books, Broadcasts, and the War, 1931–1949",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Walter Hooper"
+          ]
+        ]
+      ],
+      "y": 2004,
+      "isbn13": "9780060727642",
+      "works": [],
+      "kind": "edition",
+      "set": {
+        "name": "The Collected Letters of C. S. Lewis",
+        "vol": 2,
+        "of": 3
+      },
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780060727642/x400.jpg",
+      "cover": "lewis-054.webp",
+      "cw": 240,
+      "ch": 383
+    },
+    {
+      "id": "lewis-055",
+      "s": "lewis",
+      "n": 55,
+      "t": "The Collected Letters of C. S. Lewis, Volume 3",
+      "st": "Narnia, Cambridge, and Joy, 1950–1963",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Walter Hooper"
+          ]
+        ]
+      ],
+      "y": 2007,
+      "isbn13": "9780060819224",
+      "works": [],
+      "kind": "edition",
+      "set": {
+        "name": "The Collected Letters of C. S. Lewis",
+        "vol": 3,
+        "of": 3
+      },
+      "trad": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780060819224/x400.jpg",
+      "cover": "lewis-055.webp",
+      "cw": 240,
+      "ch": 379
+    },
+    {
+      "id": "lewis-056",
+      "s": "lewis",
+      "n": 56,
+      "t": "C. S. Lewis's Lost Aeneid",
+      "st": "Arms and the Exile",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "A. T. Reyes"
+          ]
+        ]
+      ],
+      "y": 2019,
+      "isbn13": "9780300246919",
+      "works": [],
+      "kind": "edition",
+      "pub": "Yale University Press",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://yale-press-us.imgix.net/covers/9780300246919.jpg",
+      "cover": "lewis-056.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "lewis-057",
+      "s": "lewis",
+      "n": 57,
+      "t": "Image and Imagination",
+      "st": "Essays and Reviews",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Walter Hooper"
+          ]
+        ]
+      ],
+      "y": 2013,
+      "isbn13": "9781107639270",
+      "works": [],
+      "kind": "edition",
+      "pub": "Cambridge University Press",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://assets.cambridge.org/97811076/39270/cover/9781107639270.jpg",
+      "cover": "lewis-057.webp",
+      "cw": 240,
+      "ch": 376
+    },
+    {
+      "id": "lewis-058",
+      "s": "lewis",
+      "n": 58,
+      "t": "The Collected Poems of C. S. Lewis",
+      "st": "A Critical Edition",
+      "by": [
+        "C. S. Lewis"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Don W. King"
+          ]
+        ]
+      ],
+      "y": 2020,
+      "isbn13": "9781606354117",
+      "works": [],
+      "kind": "edition",
+      "pub": "Kent State University Press",
+      "trad": [],
+      "era": [],
+      "cover_src": "https://s46944.pcdn.co/wp-content/uploads/2013/10/King_Collected-Poems-hr.jpg",
+      "cover": "lewis-058.webp",
       "cw": 240,
       "ch": 369
     }
