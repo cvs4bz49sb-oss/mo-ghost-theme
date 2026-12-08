@@ -95,6 +95,11 @@
     return `${out}${esc(src.slice(pos))}`;
   }
 
+  /* Shuffle (Ian, 2026-12-07: "shuffle every refresh"): with no search, the Books, Articles and Podcasts lists come in a new order on
+     each page load. The order is drawn once per load, so changing a filter does not reshuffle what the reader is looking at. 2027 design. */
+  const shuffleOn = () => document.documentElement.classList.contains("flip-2027");
+  const ranks = new Map();
+  const rank = (key) => { if (!ranks.has(key)) ranks.set(key, Math.random()); return ranks.get(key); };
   const plural = (n, one, many) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
   const SIZES = "(min-width: 1180px) 270px, (min-width: 1000px) 22vw, (min-width: 800px) 30vw, (min-width: 520px) 46vw, 100vw";
   const monthYear = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "long", timeZone: "UTC" });
@@ -173,7 +178,8 @@
       const q = state.q.trim();
       let list = M.search(state.q);
       if (state.f) list = list.filter((a) => cfg.has(a, state.f));
-      if (state.sort === "new" || (state.sort === "match" && !q)) list = list.slice().sort((x, y) => (x.d < y.d ? 1 : x.d > y.d ? -1 : 0));
+      if (state.sort === "match" && !q && shuffleOn()) list = list.slice().sort((x, y) => rank(x.u || x.t) - rank(y.u || y.t));
+      else if (state.sort === "new" || (state.sort === "match" && !q)) list = list.slice().sort((x, y) => (x.d < y.d ? 1 : x.d > y.d ? -1 : 0));
       else if (state.sort === "old") list = list.slice().sort((x, y) => (x.d < y.d ? -1 : x.d > y.d ? 1 : 0));
       return list;
     }
@@ -320,7 +326,7 @@
     // The address keeps each: ?ek= ?es= ?ea= ?esc= ?etp= ?ef= ?et= ?ee= ?ep= ?esr= ?el=.
     const FILTERS = { kind: "ek", sub: "es", aud: "ea", sc: "esc", tp: "etp", format: "ef", trad: "et", era: "ee", pub: "ep", ser: "esr", lib: "el" };
     const SELECTS = { kind: $kind, sub: $sub, aud: $aud, sc: $sc, tp: $tp, trad: $trad, era: $era, pub: $pub, ser: $ser, format: $format, lib: $lib };
-    const blank = () => ({ q: "", sort: "series", kind: "", sub: "", aud: "", sc: "", tp: "", format: "", trad: "", era: "", pub: "", ser: "", lib: "" });
+    const blank = () => ({ q: "", sort: "shuffle", kind: "", sub: "", aud: "", sc: "", tp: "", format: "", trad: "", era: "", pub: "", ser: "", lib: "" });
     const AUD = [["family", "Children & Families"]];
     let state = blank();
     let data = null;
@@ -401,7 +407,9 @@
           return ts.every((t) => (t === last ? words.some((w) => w.startsWith(t)) : words.includes(t)));
         });
       }
-      if (state.sort === "title") list = list.slice().sort((x, y) => x.t.localeCompare(y.t));
+      // Shuffled is the default; a search keeps the shelf's own order, which reads better than chance among matches.
+      if (state.sort === "shuffle" && !ts.length) list = list.slice().sort((x, y) => rank(x.id) - rank(y.id));
+      else if (state.sort === "title") list = list.slice().sort((x, y) => x.t.localeCompare(y.t));
       else if (state.sort === "new") list = list.slice().sort((x, y) => y.y - x.y || x.n - y.n);
       else if (state.sort === "date") list = list.slice().sort((x, y) => eraRank(x) - eraRank(y) || (x.by[0] || "").localeCompare(y.by[0] || "") || x.n - y.n);
       return { list, ts };
@@ -535,13 +543,13 @@
 
     function read(p) {
       state.q = (p.get("eq") || "").slice(0, 200);
-      state.sort = ["title", "new", "date"].includes(p.get("esort")) ? p.get("esort") : "series";
+      state.sort = ["series", "title", "new", "date"].includes(p.get("esort")) ? p.get("esort") : "shuffle";
       for (const [key, param] of Object.entries(FILTERS)) state[key] = (p.get(param) || "").slice(0, 120);
       $q.value = state.q;
     }
     function write(p) {
       if (state.q.trim()) p.set("eq", state.q.trim());
-      if (state.sort !== "series") p.set("esort", state.sort);
+      if (state.sort !== "shuffle") p.set("esort", state.sort);
       for (const [key, param] of Object.entries(FILTERS)) if (state[key]) p.set(param, state[key]);
     }
     function start() {
