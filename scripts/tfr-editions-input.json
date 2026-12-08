@@ -560,6 +560,13 @@
       "p": "Yale University Press",
       "num": false,
       "bucket": true
+    },
+    "wright": {
+      "t": "N. T. Wright",
+      "short": "N. T. Wright",
+      "p": "HarperOne",
+      "num": false,
+      "bucket": true
     }
   },
   "books": [
@@ -63394,13 +63401,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://faithgateway.com/cdn/shop/products/9780310515784_5f272f4a-595a-4188-a385-d7b1b751ed44_1024x.jpg",
+      "cover": "fivesolas-001.webp",
+      "cw": 240,
+      "ch": 366,
       "tp": [
         "de-justificatione",
         "de-fide"
-      ],
-      "cover": "fivesolas-001.webp",
-      "cw": 240,
-      "ch": 366
+      ]
     },
     {
       "id": "fivesolas-002",
@@ -63422,13 +63429,13 @@
       "au": [],
       "era": [],
       "cover_src": "https://faithgateway.com/cdn/shop/products/9780310515807_88f6408e-6275-46d5-a9c4-974ebf46f720_1024x.jpg",
+      "cover": "fivesolas-002.webp",
+      "cw": 240,
+      "ch": 365,
       "tp": [
         "de-deo",
         "de-religione"
-      ],
-      "cover": "fivesolas-002.webp",
-      "cw": 240,
-      "ch": 365
+      ]
     },
     {
       "id": "fivesolas-003",
@@ -63450,12 +63457,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://faithgateway.com/cdn/shop/products/9780310515722_1024x.jpg",
-      "tp": [
-        "de-scriptura"
-      ],
       "cover": "fivesolas-003.webp",
       "cw": 240,
-      "ch": 366
+      "ch": 366,
+      "tp": [
+        "de-scriptura"
+      ]
     },
     {
       "id": "fivesolas-004",
@@ -63477,12 +63484,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://faithgateway.com/cdn/shop/products/9780310515746_1024x.jpg",
-      "tp": [
-        "de-christo"
-      ],
       "cover": "fivesolas-004.webp",
       "cw": 240,
-      "ch": 366
+      "ch": 366,
+      "tp": [
+        "de-christo"
+      ]
     },
     {
       "id": "fivesolas-005",
@@ -63504,12 +63511,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://faithgateway.com/cdn/shop/products/9780310515760_0cd2ad81-bcc4-4f61-8244-b61e3cd95364_1024x.jpg",
-      "tp": [
-        "de-gratia"
-      ],
       "cover": "fivesolas-005.webp",
       "cw": 240,
-      "ch": 366
+      "ch": 366,
+      "tp": [
+        "de-gratia"
+      ]
     },
     {
       "id": "kidd-001",
@@ -63910,6 +63917,3250 @@
       "cover": "kidd-015.webp",
       "cw": 240,
       "ch": 343
+    },
+    {
+      "id": "wright-001",
+      "s": "wright",
+      "n": 1,
+      "t": "The New Testament and the People of God",
+      "st": "Christian Origins and the Question of God: Volume 1",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1992,
+      "isbn13": "9780800626815",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Christian Origins and the Question of God",
+        "vol": 1,
+        "of": 4
+      },
+      "sub": "study",
+      "pub": "Fortress Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://ms.fortresspress.com/images/productsh/9780800626815.jpgh.jpg",
+      "tp": [
+        "prolegomena"
+      ],
+      "cover": "wright-001.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "wright-002",
+      "s": "wright",
+      "n": 2,
+      "t": "Jesus and the Victory of God",
+      "st": "Christian Origins and the Question of God: Volume 2",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1996,
+      "isbn13": "9780800626822",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Christian Origins and the Question of God",
+        "vol": 2,
+        "of": 4
+      },
+      "sub": "study",
+      "pub": "Fortress Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://ms.fortresspress.com/images/productsh/9780800626822.jpgh.jpg",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-002.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "wright-003",
+      "s": "wright",
+      "n": 3,
+      "t": "The Resurrection of the Son of God",
+      "st": "Christian Origins and the Question of God: Volume 3",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2003,
+      "isbn13": "9780800626792",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Christian Origins and the Question of God",
+        "vol": 3,
+        "of": 4
+      },
+      "sub": "study",
+      "pub": "Fortress Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://ms.fortresspress.com/images/productsh/9780800626792.jpgh.jpg",
+      "sc": [
+        "1-corinthians.15",
+        "matthew.28",
+        "mark.16",
+        "luke.24",
+        "john.20-21"
+      ],
+      "tp": [
+        "de-resurrectione"
+      ],
+      "cover": "wright-003.webp",
+      "cw": 240,
+      "ch": 359
+    },
+    {
+      "id": "wright-004",
+      "s": "wright",
+      "n": 4,
+      "t": "Paul and the Faithfulness of God",
+      "st": "Christian Origins and the Question of God: Volume 4",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2013,
+      "isbn13": "9780800626839",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Christian Origins and the Question of God",
+        "vol": 4,
+        "of": 4
+      },
+      "sub": "study",
+      "pub": "Fortress Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://ms.fortresspress.com/images/productsh/9780800626839.jpgh.jpg",
+      "tp": [
+        "de-foedere",
+        "de-justificatione",
+        "de-christo"
+      ],
+      "cover": "wright-004.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "wright-005",
+      "s": "wright",
+      "n": 5,
+      "t": "Matthew for Everyone, Part 1",
+      "st": "20th Anniversary Edition with Study Guide, Chapters 1–15",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780664266363",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Matthew for Everyone",
+        "vol": 1,
+        "of": 2
+      },
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664266363.jpg",
+      "sc": [
+        "matthew.1-15"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-005.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-006",
+      "s": "wright",
+      "n": 6,
+      "t": "Matthew for Everyone, Part 2",
+      "st": "20th Anniversary Edition with Study Guide, Chapters 16–28",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780664266370",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Matthew for Everyone",
+        "vol": 2,
+        "of": 2
+      },
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664266371.jpg",
+      "sc": [
+        "matthew.16-28"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-006.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-007",
+      "s": "wright",
+      "n": 7,
+      "t": "Mark for Everyone",
+      "st": "20th Anniversary Edition with Study Guide",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780664266387",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/066426638X.jpg",
+      "sc": [
+        "mark"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-007.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-008",
+      "s": "wright",
+      "n": 8,
+      "t": "Luke for Everyone",
+      "st": "20th Anniversary Edition with Study Guide",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780664266394",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664266398.jpg",
+      "sc": [
+        "luke"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-008.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-009",
+      "s": "wright",
+      "n": 9,
+      "t": "John for Everyone, Part 1",
+      "st": "20th Anniversary Edition with Study Guide, Chapters 1–10",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780664266400",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "John for Everyone",
+        "vol": 1,
+        "of": 2
+      },
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664266401.jpg",
+      "sc": [
+        "john.1-10"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-009.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-010",
+      "s": "wright",
+      "n": 10,
+      "t": "John for Everyone, Part 2",
+      "st": "20th Anniversary Edition with Study Guide, Chapters 11–21",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780664266417",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "John for Everyone",
+        "vol": 2,
+        "of": 2
+      },
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/066426641X.jpg",
+      "sc": [
+        "john.11-21"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-010.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-011",
+      "s": "wright",
+      "n": 11,
+      "t": "Acts for Everyone, Part 1",
+      "st": "20th Anniversary Edition with Study Guide, Chapters 1–12",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780664266424",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Acts for Everyone",
+        "vol": 1,
+        "of": 2
+      },
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664266428.jpg",
+      "sc": [
+        "acts.1-12"
+      ],
+      "tp": [
+        "de-ecclesia",
+        "de-spiritu-sancto"
+      ],
+      "cover": "wright-011.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-012",
+      "s": "wright",
+      "n": 12,
+      "t": "Acts for Everyone, Part 2",
+      "st": "20th Anniversary Edition with Study Guide, Chapters 13–28",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780664266431",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Acts for Everyone",
+        "vol": 2,
+        "of": 2
+      },
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664266436.jpg",
+      "sc": [
+        "acts.13-28"
+      ],
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "wright-012.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-013",
+      "s": "wright",
+      "n": 13,
+      "t": "Romans for Everyone, Part 1",
+      "st": "20th Anniversary Edition with Study Guide, Chapters 1–8",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780664266448",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Romans for Everyone",
+        "vol": 1,
+        "of": 2
+      },
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664266444.jpg",
+      "sc": [
+        "romans.1-8"
+      ],
+      "tp": [
+        "de-justificatione",
+        "de-gratia"
+      ],
+      "cover": "wright-013.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-014",
+      "s": "wright",
+      "n": 14,
+      "t": "Romans for Everyone, Part 2",
+      "st": "20th Anniversary Edition with Study Guide, Chapters 9–16",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780664266455",
+      "works": [],
+      "kind": "study",
+      "set": {
+        "name": "Romans for Everyone",
+        "vol": 2,
+        "of": 2
+      },
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664266452.jpg",
+      "sc": [
+        "romans.9-16"
+      ],
+      "tp": [
+        "de-praedestinatione",
+        "de-ecclesia"
+      ],
+      "cover": "wright-014.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-015",
+      "s": "wright",
+      "n": 15,
+      "t": "1 Corinthians for Everyone",
+      "st": "20th Anniversary Edition with Study Guide",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780664266462",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664266460.jpg",
+      "sc": [
+        "1-corinthians"
+      ],
+      "tp": [
+        "de-ecclesia",
+        "de-resurrectione"
+      ],
+      "cover": "wright-015.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-016",
+      "s": "wright",
+      "n": 16,
+      "t": "2 Corinthians for Everyone",
+      "st": "20th Anniversary Edition with Study Guide",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780664266479",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664266479.jpg",
+      "sc": [
+        "2-corinthians"
+      ],
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "wright-016.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-017",
+      "s": "wright",
+      "n": 17,
+      "t": "Galatians and Thessalonians for Everyone",
+      "st": "20th Anniversary Edition with Study Guide",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780664266486",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664266487.jpg",
+      "sc": [
+        "galatians",
+        "1-thessalonians",
+        "2-thessalonians"
+      ],
+      "tp": [
+        "de-justificatione",
+        "de-novissimis"
+      ],
+      "cover": "wright-017.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-018",
+      "s": "wright",
+      "n": 18,
+      "t": "Ephesians, Philippians, Colossians and Philemon for Everyone",
+      "st": "20th Anniversary Edition with Study Guide",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780664266493",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664266495.jpg",
+      "sc": [
+        "ephesians",
+        "philippians",
+        "colossians",
+        "philemon"
+      ],
+      "tp": [
+        "de-christo",
+        "de-ecclesia"
+      ],
+      "cover": "wright-018.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-019",
+      "s": "wright",
+      "n": 19,
+      "t": "1 and 2 Timothy and Titus for Everyone",
+      "st": "20th Anniversary Edition with Study Guide",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780664266509",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664266509.jpg",
+      "sc": [
+        "1-timothy",
+        "2-timothy",
+        "titus"
+      ],
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "wright-019.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-020",
+      "s": "wright",
+      "n": 20,
+      "t": "Hebrews for Everyone",
+      "st": "20th Anniversary Edition with Study Guide",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780664266516",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664266517.jpg",
+      "sc": [
+        "hebrews"
+      ],
+      "tp": [
+        "de-christo",
+        "de-foedere"
+      ],
+      "cover": "wright-020.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-021",
+      "s": "wright",
+      "n": 21,
+      "t": "James, Peter, John, and Judah for Everyone",
+      "st": "20th Anniversary Edition with Study Guide",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780664266523",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664266525.jpg",
+      "sc": [
+        "james",
+        "1-peter",
+        "2-peter",
+        "1-john",
+        "2-john",
+        "3-john",
+        "jude"
+      ],
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "wright-021.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-022",
+      "s": "wright",
+      "n": 22,
+      "t": "Revelation for Everyone",
+      "st": "20th Anniversary Edition with Study Guide",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780664266530",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664266533.jpg",
+      "sc": [
+        "revelation"
+      ],
+      "tp": [
+        "de-novissimis",
+        "de-vita-aeterna"
+      ],
+      "cover": "wright-022.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-023",
+      "s": "wright",
+      "n": 23,
+      "t": "Matthew",
+      "st": "N. T. Wright for Everyone Bible Study Guides",
+      "by": [
+        "N. T. Wright",
+        "Dale Larsen",
+        "Sandy Larsen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780830821815",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Bible Studies",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "matthew"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-023.webp",
+      "cw": 240,
+      "ch": 395
+    },
+    {
+      "id": "wright-024",
+      "s": "wright",
+      "n": 24,
+      "t": "Mark",
+      "st": "N. T. Wright for Everyone Bible Study Guides",
+      "by": [
+        "N. T. Wright",
+        "Lin Johnson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780830821822",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Bible Studies",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "mark"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-024.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "wright-025",
+      "s": "wright",
+      "n": 25,
+      "t": "Luke",
+      "st": "N. T. Wright for Everyone Bible Study Guides",
+      "by": [
+        "N. T. Wright",
+        "Patty Pell"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2011,
+      "isbn13": "9780830821839",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Bible Studies",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "luke"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-025.webp",
+      "cw": 240,
+      "ch": 352
+    },
+    {
+      "id": "wright-026",
+      "s": "wright",
+      "n": 26,
+      "t": "John",
+      "st": "N. T. Wright for Everyone Bible Study Guides",
+      "by": [
+        "N. T. Wright",
+        "Kristie Berglund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780830821846",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Bible Studies",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "john"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-026.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "wright-027",
+      "s": "wright",
+      "n": 27,
+      "t": "Acts",
+      "st": "N. T. Wright for Everyone Bible Study Guides",
+      "by": [
+        "N. T. Wright",
+        "Dale Larsen",
+        "Sandy Larsen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9780830821853",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Bible Studies",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "acts"
+      ],
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "wright-027.webp",
+      "cw": 240,
+      "ch": 402
+    },
+    {
+      "id": "wright-028",
+      "s": "wright",
+      "n": 28,
+      "t": "Romans",
+      "st": "N. T. Wright for Everyone Bible Study Guides",
+      "by": [
+        "N. T. Wright",
+        "Patty Pell"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780830821860",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Bible Studies",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "romans"
+      ],
+      "tp": [
+        "de-justificatione"
+      ],
+      "cover": "wright-028.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "wright-029",
+      "s": "wright",
+      "n": 29,
+      "t": "1 Corinthians",
+      "st": "N. T. Wright for Everyone Bible Study Guides",
+      "by": [
+        "N. T. Wright",
+        "Dale Larsen",
+        "Sandy Larsen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780830821877",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Bible Studies",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "1-corinthians"
+      ],
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "wright-029.webp",
+      "cw": 240,
+      "ch": 380
+    },
+    {
+      "id": "wright-030",
+      "s": "wright",
+      "n": 30,
+      "t": "2 Corinthians",
+      "st": "N. T. Wright for Everyone Bible Study Guides",
+      "by": [
+        "N. T. Wright",
+        "Patty Pell"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9780830821884",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Bible Studies",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "2-corinthians"
+      ],
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "wright-030.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "wright-031",
+      "s": "wright",
+      "n": 31,
+      "t": "Galatians",
+      "st": "N. T. Wright for Everyone Bible Study Guides",
+      "by": [
+        "N. T. Wright",
+        "Dale Larsen",
+        "Sandy Larsen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9780830821891",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Bible Studies",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "galatians"
+      ],
+      "tp": [
+        "de-justificatione"
+      ],
+      "cover": "wright-031.webp",
+      "cw": 240,
+      "ch": 394
+    },
+    {
+      "id": "wright-032",
+      "s": "wright",
+      "n": 32,
+      "t": "Ephesians",
+      "st": "N. T. Wright for Everyone Bible Study Guides",
+      "by": [
+        "N. T. Wright",
+        "Lin Johnson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780830821907",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Bible Studies",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "ephesians"
+      ],
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "wright-032.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "wright-033",
+      "s": "wright",
+      "n": 33,
+      "t": "Philippians",
+      "st": "N. T. Wright for Everyone Bible Study Guides",
+      "by": [
+        "N. T. Wright",
+        "Dale Larsen",
+        "Sandy Larsen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780830821914",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Bible Studies",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "philippians"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-033.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "wright-034",
+      "s": "wright",
+      "n": 34,
+      "t": "Colossians & Philemon",
+      "st": "N. T. Wright for Everyone Bible Study Guides",
+      "by": [
+        "N. T. Wright",
+        "Dale Larsen",
+        "Sandy Larsen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780830821921",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Bible Studies",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "colossians",
+        "philemon"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-034.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "wright-035",
+      "s": "wright",
+      "n": 35,
+      "t": "1 & 2 Thessalonians",
+      "st": "N. T. Wright for Everyone Bible Study Guides",
+      "by": [
+        "N. T. Wright",
+        "Patty Pell"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780830821938",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Bible Studies",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "1-thessalonians",
+        "2-thessalonians"
+      ],
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "wright-035.webp",
+      "cw": 240,
+      "ch": 374
+    },
+    {
+      "id": "wright-036",
+      "s": "wright",
+      "n": 36,
+      "t": "1 & 2 Timothy and Titus",
+      "st": "N. T. Wright for Everyone Bible Study Guides",
+      "by": [
+        "N. T. Wright",
+        "Phyllis J. Le Peau"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780830821945",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Bible Studies",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "1-timothy",
+        "2-timothy",
+        "titus"
+      ],
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "wright-036.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "wright-037",
+      "s": "wright",
+      "n": 37,
+      "t": "Hebrews",
+      "st": "N. T. Wright for Everyone Bible Study Guides",
+      "by": [
+        "N. T. Wright",
+        "Patty Pell"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9780830821952",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Bible Studies",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "hebrews"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-037.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "wright-038",
+      "s": "wright",
+      "n": 38,
+      "t": "James",
+      "st": "N. T. Wright for Everyone Bible Study Guides",
+      "by": [
+        "N. T. Wright",
+        "Phyllis J. Le Peau"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780830821969",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Bible Studies",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "james"
+      ],
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "wright-038.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "wright-039",
+      "s": "wright",
+      "n": 39,
+      "t": "1 & 2 Peter and Jude",
+      "st": "N. T. Wright for Everyone Bible Study Guides",
+      "by": [
+        "N. T. Wright",
+        "Dale Larsen",
+        "Sandy Larsen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780830821976",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Bible Studies",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "1-peter",
+        "2-peter",
+        "jude"
+      ],
+      "cover": "wright-039.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "wright-040",
+      "s": "wright",
+      "n": 40,
+      "t": "The Letters of John",
+      "st": "N. T. Wright for Everyone Bible Study Guides",
+      "by": [
+        "N. T. Wright",
+        "Dale Larsen",
+        "Sandy Larsen"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780830821983",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Bible Studies",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "1-john",
+        "2-john",
+        "3-john"
+      ],
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "wright-040.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "wright-041",
+      "s": "wright",
+      "n": 41,
+      "t": "Revelation",
+      "st": "N. T. Wright for Everyone Bible Study Guides",
+      "by": [
+        "N. T. Wright",
+        "Kristie Berglund"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780830821990",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Bible Studies",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "revelation"
+      ],
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "wright-041.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "wright-042",
+      "s": "wright",
+      "n": 42,
+      "t": "The Climax of the Covenant",
+      "st": "Christ and the Law in Pauline Theology",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1992,
+      "isbn13": "9780800628277",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Fortress Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://ms.fortresspress.com/images/productsh/0800628276h.jpg",
+      "sc": [
+        "romans",
+        "galatians.3",
+        "philippians.2",
+        "colossians.1"
+      ],
+      "tp": [
+        "de-lege",
+        "de-foedere",
+        "de-christo"
+      ],
+      "cover": "wright-042.webp",
+      "cw": 240,
+      "ch": 351
+    },
+    {
+      "id": "wright-043",
+      "s": "wright",
+      "n": 43,
+      "t": "The Crown and the Fire",
+      "st": "Meditations on the Cross and the Life of the Spirit",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1992,
+      "isbn13": "9780802871794",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Eerdmans",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://eerdmans-publishing-us.imgix.net/covers/9780802871794.jpg",
+      "tp": [
+        "de-christo",
+        "de-spiritu-sancto"
+      ],
+      "cover": "wright-043.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-044",
+      "s": "wright",
+      "n": 44,
+      "t": "Who Was Jesus?",
+      "st": "",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1992,
+      "isbn13": "9780802871817",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Eerdmans",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://eerdmans-publishing-us.imgix.net/covers/9780802871817.jpg",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-044.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-045",
+      "s": "wright",
+      "n": 45,
+      "t": "Following Jesus",
+      "st": "Biblical Reflections on Discipleship",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1994,
+      "isbn13": "9780802871206",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Eerdmans",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://eerdmans-publishing-us.imgix.net/covers/9780802871206.jpg",
+      "tp": [
+        "de-sanctificatione"
+      ],
+      "cover": "wright-045.webp",
+      "cw": 240,
+      "ch": 373
+    },
+    {
+      "id": "wright-046",
+      "s": "wright",
+      "n": 46,
+      "t": "The Lord and His Prayer",
+      "st": "",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1996,
+      "isbn13": "9780802871770",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Eerdmans",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://eerdmans-publishing-us.imgix.net/covers/9780802871770.jpg",
+      "sc": [
+        "matthew.6"
+      ],
+      "tp": [
+        "de-oratione"
+      ],
+      "cover": "wright-046.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-047",
+      "s": "wright",
+      "n": 47,
+      "t": "For All God's Worth",
+      "st": "True Worship and the Calling of the Church",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1997,
+      "isbn13": "9780802871763",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Eerdmans",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://eerdmans-publishing-us.imgix.net/covers/9780802871763.jpg",
+      "tp": [
+        "de-religione",
+        "de-ecclesia"
+      ],
+      "cover": "wright-047.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-048",
+      "s": "wright",
+      "n": 48,
+      "t": "What Saint Paul Really Said",
+      "st": "Was Paul of Tarsus the Real Founder of Christianity?",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1997,
+      "isbn13": "9780802871787",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Eerdmans",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://eerdmans-publishing-us.imgix.net/covers/9780802871787.jpg",
+      "tp": [
+        "de-justificatione",
+        "de-evangelio"
+      ],
+      "cover": "wright-048.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-049",
+      "s": "wright",
+      "n": 49,
+      "t": "The Challenge of Jesus",
+      "st": "Rediscovering Who Jesus Was and Is",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1999,
+      "isbn13": "9780830848713",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-049.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "wright-050",
+      "s": "wright",
+      "n": 50,
+      "t": "The Meal Jesus Gave Us",
+      "st": "Understanding Holy Communion",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1999,
+      "isbn13": "9780664261290",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664261299.jpg",
+      "tp": [
+        "de-coena"
+      ],
+      "cover": "wright-050.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-051",
+      "s": "wright",
+      "n": 51,
+      "t": "The Meaning of Jesus",
+      "st": "Two Visions",
+      "by": [
+        "Marcus J. Borg",
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1999,
+      "isbn13": "9780061285547",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780061285547/x400.jpg",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-051.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "wright-052",
+      "s": "wright",
+      "n": 52,
+      "t": "The Millennium Myth",
+      "st": "",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1999,
+      "isbn13": "9780664258412",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664258417.jpg",
+      "tp": [
+        "de-novissimis"
+      ],
+      "cover": "wright-052.webp",
+      "cw": 240,
+      "ch": 383
+    },
+    {
+      "id": "wright-053",
+      "s": "wright",
+      "n": 53,
+      "t": "The Way of the Lord",
+      "st": "Christian Pilgrimage Today",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1999,
+      "isbn13": "9780802871800",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Eerdmans",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://eerdmans-publishing-us.imgix.net/covers/9780802871800.jpg",
+      "cover": "wright-053.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-054",
+      "s": "wright",
+      "n": 54,
+      "t": "For All the Saints?",
+      "st": "Remembering the Christian Departed",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2003,
+      "isbn13": "9780819221339",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Morehouse Publishing",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0781/9424/5887/files/9780819221339.jpg?v=1767928873",
+      "tp": [
+        "de-novissimis",
+        "de-vita-aeterna"
+      ],
+      "cover": "wright-054.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "wright-055",
+      "s": "wright",
+      "n": 55,
+      "t": "Paul: In Fresh Perspective",
+      "st": "",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2005,
+      "isbn13": "9780800663575",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Fortress Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://ms.fortresspress.com/images/productsh/0800663578h.jpg",
+      "tp": [
+        "de-foedere",
+        "de-justificatione"
+      ],
+      "cover": "wright-055.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "wright-056",
+      "s": "wright",
+      "n": 56,
+      "t": "Evil and the Justice of God",
+      "st": "",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2006,
+      "isbn13": "9780830834150",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-providentia"
+      ],
+      "cover": "wright-056.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "wright-057",
+      "s": "wright",
+      "n": 57,
+      "t": "Simply Christian",
+      "st": "Why Christianity Makes Sense",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2006,
+      "isbn13": "9780060872700",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780060872700/x400.jpg",
+      "tp": [
+        "de-existentia-dei"
+      ],
+      "cover": "wright-057.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "wright-058",
+      "s": "wright",
+      "n": 58,
+      "t": "The Scriptures, the Cross and the Power of God",
+      "st": "Reflections for Holy Week",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2006,
+      "isbn13": "9780664230517",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664230512.jpg",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-058.webp",
+      "cw": 240,
+      "ch": 388
+    },
+    {
+      "id": "wright-059",
+      "s": "wright",
+      "n": 59,
+      "t": "Surprised by Hope",
+      "st": "Rethinking Heaven, the Resurrection, and the Mission of the Church",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2008,
+      "isbn13": "9780062089977",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062089977/x400.jpg",
+      "tp": [
+        "de-resurrectione",
+        "de-vita-aeterna",
+        "de-novissimis"
+      ],
+      "cover": "wright-059.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "wright-060",
+      "s": "wright",
+      "n": 60,
+      "t": "Jesus, the Final Days",
+      "st": "What Really Happened",
+      "by": [
+        "Craig A. Evans",
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780664233594",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664233597.jpg",
+      "tp": [
+        "de-christo",
+        "de-resurrectione"
+      ],
+      "cover": "wright-060.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "wright-061",
+      "s": "wright",
+      "n": 61,
+      "t": "Justification",
+      "st": "God's Plan and Paul's Vision",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780830851393",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "IVP Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "sc": [
+        "galatians",
+        "romans"
+      ],
+      "tp": [
+        "de-justificatione"
+      ],
+      "cover": "wright-061.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "wright-062",
+      "s": "wright",
+      "n": 62,
+      "t": "After You Believe",
+      "st": "Why Christian Character Matters",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9780061730542",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780061730542/x400.jpg",
+      "tp": [
+        "de-virtutibus",
+        "de-sanctificatione"
+      ],
+      "cover": "wright-062.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "wright-063",
+      "s": "wright",
+      "n": 63,
+      "t": "Scripture and the Authority of God",
+      "st": "How to Read the Bible Today",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2011,
+      "isbn13": "9780062212641",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062212641/x400.jpg",
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "wright-063.webp",
+      "cw": 240,
+      "ch": 364
+    },
+    {
+      "id": "wright-064",
+      "s": "wright",
+      "n": 64,
+      "t": "Simply Jesus",
+      "st": "A New Vision of Who He Was, What He Did, and Why He Matters",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2011,
+      "isbn13": "9780062084408",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062084408/x400.jpg",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-064.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "wright-065",
+      "s": "wright",
+      "n": 65,
+      "t": "How God Became King",
+      "st": "The Forgotten Story of the Gospels",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780061730603",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780061730603/x400.jpg",
+      "sc": [
+        "matthew",
+        "mark",
+        "luke",
+        "john"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-065.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "wright-066",
+      "s": "wright",
+      "n": 66,
+      "t": "Lent for Everyone: Luke, Year C",
+      "st": "A Daily Devotional",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780664238957",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664238955.jpg",
+      "sc": [
+        "luke"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-066.webp",
+      "cw": 240,
+      "ch": 346
+    },
+    {
+      "id": "wright-067",
+      "s": "wright",
+      "n": 67,
+      "t": "Lent for Everyone: Mark, Year B",
+      "st": "A Daily Devotional",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780664238940",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664238947.jpg",
+      "sc": [
+        "mark"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-067.webp",
+      "cw": 240,
+      "ch": 352
+    },
+    {
+      "id": "wright-068",
+      "s": "wright",
+      "n": 68,
+      "t": "Twelve Months of Sundays",
+      "st": "",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780819228024",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Morehouse Publishing",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://cdn.shopify.com/s/files/1/0781/9424/5887/files/9780819228024.jpg?v=1767928906",
+      "cover": "wright-068.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-069",
+      "s": "wright",
+      "n": 69,
+      "t": "Creation, Power, and Truth",
+      "st": "The Gospel in a World of Cultural Confusion",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2013,
+      "isbn13": "9780310172925",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310172925_c25124cf117d5566842eaaf05a27d036.jpg",
+      "tp": [
+        "de-evangelio"
+      ],
+      "cover": "wright-069.webp",
+      "cw": 240,
+      "ch": 368
+    },
+    {
+      "id": "wright-070",
+      "s": "wright",
+      "n": 70,
+      "t": "Lent for Everyone: Matthew, Year A",
+      "st": "A Daily Devotional",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2013,
+      "isbn13": "9780664238933",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664238939.jpg",
+      "sc": [
+        "matthew"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-070.webp",
+      "cw": 240,
+      "ch": 352
+    },
+    {
+      "id": "wright-071",
+      "s": "wright",
+      "n": 71,
+      "t": "Pauline Perspectives",
+      "st": "Essays on Paul, 1978–2013",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2013,
+      "isbn13": "9780800699635",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Fortress Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://ms.fortresspress.com/images/productsh/9780800699635.jpgh.jpg",
+      "tp": [
+        "de-justificatione"
+      ],
+      "cover": "wright-071.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "wright-072",
+      "s": "wright",
+      "n": 72,
+      "t": "The Case for the Psalms",
+      "st": "Why They Are Essential",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2013,
+      "isbn13": "9780062230515",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062230515/x400.jpg",
+      "sc": [
+        "psalms"
+      ],
+      "tp": [
+        "de-oratione",
+        "de-religione"
+      ],
+      "cover": "wright-072.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "wright-073",
+      "s": "wright",
+      "n": 73,
+      "t": "Surprised by Scripture",
+      "st": "Engaging Contemporary Issues",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2014,
+      "isbn13": "9780062230546",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062230546/x400.jpg",
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "wright-073.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "wright-074",
+      "s": "wright",
+      "n": 74,
+      "t": "Paul and His Recent Interpreters",
+      "st": "",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9780800699642",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Fortress Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://ms.fortresspress.com/images/productsh/9780800699642.jpgh.jpg",
+      "tp": [
+        "de-justificatione"
+      ],
+      "cover": "wright-074.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "wright-075",
+      "s": "wright",
+      "n": 75,
+      "t": "Simply Good News",
+      "st": "Why the Gospel Is News and What Makes It Good",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9780062334350",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062334350/x400.jpg",
+      "tp": [
+        "de-evangelio"
+      ],
+      "cover": "wright-075.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "wright-076",
+      "s": "wright",
+      "n": 76,
+      "t": "The Paul Debate",
+      "st": "Critical Questions for Understanding the Apostle",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9781481304689",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Baylor University Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://baylorpress-us.imgix.net/covers/9781481304689.jpg",
+      "tp": [
+        "de-christo",
+        "de-justificatione"
+      ],
+      "cover": "wright-076.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-077",
+      "s": "wright",
+      "n": 77,
+      "t": "God in Public",
+      "st": "How the Bible Speaks Truth to Power Today",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9780310172895",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310172895_c25124cf117d5566842eaaf05a27d036.jpg",
+      "tp": [
+        "de-magistratu"
+      ],
+      "cover": "wright-077.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "wright-078",
+      "s": "wright",
+      "n": 78,
+      "t": "The Day the Revolution Began",
+      "st": "Reconsidering the Meaning of Jesus's Crucifixion",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9780062334398",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062334398/x400.jpg",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-078.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "wright-079",
+      "s": "wright",
+      "n": 79,
+      "t": "Advent for Everyone: A Journey with the Apostles",
+      "st": "A Daily Devotional",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780664263423",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664263429.jpg",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-079.webp",
+      "cw": 240,
+      "ch": 384
+    },
+    {
+      "id": "wright-080",
+      "s": "wright",
+      "n": 80,
+      "t": "Spiritual and Religious",
+      "st": "The Gospel in an Age of Paganism",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780310172741",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310172741_c25124cf117d5566842eaaf05a27d036.jpg",
+      "tp": [
+        "de-religione",
+        "de-evangelio"
+      ],
+      "cover": "wright-080.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "wright-081",
+      "s": "wright",
+      "n": 81,
+      "t": "Advent for Everyone: Luke",
+      "st": "A Daily Devotional",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9780664263430",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664263437.jpg",
+      "sc": [
+        "luke"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-081.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-082",
+      "s": "wright",
+      "n": 82,
+      "t": "Paul",
+      "st": "A Biography",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9780061730597",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780061730597/x400.jpg",
+      "cover": "wright-082.webp",
+      "cw": 240,
+      "ch": 364
+    },
+    {
+      "id": "wright-083",
+      "s": "wright",
+      "n": 83,
+      "t": "Advent for Everyone, Matthew",
+      "st": "A Daily Devotional",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9780664263416",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664263410.jpg",
+      "sc": [
+        "matthew"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-083.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-084",
+      "s": "wright",
+      "n": 84,
+      "t": "History and Eschatology",
+      "st": "Jesus and the Promise of Natural Theology",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9781481309622",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Baylor University Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://baylorpress-us.imgix.net/covers/9781481309622.jpg",
+      "tp": [
+        "de-existentia-dei",
+        "prolegomena"
+      ],
+      "cover": "wright-084.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "wright-085",
+      "s": "wright",
+      "n": 85,
+      "t": "The New Testament in Its World",
+      "st": "An Introduction to the History, Literature, and Theology of the First Christians",
+      "by": [
+        "N. T. Wright",
+        "Michael F. Bird"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9780310499305",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "wright-085.webp",
+      "cw": 240,
+      "ch": 357
+    },
+    {
+      "id": "wright-086",
+      "s": "wright",
+      "n": 86,
+      "t": "The New Testament in Its World Workbook",
+      "st": "An Introduction to the History, Literature, and Theology of the First Christians",
+      "by": [
+        "N. T. Wright",
+        "Michael F. Bird"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9780310528708",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "wright-086.webp",
+      "cw": 240,
+      "ch": 358
+    },
+    {
+      "id": "wright-087",
+      "s": "wright",
+      "n": 87,
+      "t": "Broken Signposts",
+      "st": "How Christianity Makes Sense of the World",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9780062564115",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062564115/x400.jpg",
+      "sc": [
+        "john"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-087.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "wright-088",
+      "s": "wright",
+      "n": 88,
+      "t": "God and the Pandemic",
+      "st": "A Christian Reflection on the Coronavirus and Its Aftermath",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9780310120803",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/products/9780310120803_image.jpg",
+      "tp": [
+        "de-providentia"
+      ],
+      "cover": "wright-088.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "wright-089",
+      "s": "wright",
+      "n": 89,
+      "t": "Interpreting Jesus",
+      "st": "Essays on the Gospels",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9780310098645",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-089.webp",
+      "cw": 240,
+      "ch": 364
+    },
+    {
+      "id": "wright-090",
+      "s": "wright",
+      "n": 90,
+      "t": "Interpreting Paul",
+      "st": "Essays on the Apostle and His Letters",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9780310098683",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-justificatione"
+      ],
+      "cover": "wright-090.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "wright-091",
+      "s": "wright",
+      "n": 91,
+      "t": "Interpreting Scripture",
+      "st": "Essays on the Bible and Hermeneutics",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9780310098362",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "tp": [
+        "de-scriptura"
+      ],
+      "cover": "wright-091.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "wright-092",
+      "s": "wright",
+      "n": 92,
+      "t": "Galatians",
+      "st": "",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9780802825605",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Eerdmans",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://eerdmans-publishing-us.imgix.net/covers/9780802825605.jpg",
+      "sc": [
+        "galatians"
+      ],
+      "tp": [
+        "de-justificatione",
+        "de-libertate-christiana"
+      ],
+      "cover": "wright-092.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "wright-093",
+      "s": "wright",
+      "n": 93,
+      "t": "What Did the Cross Accomplish?",
+      "st": "A Conversation about the Atonement",
+      "by": [
+        "N. T. Wright",
+        "Simon Gathercole"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Robert B. Stewart"
+          ]
+        ]
+      ],
+      "y": 2021,
+      "isbn13": "9780664265878",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664265871.jpg",
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-093.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-094",
+      "s": "wright",
+      "n": 94,
+      "t": "On Earth as in Heaven",
+      "st": "Daily Wisdom for Twenty-First Century Christians",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9780063210912",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780063210912/x400.jpg",
+      "cover": "wright-094.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "wright-095",
+      "s": "wright",
+      "n": 95,
+      "t": "Into the Heart of Romans",
+      "st": "A Deep Dive into Paul's Greatest Letter",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780310157748",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan Academic",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310157748_c25124cf117d5566842eaaf05a27d036.jpg",
+      "sc": [
+        "romans.8"
+      ],
+      "tp": [
+        "de-spiritu-sancto"
+      ],
+      "cover": "wright-095.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "wright-096",
+      "s": "wright",
+      "n": 96,
+      "t": "Paul",
+      "st": "Narrative or Apocalyptic",
+      "by": [
+        "J. Christiaan Beker",
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781506488080",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Fortress Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://ms.fortresspress.com/images/productsh/9781506488080h.jpg",
+      "tp": [
+        "de-foedere",
+        "de-christo"
+      ],
+      "cover": "wright-096.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "wright-097",
+      "s": "wright",
+      "n": 97,
+      "t": "The New Testament for Everyone",
+      "st": "A Fresh Translation",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9780310463443",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310463443_c25124cf117d5566842eaaf05a27d036.jpg",
+      "cover": "wright-097.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "wright-098",
+      "s": "wright",
+      "n": 98,
+      "t": "Every Day for Everyone",
+      "st": "365 Devotions from Genesis to Revelation",
+      "by": [
+        "N. T. Wright",
+        "John Goldingay"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9780664268954",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/2025/06/0664268951.jpg",
+      "cover": "wright-098.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "wright-099",
+      "s": "wright",
+      "n": 99,
+      "t": "God's Big Picture Bible Storybook",
+      "st": "140 Connecting Bible Stories of God's Faithful Promises",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Helena Perez Garcia"
+          ]
+        ]
+      ],
+      "y": 2024,
+      "isbn13": "9781400246878",
+      "works": [],
+      "kind": "study",
+      "sub": "retelling",
+      "pub": "Tommy Nelson",
+      "family": true,
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9781400246878/x400.jpg",
+      "cover": "wright-099.webp",
+      "cw": 240,
+      "ch": 300
+    },
+    {
+      "id": "wright-100",
+      "s": "wright",
+      "n": 100,
+      "t": "Jesus and the Powers",
+      "st": "Christian Political Witness in an Age of Totalitarian Terror and Dysfunctional Democracies",
+      "by": [
+        "N. T. Wright",
+        "Michael F. Bird"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9780310162247",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/products/9780310162247_image.jpg",
+      "tp": [
+        "de-magistratu"
+      ],
+      "cover": "wright-100.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "wright-101",
+      "s": "wright",
+      "n": 101,
+      "t": "The Challenge of Acts",
+      "st": "Rediscovering What the Church Was and Is",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9780310167990",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310167990_c25124cf117d5566842eaaf05a27d036.jpg",
+      "sc": [
+        "acts"
+      ],
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "wright-101.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "wright-102",
+      "s": "wright",
+      "n": 102,
+      "t": "From Wilderness to Glory",
+      "st": "Lent and Easter for Everyone",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9780664268862",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664268862-1.jpg",
+      "tp": [
+        "de-christo",
+        "de-resurrectione"
+      ],
+      "cover": "wright-102.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "wright-103",
+      "s": "wright",
+      "n": 103,
+      "t": "The First Christmas",
+      "st": "The Bible's Nativity Story",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Illustrated by",
+          [
+            "Helena Perez Garcia"
+          ]
+        ]
+      ],
+      "y": 2025,
+      "isbn13": "9781400253234",
+      "works": [],
+      "kind": "study",
+      "sub": "retelling",
+      "pub": "Tommy Nelson",
+      "family": true,
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9781400253234/x400.jpg",
+      "sc": [
+        "matthew.1-2",
+        "luke.1-2"
+      ],
+      "cover": "wright-103.webp",
+      "cw": 240,
+      "ch": 343
+    },
+    {
+      "id": "wright-104",
+      "s": "wright",
+      "n": 104,
+      "t": "The Vision of Ephesians",
+      "st": "The Task of the Church and the Glory of God",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9780310172505",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310172505_c25124cf117d5566842eaaf05a27d036.jpg",
+      "sc": [
+        "ephesians"
+      ],
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "wright-104.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "wright-105",
+      "s": "wright",
+      "n": 105,
+      "t": "God's Homecoming",
+      "st": "The Forgotten Promise of Future Renewal",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9780062564177",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://i.harperapps.com/covers/9780062564177/x400.jpg",
+      "tp": [
+        "de-vita-aeterna",
+        "de-novissimis"
+      ],
+      "cover": "wright-105.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "wright-106",
+      "s": "wright",
+      "n": 106,
+      "t": "Into the Heart of Isaiah",
+      "st": "The Meaning and Message of Isaiah 40–55",
+      "by": [
+        "N. T. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9780310178538",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "pub": "Zondervan",
+      "trad": [],
+      "au": [],
+      "era": [],
+      "cover_src": "https://zondervanacademic.nyc3.cdn.digitaloceanspaces.com/production/transforms/media_zondervan_com/images/product/highres/9780310178538_c25124cf117d5566842eaaf05a27d036.jpg",
+      "sc": [
+        "isaiah.40-55"
+      ],
+      "tp": [
+        "de-christo"
+      ],
+      "cover": "wright-106.webp",
+      "cw": 240,
+      "ch": 370
     }
   ]
 }
