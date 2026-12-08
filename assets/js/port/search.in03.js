@@ -172,17 +172,24 @@ function renderTitle(q){
   if(CATALOG_ERROR){searchUnavailable('Work catalogue',q);return;}
   if(!IDX){var waiting=seq,requestedPage=RESULT_PAGE;res.innerHTML='';ct.innerHTML='<span class="sbusy">loading…</span>';navMap(function(){if(waiting===seq){RESTORE_PAGE=requestedPage;run();}});return;}
   if(q.trim().length>=2)loadHeadingsTier();
-  if(wixOk())FRWordIndex.teaser(document.getElementById('wordIndex'),wixScoped({query:q,post:wixPost,open:function(){setMode('full');}}));
-  var toks=foldQ(q).split(/\s+/).filter(function(t2){return t2.length>=2;});
-  var m=IDX.filter(function(e){
-    var hay=foldQ(e.t+' '+(e.o||'')+' '+(e.la||'')+' '+e.a+' '+(e.al||''));
-    return (toks.length||e.k==='work')&&toks.every(function(t2){return hay.indexOf(t2)>=0;})&&facetOk(e.d);
-  });
+  /* (2026-12-08) the line "occurs in the text of N works" is asked once the typing has stopped (600 ms) and only for four letters
+     or more: it was asked at every pause for every half-typed prefix, two requests to the word index each time */
+  clearTimeout(window.__wixTeaserT);
+  if(wixOk()&&q.trim().length>=4){var teaseQ=q;window.__wixTeaserT=setTimeout(function(){if(MODE==='title'&&qEl.value.trim()===teaseQ.trim())FRWordIndex.teaser(document.getElementById('wordIndex'),wixScoped({query:teaseQ,post:wixPost,open:function(){setMode('full');}}));},600);}
+  /* (2026-12-08) THE QUERY AS A READER TYPES IT. The possessive 's and all punctuation are dropped ("augustine's confessions" found
+     nothing, "calvin, institutes" missed the Institutes); a word of the query must BEGIN a word of the title, heading or author
+     ("ames" matched inside James and names, "laud" inside Claude). When nothing matches so, the old match anywhere inside a word
+     is used. Each row's folded text is kept after its first use. */
+  var toks=foldQ(q).replace(/['’]s(?![\p{L}\p{N}])/gu,'').split(/[^\p{L}\p{N}]+/u).filter(function(t2){return t2.length>=2;});
+  var hayOf=function(e){return e._h||(e._h=' '+foldQ(e.t+' '+(e.o||'')+' '+(e.la||'')+' '+e.a+' '+(e.al||'')).replace(/[^\p{L}\p{N}]+/gu,' ')+' ');};
+  var pickTitle=function(lead){return IDX.filter(function(e){if(!(toks.length||e.k==='work'))return false;var hay=hayOf(e);
+    return toks.every(function(t2){return hay.indexOf(lead+t2)>=0;})&&facetOk(e.d);});};
+  var lead=' ',m=pickTitle(lead);if(!m.length&&toks.length){lead='';m=pickTitle(lead);}
   // author-name queries surface the author's OWN works first ("Augustine" = the 143
   // Augustine works, then works merely mentioning him in the title)
   // 0 = the author's own works · 1 = dubia ("Uncertain author (Augustine?)") · 2 = title · 3 = only an author's epithet
   // ("regensburg" in "Othloh of Saint Emmeram in Regensburg": search-tools.js titleRank, 2026-10-07)
-  m.forEach(function(e){e._au=FRSearch.titleRank(e,toks,foldQ);});
+  m.forEach(function(e){e._au=FRSearch.titleRank(e,toks,foldQ,lead);});
   m.sort(function(x,y){return x._au-y._au;});
   var _epithet=m.some(function(e){return e._au===3;})&&m.some(function(e){return e._au<3;});
   if(!m.length&&window._AUTO_MODE&&q.length>=3){window._AUTO_MODE=false;setMode('full');return;}
@@ -288,14 +295,25 @@ function ndjson(url,onLine){return fetch(url,{signal:AbortSignal.timeout(30000)}
  var buf='',dec=new TextDecoder(),take=function(chunk,last){buf+=chunk;var lines=buf.split('\n');buf=last?'':lines.pop();lines.forEach(function(l){if(l.trim())onLine(JSON.parse(l));});};
  if(!r.body||!r.body.getReader)return r.text().then(function(t){take(t,true);});
  var rd=r.body.getReader();return (function pump(){return rd.read().then(function(x){if(x.done){take(dec.decode(),true);return;}take(dec.decode(x.value,{stream:true}),false);return pump();});})();});}
+/* (2026-12-08) BY IDEA, FASTER. The request is made as soon as the idea is known: it used to wait for the catalogue, which only the
+   drawing of the rows needs (ndjsonEarly keeps the lines until the page can draw them). A fully ranked answer is kept fifteen
+   minutes in this tab (the last six searches), so Back from the reader and the same search again draw at once and the paid search
+   is not run a second time. An answer the model could not rank is not kept. */
+function isearchParams(q,idea,typed){var p=new URLSearchParams({q:q});if(idea&&idea.id)p.set('cid',idea.id);if(typed)p.set('as','typed');if(FAC.trad==='English Divines')p.set('c','tfr');else if(FAC.trad==='Medieval')p.set('c','aq,tfr');else if(FAC.trad)p.set('trad',FAC.trad);return p.toString();}
+var IDEA_KEEP='fr_idea_answers',IDEA_KEEP_MS=15*60*1000;
+function ideaKept(key){try{var all=JSON.parse(sessionStorage.getItem(IDEA_KEEP)||'[]'),e=all.find(function(x){return x.k===key;});return e&&Date.now()-e.t<IDEA_KEEP_MS?e.o:null;}catch(e){return null;}}
+function ideaKeep(key,o){try{var all=JSON.parse(sessionStorage.getItem(IDEA_KEEP)||'[]').filter(function(x){return x.k!==key&&Date.now()-x.t<IDEA_KEEP_MS;});all.unshift({k:key,t:Date.now(),o:o});sessionStorage.setItem(IDEA_KEEP,JSON.stringify(all.slice(0,6)));}catch(e){}}
+function ndjsonEarly(url){var lines=[],cb=null,p=ndjson(url,function(o){if(cb)cb(o);else lines.push(o);});p.catch(function(){});
+ return {take:function(f){cb=f;var had=lines;lines=[];try{had.forEach(function(o){f(o);});}catch(e){return Promise.reject(e);}return p;}};}
 function ideaFirst(q){var host=document.getElementById('wordIndex');
  if(IDEA_AS_TYPED||!host||!window.FRWordIndex||!FRWordIndex.idea){IDEA_AS_TYPED=false;return Promise.resolve(null);}
  return FRWordIndex.idea(host,{query:q,asTyped:function(){IDEA_AS_TYPED=true;run();},
   readHref:function(slug,page,w){var u=rdHref(slug,page==null||page===''?page:readerPage(page)),i=u.indexOf('#'),hl=w?(u.indexOf('?')>=0?'&':'?')+'hl='+encodeURIComponent(w):'';return i<0?u+hl:u.slice(0,i)+hl+u.slice(i);},
   title:function(slug,row){return NAV&&NAV[slug]?docTitle(slug):esc(row.title||slug);},
   meta:function(row){return [row.author,row.volume,row.tradition].filter(Boolean).map(esc).join(' · ');}}).catch(function(){return null;});}
-function renderMeaning(q){var my=++seq,pools=[],expanded=false,expanding=false,groups=[],eq=q,idea=null,state='',typed=IDEA_AS_TYPED;ct.textContent='Finding related passages…';res.innerHTML='';
+function renderMeaning(q){var my=++seq,pools=[],expanded=false,expanding=false,groups=[],eq=q,idea=null,state='',typed=IDEA_AS_TYPED,ikey='',early=null,ISEARCH='https://mo-tfr-ask-dev.mo-podcast-feed.workers.dev/v1/isearch?';ct.textContent='Finding related passages…';res.innerHTML='';
  ideaFirst(q).then(function(c){if(my!==seq)return;idea=c;if(c)eq=c.gloss?c.label+': '+c.gloss:c.label;
+ ikey=isearchParams(q,c,typed);if(!FAC.collection&&!ideaKept(ikey))early=ndjsonEarly(ISEARCH+ikey);
  navMap(function(){if(my!==seq)return;var params=new URLSearchParams({q:eq,k:FAC.collection?'80':'25'}),endpoint='https://mo-tfr-ask-dev.mo-podcast-feed.workers.dev/v1/xsearch?';if(FAC.collection){endpoint='https://mo-tfr-ask-dev.mo-podcast-feed.workers.dev/v1/vsearch?';params.set('collection',FAC.collection);if(FAC.work)params.set('w',FAC.work);}else if(FAC.trad==='English Divines')params.set('c','tfr');else if(FAC.trad==='Medieval')params.set('c','aq,tfr');else if(FAC.trad)params.set('trad',FAC.trad);
   if(FAC.collection)banded();else read();
   function banded(){fetch(endpoint+params,{signal:AbortSignal.timeout(25000)}).then(function(r){if(!r.ok)throw Error('Search unavailable');return r.json();}).then(function(data){if(my!==seq)return;state='';pools=[ideaTop(FRSearch.meaningCandidates(data,WORKS_BY_SLUG))];refresh();}).catch(function(){if(my===seq)searchUnavailable('Search by idea',q);});}
@@ -305,13 +323,14 @@ function renderMeaning(q){var my=++seq,pools=[],expanded=false,expanding=false,g
      arrive: the fused list (shown at once), then the list the model has read (it replaces the first). What was searched shows above
      the idea card; a library idea the model says names something else is left out. Any failure before the first line falls back to
      the banded search. */
-  function read(){var p=new URLSearchParams({q:q});if(idea&&idea.id)p.set('cid',idea.id);if(typed)p.set('as','typed');if(FAC.trad==='English Divines')p.set('c','tfr');else if(FAC.trad==='Medieval')p.set('c','aq,tfr');else if(FAC.trad)p.set('trad',FAC.trad);
-   var got=false;state='finding';
-   ndjson('https://mo-tfr-ask-dev.mo-podcast-feed.workers.dev/v1/isearch?'+p,function(o){if(my!==seq)return;if(o.phase==='error')throw Error(o.error||'Search unavailable');
+  function read(){var got=false,kept=ideaKept(ikey);state='finding';
+   var onLine=function(o,again){if(my!==seq)return;if(o.phase==='error')throw Error(o.error||'Search unavailable');
     if(o.phase==='fused'){var u=o.understood||{},host=document.getElementById('wordIndex');if(u.description)eq=q+'. '+u.description;if(u.concept&&u.concept.fits===false)idea=null;
      if(host&&window.FRWordIndex&&FRWordIndex.asked)FRWordIndex.asked(host,u,{asTyped:typed?null:function(){IDEA_AS_TYPED=true;run();}});state=o.status==='fused'?'reading':'fused';}
-    else state=o.status==='ranked'?'read':'fused';
-    got=true;pools[0]=readRows(o.hits);refresh();}).catch(function(){if(my!==seq)return;if(got){if(state==='reading'){state='fused';refresh();}return;}banded();});}
+    else{state=o.status==='ranked'?'read':'fused';if(!again&&o.phase==='ranked'&&o.status==='ranked')ideaKeep(ikey,o);}
+    got=true;pools[0]=readRows(o.hits);refresh();};
+   if(kept){onLine(Object.assign({},kept,{phase:'fused'}),true);onLine(kept,true);return;}
+   (early?early.take(onLine):ndjson(ISEARCH+ikey,onLine)).catch(function(){if(my!==seq)return;if(got){if(state==='reading'){state='fused';refresh();}return;}banded();});early=null;}
   function readRows(hits){return (hits||[]).filter(function(h){return h.slug&&WORKS_BY_SLUG[h.slug];}).map(function(h){return {slug:h.slug,page:h.page==null?null:String(h.page),citation:h.cit||'',excerpt:h.excerpt||'',why:h.why||'',score:0};});}
   /* the best of the first ranked set: its period bands hold a fixed number each (eight Eastern Fathers even when they only brush the
      question), so what trails the best match by more than 0.08 of similarity goes; a Latin Fathers citation 'PL 20:0657' opens the

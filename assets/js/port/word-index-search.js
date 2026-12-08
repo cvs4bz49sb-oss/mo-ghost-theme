@@ -32,13 +32,31 @@
 
   /* A word's likely inflections: Latin by its ending (the common declensions), English plurals. Only the forms the library actually
      holds are shown, each with its count, and any can be unticked. */
+  /* THE THIRD DECLENSION IN -US (2026-12-08). Every noun in -us was declined like dominus, so "foedus" searched foedi, foedum, foede
+     (the adjective "foul") and never foederis, foedere, foedera; "opus" never operis; and "foederis" or "corpore" never found the
+     nominative. These are the common ones of the library's Latin, nominative and stem, in the index's fold (u for v, i for j):
+     neuters first (nom. = acc.; plural -a), then the masculines and feminines (acc. -em, plural -es). Any form of one of them
+     gives the whole paradigm. */
+  const THIRD = (() => {
+    const neut = 'foedus foeder|opus oper|genus gener|munus muner|onus oner|pondus ponder|scelus sceler|sidus sider|uulnus uulner|funus funer|ulcus ulcer|uiscus uiscer|corpus corpor|tempus tempor|pectus pector|pignus pignor|decus decor|dedecus dedecor|facinus facinor|frigus frigor|litus litor|nemus nemor|stercus stercor|ius iur|crus crur|rus rur';
+    const mf = 'uirtus uirtut|salus salut|senectus senectut|iuuentus iuuentut|seruitus seruitut|laus laud|fraus fraud|tellus tellur';
+    const m = new Map(), put = (nom, stem, ends) => { const all = [nom, ...ends.map(e => stem + e)]; all.forEach(f => { if (!m.has(f)) m.set(f, all); }); };
+    neut.split('|').forEach(x => { const [nom, stem] = x.split(' '); put(nom, stem, ['is', 'i', 'e', 'a', 'um', 'ibus']); });
+    mf.split('|').forEach(x => { const [nom, stem] = x.split(' '); put(nom, stem, ['is', 'i', 'em', 'e', 'es', 'um', 'ibus']); });
+    return m;
+  })();
   function inflect(w) { return forms(w).all; }
   /* {all, off}: off = forms shown but unticked at first (a 1st-declension -is also inflects other words: famis is mostly fames). The
      Latin forms carry their enclitic -que too (famaque, famamque): the same word. */
   function forms(w) {
     const out = new Set([w]), off = new Set(), add = (stem, ends) => ends.forEach(e => out.add(stem + e));
     let latin = true;
-    if (/tudo$/.test(w)) add(w.slice(0, -4), ['tudo', 'tudinis', 'tudini', 'tudinem', 'tudine', 'tudines', 'tudinum', 'tudinibus']);
+    const third = THIRD.get(w);
+    if (third) third.forEach(f => out.add(f));
+    // a form of one of them is that noun and nothing else, but for the few that are also another word (opera the first-declension
+    // noun and the English word, genera, salute and salutes in English), which keep the rules below as well
+    if (third && !/^(opera|genera|salute|salutes)$/.test(w)) { /* the paradigm above */ }
+    else if (/tudo$/.test(w)) add(w.slice(0, -4), ['tudo', 'tudinis', 'tudini', 'tudinem', 'tudine', 'tudines', 'tudinum', 'tudinibus']);
     else if (/io$/.test(w)) add(w.slice(0, -2), ['io', 'ionis', 'ioni', 'ionem', 'ione', 'iones', 'ionum', 'ionibus']);
     else if (/tas$/.test(w)) add(w.slice(0, -3), ['tas', 'tatis', 'tati', 'tatem', 'tate', 'tates', 'tatum', 'tatibus']);
     else if (/or$/.test(w)) add(w.slice(0, -2), ['or', 'oris', 'ori', 'orem', 'ore', 'ores', 'orum', 'oribus']);
@@ -500,11 +518,19 @@
       if (G.length < state.groups.length) { $('.wix-sum').textContent = 'No form of every word is in the word index.'; $('.wix-trad').innerHTML = ''; $('.wix-list').innerHTML = ''; return; }
       $('.wix-sum').textContent = 'Counting every page…';
       const keep = typeof opts.keep === 'function' ? opts.keep : null;
-      const [sum, list] = await Promise.all([
-        keep ? null : post({ op: 'words', by: 'summary', groups: G }),
-        post({ op: 'words', by: 'works', groups: G, limit: keep ? 2000 : 600 })]);
+      // ONE QUERY WHEN ONE WILL DO (2026-12-08). The summary and the list were asked together: two runs of the same search on an
+      // engine that runs one at a time (the list of the phrase "unio mystica" alone took 13.5 s). The list is asked first; when it
+      // is whole the summary is counted from its rows, as the kept set below already is; only a truncated list asks for it.
+      const list = await post({ op: 'words', by: 'works', groups: G, limit: keep ? 2000 : 600 });
       if (my !== state.seq) return;
-      if (keep) {
+      const whole = !keep && !list.truncated;
+      const sum = keep || whole ? null : await post({ op: 'words', by: 'summary', groups: G });
+      if (my !== state.seq) return;
+      if (whole) {
+        const by = new Map();
+        (list.rows || []).forEach(r => { const t = tradOf(r), a = by.get(t) || { tradition: t, works: 0, pages: 0, occ: 0 }; a.works += 1; a.pages += Number(r.pages); a.occ += Number(r.occurrences); by.set(t, a); });
+        state.sum = [...by.values()].sort((a, b) => (a.tradition ? 0 : 1) - (b.tradition ? 0 : 1) || b.works - a.works);
+      } else if (keep) {
         // A SET (opts.keep): an author's works are a few hundred at most, so one list of 2,000 holds every work of the room that
         // uses the word; kept to the set, it is complete, and the counts below are summed from it rather than asked of the server.
         const kept = (list.rows || []).filter(r => keep(r.slug)), by = new Map();
