@@ -64,7 +64,8 @@ for (const [k, s] of Object.entries(input.series || {})) {
   if (!/^[a-z][a-z0-9]*$/.test(k) || !clean(s.t) || !clean(s.short) || !clean(s.p)) problems.push(`series ${k}: needs t, short and p`);
   // num false: the series has no volume numbers; n is then only its order (first publication), and the number is not shown.
   // bucket: a shelf that gathers one author's books (Jen Wilkin), not a publisher's series; it is not offered as a series.
-  series[k] = { t: clean(s.t), short: clean(s.short), p: clean(s.p), ...(s.num === false ? { num: false } : {}), ...(s.bucket ? { bucket: true } : {}) };
+  // series: a publisher's line that is offered as a series even though it shares the publisher's name (Catechesis Books, Lithos Kids).
+  series[k] = { t: clean(s.t), short: clean(s.short), p: clean(s.p), ...(s.num === false ? { num: false } : {}), ...(s.bucket ? { bucket: true } : {}), ...(s.series ? { series: true } : {}) };
   if (s.kind !== undefined && !KIND[s.kind]) problems.push(`series ${k}: kind must be translation, edition or study`);
 }
 
