@@ -101,6 +101,8 @@ html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .
 html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > * { grid-column: 1 / -1; }
 html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > :is(.crumbs, .ridbar, .rx-profile, .rx-note) { grid-column: 1; }
 html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .moa-host { grid-row: 12; }
+/* Books in print (mo-articles-placements.js) sits under the essays; sharing row 12 drew one over the other (Ian, 2026-12-07). */
+html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .moa-host[data-moa-host="moa-author-books"] { grid-row: 13; }
 
 /* Crumbs: caps, linen, quiet underlines. */
 html.flip-2027 main:is(#page, #frAuthorOwn).research-room:has(> .rx-profile) > .crumbs {
