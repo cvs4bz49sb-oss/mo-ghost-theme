@@ -107,18 +107,47 @@
   const names = (list) => (list.length > 2 ? `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}` : list.join(" and "));
   const howMuch = (c, r) => (c === "whole" ? "The whole work" : c === "part" ? r : c === "about" ? r || "A study" : r ? `Selections: ${r}` : "Selections");
   const AMAZON = /^https:\/\/www\.amazon\.com\//;
+  const flip = () => document.documentElement.classList.contains("flip-2027");
+  // One book as a row: cover, series and volume, year, a first line saying why it is here, then its translators and editors.
+  function bookItem(d, b, why) {
+    const s = d.series[b.s];
+    const tr = [b.by.length && b.k === "s" ? names(b.by) : "", b.tr.length ? `Translated by ${names(b.tr)}` : "", ...(b.cr || []).map(([v, n]) => `${v} ${names(n)}`)].filter(Boolean);
+    return {
+      id: b.id, t: b.t, u: b.u, a: s ? (s.num === false ? s.short : `${s.short} ${b.n}`) : "", d: b.y ? String(b.y) : "", why: [why, ...tr].filter(Boolean).join(" · "),
+      img: b.c ? absAsset(b.c) : "", cover: true, cw: b.cw, ch: b.ch, via: AMAZON.test(b.u) ? "Amazon" : b.pub || (s && s.p) || "the publisher", sp: AMAZON.test(b.u),
+    };
+  }
+  /* Books by Scripture and topic (Ian, 2026-12-07: "indexed by scripture and topic too, not just works"). A book's sc refs are
+     "genesis" (the whole book), "genesis.3" or "genesis.1-11"; its tp ids are loci.json topics. */
+  const bibleName = (d, slug) => ((d.bible || []).find((x) => x[0] === slug) || [])[1] || "";
+  const scSpan = (d, ref) => {
+    const [bk, ch] = ref.split(".");
+    const n = bk === "psalms" && ch && !ch.includes("-") ? "Psalm" : bibleName(d, bk);
+    return ch ? `${n} ${ch.replace("-", " to ")}` : n;
+  };
+  function booksOnPassage(d, slug, c) {
+    const hits = [];
+    d.books.forEach((b) => (b.sc || []).forEach((ref) => {
+      const m = /^([a-z0-9-]+)(?:\.(\d+)(?:-(\d+))?)?$/.exec(ref);
+      if (!m || m[1] !== slug) return;
+      const lo = m[2] ? Number(m[2]) : 0, hi = m[3] ? Number(m[3]) : lo;
+      if (lo && (Number(c) < lo || Number(c) > hi)) return;
+      // A book on this chapter or a short run of chapters comes before a book on the whole of the Bible book.
+      hits.push([lo ? hi - lo : 999, b, ref]);
+    }));
+    const seen = new Set();
+    return hits.sort((x, y) => x[0] - y[0] || x[1].t.localeCompare(y[1].t)).filter(([, b]) => !seen.has(b.id) && seen.add(b.id)).map(([, b, ref]) => bookItem(d, b, `On ${scSpan(d, ref)}`));
+  }
+  function booksOnTopic(d, id) {
+    return d.books.map((b) => [(b.tp || []).indexOf(id), b]).filter(([i]) => i >= 0).sort((x, y) => x[0] - y[0] || x[1].t.localeCompare(y[1].t)).map(([, b]) => bookItem(d, b, ""));
+  }
   register({
     id: "editions",
     label: "Books in print",
-    items: (slug) => (!document.documentElement.classList.contains("flip-2027") ? [] : editions().then((d) => (!d || !d.byWork[slug] ? [] : d.byWork[slug].map((i) => {
+    items: (slug) => (!flip() ? [] : editions().then((d) => (!d || !d.byWork[slug] ? [] : d.byWork[slug].map((i) => {
       const b = d.books[i];
-      const s = d.series[b.s];
       const link = b.w.find((x) => x[0] === slug);
-      const tr = [b.tr.length ? `Translated by ${names(b.tr)}` : "", ...(b.cr || []).map(([v, n]) => `${v} ${names(n)}`)].filter(Boolean).map((x) => ` · ${x}`).join("");
-      return {
-        id: b.id, t: b.t, u: b.u, a: s ? (s.num === false ? s.short : `${s.short} ${b.n}`) : "", d: b.y ? String(b.y) : "", why: `${howMuch(link[1], link[2])}${tr}`,
-        img: b.c ? absAsset(b.c) : "", cover: true, cw: b.cw, ch: b.ch, via: AMAZON.test(b.u) ? "Amazon" : b.pub || (s && s.p) || "the publisher", sp: AMAZON.test(b.u),
-      };
+      return bookItem(d, b, howMuch(link[1], link[2]));
     })))),
   });
   const imageOf = (a, w) => a.img || ALL.image(a, w);
@@ -148,12 +177,25 @@
       if (!A || !$desk || !$desk.isConnected || !ref) return false;
       const items = P.verse(A, ref.slug, ref.c, ref.v);
       clear($desk, "moa-verse");
+      if (flip()) versesBooks($desk, ref);
       return Boolean(MOD.mountAt((host) => {
         // Right after the translations: the desk's modules below run 12,000px on a wide screen, and an essay list after them is never found.
         const after = $desk.querySelector('[aria-labelledby="sd-h-trans"]') || $desk.querySelector('[data-vd="modules"]');
         if (after) after.after(host); else $desk.append(host);
       }, items, { id: "moa-verse", title: "From Mere Orthodoxy on this passage", eyebrow: "", image: imageOf, tag: "h2" }));
     }).catch(() => false);
+  }
+  // Books in print on the passage, after the essays (or where the essays would be).
+  function versesBooks($desk, ref) {
+    editions().then((d) => {
+      if (!d || !$desk.isConnected) return;
+      const items = booksOnPassage(d, ref.slug, ref.c);
+      clear($desk, "moa-verse-books");
+      MOD.mountAt((host) => {
+        const after = $desk.querySelector('[data-moa-host="moa-verse"]') || $desk.querySelector('[aria-labelledby="sd-h-trans"]') || $desk.querySelector('[data-vd="modules"]');
+        if (after) after.after(host); else $desk.append(host);
+      }, items, { id: "moa-verse-books", title: "Books on this passage", eyebrow: "", image: imageOf, tag: "h2", moreHref: `/the-faith-received/resources/?esc=${encodeURIComponent(ref.slug)}#editions`, moreLabel: `All books on ${bibleName(d, ref.slug)}` });
+    }).catch(() => {});
   }
 
   // The Topic Desk: a section of its own under the About section, never a tab of it.
@@ -163,11 +205,23 @@
       // Without the topic's words there is no strong-signal test, so nothing is drawn from the matcher's topic list.
       const items = P.topic(A, id, docSlugs, P.topicTerms(loc));
       clear(host, "moa-topic");
+      if (flip()) topicBooks(host, id);
       return Boolean(MOD.mountAt((el) => {
         const about = host.querySelector("#tdk-chron");
         if (about) about.after(el); else host.append(el);
       }, items, { id: "moa-topic", title: "On this topic", image: imageOf, tag: "h3" }));
     }).catch(() => false);
+  }
+  function topicBooks(host, id) {
+    editions().then((d) => {
+      if (!d || !host.isConnected) return;
+      const items = booksOnTopic(d, id);
+      clear(host, "moa-topic-books");
+      MOD.mountAt((el) => {
+        const after = host.querySelector('[data-moa-host="moa-topic"]') || host.querySelector("#tdk-chron");
+        if (after) after.after(el); else host.append(el);
+      }, items, { id: "moa-topic-books", title: "Books on this topic", image: imageOf, tag: "h3", moreHref: `/the-faith-received/resources/?etp=${encodeURIComponent(id)}#editions`, moreLabel: "All books on this topic" });
+    }).catch(() => {});
   }
 
   // The verse panel beside the chapter: two links at most, then the Verse Desk, which holds the rest.

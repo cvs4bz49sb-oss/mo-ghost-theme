@@ -311,15 +311,16 @@
     const $q = $("edQuery"), $clear = $("edClear"), $form = $("edForm"), $sort = $("edSort");
     const $count = $("edCount"), $results = $("edResults"), $empty = $("edEmpty"), $reset = $("edReset");
     const $kind = $("edKind"), $sub = $("edSub"), $aud = $("edAud"), $format = $("edFormat"), $trad = $("edTrad"), $era = $("edEra"), $pub = $("edPub");
-    const $ser = $("edSer"), $lib = $("edLib"), $toggle = $("edToggle"), $panel = $("edPanel"), $on = $("edOn"), $active = $("edActive"), $clearF = $("edClearF");
+    const $sc = $("edSc"), $tp = $("edTp"), $ser = $("edSer"), $lib = $("edLib"), $toggle = $("edToggle"), $panel = $("edPanel"), $on = $("edOn"), $active = $("edActive"), $clearF = $("edClearF");
     if (!$q || !$clear || !$form || !$sort || !$count || !$results || !$empty || !$reset || !$kind || !$sub || !$aud || !$format || !$trad || !$era || !$pub
-      || !$ser || !$lib || !$toggle || !$panel || !$on || !$active || !$clearF) return null;
+      || !$sc || !$tp || !$ser || !$lib || !$toggle || !$panel || !$on || !$active || !$clearF) return null;
     // Filters (Ian, 2026-12-07): kind, readers (Children & Families), tradition, era, publisher, series, single volume or set, and whether a
     // book is tied to a work in the library. All of them live in one panel behind the Filters button ("its own dropdown section").
-    // The address keeps each: ?ek= ?es= ?ea= ?ef= ?et= ?ee= ?ep= ?esr= ?el=.
-    const FILTERS = { kind: "ek", sub: "es", aud: "ea", format: "ef", trad: "et", era: "ee", pub: "ep", ser: "esr", lib: "el" };
-    const SELECTS = { kind: $kind, sub: $sub, aud: $aud, trad: $trad, era: $era, pub: $pub, ser: $ser, format: $format, lib: $lib };
-    const blank = () => ({ q: "", sort: "series", kind: "", sub: "", aud: "", format: "", trad: "", era: "", pub: "", ser: "", lib: "" });
+    // Scripture and topic (Ian, 2026-12-07): a book's sc refs and tp topics, as on the library's Scripture and topic pages.
+    // The address keeps each: ?ek= ?es= ?ea= ?esc= ?etp= ?ef= ?et= ?ee= ?ep= ?esr= ?el=.
+    const FILTERS = { kind: "ek", sub: "es", aud: "ea", sc: "esc", tp: "etp", format: "ef", trad: "et", era: "ee", pub: "ep", ser: "esr", lib: "el" };
+    const SELECTS = { kind: $kind, sub: $sub, aud: $aud, sc: $sc, tp: $tp, trad: $trad, era: $era, pub: $pub, ser: $ser, format: $format, lib: $lib };
+    const blank = () => ({ q: "", sort: "series", kind: "", sub: "", aud: "", sc: "", tp: "", format: "", trad: "", era: "", pub: "", ser: "", lib: "" });
     const AUD = [["family", "Children & Families"]];
     let state = blank();
     let data = null;
@@ -344,6 +345,8 @@
     const houseOf = (p) => { const own = String(p).split(" with ")[0]; const h = HOUSES.find(([re]) => re.test(own)); return h ? h[1] : own; };
     const pubMatch = (b) => (state.pub.startsWith("h:") ? houseOf(pubOf(b)) === state.pub.slice(2) : pubOf(b) === state.pub);
     // A series is a publisher's named series; a shelf that only gathers one publisher's books (Crossway, Reformation Heritage Books) is not.
+    // A book's Scripture and topics as words, so a search for "Hebrews" or "Baptism" finds the books on them.
+    const tagWords = (b) => [...(b.sc || []).map((r) => ((data.bible || []).find((x) => x[0] === r.split(".")[0]) || [])[1]), ...(b.tp || []).map((t) => ((data.topics || []).find((x) => x[0] === t) || [])[1])].filter(Boolean).join(" ");
     const seriesOf = (b) => { const s = data.series[b.s]; return s && s.t !== s.p && s.t !== houseOf(s.p) && !s.bucket ? s.t : ""; };
     const kindOf = (b) => b.k || "t";
     const eraRank = (b) => Math.min(...(b.er || []).map((e) => ERA_RANK[e]).filter((n) => n !== undefined), 99);
@@ -388,11 +391,13 @@
         && (!state.era || (b.er || []).includes(state.era))
         && (!state.pub || pubMatch(b))
         && (!state.ser || seriesOf(b) === state.ser)
+        && (!state.sc || (b.sc || []).some((r) => r.split(".")[0] === state.sc))
+        && (!state.tp || (b.tp || []).includes(state.tp))
         && (!state.lib || b.w.length > 0));
       if (ts.length) {
         const last = ts[ts.length - 1];
         list = list.filter((b) => {
-          const words = fold([b.t, b.st, b.by.join(" "), b.tr.join(" "), (b.cr || []).map((c) => c[1].join(" ")).join(" "), b.w.map((x) => x[3]).join(" "), String(b.n), (data.series[b.s] || {}).short, pubOf(b)].join(" ")).match(/[a-z0-9]+/g) || [];
+          const words = fold([b.t, b.st, b.by.join(" "), b.tr.join(" "), (b.cr || []).map((c) => c[1].join(" ")).join(" "), b.w.map((x) => x[3]).join(" "), String(b.n), (data.series[b.s] || {}).short, pubOf(b), tagWords(b)].join(" ")).match(/[a-z0-9]+/g) || [];
           return ts.every((t) => (t === last ? words.some((w) => w.startsWith(t)) : words.includes(t)));
         });
       }
@@ -467,7 +472,8 @@
       const family = data.books.some((b) => b.fm === 1);
       const houses = new Set([...pubs].map((p) => `h:${houseOf(p)}`));
       const linked = data.books.some((b) => b.w.length) && data.books.some((b) => !b.w.length);
-      const ok = { kind: kinds, sub: has((b) => (kindOf(b) === "s" ? [b.sb] : [])), aud: new Set(family ? ["family"] : []), format: new Set(sets ? ["single", "set"] : []), trad: trads, era: eras, pub: new Set([...pubs, ...houses]), ser: sers, lib: new Set(linked ? ["linked"] : []) };
+      const bible = data.bible || [], topics = data.topics || [];
+      const ok = { sc: new Set(bible.map((x) => x[0])), tp: new Set(topics.map((x) => x[0])), kind: kinds, sub: has((b) => (kindOf(b) === "s" ? [b.sb] : [])), aud: new Set(family ? ["family"] : []), format: new Set(sets ? ["single", "set"] : []), trad: trads, era: eras, pub: new Set([...pubs, ...houses]), ser: sers, lib: new Set(linked ? ["linked"] : []) };
       for (const key of Object.keys(ok)) if (state[key] && !ok[key].has(state[key])) state[key] = "";
       select($kind, "kind", KIND.filter(([k]) => kinds.has(k)), "Any kind");
       const subs = has((b) => (kindOf(b) === "s" ? [b.sb] : []));
@@ -478,6 +484,15 @@
       show($aud, family);
       select($format, "format", sets ? FORMAT : [], "All volumes");
       show($format, sets);
+      const TESTAMENT = { ot: "Old Testament", nt: "New Testament", ap: "Apocrypha" };
+      $sc.innerHTML = option("sc", ["", "Any book of the Bible"]) + Object.entries(TESTAMENT).map(([t, label]) => {
+        const bks = bible.filter((x) => x[2] === t);
+        return bks.length ? `<optgroup label="${esc(label)}">${bks.map(([k, n]) => option("sc", [k, n])).join("")}</optgroup>` : "";
+      }).join("");
+      show($sc, bible.length > 0);
+      const parts = [...new Set(topics.map((x) => x[2]))];
+      $tp.innerHTML = option("tp", ["", "Any topic"]) + parts.map((p) => `<optgroup label="${esc(p)}">${topics.filter((x) => x[2] === p).map(([k, n]) => option("tp", [k, n])).join("")}</optgroup>`).join("");
+      show($tp, topics.length > 0);
       select($trad, "trad", [...trads].sort().map((t) => [t, t]), "Any tradition");
       select($era, "era", ERA.filter(([k]) => eras.has(k)), "Any era");
       publishers(pubs);
