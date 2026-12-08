@@ -293,7 +293,7 @@
   let edP = null;
   // A fingerprint of editions.json, stamped by scripts/build-tfr-editions.mjs. Ghost's ?v= stopped changing on deploy (Ian, 2026-12-08:
   // the Books tab showed last night's 1,354 books), and the CDN and browsers key the file on ?v= alone.
-  const ED_V = "ac3ad3f4dd14c98c";
+  const ED_V = "1e57b856e67c3bb0";
   function loadEditions() {
     if (!edP) {
       const path = "/assets/data/faith-received/editions.json";
@@ -371,7 +371,9 @@
       const few = (l) => (l.length > 4 ? `${l.slice(0, 3).join(", ")} and ${l.length - 3} others` : names(l));
       const by = [few(b.by), b.tr.length ? `Translated by ${names(b.tr)}` : "", ...(b.cr || []).map(([v, n]) => `${v} ${names(n)}`), b.y ? String(b.y) : ""].filter(Boolean).join(" · ");
       // The note says how much of the work; it is left off when it only repeats the link's own words.
-      const works = b.w.map(([slug, c, r, l, p]) => {
+      // The library holds some early English works twice (two printings); a book linked to both shows the work once, the first copy.
+      const seen = new Set();
+      const works = b.w.filter(([, , r, l]) => !seen.has(`${l}|${r}`) && seen.add(`${l}|${r}`)).map(([slug, c, r, l, p]) => {
         const how = howMuch(c, r);
         const note = how && how.toLowerCase() !== l.toLowerCase() ? ` <span class="fr-ed-how">(${esc(how)})</span>` : "";
         return `<li><a href="${esc(reader(slug, p))}">${highlight(l, ts)}</a>${note}</li>`;

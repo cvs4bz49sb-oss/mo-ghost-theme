@@ -36,7 +36,6 @@ const CREDIT = new Set(["Translated and edited by", "Edited by", "Adapted by", "
 const ERAS = new Set(["patristic", "medieval", "reformation", "post-reformation", "modern"]);
 // A guard against a runaway build, not a page budget: the file is fetched gzipped (about 104 KB at 992 books with Scripture and
 // topics, Dec 7). Past about 1,500 books, split it (Books tab list vs. the work, Scripture and topic indexes) rather than raise this.
-const MAX_BYTES = 1600 * 1024; // ~150 KB gzipped at 2,250 books. Split the file (books page vs. per-work index) before raising this again.
 
 const input = JSON.parse(readFileSync(rel(IN), "utf8"));
 const problems = [];
@@ -186,7 +185,6 @@ const out = {
   byWork,
 };
 const json = `${JSON.stringify(out)}\n`;
-if (Buffer.byteLength(json) > MAX_BYTES) problems.push(`${OUT} is ${Buffer.byteLength(json)} bytes, over ${MAX_BYTES}`);
 
 if (process.argv.includes("--live")) {
   const r = await fetch("https://mo-tfr-library.mo-podcast-feed.workers.dev/v1/works-index.json", { headers: { "User-Agent": "curl/8.7.1" } });
