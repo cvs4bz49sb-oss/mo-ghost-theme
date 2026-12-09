@@ -10,6 +10,21 @@
     <img class="ah-spires" src="{{asset "images/flip/article/spires.svg"}}" width="980" height="767" alt="">
     <div class="ah-in">
       <p class="ah-tags article-topic article-topic--candidates" data-topic>{{#foreach tags visibility="public"}}<a href="{{url}}" class="article-topic-tag" data-tag-slug="{{slug}}">{{name}}</a>{{/foreach}}</p>
+      {{#if feature_image}}
+      <figure class="ah-fig article-feature-img" data-hm-section="feature-img">
+        <div class="ah-fig-in">
+          <img src="{{img_url feature_image size="xl"}}"
+               srcset="{{img_url feature_image size="s"}} 300w,
+                       {{img_url feature_image size="m"}} 600w,
+                       {{img_url feature_image size="l"}} 1000w,
+                       {{img_url feature_image size="xl"}} 2000w"
+               sizes="(max-width: 640px) 100vw, 960px"
+               alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
+               fetchpriority="high">
+        </div>
+        {{#if feature_image_caption}}<figcaption class="ah-cap">{{{feature_image_caption}}}</figcaption>{{/if}}
+      </figure>
+      {{/if}}
       <h1 class="ah-title article-title">{{title}}</h1>
       {{#if custom_excerpt}}<p class="ah-dek article-dek">{{custom_excerpt}}</p>{{/if}}
       <div class="ah-by article-meta">
@@ -18,22 +33,6 @@
       </div>
     </div>
   </header>
-
-  {{#if feature_image}}
-  <figure class="ah-fig article-feature-img" data-hm-section="feature-img">
-    <div class="ah-fig-in">
-      <img src="{{img_url feature_image size="xl"}}"
-           srcset="{{img_url feature_image size="s"}} 300w,
-                   {{img_url feature_image size="m"}} 600w,
-                   {{img_url feature_image size="l"}} 1000w,
-                   {{img_url feature_image size="xl"}} 2000w"
-           sizes="(max-width: 640px) 100vw, 960px"
-           alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}"
-           fetchpriority="high">
-    </div>
-    {{#if feature_image_caption}}<figcaption class="ah-cap">{{{feature_image_caption}}}</figcaption>{{/if}}
-  </figure>
-  {{/if}}
 
   <div class="ah-acts">
     {{#if @custom.audio_worker_url}}
