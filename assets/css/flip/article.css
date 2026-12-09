@@ -94,7 +94,9 @@ html.flip-2027 body.post-template .ah-page .ah-ini-t.is-set::first-letter { font
 html.flip-2027 body.post-template .ah-page .ah-fig { position: static; z-index: auto; max-width: none; margin: 22px 0 0; padding: 0 }
 html.flip-2027 body.post-template .ah-page .ah-fig-in { padding: 4px; border: 1px solid var(--ah-band-rule); border-radius: 5px; background: rgba(241, 233, 221, .04) }
 html.flip-2027 body.post-template .ah-page .ah-fig-in img { display: block; width: 100%; height: auto; margin: 0; border-radius: 3px }
-html.flip-2027 body.post-template .ah-page .ah-blur { display: none }
+/* The blurred copy shows only behind book-review images on desktop (the .ah--cover block below); it has to outrank
+   the .ah-fig-in img rule above, or phones and photo posts show it as a second image. */
+html.flip-2027 body.post-template .ah-page .ah-fig-in img.ah-blur { display: none }
 html.flip-2027 body.post-template .ah-page .ah-cap { margin: 10px 4px 0; color: var(--ah-band-mute); font: 400 13.5px/1.45 var(--ah-ss) }
 html.flip-2027 body.post-template .ah-page .ah-cap a { color: inherit }
 
@@ -221,6 +223,33 @@ html.flip-2027 body.post-template .article-body .article-content > p.ah-first::f
     linear-gradient(0deg, rgba(26, 22, 19, .9) 0%, rgba(26, 22, 19, 0) 30%),
     linear-gradient(180deg, rgba(26, 22, 19, .45) 0%, rgba(26, 22, 19, 0) 18%) }
   html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-cap { right: 380px }
+}
+/* Phones: the same full-width image and dense gradient as desktop (Ian, Dec 9: "I want the same full width dense
+   gradient on mobile"). Photos fill the band, dark from the foot, the headline block low over the darkest part. Book
+   reviews and #cover posts keep the whole image, now over a blurred, darkened copy of itself that fills the band. */
+@media (max-width: 840px) {
+  html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) { display: flex; flex-direction: column }
+  html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig)::after { z-index: 3 }
+  html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) .ah-spires { z-index: 2 }
+
+  html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) { min-height: min(86svh, 760px) }
+  html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) .ah-in { position: static; flex: 1 0 auto; display: flex; flex-direction: column; width: 100% }
+  html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) :is(.ah-tags, .ah-main) { position: relative; z-index: 2 }
+  html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) .ah-main { margin-top: auto; padding-top: 160px }
+  html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) .ah-fig { position: absolute; inset: 0; z-index: 0; margin: 0 }
+  html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) .ah-fig::after { content: ""; position: absolute; inset: 0; pointer-events: none; background:
+    linear-gradient(0deg, rgba(26, 22, 19, .99) 0%, rgba(26, 22, 19, .95) 36%, rgba(26, 22, 19, .74) 60%, rgba(26, 22, 19, .5) 80%, rgba(26, 22, 19, .6) 100%) }
+  html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) .ah-fig-in { height: 100%; padding: 0; border: 0; border-radius: 0; background: none }
+  html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) .ah-fig-in img { width: 100%; height: 100%; object-fit: cover; border-radius: 0 }
+  html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) .ah-cap { position: absolute; z-index: 2; left: 24px; right: 180px; bottom: 16px; margin: 0; font-size: 12px; color: rgba(241, 233, 221, .5) }
+
+  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-in { position: static; z-index: auto } /* a flex item with a z-index is its own layer; without auto the blur paints over the shade */
+  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig)::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background:
+    linear-gradient(0deg, rgba(26, 22, 19, .99) 0%, rgba(26, 22, 19, .95) 42%, rgba(26, 22, 19, .9) 72%, rgba(26, 22, 19, .86) 100%) }
+  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-fig-in { padding: 0; border: 0; background: none }
+  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-fig-in .ah-blur { display: block; position: absolute; z-index: 0; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); max-width: none; object-fit: cover; filter: blur(40px) saturate(1.1); opacity: .5; border-radius: 0 }
+  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-fig-in img:not(.ah-blur) { position: relative; z-index: 2; box-shadow: 0 24px 40px -26px rgba(0, 0, 0, .7) }
+  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) :is(.ah-tags, .ah-main, .ah-cap) { position: relative; z-index: 2 }
 }
 @media (prefers-reduced-motion: reduce) { html.flip-2027 body.post-template .ah-page * { transition: none } }
 
