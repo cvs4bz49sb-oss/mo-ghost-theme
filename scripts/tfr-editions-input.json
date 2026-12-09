@@ -16291,6 +16291,771 @@
       ]
     },
     {
+      "id": "berith-021",
+      "s": "berith",
+      "n": 21,
+      "t": "Select Theological Disputations",
+      "st": "Volume 1: Theological Prolegomena & Holy Scripture",
+      "by": [
+        "Gisbertus Voetius"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "cr": [],
+      "y": 2027,
+      "isbn13": "9798953144551",
+      "works": [
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-1",
+          "c": "part",
+          "r": "Disputations on reason, scholastic theology, Scripture, the Apostles' Creed and the Fathers",
+          "l": "Select Theological Disputations, Part 1"
+        },
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-5",
+          "c": "part",
+          "r": "Problems on Scripture",
+          "l": "Select Theological Disputations, Part 5"
+        },
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-3",
+          "c": "part",
+          "r": "Appendix on philosophical doubt",
+          "l": "Select Theological Disputations, Part 3"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/voetius-select-theological-disputations",
+      "kind": "translation",
+      "set": {
+        "name": "Select Theological Disputations",
+        "vol": 1,
+        "of": 14
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "au": [
+        "Gisbertus Voetius"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/6728014c-9ec1-4424-a8bc-c9e18f05b350/Voetius-Complete-Set.png",
+      "cover": "berith-021.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "prolegomena",
+        "de-scriptura"
+      ]
+    },
+    {
+      "id": "berith-022",
+      "s": "berith",
+      "n": 22,
+      "t": "Select Theological Disputations",
+      "st": "Volume 2: The Holy Trinity",
+      "by": [
+        "Gisbertus Voetius"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "cr": [],
+      "y": 2027,
+      "isbn13": "9798953144421",
+      "works": [
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-1",
+          "c": "part",
+          "r": "Disputations on the essence, knowledge, justice and power of God, middle knowledge and the Trinity",
+          "l": "Select Theological Disputations, Part 1"
+        },
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-5",
+          "c": "part",
+          "r": "Problems on God, the divine persons and the modes of knowing God",
+          "l": "Select Theological Disputations, Part 5"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/voetius-select-theological-disputations",
+      "kind": "translation",
+      "set": {
+        "name": "Select Theological Disputations",
+        "vol": 2,
+        "of": 14
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "au": [
+        "Gisbertus Voetius"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/6728014c-9ec1-4424-a8bc-c9e18f05b350/Voetius-Complete-Set.png",
+      "cover": "berith-022.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-deo",
+        "de-attributis-distinctio",
+        "de-trinitate"
+      ]
+    },
+    {
+      "id": "berith-023",
+      "s": "berith",
+      "n": 23,
+      "t": "Select Theological Disputations",
+      "st": "Volume 3: Creation & the Nature of Man",
+      "by": [
+        "Gisbertus Voetius"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "cr": [],
+      "y": 2027,
+      "isbn13": "9798953144438",
+      "works": [
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-1",
+          "c": "part",
+          "r": "Disputations on creation",
+          "l": "Select Theological Disputations, Part 1"
+        },
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-5",
+          "c": "part",
+          "r": "Problems on creation",
+          "l": "Select Theological Disputations, Part 5"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/voetius-select-theological-disputations",
+      "kind": "translation",
+      "set": {
+        "name": "Select Theological Disputations",
+        "vol": 3,
+        "of": 14
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "au": [
+        "Gisbertus Voetius"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/6728014c-9ec1-4424-a8bc-c9e18f05b350/Voetius-Complete-Set.png",
+      "cover": "berith-023.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-creatione",
+        "de-homine"
+      ]
+    },
+    {
+      "id": "berith-024",
+      "s": "berith",
+      "n": 24,
+      "t": "Select Theological Disputations",
+      "st": "Volume 4: Angels, Demons & the Supernatural",
+      "by": [
+        "Gisbertus Voetius"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "cr": [],
+      "y": 2027,
+      "isbn13": "9798953144445",
+      "works": [
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-1",
+          "c": "part",
+          "r": "Disputations on angels, demons, apparitions and possession",
+          "l": "Select Theological Disputations, Part 1"
+        },
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-3",
+          "c": "part",
+          "r": "Disputations on magic",
+          "l": "Select Theological Disputations, Part 3"
+        },
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-2",
+          "c": "part",
+          "r": "Disputations on prophecy, spiritual gifts and the testing of spirits",
+          "l": "Select Theological Disputations, Part 2"
+        },
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-5",
+          "c": "part",
+          "r": "Problems on angels",
+          "l": "Select Theological Disputations, Part 5"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/voetius-select-theological-disputations",
+      "kind": "translation",
+      "set": {
+        "name": "Select Theological Disputations",
+        "vol": 4,
+        "of": 14
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "au": [
+        "Gisbertus Voetius"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/6728014c-9ec1-4424-a8bc-c9e18f05b350/Voetius-Complete-Set.png",
+      "cover": "berith-024.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-angelis"
+      ]
+    },
+    {
+      "id": "berith-025",
+      "s": "berith",
+      "n": 25,
+      "t": "Select Theological Disputations",
+      "st": "Volume 5: The Person & Work of Christ",
+      "by": [
+        "Gisbertus Voetius"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "cr": [],
+      "y": 2027,
+      "isbn13": "9798953144452",
+      "works": [
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-2",
+          "c": "part",
+          "r": "Disputations on the nativity, agony, descent into hell, merit and mediatorial person of Christ",
+          "l": "Select Theological Disputations, Part 2"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/voetius-select-theological-disputations",
+      "kind": "translation",
+      "set": {
+        "name": "Select Theological Disputations",
+        "vol": 5,
+        "of": 14
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "au": [
+        "Gisbertus Voetius"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/6728014c-9ec1-4424-a8bc-c9e18f05b350/Voetius-Complete-Set.png",
+      "cover": "berith-025.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-christo"
+      ]
+    },
+    {
+      "id": "berith-026",
+      "s": "berith",
+      "n": 26,
+      "t": "Select Theological Disputations",
+      "st": "Volume 6: Sin, Grace, Salvation & the Last Things",
+      "by": [
+        "Gisbertus Voetius"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "cr": [],
+      "y": 2027,
+      "isbn13": "9798953144469",
+      "works": [
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-1",
+          "c": "part",
+          "r": "Disputations on original sin",
+          "l": "Select Theological Disputations, Part 1"
+        },
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-2",
+          "c": "part",
+          "r": "Disputations on regeneration, purgatory and the millennial kingdom",
+          "l": "Select Theological Disputations, Part 2"
+        },
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-5",
+          "c": "part",
+          "r": "Problems on justification, forgiveness, subsequent grace and the soul after death",
+          "l": "Select Theological Disputations, Part 5"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/voetius-select-theological-disputations",
+      "kind": "translation",
+      "set": {
+        "name": "Select Theological Disputations",
+        "vol": 6,
+        "of": 14
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "au": [
+        "Gisbertus Voetius"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/6728014c-9ec1-4424-a8bc-c9e18f05b350/Voetius-Complete-Set.png",
+      "cover": "berith-026.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-peccato",
+        "de-gratia",
+        "de-justificatione",
+        "de-novissimis"
+      ]
+    },
+    {
+      "id": "berith-027",
+      "s": "berith",
+      "n": 27,
+      "t": "Select Theological Disputations",
+      "st": "Volume 7: Apologetics, World Religions & Missions",
+      "by": [
+        "Gisbertus Voetius"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "cr": [],
+      "y": 2027,
+      "isbn13": "9798953144476",
+      "works": [
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-1",
+          "c": "part",
+          "r": "Disputations on atheism",
+          "l": "Select Theological Disputations, Part 1"
+        },
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-2",
+          "c": "part",
+          "r": "Disputations on Judaism, the conversion of the Jews, paganism, Islam, miracles and the planting of churches",
+          "l": "Select Theological Disputations, Part 2"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/voetius-select-theological-disputations",
+      "kind": "translation",
+      "set": {
+        "name": "Select Theological Disputations",
+        "vol": 7,
+        "of": 14
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "au": [
+        "Gisbertus Voetius"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/6728014c-9ec1-4424-a8bc-c9e18f05b350/Voetius-Complete-Set.png",
+      "cover": "berith-027.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-religione",
+        "de-existentia-dei"
+      ]
+    },
+    {
+      "id": "berith-028",
+      "s": "berith",
+      "n": 28,
+      "t": "Select Theological Disputations",
+      "st": "Volume 8: Heresy & Theological Controversies",
+      "by": [
+        "Gisbertus Voetius"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "cr": [],
+      "y": 2027,
+      "isbn13": "9798953144483",
+      "works": [
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-3",
+          "c": "part",
+          "r": "Disputations on error and heresy",
+          "l": "Select Theological Disputations, Part 3"
+        },
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-2",
+          "c": "part",
+          "r": "Disputations on fundamental articles and the papacy",
+          "l": "Select Theological Disputations, Part 2"
+        },
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-1",
+          "c": "part",
+          "r": "Prescriptions against the Socinians",
+          "l": "Select Theological Disputations, Part 1"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/voetius-select-theological-disputations",
+      "kind": "translation",
+      "set": {
+        "name": "Select Theological Disputations",
+        "vol": 8,
+        "of": 14
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "au": [
+        "Gisbertus Voetius"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/6728014c-9ec1-4424-a8bc-c9e18f05b350/Voetius-Complete-Set.png",
+      "cover": "berith-028.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-religione",
+        "de-ecclesia"
+      ]
+    },
+    {
+      "id": "berith-029",
+      "s": "berith",
+      "n": 29,
+      "t": "Select Theological Disputations",
+      "st": "Volume 9: The Church, the Papacy & Civil Government",
+      "by": [
+        "Gisbertus Voetius"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "cr": [],
+      "y": 2027,
+      "isbn13": "9798953144490",
+      "works": [
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-2",
+          "c": "part",
+          "r": "Disputations on the temporal power of the pope and the Donation of Constantine",
+          "l": "Select Theological Disputations, Part 2"
+        },
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-5",
+          "c": "part",
+          "r": "Problems on the Church and the communion of saints",
+          "l": "Select Theological Disputations, Part 5"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/voetius-select-theological-disputations",
+      "kind": "translation",
+      "set": {
+        "name": "Select Theological Disputations",
+        "vol": 9,
+        "of": 14
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "au": [
+        "Gisbertus Voetius"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/6728014c-9ec1-4424-a8bc-c9e18f05b350/Voetius-Complete-Set.png",
+      "cover": "berith-029.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-ecclesia",
+        "de-magistratu"
+      ]
+    },
+    {
+      "id": "berith-030",
+      "s": "berith",
+      "n": 30,
+      "t": "Select Theological Disputations",
+      "st": "Volume 10: Idolatry & Superstition",
+      "by": [
+        "Gisbertus Voetius"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "cr": [],
+      "y": 2027,
+      "isbn13": "9798953144506",
+      "works": [
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-3",
+          "c": "part",
+          "r": "Disputations on superstition, idolatry, the Kabbalah and the canonization of saints",
+          "l": "Select Theological Disputations, Part 3"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/voetius-select-theological-disputations",
+      "kind": "translation",
+      "set": {
+        "name": "Select Theological Disputations",
+        "vol": 10,
+        "of": 14
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "au": [
+        "Gisbertus Voetius"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/6728014c-9ec1-4424-a8bc-c9e18f05b350/Voetius-Complete-Set.png",
+      "cover": "berith-030.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-religione"
+      ]
+    },
+    {
+      "id": "berith-031",
+      "s": "berith",
+      "n": 31,
+      "t": "Select Theological Disputations",
+      "st": "Volume 11: Divine Worship & the Sabbath",
+      "by": [
+        "Gisbertus Voetius"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "cr": [],
+      "y": 2027,
+      "isbn13": "9798953144513",
+      "works": [
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-3",
+          "c": "part",
+          "r": "Disputations on pilgrimages, relics, prayers, oaths, exorcism, the Sabbath and feasts",
+          "l": "Select Theological Disputations, Part 3"
+        },
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-5",
+          "c": "part",
+          "r": "Problems on the gestures of those praying",
+          "l": "Select Theological Disputations, Part 5"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/voetius-select-theological-disputations",
+      "kind": "translation",
+      "set": {
+        "name": "Select Theological Disputations",
+        "vol": 11,
+        "of": 14
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "au": [
+        "Gisbertus Voetius"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/6728014c-9ec1-4424-a8bc-c9e18f05b350/Voetius-Complete-Set.png",
+      "cover": "berith-031.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-oratione",
+        "de-lege"
+      ]
+    },
+    {
+      "id": "berith-032",
+      "s": "berith",
+      "n": 32,
+      "t": "Select Theological Disputations",
+      "st": "Volume 12: Practical Theology, Piety & Conscience",
+      "by": [
+        "Gisbertus Voetius"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "cr": [],
+      "y": 2027,
+      "isbn13": "9798953144520",
+      "works": [
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-3",
+          "c": "part",
+          "r": "Disputations on practical theology and on conscience",
+          "l": "Select Theological Disputations, Part 3"
+        },
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-2",
+          "c": "part",
+          "r": "Disputations on hypocrisy and the practice of faith",
+          "l": "Select Theological Disputations, Part 2"
+        },
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-4",
+          "c": "part",
+          "r": "Disputations on the law and good works, and the syllabus of questions on the Decalogue",
+          "l": "Select Theological Disputations, Part 4"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/voetius-select-theological-disputations",
+      "kind": "translation",
+      "set": {
+        "name": "Select Theological Disputations",
+        "vol": 12,
+        "of": 14
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "au": [
+        "Gisbertus Voetius"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/6728014c-9ec1-4424-a8bc-c9e18f05b350/Voetius-Complete-Set.png",
+      "cover": "berith-032.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-fide",
+        "de-lege",
+        "de-sanctificatione"
+      ]
+    },
+    {
+      "id": "berith-033",
+      "s": "berith",
+      "n": 33,
+      "t": "Select Theological Disputations",
+      "st": "Volume 13: Christian Ethics",
+      "by": [
+        "Gisbertus Voetius"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "cr": [],
+      "y": 2027,
+      "isbn13": "9798953144537",
+      "works": [
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-4",
+          "c": "part",
+          "r": "Disputations on dances, comedies, dress, drunkenness, usury, bankers, restitution, lying and slander",
+          "l": "Select Theological Disputations, Part 4"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/voetius-select-theological-disputations",
+      "kind": "translation",
+      "set": {
+        "name": "Select Theological Disputations",
+        "vol": 13,
+        "of": 14
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "au": [
+        "Gisbertus Voetius"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/6728014c-9ec1-4424-a8bc-c9e18f05b350/Voetius-Complete-Set.png",
+      "cover": "berith-033.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-lege",
+        "de-virtutibus"
+      ]
+    },
+    {
+      "id": "berith-034",
+      "s": "berith",
+      "n": 34,
+      "t": "Select Theological Disputations",
+      "st": "Volume 14: Cumulative Index & Supplementary Additions",
+      "by": [
+        "Gisbertus Voetius"
+      ],
+      "tr": [
+        "Jonathan Tomes"
+      ],
+      "cr": [],
+      "y": 2027,
+      "isbn13": "9798953144544",
+      "works": [
+        {
+          "w": "voetius-selectae-disputationes-theologicae-vol-5",
+          "c": "part",
+          "r": "The Epistolary Dissertation on the Term of Life and the Exercise on Comets",
+          "l": "Select Theological Disputations, Part 5"
+        }
+      ],
+      "buy": "https://www.berithpress.com/bookstore/p/voetius-select-theological-disputations",
+      "kind": "translation",
+      "set": {
+        "name": "Select Theological Disputations",
+        "vol": 14,
+        "of": 14
+      },
+      "trad": [
+        "Reformed"
+      ],
+      "au": [
+        "Gisbertus Voetius"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.squarespace-cdn.com/content/v1/651f101864aa9b577105268c/6728014c-9ec1-4424-a8bc-c9e18f05b350/Voetius-Complete-Set.png",
+      "cover": "berith-034.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
       "id": "cluny-001",
       "s": "cluny",
       "n": 1,
