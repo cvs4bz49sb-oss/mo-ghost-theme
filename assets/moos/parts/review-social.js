@@ -626,6 +626,8 @@ function view() {
   }
 
   // The artwork, never cropped: the feed image or the carousel as a strip, with Story, Wide and the Reel beside it
+  // Only images from the site or Ghost's storage, as the ingest records them
+  const cardOk = u => { try { const x = new URL(u); return x.protocol === "https:" && ["mereorthodoxy.com", "storage.ghost.io", "images.unsplash.com"].includes(x.hostname); } catch { return false; } };
   function art(p) {
     const m = p.media || {}, id = rec.item.id;
     const kinds = [["feed", m.feed?.length > 1 ? `Carousel (${m.feed.length})` : "Feed"], ["story", "Story"], ["wide", "Wide"], ["reel", "Reel"]].filter(([k]) => m[k]?.length);
@@ -643,6 +645,9 @@ function view() {
         artUrl(id, names[0]).then(u => { v.src = u; }).catch(e => v.replaceWith(h("p", { class: "rs-artfail" }, `Couldn't load the Reel: ${errText(e)}`)));
         return put(frame, v);
       }
+      if (!names.length && cardOk(p.link_image)) return put(frame, h("figure", { class: "rs-card" },
+        h("img", { src: p.link_image, alt: "", decoding: "async", referrerpolicy: "no-referrer", onerror: e => e.target.closest("figure").replaceWith(h("p", { class: "lbl" }, "No image")) }),
+        h("figcaption", { class: "rs-small lbl" }, "Link card from the article")));
       if (names.length < 2) return put(frame, names[0] ? img(names[0]) : h("p", { class: "lbl" }, "No image"));
       const strip = h("div", { class: "rs-strip", tabindex: "0", "aria-label": `${names.length} slides` }, names.map(img));
       const count = h("span", { class: "lbl" }, `1 of ${names.length}`);
@@ -810,6 +815,7 @@ document.head.append(h("style", { id: "rs-style" }, `
 .rs-art { display: grid; gap: 10px; min-width: 0 }
 .rs-frame { display: grid; place-items: center; min-height: 160px; padding: 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--field) }
 .rs-frame img, .rs-frame video { display: block; max-width: 100%; height: auto; max-height: 560px; object-fit: contain }
+.rs-card { margin: 0; display: grid; gap: 6px; justify-items: center }
 .rs-carousel { display: grid; gap: 8px; width: 100% }
 .rs-strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin }
 .rs-strip img { flex: 0 0 100%; width: 100%; max-height: none; scroll-snap-align: center }
