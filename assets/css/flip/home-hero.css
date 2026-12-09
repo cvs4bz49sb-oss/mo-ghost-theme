@@ -9,7 +9,7 @@ html.flip-2027 .hh, html.flip-2027 .hw {
   --hh-terra: #C1593C; --hh-orange: #EE7D51;
   --hh-fell: "IM Fell Great Primer", Georgia, serif; --hh-ss: "Source Serif 4", "Source Serif Pro", Georgia, serif;
   position: relative; overflow: hidden; color: var(--hh-ink);
-  background: linear-gradient(180deg, #352B25 0%, #241E1A 42%, #1A1613 100%);
+  background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%);
 }
 html.flip-2027 .hh::after, html.flip-2027 .hw::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35; mix-blend-mode: soft-light;
