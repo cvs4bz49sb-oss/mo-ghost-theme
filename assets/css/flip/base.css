@@ -41,3 +41,7 @@ html:has(#mobile-nav:not([hidden])) .flip-toggle { display: none; }
 .flip-toggle button[aria-pressed="true"] { background: #ee7d51; }
 .flip-toggle button:focus-visible { outline: 2px solid #2d2927; outline-offset: -4px; }
 @media print { .flip-toggle { display: none; } }
+
+/* Site header as a pure white bar instead of the cream (Ian, Dec 8: "can we try the white nav?" / "White bar").
+   Essays in dark mode keep their dark header (article.css, higher specificity). */
+html.flip-2027 .site-header { background-color: #fff; border-bottom-color: rgba(110, 90, 70, .16) }
