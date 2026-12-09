@@ -337,7 +337,7 @@ function view() {
   }
 
   function row(x) {
-    const st = STATUS[x.status] || [x.status, "var(--muted)"], from = x.recorded;
+    const st = STATUS[x.status] || [x.status, "var(--muted)"], from = x.week || x.recorded;
     const range = /^\d{4}-\d{2}-\d{2}$/.test(from || "") ? rangeLabel(from, endOf(from, x.end)) : "";
     return h("div", { class: "rd-row" },
       h("button", { type: "button", class: "rd-rbtn", "aria-label": `Open ${x.title}`, onclick: () => go({ kind: "week", id: x.id }) }),
