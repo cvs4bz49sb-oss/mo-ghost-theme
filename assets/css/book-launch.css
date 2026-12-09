@@ -198,12 +198,14 @@
 .ls-launch > div{display:grid;gap:2px}
 .ls-launch dt{font:700 10.5px/1.2 var(--ls-label);letter-spacing:.22em;text-transform:uppercase;color:#a9bccb}
 .ls-launch dd{margin:0;font:400 21px/1.25 var(--ls-body);color:var(--ls-gilt);font-variant-numeric:lining-nums tabular-nums}
-.ls-buy{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.ls-buy{display:flex;flex-wrap:wrap;gap:22px 12px;margin-top:30px}
 .ls-btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:3px;text-decoration:none;font:700 13px/1 var(--ls-label);letter-spacing:.16em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
 .ls-btn--clay{background:var(--ls-clay);color:#fff8ee;border:1px solid var(--ls-clay)}
 .ls-btn--clay:hover{background:var(--ls-clay-d);border-color:var(--ls-clay-d)}
 .ls-btn--line{border:1px solid rgba(238,217,163,.5);color:var(--ls-gilt)}
 .ls-btn--line:hover{border-color:var(--ls-gilt);background:rgba(238,217,163,.08)}
+.ls-btn:has(.ls-btn__badge){position:relative}
+.ls-btn__badge{position:absolute;top:-13px;right:-8px;padding:6px 9px 5px;border-radius:2px;background:var(--ls-gilt);color:var(--ls-slate-d);font:700 10.5px/1 var(--ls-label);letter-spacing:.12em;white-space:nowrap;text-transform:none;transform:rotate(3deg);box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .ls-btn--ink{background:var(--ls-ink);color:var(--ls-page);border:1px solid var(--ls-ink)}
 .ls-btn--ink:hover{background:var(--ls-clay-d);border-color:var(--ls-clay-d)}
 .ls-retail{margin:16px 0 0;font:400 15.5px/1.6 var(--ls-body);color:#b8c7d3}
