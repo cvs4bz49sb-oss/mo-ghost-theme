@@ -19,8 +19,8 @@ html.flip-2027[data-theme="dark"] body.post-template .ah-page {
 /* Band */
 html.flip-2027 body.post-template .ah-page .ah { position: relative; overflow: hidden; margin: 0; padding: 18px 0 132px; background: var(--ah-band); color: var(--ah-band-ink); text-align: left }
 /* A faint vertical gradient on the band (Ian, Dec 8). In dark mode the foot stays a shade lighter than the page. */
-html.flip-2027 body.post-template .ah-page .ah { background: linear-gradient(180deg, #352B25 0%, #241E1A 42%, #1A1613 100%) }
-html.flip-2027[data-theme="dark"] body.post-template .ah-page .ah { background: linear-gradient(180deg, #352B25 0%, #261F1B 45%, #221C19 100%) }
+html.flip-2027 body.post-template .ah-page .ah { background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%) }
+html.flip-2027[data-theme="dark"] body.post-template .ah-page .ah { background: linear-gradient(180deg, #392B24 0%, #271F1B 45%, #221C19 100%) }
 html.flip-2027 body.post-template .ah-page .ah::before { content: none }
 html.flip-2027 body.post-template .ah-page .ah::after {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35; mix-blend-mode: soft-light;
