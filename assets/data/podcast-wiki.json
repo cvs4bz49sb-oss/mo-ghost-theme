@@ -1,6 +1,6 @@
 {
   "christians-reading-classics": {
-    "updated": "2026-12-04T16:20:25.422Z",
+    "updated": "2026-12-09T22:42:58.074Z",
     "episodes": [
       {
         "id": 20174965,
@@ -1370,8 +1370,28 @@
     ]
   },
   "mere-fidelity": {
-    "updated": "2026-12-04T16:20:26.166Z",
+    "updated": "2026-12-09T22:42:58.509Z",
     "episodes": [
+      {
+        "id": 20245724,
+        "title": "From Bethlehem to Nicaea - Tracking Belief in Incarnation",
+        "slug": "from-bethlehem-to-nicaea-tracking-belief-in-incarnation",
+        "pubDate": "2026-12-09T06:00:00.000-05:00",
+        "episode": 416,
+        "season": "",
+        "duration": 3105,
+        "artwork": "https://storage.buzzsprout.com/4ly6jt1fyrif6y41iv5bfnxxymda",
+        "audioUrl": "https://www.buzzsprout.com/2612792/episodes/20245724-from-bethlehem-to-nicaea-tracking-belief-in-incarnation.mp3",
+        "description": "Scripture teaches us that Jesus is God. But the human mind naturally asks questions about this that Scripture does not answer. In this episode, Joe, Derek, and Alastair retrace the paths that philosophy and theology followed as they realized what it means that the man Jesus is God the Son.",
+        "embedUrl": "https://www.buzzsprout.com/2612792/20245724?client_source=small_player&iframe=true",
+        "hasTranscript": true,
+        "transcriptUrl": "/transcript/mere-fidelity/from-bethlehem-to-nicaea-tracking-belief-in-incarnation/",
+        "guests": [],
+        "topics": [
+          "Scripture & Hermeneutics",
+          "Atonement & the Work of Christ"
+        ]
+      },
       {
         "id": 20210907,
         "title": "Examining Our Nostalgia for the Early Church",
