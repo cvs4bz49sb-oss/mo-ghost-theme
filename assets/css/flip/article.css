@@ -171,18 +171,23 @@ html.flip-2027 body.post-template .article-body .article-content > p.ah-first::f
   html.flip-2027 body.post-template .ah-page .ah-act { font-size: 12px; letter-spacing: .18em }
   html.flip-2027 body.post-template .ah-page .ah-min { display: inline }
 }
-/* Desktop: the feature image sits to the right of the headline (Ian, Dec 9). Phones keep it above the title. */
+/* Desktop: the band fills the screen to the fold, below the 85px site header, and the headline block sits in the
+   middle of it (Ian, Dec 9). With a feature image, the image sits to the right of the headline; phones keep it above
+   the title. The spires keep the foot of the band: the split layout leaves them room under the image. */
 @media (min-width: 841px) {
-  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; column-gap: 64px; align-items: start }
-  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) > .ah-tags { grid-column: 1 / -1; grid-row: 1 }
-  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) > .ah-title { grid-column: 1; grid-row: 2; max-width: none; font-size: clamp(50px, 4.6vw, 70px); line-height: 1 }
-  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) > .ah-dek { grid-column: 1; grid-row: 3; max-width: none }
-  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) > .ah-by { grid-column: 1; grid-row: 4 }
-  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) > .ah-fig { grid-column: 2; grid-row: 2 / -1; max-width: none; margin: 48px 0 160px }
+  html.flip-2027 body.post-template .ah-page .ah { display: flex; flex-direction: column; box-sizing: border-box; min-height: calc(100svh - 85px) }
+  html.flip-2027 body.post-template .ah-page .ah-in { display: flex; flex-direction: column; flex: 1 0 auto; width: 100% }
+  html.flip-2027 body.post-template .ah-page .ah-main { margin: auto 0; padding: 40px 0 }
+  html.flip-2027 body.post-template .ah-page .ah-main > .ah-title { margin-top: 0 }
+  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 64px; align-items: center; padding-bottom: 110px }
+  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) > .ah-tags { grid-column: 1 / -1; grid-row: 1; align-self: start }
+  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) > .ah-main { grid-column: 1; grid-row: 2; margin: 0; padding: 32px 0 0 }
+  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) .ah-title { max-width: none; font-size: clamp(50px, 4.6vw, 70px); line-height: 1 }
+  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) .ah-dek { max-width: none }
+  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) > .ah-fig { grid-column: 2; grid-row: 2; max-width: none; margin: 32px 0 0 }
   html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) .ah-fig-in { width: fit-content; max-width: 100%; margin-left: auto }
   html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) .ah-fig-in img { width: auto; max-width: 100%; max-height: 520px }
-  /* Smaller spires, and the image stops above them. */
-  html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) .ah-spires { width: 300px }
+  html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) .ah-spires { width: 240px }
 }
 @media (prefers-reduced-motion: reduce) { html.flip-2027 body.post-template .ah-page * { transition: none } }
 

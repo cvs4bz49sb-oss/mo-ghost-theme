@@ -25,11 +25,13 @@
         {{#if feature_image_caption}}<figcaption class="ah-cap">{{{feature_image_caption}}}</figcaption>{{/if}}
       </figure>
       {{/if}}
+      <div class="ah-main">
       <h1 class="ah-title article-title">{{title}}</h1>
       {{#if custom_excerpt}}<p class="ah-dek article-dek">{{custom_excerpt}}</p>{{/if}}
       <div class="ah-by article-meta">
         <span class="meta-authors" data-byline>{{#foreach tags}}<a href="{{url}}" class="meta-author meta-author--candidate" data-tag-slug="{{slug}}">{{> "flip/article-cut"}}<span class="ah-who"><span class="meta-author-name"><em>{{name}}</em></span><span class="ah-sub">{{> "author-title"}}<span class="ah-date">{{date ../published_at format="MMMM D, YYYY"}}</span></span></span></a>{{/foreach}}</span>
         <span class="meta-authors-fallback">{{#primary_author}}<a href="{{url}}" class="meta-author">{{#if profile_image}}<span class="ah-av" aria-hidden="true"><img src="{{img_url profile_image}}" width="96" height="96" alt="" decoding="async"></span>{{else}}<span class="ah-av ah-ini" aria-hidden="true"><b class="ah-ini-t" data-ah-ini>{{name}}</b></span>{{/if}}<span class="ah-who"><span class="meta-author-name"><em>{{name}}</em></span><span class="ah-sub"><span class="ah-date">{{date ../published_at format="MMMM D, YYYY"}}</span></span></span></a>{{/primary_author}}</span>
+      </div>
       </div>
     </div>
   </header>
