@@ -667,7 +667,7 @@
         let total = 0;
         const html = [...groups].map(([type, items]) => {
           total += items.length;
-          const list = type === "book" ? `<ul class="fr-ed-list">${items.map((b) => by.editions.cardOf(b, ed)).join("")}</ul>`
+          const list = type === "book" ? `<ul class="fr-ed-list fr-ft-books">${items.map((b) => by.editions.cardOf(b, ed)).join("")}</ul>`
             : `<ul class="fr-res-grid">${items.map((x) => (type === "video" ? videoCard(x) : by[type === "article" ? "articles" : "podcasts"].cardOf(x))).join("")}</ul>`;
           return `<section class="fr-res-section" aria-labelledby="ft-g-${type}"><h3 class="fr-res-h" id="ft-g-${type}">${LABEL[type]}</h3>${list}</section>`;
         }).join("");
