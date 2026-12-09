@@ -758,6 +758,38 @@
       "short": "Classic Studies on the Apostolic Fathers",
       "p": "Pickwick Publications",
       "num": false
+    },
+    "bio1": {
+      "t": "Biographies",
+      "short": "Biographies",
+      "p": "Various publishers",
+      "num": false,
+      "bucket": true,
+      "kind": "study"
+    },
+    "bio2": {
+      "t": "Biographies",
+      "short": "Biographies",
+      "p": "Various publishers",
+      "num": false,
+      "bucket": true,
+      "kind": "study"
+    },
+    "bio3": {
+      "t": "Biographies",
+      "short": "Biographies",
+      "p": "Various publishers",
+      "num": false,
+      "bucket": true,
+      "kind": "study"
+    },
+    "bio4": {
+      "t": "Biographies",
+      "short": "Biographies",
+      "p": "Various publishers",
+      "num": false,
+      "bucket": true,
+      "kind": "study"
     }
   },
   "books": [
@@ -120986,12 +121018,12 @@
         "patristic"
       ],
       "cover_src": "https://cdn.shopify.com/s/files/1/1033/2114/1583/files/9781725274273.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "grantaf-002.webp",
       "cw": 240,
-      "ch": 378
+      "ch": 378,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "grantaf-004",
@@ -121027,12 +121059,12 @@
         "patristic"
       ],
       "cover_src": "https://cdn.shopify.com/s/files/1/1033/2114/1583/files/9781725274303.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "grantaf-004.webp",
       "cw": 240,
-      "ch": 372
+      "ch": 372,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "grantaf-005",
@@ -121114,12 +121146,12 @@
         "patristic"
       ],
       "cover_src": "https://cdn.shopify.com/s/files/1/1033/2114/1583/files/9781725273788.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "csaf-001.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "csaf-002",
@@ -121162,12 +121194,12 @@
         "patristic"
       ],
       "cover_src": "https://cdn.shopify.com/s/files/1/1033/2114/1583/files/9781666747744.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "csaf-002.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "csaf-003",
@@ -121195,12 +121227,12 @@
         "patristic"
       ],
       "cover_src": "https://cdn.shopify.com/s/files/1/1033/2114/1583/files/9781725299436.jpg",
-      "tp": [
-        "de-ecclesia"
-      ],
       "cover": "csaf-003.webp",
       "cw": 240,
-      "ch": 360
+      "ch": 360,
+      "tp": [
+        "de-ecclesia"
+      ]
     },
     {
       "id": "csaf-004",
@@ -121244,6 +121276,3170 @@
       "cover": "csaf-004.webp",
       "cw": 240,
       "ch": 360
+    },
+    {
+      "id": "bio1-001",
+      "s": "bio1",
+      "n": 1,
+      "t": "Golden Mouth",
+      "st": "The Story of John Chrysostom: Ascetic, Preacher, Bishop",
+      "by": [
+        "J. N. D. Kelly"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1995,
+      "isbn13": "9780801485732",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Cornell University Press",
+      "trad": [],
+      "au": [
+        "John Chrysostom"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9780801485732.jpg",
+      "cover": "bio1-001.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio1-002",
+      "s": "bio1",
+      "n": 2,
+      "t": "Augustine of Hippo",
+      "st": "A Biography",
+      "by": [
+        "Peter Brown"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1967,
+      "isbn13": "9780520280410",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "University of California Press",
+      "trad": [],
+      "au": [
+        "Augustine of Hippo"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://webfiles.ucpress.edu/coverimage/isbn13/9780520280410.jpg",
+      "cover": "bio1-002.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "bio1-003",
+      "s": "bio1",
+      "n": 3,
+      "t": "Augustine of Hippo",
+      "st": "A Life",
+      "by": [
+        "Henry Chadwick"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780199588060",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Oxford University Press",
+      "trad": [],
+      "au": [
+        "Augustine of Hippo"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://global.oup.com/academic/covers/pdp/9780199588060",
+      "cover": "bio1-003.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "bio1-004",
+      "s": "bio1",
+      "n": 4,
+      "t": "Augustine",
+      "st": "Conversions to Confessions",
+      "by": [
+        "Robin Lane Fox"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9780465093854",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Basic Books",
+      "trad": [],
+      "au": [
+        "Augustine of Hippo"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.hachettebookgroup.com/wp-content/uploads/2026/11/9780465093854.jpg",
+      "cover": "bio1-004.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "bio1-005",
+      "s": "bio1",
+      "n": 5,
+      "t": "Augustine of Hippo",
+      "st": "His Life and Impact",
+      "by": [
+        "Bradley G. Green"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781527105874",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Christian Focus",
+      "trad": [],
+      "au": [
+        "Augustine of Hippo"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.christianfocus.com/assets/product_media/2044/9781527105874b.jpg",
+      "cover": "bio1-005.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "bio1-007",
+      "s": "bio1",
+      "n": 7,
+      "t": "Origen",
+      "st": "An Introduction to His Life and Thought",
+      "by": [
+        "Ronald E. Heine"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9781498288958",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Cascade Books",
+      "trad": [],
+      "au": [
+        "Origen"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/1033/2114/1583/files/9781498288972.jpg",
+      "cover": "bio1-007.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio1-008",
+      "s": "bio1",
+      "n": 8,
+      "t": "Cyril of Alexandria",
+      "st": "His Life and Impact",
+      "by": [
+        "Daniel Hames"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2024,
+      "isbn13": "9781527111332",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Christian Focus",
+      "trad": [],
+      "au": [
+        "Cyril of Alexandria"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.christianfocus.com/assets/product_media/2275/9781527111332-.jpg",
+      "cover": "bio1-008.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "bio1-009",
+      "s": "bio1",
+      "n": 9,
+      "t": "Basil of Caesarea",
+      "st": "",
+      "by": [
+        "Philip Rousseau"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1994,
+      "isbn13": "9780520213814",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "University of California Press",
+      "trad": [],
+      "au": [
+        "Basil the Great"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://webfiles.ucpress.edu/coverimage/isbn13/9780520213814.jpg",
+      "cover": "bio1-009.webp",
+      "cw": 240,
+      "ch": 359
+    },
+    {
+      "id": "bio1-010",
+      "s": "bio1",
+      "n": 10,
+      "t": "Basil of Caesarea",
+      "st": "His Life and Impact",
+      "by": [
+        "Marvin Jones"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781527101548",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Christian Focus",
+      "trad": [],
+      "au": [
+        "Basil the Great"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.christianfocus.com/assets/product_media/1882/9781527101548b.jpg",
+      "cover": "bio1-010.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "bio1-011",
+      "s": "bio1",
+      "n": 11,
+      "t": "Athanasius of Alexandria",
+      "st": "Bishop, Theologian, Ascetic, Father",
+      "by": [
+        "David M. Gwynn"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780199210954",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Oxford University Press",
+      "trad": [],
+      "au": [
+        "Athanasius of Alexandria"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://global.oup.com/academic/covers/pdp/9780199210954",
+      "cover": "bio1-011.webp",
+      "cw": 240,
+      "ch": 387
+    },
+    {
+      "id": "bio1-012",
+      "s": "bio1",
+      "n": 12,
+      "t": "Athanasius of Alexandria",
+      "st": "His Life and Impact",
+      "by": [
+        "Peter Barnes"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9781527103924",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Christian Focus",
+      "trad": [],
+      "au": [
+        "Athanasius of Alexandria"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.christianfocus.com/assets/product_media/1970/9781527103924b.jpg",
+      "cover": "bio1-012.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "bio1-013",
+      "s": "bio1",
+      "n": 13,
+      "t": "Constantine and Eusebius",
+      "st": "",
+      "by": [
+        "Timothy D. Barnes"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1981,
+      "isbn13": "9780674165311",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Harvard University Press",
+      "trad": [],
+      "au": [
+        "Eusebius of Caesarea"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.hup.harvard.edu/img/feeds/jackets/9780674165311.png?fm=jpg&q=80&fit=max&w=630",
+      "cover": "bio1-013.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "bio1-014",
+      "s": "bio1",
+      "n": 14,
+      "t": "Saint Gregory of Nazianzus",
+      "st": "An Intellectual Biography",
+      "by": [
+        "John A. McGuckin"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2001,
+      "isbn13": "9780881418644",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "St Vladimir's Seminary Press",
+      "trad": [],
+      "au": [
+        "Gregory of Nazianzus"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/products/7124/images/8470/St-Gregory-of-Nazianzus_front_cover__34796.1737660984.300.300.png?c=2",
+      "cover": "bio1-014.webp",
+      "cw": 240,
+      "ch": 355
+    },
+    {
+      "id": "bio1-015",
+      "s": "bio1",
+      "n": 15,
+      "t": "The Venerable Bede",
+      "st": "",
+      "by": [
+        "Benedicta Ward"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1990,
+      "isbn13": "9780879074692",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Cistercian Publications",
+      "trad": [],
+      "au": [
+        "Bede the Venerable"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdnlp.blob.core.windows.net/litpress/images/cvr_thumbs/CS169.jpg",
+      "cover": "bio1-015.webp",
+      "cw": 240,
+      "ch": 368
+    },
+    {
+      "id": "bio1-016",
+      "s": "bio1",
+      "n": 16,
+      "t": "Ambrose of Milan",
+      "st": "Church and Court in a Christian Capital",
+      "by": [
+        "Neil B. McLynn"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1994,
+      "isbn13": "9780520283886",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "University of California Press",
+      "trad": [],
+      "au": [
+        "Ambrose of Milan"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://webfiles.ucpress.edu/coverimage/isbn13/9780520283886.jpg",
+      "cover": "bio1-016.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "bio1-017",
+      "s": "bio1",
+      "n": 17,
+      "t": "Tertullian of Carthage",
+      "st": "His Life and Impact",
+      "by": [
+        "Jordan H. Edwards"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9781527114630",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Christian Focus",
+      "trad": [],
+      "au": [
+        "Tertullian"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.christianfocus.com/assets/product_media/2710/9781527114630.jpg",
+      "cover": "bio1-017.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "bio1-018",
+      "s": "bio1",
+      "n": 18,
+      "t": "Irenaeus of Lyons",
+      "st": "His Life and Impact",
+      "by": [
+        "Stephen O. Presley"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2025,
+      "isbn13": "9781527113015",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Christian Focus",
+      "trad": [],
+      "au": [
+        "Irenaeus of Lyon"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.christianfocus.com/assets/product_media/2480/9781527113015.jpg",
+      "cover": "bio1-018.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "bio1-019",
+      "s": "bio1",
+      "n": 19,
+      "t": "Cyprian of Carthage",
+      "st": "His Life and Impact",
+      "by": [
+        "Brian J. Arnold"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9781527100992",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Christian Focus",
+      "trad": [],
+      "au": [
+        "Cyprian of Carthage"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.christianfocus.com/assets/product_media/1857/9781527100992.jpg",
+      "cover": "bio1-019.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "bio1-020",
+      "s": "bio1",
+      "n": 20,
+      "t": "Justinian",
+      "st": "Emperor, Soldier, Saint",
+      "by": [
+        "Peter Sarris"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781541601338",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Basic Books",
+      "trad": [],
+      "au": [
+        "Justinian I"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://www.hachettebookgroup.com/wp-content/uploads/2026/11/9781541601338.jpg",
+      "cover": "bio1-020.webp",
+      "cw": 240,
+      "ch": 373
+    },
+    {
+      "id": "bio1-021",
+      "s": "bio1",
+      "n": 21,
+      "t": "Paulinus of Nola",
+      "st": "Life, Letters, and Poems",
+      "by": [
+        "Dennis E. Trout"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1999,
+      "isbn13": "9780520217096",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "University of California Press",
+      "trad": [],
+      "au": [
+        "Paulinus of Nola"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://webfiles.ucpress.edu/coverimage/isbn13/9780520217096.jpg",
+      "cover": "bio1-021.webp",
+      "cw": 240,
+      "ch": 346
+    },
+    {
+      "id": "bio1-022",
+      "s": "bio1",
+      "n": 22,
+      "t": "Pachomius",
+      "st": "The Making of a Community in Fourth-Century Egypt",
+      "by": [
+        "Philip Rousseau"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1985,
+      "isbn13": "9780520219595",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "University of California Press",
+      "trad": [],
+      "au": [
+        "Pachomius of Tabenna"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://webfiles.ucpress.edu/coverimage/isbn13/9780520219595.jpg",
+      "cover": "bio1-022.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "bio2-001",
+      "s": "bio2",
+      "n": 1,
+      "t": "Thomas Aquinas",
+      "st": "A Portrait",
+      "by": [
+        "Denys Turner"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2013,
+      "isbn13": "9780300205947",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Yale University Press",
+      "trad": [],
+      "au": [
+        "Thomas Aquinas"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://yale-press-us.imgix.net/covers/9780300205947.jpg",
+      "cover": "bio2-001.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio2-002",
+      "s": "bio2",
+      "n": 2,
+      "t": "Saint Thomas Aquinas",
+      "st": "The Person and His Work",
+      "by": [
+        "Jean-Pierre Torrell"
+      ],
+      "tr": [
+        "Robert Royal",
+        "Matthew K. Minerd"
+      ],
+      "cr": [],
+      "y": 1996,
+      "isbn13": "9780813235608",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Catholic University of America Press",
+      "trad": [],
+      "au": [
+        "Thomas Aquinas"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://d1ks1q58ecczx4.cloudfront.net/folio-modified-assets/s/1/1642525868/catholicuniversity_298W/2490.jpg",
+      "cover": "bio2-002.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio2-003",
+      "s": "bio2",
+      "n": 3,
+      "t": "Bernard of Clairvaux",
+      "st": "An Inner Life",
+      "by": [
+        "Brian Patrick McGuire"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781501751042",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Cornell University Press",
+      "trad": [],
+      "au": [
+        "Bernard of Clairvaux"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cornellpress-us.imgix.net/covers/9781501751042.jpg",
+      "cover": "bio2-003.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "bio2-004",
+      "s": "bio2",
+      "n": 4,
+      "t": "Albertus Magnus and the World of Nature",
+      "st": "",
+      "by": [
+        "Irven M. Resnick",
+        "Kenneth F. Kitchell Jr."
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781789145137",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Reaktion Books",
+      "trad": [],
+      "au": [
+        "Albert the Great"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://reaktionbooks.co.uk/wp-content/uploads/2026/12/9781789145137-1.jpg",
+      "cover": "bio2-004.webp",
+      "cw": 240,
+      "ch": 373
+    },
+    {
+      "id": "bio2-005",
+      "s": "bio2",
+      "n": 5,
+      "t": "St. Albert the Great",
+      "st": "Champion of Faith and Reason",
+      "by": [
+        "Kevin Vost"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2011,
+      "isbn13": "9780895559081",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "TAN Books",
+      "trad": [],
+      "au": [
+        "Albert the Great"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9780895559081.jpg",
+      "cover": "bio2-005.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "bio2-006",
+      "s": "bio2",
+      "n": 6,
+      "t": "John Duns Scotus",
+      "st": "A Life",
+      "by": [
+        "Antonie Vos"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2026,
+      "isbn13": "9789048579815",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "CEU Press",
+      "trad": [],
+      "au": [
+        "John Duns Scotus"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.sanity.io/images/f5viulnc/production/c3817f9c740f7aac6edafed06e138277f5baf04e-1866x2846.jpg",
+      "cover": "bio2-006.webp",
+      "cw": 240,
+      "ch": 367
+    },
+    {
+      "id": "bio2-007",
+      "s": "bio2",
+      "n": 7,
+      "t": "Alcuin",
+      "st": "His Life and Legacy",
+      "by": [
+        "Douglas Dales"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780227173466",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "James Clarke & Co",
+      "trad": [],
+      "au": [
+        "Alcuin"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://www.jamesclarke.co/storage/covers/9780227173466.jpg",
+      "cover": "bio2-007.webp",
+      "cw": 240,
+      "ch": 358
+    },
+    {
+      "id": "bio2-008",
+      "s": "bio2",
+      "n": 8,
+      "t": "Saint Anselm",
+      "st": "A Portrait in a Landscape",
+      "by": [
+        "R. W. Southern"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1990,
+      "isbn13": "9780521438186",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Cambridge University Press",
+      "trad": [],
+      "au": [
+        "Anselm of Canterbury"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://assets.cambridge.org/97805214/38186/cover/9780521438186.jpg",
+      "cover": "bio2-008.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio2-009",
+      "s": "bio2",
+      "n": 9,
+      "t": "Abelard",
+      "st": "A Medieval Life",
+      "by": [
+        "M. T. Clanchy"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1997,
+      "isbn13": "9780631214441",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Wiley-Blackwell",
+      "trad": [],
+      "au": [
+        "Peter Abelard"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://media.wiley.com/product_data/coverImage300/45/06312144/0631214445.jpg",
+      "cover": "bio2-009.webp",
+      "cw": 240,
+      "ch": 344
+    },
+    {
+      "id": "bio2-010",
+      "s": "bio2",
+      "n": 10,
+      "t": "Aelred of Rievaulx (1110–1167)",
+      "st": "An Existential and Spiritual Biography",
+      "by": [
+        "Pierre-André Burton"
+      ],
+      "tr": [
+        "Christopher Coski"
+      ],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9780879072766",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Cistercian Publications",
+      "trad": [],
+      "au": [
+        "Aelred of Rievaulx"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdnlp.blob.core.windows.net/litpress/images/cvr_thumbs/CS276P.jpg",
+      "cover": "bio2-010.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "bio2-011",
+      "s": "bio2",
+      "n": 11,
+      "t": "Aelred of Rievaulx",
+      "st": "A Study",
+      "by": [
+        "Aelred Squire"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1969,
+      "isbn13": "9780879079505",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Cistercian Publications",
+      "trad": [],
+      "au": [
+        "Aelred of Rievaulx"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdnlp.blob.core.windows.net/litpress/images/cvr_thumbs/CS050H.jpg",
+      "cover": "bio2-011.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "bio2-012",
+      "s": "bio2",
+      "n": 12,
+      "t": "The Abacus and the Cross",
+      "st": "The Story of the Pope Who Brought the Light of Science to the Dark Ages",
+      "by": [
+        "Nancy Marie Brown"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2010,
+      "isbn13": "9780465031443",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Basic Books",
+      "trad": [],
+      "au": [
+        "Gerbert of Aurillac"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://www.hachettebookgroup.com/wp-content/uploads/2025/06/9780465031443.jpg",
+      "cover": "bio2-012.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "bio2-013",
+      "s": "bio2",
+      "n": 13,
+      "t": "The Reluctant Emperor",
+      "st": "A Biography of John Cantacuzene, Byzantine Emperor and Monk, c. 1295–1383",
+      "by": [
+        "Donald M. Nicol"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1996,
+      "isbn13": "9780521522014",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Cambridge University Press",
+      "trad": [],
+      "au": [
+        "John VI Kantakouzenos, Emperor of Constantinople"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://assets.cambridge.org/97805215/22014/cover/9780521522014.jpg",
+      "cover": "bio2-013.webp",
+      "cw": 240,
+      "ch": 364
+    },
+    {
+      "id": "bio2-014",
+      "s": "bio2",
+      "n": 14,
+      "t": "King and Emperor",
+      "st": "A New Life of Charlemagne",
+      "by": [
+        "Janet L. Nelson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9780520383210",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "University of California Press",
+      "trad": [],
+      "au": [
+        "Charlemagne"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://webfiles.ucpress.edu/coverimage/isbn13/9780520383210.jpg",
+      "cover": "bio2-014.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio2-015",
+      "s": "bio2",
+      "n": 15,
+      "t": "Charlemagne",
+      "st": "",
+      "by": [
+        "Johannes Fried"
+      ],
+      "tr": [
+        "Peter Lewis"
+      ],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9780674737396",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Harvard University Press",
+      "trad": [],
+      "au": [
+        "Charlemagne"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://www.hup.harvard.edu/img/feeds/jackets/9780674737396.png?fm=jpg&q=80&fit=max&w=630",
+      "cover": "bio2-015.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "bio2-016",
+      "s": "bio2",
+      "n": 16,
+      "t": "Guibert of Nogent",
+      "st": "Portrait of a Medieval Mind",
+      "by": [
+        "Jay Rubenstein"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2002,
+      "isbn13": "9780415939706",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Routledge",
+      "trad": [],
+      "au": [
+        "Guibert of Nogent"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://images.routledge.com/common/jackets/crclarge/978041593/9780415939706.jpg",
+      "cover": "bio2-016.webp",
+      "cw": 240,
+      "ch": 367
+    },
+    {
+      "id": "bio2-017",
+      "s": "bio2",
+      "n": 17,
+      "t": "Hildegard of Bingen",
+      "st": "A Visionary Life",
+      "by": [
+        "Sabina Flanagan"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1989,
+      "isbn13": "9780415185516",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Routledge",
+      "trad": [],
+      "au": [
+        "Hildegard of Bingen"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://images.routledge.com/common/jackets/crclarge/978041518/9780415185516.jpg",
+      "cover": "bio2-017.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "bio2-018",
+      "s": "bio2",
+      "n": 18,
+      "t": "Hildegard of Bingen",
+      "st": "The Woman of Her Age",
+      "by": [
+        "Fiona Maddocks"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2001,
+      "isbn13": "9780571302437",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Faber & Faber",
+      "trad": [],
+      "au": [
+        "Hildegard of Bingen"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://www.faber.co.uk/wp-content/uploads/2024/12/Hildegard-of-Bingen.jpg",
+      "cover": "bio2-018.webp",
+      "cw": 240,
+      "ch": 377
+    },
+    {
+      "id": "bio2-019",
+      "s": "bio2",
+      "n": 19,
+      "t": "Hildegard of Bingen",
+      "st": "",
+      "by": [
+        "Honey Meconi"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2018,
+      "isbn13": "9780252083679",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "University of Illinois Press",
+      "trad": [],
+      "au": [
+        "Hildegard of Bingen"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9780252083679.jpg",
+      "cover": "bio2-019.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio2-020",
+      "s": "bio2",
+      "n": 20,
+      "t": "Lanfranc",
+      "st": "Scholar, Monk, and Archbishop",
+      "by": [
+        "H. E. J. Cowdrey"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2003,
+      "isbn13": "9780199259601",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Oxford University Press",
+      "trad": [],
+      "au": [
+        "Lanfranc of Canterbury"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9780199259601.jpg",
+      "cover": "bio2-020.webp",
+      "cw": 240,
+      "ch": 382
+    },
+    {
+      "id": "bio2-021",
+      "s": "bio2",
+      "n": 21,
+      "t": "First among Abbots",
+      "st": "The Career of Abbo of Fleury",
+      "by": [
+        "Elizabeth Dachowski"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2008,
+      "isbn13": "9780813226170",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Catholic University of America Press",
+      "trad": [],
+      "au": [
+        "Abbo of Fleury"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://catholic-university-us.imgix.net/covers/9780813226170.jpg",
+      "cover": "bio2-021.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "bio2-022",
+      "s": "bio2",
+      "n": 22,
+      "t": "Abbot Suger of St-Denis",
+      "st": "Church and State in Early Twelfth-Century France",
+      "by": [
+        "Lindy Grant"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1998,
+      "isbn13": "9780582051508",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Routledge",
+      "trad": [],
+      "au": [
+        "Suger of Saint-Denis"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://images.routledge.com/common/jackets/crclarge/978058205/9780582051508.jpg",
+      "cover": "bio2-022.webp",
+      "cw": 240,
+      "ch": 376
+    },
+    {
+      "id": "bio2-023",
+      "s": "bio2",
+      "n": 23,
+      "t": "A Study of Gregory Palamas",
+      "st": "",
+      "by": [
+        "John Meyendorff"
+      ],
+      "tr": [
+        "George Lawrence"
+      ],
+      "cr": [],
+      "y": 1964,
+      "isbn13": "9780913836149",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "St Vladimir's Seminary Press",
+      "trad": [],
+      "au": [
+        "Gregory Palamas, Metropolitan of Thessalonica"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn11.bigcommerce.com/s-f4f99/images/stencil/original/products/7143/8985/A_Study_of_Gegory_Palamans_front_cover__76516.1764006384.png?c=2",
+      "cover": "bio2-023.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "bio2-024",
+      "s": "bio2",
+      "n": 24,
+      "t": "Heresy and Dissent in the Carolingian Empire",
+      "st": "The Case of Gottschalk of Orbais",
+      "by": [
+        "Matthew Bryan Gillis"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9780198797586",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Oxford University Press",
+      "trad": [],
+      "au": [
+        "Gottschalk of Orbais"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9780198797586.jpg",
+      "cover": "bio2-024.webp",
+      "cw": 240,
+      "ch": 370
+    },
+    {
+      "id": "bio2-025",
+      "s": "bio2",
+      "n": 25,
+      "t": "Pope Gregory VII, 1073–1085",
+      "st": "",
+      "by": [
+        "H. E. J. Cowdrey"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1998,
+      "isbn13": "9780198206460",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Oxford University Press",
+      "trad": [],
+      "au": [
+        "Gregory VII"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9780198206460.jpg",
+      "cover": "bio2-025.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "bio2-026",
+      "s": "bio2",
+      "n": 26,
+      "t": "The Byzantine Hellene",
+      "st": "The Life of Emperor Theodore Laskaris and Byzantium in the Thirteenth Century",
+      "by": [
+        "Dimiter Angelov"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9781108727952",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Cambridge University Press",
+      "trad": [],
+      "au": [
+        "Theodore II Doukas Laskaris, Emperor"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://assets.cambridge.org/97811087/27952/cover/9781108727952.jpg",
+      "cover": "bio2-026.webp",
+      "cw": 240,
+      "ch": 344
+    },
+    {
+      "id": "bio2-027",
+      "s": "bio2",
+      "n": 27,
+      "t": "Anna Komnene",
+      "st": "The Life and Work of a Medieval Historian",
+      "by": [
+        "Leonora Neville"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9780190939892",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Oxford University Press",
+      "trad": [],
+      "au": [
+        "Anna Comnena"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9780190939892.jpg",
+      "cover": "bio2-027.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "bio2-028",
+      "s": "bio2",
+      "n": 28,
+      "t": "Thomas Becket",
+      "st": "Warrior, Priest, Rebel, Victim: A 900-Year-Old Story Retold",
+      "by": [
+        "John Guy"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780141044675",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Penguin",
+      "trad": [],
+      "au": [
+        "Thomas Becket"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://cdn.penguin.co.uk/dam-assets/books/9780141044675/9780141044675-jacket-large.jpg",
+      "cover": "bio2-028.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "bio2-029",
+      "s": "bio2",
+      "n": 29,
+      "t": "Thomas Becket",
+      "st": "",
+      "by": [
+        "Frank Barlow"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1986,
+      "isbn13": "9780520071759",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "University of California Press",
+      "trad": [],
+      "au": [
+        "Thomas Becket"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://webfiles.ucpress.edu/coverimage/isbn13/9780520071759.jpg",
+      "cover": "bio2-029.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "bio2-030",
+      "s": "bio2",
+      "n": 30,
+      "t": "Clement V",
+      "st": "",
+      "by": [
+        "Sophia Menache"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1998,
+      "isbn13": "9780521521987",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Cambridge University Press",
+      "trad": [],
+      "au": [
+        "Clement V"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://assets.cambridge.org/97805215/21987/cover/9780521521987.jpg",
+      "cover": "bio2-030.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "bio2-031",
+      "s": "bio2",
+      "n": 31,
+      "t": "Jean Gerson and the Last Medieval Reformation",
+      "st": "",
+      "by": [
+        "Brian Patrick McGuire"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2005,
+      "isbn13": "9780271027067",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Penn State University Press",
+      "trad": [],
+      "au": [
+        "Jean Gerson"
+      ],
+      "era": [
+        "medieval"
+      ],
+      "cover_src": "https://www.psupress.org/images/covers/0-271-02705-3.jpg",
+      "cover": "bio2-031.webp",
+      "cw": 240,
+      "ch": 367
+    },
+    {
+      "id": "bio3-001",
+      "s": "bio3",
+      "n": 1,
+      "t": "Luther",
+      "st": "Man between God and the Devil",
+      "by": [
+        "Heiko A. Oberman"
+      ],
+      "tr": [
+        "Eileen Walliser-Schwarzbart"
+      ],
+      "cr": [],
+      "y": 1989,
+      "isbn13": "9780300103137",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Yale University Press",
+      "trad": [],
+      "au": [
+        "Martin Luther"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://yale-press-us.imgix.net/covers/9780300103137.jpg",
+      "cover": "bio3-001.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "bio3-002",
+      "s": "bio3",
+      "n": 2,
+      "t": "Martin Luther",
+      "st": "Renegade and Prophet",
+      "by": [
+        "Lyndal Roper"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9780812986051",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Random House",
+      "trad": [],
+      "au": [
+        "Martin Luther"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780812986051",
+      "cover": "bio3-002.webp",
+      "cw": 240,
+      "ch": 363
+    },
+    {
+      "id": "bio3-003",
+      "s": "bio3",
+      "n": 3,
+      "t": "Martin Luther",
+      "st": "Visionary Reformer",
+      "by": [
+        "Scott H. Hendrix"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9780300226379",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Yale University Press",
+      "trad": [],
+      "au": [
+        "Martin Luther"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://yale-press-us.imgix.net/covers/9780300226379.jpg",
+      "cover": "bio3-003.webp",
+      "cw": 240,
+      "ch": 368
+    },
+    {
+      "id": "bio3-004",
+      "s": "bio3",
+      "n": 4,
+      "t": "Here I Stand",
+      "st": "A Life of Martin Luther",
+      "by": [
+        "Roland H. Bainton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1950,
+      "isbn13": "9781426754432",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Abingdon Press",
+      "trad": [],
+      "au": [
+        "Martin Luther"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://www.abingdonpress.com/images/r/media/image/9781426754432/240x/9781426754432.jpg",
+      "cover": "bio3-004.webp",
+      "cw": 240,
+      "ch": 365
+    },
+    {
+      "id": "bio3-005",
+      "s": "bio3",
+      "n": 5,
+      "t": "Calvin",
+      "st": "",
+      "by": [
+        "Bruce Gordon"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780300170849",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Yale University Press",
+      "trad": [],
+      "au": [
+        "John Calvin"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://yale-press-us.imgix.net/covers/9780300170849.jpg",
+      "cover": "bio3-005.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio3-006",
+      "s": "bio3",
+      "n": 6,
+      "t": "John Calvin",
+      "st": "A Biography",
+      "by": [
+        "T. H. L. Parker"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1975,
+      "isbn13": "9780664231811",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Westminster John Knox Press",
+      "trad": [],
+      "au": [
+        "John Calvin"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://www.wjkbooks.com/wp-content/uploads/productimages/0664231810.jpg",
+      "cover": "bio3-006.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio3-007",
+      "s": "bio3",
+      "n": 7,
+      "t": "A Life of John Calvin",
+      "st": "A Study in the Shaping of Western Culture",
+      "by": [
+        "Alister E. McGrath"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1990,
+      "isbn13": "9780631189473",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Wiley-Blackwell",
+      "trad": [],
+      "au": [
+        "John Calvin"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://media.wiley.com/product_data/coverImage300/75/06311894/0631189475.jpg",
+      "cover": "bio3-007.webp",
+      "cw": 240,
+      "ch": 344
+    },
+    {
+      "id": "bio3-008",
+      "s": "bio3",
+      "n": 8,
+      "t": "Richard Sibbes",
+      "st": "Puritanism and Calvinism in Late Elizabethan and Early Stuart England",
+      "by": [
+        "Mark E. Dever"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2000,
+      "isbn13": "9780865546578",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Mercer University Press",
+      "trad": [],
+      "au": [
+        "Richard Sibbes"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover": "bio3-008.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio3-009",
+      "s": "bio3",
+      "n": 9,
+      "t": "Melanchthon",
+      "st": "The Quiet Reformer",
+      "by": [
+        "Clyde L. Manschreck"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1958,
+      "isbn13": "9781606082836",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Wipf and Stock",
+      "trad": [],
+      "au": [
+        "Philipp Melanchthon"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://wipfandstock.com/cdn/shop/files/9781606082836.jpg",
+      "cover": "bio3-009.webp",
+      "cw": 240,
+      "ch": 356
+    },
+    {
+      "id": "bio3-010",
+      "s": "bio3",
+      "n": 10,
+      "t": "Super-Infinite",
+      "st": "The Transformations of John Donne",
+      "by": [
+        "Katherine Rundell"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781250872500",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Picador",
+      "trad": [],
+      "au": [
+        "John Donne"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9781250872500.jpg",
+      "cover": "bio3-010.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "bio3-011",
+      "s": "bio3",
+      "n": 11,
+      "t": "John Donne",
+      "st": "The Reformed Soul",
+      "by": [
+        "John Stubbs"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2006,
+      "isbn13": "9780393333664",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "W. W. Norton",
+      "trad": [],
+      "au": [
+        "John Donne"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780393333664",
+      "cover": "bio3-011.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "bio3-012",
+      "s": "bio3",
+      "n": 12,
+      "t": "Archbishop William Laud",
+      "st": "",
+      "by": [
+        "Charles Carlton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1987,
+      "isbn13": "9781032468297",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Routledge",
+      "trad": [],
+      "au": [
+        "William Laud"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9781032468297.jpg",
+      "cover": "bio3-012.webp",
+      "cw": 240,
+      "ch": 367
+    },
+    {
+      "id": "bio3-013",
+      "s": "bio3",
+      "n": 13,
+      "t": "Richard Hooker",
+      "st": "A Companion to His Life and Work",
+      "by": [
+        "W. Bradford Littlejohn"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9781625647351",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Cascade Books",
+      "trad": [],
+      "au": [
+        "Richard Hooker"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9781625647351.jpg",
+      "cover": "bio3-013.webp",
+      "cw": 240,
+      "ch": 390
+    },
+    {
+      "id": "bio3-014",
+      "s": "bio3",
+      "n": 14,
+      "t": "Theodore Beza",
+      "st": "The Man and the Myth",
+      "by": [
+        "Shawn D. Wright"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9781781916841",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Christian Focus",
+      "trad": [],
+      "au": [
+        "Theodore Beza"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://www.christianfocus.com/img/paths/assets/product_media/1716/9781781916841.jpg/bfbdce4a7f2f72b505a11d8053f583bb/9781781916841.webp"
+    },
+    {
+      "id": "bio3-015",
+      "s": "bio3",
+      "n": 15,
+      "t": "Heinrich Bullinger",
+      "st": "An Introduction to His Life and Theology",
+      "by": [
+        "Donald K. McKim",
+        "Jim West"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781666732573",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Cascade Books",
+      "trad": [],
+      "au": [
+        "Heinrich Bullinger"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9781666732573.jpg",
+      "cover": "bio3-015.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio3-016",
+      "s": "bio3",
+      "n": 16,
+      "t": "The Learned Doctor William Ames",
+      "st": "Dutch Backgrounds of English and American Puritanism",
+      "by": [
+        "Keith L. Sprunger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1972,
+      "isbn13": "9781532609343",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Wipf and Stock",
+      "trad": [],
+      "au": [
+        "William Ames"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9781532609343.jpg",
+      "cover": "bio3-016.webp",
+      "cw": 240,
+      "ch": 356
+    },
+    {
+      "id": "bio3-017",
+      "s": "bio3",
+      "n": 17,
+      "t": "Hugh Latimer",
+      "st": "",
+      "by": [
+        "Harold S. Darby"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1953,
+      "isbn13": "9781532643460",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Wipf and Stock",
+      "trad": [],
+      "au": [
+        "Hugh Latimer"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9781532643460.jpg",
+      "cover": "bio3-017.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "bio3-018",
+      "s": "bio3",
+      "n": 18,
+      "t": "Thomas Cranmer",
+      "st": "A Life",
+      "by": [
+        "Diarmaid MacCulloch"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1996,
+      "isbn13": "9780300226577",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Yale University Press",
+      "trad": [],
+      "au": [
+        "Thomas Cranmer"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://yale-press-us.imgix.net/covers/9780300226577.jpg",
+      "cover": "bio3-018.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio3-019",
+      "s": "bio3",
+      "n": 19,
+      "t": "Arminius",
+      "st": "A Study in the Dutch Reformation",
+      "by": [
+        "Carl Bangs"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1971,
+      "isbn13": "9781579101503",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Wipf and Stock",
+      "trad": [],
+      "au": [
+        "Jacobus Arminius"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://wipfandstock.com/cdn/shop/files/9781579101503.jpg",
+      "cover": "bio3-019.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio3-020",
+      "s": "bio3",
+      "n": 20,
+      "t": "Reformer of Basel",
+      "st": "The Life, Thought, and Influence of Johannes Oecolampadius",
+      "by": [
+        "Diane Poythress"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2011,
+      "isbn13": "9781601781505",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Reformation Heritage Books",
+      "trad": [],
+      "au": [
+        "Johannes Oecolampadius"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9781601781505.jpg",
+      "cover": "bio3-020.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "bio3-021",
+      "s": "bio3",
+      "n": 21,
+      "t": "The Second Martin",
+      "st": "The Life and Theology of Martin Chemnitz",
+      "by": [
+        "J. A. O. Preus"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1994,
+      "isbn13": "9780758651693",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Concordia Publishing House",
+      "trad": [],
+      "au": [
+        "Martin Chemnitz"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9780758651693.jpg",
+      "cover": "bio3-021.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio3-022",
+      "s": "bio3",
+      "n": 22,
+      "t": "Master Robert Bruce",
+      "st": "Minister in the Kirk of Edinburgh",
+      "by": [
+        "D. C. Macnicol"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1907,
+      "isbn13": "9781848718784",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Banner of Truth Trust",
+      "trad": [],
+      "au": [
+        "Robert Bruce"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2024/08/9781848718784.jpg"
+    },
+    {
+      "id": "bio4-001",
+      "s": "bio4",
+      "n": 1,
+      "t": "Makers of Puritan History",
+      "st": "",
+      "by": [
+        "Marcus L. Loane"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1960,
+      "isbn13": "9781848710436",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Banner of Truth Trust",
+      "trad": [],
+      "au": [
+        "Richard Baxter",
+        "Samuel Rutherford",
+        "John Bunyan",
+        "Alexander Henderson"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2013/05/MakersPuritanHistory.jpg"
+    },
+    {
+      "id": "bio4-002",
+      "s": "bio4",
+      "n": 2,
+      "t": "John Owen and English Puritanism",
+      "st": "Experiences of Defeat",
+      "by": [
+        "Crawford Gribben"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2016,
+      "isbn13": "9780190860790",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Oxford University Press",
+      "trad": [],
+      "au": [
+        "John Owen"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9780190860790.jpg",
+      "cover": "bio4-002.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "bio4-003",
+      "s": "bio4",
+      "n": 3,
+      "t": "God's Statesman",
+      "st": "The Life and Work of John Owen",
+      "by": [
+        "Peter Toon"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1971,
+      "isbn13": "9781532643873",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Wipf and Stock",
+      "trad": [],
+      "au": [
+        "John Owen"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://wipfandstock.com/cdn/shop/files/9781532643873.jpg",
+      "cover": "bio4-003.webp",
+      "cw": 240,
+      "ch": 362
+    },
+    {
+      "id": "bio4-004",
+      "s": "bio4",
+      "n": 4,
+      "t": "George Whitefield",
+      "st": "The Life and Times of the Great Evangelist of the Eighteenth-Century Revival",
+      "by": [
+        "Arnold A. Dallimore"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1970,
+      "isbn13": "9780851517308",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Banner of Truth Trust",
+      "trad": [],
+      "au": [
+        "George Whitefield"
+      ],
+      "era": [
+        "post-reformation"
+      ]
+    },
+    {
+      "id": "bio4-005",
+      "s": "bio4",
+      "n": 5,
+      "t": "The Divine Dramatist",
+      "st": "George Whitefield and the Rise of Modern Evangelicalism",
+      "by": [
+        "Harry S. Stout"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1991,
+      "isbn13": "9780802801548",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Eerdmans",
+      "trad": [],
+      "au": [
+        "George Whitefield"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://eerdmans-publishing-us.imgix.net/covers/9780802801548.jpg",
+      "cover": "bio4-005.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio4-006",
+      "s": "bio4",
+      "n": 6,
+      "t": "James Ussher",
+      "st": "Theology, History, and Politics in Early-Modern Ireland and England",
+      "by": [
+        "Alan Ford"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2007,
+      "isbn13": "9780199274444",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Oxford University Press",
+      "trad": [],
+      "au": [
+        "James Ussher"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9780199274444.jpg",
+      "cover": "bio4-006.webp",
+      "cw": 240,
+      "ch": 382
+    },
+    {
+      "id": "bio4-007",
+      "s": "bio4",
+      "n": 7,
+      "t": "John Goodwin and the Puritan Revolution",
+      "st": "Religion and Intellectual Change in Seventeenth-Century England",
+      "by": [
+        "John Coffey"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2006,
+      "isbn13": "9781843834281",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Boydell Press",
+      "trad": [],
+      "au": [
+        "John Goodwin"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9781843834281.jpg",
+      "cover": "bio4-007.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "bio4-008",
+      "s": "bio4",
+      "n": 8,
+      "t": "A Pilgrim Path",
+      "st": "John Bunyan's Journey",
+      "by": [
+        "Faith Cook"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2017,
+      "isbn13": "9781783972135",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "EP Books",
+      "trad": [],
+      "au": [
+        "John Bunyan"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9781783972135.jpg",
+      "cover": "bio4-008.webp",
+      "cw": 240,
+      "ch": 381
+    },
+    {
+      "id": "bio4-010",
+      "s": "bio4",
+      "n": 10,
+      "t": "A Life of Gospel Peace",
+      "st": "A Biography of Jeremiah Burroughs",
+      "by": [
+        "Phillip L. Simpson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2011,
+      "isbn13": "9781601787552",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Reformation Heritage Books",
+      "trad": [],
+      "au": [
+        "Jeremiah Burroughs"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9781601787552.jpg",
+      "cover": "bio4-010.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "bio4-011",
+      "s": "bio4",
+      "n": 11,
+      "t": "Laudian and Royalist Polemic in Seventeenth-Century England",
+      "st": "The Career and Writings of Peter Heylyn",
+      "by": [
+        "Anthony Milton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2007,
+      "isbn13": "9780719064456",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Manchester University Press",
+      "trad": [],
+      "au": [
+        "Peter Heylyn"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9780719064456.jpg",
+      "cover": "bio4-011.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio4-012",
+      "s": "bio4",
+      "n": 12,
+      "t": "The Excellent Benjamin Keach",
+      "st": "",
+      "by": [
+        "Austin Walker"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2004,
+      "isbn13": "9781894400633",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Joshua Press",
+      "trad": [],
+      "au": [
+        "Benjamin Keach"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9781894400633.jpg",
+      "cover": "bio4-012.webp",
+      "cw": 240,
+      "ch": 371
+    },
+    {
+      "id": "bio4-013",
+      "s": "bio4",
+      "n": 13,
+      "t": "The Career of John Cotton",
+      "st": "Puritanism and the American Experience",
+      "by": [
+        "Larzer Ziff"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1962,
+      "isbn13": "9780691625416",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Princeton University Press",
+      "trad": [],
+      "au": [
+        "John Cotton"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://pup-assets.imgix.net/onix/images/9780691625416.jpg",
+      "cover": "bio4-013.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio4-014",
+      "s": "bio4",
+      "n": 14,
+      "t": "Reasonable Enthusiast",
+      "st": "John Wesley and the Rise of Methodism",
+      "by": [
+        "Henry D. Rack"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1989,
+      "isbn13": "9780716205524",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Epworth Press",
+      "trad": [],
+      "au": [
+        "John Wesley"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover": "bio4-014.webp",
+      "cw": 240,
+      "ch": 349
+    },
+    {
+      "id": "bio4-015",
+      "s": "bio4",
+      "n": 15,
+      "t": "A Real Christian",
+      "st": "The Life of John Wesley",
+      "by": [
+        "Kenneth J. Collins"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1999,
+      "isbn13": "9780687082469",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Abingdon Press",
+      "trad": [],
+      "au": [
+        "John Wesley"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://www.abingdonpress.com/images/r/media/image/9780687082469/240x/9780687082469.jpg",
+      "cover": "bio4-015.webp",
+      "cw": 240,
+      "ch": 361
+    },
+    {
+      "id": "bio4-016",
+      "s": "bio4",
+      "n": 16,
+      "t": "John Wesley",
+      "st": "A Biography",
+      "by": [
+        "Stephen Tomkins"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2003,
+      "isbn13": "9780802824998",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Eerdmans",
+      "trad": [],
+      "au": [
+        "John Wesley"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://eerdmans-publishing-us.imgix.net/covers/9780802824998.jpg",
+      "cover": "bio4-016.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio4-017",
+      "s": "bio4",
+      "n": 17,
+      "t": "Henry More, 1614–1687",
+      "st": "A Biography of the Cambridge Platonist",
+      "by": [
+        "Robert Crocker"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2003,
+      "isbn13": "9789048163731",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Springer",
+      "trad": [],
+      "au": [
+        "Henry More"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9789048163731.jpg",
+      "cover": "bio4-017.webp",
+      "cw": 240,
+      "ch": 367
+    },
+    {
+      "id": "bio4-018",
+      "s": "bio4",
+      "n": 18,
+      "t": "Thomas Hooker, 1586–1647",
+      "st": "",
+      "by": [
+        "Frank Shuffelton"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1977,
+      "isbn13": "9780691613277",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Princeton University Press",
+      "trad": [],
+      "au": [
+        "Thomas Hooker"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://pup-assets.imgix.net/onix/images/9780691613277.jpg",
+      "cover": "bio4-018.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio4-019",
+      "s": "bio4",
+      "n": 19,
+      "t": "Politics, Religion and the British Revolutions",
+      "st": "The Mind of Samuel Rutherford",
+      "by": [
+        "John Coffey"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1997,
+      "isbn13": "9780521893190",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Cambridge University Press",
+      "trad": [],
+      "au": [
+        "Samuel Rutherford"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://assets.cambridge.org/97805218/93190/cover/9780521893190.jpg",
+      "cover": "bio4-019.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "bio4-020",
+      "s": "bio4",
+      "n": 20,
+      "t": "Samuel Rutherford and His Friends",
+      "st": "",
+      "by": [
+        "Faith Cook"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1992,
+      "isbn13": "9781848711976",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Banner of Truth Trust",
+      "trad": [],
+      "au": [
+        "Samuel Rutherford"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://banneroftruth.org/us/wp-content/uploads/sites/2/2023/09/1976-01.jpg",
+      "cover": "bio4-020.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "bio4-021",
+      "s": "bio4",
+      "n": 21,
+      "t": "The First American Evangelical",
+      "st": "A Short Life of Cotton Mather",
+      "by": [
+        "Rick Kennedy"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9780802872111",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Eerdmans",
+      "trad": [],
+      "au": [
+        "Cotton Mather"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://eerdmans-publishing-us.imgix.net/covers/9780802872111.jpg",
+      "cover": "bio4-021.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio4-022",
+      "s": "bio4",
+      "n": 22,
+      "t": "The Life and Times of Cotton Mather",
+      "st": "",
+      "by": [
+        "Kenneth Silverman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1984,
+      "isbn13": "9781566492065",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Welcome Rain Publishers",
+      "trad": [],
+      "au": [
+        "Cotton Mather"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9781566492065.jpg",
+      "cover": "bio4-022.webp",
+      "cw": 240,
+      "ch": 356
+    },
+    {
+      "id": "bio4-023",
+      "s": "bio4",
+      "n": 23,
+      "t": "John Flavel",
+      "st": "Puritan Life and Thought in Stuart England",
+      "by": [
+        "Brian H. Cosby"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2014,
+      "isbn13": "9780739179529",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Lexington Books",
+      "trad": [],
+      "au": [
+        "John Flavel"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9780739179529.jpg",
+      "cover": "bio4-023.webp",
+      "cw": 240,
+      "ch": 383
+    },
+    {
+      "id": "bio4-024",
+      "s": "bio4",
+      "n": 24,
+      "t": "Leibniz",
+      "st": "An Intellectual Biography",
+      "by": [
+        "Maria Rosa Antognazza"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9781107627611",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Cambridge University Press",
+      "trad": [],
+      "au": [
+        "Gottfried Wilhelm Leibniz"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://assets.cambridge.org/97811076/27611/cover/9781107627611.jpg",
+      "cover": "bio4-024.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio4-025",
+      "s": "bio4",
+      "n": 25,
+      "t": "Thomas Coke",
+      "st": "Apostle of Methodism",
+      "by": [
+        "John A. Vickers"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1969,
+      "isbn13": "9781620329757",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Wipf and Stock",
+      "trad": [],
+      "au": [
+        "Thomas Coke"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://wipfandstock.com/cdn/shop/files/9781620329757.jpg",
+      "cover": "bio4-025.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio4-026",
+      "s": "bio4",
+      "n": 26,
+      "t": "Hugo Grotius",
+      "st": "A Lifelong Struggle for Peace in Church and State, 1583–1645",
+      "by": [
+        "Henk Nellen"
+      ],
+      "tr": [
+        "J. C. Grayson"
+      ],
+      "cr": [],
+      "y": 2015,
+      "isbn13": "9789004365025",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Brill",
+      "trad": [],
+      "au": [
+        "Hugo Grotius"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9789004365025.jpg",
+      "cover": "bio4-026.webp",
+      "cw": 240,
+      "ch": 366
+    },
+    {
+      "id": "bio4-027",
+      "s": "bio4",
+      "n": 27,
+      "t": "Roger Williams and the Creation of the American Soul",
+      "st": "Church, State, and the Birth of Liberty",
+      "by": [
+        "John M. Barry"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780143122883",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Penguin Books",
+      "trad": [],
+      "au": [
+        "Roger Williams"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images.penguinrandomhouse.com/cover/9780143122883",
+      "cover": "bio4-027.webp",
+      "cw": 240,
+      "ch": 369
+    },
+    {
+      "id": "bio4-028",
+      "s": "bio4",
+      "n": 28,
+      "t": "Liberty of Conscience",
+      "st": "Roger Williams in America",
+      "by": [
+        "Edwin S. Gaustad"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1991,
+      "isbn13": "9780817013387",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Judson Press",
+      "trad": [],
+      "au": [
+        "Roger Williams"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9780817013387.jpg",
+      "cover": "bio4-028.webp",
+      "cw": 240,
+      "ch": 375
+    },
+    {
+      "id": "bio4-029",
+      "s": "bio4",
+      "n": 29,
+      "t": "Paradox and Perseverance",
+      "st": "Hanserd Knollys, Particular Baptist Pioneer in Seventeenth-Century England",
+      "by": [
+        "Dennis C. Bustin"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2006,
+      "isbn13": "9781597528740",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Wipf and Stock",
+      "trad": [],
+      "au": [
+        "Hanserd Knollys"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://wipfandstock.com/cdn/shop/files/9781498248570.jpg",
+      "cover": "bio4-029.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio4-030",
+      "s": "bio4",
+      "n": 30,
+      "t": "Building a New Jerusalem",
+      "st": "John Davenport, a Puritan in Three Worlds",
+      "by": [
+        "Francis J. Bremer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9780300179132",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Yale University Press",
+      "trad": [],
+      "au": [
+        "John Davenport"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://yale-press-us.imgix.net/covers/9780300179132.jpg",
+      "cover": "bio4-030.webp",
+      "cw": 240,
+      "ch": 348
+    },
+    {
+      "id": "bio4-031",
+      "s": "bio4",
+      "n": 31,
+      "t": "Johann Heinrich Alsted, 1588–1638",
+      "st": "Between Renaissance, Reformation, and Universal Reform",
+      "by": [
+        "Howard Hotson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2000,
+      "isbn13": "9780198208280",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Clarendon Press",
+      "trad": [],
+      "au": [
+        "Johann Heinrich Alsted"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9780198208280.jpg",
+      "cover": "bio4-031.webp",
+      "cw": 240,
+      "ch": 352
+    },
+    {
+      "id": "bio4-032",
+      "s": "bio4",
+      "n": 32,
+      "t": "The Last American Puritan",
+      "st": "The Life of Increase Mather, 1639–1723",
+      "by": [
+        "Michael G. Hall"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1988,
+      "isbn13": "9780819562388",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Wesleyan University Press",
+      "trad": [],
+      "au": [
+        "Increase Mather"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9780819562388.jpg",
+      "cover": "bio4-032.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio4-033",
+      "s": "bio4",
+      "n": 33,
+      "t": "Matthew Henry",
+      "st": "His Life and Influence",
+      "by": [
+        "Allan Harman"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2012,
+      "isbn13": "9781845507831",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Christian Focus",
+      "trad": [],
+      "au": [
+        "Matthew Henry"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://www.christianfocus.com/img/paths/assets/product_media/1461/9781845507831.jpg/5d2792914421ee5d6563d55659a6d0ee/9781845507831.webp",
+      "cover": "bio4-033.webp",
+      "cw": 240,
+      "ch": 376
+    },
+    {
+      "id": "bio4-034",
+      "s": "bio4",
+      "n": 34,
+      "t": "Assist Me to Proclaim",
+      "st": "The Life and Hymns of Charles Wesley",
+      "by": [
+        "John R. Tyson"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2008,
+      "isbn13": "9780802829399",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Eerdmans",
+      "trad": [],
+      "au": [
+        "Charles Wesley"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://eerdmans-publishing-us.imgix.net/covers/9780802829399.jpg",
+      "cover": "bio4-034.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "bio4-035",
+      "s": "bio4",
+      "n": 35,
+      "t": "John Selden",
+      "st": "A Life in Scholarship",
+      "by": [
+        "G. J. Toomer"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780199207039",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Oxford University Press",
+      "trad": [],
+      "au": [
+        "John Selden"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9780199207039.jpg",
+      "cover": "bio4-035.webp",
+      "cw": 240,
+      "ch": 377
+    },
+    {
+      "id": "bio4-036",
+      "s": "bio4",
+      "n": 36,
+      "t": "American Saint",
+      "st": "Francis Asbury and the Methodists",
+      "by": [
+        "John Wigger"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2009,
+      "isbn13": "9780199948246",
+      "works": [],
+      "kind": "study",
+      "sub": "biography",
+      "pub": "Oxford University Press",
+      "trad": [],
+      "au": [
+        "Francis Asbury"
+      ],
+      "era": [
+        "post-reformation"
+      ],
+      "cover_src": "https://images-us.bookshop.org/ingram/9780199948246.jpg",
+      "cover": "bio4-036.webp",
+      "cw": 240,
+      "ch": 362
     }
   ]
 }

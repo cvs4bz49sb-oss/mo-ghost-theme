@@ -293,7 +293,7 @@
   let edP = null;
   // A fingerprint of editions.json, stamped by scripts/build-tfr-editions.mjs. Ghost's ?v= stopped changing on deploy (Ian, 2026-12-08:
   // the Books tab showed last night's 1,354 books), and the CDN and browsers key the file on ?v= alone.
-  const ED_V = "cc3e936dc76a2aa8";
+  const ED_V = "c278e46944a7ee72";
   function loadEditions() {
     if (!edP) {
       const path = "/assets/data/faith-received/editions.json";
