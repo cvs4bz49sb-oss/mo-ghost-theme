@@ -51,7 +51,7 @@ html.flip-2027 body.post-template .ah-page .ah-tags:has(.article-topic-tag:is([d
 
 /* Title, dek */
 html.flip-2027 body.post-template .ah-page .ah-title {
-  margin: 36px 0 0; padding: 0; max-width: 17ch; background: none; color: var(--ah-band-ink);
+  margin: 26px 0 0; padding: 0; max-width: 17ch; background: none; color: var(--ah-band-ink);
   font: 400 34px/1.06 var(--ah-fell); font-style: normal; letter-spacing: -.005em; text-wrap: balance; text-align: left
 }
 html.flip-2027 body.post-template .ah-page .ah-dek {
@@ -92,10 +92,11 @@ html.flip-2027 body.post-template .ah-page .ah-p-matthew { --s: .74 }
 html.flip-2027 body.post-template .ah-page .ah-p-tessa { --s: .9 }
 
 /* Feature image: after the band, thin frame, rounded corners. */
-html.flip-2027 body.post-template .ah-page .ah-fig { position: static; z-index: auto; max-width: none; margin: 28px 20px 0; padding: 0 }
-html.flip-2027 body.post-template .ah-page .ah-fig-in { padding: 4px; border: 1px solid var(--ah-frame); border-radius: 5px }
+/* The feature image sits in the band between the running line and the title (Ian, Dec 8: image above the headline). */
+html.flip-2027 body.post-template .ah-page .ah-fig { position: static; z-index: auto; max-width: none; margin: 22px 0 0; padding: 0 }
+html.flip-2027 body.post-template .ah-page .ah-fig-in { padding: 4px; border: 1px solid var(--ah-band-rule); border-radius: 5px; background: rgba(241, 233, 221, .04) }
 html.flip-2027 body.post-template .ah-page .ah-fig-in img { display: block; width: 100%; height: auto; margin: 0; border-radius: 3px }
-html.flip-2027 body.post-template .ah-page .ah-cap { margin: 10px 4px 0; color: var(--ah-mute); font: 400 13.5px/1.45 var(--ah-ss) }
+html.flip-2027 body.post-template .ah-page .ah-cap { margin: 10px 4px 0; color: var(--ah-band-mute); font: 400 13.5px/1.45 var(--ah-ss) }
 html.flip-2027 body.post-template .ah-page .ah-cap a { color: inherit }
 
 /* Listen, Save, Gift, PDF and the dark mode switch: small caps between hairlines. */
@@ -159,13 +160,13 @@ html.flip-2027 body.post-template .article-body .article-content > p.ah-first::f
   html.flip-2027 body.post-template .ah-page .ah-in { padding-left: 48px; padding-right: 48px }
   html.flip-2027 body.post-template .ah-page .ah-spires { width: 360px; right: 40px }
   html.flip-2027 body.post-template .ah-page .ah-tags { font-size: 12px }
-  html.flip-2027 body.post-template .ah-page .ah-title { margin-top: 64px; font-size: 78px; line-height: .99 }
+  html.flip-2027 body.post-template .ah-page .ah-title { margin-top: 48px; font-size: 78px; line-height: .99 }
   html.flip-2027 body.post-template .ah-page .ah-dek { margin-top: 22px; max-width: 40ch; font-size: 21px }
   html.flip-2027 body.post-template .ah-page .ah-by { margin-top: 30px }
   html.flip-2027 body.post-template .ah-page .ah-by .meta-author-name { font-size: 12px }
   html.flip-2027 body.post-template .ah-page .ah-sub { font-size: 15px }
   html.flip-2027 body.post-template .ah-page .ah-cut { width: 78px }
-  html.flip-2027 body.post-template .ah-page .ah-fig { max-width: 1040px; margin: 64px auto 0; padding: 0 48px; box-sizing: border-box }
+  html.flip-2027 body.post-template .ah-page .ah-fig { max-width: 720px; margin-top: 36px }
   html.flip-2027 body.post-template .ah-page .ah-acts { margin-top: 40px; gap: 26px }
   html.flip-2027 body.post-template .ah-page .ah-act { font-size: 12px; letter-spacing: .18em }
   html.flip-2027 body.post-template .ah-page .ah-min { display: inline }
