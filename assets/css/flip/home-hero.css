@@ -74,6 +74,15 @@ html.flip-2027 .hh .hh-lat:focus-visible { outline: 2px solid var(--hh-orange); 
   html.flip-2027 .hh .hh-sky { width: 240px; padding-top: 22px }
 }
 
+/* Desktop: the hero fills the screen to the fold, below the 85px site header (Ian, Dec 9). The promise sits in the
+   middle of the left column with the spires at its foot, and the latest essay is centred on the right. */
+@media (min-width: 841px) {
+  html.flip-2027 .hh { display: flex; flex-direction: column; box-sizing: border-box; min-height: calc(100svh - 85px) }
+  html.flip-2027 .hh .hh-grid { flex: 1 0 auto; width: 100%; box-sizing: border-box }
+  html.flip-2027 .hh .hh-kick { margin-top: auto }
+  html.flip-2027 .hh .hh-lat { align-self: center }
+}
+
 /* Phone What's new (inside .ae, 840px and below). Same bleed as the live .ae-hero. */
 @media (max-width: 840px) {
   html.flip-2027 .ae .hw { margin: 0 -20px; padding: 26px 20px 150px }
