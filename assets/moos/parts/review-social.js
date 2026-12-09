@@ -28,6 +28,9 @@ const API = {
   queue: () => T().api("/review/buffer/queue?days=14", { timeout: 60000 }),                         // { days, complete, posts }
   editBuffer: (bid, body) => T().api(`/review/buffer/posts/${enc(bid)}`, { method: "PATCH", body, timeout: 60000 }),  // { item, buffer, desk }
   deleteBuffer: bid => T().api(`/review/buffer/posts/${enc(bid)}`, { method: "DELETE", timeout: 60000 }),            // { item, buffer, desk }
+  generate: body => T().api("/review/social/generate", { method: "POST", body }),                    // { request }
+  requests: () => T().api("/review/social/generate"),                                                // { requests }
+  dropRequest: id => T().api(`/review/social/generate/${enc(id)}`, { method: "DELETE" }),             // { request }
   media: (id, name) => T().media(`/review/items/${enc(id)}/media/${enc(name)}`, { accept: TYPES[name.split(".").pop()] }),  // a Blob
 };
 
@@ -66,6 +69,9 @@ const whenLabel = iso => { const o = Object.fromEntries(LABEL.formatToParts(new 
 const addDays = (ymd, n) => new Date(Date.parse(`${ymd}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 const dayHead = ymd => new Date(`${ymd}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" });
 const shortDay = ymd => new Date(`${ymd}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+// An item's days: data.week to data.end, or the seven days from data.week when it has no end
+const endOf = (from, end) => end || addDays(from, 6);
+const rangeLabel = (from, to) => from === to ? shortDay(from) : `${shortDay(from)} to ${shortDay(to)}`;
 const plural = (n, one, many) => `${fmt(n)} ${n === 1 ? one : many}`;
 const andList = parts => { const p = parts.filter(Boolean); return p.length > 1 ? `${p.slice(0, -1).join(", ")} and ${p.at(-1)}` : p[0] || ""; };
 const errText = e => e?.message || "Something went wrong";
@@ -102,7 +108,7 @@ const toSchedule = item => postsOf(item).filter(p => edOf(item, p).status === "a
   .map(p => ({ p, chs: channelsOf(item, p).filter(ch => !scheduledOf(item, p)[ch]) })).filter(x => x.chs.length);
 
 // What survives the view being rebuilt. Memory only.
-const MEM = { screen: { kind: "list" }, list: null, listErr: null, items: new Map(), art: new Map(), artFor: null, results: new Map() };
+const MEM = { screen: { kind: "list" }, list: null, listErr: null, gen: null, genErr: null, genBusy: new Set(), items: new Map(), art: new Map(), artFor: null, results: new Map() };
 
 async function loadList() {
   try { MEM.list = (await API.list())?.items || []; MEM.listErr = null; } catch (e) { MEM.listErr = errText(e); }
@@ -125,11 +131,14 @@ function artUrl(itemId, name) {
 
 // ---------------------------------------------------------------- the master prompt
 function buildPrompt(item) {
-  const week = item.data?.week || item.recorded, folder = `communications/social/weekly-${week}`;
+  const week = item.data?.week || item.recorded, end = item.data?.end, title = String(item.title);
+  // Monday to Sunday lives in weekly-<monday>/, any other range in social-<from>_<to>/
+  const weekly = !end || (end === addDays(week, 6) && new Date(`${week}T12:00:00Z`).getUTCDay() === 1);
+  const folder = `communications/social/${weekly ? `weekly-${week}` : `social-${week}_${end}`}`;
   const posts = postsOf(item), weekNote = String(item.edits?.notes || "").trim();
   const label = p => `${whenLabel(atOf(item, p))}, ${p.kind}: ${p.title} (${p.id})`;
   const out = [
-    `Revise the social posts for the ${String(item.title).replace(/^Week/, "week")} in ${folder}/. Change only what the notes below ask for and keep everything else as it is.`,
+    `Revise the social posts for ${/^Week/.test(title) ? `the ${title.replace(/^Week/, "week")}` : title} in ${folder}/. Change only what the notes below ask for and keep everything else as it is.`,
     "Follow memory/brand-voice.md and the Instagram rules in skills/social-post.md.",
     `When the changes are made, rebuild the week and send it to the Review Desk with node website/tools/review-desk/submit-social.mjs ${folder}. It arrives as revision ${item.revision + 1}.`,
     "",
@@ -235,7 +244,7 @@ function bufferMenu(st, o) {
 // ---------------------------------------------------------------- the view
 function view() {
   const el = h("div", { class: "view rd rs" });
-  let alive = true, rec = null, chain = Promise.resolve();
+  let alive = true, rec = null, chain = Promise.resolve(), poll = null, genAsked = false;
   const W = { tabs: {}, art: {}, confirm: null, sending: false, approveAll: false, copied: false, unsched: null, removing: false, menu: null, editing: null, boxes: {}, cards: {} };
   // a focused field saves on blur; blur it before the page under it is replaced
   const flush = () => { const a = document.activeElement; if (a && el.contains(a) && a.matches("textarea")) a.blur(); };
@@ -255,18 +264,81 @@ function view() {
 
   // -------------------------------------------------------------- the weeks
   function paintList() {
+    if (!genAsked) { genAsked = true; refreshGen(); }
+    const listHead = () => head("Social", h("button", { type: "button", class: "btn solid", onclick: () => generateDialog(queued) }, "Generate"));
     if (!MEM.list) {
-      if (MEM.listErr) return put(el, head("Social"), failCard("Couldn't load the weeks", MEM.listErr, () => { MEM.listErr = null; paint(); }));
+      if (MEM.listErr) return put(el, listHead(), failCard("Couldn't load the weeks", MEM.listErr, () => { MEM.listErr = null; paint(); }));
       loadList().then(() => alive && MEM.screen.kind === "list" && paint());
-      return put(el, head("Social"), h("div", { class: "skel", style: "height: 64px" }), h("div", { class: "skel" }));
+      return put(el, listHead(), h("div", { class: "skel", style: "height: 64px" }), h("div", { class: "skel" }));
     }
-    const rows = [...MEM.list].sort((a, b) => String(b.recorded).localeCompare(String(a.recorded)) || b.revision - a.revision);
-    put(el, head("Social"), rows.length ? h("div", { class: "rd-rows rise" }, rows.map(row)) : h("div", { class: "card empty rise" }, h("h2", {}, "No weeks to review"),
-      h("p", { class: "lbl" }, "Each week's posts land here after the weekly build. A week brings its artwork and its captions for every channel.")));
+    // newest first, so a generated range lands at the top whatever days it covers
+    const rows = [...MEM.list].sort((a, b) => (b.created || 0) - (a.created || 0) || String(b.recorded).localeCompare(String(a.recorded)) || b.revision - a.revision);
+    const reqs = shownRequests();
+    put(el, listHead(),
+      MEM.genErr ? h("p", { class: "rd-warn" }, icon("rd-alert"), `Couldn't read the generate requests: ${MEM.genErr}`) : null,
+      reqs.length ? h("div", { class: "rd-rows rise" }, reqs.map(requestRow)) : null,
+      rows.length ? h("div", { class: "rd-rows rise" }, rows.map(row)) : h("div", { class: "card empty rise" }, h("h2", {}, "No weeks to review"),
+        h("p", { class: "lbl" }, "Each week's posts land here after the weekly build. A week brings its artwork and its captions for every channel.")));
   }
+
+  // -------------------------------------------------------------- generate requests: queued, running and failed show above the weeks
+  const onList = () => alive && MEM.screen.kind === "list";
+  const busyGen = () => (MEM.gen || []).some(r => r.status === "queued" || r.status === "running");
+  const shownRequests = () => (MEM.gen || []).filter(r => ["queued", "running", "failed"].includes(r.status));
+  // While one is queued or running, read them again every 30 s. One turning done brings its new item into the list.
+  async function refreshGen() {
+    clearTimeout(poll);
+    const sig = () => JSON.stringify([shownRequests(), MEM.genErr]), was = sig();
+    const before = new Set((MEM.gen || []).filter(r => r.status !== "done").map(r => r.id));
+    try { MEM.gen = (await API.requests()).requests; MEM.genErr = null; } catch (e) { MEM.genErr = errText(e); }
+    if (!alive) return;
+    const done = (MEM.gen || []).some(r => r.status === "done" && before.has(r.id));
+    if (done) await loadList();
+    if (onList() && (done || sig() !== was)) paint();
+    if (busyGen()) poll = setTimeout(refreshGen, 30000);
+  }
+  function queued(req) {
+    MEM.gen = [req, ...(MEM.gen || []).filter(r => r.id !== req.id)];
+    toast(`Queued ${rangeLabel(req.from, req.to)}`);
+    if (onList()) paint();
+    clearTimeout(poll); poll = setTimeout(refreshGen, 30000);
+  }
+  async function dropRequest(r, said) {
+    MEM.genBusy.add(r.id); if (onList()) paint();
+    try { await API.dropRequest(r.id); toast(said); }
+    catch (e) { toast(genErr(e)); }
+    MEM.genBusy.delete(r.id);
+    await refreshGen();
+    if (onList()) paint();
+  }
+  async function retry(r) {
+    MEM.genBusy.add(r.id); if (onList()) paint();
+    try {
+      queued((await API.generate({ from: r.from, to: r.to, ...(r.notes ? { notes: r.notes } : {}) })).request);
+      try { await API.dropRequest(r.id); } catch (e) { toast(`Queued again. The failed request is still listed: ${genErr(e)}`); }
+    } catch (e) { toast(genErr(e)); }
+    MEM.genBusy.delete(r.id);
+    await refreshGen();
+    if (onList()) paint();
+  }
+  function requestRow(r) {
+    const busy = MEM.genBusy.has(r.id), btn = (label, onclick, cls = "btn quiet") => h("button", { type: "button", class: cls, disabled: busy, onclick }, label);
+    const line = { queued: "Queued", running: `Generating since ${new Date(r.started || r.created).toLocaleTimeString("en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit" })}`, failed: "Failed" }[r.status];
+    return h("div", { class: `rd-row rs-greq ${r.status}` },
+      h("span", { class: "rd-show", style: `--c: ${r.status === "failed" ? "var(--alert)" : "var(--accent)"}` }, rangeLabel(r.from, r.to)),
+      h("div", { class: "rd-rmain" },
+        h("span", { class: "rd-rtitle" }, line),
+        r.status === "failed" ? h("span", { class: "rs-gfail" }, r.error || "The generator gave no reason.") : null,
+        r.notes ? h("span", { class: "rd-rmeta rs-gnotes" }, r.notes) : null),
+      h("div", { class: "rd-rside" },
+        r.status === "queued" ? btn("Cancel", () => dropRequest(r, `Canceled ${rangeLabel(r.from, r.to)}`)) : null,
+        r.status === "failed" ? btn("Retry", () => retry(r), "btn solid") : null,
+        r.status === "failed" ? btn("Dismiss", () => dropRequest(r, "Dismissed")) : null));
+  }
+
   function row(x) {
-    const st = STATUS[x.status] || [x.status, "var(--muted)"], mon = x.recorded;
-    const range = /^\d{4}-\d{2}-\d{2}$/.test(mon || "") ? `${shortDay(mon)} to ${shortDay(addDays(mon, 6))}` : "";
+    const st = STATUS[x.status] || [x.status, "var(--muted)"], from = x.recorded;
+    const range = /^\d{4}-\d{2}-\d{2}$/.test(from || "") ? rangeLabel(from, endOf(from, x.end)) : "";
     return h("div", { class: "rd-row" },
       h("button", { type: "button", class: "rd-rbtn", "aria-label": `Open ${x.title}`, onclick: () => go({ kind: "week", id: x.id }) }),
       h("span", { class: "rd-show", style: "--c: var(--cat-7)" }, range),
@@ -412,9 +484,10 @@ function view() {
     paintHead();
   }
   function days() {
-    const item = rec.item, mon = item.data?.week || item.recorded, posts = postsOf(item);
-    // Monday to Sunday, and any day a changed time moved a post to
-    const dates = [...new Set([...Array.from({ length: 7 }, (_, i) => addDays(mon, i)), ...posts.map(p => ymdCentral(atOf(item, p)))])].sort();
+    const item = rec.item, from = item.data?.week || item.recorded, to = endOf(from, item.data?.end), posts = postsOf(item);
+    // The range's days, and any day a changed time moved a post to
+    const span = Math.round((Date.parse(to) - Date.parse(from)) / 864e5) + 1;
+    const dates = [...new Set([...Array.from({ length: span }, (_, i) => addDays(from, i)), ...posts.map(p => ymdCentral(atOf(item, p)))])].sort();
     return dates.map(day => {
       const list = posts.filter(p => ymdCentral(atOf(item, p)) === day);
       return h("section", { class: "rs-day" }, h("h2", {}, dayHead(day)), list.length ? list.map(postCard) : h("p", { class: "lbl" }, "No posts"));
@@ -711,7 +784,85 @@ function view() {
 
   const offT = T()?.onChange?.(() => { flush(); paint(); });
   paint();
-  return { el, update() {}, leave() { flush(); alive = false; offT?.(); } };
+  return { el, update() {}, leave() { flush(); alive = false; clearTimeout(poll); offT?.(); } };
+}
+
+// ---------------------------------------------------------------- Generate: pick a range (or one day) and notes, and queue a build
+const genErr = e => ({ already_queued: "That range is queued already.", rate_limited: "That's the most requests for this hour. Try again later." }[errCode(e)] || errText(e));
+const shiftMonth = (ymd, n) => {
+  const [y, m, d] = ymd.split("-").map(Number), last = new Date(Date.UTC(y, m + n, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m - 1 + n, Math.min(d, last))).toISOString().slice(0, 10);
+};
+function generateDialog(queued) {
+  const today = wall(Date.now()).date, LIMIT = 31;
+  let start = null, end = null, cursor = today, busy = false;
+  const off = d => d < today || (start && !end && d > addDays(start, LIMIT - 1));
+  const title = h("h3", { "aria-live": "polite" }), grid = h("div", { class: "rs-calgrid", role: "group", "aria-label": "Days" });
+  const nav = (label, n, glyph) => h("button", { type: "button", class: "rs-nudge", "aria-label": label, onclick: () => { move(shiftMonth(cursor, n), n); } }, glyph);
+  const prev = nav("Previous month", -1, "‹"), next = nav("Next month", 1, "›");
+  const picked = h("p", { class: "rs-gsel", "aria-live": "polite" });
+  const notes = h("textarea", { id: "rs-gnotes", rows: 4, maxlength: 4000 });
+  const err = h("div");
+  const go = h("button", { type: "submit", class: "btn solid", disabled: true }, "Generate");
+  const close = () => { dlg.close(); dlg.remove(); };
+  // Arrow keys and the month buttons move the cursor; a month with no day to pick keeps it where it was
+  function move(d, months) {
+    if (months && d.slice(0, 7) !== cursor.slice(0, 7)) {
+      const first = `${d.slice(0, 7)}-01`, open = Array.from({ length: 31 }, (_, i) => addDays(first, i)).filter(x => x.slice(0, 7) === d.slice(0, 7) && !off(x));
+      d = open.includes(d) ? d : open[0];
+      if (!d) return;
+    }
+    if (off(d)) return;
+    cursor = d; paintCal(true);
+  }
+  function pick(d) {
+    if (!start || end || d < start) { start = d; end = null; } else end = d;
+    cursor = d; paintCal(true);
+  }
+  function paintCal(focus) {
+    const ym = cursor.slice(0, 7), first = `${ym}-01`, lead = (new Date(`${first}T12:00:00Z`).getUTCDay() + 6) % 7;
+    const daysIn = new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7), 0)).getUTCDate(), to = end || start;
+    title.textContent = new Date(`${first}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+    prev.disabled = ym <= today.slice(0, 7);
+    put(grid, ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map(w => h("span", { class: "rs-wd", "aria-hidden": "true" }, w)),
+      Array.from({ length: lead }, () => h("span")),
+      Array.from({ length: daysIn }, (_, i) => {
+        const d = addDays(first, i), edge = d === start || d === to, inside = start && d > start && d < to;
+        return h("button", { type: "button", class: `rs-cd${edge ? " edge" : inside ? " in" : ""}${d === today ? " today" : ""}`, "data-day": d, disabled: off(d), tabindex: d === cursor ? 0 : -1,
+          "aria-label": `${dayHead(d)}${d === today ? ", today" : ""}`, "aria-pressed": String(!!(edge || inside)), "aria-current": d === today ? "date" : null, onclick: () => pick(d) }, String(i + 1));
+      }));
+    picked.textContent = start ? rangeLabel(start, to) : "";
+    picked.hidden = !start;
+    go.disabled = !start || busy;
+    if (focus) grid.querySelector(`[data-day="${cursor}"]`)?.focus();
+  }
+  grid.addEventListener("keydown", e => {
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], months = { PageUp: -1, PageDown: 1 }[e.key];
+    if (!step && !months) return;
+    e.preventDefault();
+    move(step ? addDays(cursor, step) : shiftMonth(cursor, months), months);
+  });
+  async function submit(e) {
+    e.preventDefault();
+    if (!start || busy) return;
+    busy = true; go.textContent = "Queuing"; put(err); paintCal(false);
+    const note = notes.value.trim();
+    try { const r = await API.generate({ from: start, to: end || start, ...(note ? { notes: note } : {}) }); close(); return queued(r.request); }
+    catch (x) { put(err, h("p", { class: "rd-warn" }, icon("rd-alert"), genErr(x))); }
+    busy = false; go.textContent = "Generate"; paintCal(false);
+  }
+  const dlg = h("dialog", { class: "moos-dlg wide rs-gdlg", "aria-labelledby": "rs-gtitle", onclose: () => dlg.remove(), onclick: e => { if (e.target === dlg) close(); } },
+    h("form", { class: "dlg-form", onsubmit: submit },
+      h("h2", { id: "rs-gtitle" }, "Generate posts"),
+      h("div", { class: "rs-cal" }, h("div", { class: "rs-calhead" }, prev, title, next), grid),
+      picked,
+      h("div", { class: "rs-gnote" }, h("div", { class: "rs-label" }, h("label", { for: "rs-gnotes" }, "Notes"), h("span", { class: "lbl" }, "They go into the generator's prompt.")), notes),
+      err,
+      h("div", { class: "actions" }, go, h("button", { type: "button", class: "btn quiet", onclick: close }, "Cancel"))));
+  paintCal(false);
+  document.body.append(dlg);
+  dlg.showModal();
+  grid.querySelector(`[data-day="${cursor}"]`)?.focus();
 }
 
 // ---------------------------------------------------------------- the Buffer queue: the next 14 days of everything in Buffer
@@ -815,6 +966,23 @@ document.head.append(h("style", { id: "rs-style" }, `
 .rs-pending { padding: 14px 18px; border: 1px solid var(--rule); border-radius: 8px; background: var(--card) } .rs-pending .lbl { margin: 0 0 6px; font-size: 14px }
 .rs-pending ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px }
 .rs-label { display: grid; gap: 4px; margin-bottom: 12px } .rs-label h2 { margin: 0 }
+.rd-row.rs-greq { border-style: dashed } .rd-row.rs-greq:hover { box-shadow: none; border-color: var(--rule) } .rd-row.rs-greq > * { pointer-events: auto }
+.rs-greq.failed { border-color: color-mix(in srgb, var(--alert) 50%, var(--rule)); border-style: solid } .rs-gfail { color: var(--alert); font-size: 15px; overflow-wrap: anywhere } .rs-greq .rd-rside:empty { display: none }
+.rs-gnotes { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere }
+.moos-dlg.rs-gdlg { padding: 26px }
+.rs-cal { display: grid; gap: 6px }
+.rs-calhead { display: flex; align-items: center; justify-content: space-between; gap: 8px } .rs-calhead h3 { margin: 0; font-size: 18px }
+.rs-calhead .rs-nudge { width: 44px; height: 44px } .rs-nudge:disabled { opacity: .35 }
+.rs-calgrid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)) }
+.rs-wd { padding-bottom: 4px; text-align: center; font-size: 12px; color: var(--muted) }
+.rs-cd { height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--ink); font: inherit; font-size: 15px; font-variant-numeric: tabular-nums }
+.rs-cd:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--accent) }
+.rs-cd.in { background: var(--tint) } .rs-cd.edge { border-radius: 6px; background: var(--accent); color: var(--on-accent) }
+.rs-cd.today { font-weight: 700; text-decoration: underline 2px var(--accent); text-underline-offset: 5px } .rs-cd.edge.today { text-decoration-color: currentColor }
+.rs-cd:disabled { color: var(--muted); opacity: .45 }
+.rs-cd:focus-visible { position: relative; outline: 2px solid var(--ring); outline-offset: -2px }
+.rs-gsel { margin: 0; font-size: 17px; font-weight: 600 }
+.rs-gnote .rs-label { margin-bottom: 6px } .rs-gnote label { font-weight: 600 } .rs-gnote textarea { width: 100%; min-height: 96px }
 .rs-days { display: grid; gap: 36px }
 .rs-hide-approved .rs-post.approved, .rs-hide-approved .rs-day:not(:has(> .rs-post:not(.approved))) { display: none }
 .rs-day { display: grid; gap: 16px } .rs-day > h2 { margin: 0; font-size: 22px } .rs-day > .lbl { margin: 0 }
@@ -885,6 +1053,7 @@ document.head.append(h("style", { id: "rs-style" }, `
 .rb-text { margin: 0; font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere }
 .rb-desk { justify-self: start; font-size: 14px; text-align: left }
 @media (max-width: 760px) { .rs-when2 input { font-size: 16px } .rs-when2 label { flex: 1 1 140px } .rs-chipbtn, .rs-bmenu .rd-iacts .rd-link { min-height: 44px } .rd .rb-row { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; padding: 16px } .rb-thumb { width: 64px } }
+@media (max-width: 760px) { .moos-dlg.rs-gdlg { padding: 18px } }
 @media (max-width: 760px) { .rs-slist li { grid-template-columns: minmax(0, 1fr) } .rs-slist li > * { grid-column: 1 } .rd .rs-post { padding: 18px } }
 `));
 
