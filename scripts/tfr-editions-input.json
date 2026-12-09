@@ -741,6 +741,12 @@
       "num": false,
       "bucket": true,
       "kind": "edition"
+    },
+    "afcs": {
+      "t": "Apostolic Fathers Commentary Series",
+      "short": "Apostolic Fathers Commentary",
+      "p": "Cascade Books",
+      "num": false
     }
   },
   "books": [
@@ -32860,12 +32866,12 @@
       "au": [],
       "era": [],
       "cover_src": "https://static.crossway.org/studio-files/media/90a823828de655fe35ca95b2619d71410df84303.png",
-      "tp": [
-        "de-scriptura"
-      ],
       "cover": "crossway3-061.webp",
       "cw": 240,
-      "ch": 358
+      "ch": 358,
+      "tp": [
+        "de-scriptura"
+      ]
     },
     {
       "id": "ivp-001",
@@ -120737,6 +120743,162 @@
       "tp": [
         "de-magistratu",
         "de-religione"
+      ]
+    },
+    {
+      "id": "afcs-001",
+      "s": "afcs",
+      "n": 1,
+      "t": "The Didache",
+      "st": "A Commentary",
+      "by": [
+        "Shawn J. Wilhite"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 2019,
+      "isbn13": "9781498205108",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/1033/2114/1583/files/9781498205122.jpg?v=1795142139",
+      "cover": "afcs-001.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-ecclesia",
+        "de-baptismo",
+        "de-coena"
+      ]
+    },
+    {
+      "id": "afcs-002",
+      "s": "afcs",
+      "n": 2,
+      "t": "Second Clement",
+      "st": "An Introductory Commentary",
+      "by": [
+        "Clement of Rome"
+      ],
+      "tr": [
+        "William Varner"
+      ],
+      "cr": [],
+      "y": 2020,
+      "isbn13": "9781532661464",
+      "works": [
+        {
+          "w": "pg-6",
+          "c": "whole",
+          "r": "",
+          "l": "Second Epistle of Clement"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "au": [
+        "Clement of Rome"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/1033/2114/1583/files/9781532661471.jpg?v=1795150993",
+      "cover": "afcs-002.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "repentance"
+      ]
+    },
+    {
+      "id": "afcs-003",
+      "s": "afcs",
+      "n": 3,
+      "t": "The Epistle of Barnabas",
+      "st": "A Commentary",
+      "by": [
+        "Barnabas"
+      ],
+      "tr": [
+        "Jonathon Lookadoo"
+      ],
+      "cr": [],
+      "y": 2022,
+      "isbn13": "9781532660702",
+      "works": [
+        {
+          "w": "pg-22",
+          "c": "whole",
+          "r": "",
+          "l": "Epistle of Barnabas"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "au": [
+        "Barnabas"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/1033/2114/1583/files/9781532660719.jpg?v=1795150937",
+      "cover": "afcs-003.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "de-foedere",
+        "de-scriptura"
+      ]
+    },
+    {
+      "id": "afcs-004",
+      "s": "afcs",
+      "n": 4,
+      "t": "The Shepherd of Hermas",
+      "st": "A New Translation and Commentary",
+      "by": [
+        "Hermas"
+      ],
+      "tr": [
+        "Michael J. Svigel",
+        "Caroline P. Buie"
+      ],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781498238786",
+      "works": [
+        {
+          "w": "pg-27",
+          "c": "whole",
+          "r": "",
+          "l": "Shepherd of Hermas"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "au": [
+        "Hermas"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/1033/2114/1583/files/9781498238793.jpg?v=1795151050",
+      "cover": "afcs-004.webp",
+      "cw": 240,
+      "ch": 360,
+      "tp": [
+        "repentance"
       ]
     }
   ]
