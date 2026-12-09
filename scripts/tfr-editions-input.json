@@ -747,6 +747,17 @@
       "short": "Apostolic Fathers Commentary",
       "p": "Cascade Books",
       "num": false
+    },
+    "grantaf": {
+      "t": "The Apostolic Fathers: A New Translation and Commentary",
+      "short": "Grant, Apostolic Fathers",
+      "p": "Wipf and Stock"
+    },
+    "csaf": {
+      "t": "Classic Studies on the Apostolic Fathers",
+      "short": "Classic Studies on the Apostolic Fathers",
+      "p": "Pickwick Publications",
+      "num": false
     }
   },
   "books": [
@@ -120900,6 +120911,339 @@
       "tp": [
         "repentance"
       ]
+    },
+    {
+      "id": "grantaf-001",
+      "s": "grantaf",
+      "n": 1,
+      "t": "The Apostolic Fathers, A New Translation and Commentary, Volume I",
+      "st": "An Introduction",
+      "by": [
+        "Robert M. Grant"
+      ],
+      "tr": [],
+      "cr": [],
+      "y": 1964,
+      "isbn13": "9781725274235",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [
+        "Clement of Rome",
+        "Ignatius of Antioch",
+        "Polycarp Bishop of Smyrna",
+        "Hermas",
+        "Barnabas",
+        "Papias of Hierapolis"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/1033/2114/1583/files/9781725274242.jpg",
+      "cover": "grantaf-001.webp",
+      "cw": 240,
+      "ch": 374
+    },
+    {
+      "id": "grantaf-002",
+      "s": "grantaf",
+      "n": 2,
+      "t": "The Apostolic Fathers, A New Translation and Commentary, Volume II",
+      "st": "First and Second Clement",
+      "by": [
+        "Clement of Rome"
+      ],
+      "tr": [
+        "Robert M. Grant",
+        "Holt H. Graham"
+      ],
+      "cr": [],
+      "y": 1965,
+      "isbn13": "9781725274266",
+      "works": [
+        {
+          "w": "pg-5",
+          "c": "whole",
+          "r": "",
+          "l": "First Epistle of Clement"
+        },
+        {
+          "w": "pg-6",
+          "c": "whole",
+          "r": "",
+          "l": "Second Epistle of Clement"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "au": [
+        "Clement of Rome"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/1033/2114/1583/files/9781725274273.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "grantaf-002.webp",
+      "cw": 240,
+      "ch": 378
+    },
+    {
+      "id": "grantaf-004",
+      "s": "grantaf",
+      "n": 4,
+      "t": "The Apostolic Fathers, A New Translation and Commentary, Volume IV",
+      "st": "Ignatius of Antioch",
+      "by": [
+        "Ignatius of Antioch"
+      ],
+      "tr": [
+        "Robert M. Grant"
+      ],
+      "cr": [],
+      "y": 1966,
+      "isbn13": "9781725274297",
+      "works": [
+        {
+          "w": "pg-65",
+          "c": "whole",
+          "r": "",
+          "l": "Letters of Ignatius"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "au": [
+        "Ignatius of Antioch"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/1033/2114/1583/files/9781725274303.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "grantaf-004.webp",
+      "cw": 240,
+      "ch": 372
+    },
+    {
+      "id": "grantaf-005",
+      "s": "grantaf",
+      "n": 5,
+      "t": "The Apostolic Fathers, A New Translation and Commentary, Volume V",
+      "st": "Polycarp, Martyrdom of Polycarp, Fragments of Papias",
+      "by": [
+        "Polycarp Bishop of Smyrna",
+        "Anonymous (Church of Smyrna)",
+        "Papias of Hierapolis"
+      ],
+      "tr": [
+        "William R. Schoedel"
+      ],
+      "cr": [],
+      "y": 1967,
+      "isbn13": "9781725280861",
+      "works": [
+        {
+          "w": "pg-70",
+          "c": "whole",
+          "r": "",
+          "l": "Letter of Polycarp to the Philippians"
+        },
+        {
+          "w": "pg-72",
+          "c": "whole",
+          "r": "",
+          "l": "Martyrdom of Polycarp"
+        },
+        {
+          "w": "pg-83",
+          "c": "whole",
+          "r": "",
+          "l": "Fragments of Papias"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "au": [
+        "Polycarp Bishop of Smyrna",
+        "Anonymous (Church of Smyrna)",
+        "Papias of Hierapolis"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/1033/2114/1583/files/9781725280908.jpg",
+      "cover": "grantaf-005.webp",
+      "cw": 240,
+      "ch": 379
+    },
+    {
+      "id": "csaf-001",
+      "s": "csaf",
+      "n": 1,
+      "t": "The Letter of the Roman Church to the Corinthian Church from the Era of Domitian: 1 Clement",
+      "st": "With a Collection of Articles on 1 Clement by Adolf von Harnack",
+      "by": [
+        "Adolf von Harnack"
+      ],
+      "tr": [
+        "Jacob N. Cerone"
+      ],
+      "cr": [],
+      "y": 2021,
+      "isbn13": "9781725273788",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [
+        "Clement of Rome"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/1033/2114/1583/files/9781725273788.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "csaf-001.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "csaf-002",
+      "s": "csaf",
+      "n": 2,
+      "t": "Commentary on the Didache and on 1–2 Clement",
+      "st": "",
+      "by": [
+        "Clement of Rome"
+      ],
+      "tr": [
+        "Rudolf Knopf",
+        "Jacob N. Cerone"
+      ],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781666747737",
+      "works": [
+        {
+          "w": "pg-5",
+          "c": "whole",
+          "r": "",
+          "l": "First Epistle of Clement"
+        },
+        {
+          "w": "pg-6",
+          "c": "whole",
+          "r": "",
+          "l": "Second Epistle of Clement"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "au": [
+        "Clement of Rome"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/1033/2114/1583/files/9781666747744.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "csaf-002.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "csaf-003",
+      "s": "csaf",
+      "n": 3,
+      "t": "Studies on First Clement",
+      "st": "",
+      "by": [
+        "William Wrede"
+      ],
+      "tr": [
+        "Jacob N. Cerone"
+      ],
+      "cr": [],
+      "y": 2023,
+      "isbn13": "9781725299443",
+      "works": [],
+      "kind": "study",
+      "sub": "study",
+      "trad": [],
+      "au": [
+        "Clement of Rome"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/1033/2114/1583/files/9781725299436.jpg",
+      "tp": [
+        "de-ecclesia"
+      ],
+      "cover": "csaf-003.webp",
+      "cw": 240,
+      "ch": 360
+    },
+    {
+      "id": "csaf-004",
+      "s": "csaf",
+      "n": 4,
+      "t": "The Epistle to Diognetus",
+      "st": "The Greek Text with Introduction, Translation, and Notes",
+      "by": [],
+      "tr": [
+        "Henry G. Meecham"
+      ],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Jacob N. Cerone"
+          ]
+        ]
+      ],
+      "y": 1949,
+      "isbn13": "9781666761504",
+      "works": [
+        {
+          "w": "pg-29",
+          "c": "whole",
+          "r": "",
+          "l": "Epistle to Diognetus"
+        }
+      ],
+      "kind": "translation",
+      "trad": [
+        "Greek Fathers"
+      ],
+      "au": [
+        "Anonymous"
+      ],
+      "era": [
+        "patristic"
+      ],
+      "cover_src": "https://cdn.shopify.com/s/files/1/1033/2114/1583/files/9781666761511.jpg",
+      "cover": "csaf-004.webp",
+      "cw": 240,
+      "ch": 360
     }
   ]
 }
