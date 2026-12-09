@@ -111,7 +111,10 @@ for (const b of input.books || []) {
   if (!Number.isInteger(b.y) || (b.y !== 0 && (b.y < 1900 || b.y > 2100))) problems.push(`${where}: year`);
   const i13 = String(b.isbn13 || "");
   let u = "";
-  if (!i13 && /^https:\/\/[^\s"'<>]+$/.test(b.buy || "")) u = b.buy; // sold only by its publisher: link their page
+  const buy = /^https:\/\/[^\s"'<>]+$/.test(b.buy || "");
+  if (i13 && !isbn13ok(i13)) problems.push(`${where}: ISBN-13 ${i13} fails its checksum`);
+  // A buy page wins: a book sold only by its publisher, or a forthcoming one no retailer lists yet.
+  if (buy) u = b.buy;
   else if (!isbn13ok(i13)) problems.push(`${where}: ISBN-13 ${i13 || "(none)"} fails its checksum`);
   else {
     const i10 = isbn10of(i13);
