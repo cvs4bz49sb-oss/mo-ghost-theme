@@ -213,6 +213,12 @@
 .ls-book::before{content:"";position:absolute;inset:8% -10% 0;background:radial-gradient(closest-side,rgba(207,111,59,.35),transparent);z-index:0}
 .ls-book img{position:relative;display:block;width:100%;height:auto;rotate:-2deg;transition:rotate .6s ease}
 .ls-book:hover img{rotate:0deg}
+/* Desktop: the text column runs past the fold, so centering the book on it pushed the cover below the
+   bottom of the screen (Ian, Dec 9). Sit it level with the title and size it to the window height. */
+@media (min-width:901px){
+  .ls-hero__grid{align-items:start}
+  .ls-book{margin-top:clamp(40px,9vh,110px);width:min(100%,440px,calc((100svh - 85px - 220px) * .688))}
+}
 
 /* burglar hook */
 .ls-hook{padding-block:96px}
