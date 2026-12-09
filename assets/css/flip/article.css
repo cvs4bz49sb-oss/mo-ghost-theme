@@ -171,6 +171,19 @@ html.flip-2027 body.post-template .article-body .article-content > p.ah-first::f
   html.flip-2027 body.post-template .ah-page .ah-act { font-size: 12px; letter-spacing: .18em }
   html.flip-2027 body.post-template .ah-page .ah-min { display: inline }
 }
+/* Desktop: the feature image sits to the right of the headline (Ian, Dec 9). Phones keep it above the title. */
+@media (min-width: 841px) {
+  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto 1fr; column-gap: 64px; align-items: start }
+  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) > .ah-tags { grid-column: 1 / -1; grid-row: 1 }
+  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) > .ah-title { grid-column: 1; grid-row: 2; max-width: none; font-size: clamp(50px, 4.6vw, 70px); line-height: 1 }
+  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) > .ah-dek { grid-column: 1; grid-row: 3; max-width: none }
+  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) > .ah-by { grid-column: 1; grid-row: 4 }
+  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) > .ah-fig { grid-column: 2; grid-row: 2 / -1; max-width: none; margin: 48px 0 160px }
+  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) .ah-fig-in { width: fit-content; max-width: 100%; margin-left: auto }
+  html.flip-2027 body.post-template .ah-page .ah-in:has(> .ah-fig) .ah-fig-in img { width: auto; max-width: 100%; max-height: 520px }
+  /* Smaller spires, and the image stops above them. */
+  html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) .ah-spires { width: 300px }
+}
 @media (prefers-reduced-motion: reduce) { html.flip-2027 body.post-template .ah-page * { transition: none } }
 
 /* Phone tab bar in dark mode on essays. flip/tabbar.css sets the current label in ink, which vanished on the dark
