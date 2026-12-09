@@ -185,3 +185,4 @@ html.flip-2027[data-theme="dark"] body.post-template .app-tab[aria-current="page
 html.flip-2027 body.post-template .flip-toggle { transition: opacity .2s ease, transform .2s ease }
 html.flip-2027 body.post-template .flip-toggle.is-tucked { opacity: 0; transform: translateY(12px); pointer-events: none }
 @media (prefers-reduced-motion: reduce) { html.flip-2027 body.post-template .flip-toggle { transition: none } }
+/* Restamped Dec 8 (CDN cached the previous hash before the upload landed). */
