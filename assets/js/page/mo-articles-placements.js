@@ -94,7 +94,7 @@
   /* Published translations of the work (editions.json, scripts/build-tfr-editions.mjs). 2027 design only until the flip. Each row is
      the book on Amazon, its whole cover, the series and volume, and how much of this work it translates. */
   let edP = null;
-  const ED_V = "aff56d6a973e47ed";
+  const ED_V = "91528e9f5b9930bb";
   const editions = () => {
     if (!edP) {
       const p = "/assets/data/faith-received/editions.json";
