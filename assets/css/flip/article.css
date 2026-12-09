@@ -177,7 +177,8 @@ html.flip-2027 body.post-template .article-body .article-content > p.ah-first::f
    foot. The headline, dek and byline sit low on the left and the spires keep the bottom right (mockup D, artifact
    QKLfPaa3G2dLZAhWv8JxqG). The figure itself becomes the background, so the image loads once and the scripts still
    find .article-feature-img img.
-   Book covers (internal tag #cover): the whole image stays framed beside the headline, so a cover is never cropped. */
+   Book reviews (tag Books, the same tag review-buy uses) and posts with the internal tag #cover: the whole image
+   stays framed beside the headline, so a cover is never cropped (Ian, Dec 9: "make it automatic for book reviews"). */
 @media (min-width: 841px) {
   html.flip-2027 body.post-template .ah-page .ah { display: flex; flex-direction: column; box-sizing: border-box; min-height: calc(100svh - 85px) }
   html.flip-2027 body.post-template .ah-page .ah::after { z-index: 3 }

@@ -6,7 +6,7 @@
      institution-push), .article-feature-img img (institution-push), and every action button's data-* hook, feature
      gate and heatmap goal. Styled by css/flip/article.css. --}}
 <div class="ah-page flip-new" data-flip-prune>
-  <header class="ah{{#has tag="#cover"}} ah--cover{{/has}}" data-hm-section="header-block">
+  <header class="ah{{#has tag="Books, #cover"}} ah--cover{{/has}}" data-hm-section="header-block">
     <img class="ah-spires" src="{{asset "images/flip/article/spires.svg"}}" width="980" height="767" alt="">
     <div class="ah-in">
       <p class="ah-tags article-topic article-topic--candidates" data-topic>{{#foreach tags visibility="public"}}<a href="{{url}}" class="article-topic-tag" data-tag-slug="{{slug}}">{{name}}</a>{{/foreach}}</p>
