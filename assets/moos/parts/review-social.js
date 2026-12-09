@@ -291,7 +291,7 @@ function view() {
     }
     const b = W.boxes = { head: h("div", { class: "rs-head" }), note: h("div", { class: "card rise" }), days: h("div", { class: "rs-days" }), prompt: h("div", { class: "card rd-prompt rise", id: "rs-prompt" }) };
     W.cards = {};
-    put(el, back, b.head, b.note, b.days, b.prompt);
+    put(el, back, b.head, b.note, b.prompt, b.days);
     put(b.days, days());
     paintHead(); paintNote(); paintPrompt();
   }
