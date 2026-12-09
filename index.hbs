@@ -465,7 +465,7 @@
 {{/if}}
 
 {{!-- JOURNAL BAND --}}
-<section class="journal-band app-desk-only" id="journal" data-hm-section="journal">
+{{#> flip/old}}<section class="journal-band app-desk-only flip-old" id="journal" data-flip-prune data-hm-section="journal">
     <div class="container">
         <div class="journal-grid">
             <div class="journal-art" aria-hidden="true">
@@ -542,9 +542,8 @@
                 </div>
             </div>
         </div>
-        {{~#> flip/new}}{{> "flip/home/past-issues"}}{{/flip/new}}
     </div>
-</section>
+</section>{{/flip/old}}{{#> flip/new}}{{> "flip/home/journal"}}{{/flip/new}}
 
 {{!--
     Readers / testimonials section. Currently static. In a future iteration
