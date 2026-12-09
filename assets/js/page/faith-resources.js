@@ -333,7 +333,8 @@
     const AUD = [["family", "Children & Families"]];
     let state = blank();
     let data = null;
-    const KIND = [["t", "Translations"], ["e", "Editions"], ["s", "Contemporary"]];
+    // Biographies are their own kind in the filter (Ian, 2026-12-09: "Biography needs to be a filter too"); a ?es=biography link still works.
+    const KIND = [["t", "Translations"], ["e", "Editions"], ["b", "Biographies"], ["s", "Contemporary"]];
     const FORMAT = [["single", "Single volumes"], ["set", "Sets"]];
     // A contemporary book's type (Ian, 2026-12-07: "break down translations from contemporary (even biography)").
     const SUB = [["biography", "Biographies"], ["study", "Studies"], ["retelling", "Retellings"]];
@@ -357,13 +358,13 @@
     // A book's Scripture and topics as words, so a search for "Hebrews" or "Baptism" finds the books on them.
     const tagWords = (b) => [...(b.sc || []).map((r) => ((data.bible || []).find((x) => x[0] === r.split(".")[0]) || [])[1]), ...(b.tp || []).map((t) => ((data.topics || []).find((x) => x[0] === t) || [])[1]), ...(b.au || [])].filter(Boolean).join(" ");
     const seriesOf = (b) => { const s = data.series[b.s]; return s && !s.bucket && (s.series || (s.t !== s.p && s.t !== houseOf(s.p))) ? s.t : ""; };
-    const kindOf = (b) => b.k || "t";
+    const kindOf = (b) => (b.k === "s" && b.sb === "biography" ? "b" : b.k || "t");
     const eraRank = (b) => Math.min(...(b.er || []).map((e) => ERA_RANK[e]).filter((n) => n !== undefined), 99);
 
     function card(b, ts, h) {
       const href = safeUrl(b.u);
       const s = data.series[b.s];
-      const vol = [s ? (s.num === false ? s.short : `${s.short} ${b.n}`) : "", b.set ? `Volume ${b.set[1]}${b.set[2] ? ` of ${b.set[2]}` : ""}` : "", b.fm === 1 ? "Children's" : kindOf(b) === "s" ? SUB_ONE[b.sb] || "" : ""].filter(Boolean).join(" · ");
+      const vol = [s ? (s.num === false ? s.short : `${s.short} ${b.n}`) : "", b.set ? `Volume ${b.set[1]}${b.set[2] ? ` of ${b.set[2]}` : ""}` : "", b.fm === 1 ? "Children's" : b.k === "s" ? SUB_ONE[b.sb] || "" : ""].filter(Boolean).join(" · ");
       const cover = b.c
         ? `<a class="fr-ed-cover" href="${esc(href)}" target="_blank" rel="${relOf(href)}" tabindex="-1" aria-hidden="true"><img src="${esc(asset(b.c))}" width="${Number(b.cw)}" height="${Number(b.ch)}" alt="" loading="lazy" decoding="async"></a>`
         : "";
@@ -559,6 +560,7 @@
       state.q = (p.get("eq") || "").slice(0, 200);
       state.sort = ["series", "title", "new", "date"].includes(p.get("esort")) ? p.get("esort") : "shuffle";
       for (const [key, param] of Object.entries(FILTERS)) state[key] = (p.get(param) || "").slice(0, 120);
+      if (state.sub === "biography") { state.kind = "b"; state.sub = ""; }
       $q.value = state.q;
     }
     function write(p) {
