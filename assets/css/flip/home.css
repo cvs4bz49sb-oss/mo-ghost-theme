@@ -86,9 +86,6 @@ html.flip-2027 .hy-subs a { text-decoration:none }
 html.flip-2027 .hy-subs a::after { content:" →"; font-weight:400 }
 html.flip-2027 .hy-mf .hy-subs a::after { color:var(--olive) } html.flip-2027 .hy-crc .hy-subs a::after { color:var(--gold) } html.flip-2027 .hy-pn .hy-subs a::after { color:var(--silver) }
 html.flip-2027 .hy-subs a:hover { text-decoration:underline; text-underline-offset:4px }
-html.flip-2027 .hy-allshows { background:var(--ink); color:#efe6d4 }
-html.flip-2027 .hy-allshows .container { padding-block:16px; font-size:15px }
-html.flip-2027 .hy-allshows a { font-weight:600; text-decoration:underline; text-decoration-color:var(--terra); text-underline-offset:5px }
 
 /* 2. Journal: past issues under the live band */
 html.flip-2027 .hy-past { position:relative; display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:24px clamp(32px, 5vw, 72px); align-items:end; margin-top:clamp(56px, 6vw, 80px); padding-top:28px; border-top:1px solid rgba(255,255,255,.18) }
