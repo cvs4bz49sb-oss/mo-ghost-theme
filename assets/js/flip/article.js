@@ -29,7 +29,7 @@
   }, { passive: true });
 })();
 
-/* Byline initials: authors without a house portrait get a terra circle with their initials (first and last name,
+/* Byline initials: authors without a photo get a terra circle with their initials (first and last name,
    skipping suffixes). Without this script the CSS shows the first letter of the name. */
 (() => {
   if (!document.documentElement.classList.contains('flip-2027')) return;

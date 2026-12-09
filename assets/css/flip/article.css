@@ -82,25 +82,14 @@ html.flip-2027 body.post-template .ah-page .ah-sub .meta-author-sub + .ah-date::
 /* One date, on the last author. */
 html.flip-2027 body.post-template .ah-page .ah-by [data-tag-slug^="author-"]:has(~ [data-tag-slug^="author-"]) .ah-date { display: none }
 
-/* Cut-out portrait: terra circle, head rising over the rim (same geometry as the 2027 About page). */
-html.flip-2027 body.post-template .ah-page .ah-cut { position: relative; display: block; flex: none; width: 62px; aspect-ratio: 1 / 1.35 }
-html.flip-2027 body.post-template .ah-page .ah-cut::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; aspect-ratio: 1; border-radius: 50%; background: var(--ah-terra) }
-html.flip-2027 body.post-template .ah-page .ah-cut-in { position: absolute; inset: 0; overflow: hidden; border-radius: 0 0 50% 50% / 0 0 37.04% 37.04% }
-/* Authors without a usable photo: the terra circle with initials, in the same box and position. */
-html.flip-2027 body.post-template .ah-page .ah-ini { display: flex; align-items: flex-end }
-html.flip-2027 body.post-template .ah-page .ah-ini-t { position: relative; display: block; width: 100%; height: 62px; overflow: hidden; color: #FBF3E6; font: 400 0/62px var(--ah-fell); letter-spacing: .02em; text-align: center; text-transform: uppercase; white-space: nowrap }
-html.flip-2027 body.post-template .ah-page .ah-ini-t::first-letter { font-size: 24px }
-html.flip-2027 body.post-template .ah-page .ah-ini-t.is-set { font-size: 23px }
+/* Byline photo: the author's Ghost photo in a plain circle; no photo, a terra circle with initials. */
+html.flip-2027 body.post-template .ah-page .ah-av { position: relative; display: block; flex: none; width: 52px; height: 52px; overflow: hidden; border-radius: 50%; background: #2A2420 }
+html.flip-2027 body.post-template .ah-page .ah-av img { display: block; width: 100%; height: 100%; max-width: none; margin: 0; object-fit: cover; border-radius: 50% }
+html.flip-2027 body.post-template .ah-page .ah-ini { background: var(--ah-terra) }
+html.flip-2027 body.post-template .ah-page .ah-ini-t { display: block; width: 100%; height: 100%; color: #FBF3E6; font: 400 0/52px var(--ah-fell); letter-spacing: .02em; text-align: center; text-transform: uppercase; white-space: nowrap }
+html.flip-2027 body.post-template .ah-page .ah-ini-t::first-letter { font-size: 21px }
+html.flip-2027 body.post-template .ah-page .ah-ini-t.is-set { font-size: 20px }
 html.flip-2027 body.post-template .ah-page .ah-ini-t.is-set::first-letter { font-size: inherit }
-html.flip-2027 body.post-template .ah-page .ah-cut img { position: absolute; bottom: 0; left: 50%; width: calc(var(--s, 1) * 100%); max-width: none; height: auto; transform: translateX(-50%) }
-html.flip-2027 body.post-template .ah-page .ah-p-mark, html.flip-2027 body.post-template .ah-page .ah-p-susannah { --s: .96 }
-html.flip-2027 body.post-template .ah-page .ah-p-ian { --s: 1.06 }
-html.flip-2027 body.post-template .ah-page .ah-p-samuel { --s: 1.14 }
-html.flip-2027 body.post-template .ah-page .ah-p-kirsten { --s: 1.08 }
-html.flip-2027 body.post-template .ah-page .ah-p-matthew { --s: .74 }
-html.flip-2027 body.post-template .ah-page .ah-p-tessa { --s: .9 }
-
-/* Feature image: after the band, thin frame, rounded corners. */
 /* The feature image sits in the band between the running line and the title (Ian, Dec 8: image above the headline). */
 html.flip-2027 body.post-template .ah-page .ah-fig { position: static; z-index: auto; max-width: none; margin: 22px 0 0; padding: 0 }
 html.flip-2027 body.post-template .ah-page .ah-fig-in { padding: 4px; border: 1px solid var(--ah-band-rule); border-radius: 5px; background: rgba(241, 233, 221, .04) }
@@ -174,9 +163,9 @@ html.flip-2027 body.post-template .article-body .article-content > p.ah-first::f
   html.flip-2027 body.post-template .ah-page .ah-by { margin-top: 30px }
   html.flip-2027 body.post-template .ah-page .ah-by .meta-author-name { font-size: 12px }
   html.flip-2027 body.post-template .ah-page .ah-sub { font-size: 15px }
-  html.flip-2027 body.post-template .ah-page .ah-cut { width: 78px }
-  html.flip-2027 body.post-template .ah-page .ah-ini-t { height: 78px; line-height: 78px }
-  html.flip-2027 body.post-template .ah-page .ah-ini-t.is-set, html.flip-2027 body.post-template .ah-page .ah-ini-t::first-letter { font-size: 29px }
+  html.flip-2027 body.post-template .ah-page .ah-av { width: 60px; height: 60px }
+  html.flip-2027 body.post-template .ah-page .ah-ini-t { line-height: 60px }
+  html.flip-2027 body.post-template .ah-page .ah-ini-t.is-set, html.flip-2027 body.post-template .ah-page .ah-ini-t::first-letter { font-size: 23px }
   html.flip-2027 body.post-template .ah-page .ah-fig { max-width: 720px; margin-top: 36px }
   html.flip-2027 body.post-template .ah-page .ah-acts { margin-top: 40px; gap: 26px }
   html.flip-2027 body.post-template .ah-page .ah-act { font-size: 12px; letter-spacing: .18em }
