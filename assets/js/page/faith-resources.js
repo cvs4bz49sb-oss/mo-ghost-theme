@@ -401,6 +401,8 @@
     }
 
     const filtered = () => Object.keys(FILTERS).some((k) => state[k]);
+    // Each book's search words, built on the first search.
+    const WORDS = new WeakMap();
     function results() {
       const ts = terms(state.q);
       let list = data.books.filter((b) =>
@@ -418,7 +420,8 @@
       if (ts.length) {
         const last = ts[ts.length - 1];
         list = list.filter((b) => {
-          const words = fold([b.t, b.st, b.by.join(" "), b.tr.join(" "), (b.cr || []).map((c) => c[1].join(" ")).join(" "), b.w.map((x) => x[3]).join(" "), String(b.n), (data.series[b.s] || {}).short, pubOf(b), tagWords(b)].join(" ")).match(/[a-z0-9]+/g) || [];
+          let words = WORDS.get(b);
+          if (!words) WORDS.set(b, (words = fold([b.t, b.st, b.by.join(" "), b.tr.join(" "), (b.cr || []).map((c) => c[1].join(" ")).join(" "), b.w.map((x) => x[3]).join(" "), String(b.n), (data.series[b.s] || {}).short, pubOf(b), tagWords(b)].join(" ")).match(/[a-z0-9]+/g) || []));
           return ts.every((t) => (t === last ? words.some((w) => w.startsWith(t)) : words.includes(t)));
         });
       }
@@ -430,31 +433,62 @@
       return { list, ts };
     }
 
+    // Drawn in batches (Ian, 2026-12-09: the page froze drawing all 2,900 cards at once). Every book is still shown, with no control to
+    // press (the page shows everything, Oct 20): the first CHUNK cards at once, the rest a batch per frame. A new search or filter
+    // drops the batches still waiting. Search, filters and counts run over every book.
+    const CHUNK = 60;
+    let pending = [];
+    let frame = 0;
+    function drain() {
+      frame = 0;
+      for (let n = 0; pending.length && n < CHUNK;) {
+        const [where, html, size] = pending.shift();
+        const el = where();
+        if (el) el.insertAdjacentHTML("beforeend", html());
+        n += size;
+      }
+      if (pending.length) frame = window.requestAnimationFrame(drain);
+    }
+    // wrap: each batch in its own list, which the browser lays out only when it nears the screen (one long grid was laid out again
+    // for every batch added).
+    const pages = (where, books, ts, h, wrap) => {
+      for (let j = 0; j < books.length; j += CHUNK) {
+        const slice = books.slice(j, j + CHUNK);
+        const cards = () => slice.map((b) => card(b, ts, h)).join("");
+        pending.push([where, wrap ? () => `<ul class="fr-ed-list fr-ed-batch">${cards()}</ul>` : cards, slice.length]);
+      }
+    };
+
     function render() {
       const { list, ts } = results();
       let html = "";
+      pending = [];
+      if (frame) window.cancelAnimationFrame(frame);
       if (!ts.length && !filtered() && state.sort === "series") {
         // The whole list (Ian, 2026-12-07): translations first, then editions, then contemporary books, each by series.
+        // Shelves with one name (three Crossway shelves) are shown as one.
+        const titles = [...new Set(Object.values(data.series).map((s) => s.t))];
         for (const [kk, kl] of KIND) {
           const ofKind = list.filter((b) => kindOf(b) === kk);
           if (!ofKind.length) continue;
-          let inner = "";
-          // Shelves with one name (three Crossway shelves) are shown as one.
-          const titles = [...new Set(Object.values(data.series).map((s) => s.t))];
+          html += `<section class="fr-res-section" aria-labelledby="ed-k-${esc(kk)}"><h3 class="fr-res-h" id="ed-k-${esc(kk)}">${esc(kl)} <span class="fr-res-n">${ofKind.length.toLocaleString("en-US")}</span></h3><div id="ed-k-${esc(kk)}-s"></div></section>`;
           titles.forEach((t, i) => {
             const part = ofKind.filter((b) => (data.series[b.s] || {}).t === t);
             if (!part.length) return;
-            inner += `<section class="fr-ed-series" aria-labelledby="ed-g-${esc(kk)}-${i}"><h4 class="fr-ed-sh" id="ed-g-${esc(kk)}-${i}">${esc(t)} <span class="fr-res-n">${part.length.toLocaleString("en-US")}</span></h4><ul class="fr-ed-list">${part.map((b) => card(b, ts, "h5")).join("")}</ul></section>`;
+            const sid = `ed-g-${kk}-${i}`;
+            pending.push([() => document.getElementById(`ed-k-${kk}-s`), () => `<section class="fr-ed-series" aria-labelledby="${sid}"><h4 class="fr-ed-sh" id="${sid}">${esc(t)} <span class="fr-res-n">${part.length.toLocaleString("en-US")}</span></h4><ul class="fr-ed-list" id="${sid}-l"></ul></section>`, 0]);
+            pages(() => document.getElementById(`${sid}-l`), part, ts, "h5");
           });
-          html += `<section class="fr-res-section" aria-labelledby="ed-k-${esc(kk)}"><h3 class="fr-res-h" id="ed-k-${esc(kk)}">${esc(kl)} <span class="fr-res-n">${ofKind.length.toLocaleString("en-US")}</span></h3>${inner}</section>`;
         }
       } else {
-        html = `<ul class="fr-ed-list">${list.map((b) => card(b, ts, "h3")).join("")}</ul>`;
+        html = '<div class="fr-ed-flat" id="ed-flat"></div>';
+        pages(() => document.getElementById("ed-flat"), list, ts, "h3", true);
       }
       $results.innerHTML = list.length ? html : "";
       $empty.hidden = list.length > 0;
       $count.textContent = plural(list.length, "book", "books");
       $clear.hidden = !$q.value;
+      drain();
     }
 
     // The options are what the data holds: a tradition, era or publisher with no book is not offered.
