@@ -4,9 +4,6 @@
  *
  *  1. Countdown: [data-countdown="YYYY-MM-DD"] shows whole days to the
  *     on-sale date (Central midnight); on the day it reads "Out now".
- *  2. Nav toggle: the page runs full screen with the site header hidden
- *     (book-launch.css). The floating Mere O circle shows and hides it;
- *     Esc hides it.
  *  3. Flourish (The Literate Soul): plays once when it scrolls into view.
  *  4. Sign-up: [data-book-signup] forms post first name, last name and
  *     email to mo-ebook-access /grant with the book's slug. The worker
@@ -33,33 +30,6 @@
       el.textContent = "Out now";
     }
   });
-
-  // 2. Nav toggle
-  const fab = document.querySelector("[data-nav-fab]");
-  const header = document.querySelector(".site-header");
-  const tabbar = document.querySelector(".app-tabbar");
-  if (fab && header) {
-    if (!header.id) header.id = "site-header";
-    const root = document.documentElement;
-    const set = function (open) {
-      root.classList.toggle("site-nav-open", open);
-      fab.setAttribute("aria-expanded", open ? "true" : "false");
-      fab.setAttribute("aria-label", open ? "Hide site navigation" : "Show site navigation");
-      header.inert = !open;
-      if (tabbar) tabbar.inert = !open;
-      // An open phone menu holds the header in place (app-chrome.css), so close it with the header.
-      if (!open) {
-        const nav = document.getElementById("mobile-nav");
-        const close = nav && !nav.hidden && nav.querySelector(".mobile-nav-close");
-        if (close) close.click();
-      }
-    };
-    set(false);
-    fab.addEventListener("click", () => { set(!root.classList.contains("site-nav-open")); });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && root.classList.contains("site-nav-open")) { set(false); fab.focus(); }
-    });
-  }
 
   // 3. Flourish
   const flourishes = document.querySelectorAll(".ls-flourish");

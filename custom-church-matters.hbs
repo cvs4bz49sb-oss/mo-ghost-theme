@@ -15,8 +15,8 @@
 <link rel="stylesheet" href="{{asset "css/book-launch.css"}}" />
 {{/contentFor}}
 {{!-- /church-matters/ book launch page. A Ghost Page (slug church-matters) using this
-     template. Full screen: the site header stays hidden until the
-     floating Mere O circle is tapped (book-launch.css, book-launch.js).
+     template. The normal site header and menu show; the full-screen
+     mode and its floating Mere O circle were removed (Ian, Dec 9).
      The sign-up form posts to mo-ebook-access /grant with book=church-matters,
      which labels the member book:church-matters and source:book-church-matters; mo-kit
      mirrors both to Kit tags. Source mockup: MOCA
@@ -213,5 +213,4 @@
     </div>
   </section>
 </main>
-<button class="mo-fab" type="button" aria-controls="site-header" aria-expanded="false" aria-label="Show site navigation" data-nav-fab><img src="{{asset "images/books/mo-circle.png"}}" alt="" width="192" height="192"></button>
 <script src="{{asset "js/page/book-launch.js"}}" defer></script>
