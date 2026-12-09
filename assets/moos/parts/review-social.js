@@ -639,6 +639,7 @@ function view() {
   function art(p) {
     const m = p.media || {}, id = rec.item.id;
     const kinds = [["feed", m.feed?.length > 1 ? `Carousel (${m.feed.length})` : "Feed"], ["story", "Story"], ["wide", "Wide"], ["reel", "Reel"]].filter(([k]) => m[k]?.length);
+    const first = kinds[0]?.[0] || "feed";  // a Story-only or wide-only post opens on what it has
     const box = h("div", { class: "rs-art" }), frame = h("div", { class: "rs-frame" });
     const img = name => {
       const el = h("img", { alt: p.alt || "", decoding: "async" });
@@ -646,7 +647,7 @@ function view() {
       return el;
     };
     function show() {
-      const k = W.art[p.id] || "feed", names = m[k] || [];
+      const k = W.art[p.id] || first, names = m[k] || [];
       if (k === "reel") {
         const v = h("video", { controls: true, playsinline: true, preload: "metadata", "aria-label": `${p.title} Reel` });
         if (m.reel_cover?.[0]) artUrl(id, m.reel_cover[0]).then(u => { v.poster = u; }).catch(() => {});
@@ -666,7 +667,7 @@ function view() {
         h("button", { type: "button", class: "rs-nudge", "aria-label": "Previous slide", onclick: () => step(-1) }, "‹"), count, h("button", { type: "button", class: "rs-nudge", "aria-label": "Next slide", onclick: () => step(1) }, "›"))));
     }
     const bar = kinds.length > 1 ? h("div", { class: "rs-artbar", role: "group", "aria-label": "Artwork" }, kinds.map(([k, label]) =>
-      h("button", { type: "button", class: "chip", "aria-pressed": String((W.art[p.id] || "feed") === k), onclick: e => { W.art[p.id] = k; for (const b of e.currentTarget.parentNode.children) b.setAttribute("aria-pressed", String(b === e.currentTarget)); show(); } }, label))) : null;
+      h("button", { type: "button", class: "chip", "aria-pressed": String((W.art[p.id] || first) === k), onclick: e => { W.art[p.id] = k; for (const b of e.currentTarget.parentNode.children) b.setAttribute("aria-pressed", String(b === e.currentTarget)); show(); } }, label))) : null;
     show();
     put(box, frame, bar, p.alt ? h("p", { class: "rs-small lbl" }, `Alt text: ${p.alt}`) : null);
     return box;
