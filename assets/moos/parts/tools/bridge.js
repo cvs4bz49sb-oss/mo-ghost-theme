@@ -276,7 +276,7 @@ async function request(worker, path, { method = "GET", body, auth = true, timeou
   const w = WORKERS[worker];
   if (!w) throw fail("bad_request", `No backend named ${worker}`);
   method = String(method || "GET").toUpperCase();
-  if (!["GET", "POST", "PUT", "DELETE"].includes(method)) throw fail("bad_request", `Method ${method} isn't allowed`);
+  if (!["GET", "POST", "PUT", "PATCH", "DELETE"].includes(method)) throw fail("bad_request", `Method ${method} isn't allowed`);
   if (!w.auth && method !== "GET") throw fail("bad_request", `The ${worker} backend is read only`);
   if (typeof path !== "string" || path[0] !== "/" || path[1] === "/" || path.length > 4096 || /[\s\x00-\x1f\x7f"\\]/.test(path)) throw fail("bad_request", "Bad path");
   if (WEB) return webRequest(worker, path, { method, body, auth: w.auth && auth, timeout });
