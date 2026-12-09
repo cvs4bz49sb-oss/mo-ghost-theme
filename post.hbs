@@ -1,5 +1,5 @@
 {{!< default}}
-{{#contentFor "moHead"}}<title>{{meta_title}}</title>{{/contentFor}}
+{{#contentFor "moHead"}}<title>{{meta_title}}</title>{{#> flip/new}}<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/css/flip/article.css?v=d3899386046f5207">{{/flip/new}}{{/contentFor}}
 
 {{#post}}
 
@@ -8,9 +8,14 @@
 
 {{!-- Phone and tablet layout from the approved app mockup (840px and below). It loads after screen.min.css to win the cascade. --}}
 <link rel="stylesheet" href="{{asset "css/app-essay.css"}}" />
+{{#has tag="Books"}}<link rel="stylesheet" href="{{asset "css/review-buy.css"}}" />{{/has}}
 <link rel="stylesheet" href="{{asset "css/app-player.css"}}" />
 <article>
-    <header class="article-header" data-hm-section="header-block">
+    {{!-- 2027 design (FLIP-PREP, article header): the old header and feature image below are the flip-old copy;
+         partials/flip/article-head.hbs is the new one. Under Staff preview both are sent and flip/prune.js keeps the one
+         that shows, so the live scripts bind one set of hooks. --}}
+    {{#> flip/old}}
+    <header class="article-header flip-old" data-flip-prune data-hm-section="header-block">
         <div class="article-header-inner">
             {{!-- Topic pill: render every public tag; CSS hides
                  author-* slugs and separates the rest with "·". --}}
@@ -173,7 +178,7 @@
     </header>
 
     {{#if feature_image}}
-        <div class="article-feature-img" data-hm-section="feature-img">
+        <div class="article-feature-img flip-old" data-flip-prune data-hm-section="feature-img">
             <div class="article-feature-img-inner">
                 <img src="{{img_url feature_image size="xl"}}"
                      srcset="{{img_url feature_image size="s"}} 300w,
@@ -189,6 +194,8 @@
             {{/if}}
         </div>
     {{/if}}
+    {{/flip/old}}
+    {{#> flip/new}}{{> "flip/article-head"}}<script src="{{asset "js/flip/prune.js"}}"></script>{{/flip/new}}
 
     {{!-- Mobile-only TOC slot. JS populates both this and the desktop rail from
          the article's <h2> headings. Hidden on desktop via CSS; hidden on mobile
@@ -307,6 +314,10 @@
             </aside>
 
         </div>
+
+        {{#has tag="Books"}}
+        <aside class="container-narrow review-buy" aria-label="Buy the book" data-review-buy data-slug="{{slug}}" data-src="{{asset "data/review-books.json"}}" hidden></aside>
+        {{/has}}
 
         <div class="container-narrow" data-hm-section="author-bio">
             {{!-- Contributor bio block mirrors the byline override: any author- tag replaces
@@ -468,6 +479,8 @@
 <script src="{{asset "built/post.min.js"}}"></script>
 <script src="{{asset "js/page/legacy-donation-strip.js"}}"></script>
 <script src="{{asset "js/app-essay.js"}}" defer></script>
+{{#> flip/new}}<script src="/assets/js/flip/article.js?v=f10432fd9120299b" defer></script>{{/flip/new}}
+{{#has tag="Books"}}<script src="{{asset "js/page/review-buy.js"}}" defer></script>{{/has}}
 <script src="{{asset "js/app-player.js"}}" defer></script>
 
 {{!-- Plausible custom event — "Article Read" — fires once per
