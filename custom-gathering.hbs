@@ -5,12 +5,37 @@
      shown whole across the top; the page body holds the details and the interest form
      (an HTML card with data-site-form="gathering" and data-gathering="<key from D1 gatherings>"),
      so the words stay editable in Ghost. site-forms.js posts it to mo-forms /gatherings/interest.
-     The art should be 16:9 (1920x1080); it shows whole at every width. --}}
+     The art should be 16:9 (1920x1080); it shows whole at every width.
+     2027 design (flip; Ian picked "Evening band" on Dec 9, artifact SjWtSbgVB79AgPicyGPLCk): a dark band to the fold
+     with the title, the date and place, and the art framed whole on the right over a soft glow of its own colors.
+     js/flip/gathering.js copies the date and place into the band from the card (.gather-when, .gather-time,
+     .gather-where), so the words still live only in Ghost. Styled by css/flip/gathering.css. --}}
 <link rel="stylesheet" href="{{asset "css/gathering.css"}}" />
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/gathering.css"}}" />{{/flip/new}}
 
 {{#post}}
 <main class="gather">
-  <section class="gather-hero">
+  {{#> flip/new}}
+  <header class="gh flip-new" data-gather-band>
+    <img class="gh-sp" src="{{asset "images/flip/article/spires.svg"}}" width="980" height="767" alt="">
+    <div class="gh-in">
+      <div class="gh-hd">
+        <h1 class="gh-t">{{title}}</h1>
+        <p class="gh-when" data-gh-when hidden></p>
+        <p class="gh-where" data-gh-where hidden></p>
+        <a class="gh-cta" href="#gather-form">Would you come?</a>
+      </div>
+      {{#if feature_image}}
+      <figure class="gh-art">
+        <img class="gh-glow" src="{{img_url feature_image size="s"}}" alt="" aria-hidden="true" decoding="async">
+        <span class="gh-fr"><img src="{{img_url feature_image}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" width="1920" height="1080" fetchpriority="high"></span>
+      </figure>
+      {{/if}}
+    </div>
+  </header>
+  {{/flip/new}}
+  {{#> flip/old}}
+  <section class="gather-hero flip-old">
     {{#if feature_image}}
       <div class="gather-frame">
         <img class="gather-art" src="{{img_url feature_image}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" width="1920" height="1080" fetchpriority="high" />
@@ -18,6 +43,7 @@
     {{/if}}
     <h1 class="gather-title">{{title}}</h1>
   </section>
+  {{/flip/old}}
   <section class="gather-body">
     <div class="gather-inner">
       {{content}}
@@ -27,3 +53,4 @@
 {{/post}}
 
 <script src="{{asset "js/site-forms.js"}}"></script>
+{{#> flip/new}}<script src="{{asset "js/flip/gathering.js"}}"></script>{{/flip/new}}

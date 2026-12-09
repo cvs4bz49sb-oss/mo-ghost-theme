@@ -1,0 +1,82 @@
+/* Gathering page, 2027 design (flip). Markup: custom-gathering.hbs (.gh band) and the page's own HTML card
+   (.gather-grid, business/events/dallas-meetup/page/card.html in MOCA). Ian picked "Evening band" on Dec 9 (artifact
+   SjWtSbgVB79AgPicyGPLCk): the article header's dark band to the fold, the title and details low on the left, the art
+   framed whole on the right over a soft glow of itself, the spires at the foot; then the copy, a When and Where list
+   and the form on paper. Every rule is under html.flip-2027. */
+
+html.flip-2027 .gather { --gh-ink: #F3EBE0; background: #F6F3EE; color: #2D2927 }
+
+/* The band */
+html.flip-2027 .gh { position: relative; overflow: hidden; background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%); color: var(--gh-ink) }
+html.flip-2027 .gh::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html.flip-2027 .gh-sp { position: absolute; right: 14px; bottom: 0; z-index: 1; width: 150px; height: auto; max-width: none; pointer-events: none }
+html.flip-2027 .gh-in { position: relative; z-index: 2; box-sizing: border-box; display: grid; gap: 36px; max-width: 1120px; margin: 0 auto; padding: 40px max(24px, env(safe-area-inset-right, 0px)) 132px max(24px, env(safe-area-inset-left, 0px)) }
+html.flip-2027 .gh-t { margin: 0; padding: 0; color: var(--gh-ink); font: 400 56px/.98 "IM Fell Great Primer", Georgia, serif; font-style: normal; letter-spacing: -.01em; text-wrap: balance; max-width: 9ch }
+html.flip-2027 .gh-when { margin: 22px 0 0; color: var(--gh-ink); font: 400 22px/1.3 "IM Fell Great Primer", Georgia, serif }
+html.flip-2027 .gh-dot { color: #EE7D51 }
+html.flip-2027 .gh-where { margin: 8px 0 0; color: rgba(243, 235, 224, .72); font: 400 17px/1.4 "Source Serif 4", Georgia, serif }
+html.flip-2027 .gh-cta { display: inline-block; margin-top: 30px; padding: 15px 26px; border-radius: 4px; background: #C1593C; color: #FFF8F0; font: 600 17px/1 "Source Serif 4", Georgia, serif; text-decoration: none }
+html.flip-2027 .gh-cta:hover { background: #A94A30; color: #FFF8F0 }
+html.flip-2027 .gh-cta:focus-visible { outline: 2px solid #EE7D51; outline-offset: 3px }
+html.flip-2027 .gh-art { position: relative; margin: 0 }
+html.flip-2027 .gh-glow { position: absolute; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); max-width: none; object-fit: cover; filter: blur(60px) saturate(1.2); opacity: .38; pointer-events: none }
+html.flip-2027 .gh-fr { position: relative; display: block; padding: 6px; border: 1px solid rgba(241, 233, 221, .18); border-radius: 12px; background: rgba(241, 233, 221, .06) }
+html.flip-2027 .gh-fr img { display: block; width: 100%; height: auto; border-radius: 7px }
+
+@media (min-width: 841px) {
+  html.flip-2027 .gh { display: flex; flex-direction: column; box-sizing: border-box; min-height: calc(100svh - 85px) }
+  html.flip-2027 .gh-in { flex: 1 0 auto; width: 100%; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 64px; align-items: center; padding: 64px 48px 120px }
+  html.flip-2027 .gh-t { font-size: clamp(64px, 6.4vw, 92px) }
+  html.flip-2027 .gh-when { margin-top: 26px; font-size: 26px }
+  html.flip-2027 .gh-where { font-size: 18px }
+  html.flip-2027 .gh-cta { margin-top: 34px }
+  html.flip-2027 .gh-sp { width: 300px; right: 56px }
+}
+
+/* The copy, the When and Where list, and the form */
+html.flip-2027 .gather-body { padding: clamp(56px, 7vw, 96px) max(20px, env(safe-area-inset-right, 0px)) clamp(72px, 8vw, 120px) max(20px, env(safe-area-inset-left, 0px)) }
+html.flip-2027 .gather-inner { max-width: 1024px }
+html.flip-2027 .gather-grid { grid-template-columns: minmax(0, 1fr); gap: 48px }
+@media (min-width: 841px) { html.flip-2027 .gather-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: clamp(40px, 7vw, 96px) } }
+html.flip-2027 .gather-about { display: grid; grid-template-columns: 120px minmax(0, 1fr); align-content: start }
+html.flip-2027 .gather-about > p:nth-child(4) { grid-column: 1 / -1; order: 1; margin: 0; max-width: none; font: 400 30px/1.3 "IM Fell Great Primer", Georgia, serif; text-wrap: pretty }
+html.flip-2027 .gather-about > p:nth-child(5) { grid-column: 1 / -1; order: 2; margin: 22px 0 0; max-width: 44ch; color: #4A423D; font: 400 20px/1.55 "Source Serif 4", Georgia, serif }
+html.flip-2027 .gather-about > p:nth-child(n+6) { grid-column: 1 / -1; order: 2 }
+html.flip-2027 .gather-when, html.flip-2027 .gather-where { display: grid; grid-template-columns: 120px minmax(0, 1fr); grid-column: 1 / -1; border-top: 1px solid rgba(45, 41, 39, .16) }
+html.flip-2027 .gather-when::before, html.flip-2027 .gather-where::before { grid-row: 1 / span 2; color: #8F857C; font: 600 11.5px/2 "Source Serif 4", Georgia, serif; letter-spacing: .22em; text-transform: uppercase }
+html.flip-2027 .gather-when::before { content: "When" }
+html.flip-2027 .gather-where::before { content: "Where" }
+html.flip-2027 .gather-when { order: 3; margin: 44px 0 0; padding: 18px 0 0; color: #2D2927; font: 400 20px/1.35 "Source Serif 4", Georgia, serif; letter-spacing: 0 }
+html.flip-2027 .gather-time { order: 4; grid-column: 2; margin: 2px 0 0; padding: 0 0 18px; color: #6B615A; font: 400 17px/1.35 "Source Serif 4", Georgia, serif }
+html.flip-2027 .gather-where { order: 5; margin: 0; padding: 18px 0; border-bottom: 1px solid rgba(45, 41, 39, .16); font: 400 20px/1.35 "Source Serif 4", Georgia, serif }
+html.flip-2027 .gather-where strong { display: block; grid-column: 2; font-weight: 400 }
+html.flip-2027 .gather-where a { grid-column: 2; margin-top: 2px; color: #6B615A; font-size: 17px; text-decoration-color: #EE7D51 }
+
+html.flip-2027 .gather-panel { padding: 40px 40px 44px; border: 0; border-radius: 12px; box-shadow: 0 0 0 1px rgba(60, 40, 25, .12), 0 30px 60px -40px rgba(60, 35, 15, .45) }
+html.flip-2027 .gather-panel h2 { margin: 0 0 22px; font-size: 36px }
+html.flip-2027 .gather-form { gap: 18px }
+html.flip-2027 .gather-pair { gap: 24px }
+html.flip-2027 .gather-field { gap: 4px }
+html.flip-2027 .gather-field label, html.flip-2027 .gather-legend { color: #4A423D; font: 600 13px/1.3 "Source Serif 4", Georgia, serif }
+html.flip-2027 .gather-field input, html.flip-2027 .gather-field select { min-height: 0; padding: 10px 0 9px; border: 0; border-bottom: 1px solid #94805E; border-radius: 0; background: transparent; font: 400 18px/1.3 "Source Serif 4", Georgia, serif }
+html.flip-2027 .gather-legend { margin-bottom: 6px }
+html.flip-2027 .gather-choice div { grid-template-columns: minmax(0, 1fr); gap: 0 }
+html.flip-2027 .gather-choice label { justify-content: flex-start; gap: 10px; min-height: 40px; padding: 0; border: 0; border-radius: 0; text-align: left; font-size: 16.5px }
+html.flip-2027 .gather-choice input { position: static; width: 18px; height: 18px; flex: none; opacity: 1; accent-color: #C1593C }
+html.flip-2027 .gather .gather-choice label:has(input:checked) { background: none; color: #2D2927 }
+html.flip-2027 .gather-choice label:hover { border-color: transparent; color: #A94A30 }
+html.flip-2027 .gather-roles label { font-size: 16.5px }
+html.flip-2027 .gather-roles input { width: 18px; height: 18px; accent-color: #C1593C }
+html.flip-2027 .gather-form .site-form-submit { min-height: 54px; margin-top: 6px; border-radius: 4px; background: #A94A30; color: #FFF8F0; font: 600 18px/1 "Source Serif 4", Georgia, serif; letter-spacing: 0; text-transform: none }
+html.flip-2027 .gather-form .site-form-submit::after { content: none }
+html.flip-2027 .gather-form .site-form-submit:hover { background: #8F3D27; color: #FFF8F0 }
+
+@media (max-width: 840px) {
+  html.flip-2027 .gather-about { grid-template-columns: 96px minmax(0, 1fr) }
+  html.flip-2027 .gather-when, html.flip-2027 .gather-where { grid-template-columns: 96px minmax(0, 1fr) }
+  html.flip-2027 .gather-about > p:nth-child(4) { font-size: 25px }
+  html.flip-2027 .gather-panel { padding: 28px 22px 32px }
+}
