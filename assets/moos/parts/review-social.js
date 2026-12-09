@@ -245,16 +245,87 @@ function bufferMenu(st, o) {
 
 // ---------------------------------------------------------------- the calendar's model: every post on every channel, from the desk and from Buffer
 const PHONE = matchMedia("(max-width: 760px)");
-const ABBR = { instagram: "IG", story: "ST", facebook: "FB", threads: "TH", linkedin: "LI", x: "X", bluesky: "BS", substack: "SS" };
-const CSTATE = {
-  waiting: ["Waiting", "var(--muted)"], approved: ["Approved", "var(--cat-8)"], changes: ["Needs changes", "var(--alert)"], scheduled: ["Scheduled", "var(--cat-5)"],
-  sending: ["Sending", "var(--cat-5)"], published: ["Published", "var(--ink)"], due: ["Due in Buffer", "var(--ink)"], held: ["Check Buffer", "var(--c-lifetime)"], failed: ["Failed", "var(--alert)"],
+// Platform glyphs, 24 x 24 path data from Simple Icons (CC0): simple-icons@16.40.0, and LinkedIn from simple-icons@13.21.0
+// (later releases dropped it). Inlined: the web page's CSP loads nothing from elsewhere.
+const GLYPH = {
+  instagram: "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077",
+  facebook: "M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z",
+  threads: "M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z",
+  x: "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z",
+  bluesky: "M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026",
+  linkedin: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z",
+  substack: "M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z",
 };
+// A channel's logo, brand-colored by its class (see .rs-logo rules). Story is the Instagram glyph in a ring.
+function logo(ch) {
+  const key = ch === "story" ? "instagram" : ch === "twitter" ? "x" : ch, d = GLYPH[key];
+  if (!d) return M.svg("svg", { class: "rs-logo", viewBox: "0 0 24 24", "aria-hidden": "true" }, M.svg("circle", { cx: 12, cy: 12, r: 9, fill: "none", stroke: "currentColor", "stroke-width": 2 }));
+  return ch === "story"
+    ? M.svg("svg", { class: "rs-logo story", viewBox: "-5 -5 34 34", "aria-hidden": "true" }, M.svg("circle", { cx: 12, cy: 12, r: 15.5, fill: "none", "stroke-width": 1.6 }), M.svg("path", { d }))
+    : M.svg("svg", { class: `rs-logo ${key}`, viewBox: "0 0 24 24", "aria-hidden": "true" }, M.svg("path", { d }));
+}
+const chKey = q => q.desk?.channel || (q.service === "twitter" ? "x" : q.service);
+// Content types, colored from the MO Brand Family palettes (the .rs-t-* rules hold the colors)
+const CTYPES = { essay: "Essays", mf: "Mere Fidelity", crc: "Christians Reading Classics", dl: "Daily Liturgy", tfr: "The Faith Received", gilt: "Membership and gifts", awards: "Book Awards", brand: "Mere Orthodoxy" };
+const KIND_TYPE = { "Mere Fidelity": "mf", "Christians Reading Classics": "crc", "Daily Liturgy": "dl", "The Faith Received": "tfr", "Gift membership": "gilt", "Year end": "gilt", "Journal": "gilt", "Book Awards": "awards", "Books of the Year": "awards" };
+function typeOf(e) {
+  if (e.p) return KIND_TYPE[e.p.kind] || (/^Essay/.test(e.p.kind) ? "essay" : "brand");
+  const link = linkOf(e);
+  let u; try { u = new URL(link); } catch { return "brand"; }
+  const path = u.pathname;
+  if (/\/podcasts?\/mere-fidelity/.test(path)) return "mf";
+  if (/\/podcasts?\/christians-reading-classics/.test(path)) return "crc";
+  if (/daily-?liturgy/.test(u.hostname + path)) return "dl";
+  if (/\/(the-faith-received|tfr)\b/.test(path)) return "tfr";
+  if (/\/(membership|give|gift)/.test(path)) return "gilt";
+  if (/\/(books-of-the-year|book-awards)/.test(path)) return "awards";
+  return /(^|\.)mereorthodoxy\.com$/.test(u.hostname) && path.length > 1 ? "essay" : "brand";
+}
+// Status markers: shape carries the state, so color is never the only signal
+const MARK = {
+  scheduled: ["check", "Scheduled"], sending: ["sent", "Sending"], published: ["sent", "Published"], due: ["clock", "Due in Buffer"],
+  approved: ["dot", "Approved"], waiting: ["ring", "Waiting"], changes: ["warn", "Needs changes"], failed: ["warn", "Failed"], held: ["warn", "Check Buffer"], cancelled: ["cancel", "Cancelled"],
+};
+// The status filters and the states each one covers. Cancelled starts off.
+const SFILTER = { waiting: ["waiting"], approved: ["approved"], scheduled: ["scheduled", "sending", "due"], published: ["published"], changes: ["changes"], failed: ["failed", "held"], cancelled: ["cancelled"] };
+const SFILTER_LABEL = { waiting: "Waiting", approved: "Approved", scheduled: "Scheduled", published: "Published", changes: "Needs changes", failed: "Failed", cancelled: "Cancelled" };
+const MARK_SHAPES = {
+  check: () => [M.svg("path", { d: "M3 8.5l3.2 3.2L13 4.8", fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" })],
+  dot: () => [M.svg("circle", { cx: 8, cy: 8, r: 4.2, fill: "currentColor" })],
+  ring: () => [M.svg("circle", { cx: 8, cy: 8, r: 4, fill: "none", stroke: "currentColor", "stroke-width": 1.6 })],
+  warn: () => [M.svg("path", { d: "M8 1.8L15 14H1z", fill: "currentColor" }), M.svg("path", { d: "M8 6v3.6M8 11.6v.3", stroke: "var(--card)", "stroke-width": 1.7, "stroke-linecap": "round" })],
+  sent: () => [M.svg("path", { d: "M1.5 7.5L14.5 2 10 14.5 7.6 9z", fill: "currentColor" })],
+  cancel: () => [M.svg("circle", { cx: 8, cy: 8, r: 6, fill: "none", stroke: "currentColor", "stroke-width": 1.6 }), M.svg("path", { d: "M4 12L12 4", stroke: "currentColor", "stroke-width": 1.6 })],
+  clock: () => [M.svg("circle", { cx: 8, cy: 8, r: 6, fill: "none", stroke: "currentColor", "stroke-width": 1.6 }), M.svg("path", { d: "M8 4.6V8l2.4 1.6", fill: "none", stroke: "currentColor", "stroke-width": 1.6, "stroke-linecap": "round" })],
+};
+const marker = state => { const [shape] = MARK[state]; return M.svg("svg", { class: `rs-mark m-${shape}`, viewBox: "0 0 16 16", "aria-hidden": "true" }, ...MARK_SHAPES[shape]()); };
+// Worst wins for a post across its channels
+const RANK = { failed: 6, held: 6, changes: 5, waiting: 4, approved: 3, scheduled: 2, sending: 2, due: 1, published: 0, cancelled: -1 };
+// One post a day: a desk post's channels, or Buffer-only rows with the same text due in the same minute
+function groupEntries(list) {
+  const groups = new Map();
+  for (const e of list) {
+    const day = ymdCentral(e.at);
+    const k = e.item ? `${e.item.id}/${e.p.id}/${day}` : `b/${e.text}/${Math.floor(Date.parse(e.at) / 60000)}`;
+    (groups.get(k) || groups.set(k, { key: k, day, entries: [] }).get(k)).entries.push(e);
+  }
+  return [...groups.values()].map(g => {
+    g.entries.sort((a, b) => (CH_ORDER.indexOf(a.ch) + 1 || 99) - (CH_ORDER.indexOf(b.ch) + 1 || 99));
+    g.at = g.entries.map(e => e.at).sort()[0];
+    g.title = g.entries[0].title;
+    g.type = typeOf(g.entries[0]);
+    g.state = g.entries.map(e => e.state).sort((a, b) => RANK[b] - RANK[a])[0];
+    // the state most channels share; a channel that differs gets a dot on its logo
+    const n = {}; for (const e of g.entries) n[e.state] = (n[e.state] || 0) + 1;
+    g.usual = Object.keys(n).sort((a, b) => n[b] - n[a] || RANK[a] - RANK[b])[0];
+    return g;
+  }).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+}
 const QUEUE_DAYS = 60;  // the queue route's most; it reads from a day back
 const ICON_URL = "https://mereorthodoxy.com/assets/images/app/icon-180.png";
 // Runtime only. art holds every week's files for the calendar (the desk's artUrl keeps one week at a time).
 const CAL = { queue: null, queueErr: null, loading: false, failed: new Set(), itemErr: null, art: new Map() };
-MEM.cal = { range: keep("cal-range") || "week", anchor: null, filter: "", layout: { phone: keep("cal-layout-phone") || "list", wide: keep("cal-layout-wide") || "grid" } };
+MEM.cal = { range: keep("cal-range") || "week", anchor: null, filter: "", type: "", keyOpen: false, statuses: new Set(Object.keys(SFILTER).filter(k => k !== "cancelled")), layout: { phone: keep("cal-layout2-phone") || "list", wide: keep("cal-layout2-wide") || "list" } };  // layout2: List became the default (Dec 9)
 const todayCentral = () => wall(Date.now()).date;
 const layoutOf = () => MEM.cal.range === "day" ? "list" : MEM.cal.layout[PHONE.matches ? "phone" : "wide"];
 function calRange() {
@@ -277,13 +348,15 @@ function calEntries(ids) {
     const item = MEM.items.get(id)?.item, errs = MEM.results.get(id) || {};
     if (!item) continue;
     for (const p of postsOf(item)) {
-      const e = edOf(item, p), sch = scheduledOf(item, p);
-      for (const ch of channelsOf(item, p)) {
+      const e = edOf(item, p), sch = scheduledOf(item, p), on = channelsOf(item, p);
+      // a channel the build chose and the team switched off, or one taken off Buffer (edits.cancelled, kept since Dec 9), is cancelled
+      for (const ch of CH_ORDER.filter(c => on.includes(c) || (p.channels || []).includes(c))) {
         const rec = sch[ch], bid = rec?.buffer_id || null, q = bid ? byBid.get(bid) : null, fail = q?.status === "error" || (!rec && errs[`${p.id}/${ch}`]);
+        const gone = !on.includes(ch) ? { off: true } : !rec && e.cancelled?.[ch];
         if (bid) seen.add(bid);
-        const state = fail ? "failed" : q?.status === "sending" ? "sending" : rec?.published_now ? "published" : bid ? (ahead(rec.due_at) ? "scheduled" : "due")
+        const state = gone ? "cancelled" : fail ? "failed" : q?.status === "sending" ? "sending" : rec?.published_now ? "published" : bid ? (ahead(rec.due_at) ? "scheduled" : "due")
           : rec ? "held" : e.status === "approved" ? "approved" : e.status === "changes" ? "changes" : "waiting";
-        out.push({ key: `${id}/${p.id}/${ch}`, at: rec?.due_at || atOf(item, p), ch, title: p.title, state, item, p, rec, bid, q, text: captionOf(item, p, ch), error: q?.error || (!rec && errs[`${p.id}/${ch}`]) || null });
+        out.push({ key: `${id}/${p.id}/${ch}`, at: rec?.due_at || atOf(item, p), ch, title: p.title, state, item, p, rec, bid, q, gone: gone || null, text: captionOf(item, p, ch), error: q?.error || (!rec && errs[`${p.id}/${ch}`]) || null });
       }
     }
   }
@@ -295,6 +368,8 @@ function calEntries(ids) {
   return out.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
 }
 const entryLabel = e => e.q && !e.item ? serviceOf(e.q) : chLabel(e.ch);
+const logos = (g, hit) => h("span", { class: "rs-logos" }, g.entries.map(e => h("span", { class: `rs-lg${hit && e.ch !== hit ? " dim" : ""}`, title: `${entryLabel(e)}: ${MARK[e.state][1]}` },
+  logo(e.ch), e.state !== g.usual ? h("span", { class: `rs-ldot m-${MARK[e.state][0]}`, "aria-hidden": "true" }) : null)));
 const clockOf = iso => new Date(iso).toLocaleTimeString("en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit" });
 function calArt(itemId, name) {
   const k = `${itemId}/${name}`;
@@ -326,7 +401,7 @@ function mockup(e, label) {
   const m = e.p?.media || {}, ch = e.ch;
   const avatar = h("span", { class: "rs-mk-av" }, "MO");
   (avatarJob ||= T().image(ICON_URL)).then(u => put(avatar, h("img", { src: u, alt: "" }))).catch(() => {});  // the initials stay
-  const head = h("div", { class: "rs-mk-h" }, avatar, h("span", { class: "rs-mk-who" }, h("strong", {}, "Mere Orthodoxy"), h("span", {}, label)));
+  const head = h("div", { class: "rs-mk-h" }, avatar, h("span", { class: "rs-mk-who" }, h("strong", {}, "Mere Orthodoxy"), h("span", {}, logo(ch), label)));
   const text = (limit, lead) => {
     const t = String(e.text || ""), box = h("p", { class: "rs-mk-text" });
     const full = () => put(box, lead ? h("strong", {}, lead, " ") : null, t);
@@ -479,106 +554,132 @@ function view() {
     const waiting = (!CAL.queue && !CAL.queueErr) || ids.some(id => !MEM.items.has(id) && !CAL.failed.has(id));
     if (waiting && !CAL.loading) loadCal(ids);
     const set = (k, v) => { c[k] = v; paint(); };
-    const all = waiting ? [] : calEntries(ids).filter(e => { const d = ymdCentral(e.at); return d >= r.gridFrom && d <= r.gridTo; });
-    const chans = [...new Set(all.map(e => e.ch))].sort((a, b) => (CH_ORDER.indexOf(a) + 1 || 99) - (CH_ORDER.indexOf(b) + 1 || 99));
+    const on = new Set([...c.statuses].flatMap(k => SFILTER[k]));
+    const all = waiting ? [] : groupEntries(calEntries(ids).filter(e => { const d = ymdCentral(e.at); return d >= r.gridFrom && d <= r.gridTo && on.has(e.state); }));
+    const chans = [...new Set(all.flatMap(g => g.entries.map(e => e.ch)))].sort((a, b) => (CH_ORDER.indexOf(a) + 1 || 99) - (CH_ORDER.indexOf(b) + 1 || 99));
     if (c.filter && !chans.includes(c.filter)) c.filter = "";
-    const shown = all.filter(e => !c.filter || e.ch === c.filter);
+    const shown = all.filter(g => (!c.filter || g.entries.some(e => e.ch === c.filter)) && (!c.type || g.type === c.type));
     const step = n => set("anchor", c.range === "day" ? addDays(r.from, n) : c.range === "week" ? addDays(r.from, 7 * n) : shiftMonth(r.from, n));
-    const unit = { day: "day", week: "week", month: "month" }[c.range];
     // Buffer's queue reaches a day back and QUEUE_DAYS ahead; outside that only the desk's own records show
     const qFrom = addDays(todayCentral(), -1), qTo = addDays(todayCentral(), QUEUE_DAYS);
     const partial = CAL.queue && (r.gridFrom < qFrom || r.gridTo > qTo);
+    // The key: content types (each one a filter) and the status markers. A disclosure on a phone.
+    const types = Object.keys(CTYPES).filter(t => t === c.type || all.some(g => g.type === t));
+    const key = h("div", { class: "rs-key" },
+      h("div", { class: "rs-types", role: "group", "aria-label": "Content types" }, types.map(t => h("button", { type: "button", class: `chip rs-tchip rs-t-${t}`, "aria-pressed": String(c.type === t), onclick: () => set("type", c.type === t ? "" : t) }, h("span", { class: "rs-sw", "aria-hidden": "true" }), CTYPES[t]))),
+      h("div", { class: "rs-types", role: "group", "aria-label": "Statuses" }, Object.keys(SFILTER).map(k => h("button", { type: "button", class: `chip rs-schip${MARK[SFILTER[k][0]][0] === "warn" ? " bad" : ""}`, "aria-pressed": String(c.statuses.has(k)),
+        onclick: () => { if (c.statuses.has(k)) c.statuses.delete(k); else c.statuses.add(k); paint(); } }, SFILTER[k].filter(s => s !== "sending" && s !== "held").map(marker), SFILTER_LABEL[k]))));
     put(el, listHead(),
       h("div", { class: "rs-calbar rise" },
         M.chipset([["day", "Today"], ["week", "This Week"], ["month", "This Month"]], c.range, v => { keep("cal-range", v); c.anchor = null; set("range", v); }),
-        c.range === "day" ? null : M.chipset([["grid", "Grid"], ["list", "List"]], layout, v => { c.layout[PHONE.matches ? "phone" : "wide"] = v; keep(`cal-layout-${PHONE.matches ? "phone" : "wide"}`, v); paint(); }),
+        c.range === "day" ? null : M.chipset([["grid", "Grid"], ["list", "List"]], layout, v => { c.layout[PHONE.matches ? "phone" : "wide"] = v; keep(`cal-layout2-${PHONE.matches ? "phone" : "wide"}`, v); paint(); }),
         h("div", { class: "rs-calnav" },
-          h("button", { type: "button", class: "rs-nudge", "aria-label": `Previous ${unit}`, onclick: () => step(-1) }, "‹"),
+          h("button", { type: "button", class: "rs-nudge", "aria-label": `Previous ${c.range}`, onclick: () => step(-1) }, "‹"),
           h("button", { type: "button", class: "btn quiet", onclick: () => set("anchor", null) }, "Today"),
-          h("button", { type: "button", class: "rs-nudge", "aria-label": `Next ${unit}`, onclick: () => step(1) }, "›"),
+          h("button", { type: "button", class: "rs-nudge", "aria-label": `Next ${c.range}`, onclick: () => step(1) }, "›"),
           h("h2", { "aria-live": "polite" }, r.title))),
-      chans.length > 1 ? M.chipset([["", "All channels"], ...chans.map(ch => [ch, chLabel(ch)])], c.filter, v => set("filter", v)) : null,
+      chans.length > 1 ? M.chipset([["", "All channels"], ...chans.map(ch => [ch, [logo(ch), chLabel(ch)]])], c.filter, v => set("filter", v)) : null,
+      PHONE.matches ? h("details", { class: "rs-keybox", open: c.keyOpen, ontoggle: x => { c.keyOpen = x.target.open; } }, h("summary", {}, "Key and filters"), key) : key,
       CAL.queueErr ? h("p", { class: "rd-warn" }, icon("rd-alert"), `Couldn't read Buffer, so only the desk's posts show: ${CAL.queueErr}`) : null,
       CAL.itemErr ? h("p", { class: "rd-warn" }, icon("rd-alert"), `Couldn't load a week: ${CAL.itemErr}`) : null,
       partial ? h("p", { class: "lbl rs-calnote" }, `Posts made outside the desk show from ${shortDay(qFrom)} to ${shortDay(qTo)}, as far as Buffer's queue reaches.`) : null,
       waiting ? h("div", { class: "skel", style: "height: 360px" }) : layout === "grid" ? calGrid(r, shown) : calList(r, shown));
   }
-  const chipFor = e => {
-    const st = CSTATE[e.state];
-    return h("button", { type: "button", class: "rs-cchip", "data-key": e.key, style: `--c: ${st[1]}`, "aria-label": `${clockOf(e.at)}, ${entryLabel(e)}, ${e.title}, ${st[0]}`, onclick: () => preview(e) },
-      h("span", { class: "rs-cmeta2" }, h("span", {}, clockOf(e.at)), h("span", { class: "rs-ab" }, ABBR[e.ch] || entryLabel(e).slice(0, 2).toUpperCase())), h("span", { class: "rs-cname" }, e.title));
-  };
+  const describe = g => `${clockOf(g.at)}, ${g.title}, ${CTYPES[g.type]}, ${g.entries.map(e => `${entryLabel(e)} ${MARK[e.state][1].toLowerCase()}`).join(", ")}`;
+  const statusOf = g => h("span", { class: `rs-st${MARK[g.state][0] === "warn" ? " bad" : ""}` }, marker(g.state), h("span", { class: "rs-stl" }, MARK[g.state][1]));
+  const chipFor = g => h("button", { type: "button", class: `rs-cchip rs-t-${g.type}${g.state === "cancelled" ? " gone" : ""}`, "data-key": g.key, "aria-label": describe(g), onclick: () => preview(g) },
+    h("span", { class: "rs-cmeta2" }, h("span", { class: "rs-ctime" }, clockOf(g.at)), statusOf(g)),
+    h("span", { class: "rs-cname" }, g.title),
+    logos(g, MEM.cal.filter));
   function calGrid(r, list) {
     const today = todayCentral(), n = Math.round((Date.parse(r.gridTo) - Date.parse(r.gridFrom)) / 864e5) + 1;
     return h("div", { class: `rs-mgrid rise${MEM.cal.range === "week" ? " week" : ""}` },
       ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map(w => h("span", { class: "rs-mwd", "aria-hidden": "true" }, w.slice(0, 3))),
       Array.from({ length: n }, (_, i) => {
-        const d = addDays(r.gridFrom, i), here = list.filter(e => ymdCentral(e.at) === d);
+        const d = addDays(r.gridFrom, i), here = list.filter(g => g.day === d);
         return h("div", { class: `rs-mcell${d < r.from || d > r.to ? " out" : ""}${d === today ? " today" : ""}`, role: "group", "aria-label": dayHead(d) },
           h("span", { class: "rs-mday", "aria-current": d === today ? "date" : null }, String(+d.slice(8))), here.map(chipFor));
       }));
   }
   function calList(r, list) {
-    const days = [...new Set(list.filter(e => { const d = ymdCentral(e.at); return d >= r.from && d <= r.to; }).map(e => ymdCentral(e.at)))];
+    const days = [...new Set(list.filter(g => g.day >= r.from && g.day <= r.to).map(g => g.day))];
     if (!days.length) return h("div", { class: "card empty rise" }, h("h2", {}, MEM.cal.range === "day" ? "Nothing on this day" : `Nothing this ${MEM.cal.range}`));
     const today = todayCentral();
     return h("div", { class: "rs-agenda rise" }, days.map(d => h("section", { class: "rs-aday" },
       MEM.cal.range === "day" ? null : h("h3", {}, dayHead(d), d === today ? h("span", { class: "rs-todaytag" }, "Today") : null),
-      h("div", { class: "rs-arows" }, list.filter(e => ymdCentral(e.at) === d).map(e => {
-        const st = CSTATE[e.state], job = pictureOf(e, e.ch === "story" ? "story" : "thumb");
-        return h("button", { type: "button", class: "rs-arow", "data-key": e.key, style: `--c: ${st[1]}`, onclick: () => preview(e) },
-          h("span", { class: "rs-atime" }, clockOf(e.at)),
+      h("div", { class: "rs-arows" }, list.filter(g => g.day === d).map(g => {
+        const first = g.entries[0], job = pictureOf(first, first.ch === "story" && g.entries.length === 1 ? "story" : "thumb");
+        return h("button", { type: "button", class: `rs-arow rs-t-${g.type}${g.state === "cancelled" ? " gone" : ""}`, "data-key": g.key, "aria-label": describe(g), onclick: () => preview(g) },
+          h("span", { class: "rs-atime" }, clockOf(g.at)),
           h("span", { class: "rs-athumb" }, job ? pic(job) : null),
-          h("span", { class: "rs-amain" }, h("span", { class: "rs-aname" }, e.title), h("span", { class: "lbl" }, h("span", { class: "rs-atime2" }, `${clockOf(e.at)} · `), entryLabel(e))),
-          h("span", { class: "rs-state" }, st[0]));
+          h("span", { class: "rs-amain" }, h("span", { class: "rs-aname" }, g.title), h("span", { class: "lbl" }, h("span", { class: "rs-atime2" }, `${clockOf(g.at)} · `), CTYPES[g.type]), logos(g, MEM.cal.filter)),
+          statusOf(g));
       })))));
   }
 
-  // -------------------------------------------------------------- one post: a mock-up and its publishing details
-  function preview(e) {
-    const st = CSTATE[e.state], label = entryLabel(e), menu = { mode: "menu" };
+  // -------------------------------------------------------------- one post: a mock-up and its publishing details, a tab per channel
+  function preview(g) {
     const close = () => dlg.close();
     const openDesk = (id, post) => { close(); go({ kind: "week", id, focus: post }); };
-    const deskRef = e.item ? { id: e.item.id, post: e.p.id } : e.q?.desk ? { id: e.q.desk.item, post: e.q.desk.post } : null;
-    const canChange = e.bid && (e.state === "scheduled" || e.state === "failed");
-    const after = r => { if (r?.desk) MEM.items.delete(r.desk.item); if (e.item) MEM.items.delete(e.item.id); CAL.queue = null; };
-    const by = e.rec?.by ? `${e.rec.by}, ${new Date(e.rec.at).toLocaleString("en-US", { timeZone: TZ, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}` : null;
-    const row = (k, v) => v ? [h("dt", {}, k), h("dd", {}, v)] : null;
-    const link = linkOf(e);
-    const details = h("dl", { class: "rs-pvd" },
-      row("Channel", e.q?.channel_name ? `${label}, ${e.q.channel_name}` : label),
-      row("When", `${whenLabel(e.at)} Central`),
-      row("Status", h("span", { class: "rs-state", style: `--c: ${st[1]}` }, st[0])),
-      row("Buffer post", e.bid || "Not in Buffer"),
-      e.error ? row("Buffer's error", h("span", { class: "rs-gfail" }, e.error)) : null,
-      row("From", e.item ? `${e.item.title}, revision ${e.item.revision}` : e.q?.desk ? "The desk" : "Buffer only"),
-      row("Scheduled by", by),
-      row("Link", link ? (isHttps(link) ? h("a", { href: link, target: "_blank", rel: "noopener" }, link) : link) : null),
-      row("Alt text", e.p?.alt));
-    const actions = h("div", { class: "rs-pvacts" },
-      canChange ? bufferMenu(menu, {
-        label, due: e.at, text: e.text,
-        patch: async body => after(await API.editBuffer(e.bid, body)),
-        remove: async () => { const r = await API.deleteBuffer(e.bid); after(r); return r.buffer === "not_found" ? `${label} wasn't in Buffer anymore` : `${label} post canceled`; },
-        done: msg => { toast(msg); close(); if (onList()) paint(); },
-      }) : null,
-      deskRef ? h("button", { type: "button", class: "btn quiet", onclick: () => openDesk(deskRef.id, deskRef.post) }, "Open in desk") : null);
-    const dlg = h("dialog", { class: "moos-dlg rs-pv", "aria-labelledby": "rs-pvt", onclose: () => { dlg.remove(); el.querySelector(`[data-key="${CSS.escape(e.key)}"]`)?.focus(); }, onclick: x => { if (x.target === dlg) close(); } },
-      h("div", { class: "rs-pvhead" }, h("h2", { id: "rs-pvt" }, `${label}: ${e.title}`), h("button", { type: "button", class: "btn quiet", onclick: close }, "Close")),
-      h("div", { class: "rs-pvbody" }, h("div", { class: "rs-pvmock" }, mockup(e, label)), h("div", { class: "rs-pvside" }, details, actions)));
+    let cur = g.entries.find(e => e.state === "failed") || g.entries[0];
+    const tabs = h("div", { class: "rs-pvtabs", role: "tablist", "aria-label": "Channels" }), title = h("h2", { id: "rs-pvt" }), body = h("div", { class: "rs-pvbody" });
+    function show(e, focus) {
+      cur = e;
+      const label = entryLabel(e), menu = { mode: "menu" };
+      const deskRef = e.item ? { id: e.item.id, post: e.p.id } : e.q?.desk ? { id: e.q.desk.item, post: e.q.desk.post } : null;
+      const canChange = e.bid && (e.state === "scheduled" || e.state === "failed");
+      const after = r => { if (r?.desk) MEM.items.delete(r.desk.item); if (e.item) MEM.items.delete(e.item.id); CAL.queue = null; };
+      const by = e.rec?.by ? `${e.rec.by}, ${new Date(e.rec.at).toLocaleString("en-US", { timeZone: TZ, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}` : null;
+      const row = (k, v) => v ? [h("dt", {}, k), h("dd", {}, v)] : null;
+      const link = linkOf(e);
+      put(title, logo(e.ch), `${label}: ${e.title}`);
+      put(tabs, g.entries.length > 1 ? g.entries.map(x => h("button", { type: "button", role: "tab", class: "chip", "aria-selected": String(x === e), "aria-label": `${entryLabel(x)}, ${MARK[x.state][1]}`, tabindex: x === e ? 0 : -1,
+        onclick: () => show(x, true) }, logo(x.ch), entryLabel(x), MARK[x.state][0] === "warn" ? h("span", { class: "rs-st bad" }, marker(x.state)) : null)) : null);
+      put(body, h("div", { class: "rs-pvmock", role: g.entries.length > 1 ? "tabpanel" : null }, mockup(e, label)), h("div", { class: "rs-pvside" },
+        h("dl", { class: "rs-pvd" },
+          row("Channel", e.q?.channel_name ? `${label}, ${e.q.channel_name}` : label),
+          row("When", `${whenLabel(e.at)} Central`),
+          row("Status", statusOf({ state: e.state })),
+          row("Type", CTYPES[g.type]),
+          row("Buffer post", e.bid || (e.gone?.buffer_id ? `${e.gone.buffer_id} (deleted from Buffer)` : "Not in Buffer")),
+          e.gone ? row("Cancelled", e.gone.off ? "Switched off in the desk" : `${e.gone.by}, ${new Date(e.gone.at).toLocaleString("en-US", { timeZone: TZ, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}`) : null,
+          e.error ? row("Buffer's error", h("span", { class: "rs-gfail" }, e.error)) : null,
+          row("From", e.item ? `${e.item.title}, revision ${e.item.revision}` : e.q?.desk ? "The desk" : "Buffer only"),
+          row("Scheduled by", by),
+          row("Link", link ? (isHttps(link) ? h("a", { href: link, target: "_blank", rel: "noopener" }, link) : link) : null),
+          row("Alt text", e.p?.alt)),
+        h("div", { class: "rs-pvacts" },
+          canChange ? bufferMenu(menu, {
+            label, due: e.at, text: e.text,
+            patch: async b => after(await API.editBuffer(e.bid, b)),
+            remove: async () => { const r = await API.deleteBuffer(e.bid); after(r); return r.buffer === "not_found" ? `${label} wasn't in Buffer anymore` : `${label} post canceled`; },
+            done: msg => { toast(msg); close(); if (onList()) paint(); },
+          }) : null,
+          deskRef ? h("button", { type: "button", class: "btn quiet", onclick: () => openDesk(deskRef.id, deskRef.post) }, "Open in desk") : null)));
+      if (focus) tabs.querySelector("[aria-selected=true]")?.focus();
+    }
+    tabs.addEventListener("keydown", x => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[x.key];
+      if (!d) return;
+      x.preventDefault();
+      const i = g.entries.indexOf(cur);
+      show(g.entries[(i + d + g.entries.length) % g.entries.length], true);
+    });
+    const dlg = h("dialog", { class: "moos-dlg rs-pv", "aria-labelledby": "rs-pvt", onclose: () => { dlg.remove(); el.querySelector(`[data-key="${CSS.escape(g.key)}"]`)?.focus(); }, onclick: x => { if (x.target === dlg) close(); } },
+      h("div", { class: "rs-pvhead" }, title, h("button", { type: "button", class: "btn quiet", onclick: close }, "Close")), tabs, body);
     // keep Tab inside the panel
     dlg.addEventListener("keydown", x => {
       if (x.key !== "Tab") return;
-      const f = [...dlg.querySelectorAll("button, a[href], textarea, input, select, video, [tabindex]:not([tabindex='-1'])")].filter(n => !n.disabled && n.getClientRects().length);
+      const f = [...dlg.querySelectorAll("button, a[href], textarea, input, select, video, [tabindex]:not([tabindex='-1'])")].filter(n => !n.disabled && n.getClientRects().length && n.tabIndex >= 0);
       if (!f.length) return;
       if (x.shiftKey && document.activeElement === f[0]) { x.preventDefault(); f.at(-1).focus(); }
       else if (!x.shiftKey && document.activeElement === f.at(-1)) { x.preventDefault(); f[0].focus(); }
     });
+    show(cur);
     document.body.append(dlg);
     dlg.showModal();
     dlg.querySelector(".rs-pvhead .btn").focus();
   }
-
   function row(x) {
     const st = STATUS[x.status] || [x.status, "var(--muted)"], from = x.week || x.recorded;
     const range = /^\d{4}-\d{2}-\d{2}$/.test(from || "") ? rangeLabel(from, endOf(from, x.end)) : "";
@@ -1169,7 +1270,7 @@ function queueView() {
     return h("article", { class: `card rb-row rise${x.status === "error" ? " bad" : ""}` },
       art,
       h("div", { class: "rb-main" },
-        h("p", { class: "rb-top" }, h("strong", {}, label), x.channel_name ? h("span", { class: "lbl" }, x.channel_name) : null,
+        h("p", { class: "rb-top" }, logo(chKey(x)), h("strong", {}, label), x.channel_name ? h("span", { class: "lbl" }, x.channel_name) : null,
           h("span", {}, new Date(x.due_at).toLocaleTimeString("en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit" })),
           h("span", { class: `rb-status${x.status === "error" ? " bad" : ""}` }, QSTATUS[x.status] || x.status)),
         x.error ? h("p", { class: "rb-err" }, `Buffer: ${x.error}`) : null,
@@ -1221,16 +1322,50 @@ document.head.append(h("style", { id: "rs-style" }, `
 .rs-mcell.out { background: color-mix(in srgb, var(--ground) 70%, transparent) } .rs-mcell.out .rs-mday { opacity: .55 }
 .rs-mday { justify-self: start; min-width: 24px; padding: 1px 6px; border-radius: 12px; font-size: 13px; color: var(--muted); text-align: center }
 .rs-mcell.today .rs-mday { background: var(--accent); color: var(--on-accent); font-weight: 700 }
-.rs-cchip { display: grid; gap: 1px; min-width: 0; padding: 4px 6px; border: 0; border-left: 3px solid var(--c); border-radius: 3px; background: color-mix(in srgb, var(--c) 9%, var(--card)); color: var(--ink); font: inherit; font-size: 12px; text-align: left; cursor: pointer }
-.rs-cchip:hover { background: color-mix(in srgb, var(--c) 18%, var(--card)) } .rs-cchip:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px }
-.rs-cmeta2 { display: flex; justify-content: space-between; gap: 6px; color: var(--muted); font-variant-numeric: tabular-nums }
-.rs-ab { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--ink) }
-.rs-cname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+/* content types: a solid bar and a tint, from the MO Brand Family palettes */
+.rs-t-essay { --tb: #C1593C; --tt: #C1593C; --tp: 14% } .rs-t-mf { --tb: #293038; --tt: #B5B08A; --tp: 34% } .rs-t-crc { --tb: #2D404F; --tt: #ED4E28; --tp: 12% }
+.rs-t-dl { --tb: #9A6440; --tt: #9A6440; --tp: 16% } .rs-t-tfr { --tb: #A3312A; --tt: #A3312A; --tp: 13% } .rs-t-gilt { --tb: #C9A24A; --tt: #C9A24A; --tp: 24% }
+.rs-t-awards { --tb: #9C7A2E; --tt: #9C7A2E; --tp: 18% } .rs-t-brand { --tb: #2D2927; --tt: #2D2927; --tp: 8% }
+/* bars a deuteranope can't tell from a neighbor's (essay and awards, MF and CRC, DL and TFR) are doubled */
+.rs-t-awards, .rs-t-crc, .rs-t-tfr { --bs: double }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.rs, .rs-pv) :is(.rs-t-essay) { --tb: #EE7D51 } :root:not([data-theme="light"]) :is(.rs, .rs-pv) .rs-t-mf { --tb: #9AA5B1; --tp: 26% } :root:not([data-theme="light"]) :is(.rs, .rs-pv) .rs-t-crc { --tb: #7E9BB3; --tp: 16% } :root:not([data-theme="light"]) :is(.rs, .rs-pv) .rs-t-dl { --tb: #C98A5F } :root:not([data-theme="light"]) :is(.rs, .rs-pv) .rs-t-tfr { --tb: #D9675F; --tp: 18% } :root:not([data-theme="light"]) :is(.rs, .rs-pv) .rs-t-awards { --tb: #B89448 } :root:not([data-theme="light"]) :is(.rs, .rs-pv) .rs-t-brand { --tb: var(--ink); --tt: var(--ink); --tp: 8% } }
+:root[data-theme="dark"] :is(.rs, .rs-pv) .rs-t-essay { --tb: #EE7D51 } :root[data-theme="dark"] :is(.rs, .rs-pv) .rs-t-mf { --tb: #9AA5B1; --tp: 26% } :root[data-theme="dark"] :is(.rs, .rs-pv) .rs-t-crc { --tb: #7E9BB3; --tp: 16% } :root[data-theme="dark"] :is(.rs, .rs-pv) .rs-t-dl { --tb: #C98A5F } :root[data-theme="dark"] :is(.rs, .rs-pv) .rs-t-tfr { --tb: #D9675F; --tp: 18% } :root[data-theme="dark"] :is(.rs, .rs-pv) .rs-t-awards { --tb: #B89448 } :root[data-theme="dark"] :is(.rs, .rs-pv) .rs-t-brand { --tb: var(--ink); --tt: var(--ink); --tp: 8% }
+.rs-cchip { display: grid; gap: 3px; min-width: 0; padding: 5px 6px 6px 7px; border: 0; border-left: 5px var(--bs, solid) var(--tb); border-radius: 4px; background: color-mix(in srgb, var(--tt) var(--tp), var(--card)); color: var(--ink); font: inherit; font-size: 12px; text-align: left; cursor: pointer }
+.rs-cchip:hover { box-shadow: inset 0 0 0 1px var(--tb) } .rs-cchip:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px }
+.rs-cmeta2 { display: flex; justify-content: space-between; align-items: center; gap: 6px; color: var(--muted); font-variant-numeric: tabular-nums }
+.rs-cname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px }
+.rs-cchip .rs-stl { display: none }
+:is(.rs-cchip, .rs-arow).gone { opacity: .6; background: var(--card) } :is(.rs-cchip, .rs-arow).gone :is(.rs-cname, .rs-aname) { text-decoration: line-through }
+.rs-ldot.m-cancel { background: var(--muted) } .rs-schip { gap: 6px } .rs-schip .rs-mark { color: var(--ink) } .rs-schip.bad .rs-mark { color: var(--rs-bad) }
+.rs-schip[aria-pressed="true"] { background: var(--tint); border-color: var(--accent); color: var(--ink) } .rs-schip[aria-pressed="false"] { opacity: .6; text-decoration: line-through }
+.chip[aria-pressed="true"] :is(.rs-logo.threads, .rs-logo.x, .rs-logo.linkedin) { fill: currentColor }
+.rs-logo { flex: none; width: 16px; height: 16px; fill: currentColor }
+.rs-logo.instagram { fill: #E4405F } .rs-logo.story { fill: #E4405F; stroke: #E4405F } .rs-logo.story path { stroke: none } .rs-logo.facebook { fill: #0866FF } .rs-logo.threads, .rs-logo.x { fill: var(--ink) }
+.rs-logo.bluesky { fill: #1185FE } .rs-logo.linkedin { fill: #0A66C2 } .rs-logo.substack { fill: #FF6719 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rs-logo.linkedin { fill: var(--ink) } }
+:root[data-theme="dark"] .rs-logo.linkedin { fill: var(--ink) }
+.rs-logos { display: flex; flex-wrap: wrap; gap: 5px }
+.rs-lg { position: relative; display: inline-flex } .rs-lg.dim { opacity: .28 }
+.rs-ldot { position: absolute; right: -3px; bottom: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1.5px var(--card) }
+.rs-ldot.m-warn { background: var(--rs-bad) } .rs-ldot.m-ring { background: var(--card); border: 1.5px solid var(--ink) } .rs-ldot.m-check { background: var(--cat-8) } .rs-ldot.m-clock, .rs-ldot.m-sent { background: var(--muted) }
+.rs, .rs-pv { --rs-bad: #B42318 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.rs, .rs-pv) { --rs-bad: #F97066 } }
+:root[data-theme="dark"] :is(.rs, .rs-pv) { --rs-bad: #F97066 }
+.rs-mark { flex: none; width: 12px; height: 12px }
+.rs-st { display: inline-flex; align-items: center; gap: 5px; color: var(--ink); font-size: 13px } .rs-st.bad { color: var(--rs-bad) }
+.rs-key { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px }
+.rs-types { display: flex; flex-wrap: wrap; gap: 6px } .rs-tchip { gap: 7px }
+.rs-sw { width: 14px; height: 14px; border-left: 5px var(--bs, solid) var(--tb); border-radius: 3px; background: color-mix(in srgb, var(--tt) calc(var(--tp) * 2), var(--card)) }
+.rs-keybox summary { display: flex; align-items: center; min-height: 44px; font-size: 15px; cursor: pointer } .rs-keybox .rs-key { padding-top: 6px }
+.rb-top .rs-logo { align-self: center }
+.rs-pvhead h2 { display: flex; align-items: center; gap: 10px } .rs-pvhead h2 .rs-logo { width: 22px; height: 22px }
+.rs-pvtabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 22px 0 } .rs-pvtabs:empty { display: none } .rs-pvtabs .chip { min-height: 40px } .rs-pvtabs .chip[aria-selected="true"] { color: var(--ink); border-color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink) }
+.rs-mk-who span { display: inline-flex; align-items: center; gap: 4px } .rs-mk-who .rs-logo { width: 14px; height: 14px }
 .rs-agenda { display: grid; gap: 24px } .rs-aday { display: grid; gap: 10px } .rs-aday h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 19px }
 .rs-todaytag { padding: 2px 8px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 600 }
 .rs-arows { display: grid; gap: 8px }
-.rs-arow { display: grid; grid-template-columns: 78px 56px minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: 72px; padding: 8px 16px 8px 14px; border: 1px solid var(--rule); border-left: 3px solid var(--c); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; text-align: left; cursor: pointer }
-.rs-arow:hover { border-color: var(--rule-strong); border-left-color: var(--c) } .rs-arow:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px }
+.rs-arow { display: grid; grid-template-columns: 78px 56px minmax(0, 1fr) auto; gap: 14px; align-items: center; min-height: 72px; padding: 8px 16px 8px 14px; border: 1px solid var(--rule); border-left: 6px var(--bs, solid) var(--tb); border-radius: 8px; background: color-mix(in srgb, var(--tt) calc(var(--tp) * .6), var(--card)); color: var(--ink); font: inherit; text-align: left; cursor: pointer }
+.rs-arow:hover { border-color: var(--rule-strong); border-left-color: var(--tb) } .rs-amain .rs-logos { margin-top: 3px } .rs-arow:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px }
 .rs-atime { font-size: 15px; font-variant-numeric: tabular-nums }
 .rs-athumb { display: grid; place-items: center; width: 56px; height: 56px; overflow: hidden; border-radius: 6px; background: var(--field) } .rs-athumb img { width: 100%; height: 100%; object-fit: contain }
 .rs-amain { display: grid; gap: 2px; min-width: 0 } .rs-aname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px } .rs-amain .lbl { font-size: 14px }
@@ -1260,9 +1395,9 @@ document.head.append(h("style", { id: "rs-style" }, `
 @media (max-width: 760px) {
   .rs-calnav { margin-left: 0; flex-wrap: wrap } .rs-calnav h2 { flex-basis: 100%; margin: 4px 0 0; font-size: 18px }
   .rs-mwd { padding: 6px 2px; font-size: 11px; text-align: center } .rs-mcell { min-height: 72px; padding: 3px } .rs-mgrid.week .rs-mcell { min-height: 200px }
-  .rs-cchip { padding: 3px 4px; font-size: 11px } .rs-cmeta2 > :first-child { display: none } .rs-cname { display: none }
+  .rs-cchip { padding: 4px 3px 4px 4px } .rs-ctime, .rs-cname { display: none } .rs-cchip .rs-logos { gap: 4px } .rs-pvtabs .chip { min-height: 44px }
   .rs-arow { grid-template-columns: 56px minmax(0, 1fr); grid-template-areas: "thumb main" "thumb state"; gap: 2px 12px; padding: 10px 12px }
-  .rs-arow .rs-atime { display: none } .rs-atime2 { display: inline } .rs-athumb { grid-area: thumb } .rs-amain { grid-area: main } .rs-arow .rs-state { grid-area: state; margin: 0 }
+  .rs-arow .rs-atime { display: none } .rs-atime2 { display: inline } .rs-athumb { grid-area: thumb } .rs-amain { grid-area: main } .rs-arow > .rs-st { grid-area: state }
   .moos-dlg.rs-pv { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0 }
   .rs-pvbody { grid-template-columns: minmax(0, 1fr); padding: 16px } .rs-pvhead { padding: 12px 16px } .rs-pvd { grid-template-columns: 100px minmax(0, 1fr) }
 }
