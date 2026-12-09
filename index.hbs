@@ -573,12 +573,13 @@
     </div>
 </section>
 
-{{!-- 2027 design (flip/new): More from Mere Orthodoxy, then Join. Join reuses the live checkout hooks, and
+{{!-- 2027 design (flip/new): Join, then More from Mere Orthodoxy (Ian, Dec 9: More goes below the membership
+     section). Join reuses the live checkout hooks, and
      membership-body.hbs below runs its scripts as soon as it is parsed, so the order matters under Staff preview,
      where the five staff get both copies: the new Join comes first, prune.js then drops whichever copy is not
      showing (the new one, for staff who chose Old), membership-body's scripts bind the first copy left, and the
      second prune.js drops the old copy (for New). Under On the old copy is never sent, so its scripts load here. --}}
-{{#> flip/new}}{{> "flip/home/more"}}{{> "flip/home/join"}}
+{{#> flip/new}}{{> "flip/home/join"}}{{> "flip/home/more"}}
 <script src="{{asset "js/flip/prune.js"}}"></script>
 {{/flip/new}}
 {{!-- Full membership page content at the bottom of the homepage —
