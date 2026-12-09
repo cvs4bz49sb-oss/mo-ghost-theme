@@ -186,3 +186,64 @@ html.flip-2027 body.post-template .flip-toggle { transition: opacity .2s ease, t
 html.flip-2027 body.post-template .flip-toggle.is-tucked { opacity: 0; transform: translateY(12px); pointer-events: none }
 @media (prefers-reduced-motion: reduce) { html.flip-2027 body.post-template .flip-toggle { transition: none } }
 /* Restamped Dec 8 (CDN cached the previous hash before the upload landed). */
+
+/* Audio player bar, 2027 (article-audio.js builds it on body; app-player.css lays it out on phones). It takes the
+   header band's ground, grain and type: IM Fell title, small-caps byline, a terra play button and a terra progress
+   line on a linen rail. Layout and behavior are unchanged. html.flip-2027 body .mo-player outranks screen.css and
+   app-player.css (which links later in the body). */
+html.flip-2027 body .mo-player {
+  --mo-ink: #F5EEE3; --mo-line: rgba(241, 233, 221, .2); --mo-rail: rgba(241, 233, 221, .16); --mo-prog: #D8673F;
+  --mo-terra: #C1593C; --mo-soft: #B4A595; --mo-mute: #A2958A;
+  --mo-fell: "IM Fell Great Primer", Georgia, serif; --mo-ss: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  background: linear-gradient(180deg, #392B24 0%, #251E1A 55%, #1A1613 100%);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  color: var(--mo-ink); font-family: var(--mo-ss);
+  border-radius: 0; box-shadow: 0 -1px 0 rgba(241, 233, 221, .1), 0 -12px 30px -16px rgba(0, 0, 0, .55);
+}
+html.flip-2027 body .mo-player::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html.flip-2027 body .mo-player .mo-player-inner { position: relative; z-index: 1 }
+html.flip-2027 body .mo-player .mo-player-handle { z-index: 2 }
+html.flip-2027 body .mo-player .mo-player-grip { background: rgba(241, 233, 221, .32) }
+html.flip-2027 body .mo-player .mo-player-handle:hover .mo-player-grip { background: rgba(241, 233, 221, .6) }
+html.flip-2027 body .mo-player .mo-player-sliver-line { background: linear-gradient(to right, var(--mo-prog) var(--mo-pct, 0%), var(--mo-rail) var(--mo-pct, 0%)) }
+html.flip-2027 body .mo-player .mo-player-art { box-sizing: border-box; padding: 2px; border: 1px solid var(--mo-line); border-radius: 5px; background: rgba(241, 233, 221, .04) }
+html.flip-2027 body .mo-player img.mo-player-art { border-radius: 5px }
+html.flip-2027 body .mo-player .mo-player-title { color: var(--mo-ink); font: 400 19px/1.2 var(--mo-fell); letter-spacing: 0 }
+html.flip-2027 body .mo-player .mo-player-byline { margin-top: 5px; color: var(--mo-soft); font: 600 10.5px/1.3 var(--mo-ss); letter-spacing: .2em; text-transform: uppercase; opacity: 1 }
+html.flip-2027 body .mo-player .mo-player-play { background: var(--mo-terra); color: #FBF3E6 }
+html.flip-2027 body .mo-player .mo-player-play:hover { background: #CF6446 }
+html.flip-2027 body .mo-player .mo-player-skip { color: var(--mo-ink); opacity: .85 }
+html.flip-2027 body .mo-player .mo-player-skip:hover, html.flip-2027 body .mo-player .mo-player-close:hover { opacity: 1 }
+html.flip-2027 body .mo-player .mo-player-close { color: var(--mo-ink); opacity: .7 }
+html.flip-2027 body .mo-player .mo-player-time { color: var(--mo-mute); font: 400 12px/1.4 var(--mo-ss); font-variant-numeric: tabular-nums }
+html.flip-2027 body .mo-player .mo-player-status { color: var(--mo-soft); font: 400 12.5px/1.35 var(--mo-ss) }
+html.flip-2027 body .mo-player .mo-player-scrub { --mo-rail: rgba(241, 233, 221, .16) }
+html.flip-2027 body .mo-player .mo-player-scrub::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(to right, var(--mo-prog) var(--mo-pct, 0%), var(--mo-rail) var(--mo-pct, 0%)) }
+html.flip-2027 body .mo-player .mo-player-scrub::-moz-range-track { height: 3px; border-radius: 2px; background: linear-gradient(to right, var(--mo-prog) var(--mo-pct, 0%), var(--mo-rail) var(--mo-pct, 0%)) }
+html.flip-2027 body .mo-player .mo-player-scrub::-webkit-slider-thumb { margin-top: -4.5px; background: var(--mo-ink) }
+html.flip-2027 body .mo-player .mo-player-scrub::-moz-range-thumb { background: var(--mo-ink) }
+html.flip-2027 body .mo-player .mo-player-voice { border-color: var(--mo-line) }
+html.flip-2027 body .mo-player .mo-player-voice-btn, html.flip-2027 body .mo-player .mo-player-speed { color: var(--mo-mute); font: 600 11px/1 var(--mo-ss); letter-spacing: .14em; text-transform: uppercase }
+html.flip-2027 body .mo-player .mo-player-voice-btn[aria-checked="true"] { background: rgba(241, 233, 221, .1); color: var(--mo-ink) }
+html.flip-2027 body .mo-player .mo-player-voice-btn[aria-checked="false"]:hover { background: none; color: var(--mo-ink) }
+html.flip-2027 body .mo-player .mo-player-speed { border-color: var(--mo-line); color: var(--mo-ink); letter-spacing: .06em; text-transform: none; font-variant-numeric: tabular-nums }
+html.flip-2027 body .mo-player .mo-player-speed:hover { background: rgba(241, 233, 221, .08) }
+html.flip-2027 body .mo-player button:focus-visible, html.flip-2027 body .mo-player .mo-player-scrub:focus-visible { outline-color: var(--mo-prog) }
+html.flip-2027 body .mo-player .mo-player-return { z-index: 2; border: 1px solid var(--mo-line); background: #2A221E; color: var(--mo-ink); font: 600 11px/1 var(--mo-ss); letter-spacing: .14em; text-transform: uppercase; box-shadow: 0 6px 18px rgba(0, 0, 0, .28) }
+/* Follow-along line in the band's terra. */
+html.flip-2027 body.post-template .article-content.is-following-along [data-mo-follow]::after { background: var(--ah-terra, #C1593C) }
+html.flip-2027[data-theme="dark"] body.post-template .article-content.is-following-along [data-mo-follow]::after { background: #EE7D51 }
+@media (max-width: 840px) {
+  html.flip-2027 body .mo-player.app-pb { border-radius: 12px 12px 0 0 }
+  html.flip-2027 body .mo-player .mo-player-title { font-size: 17px; line-height: 1.2 }
+  html.flip-2027 body .mo-player .mo-player-byline { margin-top: 4px; font-size: 10px }
+  html.flip-2027 body .mo-player .mo-player-art { padding: 1.5px; border-radius: 4px }
+  html.flip-2027 body .mo-player .mo-player-voice { border: 0 }
+  html.flip-2027 body .mo-player .mo-player-voice::before { color: var(--mo-line) }
+  html.flip-2027 body .mo-player .mo-player-voice-btn[aria-checked="true"] { background: none; color: var(--mo-ink); text-decoration: underline; text-decoration-color: var(--mo-terra); text-decoration-thickness: 2px; text-underline-offset: 6px }
+  html.flip-2027 body .mo-player .mo-player-speed { border-color: var(--mo-line) }
+  html.flip-2027 body .mo-player .app-pb-mini { color: var(--mo-ink); font-family: var(--mo-ss) }
+}
