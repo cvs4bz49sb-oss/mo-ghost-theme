@@ -291,6 +291,7 @@ function view() {
     }
     const b = W.boxes = { head: h("div", { class: "rs-head" }), note: h("div", { class: "card rise" }), days: h("div", { class: "rs-days" }), prompt: h("div", { class: "card rd-prompt rise", id: "rs-prompt" }) };
     W.cards = {};
+    b.days.classList.toggle("rs-hide-approved", !!MEM.hideApproved);
     put(el, back, b.head, b.note, b.prompt, b.days);
     put(b.days, days());
     paintHead(); paintNote(); paintPrompt();
@@ -314,6 +315,7 @@ function view() {
       pending.length ? h("div", { class: "rs-pending" }, h("p", { class: "lbl" }, "Not built yet"), h("ul", {}, pending.map(x => h("li", {}, h("strong", {}, `${andList(x.days)} at ${x.time}`), ` ${x.note}`)))) : null,
       h("div", { class: "rd-acts" },
         h("button", { type: "button", class: "btn quiet", disabled: !posts.some(p => edOf(item, p).status !== "approved") || W.sending, onclick: () => approveAll("ask") }, "Approve all"),
+        (() => { const n = posts.filter(p => edOf(item, p).status === "approved").length; return n || MEM.hideApproved ? h("button", { type: "button", class: "btn quiet", "aria-pressed": String(!!MEM.hideApproved), onclick: toggleApproved }, MEM.hideApproved ? `Show approved (${fmt(n)})` : "Hide approved") : null; })(),
         h("button", { type: "button", class: "btn solid", disabled: W.sending || item.status === "superseded", onclick: askSchedule }, "Schedule approved"),
         h("button", { type: "button", class: "plain rd-link", onclick: () => W.boxes.prompt.scrollIntoView({ block: "start" }) }, notes ? `Master prompt (${plural(notes, "note", "notes")})` : "Master prompt")),
       W.approveAll ? confirmApproveAll(posts) : null,
@@ -403,6 +405,12 @@ function view() {
   }
 
   // -------------------------------------------------------------- the days
+  // Hide approved: approved and scheduled cards (and days left empty) drop out, so only posts still to review show
+  function toggleApproved() {
+    MEM.hideApproved = !MEM.hideApproved;
+    W.boxes.days.classList.toggle("rs-hide-approved", MEM.hideApproved);
+    paintHead();
+  }
   function days() {
     const item = rec.item, mon = item.data?.week || item.recorded, posts = postsOf(item);
     // Monday to Sunday, and any day a changed time moved a post to
@@ -807,6 +815,7 @@ document.head.append(h("style", { id: "rs-style" }, `
 .rs-pending ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px }
 .rs-label { display: grid; gap: 4px; margin-bottom: 12px } .rs-label h2 { margin: 0 }
 .rs-days { display: grid; gap: 36px }
+.rs-hide-approved .rs-post.approved, .rs-hide-approved .rs-day:not(:has(> .rs-post:not(.approved))) { display: none }
 .rs-day { display: grid; gap: 16px } .rs-day > h2 { margin: 0; font-size: 22px } .rs-day > .lbl { margin: 0 }
 .rd .rs-post { container-type: inline-size; display: grid; gap: 20px; padding: 24px }
 .rs-post.approved { box-shadow: inset 3px 0 0 var(--cat-8) } .rs-post.changes { box-shadow: inset 3px 0 0 var(--alert) }
