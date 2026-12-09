@@ -1,0 +1,45 @@
+{{!-- Homepage hero, 2027 design (flip). Approved by Ian Dec 8 (MOCA scratchpad mockup "gradient-both", artifact
+     3pWoULpib7bAfS3W8g2u39): the live hero refined. The promise on the left with the terra highlight, one set of the
+     badge spires drawn under it, the latest post on the right with the hand-drawn "Latest" circle. Dark ground with
+     grain and a faint vertical gradient. Same member-status buttons and heatmap goals as the live hero. Desktop only
+     (the phone homepage is .ae). Styled by css/flip/home-hero.css. --}}
+<section class="hh app-desk-only flip-new" data-flip-prune data-hm-section="hero">
+    <div class="container hh-grid">
+        <div class="hh-mis">
+            <p class="hh-kick"><svg class="hh-pil" viewBox="0 0 20 28" aria-hidden="true" focusable="false"><path d="M8 2h10v2h-2v22h-2V4h-3v22H9V14C4.5 14 2 11.3 2 8s2.5-6 6-6z"/></svg>A Reader-Supported Publication</p>
+            <h1 class="hh-hl"><span class="hh-hi">Christian Renewal</span> <span class="hh-tail">for the Common Good.</span></h1>
+            <p class="hh-sub">Long-form essays, patient podcasts, and a quarterly print journal on theology, culture, and spiritual formation.</p>
+            <div class="hh-ctas">
+                {{#match @member.status "paid"}}
+                    <a href="/dashboard/" class="hh-btn" data-hm-goal="dashboard">Your Member Dashboard</a>
+                {{else}}{{#match @member.status "comped"}}
+                    <a href="/dashboard/" class="hh-btn" data-hm-goal="dashboard">Your Member Dashboard</a>
+                {{else}}{{#match @member.status "gift"}}
+                    <a href="/dashboard/" class="hh-btn" data-hm-goal="dashboard">Your Member Dashboard</a>
+                {{else}}{{#if @member}}
+                    <a href="#join" class="hh-btn" data-hm-goal="member-cta">Become a Member</a>
+                {{else}}
+                    <a href="#join" class="hh-btn" data-hm-goal="member-cta">Become a Member</a>
+                    <a href="#digest" class="hh-btn hh-btn2" data-hm-goal="digest-cta">Never Miss An Essay</a>
+                {{/if}}{{/match}}{{/match}}{{/match}}
+            </div>
+            {{> "flip/home/spires-line" cls="hh-sky"}}
+        </div>
+        {{#get "posts" filter="tag:-hash-event+tag:-hash-podcast-transcript" limit="1" include="authors,tags"}}
+            {{#foreach posts}}
+            <a href="{{url}}" class="hh-lat">
+                <span class="hh-fr">{{#if feature_image}}<img src="{{img_url feature_image size="l"}}" alt="" width="1000" height="563" fetchpriority="high">{{/if}}</span>
+                <span class="hh-lab"><span>Latest</span>
+                    {{!-- The hand-drawn circle from the live hero. The path is 518.5 units long; screen.css's .eyebrow-circle
+                         draw-in hardcodes that (stroke-dasharray 519). Not animated here. If you edit d, re-measure. --}}
+                    <svg class="hh-circ" viewBox="0 0 240 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M 22 50 C 16 22 78 12 122 14 C 178 16 226 28 222 46 C 218 66 154 76 106 72 C 54 68 14 60 26 42 C 34 28 64 24 92 24"/></svg>
+                </span>
+                <h3 class="hh-t">{{title}}</h3>
+                <span class="hh-by">By <span class="byline-inline byline-inline--contributors" data-byline>{{#foreach tags}}<span class="byline-author byline-author--candidate" data-tag-slug="{{slug}}">{{name}}</span>{{/foreach}}</span><span class="byline-inline byline-inline--fallback">{{#primary_author}}{{name}}{{/primary_author}}</span> &middot; <time datetime="{{date format="YYYY-MM-DD"}}">{{date format="MMMM D, YYYY"}}</time></span>
+                <span class="hh-x">{{#if custom_excerpt}}{{custom_excerpt}}{{else}}{{excerpt words="28"}}{{/if}}</span>
+                <span class="hh-go">Read the essay</span>
+            </a>
+            {{/foreach}}
+        {{/get}}
+    </div>
+</section>
