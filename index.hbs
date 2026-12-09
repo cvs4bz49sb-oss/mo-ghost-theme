@@ -5,6 +5,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=EB+Garamond:wght@400;500&display=swap">
 <link rel="stylesheet" href="{{asset "css/flip/home.css"}}">
 <link rel="stylesheet" href="{{asset "css/flip/home-dl.css"}}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="/assets/css/flip/home-hero.css?v=e736cc1c5a16af3f">
 {{/flip/new}}{{/contentFor}}
 
 {{!-- PHONE AND TABLET HOMEPAGE (840px and below): the Essays tab of the app
@@ -16,7 +18,9 @@
 <div class="ae app-only" data-hm-section="app-essays">
     <h1 class="visually-hidden">Mere Orthodoxy: Christian renewal for the common good</h1>
     {{#get "posts" filter="tag:-hash-event+tag:-hash-podcast-transcript" limit="10" include="authors,tags"}}
-    <section class="ae-hero app-hero app-hero--flat" style="--app-photo: url({{asset "images/mo-header-bg.jpg"}});" aria-labelledby="ae-new">
+    {{!-- 2027 design (FLIP-PREP, homepage hero): this What's new is the flip-old copy; partials/flip/home/whatsnew.hbs is the new one. --}}
+    {{#> flip/old}}
+    <section class="ae-hero app-hero app-hero--flat flip-old" data-flip-prune style="--app-photo: url({{asset "images/mo-header-bg.jpg"}});" aria-labelledby="ae-new">
         <div class="app-hero-in">
             <p class="ae-eyebrow" id="ae-new"><span>What&rsquo;s new</span><svg viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><path d="M10 24C8 9 100 2 113 17c8 11-48 21-92 15C4 29 3 16 24 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></p>
             {{#foreach posts limit="2"}}
@@ -31,6 +35,8 @@
             {{/foreach}}
         </div>
     </section>
+    {{/flip/old}}
+    {{#> flip/new}}{{> "flip/home/whatsnew"}}{{/flip/new}}
 
     {{#unless @member}}
     <section class="ae-digest" aria-labelledby="ae-digest-t">
@@ -89,7 +95,8 @@
 </div>
 
 {{!-- HERO: most recent post as the featured card --}}
-<section class="hero app-desk-only" data-hm-section="hero">
+{{!-- 2027 design (FLIP-PREP, homepage hero): the section below is the flip-old copy; partials/flip/home/hero.hbs is the new one. --}}
+{{#> flip/old}}<section class="hero app-desk-only flip-old" data-flip-prune data-hm-section="hero">
     <div class="container">
         <div class="hero-grid">
             <div class="hero-content">
@@ -150,7 +157,8 @@
             </div>
         </div>
     </div>
-</section>
+</section>{{/flip/old}}
+{{#> flip/new}}{{> "flip/home/hero"}}{{/flip/new}}
 
 {{> "topic-rail"}}
 

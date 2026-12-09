@@ -1,0 +1,19 @@
+{{!-- Phone homepage What's new, 2027 design (flip). Approved by Ian Dec 8 with the homepage hero (artifact
+     3pWoULpib7bAfS3W8g2u39): today's structure, the two newest posts, restyled on the hero's dark ground with grain
+     and the faint gradient, the finer hand-drawn circle, framed images, Fell titles, and the badge spires drawn at the
+     foot. Rendered inside the .ae {{#get}} in index.hbs, so posts are the page's newest. The byline and topic markup
+     keep the live hooks (data-byline candidates, data-topic). Styled by css/flip/home-hero.css. --}}
+<section class="hw flip-new" data-flip-prune aria-labelledby="hw-new">
+    <p class="hw-lab" id="hw-new"><span>What&rsquo;s new</span><svg class="hw-circ" viewBox="0 0 240 80" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M 22 50 C 16 22 78 12 122 14 C 178 16 226 28 222 46 C 218 66 154 76 106 72 C 54 68 14 60 26 42 C 34 28 64 24 92 24"/></svg></p>
+    {{#foreach posts limit="2"}}
+    <a class="hw-it{{#unless @first}} hw-it2{{/unless}}" href="{{url}}">
+        {{#unless @first}}<span class="hw-tags card-topic--candidates" data-topic>{{#foreach tags visibility="public"}}<span class="card-topic-tag" data-tag-slug="{{slug}}">{{name}}</span>{{/foreach}}</span>{{/unless}}
+        {{#if feature_image}}<span class="hw-fr"><img src="{{img_url feature_image size="m"}}" alt="" width="600" height="338"{{#unless @first}} loading="lazy"{{/unless}} decoding="async"></span>{{/if}}
+        <h2 class="hw-t">{{title}}</h2>
+        <span class="hw-by">By <span class="byline-inline byline-inline--contributors" data-byline>{{#foreach tags}}<span class="byline-author byline-author--candidate" data-tag-slug="{{slug}}">{{name}}</span>{{/foreach}}</span><span class="byline-inline byline-inline--fallback">{{#primary_author}}{{name}}{{/primary_author}}</span></span>
+        <span class="hw-x">{{#if custom_excerpt}}{{custom_excerpt}}{{else}}{{excerpt words="28"}}{{/if}}</span>
+        <span class="hw-go">Read the essay</span>
+    </a>
+    {{/foreach}}
+    {{> "flip/home/spires-line" cls="hw-sky"}}
+</section>
