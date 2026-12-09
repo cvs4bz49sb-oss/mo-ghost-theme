@@ -28,3 +28,17 @@
     });
   }, { passive: true });
 })();
+
+/* Byline initials: authors without a house portrait get a terra circle with their initials (first and last name,
+   skipping suffixes). Without this script the CSS shows the first letter of the name. */
+(() => {
+  if (!document.documentElement.classList.contains('flip-2027')) return;
+  const skip = /^(jr|sr|ii|iii|iv)\.?$/i;
+  document.querySelectorAll('[data-ah-ini]').forEach((el) => {
+    const words = el.textContent.trim().split(/\s+/).filter((w) => !skip.test(w) && /[A-Za-z]/.test(w));
+    if (!words.length) return;
+    const ini = (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : '')).toUpperCase();
+    el.textContent = ini;
+    el.classList.add('is-set');
+  });
+})();
