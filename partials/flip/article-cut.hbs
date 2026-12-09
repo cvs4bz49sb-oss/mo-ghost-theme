@@ -1,0 +1,13 @@
+{{!-- Byline portrait on the 2027 article header: the house cut-out (head rising over a terra circle), the same
+     files as the 2027 About page. Called inside {{#foreach tags}}, so slug is the current tag. Only the people with
+     a cut-out get one; everyone else gets the text byline. --}}
+{{#match slug "author-jake-meador"}}<span class="ah-cut ah-p-jake" aria-hidden="true"><span class="ah-cut-in"><img src="{{asset "images/flip/about/people/jake-cut.webp"}}" width="420" height="439" alt=""></span></span>
+{{else match slug "author-nadya-williams"}}<span class="ah-cut ah-p-nadya" aria-hidden="true"><span class="ah-cut-in"><img src="{{asset "images/flip/about/people/nadya-cut.webp"}}" width="420" height="491" alt=""></span></span>
+{{else match slug "author-ian-harber"}}<span class="ah-cut ah-p-ian" aria-hidden="true"><span class="ah-cut-in"><img src="{{asset "images/flip/about/people/ian-cut.webp"}}" width="420" height="415" alt=""></span></span>
+{{else match slug "author-mark-kremer"}}<span class="ah-cut ah-p-mark" aria-hidden="true"><span class="ah-cut-in"><img src="{{asset "images/flip/about/people/mark-cut.webp"}}" width="420" height="456" alt=""></span></span>
+{{else match slug "author-samuel-james"}}<span class="ah-cut ah-p-samuel" aria-hidden="true"><span class="ah-cut-in"><img src="{{asset "images/flip/about/people/samuel-cut.webp"}}" width="420" height="382" alt=""></span></span>
+{{else match slug "author-kirsten-sanders"}}<span class="ah-cut ah-p-kirsten" aria-hidden="true"><span class="ah-cut-in"><img src="{{asset "images/flip/about/people/kirsten-cut.webp"}}" width="229" height="223" alt=""></span></span>
+{{else match slug "author-matthew-loftus"}}<span class="ah-cut ah-p-matthew" aria-hidden="true"><span class="ah-cut-in"><img src="{{asset "images/flip/about/people/matthew-cut.webp"}}" width="50" height="65" alt=""></span></span>
+{{else match slug "author-susannah-black-roberts"}}<span class="ah-cut ah-p-susannah" aria-hidden="true"><span class="ah-cut-in"><img src="{{asset "images/flip/about/people/susannah-cut.webp"}}" width="120" height="130" alt=""></span></span>
+{{else match slug "author-tessa-carman"}}<span class="ah-cut ah-p-tessa" aria-hidden="true"><span class="ah-cut-in"><img src="{{asset "images/flip/about/people/tessa-cut.webp"}}" width="420" height="530" alt=""></span></span>
+{{/match}}
