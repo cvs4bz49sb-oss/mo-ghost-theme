@@ -31,14 +31,14 @@ html.flip-2027 .ab-prose p { font-size:19px; line-height:1.65 } html.flip-2027 .
 /* hero */
 html.flip-2027 .ab-hero { position:relative; background:var(--tan) }
 html.flip-2027 .ab-hero::after, html.flip-2027 .ab-name::after, html.flip-2027 .ab-fam::after, html.flip-2027 .ab-join::after { content:""; position:absolute; inset:0; background:url("../../images/flip/tfr/grain.webp") 0 0/1000px 500px; mix-blend-mode:multiply; opacity:.22; pointer-events:none }
-/* Full-bleed band: Oxford from the river fills the width; a tan wash from the right carries the copy and leaves the spires clear. */
-html.flip-2027 .ab-hero-band { position:relative; display:flex; align-items:center; min-height:clamp(560px, calc(100svh - var(--mast) - 76px), 880px); overflow:hidden; isolation:isolate }
-html.flip-2027 .ab .ab-hero-bg { position:absolute; inset:0; z-index:-2; width:100%; height:100%; max-width:none; object-fit:cover; object-position:0% 55% }
-html.flip-2027 .ab-hero-band::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(270deg, rgba(241,224,201,.96) 0%, rgba(241,224,201,.9) 32%, rgba(241,224,201,.6) 45%, rgba(241,224,201,0) 58%) }
-html.flip-2027 .ab-hero-in { position:relative; z-index:1; padding-block:clamp(56px, 7vw, 112px) }
-html.flip-2027 .ab-hero-copy { max-width:min(52%, 700px); margin-left:auto }
-html.flip-2027 .ab-hero h1 { font:400 clamp(40px, 4.7vw, 78px)/1.03 var(--fell); letter-spacing:-.012em }
-html.flip-2027 .ab-hero-sub { margin-top:26px; max-width:31em; font-size:clamp(18px, 1.45vw, 21px); line-height:1.55; color:#3F3936 }
+/* Full-bleed band (Ian picked layout B, Dec 10; mockup MOCA website/previews/about-hero-2026-12): Oxford from the river fills
+   the band, a tan shade rises from the bottom into the index strip (Ian, Dec 10), and the copy sits on it, bottom left. It sits above the grain. */
+html.flip-2027 .ab-hero-band { position:relative; z-index:2; display:flex; align-items:flex-end; min-height:clamp(600px, 90vh, 940px); overflow:hidden; isolation:isolate; color:var(--ink) }
+html.flip-2027 .ab .ab-hero-bg { position:absolute; inset:0; z-index:-2; width:100%; height:100%; max-width:none; object-fit:cover; object-position:30% 100% }
+html.flip-2027 .ab-hero-band::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(241,224,201,0) 50%, rgba(241,224,201,.82) 68%, rgba(241,224,201,.96) 84%, var(--tan) 100%) }
+html.flip-2027 .ab-hero-in { position:relative; z-index:1; padding-block:0 clamp(32px, 4vw, 56px) }
+html.flip-2027 .ab-hero h1 { font:400 clamp(38px, 5vw, 80px)/1.03 var(--fell); letter-spacing:-.012em; text-wrap:balance }
+html.flip-2027 .ab-hero-sub { margin-top:22px; max-width:31em; font-size:clamp(17px, 1.4vw, 20px); line-height:1.55; color:#3F3936 }
 html.flip-2027 .ab-ctas { display:flex; flex-wrap:wrap; align-items:center; gap:14px 26px; margin-top:30px }
 html.flip-2027 .ab-index { position:relative; z-index:1; display:flex; align-items:baseline; gap:24px; padding-top:20px; padding-bottom:22px; border-top:1px solid rgba(45,41,39,.25) }
 html.flip-2027 .ab-est { flex:none; font:400 22px/1 var(--fell); color:var(--deep) }
@@ -287,13 +287,8 @@ html.flip-2027 .ab-give a:hover b { color:var(--deep) }
 
 /* tablet */
 @media (max-width: 899px) {
-  html.flip-2027 .ab-hero-band { display:block; min-height:0 }
-  html.flip-2027 .ab-hero-band::before { display:none }
-  html.flip-2027 .ab .ab-hero-bg { position:relative; z-index:auto; height:auto; aspect-ratio:4 / 3; object-position:55% 55% }
-  html.flip-2027 .ab-hero-in { padding-block:36px 8px } html.flip-2027 .ab-hero-copy { max-width:none; margin-left:0 }
   html.flip-2027 .ab-name-copy, html.flip-2027 .ab-method-in, html.flip-2027 .ab-hold, html.flip-2027 .ab-more-in, html.flip-2027 .ab-mast, html.flip-2027 .ab-contact-in, html.flip-2027 .ab-join-lede { grid-template-columns:minmax(0, 1fr) }
   html.flip-2027 .ab-method h2 { position:static }
-  html.flip-2027 .ab-hero h1 { font-size:7vw }
   html.flip-2027 .ab-fam { min-height:0 }
   html.flip-2027 .ab-fam-in, html.flip-2027 .f-journal .ab-fam-in { grid-template-columns:minmax(0, 1fr) }
   html.flip-2027 .ab-fam-in > .ab-fam-art, html.flip-2027 .ab-fam-in > .ab-count { order:-1 }
@@ -326,7 +321,7 @@ html.flip-2027 .ab-give a:hover b { color:var(--deep) }
   html.flip-2027 .ab-count b { font-size:64px }
   html.flip-2027 .ab-q-lead .ab-engrave { width:80px; height:100px }
   html.flip-2027 .ab-credit { position:relative; right:auto; bottom:auto; padding:28px var(--g) 0; z-index:2 }
-  html.flip-2027 .ab-hero h1 { font-size:8.6vw } html.flip-2027 .ab-join h2 { font-size:7.9vw }
+  html.flip-2027 .ab-hero-band { min-height:0; display:block; padding-top:62vw } html.flip-2027 .ab .ab-hero-bg { height:auto; aspect-ratio:3 / 2; object-position:22% 70% } html.flip-2027 .ab-hero-band::before { background:linear-gradient(180deg, rgba(241,224,201,0) calc(62vw - 70px), var(--tan) 62vw) } html.flip-2027 .ab-join h2 { font-size:7.9vw }
   
 }
 /* House photo frame (Ian's brand rule, Dec 4 2026). No photograph sits as a plain square:
