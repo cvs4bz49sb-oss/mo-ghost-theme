@@ -1,11 +1,5 @@
 {
  "_about": "Art and logos for the Jan 1 2027 Daily Liturgy pages (custom-daily-liturgy.hbs, custom-daily-liturgy-reader.hbs). Copied from the approved mockups in MOCA website/previews/brand-landing-2026-12/daily-liturgy*/img; season art from communications/social/daily-liturgy-brand-suite/src/art/SOURCES-church-year.json. Nothing is tinted.",
- "church-bell.webp": {
-  "work": "Master Marcus, church bell, North Italian, about 1411, bronze",
-  "holder": "The Metropolitan Museum of Art 1980.542",
-  "license": "Open Access (CC0)",
-  "treatment": "cut out with Apple Vision"
- },
  "bening-hours.webp": {
   "work": "Simon Bening, Book of Hours, Bruges, about 1530-35",
   "holder": "The Met, The Cloisters Collection 2015.706",

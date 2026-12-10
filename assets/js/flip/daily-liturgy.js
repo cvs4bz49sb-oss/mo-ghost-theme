@@ -301,10 +301,10 @@
   addEventListener("resize", () => { if (innerWidth !== lastW) { lastW = innerWidth; run(); } });
 
   // ── Scroll-linked: dawn on the horizon, the book settling, the candle walking to today ──
-  const hero = $(".fdl-hero"), bell = $(".fdl-bell"), book = $(".fdl-hours img"), candle = $(".fdl-candle"), stripWrap = $(".fdl-strip-wrap");
+  const hero = $(".fdl-hero"), book = $(".fdl-hours img"), candle = $(".fdl-candle"), stripWrap = $(".fdl-strip-wrap");
   const P0 = 0.4;
   const items = [
-    { target: () => clamp(P0 + scrollY / (hero.offsetHeight * 0.75)), draw(p) { hero.style.setProperty("--p", p.toFixed(4)); bell.style.transform = `translate3d(0,${((1 - p) * 4).toFixed(2)}%,0)`; } },
+    { target: () => clamp(P0 + scrollY / (hero.offsetHeight * 0.75)), draw(p) { hero.style.setProperty("--p", p.toFixed(4)); } },
     { target() { const r = book.parentElement.getBoundingClientRect(); return clamp((innerHeight - r.top) / (innerHeight * 0.8)); }, draw(p) { book.style.transform = `translate3d(0,${((1 - p) * 26).toFixed(2)}%,0) rotate(${((1 - p) * 7 - 2).toFixed(2)}deg)`; } },
     { target() { const r = stripWrap.getBoundingClientRect(); return clamp((innerHeight - r.top) / (innerHeight * 0.7)); }, draw(p) { const x = candleX ? candleX() : 0, half = candle.offsetWidth / 2; candle.style.left = `${Math.max(half - 6, x * p).toFixed(1)}px`; } },
   ];
