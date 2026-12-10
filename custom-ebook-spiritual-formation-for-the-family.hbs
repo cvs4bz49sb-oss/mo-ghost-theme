@@ -12,17 +12,33 @@
      Free signup → label ebook:spiritual-formation-for-the-family →
      access to this ebook only. --}}
 
-<main class="ebook-page">
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-ebooks.css"}}&amp;frv=1475973be65d2249" />{{/flip/new}}
+<main class="ebook-page pg27">
+
+  {{#> flip/new}}
+  <header class="hero eb-band flip-new">
+    <div class="container eb-band-in">
+      <div class="eb-band-hd">
+        <h1 class="hero-headline">Forming Christian households.</h1>
+        <p class="hero-sub">Practices and convictions for parents and spouses building lives of faith together across rhythms, screens, schools, and Sundays.</p>
+        {{#if @member}}<a class="btn eb-band-cta" href="/ebook/spiritual-formation-for-the-family/read/">Open the Ebook</a>{{else}}<a class="btn eb-band-cta" href="#ebook-signup">Read it free</a>{{/if}}
+      </div>
+      <div class="eb-art" aria-hidden="true"><span class="lib-ecover lib-ecover--terracotta"><span class="lib-ecover-mast">Mere Orthodoxy</span><span class="lib-ecover-title">Spiritual Formation for the Family</span><span class="lib-ecover-foot">9 essays</span></span></div>
+    </div>
+  </header>
+  {{/flip/new}}
 
   <section class="hero ebook-hero">
     <div class="container">
       <div class="ebook-hero-grid">
         <div class="ebook-hero-content">
+          {{#> flip/old}}<div class="flip-old">
           <p class="hero-kicker"><span class="dot"></span> A Mere Orthodoxy Ebook</p>
           <h1 class="hero-headline ebook-hero-headline">
             Forming Christian <span class="highlight"><em>households</em></span>.
           </h1>
           <p class="hero-sub">Practices and convictions for parents and spouses building lives of faith together — across rhythms, screens, schools, and Sundays.</p>
+          </div>{{/flip/old}}
 
           <div class="ebook-hero-meta">
             <p class="ebook-meta-row"><span class="eyebrow">For</span> Parents, spouses, and household leaders.</p>
@@ -30,8 +46,14 @@
           </div>
 
           <div class="ebook-hero-prose">
+            {{#> flip/old}}<div class="flip-old">
             <p>Christian formation doesn't happen at church. It happens at the dinner table, in the car line, in the small choices of an ordinary Tuesday. The household is the first and most decisive school of the soul — and most of us have never been taught to lead one as such.</p>
             <p><em>Spiritual Formation for the Family</em> is a practical book for parents and spouses who want their homes to form the people inside them — not by accident, but on purpose. Liturgies, decisions, and convictions you can actually live.</p>
+            </div>{{/flip/old}}
+            {{#> flip/new}}<div class="flip-new">
+            <p>Christian formation doesn't happen at church. It happens at the dinner table, in the car line, in the small choices of an ordinary Tuesday. The household is the first and most decisive school of the soul. Most of us have never been taught to lead one as such.</p>
+            <p>Spiritual Formation for the Family is a practical book for parents and spouses who want their homes to form the people inside them not by accident but on purpose. Liturgies, decisions, and convictions you can actually live.</p>
+            </div>{{/flip/new}}
           </div>
         </div>
 

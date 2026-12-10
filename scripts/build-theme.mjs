@@ -257,11 +257,12 @@ for (const sheet of STYLESHEETS) {
 // readers on an old copy, or on a truncated one: on Dec 10 Cloudflare served a cut-off screen.min.css (493 KB of
 // 607 KB) and every rule after the cut, the Home Screen strip's among them, vanished site-wide.
 const { createHash } = await import("node:crypto");
-// Built files and the app chrome stylesheets (css/app-*.css), which every page loads.
+// Built files, the app chrome stylesheets (css/app-*.css), which every page loads, and the 2027 stylesheets (css/flip/*.css).
 const builtHash = {};
 const hashOf = async (rel) => createHash("sha256").update(await fs.readFile(path.join(REPO, "assets", rel))).digest("hex").slice(0, 16);
 for (const name of await fs.readdir(BUILT)) if (/\.(css|js)$/.test(name)) builtHash[`built/${name}`] = await hashOf(`built/${name}`);
 for (const name of await fs.readdir(path.join(REPO, "assets/css"))) if (/^app-.*\.css$/.test(name)) builtHash[`css/${name}`] = await hashOf(`css/${name}`);
+for (const name of await fs.readdir(path.join(REPO, "assets/css/flip"))) if (name.endsWith(".css")) builtHash[`css/flip/${name}`] = await hashOf(`css/flip/${name}`);
 const STAMP = /((?:href|src)="\{\{asset "((?:built|css)\/[^"]+)"\}\})(?:&amp;frv=[0-9a-f]+)?"/g;
 const templates = [];
 for (const dir of [REPO, path.join(REPO, "partials")]) {

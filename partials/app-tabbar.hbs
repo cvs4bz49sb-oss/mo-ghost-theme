@@ -9,7 +9,7 @@
      layout, which renders after the moHead block is printed, so the stylesheet is linked here, just above the bar.
      Chrome and Safari hold back what follows a body stylesheet until it loads, so the bar does not paint in the old style
      first. The foundation may move this link into default.hbs's head block, inside flip/new, and delete it here. --}}
-{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tabbar.css"}}">{{/flip/new}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tabbar.css"}}&amp;frv=f6f4eebf0e9ee159">{{/flip/new}}
 <div class="app-tabbar-space" aria-hidden="true"></div>
 <nav class="app-tabbar" aria-label="Sections" data-app-tabbar data-keep-href>
     <a class="app-tab" href="/" data-app-tab="/archive/ /tag/" data-app-tab-home data-hm-goal="app-tab-essays">

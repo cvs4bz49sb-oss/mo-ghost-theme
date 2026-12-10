@@ -11,7 +11,8 @@
 {{!-- /dashboard/replays/ — paid-only video replay library for past
      events. Gating mirrors other dashboard pages. --}}
 
-<main class="dashboard">
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-dashboard.css"}}&amp;frv=4746304482e8a4b5" />{{/flip/new}}
+<main class="dashboard pg27">
 
   {{#unless @member}}
     <section class="hero dashboard-hero">
