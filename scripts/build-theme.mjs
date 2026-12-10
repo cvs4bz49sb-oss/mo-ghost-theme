@@ -144,6 +144,7 @@ const BUNDLES = [
       "assets/js/article-pdf.js",
       "assets/js/article-gift.js",
       "assets/js/article-share.js",
+      "assets/js/article-verse.js",
     ],
   },
 ];
