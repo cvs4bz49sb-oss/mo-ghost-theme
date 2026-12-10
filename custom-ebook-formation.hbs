@@ -12,18 +12,33 @@
      Free signup → label ebook:formation →
      access to this ebook only. --}}
 
-{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" />{{/flip/new}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-ebooks.css"}}&amp;frv=1475973be65d2249" />{{/flip/new}}
 <main class="ebook-page pg27">
+
+  {{#> flip/new}}
+  <header class="hero eb-band flip-new">
+    <div class="container eb-band-in">
+      <div class="eb-band-hd">
+        <h1 class="hero-headline">What it means to be formed in Christ.</h1>
+        <p class="hero-sub">Eleven essays on Christian formation across theology, pastoral care, work, technology, the body, and the life of the mind.</p>
+        {{#if @member}}<a class="btn eb-band-cta" href="/ebook/formation/read/">Open the Ebook</a>{{else}}<a class="btn eb-band-cta" href="#ebook-signup">Read it free</a>{{/if}}
+      </div>
+      <div class="eb-art" aria-hidden="true"><span class="lib-ecover lib-ecover--cream"><span class="lib-ecover-mast">Mere Orthodoxy</span><span class="lib-ecover-title">Christian Formation in the Modern World</span><span class="lib-ecover-foot">11 essays</span></span></div>
+    </div>
+  </header>
+  {{/flip/new}}
 
   <section class="hero ebook-hero">
     <div class="container">
       <div class="ebook-hero-grid">
         <div class="ebook-hero-content">
+          {{#> flip/old}}<div class="flip-old">
           <p class="hero-kicker"><span class="dot"></span> A Mere Orthodoxy Ebook</p>
           <h1 class="hero-headline ebook-hero-headline">
             What it means to be <span class="highlight"><em>formed in Christ</em></span>.
           </h1>
           <p class="hero-sub">Eleven essays on Christian formation across theology, pastoral care, work, technology, the body, and the life of the mind.</p>
+          </div>{{/flip/old}}
 
           <div class="ebook-hero-meta">
             <p class="ebook-meta-row"><span class="eyebrow">For</span> Pastors, teachers, and Christians who want to grow.</p>
