@@ -14,6 +14,7 @@
   if (!page || !root.classList.contains("flip-2027")) return;
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const phone = window.matchMedia("(max-width: 560px)");
   const head = document.querySelector(".site-header");
   const bands = page.querySelectorAll(".ab-fam");
   const track = page.querySelector(".ab-name-track");
@@ -40,7 +41,8 @@
 
   function onScroll() {
     let p = 1;
-    if (!reduce) {
+    // Phones get the finished name without the scroll run (Ian, Dec 10), as reduced motion does.
+    if (!reduce && !phone.matches) {
       const r = track.getBoundingClientRect();
       const stage = track.firstElementChild.offsetHeight;
       p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - stage) * 1.25));
