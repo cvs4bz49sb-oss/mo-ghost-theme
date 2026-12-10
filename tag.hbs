@@ -7,7 +7,9 @@
      for this tag archive and must be iterated OUTSIDE the tag
      block. --}}
 
-<div class="tag-page" data-tag-slug="{{#tag}}{{slug}}{{/tag}}">
+{{!-- 2027 design (flip): topic pages wear the shared page skin (css/flip/pages.css) plus css/flip/pg-tail.css. The
+     topic header becomes the evening band; the author- branch is the contributor page and is left alone here. --}}
+<div class="tag-page{{#tag}}{{#match slug "~^" "author-"}}{{else}} pg27{{/match}}{{/tag}}" data-tag-slug="{{#tag}}{{slug}}{{/tag}}">
 
     {{#tag}}
     {{!-- SEO audit 2026-09-22 (M3): both headers used to render on every
@@ -42,7 +44,9 @@
     {{/flip/old}}
     {{#> flip/new}}<script src="{{asset "js/flip/prune.js"}}"></script>{{/flip/new}}
     {{else}}
-    <header class="archive-header tag-page-archive">
+    {{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-tail.css"}}&amp;frv=c2b163241e6c7e8e" />{{/flip/new}}
+    {{#> flip/old}}
+    <header class="archive-header tag-page-archive flip-old">
         <div class="archive-header-inner">
             <p class="eyebrow">Filed under</p>
             <h1><em>{{name}}</em></h1>
@@ -51,6 +55,15 @@
             {{/if}}
         </div>
     </header>
+    {{/flip/old}}
+    {{#> flip/new}}
+    <section class="hero tl-hero flip-new">
+        <div class="container">
+            <h1 class="hero-headline">{{name}}</h1>
+            {{#if description}}<p class="hero-sub">{{description}}</p>{{/if}}
+        </div>
+    </section>
+    {{/flip/new}}
     {{/match}}
     {{/tag}}
 

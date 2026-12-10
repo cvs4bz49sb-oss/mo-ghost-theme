@@ -8,6 +8,7 @@
 <meta name="twitter:title" content="Complete Your Membership" />
 <meta name="twitter:description" content="Add the print journal, the ebook library, audio essays, and the full member archive to your Mere Orthodoxy subscription." />
 {{/contentFor}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-tail.css"}}&amp;frv=c2b163241e6c7e8e" />{{/flip/new}}
 {{!-- /complete-membership/ — where a new Member lands after Portal checkout.
 
      One flow, one screen at a time, sharing the engine and the styles with
@@ -37,7 +38,7 @@
 {{#match @member.status "free"}}
   {{!-- Free subscribers don't get the print journal, and they answered the
        six base questions on /welcome/ already. Nothing to ask. --}}
-  <main class="membership membership-support">
+  <main class="membership membership-support pg27">
     <section class="page-hero">
       <div class="container">
         <p class="eyebrow">Welcome to Mere Orthodoxy</p>
@@ -53,7 +54,7 @@
 {{else}}
 {{#if @member}}
 
-<main class="welcome-page">
+<main class="welcome-page pg27">
   <div class="container container-narrow">
 
     <form class="welcome" data-welcome novalidate
@@ -478,7 +479,7 @@
 </main>
 
 {{else}}
-  <main class="membership membership-support">
+  <main class="membership membership-support pg27">
     <section class="form-section">
       <div class="container">
         <div class="empty-state">

@@ -27,7 +27,8 @@
      Annual is featured: in year one monthly costs $0 + 11 x $10 = $110
      against $90. --}}
 
-<main class="membership membership-support welcome-back-page">
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-tail.css"}}&amp;frv=c2b163241e6c7e8e" />{{/flip/new}}
+<main class="membership membership-support welcome-back-page pg27">
 
   <section class="page-hero">
     <div class="container">
@@ -65,7 +66,7 @@
           <p class="card-subtext">Then $10 a month.</p>
           <p class="card-pitch">The same membership, paid month to month.</p>
           <a class="btn btn-pill btn-primary" href="/welcome-back-monthly" data-hm-goal="winback-monthly">Start with a free month</a>
-          <p class="btn-tagline">Cancel anytime</p>
+          {{#> flip/old}}<p class="btn-tagline flip-old">Cancel anytime</p>{{/flip/old}}
         </article>
 
         <article class="card card-member is-featured" data-card-cta data-hm-goal="winback-annual-card">
@@ -79,7 +80,7 @@
           <p class="card-subtext">Then $100 a year.</p>
           <p class="card-pitch">Four issues of the print journal. $20 less than a first year on monthly.</p>
           <a class="btn btn-solid btn-pill btn-primary" href="/welcome-back-annual" data-hm-goal="winback-annual">Rejoin for $90</a>
-          <p class="btn-tagline">Cancel anytime</p>
+          {{#> flip/old}}<p class="btn-tagline flip-old">Cancel anytime</p>{{/flip/old}}
         </article>
       </div>
 

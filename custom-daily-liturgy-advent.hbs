@@ -36,7 +36,8 @@
      The photograph is Unsplash (free licence). Credit is in the README
      of the ad project, not on the page. --}}
 
-<main class="daily-liturgy-page dla-page">
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pg-tail.css"}}&amp;frv=c2b163241e6c7e8e" />{{/flip/new}}
+<main class="pg27 pg-dl daily-liturgy-page dla-page">
 
   <section class="dla-hero" aria-labelledby="dla-title">
     <picture class="dla-hero-media">
@@ -72,7 +73,7 @@
           <button type="submit" class="btn dla-submit">Sign up free</button>
           <p class="dl-form-status" data-form-status role="status" aria-live="polite"></p>
         </form>
-        <p class="dl-form-fine">Free. One short email each morning, Monday through Saturday. Unsubscribe anytime.</p>
+        <p class="dl-form-fine">Free. One short email each morning, Monday through Saturday.{{#> flip/old}}<span class="flip-old"> Unsubscribe anytime.</span>{{/flip/old}}</p>
         {{!-- Shown by CSS only after a successful signup (it replaces the form
              with .site-form-success): the date, and the podcast path. --}}
         <div class="dla-after">

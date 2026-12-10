@@ -1,0 +1,263 @@
+/* The 2027 skin for the long tail of reader pages that css/flip/pages.css does not finish on its own: topic pages,
+   the archive, search, listen, the generic Ghost page, the error page, contact, donate, store, sponsorship, privacy
+   and the membership flows. Loaded after pages.css inside {{#> flip/new}}; every rule sits under html.flip-2027 .pg27,
+   so the public page and the old view are untouched. Same tokens as pages.css (--pg-*). */
+
+/* The same tokens as pages.css, so the Daily Liturgy pages, which load this file without pages.css, have them. */
+html.flip-2027 .pg27 {
+  --pg-ink: #2D2927; --pg-soft: #4A423D; --pg-mute: #6B615A; --pg-label: #8F857C;
+  --pg-paper: #F6F3EE; --pg-line: rgba(45, 41, 39, .16); --pg-clay: #A94A30; --pg-clay-dk: #8F3D27; --pg-band-ink: #F3EBE0;
+  --pg-fell: "IM Fell Great Primer", Georgia, serif; --pg-serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+}
+
+/* ---- Listings: topic pages and the archive keep Home's entries (Fell titles, no italics) on warm paper ---------- */
+html.flip-2027 .pg27 .tl-hero .hero-headline { max-width: 18ch }
+html.flip-2027 .pg27 :is(.archive-body, .archive-listing) { padding: clamp(40px, 5vw, 64px) 0 clamp(64px, 8vw, 96px); background: var(--pg-paper) }
+html.flip-2027 .pg27 .week-grid::before { background: var(--pg-line) }
+html.flip-2027 .pg27 .entry:nth-child(n+3) { border-top-color: var(--pg-line) }
+html.flip-2027 .pg27 .entry-plate { border-color: rgba(45, 41, 39, .14); border-radius: 6px; box-shadow: none }
+html.flip-2027 .pg27 .entry-plate-inner { border-radius: 3px }
+html.flip-2027 .pg27 .entry-topic { color: var(--pg-clay) }
+html.flip-2027 .pg27 .entry-title { font-style: normal; color: var(--pg-ink) }
+html.flip-2027 .pg27 .entry:hover .entry-title { color: var(--pg-clay) }
+html.flip-2027 .pg27 .entry-excerpt { color: var(--pg-soft) }
+html.flip-2027 .pg27 .entry-meta { border-top-color: var(--pg-line) }
+html.flip-2027 .pg27 .entry-byline em { font: 600 14px/1.3 var(--pg-serif); font-style: normal }
+html.flip-2027 .pg27 .entry-date { color: var(--pg-mute) }
+
+/* Pagination: counts in Source Serif, plain words, no small caps. */
+html.flip-2027 .pg27 .pagination { border-top-color: var(--pg-line); color: var(--pg-mute); font: 600 14px/1.3 var(--pg-serif); letter-spacing: 0; text-transform: none; font-variant: normal }
+html.flip-2027 .pg27 .pagination a { color: var(--pg-clay) }
+html.flip-2027 .pg27 .pagination a:hover { color: var(--pg-clay-dk); text-decoration: underline; text-decoration-color: #EE7D51 }
+html.flip-2027 .pg27 .pagination :is(.pagination-current, .pagination-num, .pagination-ellipsis) { font: 400 16px/1.3 var(--pg-serif); font-style: normal; letter-spacing: 0 }
+html.flip-2027 .pg27 .pagination .pagination-current { color: var(--pg-ink); font-weight: 600 }
+html.flip-2027 .pg27 .archive-curious-btn {
+  padding: 0; border: 0; border-radius: 0; background: none; color: var(--pg-clay);
+  font: 600 15px/1.3 var(--pg-serif); letter-spacing: 0; text-transform: none;
+  text-decoration: underline; text-decoration-color: #EE7D51; text-decoration-thickness: 2px; text-underline-offset: 5px;
+}
+html.flip-2027 .pg27 .archive-curious-btn:hover { background: none; color: var(--pg-clay-dk) }
+
+/* ---- Search (/search/): the band holds the title and the field; the finder below stays a Source Serif working
+   surface, with Fell only for its section heads. Type labels lose their boxes. ----------------------------------- */
+html.flip-2027 .pg27.search-page { background: var(--pg-paper) }
+html.flip-2027 .pg27 .sp-hero { padding-bottom: clamp(112px, 11vw, 150px) }
+html.flip-2027 .pg27 .sp-title { margin: 0 0 26px; color: var(--pg-band-ink); font: 400 clamp(44px, 5vw, 64px)/1.02 var(--pg-fell); letter-spacing: -.01em }
+html.flip-2027 .pg27 .sp-form { max-width: 760px; padding: 6px 6px 6px 18px; border-radius: 4px; background: #FBF8F3 }
+html.flip-2027 .pg27 .sp-form:focus-within { outline: 2px solid #EE7D51 }
+html.flip-2027 .pg27 .sp-form input { color: var(--pg-ink); font: 400 19px/1.3 var(--pg-serif) }
+html.flip-2027 .pg27 .sp-form input:focus-visible { outline: none }
+/* pages.css makes every .btn inline-flex; the filter toggle only shows on narrow screens (screen.css, 900px). */
+html.flip-2027 .pg27 .sp-filter-toggle { display: none }
+@media (max-width: 900px) { html.flip-2027 .pg27 .sp-filter-toggle { display: inline-flex; min-height: 44px } }
+html.flip-2027 .pg27 .sp-stats { color: rgba(243, 235, 224, .7) }
+html.flip-2027 .pg27 .sp-section-head { border-bottom-color: var(--pg-line) }
+html.flip-2027 .pg27 .sp-section-title { color: var(--pg-ink); font: 400 30px/1.1 var(--pg-fell) }
+html.flip-2027 .pg27 :is(.sp-section-link, .sp-tile-essay .sp-kicker-topics) { color: var(--pg-clay) }
+html.flip-2027 .pg27 .sp-type { padding: 0; border: 0; border-radius: 0; background: none; letter-spacing: .12em }
+html.flip-2027 .pg27 .sp-type-essay { color: var(--pg-clay) }
+html.flip-2027 .pg27 .sp-type-podcast { color: var(--pg-ink) }
+html.flip-2027 .pg27 :is(.sp-tile-essay-image, .sp-show-cover, .sp-essay-image, .sp-match-image) { border: 1px solid rgba(45, 41, 39, .14); padding: 4px; background: #fff; border-radius: 6px }
+html.flip-2027 .pg27 :is(.sp-tile-essay-image, .sp-show-cover, .sp-essay-image, .sp-match-image) img { border-radius: 3px }
+html.flip-2027 .pg27 .sp-show { background: transparent; border-color: var(--pg-line) }
+html.flip-2027 .pg27 .sp-year:hover .sp-year-bar { background: var(--pg-clay) }
+@media (max-width: 840px) {
+  html.flip-2027 .pg27 .sp-title { font-size: clamp(38px, 10vw, 48px); margin-bottom: 18px }
+}
+
+/* ---- Generic Ghost page (page.hbs): band, then the feature image whole in a thin frame, then the body. --------- */
+html.flip-2027 .pg27.pg-generic { background: var(--pg-paper) }
+html.flip-2027 .pg27 .pg-hero .hero-headline { max-width: 20ch }
+html.flip-2027 .pg27 .pg-feat { max-width: 960px; margin: clamp(32px, 5vw, 56px) auto 0; padding: 0 24px }
+html.flip-2027 .pg27 .pg-frame { display: block; padding: 6px; border: 1px solid rgba(45, 41, 39, .16); border-radius: 8px; background: #fff }
+html.flip-2027 .pg27 .pg-frame img { display: block; width: 100%; height: auto; border-radius: 4px }
+html.flip-2027 .pg27.pg-generic .article-body { background: transparent }
+html.flip-2027 .pg27.pg-generic .article-content :is(h2, h3, h4) { color: var(--pg-ink); font-family: var(--pg-fell); font-weight: 400; font-style: normal }
+/* The essay page's 2027 drop cap is roman Fell; the old one is an italic initial. Pages take the essay's roman one. */
+html.flip-2027 .pg27.pg-generic .article-content > p:first-of-type::first-letter {
+  float: left; margin: 0; padding: .06em .09em 0 0; color: inherit; font: 400 4.1em/.78 var(--pg-fell); font-style: normal
+}
+html.flip-2027 .pg27.pg-generic .article-content blockquote::before { font-style: normal }
+
+/* ---- Bands whose title and dek carry a page's own class ------------------------------------------------------ */
+html.flip-2027 .pg27 :is(.contact-page-headline, .privacy-headline, .sponsorship-headline) {
+  margin: 0 0 24px; max-width: 16ch; color: var(--pg-band-ink); font: 400 clamp(48px, 6vw, 84px)/1 var(--pg-fell); letter-spacing: -.01em; text-wrap: balance;
+}
+html.flip-2027 .pg27 :is(.contact-page-sub, .privacy-sub, .sponsorship-sub) { max-width: 40ch; margin: 0; color: rgba(243, 235, 224, .74); font: 400 20px/1.55 var(--pg-serif) }
+html.flip-2027 .pg27 :is(.contact-page-hero, .privacy-hero, .sponsorship-hero, .store-hero) .container { text-align: left }
+@media (max-width: 840px) {
+  html.flip-2027 .pg27 :is(.contact-page-headline, .privacy-headline, .sponsorship-headline) { font-size: clamp(42px, 11vw, 56px); margin-bottom: 18px }
+  html.flip-2027 .pg27 :is(.contact-page-sub, .privacy-sub, .sponsorship-sub) { font-size: 18px }
+}
+
+/* ---- The evening band for headers that are not .hero (same paint as pages.css) ----------------------------- */
+html.flip-2027 .pg27 :is(.listen-hero, .pg-band, .org-hero) {
+  position: relative; overflow: hidden; isolation: isolate; color: var(--pg-band-ink);
+  background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%);
+}
+/* pages.css paints every non-.hero section paper; a band section outranks it. */
+html.flip-2027 .pg27 > section:is(.pg-band, .org-hero) { background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%) }
+html.flip-2027 .pg27 :is(.listen-hero, .pg-band, .org-hero)::before {
+  content: ""; position: absolute; inset: auto 56px 0 auto; top: auto; z-index: 0; width: 300px; height: 235px;
+  border-radius: 0; background: url("../../images/flip/article/spires.svg") no-repeat right bottom / contain; pointer-events: none;
+}
+html.flip-2027 .pg27 :is(.listen-hero, .pg-band, .org-hero)::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .35; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html.flip-2027 .pg27 :is(.listen-hero, .pg-band, .org-hero) > * { position: relative; z-index: 1 }
+@media (max-width: 840px) {
+  html.flip-2027 .pg27 :is(.listen-hero, .pg-band, .org-hero)::before { right: 14px; width: 150px; height: 118px }
+}
+
+/* ---- Listen (/listen/): the band carries the three covers; shows below on paper, names in Fell. --------------- */
+html.flip-2027 .pg27.listen-page { background: var(--pg-paper) }
+html.flip-2027 .pg27 .listen-hero { padding: clamp(44px, 6vw, 80px) 0 clamp(120px, 12vw, 160px) }
+html.flip-2027 .pg27 .listen-hero .app-k { color: rgba(243, 235, 224, .6); font: 600 12px/1.3 var(--pg-serif); letter-spacing: .22em }
+html.flip-2027 .pg27 .listen-hero .app-t { margin-top: 14px; color: var(--pg-band-ink); font: 400 clamp(44px, 5.4vw, 72px)/1.02 var(--pg-fell); letter-spacing: -.01em }
+html.flip-2027 .pg27 .listen-hero .app-s { margin-top: 16px; max-width: 40ch; color: rgba(243, 235, 224, .74); font: 400 19px/1.55 var(--pg-serif) }
+html.flip-2027 .pg27 .listen-hero .listen-cover { color: var(--pg-band-ink) }
+html.flip-2027 .pg27 .listen-cover-plate { border-color: rgba(243, 235, 224, .2); border-radius: 6px }
+html.flip-2027 .pg27 .listen-show { border-top-color: var(--pg-ink) }
+html.flip-2027 .pg27 .listen-show-plate { border-color: rgba(45, 41, 39, .16); box-shadow: none }
+html.flip-2027 .pg27 .listen-show-t { font: 400 28px/1.1 var(--pg-fell) }
+html.flip-2027 .pg27 .listen-show-d { color: var(--pg-mute) }
+html.flip-2027 .pg27 :is(.listen-fallback, .listen-ep) { border-top-color: var(--pg-line) }
+html.flip-2027 .pg27 .listen-ep:hover .listen-play { background: var(--pg-clay); border-color: var(--pg-clay); color: #FFF8F0 }
+@media (max-width: 840px) {
+  html.flip-2027 .pg27 .listen-hero { padding: 36px 0 100px }
+  html.flip-2027 .pg27 .listen-hero .app-t { font-size: clamp(40px, 11vw, 52px) }
+}
+
+/* ---- Contact (/contact/): band aligned to the body's 1040px grid, left-set like every other band. ------------- */
+html.flip-2027 .pg27 .contact-page-hero .container { max-width: 1096px }
+html.flip-2027 .pg27 .contact-page-left .flourish + .contact-section { margin-top: 24px }
+html.flip-2027 .pg27 .contact-section .eyebrow { margin-bottom: 6px }
+html.flip-2027 .pg27 .contact-section a { color: var(--pg-clay); border-bottom-color: rgba(169, 74, 48, .35) }
+html.flip-2027 .pg27 .contact-panel-heading { color: var(--pg-ink); font-family: var(--pg-fell) }
+
+/* ---- Privacy (/privacy/): band set to the text column; the date line is plain. ------------------------------- */
+html.flip-2027 .pg27 .privacy-hero .container { max-width: 720px }
+html.flip-2027 .pg27 .privacy-sub { font-size: 17px; letter-spacing: 0; text-transform: none }
+html.flip-2027 .pg27 .privacy-heading { font-style: normal }
+
+/* ---- Sponsorship (/sponsorship/): band on the body's container; no italic notes; quieter card edges. ----------- */
+html.flip-2027 .pg27 .sponsorship-hero .container { max-width: 1180px }
+html.flip-2027 .pg27 .sponsorship-sub { max-width: 34ch }
+html.flip-2027 .pg27 :is(.stats-note, .sponsor-schedule-empty) { font-style: normal }
+html.flip-2027 .pg27 .stat-number { color: var(--pg-clay) }
+html.flip-2027 .pg27 .sponsor-category { border-color: rgba(45, 41, 39, .16); border-radius: 8px; box-shadow: none }
+html.flip-2027 .pg27 .sponsor-category-header { border-bottom-color: var(--pg-line) }
+
+/* ---- Store (/store/): band on the 880px product column; the issue on paper with a hairline, cover framed whole. */
+html.flip-2027 .pg27 .store-hero .container { max-width: 936px }
+html.flip-2027 .pg27 .store-body { padding: clamp(40px, 5vw, 64px) 0 clamp(64px, 8vw, 96px) }
+html.flip-2027 .pg27 .store-item { border-color: rgba(45, 41, 39, .16); border-radius: 8px; background: #FBF8F3 }
+html.flip-2027 .pg27 .store-item-cover { padding: 6px; border: 1px solid rgba(45, 41, 39, .16); border-radius: 8px; background: #fff }
+html.flip-2027 .pg27 .store-item-image { border-radius: 4px; box-shadow: none }
+html.flip-2027 .pg27 .store-item-title { font-size: clamp(32px, 3.4vw, 40px) }
+html.flip-2027 .pg27 .store-note { font-style: normal; font-size: 15px }
+html.flip-2027 .pg27 .store-note a { text-decoration-color: #EE7D51 }
+html.flip-2027 .pg27 .sponsorship-form-header .eyebrow { display: none }
+
+/* ---- Error page (error.hbs): the whole message sits in the band; the status code is a plain label. ------------ */
+html.flip-2027 .pg27 .error-section { padding: clamp(64px, 8vw, 112px) 0 clamp(150px, 15vw, 200px); text-align: left }
+html.flip-2027 .pg27 .error-inner { max-width: 1180px }
+html.flip-2027 .pg27 .error-numeral { margin: 0 0 22px; color: rgba(243, 235, 224, .6); font: 600 12px/1.3 var(--pg-serif); letter-spacing: .22em }
+html.flip-2027 .pg27 .error-title { max-width: 18ch; margin: 0 0 24px; color: var(--pg-band-ink); font: 400 clamp(44px, 5.6vw, 76px)/1.02 var(--pg-fell); letter-spacing: -.01em; text-wrap: balance }
+html.flip-2027 .pg27 .error-message { max-width: 44ch; color: rgba(243, 235, 224, .74); font: 400 20px/1.55 var(--pg-serif) }
+html.flip-2027 .pg27 .error-section .hero-ctas { justify-content: flex-start !important }
+@media (max-width: 840px) {
+  html.flip-2027 .pg27 .error-section { padding: 48px 0 120px }
+  html.flip-2027 .pg27 .error-title { font-size: clamp(38px, 10vw, 50px) }
+  html.flip-2027 .pg27 .error-message { font-size: 18px }
+}
+
+/* ---- Membership flows: welcome-back, offers, manage, email preferences, migrate, complete-membership, the
+   organization pages. The dark page hero becomes the evening band; nothing is italic; plan names in Fell, prices in
+   Source Serif; one clay button per choice and the rest outlined. ------------------------------------------------ */
+html.flip-2027 .pg27, html.flip-2027 .pg27 :is(*, *::before, *::after) { font-style: normal !important }
+html.flip-2027 .pg27 :is(.btn-outline, .btn-dark):not(.btn-solid) { background: transparent; color: var(--pg-ink); box-shadow: inset 0 0 0 1px rgba(45, 41, 39, .4) }
+html.flip-2027 .pg27 :is(.btn-outline, .btn-dark):not(.btn-solid):hover { background: transparent; color: var(--pg-clay); box-shadow: inset 0 0 0 1px var(--pg-clay) }
+html.flip-2027 .pg27.membership-support .page-hero {
+  position: relative; overflow: hidden; isolation: isolate; padding: clamp(56px, 7vw, 96px) 0 clamp(124px, 12vw, 164px);
+  background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%); color: var(--pg-band-ink);
+}
+html.flip-2027 .pg27.membership-support .page-hero::before {
+  content: ""; position: absolute; inset: auto 56px 0 auto; z-index: 0; width: 300px; height: 235px;
+  background: url("../../images/flip/article/spires.svg") no-repeat right bottom / contain; pointer-events: none;
+}
+html.flip-2027 .pg27.membership-support .page-hero > * { position: relative; z-index: 1 }
+html.flip-2027 .pg27.membership-support .page-hero .container { max-width: 1180px }
+html.flip-2027 .pg27.membership-support .page-hero .eyebrow { margin: 0 0 20px; color: rgba(243, 235, 224, .6) }
+html.flip-2027 .pg27.membership-support .page-hero-headline:not(.page-hero-headline--dark) {
+  max-width: 17ch; margin: 0 0 24px; color: var(--pg-band-ink); font: 400 clamp(46px, 5.6vw, 76px)/1.02 var(--pg-fell); letter-spacing: -.01em; text-wrap: balance;
+}
+html.flip-2027 .pg27.membership-support .page-hero-sub:not(.page-hero-sub--dark) { max-width: 44ch; color: rgba(243, 235, 224, .74); font: 400 19px/1.55 var(--pg-serif) }
+html.flip-2027 .pg27.membership-support .page-hero-sub a { color: var(--pg-band-ink) }
+html.flip-2027 .pg27.membership-support .page-hero .btn:not(.btn-solid):not(.btn-primary) { color: var(--pg-band-ink); background: transparent; box-shadow: inset 0 0 0 1px rgba(243, 235, 224, .45) }
+@media (max-width: 840px) {
+  html.flip-2027 .pg27.membership-support .page-hero { padding: 44px 0 108px }
+  html.flip-2027 .pg27.membership-support .page-hero::before { right: 14px; width: 150px; height: 118px }
+  html.flip-2027 .pg27.membership-support .page-hero-headline:not(.page-hero-headline--dark) { font-size: clamp(40px, 10.5vw, 54px) }
+}
+
+/* Simple centered pages (manage, email preferences): a working surface on paper. */
+html.flip-2027 .pg27.page-simple .centered-main { background: var(--pg-paper) }
+html.flip-2027 .pg27 .page-hero-headline--dark, html.flip-2027 .pg27.page-simple .page-hero-headline { color: var(--pg-ink); font: 400 clamp(40px, 4.6vw, 56px)/1.05 var(--pg-fell) }
+html.flip-2027 .pg27 .page-hero-sub--dark, html.flip-2027 .pg27.page-simple .page-hero-sub { color: var(--pg-soft); font: 400 18px/1.55 var(--pg-serif) }
+
+/* Plan cards. */
+html.flip-2027 .pg27 .cards::before { background: var(--pg-line) }
+html.flip-2027 .pg27 .card-label { color: var(--pg-ink); font: 400 34px/1 var(--pg-fell) }
+html.flip-2027 .pg27 .card-flag { color: var(--pg-clay); font: 600 11px/1.3 var(--pg-serif); letter-spacing: .22em; font-variant: normal }
+html.flip-2027 .pg27 .card-flag::after { background: var(--pg-clay) }
+html.flip-2027 .pg27 .price-amount { color: var(--pg-ink); font-family: var(--pg-serif) }
+html.flip-2027 .pg27 :is(.card-subtext, .price-interval, .btn-tagline) { color: var(--pg-mute) }
+html.flip-2027 .pg27 .card-pitch { color: var(--pg-soft) }
+html.flip-2027 .pg27 .benefits li::before { color: var(--pg-clay) }
+
+/* What You're Supporting: the terracotta band becomes the evening band, as on the 2027 /membership/. */
+html.flip-2027 .pg27 .included, html.flip-2027 .pg27 > section.included { background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%); color: var(--pg-band-ink) }
+html.flip-2027 .pg27 .included-heading, html.flip-2027 .pg27 > section.included .included-heading { color: var(--pg-band-ink); font: 400 clamp(34px, 4vw, 48px)/1.05 var(--pg-fell) }
+html.flip-2027 .pg27 .benefit-item { border-top-color: rgba(243, 235, 224, .18) }
+html.flip-2027 .pg27 .benefit-numeral { color: #EE7D51; font-family: var(--pg-serif); font-weight: 600 }
+html.flip-2027 .pg27 .benefit-item h3, html.flip-2027 .pg27 > section.included .benefit-item h3 { color: var(--pg-band-ink); font-family: var(--pg-fell) }
+html.flip-2027 .pg27 .benefit-item p { color: rgba(243, 235, 224, .74) }
+html.flip-2027 .pg27 .capstone { border: 1px solid rgba(243, 235, 224, .18); border-radius: 8px; background: transparent }
+html.flip-2027 .pg27 .capstone-title, html.flip-2027 .pg27 > section.included .capstone-title { color: var(--pg-band-ink); font-family: var(--pg-fell) }
+html.flip-2027 .pg27 .included-cta .btn { background: var(--pg-clay); color: #FFF8F0; box-shadow: none }
+html.flip-2027 .pg27 .included-cta .btn:hover { background: var(--pg-clay-dk) }
+/* Old .btn-primary is an outline; pages.css fills it. Where a page already has a filled choice, the rest go back to
+   outlines so there is one clay button per choice. */
+html.flip-2027 .pg27 :is(.cards, .migrate-cta-options, .button-row):has(.btn-solid) .btn-primary:not(.btn-solid) { background: transparent; color: var(--pg-ink); box-shadow: inset 0 0 0 1px rgba(45, 41, 39, .4) }
+html.flip-2027 .pg27 :is(.cards, .migrate-cta-options, .button-row):has(.btn-solid) .btn-primary:not(.btn-solid):hover { color: var(--pg-clay); box-shadow: inset 0 0 0 1px var(--pg-clay) }
+html.flip-2027 .pg27.membership-support .page-hero .button-row { justify-content: flex-start }
+
+/* ---- Kirk offer (/kirk-offer/): its dark hero (text set for a dark ground) becomes the evening band. --------- */
+html.flip-2027 .pg27 > section.mb-hero { position: relative; isolation: isolate; background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%); color: var(--pg-band-ink) }
+html.flip-2027 .pg27 .mb-hero .eyebrow { color: rgba(243, 235, 224, .6) }
+html.flip-2027 .pg27 .mb-hero :is(.mb-hero-headline, .section-heading) { color: var(--pg-band-ink); font-family: var(--pg-fell); font-weight: 400 }
+html.flip-2027 .pg27 .mb-hero .mb-hero-sub { color: rgba(243, 235, 224, .78) }
+html.flip-2027 .pg27 .mb-hero-image img { border-radius: 6px; box-shadow: none }
+
+/* ---- Organization guide (/institutions/guide/): the dark hero becomes the band; no pilcrow in the eyebrow. ---- */
+html.flip-2027 .pg27 .org-hero { padding: clamp(56px, 7vw, 96px) 0 clamp(124px, 12vw, 164px) }
+html.flip-2027 .pg27 .org-hero .org-eyebrow span[aria-hidden] { display: none }
+html.flip-2027 .pg27 .org-hero .org-eyebrow { color: rgba(243, 235, 224, .6) }
+html.flip-2027 .pg27 .org-hero__title { color: var(--pg-band-ink); font-size: clamp(44px, 5.4vw, 68px); line-height: 1.04; letter-spacing: -.01em }
+html.flip-2027 .pg27 .org-hero__sub { color: rgba(243, 235, 224, .74) }
+@media (max-width: 840px) { html.flip-2027 .pg27 .org-hero { padding: 44px 0 108px } html.flip-2027 .pg27 .org-hero__title { font-size: clamp(38px, 10vw, 50px) } }
+
+/* ---- Year-end (/year-end/): pages.css does the band; the ways to give keep one clay button, the rest outlined. - */
+html.flip-2027 .pg27 .eoy-way-btn { background: transparent; color: var(--pg-ink); box-shadow: inset 0 0 0 1px rgba(45, 41, 39, .4) }
+html.flip-2027 .pg27 .eoy-way-btn:hover { background: transparent; color: var(--pg-clay); box-shadow: inset 0 0 0 1px var(--pg-clay) }
+html.flip-2027 .pg27 .eoy-hero .hero-headline { max-width: 14ch }
+html.flip-2027 .pg27 .eoy-hero-image img { border-radius: 6px; box-shadow: none }
+html.flip-2027 .pg27.eoy :is(.eoy-hero-image, .eoy-year-photo, .eoy-way-photo, .eoy-thanks-photo) img, html.flip-2027 .pg27.eoy :is(.eoy-year-photo, .eoy-way-photo) { border-radius: 8px }
+html.flip-2027 .pg27 .eoy-hero .hero-ctas .btn:not(.btn-solid) { background: transparent; color: var(--pg-band-ink); box-shadow: inset 0 0 0 1px rgba(243, 235, 224, .45) }
+html.flip-2027 .pg27 .eoy-hero .hero-ctas .btn:not(.btn-solid):hover { color: #fff; box-shadow: inset 0 0 0 1px #fff }
+html.flip-2027 .pg27 .eoy-hero .hero-sub { margin-bottom: 28px }
+html.flip-2027 .pg27.eoy .eoy-hero-image, html.flip-2027 .pg27.eoy .eoy-hero-image img { border-radius: 8px }
+html.flip-2027 .pg27.pg-dl .dlr-nav-today { border-radius: 4px }
+html.flip-2027 .pg27.eoy :is(.eoy-hero-image img, .eoy-way-photo, .eoy-year-photo) { -webkit-mask-image: none; mask-image: none; border-radius: 8px }
