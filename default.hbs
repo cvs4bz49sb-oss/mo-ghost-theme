@@ -328,10 +328,10 @@
          parsing, before the <img> is discovered in the body. Eliminates
          the visible pop-in when the header paints before the logo
          download completes. --}}
-    <link rel="preload" as="image" href="{{asset "images/mere-o-logo.png"}}" />
+    <link rel="preload" as="image" href="{{asset "images/mere-orthodoxy-logo.svg"}}" />
 
-    <link rel="icon" type="image/jpeg" href="{{asset "images/mere-o-fav-icon.jpg"}}" />
-    <link rel="shortcut icon" type="image/jpeg" href="{{asset "images/mere-o-fav-icon.jpg"}}" />
+    <link rel="icon" type="image/svg+xml" href="{{asset "images/mo-favicon.svg"}}" />
+    <link rel="icon" type="image/png" sizes="48x48" href="{{asset "images/mo-favicon-48.png"}}" />
     <link rel="apple-touch-icon" href="{{asset "images/app/icon-180.png"}}" />
 </head>
 <body class="{{body_class}}"
@@ -366,7 +366,7 @@
     <header class="site-header" data-hm-section="header" data-keep-href>
         <div class="container header-inner">
             <a href="{{@site.url}}" class="brand" aria-label="Mere Orthodoxy home">
-                <img src="{{asset "images/mere-o-logo.png"}}" alt="Mere Orthodoxy" class="brand-logo" width="164" height="72" />
+                <img src="{{asset "images/mere-orthodoxy-logo.svg"}}" alt="Mere Orthodoxy" class="brand-logo" width="164" height="72" />
             </a>
             {{!-- Each item opens its panel in partials/nav-mega.hbs
                  (assets/js/nav-mega.js) and is also a link to its page (Ian,
@@ -485,7 +485,7 @@
 
             <div class="site-footer-col site-footer-brand">
                 <a href="{{@site.url}}" class="site-footer-brand-link" aria-label="Mere Orthodoxy home">
-                    <img src="{{asset "images/mere-o-logo.png"}}" alt="" class="site-footer-logo" />
+                    <img src="{{asset "images/mere-orthodoxy-logo.svg"}}" alt="" class="site-footer-logo" />
                     <span class="site-footer-wordmark"><em>Mere Orthodoxy</em></span>
                 </a>
                 <p class="site-footer-tagline">Christian renewal for the common good.</p>
