@@ -5,7 +5,7 @@
   if (!document.documentElement.classList.contains('flip-2027')) return;
   const body = document.querySelector('.article-content');
   if (!body) return;
-  const first = [...body.children].find((el) => el.tagName === 'P' && el.textContent.trim().length > 160 && /^[A-Za-z]/.test(el.textContent.trim()));
+  const first = [...body.children].find((el) => el.tagName === 'P' && !el.querySelector('br, .verse-line') && el.textContent.trim().length > 160 && /^[A-Za-z]/.test(el.textContent.trim()));
   if (first) first.classList.add('ah-first');
 })();
 
