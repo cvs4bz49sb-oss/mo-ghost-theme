@@ -187,7 +187,7 @@ html.flip-2027 .ab-cut img { position:absolute; bottom:0; left:50%; width:calc(v
 html.flip-2027 .ab-cut b { position:absolute; left:0; right:0; bottom:0; aspect-ratio:1; display:flex; align-items:center; justify-content:center; font:400 2.4em/1 var(--fell); color:#FFF8F0 }
 /* each cut-out's scale in its circle, so the heads read at about the same size (the mockup's SCALE table) */
 html.flip-2027 .ab-p-mark, html.flip-2027 .ab-p-susannah { --s:.96 } html.flip-2027 .ab-p-ian { --s:1.06 } html.flip-2027 .ab-p-samuel { --s:1.14 }
-html.flip-2027 .ab-p-kirsten { --s:1.08 } html.flip-2027 .ab-p-matthew { --s:.74 } html.flip-2027 .ab-p-tessa { --s:.9 }
+html.flip-2027 .ab-p-kirsten { --s:1.08 } html.flip-2027 .ab-p-matthew { --s:1.16 } html.flip-2027 .ab-p-tessa { --s:.9 }
 html.flip-2027 .ab-face { width:min(100%, 240px); font-size:28px }
 html.flip-2027 .ab-face-link { display:block }
 html.flip-2027 .ab-staff .ab-role { margin-top:18px !important }
