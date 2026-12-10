@@ -48,7 +48,6 @@
     img.src = url(p);
     const label = name || p.n;
     if (!img.alt) img.alt = `Portrait of ${label}`;
-    img.title = `${label}. ${credit(p)}`;
     img.setAttribute("data-credit", credit(p));
     if (!img.width) { img.width = 84; img.height = 84; }
   }

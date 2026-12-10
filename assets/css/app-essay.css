@@ -512,21 +512,8 @@
     font-size: 17px;
     line-height: 1.55;
   }
-  body.post-template .author-bio .flourish {
-    display: block;
-    max-width: none;
-    margin: 0 0 14px;
-    font-size: 22px;
-    line-height: 1;
-    color: var(--ae-accent);
-  }
-  body.post-template .author-bio .flourish::before {
-    content: "\2766";
-    display: block;
-    height: auto;
-    background: none;
-  }
-  body.post-template .author-bio .flourish::after { content: none; }
+  /* No leaf ornament above the bio (Ian, Dec 10: "Strip out this flourish everywhere"). */
+  body.post-template .author-bio .flourish { display: none; }
   body.post-template .author-bio-layout {
     display: block;
   }

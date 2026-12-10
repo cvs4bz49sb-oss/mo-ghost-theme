@@ -194,7 +194,6 @@
   .jb-t { margin: 4px 0 0; font: 600 22px/1.25 var(--font-body); color: var(--color-dark); }
   .jb-m { margin: 6px 0 0; font-size: 15px; line-height: 1.55; color: var(--color-muted); }
   .jb-list { margin-top: 8px; }
-  .jb-list li::before { content: "\2766"; margin-right: 8px; font-size: 13px; color: var(--color-primary); }
 
   /* A reader's line, in IM Fell as the mockup sets it. */
   .jq {

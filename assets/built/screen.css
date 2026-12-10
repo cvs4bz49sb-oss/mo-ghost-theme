@@ -30439,9 +30439,7 @@ html.show-app-install .app-install {
 .app-install-title { margin: 0; font: 600 20px/1.25 var(--font-body); color: var(--color-dark); }
 .app-install-sub { margin: 4px 0 0; font-size: 15px; color: var(--color-muted); }
 .app-install-why { margin: 0 0 14px; padding: 0; list-style: none; }
-.app-install-why li { position: relative; padding: 3px 0 3px 22px; font-size: 16px; line-height: 1.45; }
-.app-install-why li::before { content: "\2767"; position: absolute; left: 0; color: var(--color-primary); }
-body:has(.dlr-page, .dlr-gate, .daily-liturgy-page) .app-install-why li::before { color: #96694C; }
+.app-install-why li { position: relative; padding: 3px 0; font-size: 16px; line-height: 1.45; }
 .app-install-steps { margin: 0; padding: 0; list-style: none; counter-reset: app-step; }
 .app-install-steps[hidden],
 .app-install-steps-wrap[hidden] { display: none; }

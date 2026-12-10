@@ -86,14 +86,13 @@
     page.style.setProperty("--sct", S.text);
     page.dataset.season = S.color;
     const set = ART[S.season] || ART["Ordinary Time"];
-    const [file, w, h, cap, alt] = set[Math.floor(today.getTime() / 864e5 / 7) % set.length];
+    const [file, w, h, , alt] = set[Math.floor(today.getTime() / 864e5 / 7) % set.length];
     const fig = $("[data-fdl-art]");
     const img = $("img", fig);
     img.width = w;
     img.height = h;
     img.alt = alt;
     img.src = fig.getAttribute("data-src").replace("memling-annunciation", file);
-    $("figcaption", fig).textContent = cap;
   }
 
   function fillYear() {

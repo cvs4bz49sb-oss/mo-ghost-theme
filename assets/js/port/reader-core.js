@@ -2687,8 +2687,8 @@ function build(){
     if(TP&&FM_N&&!fmBar&&pg.n>=TP){fmBar=true;   // the one reveal toggle, just above the title page
       const t=el("div","fmtoggle");t.title=EDIT_PREFACE?"Show / hide the Editor’s Introduction":"Show / hide the preliminary leaves before the title page";
       t.innerHTML=EDIT_PREFACE
-        ?`<span class="ic">❧</span><span class="lab"><b>Editor’s Introduction</b> <span style="opacity:.7">· editorial preface · tap to read</span></span><span class="do"></span>`
-        :`<span class="ic">❧</span><span class="lab"><b>Front matter</b> — ${FM_N} preliminary ${FM_N>1?"leaves":"leaf"} before the title page <span style="opacity:.7">· scan notice · library marks · blank leaves</span></span><span class="do"></span>`;
+        ?`<span class="lab"><b>Editor’s Introduction</b> <span style="opacity:.7">· editorial preface · tap to read</span></span><span class="do"></span>`
+        :`<span class="lab"><b>Front matter</b> — ${FM_N} preliminary ${FM_N>1?"leaves":"leaf"} before the title page <span style="opacity:.7">· scan notice · library marks · blank leaves</span></span><span class="do"></span>`;
       t.onclick=()=>app.classList.toggle("show-fm");R.appendChild(t);}
     const fm=el("div","fmark"+(isFront?" frontmatter":"")+(isTitle?" titlepage":""));
     const _fmlab=isTitle?"title page":(pg.title?esc(enHalf(pg.title)):((SECMAP&&SECMAP[pg.n])?esc(enHalf(SECMAP[pg.n]).slice(0,80)):(DATA.has_pages?`scan ${pg.n} of ${DATA.n_pages}`:(DATA.page_labels&&DATA.page_labels[pg.n]?esc(pageSay(pg.n)):`section ${pg.n}`))));
@@ -4585,7 +4585,7 @@ function build(){
   }
   // PAGES: the page-scan filmstrip, grouped under the outline's top-level headings (collapsible).
   function renderPages(nav){
-    if(FM_N){const ft=el("div","fmnav");ft.title="Show / hide the front matter";ft.innerHTML=`❧ Front matter (${FM_N})`;ft.onclick=()=>app.classList.toggle("show-fm");nav.appendChild(ft);}
+    if(FM_N){const ft=el("div","fmnav");ft.title="Show / hide the front matter";ft.innerHTML=`Front matter (${FM_N})`;ft.onclick=()=>app.classList.toggle("show-fm");nav.appendChild(ft);}
     const sects=readerDisplayOutline().slice().filter(s=>(s.depth||1)<=1).sort((a,b)=>a.page-b.page);
     let si=0, curBody=nav;
     DATA.pages.forEach(pg=>{
