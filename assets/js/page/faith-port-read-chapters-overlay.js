@@ -117,13 +117,33 @@
     return ANCHORS.get(key(current(), node.dataset.page, node.title)) || null;
   }
 
-  function href(hit) {
+  function href(hit, anchor) {
     const url = new URL(window.location.href);
     url.searchParams.delete("section");
     url.searchParams.delete("heading");
     url.searchParams.set("p", hit.page);
-    url.hash = hit.anchor;
+    url.hash = anchor || hit.anchor;
     return url.href;
+  }
+
+  // Engine paragraph ids shift when rows split or merge, and a missing id
+  // never resolves. In a drawn column, fall back to the paragraph that opens
+  // "Cap./Chapter <n>". Null leaves the tap to the engine's own row handler.
+  function landing(hit, title) {
+    if (document.getElementById(hit.anchor)) return hit.anchor;
+    const col = Number(hit.page);
+    const blocks = (c) => [...document.querySelectorAll(`#reading .folio[data-page="${c}"] [id^="b${c}-"]`)]
+      .filter((e) => /^b\d+-\d+$/.test(e.id));
+    if (!blocks(col).length && !blocks(col - 1).length) return hit.anchor;
+    const m = /^Chapter ([IVXLC]+)\b/.exec(title || "");
+    if (!m) return null;
+    const marker = new RegExp(`^[^\\p{L}\\p{N}]{0,4}(?:cap(?:ut|itulum)?|chap(?:ter)?)\\.?\\s*${m[1]}(?![\\p{L}\\p{N}])`, "iu");
+    const opens = (b) => [...b.querySelectorAll(":scope > .la, :scope > .en")].some((cell) => marker.test((cell.textContent || "").trim()));
+    for (const c of [col, col + 1, col - 1]) {
+      const e = blocks(c).find(opens);
+      if (e) return e.id;
+    }
+    return null;
   }
 
   // Our entries' links carry the paragraph, for a new tab or a copied link.
@@ -144,9 +164,11 @@
     if (!node || e.target.closest("button.cv")) return;
     const hit = target(node);
     if (!hit) return;
+    const anchor = landing(hit, node.title);
+    if (!anchor) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    const url = href(hit);
+    const url = href(hit, anchor);
     const go = window.__frNavigateReaderAnchor;
     if (typeof go === "function" && go(url)) {
       if (window.innerWidth < 1500) {
