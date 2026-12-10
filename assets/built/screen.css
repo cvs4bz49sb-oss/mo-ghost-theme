@@ -2630,6 +2630,10 @@ a.btn-solid:focus-visible {
    new line of the poem. A blank line (two Shift+Enters) keeps its space. */
 .article-content .verse-line { display: block; padding-left: 1.4em; text-indent: -1.4em; }
 .article-content .verse-line:empty { height: 1.5em; }
+/* Centered poems: add the internal tag #poem-centered when the poet sets the lines on a center axis (Ian, Dec 10:
+   "Fogbound was center justified and you made it left justified"). No hanging indent: a wrapped line centers too. */
+body.tag-hash-poem-centered .article-content :is(p:has(br), p.verse-stanza) { text-align: center; }
+body.tag-hash-poem-centered .article-content .verse-line { padding-left: 0; text-indent: 0; }
 
 .kg-bookmark-card {
   width: 100%;
