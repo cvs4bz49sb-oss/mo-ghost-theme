@@ -1,8 +1,9 @@
 /*
  * The 2027 reader toolbar (FLIP-PREP 3.7; Ian, Dec 4): Contents, title,
  * Language, Search, Bookmark, Tools. Text settings, the Modernizer (always offered) and
- * Split paragraphs live in Tools. On a phone Tools is the same dialog as a
- * tabbed bottom sheet.
+ * Split paragraphs live in Tools. Tools opens on four big doors (Research, About this work,
+ * Save spot, Report a problem; Ian, Dec 10 2026). On a phone the same dialog sits in
+ * app-reader.js's bottom sheet (window.FXTools).
  *
  * NOTHING HERE READS OR WRITES THE READING STATE ITSELF. Every control is a
  * proxy that presses the engine's own control (data-fx-click), sets the
@@ -179,10 +180,6 @@
     close();
   }, true);
   window.addEventListener("resize", () => { if (open) place(open.menu, open.btn); });
-  tools.querySelector("[data-fx-close]").addEventListener("click", () => {
-    const back = close();
-    if (back) back.focus();
-  });
 
   // ── Bookmark ─────────────────────────────────────────────────────
   // Ian, Dec 5: the bookmark is both the work bookmark (the All Works
@@ -203,13 +200,9 @@
     }, 30);
   });
 
-  // ── Tools: tabs (shown on phones), proxies ─────────────────────────
-  tools.querySelectorAll('[role="tab"]').forEach((tab) => {
-    tab.addEventListener("click", () => {
-      tools.dataset.g = tab.dataset.g;
-      tools.querySelectorAll('[role="tab"]').forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
-    });
-  });
+  // ── Tools: proxies ───────────────────────────────────────────────
+  // On a phone the dialog sits in app-reader.js's sheet, which closes through its own control.
+  const shutSheet = () => { if (mobile() && window.FRMSheet) window.FRMSheet.shut(); };
 
   const read = (k) => { try { return window.localStorage.getItem(k); } catch (e) { return "0"; } };
   const store = (k, v) => { try { window.localStorage.setItem(k, v); } catch (e) { /* not remembered */ } };
@@ -221,9 +214,9 @@
     if (!b || !tools.contains(b)) return;
     if (b.dataset.fxClick) {
       const target = $(b.dataset.fxClick);
+      // Panels and dialogs the original opens want the dialog out of the way first, so the focus they take stays theirs.
+      if (b.classList.contains("fx-ri") || b.classList.contains("fx-rbig")) { close(); shutSheet(); }
       if (target) target.click();
-      // Panels and dialogs the original opens want the dialog out of the way.
-      if (b.classList.contains("fx-ri")) close();
     } else if (b.dataset.fxToggle) {
       const target = $(b.dataset.fxToggle);
       if (b.dataset.fxToggle === "#m-modern") store(MODERN_KEY, b.dataset.v === "on" ? "1" : "0");
@@ -234,6 +227,23 @@
       for (let i = 0; i < 3 && th && (html.dataset.theme || "light") !== want; i++) th.click();
     }
     window.setTimeout(paintAll, 60);
+  });
+
+  /* Save spot (Ian, Dec 10): the notebook's "Save this place", with the work's bookmark if it has none yet (the bar's
+     Bookmark does both). A signed-out reader meets the subscribe modal and nothing is saved. */
+  const spot = tools.querySelector("[data-fx-spot]");
+  const spotLabel = spot.querySelector("span");
+  let spotT = 0;
+  spot.addEventListener("click", () => {
+    const keep = document.getElementById("rdKeep");
+    if (keep && !isOn(keep)) bMark.click();
+    else { const at = document.getElementById("nbSaveReadingPlace"); if (at) at.click(); }
+    window.setTimeout(() => {
+      if (document.querySelector(".feature-gate-modal.is-visible")) { close(); shutSheet(); return; }
+      spotLabel.textContent = "Spot saved";
+      window.clearTimeout(spotT);
+      spotT = window.setTimeout(() => { spotLabel.textContent = "Save spot"; }, 2200);
+    }, 80);
   });
 
   const range = tools.querySelector("[data-fx-range]");
@@ -254,8 +264,9 @@
     const v = document.getElementById("fxJump").value.trim();
     if (!form || !input || !v) return;
     input.value = v;
-    if (typeof form.requestSubmit === "function") form.requestSubmit();
     close();
+    shutSheet();
+    if (typeof form.requestSubmit === "function") form.requestSubmit();
   });
 
   function paintAll() {
@@ -267,7 +278,7 @@
     tools.querySelectorAll("[data-fx-click]").forEach((b) => {
       const target = $(b.dataset.fxClick);
       const row = b.closest("li") || b;
-      if (b.classList.contains("fx-ri")) row.hidden = !target;
+      if (b.classList.contains("fx-ri") || b.classList.contains("fx-rbig")) row.hidden = !target;
       if (b.dataset.fxOn !== undefined) b.setAttribute("aria-pressed", String(isOn($(b.dataset.fxOn))));
       if (b.hasAttribute("data-fx-label") && target) b.textContent = target.getAttribute("aria-label") || target.textContent.trim();
     });
@@ -289,7 +300,7 @@
     const pj = document.getElementById("pgJump");
     const fj = document.getElementById("fxJump");
     if (pj && fj && document.activeElement !== fj) fj.value = pj.value;
-    const label = tools.querySelector("label[for='fxJump']");
+    const label = document.getElementById("fxhGo");
     if (label && pj) label.textContent = /col/i.test((document.getElementById("reader-location") || {}).textContent || "") ? "Go to column" : "Go to page";
   }
 
@@ -320,4 +331,5 @@
   const keep = document.getElementById("rdKeep");
   if (keep) new MutationObserver(paintAll).observe(keep, { attributes: true, attributeFilter: ["aria-pressed", "class"] });
   paintAll();
+  window.FXTools = { el: tools, paint: paintAll };
 })();

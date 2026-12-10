@@ -45,7 +45,7 @@
      (a Passages episode and its post) is listed once, as the essay. The strong-signal rules in the module apply to both. */
   const POD = MOA.podcasts || null;
   const tagged = new Map();
-  const tag = (e) => { let c = tagged.get(e.id); if (!c) { c = { ...e, a: `Podcast, ${e.a}` }; tagged.set(e.id, c); } return c; };
+  const tag = (e) => { let c = tagged.get(e.id); if (!c) { c = { ...e, a: `Podcast, ${e.a}`, pod: e.a }; tagged.set(e.id, c); } return c; };
   const essayUrls = () => new Set(MOA.all().map((a) => a.u));
   const both = (name) => (x, y) => {
     const base = MOA[name](x, y);
@@ -116,6 +116,8 @@
     return {
       id: b.id, t: b.t, u: b.u, a: s ? (s.num === false ? s.short : `${s.short} ${b.n}`) : "", d: b.y ? String(b.y) : "", why: [why, ...tr].filter(Boolean).join(" · "),
       img: b.c ? absAsset(b.c) : "", cover: true, cw: b.cw, ch: b.ch, via: AMAZON.test(b.u) ? "Amazon" : b.pub || (s && s.p) || "the publisher", sp: AMAZON.test(b.u),
+      // the 2027 Research panel's cover grid: translation or study, and the name under the cover
+      k: b.k, who: (b.by.length ? b.by : b.tr).join(", "), y: b.y || "",
     };
   }
   /* Books by Scripture and topic (Ian, 2026-12-07: "indexed by scripture and topic too, not just works"). A book's sc refs are
@@ -259,7 +261,8 @@
   function drawReader() {
     const rail = document.getElementById("nbWorkPanel");
     const w = readerFor;
-    if (!rail || !w || !readerData) return;
+    // The 2027 reader shows these in the Research panel's own Resources tab (assets/js/flip/tfr-research-panel.js).
+    if (!rail || !w || !readerData || flip()) return;
     const place = rail.querySelector(".nb-reading-place");
     const have = rail.querySelector('[data-moa-host="moa-reader"]');
     // The save buttons can be drawn after this section; it then moves up under them.
@@ -402,7 +405,7 @@
   }
 
   window.MOPlace = { verseDesk, topic, panel };
-  window.MOResources = { register };
+  window.MOResources = { register, gather: (slug) => gather(internal(slug)) };
 
   // The reader moves between works without a reload (the address's ?w= changes): the rail's list follows.
   window.addEventListener("popstate", () => safe(reader));

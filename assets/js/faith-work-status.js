@@ -338,6 +338,8 @@
         fact: p.lang ? `AI translated from ${escapeHtml(p.lang)}` : "AI translation",
         head: "This English was translated by a machine.",
         body: aiBody(p.lang ? `the ${escapeHtml(p.lang)}` : "the original"),
+        big: p.lang ? `Translated from ${escapeHtml(p.lang)} by AI` : "Translated by AI",
+        ai: true,
       };
       draw(intro);
       {
@@ -352,6 +354,8 @@
           const body = mount.querySelector(".fr-ai-note-body");
           if (body) body.innerHTML = aiBody(`the ${escapeHtml(lang)}`);
           intro.fact = `AI translated from ${escapeHtml(lang)}`;
+          const big = mount.querySelector("[data-mk-title]");
+          if (big) big.innerHTML = `Translated from ${escapeHtml(lang)} by AI`;
         }, { once: true });
       }
       return;
@@ -371,6 +375,7 @@
         body: `${credit ? `${credit} ` : ""
            }No artificial intelligence was used to translate this text.${
            credit ? "" : " We have not yet recorded the translator's name."}`,
+        big: /^Translated by /.test(credit) ? credit.replace(/\.\s*$/, "") : "A human translation",
       });
       return;
     }
@@ -380,6 +385,7 @@
         fact: "Written in English",
         head: "This work was written in English.",
         body: "Nothing on this page has been translated. The text is the work's own English.",
+        big: "Written in English",
       });
       return;
     }
@@ -389,6 +395,7 @@
         fact: "Original language only",
         head: "This work has not been translated yet.",
         body: "The text on this page is in the original language. There is no English translation of it yet.",
+        big: "Not translated yet",
       });
       return;
     }
@@ -398,11 +405,74 @@
       head: "We have not yet recorded how this text was made.",
       body: "It may be the author's own English or a translation. If it matters to your "
         + "reading, use Report a problem below. We will check.",
+      big: "Source not yet recorded",
     });
   }
 
+  /* THE 2027 PANEL (Ian, Dec 10 2026; mockup in MOCA website/previews/tfr-reader-panels-2026-12): how the text was made in
+     one line, whether it has been reviewed, four figures, then what a reader can do about it. The same fetch fills it. The
+     hidden facts keep the bar's label and the phone's AI pill (app-reader.js) reading what they always read. */
+  // Function declarations: drawProvenance runs above this point in the file.
+  function flipOn() { return document.documentElement.classList.contains("flip-2027"); }
+  function flag() {
+    return '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 27V5.5"/><path d="M8 6.5c4-2 7.5 2 12 0s3.5-.3 4 .2v11c-.5-.5-1.5-1.6-4-.2-4.5 2-8-2-12 0"/></svg>';
+  }
+  function gone(el) { return !el || el.hidden || el.closest("[hidden]:not(.aapop):not(.fr-tools-drawer):not(#reader-volumes)") !== null; }
+  function flipActions() {
+    const lane = mount.querySelector("[data-mk-lang]");
+    const scan = mount.querySelector("[data-mk-scan]");
+    if (lane) {
+      lane.hidden = gone(document.querySelector(".fr-td-lang"));
+      const par = document.getElementById("m-par");
+      lane.textContent = `Read the ${(par && par.textContent.trim()) || "original"} beside it`;
+    }
+    if (scan) scan.hidden = !document.getElementById("m-study") || gone(document.querySelector(".fr-td-scan"));
+  }
+  function drawFlip(intro) {
+    mount.innerHTML =
+      `<div class="fr-tt fx-mk" data-tt-label="${intro.label || intro.title}">`
+      + `<span data-tt-facts hidden><span class="fr-tt-fact">${intro.fact}</span></span>`
+      + `<p class="fx-mk-k">How this text was made</p>`
+      + `<h2 class="fx-mk-t" data-mk-title>${intro.big || intro.head}</h2>`
+      + `<p class="fx-mk-s" data-mk-sub hidden></p>`
+      + `<dl class="fx-mk-f" data-mk-figs hidden></dl>`
+      + `<div class="fx-mk-revs" data-tt-rows></div>`
+      + `<div class="fx-mk-a">`
+      + `<button type="button" class="fx-mk-p" data-mk-lang hidden></button>`
+      + `<button type="button" class="fx-mk-o" data-mk-scan hidden>See the printed page</button>`
+      + `<button type="button" class="fx-mk-o" data-report-issue>${flag()}Report a problem</button>`
+      + `</div>`
+      + `<a class="fx-mk-l" href="/the-faith-received/transparency/">Our commitment to transparency</a>`
+      + `</div>`;
+    mount.hidden = false;
+    place(mount);
+    const shut = () => { const x = document.querySelector("#frTtModal .fr-tt-x"); if (x) x.click(); };
+    mount.querySelector("[data-mk-lang]").addEventListener("click", () => {
+      const both = document.querySelector('#fxLang [data-fx-lane="both"]');
+      if (both) both.click();
+      else {
+        const cycle = document.querySelector(".fr-td-lang");
+        const on = (id) => { const b = document.getElementById(id); return !!b && (b.getAttribute("aria-pressed") === "true" || b.classList.contains("on")); };
+        for (let i = 0; i < 3 && cycle && !(on("m-en") && on("m-par")); i++) cycle.click();
+      }
+      shut();
+    });
+    mount.querySelector("[data-mk-scan]").addEventListener("click", () => {
+      shut();
+      const s = document.getElementById("m-study");
+      if (s) s.click();
+    });
+    flipActions();
+    // The lane and scan controls are built by the engine over the first seconds, and again whenever the panel opens.
+    [1500, 4000].forEach((ms) => window.setTimeout(flipActions, ms));
+    new MutationObserver(() => { if (document.documentElement.classList.contains("fr-tt-modal-open")) flipActions(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  }
+
   function draw(intro) {
-  mount.innerHTML =
+  const FLIP = flipOn();
+  if (FLIP) drawFlip(intro);
+  else mount.innerHTML =
     `<details class="fr-tt" data-tt-label="${intro.label || intro.title}">`
     + `<summary class="fr-tt-head">`
     + `<span class="fr-tt-title">${intro.title}</span>`
@@ -526,7 +596,20 @@
           + `${revPager}</details>`
         : `<p class="fr-tt-empty">Nothing has been changed in this work yet.</p>`;
 
-      rowsEl.innerHTML =
+      if (FLIP) {
+        const sub = mount.querySelector("[data-mk-sub]");
+        const figs = mount.querySelector("[data-mk-figs]");
+        const yes = w.review === "reviewed";
+        sub.textContent = intro.ai
+          ? (yes ? "The translation committee has reviewed this work." : "The translation committee has not reviewed this work yet.")
+          : state.note;
+        sub.hidden = false;
+        const fig = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+        figs.innerHTML = fig("Review", yes ? "Reviewed" : "Not yet") + fig("Open reports", open.toLocaleString())
+          + fig("Settled", done.toLocaleString()) + fig("Corrections", revs.length ? revs.length.toLocaleString() : "None");
+        figs.hidden = false;
+      }
+      rowsEl.innerHTML = FLIP ? (revs.length ? history : "") :
         `<div class="fr-tt-row">`
         + `<span class="fr-tt-label">Review</span>`
         + `<span class="fr-tt-value"><span class="fr-status-badge ${state.cls}">`

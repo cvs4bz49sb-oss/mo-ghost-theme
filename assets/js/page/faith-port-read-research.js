@@ -43,7 +43,9 @@
     if (byline) byline.textContent = (author ? author.textContent : "").trim();
     // "About [work title]", not "Edition details" (Ian, 2026-09-23).
     const about = $("nbWorkAbout");
-    if (about) about.textContent = t && t !== "Loading…" ? `About ${t}` : "About this work";
+    // The 2027 Research panel says "About this work" beside "Work page" and "Ask about this work" (Ian, Dec 10 2026).
+    const flip = document.documentElement.classList.contains("flip-2027");
+    if (about) about.textContent = t && t !== "Loading…" && !flip ? `About ${t}` : "About this work";
   }
 
   if (title || byline) {
