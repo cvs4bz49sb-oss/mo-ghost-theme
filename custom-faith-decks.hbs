@@ -958,22 +958,6 @@ body:has(>.site-header.is-hidden) .tfr-tool{--sticky:calc(var(--tfr-rail-h,46px)
 @media (min-width:981px){.tfr-tool .scroll{padding-bottom:calc(2.5rem + 80px)}}
 </style>
 {{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-tools.css"}}&amp;frv=e3774a5e7fd8aec2">{{> "flip/tfr-rtools-head"}}{{/flip/new}}
-{{!-- og-card: link preview card from MOCA website/tools/og-cards (build.mjs, wire.mjs) --}}
-{{#> flip/old}}
-<meta property="og:image" content="{{@site.url}}{{asset "images/og/mo/custom-faith-decks.jpg"}}" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta name="twitter:image" content="{{@site.url}}{{asset "images/og/mo/custom-faith-decks.jpg"}}" />
-<meta name="twitter:card" content="summary_large_image" />
-{{/flip/old}}
-{{#> flip/new}}
-<meta property="og:image" content="{{@site.url}}{{asset "images/og/tfr/custom-faith-decks.jpg"}}" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta name="twitter:image" content="{{@site.url}}{{asset "images/og/tfr/custom-faith-decks.jpg"}}" />
-<meta name="twitter:card" content="summary_large_image" />
-{{/flip/new}}
-{{!-- /og-card --}}
 {{/contentFor}}
 {{!-- /the-faith-received/commentary-decks/: Commentary decks, as The Faith Received has it (tools/prdl_reader_prototype/decks.html), in this site's
      shell: the hero is the theme's, the body and its script (faith-decks.js) the library's, reading the library worker. --}}
