@@ -41,7 +41,6 @@ html.flip-2027 .fdl .fdl-hero h1.fdl-t { margin: .35em 0 0; font: 400 clamp(32px
 html.flip-2027 .fdl .fdl-op { margin: .6em 0 0; font: 400 clamp(26px, 3.3vw, 52px)/1.2 var(--gar); color: var(--pale); letter-spacing: -.005em }
 html.flip-2027 .fdl .fdl-op span { display: block; padding-left: .9em; text-indent: -.9em }
 html.flip-2027 .fdl .fdl-sun { margin: .9em 0 0; font-size: 16px; line-height: 1.5; color: #c9c1b6; max-width: 34em }
-html.flip-2027 .fdl .fdl-bell { position: absolute; z-index: 3; right: var(--g); bottom: 0; width: 19%; filter: drop-shadow(0 18px 26px rgba(0,0,0,.35)) }
 html.flip-2027 .fdl .fdl-earth { border-top: 2px solid var(--pale); position: relative; z-index: 4; background: var(--night) }
 html.flip-2027 .fdl .fdl-earth-in { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 20px clamp(24px, 5vw, 88px); align-items: center; padding-block: clamp(22px, 2.6vw, 36px) clamp(28px, 3.4vw, 48px) }
 html.flip-2027 .fdl .fdl-earth-in .fdl-rd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 26px }
@@ -187,7 +186,7 @@ html.flip-2027 .fdl .fdl-dock .fdl-pmeta { font-size: 14px }
 html.flip-2027 .fdl .fdl-dock .fdl-pmeta b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 html.flip-2027 .fdl.fdl-js [data-fdl-fit], html.flip-2027 .fdl.fdl-js [data-fdl-fit-g] { visibility: hidden }
 html.flip-2027 .fdl.fdl-fitted [data-fdl-fit], html.flip-2027 .fdl.fdl-fitted [data-fdl-fit-g] { visibility: visible }
-html.flip-2027 .fdl .fdl-bell, html.flip-2027 .fdl .fdl-hours img, html.flip-2027 .fdl .fdl-candle { will-change: transform }
+html.flip-2027 .fdl .fdl-hours img, html.flip-2027 .fdl .fdl-candle { will-change: transform }
 @media (prefers-reduced-motion: reduce) {
 html.flip-2027 .fdl .fdl-dock { transition: none }
 }
@@ -218,7 +217,6 @@ html.flip-2027 .fdl .fdl-lg { width: 80px }
 html.flip-2027 .fdl .fdl-candle { width: 34px }
 html.flip-2027 .fdl .fdl-year .fdl-word { margin-top: 22px }
 html.flip-2027 .fdl .fdl-today { max-width: none }
-html.flip-2027 .fdl .fdl-hero .fdl-bell { width: auto; height: calc(var(--hz) + 6px) }
 html.flip-2027 .fdl .fdl-pbtn { width: 58px; height: 58px }
 html.flip-2027 .fdl .fdl-read { margin-top: 18px }
 html.flip-2027 .fdl .fdl-form .fdl-row { grid-template-columns: minmax(0, 1fr) }
