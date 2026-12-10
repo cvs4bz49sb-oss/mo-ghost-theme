@@ -30383,8 +30383,8 @@ body:has(.dlr-page, .dlr-gate, .daily-liturgy-page) .app-tab[aria-current="page"
 /* The Daily Liturgy keeps its copper (Design §6.25). */
 body:has(.dlr-page, .dlr-gate, .daily-liturgy-page) .app-tab[aria-current="page"] { color: #96694C; }
 body:has(.dlr-page, .dlr-gate, .daily-liturgy-page) .app-tab[aria-current="page"]::before,
-body:has(.dlr-page, .dlr-gate, .daily-liturgy-page) .app-install .btn-solid { background: #96694C; border-color: #96694C; }
-body:has(.dlr-page, .dlr-gate, .daily-liturgy-page) .app-install-orn { color: #96694C; }
+body:has(.dlr-page, .dlr-gate, .daily-liturgy-page) .app-install-sheet .btn-solid { background: #96694C; border-color: #96694C; }
+body:has(.dlr-page, .dlr-gate, .daily-liturgy-page) .app-install-how { color: #96694C; }
 .app-tab[aria-current="page"]::before {
   content: "";
   position: absolute;
@@ -30404,18 +30404,38 @@ html[data-theme="dark"] body.post-template .app-tab[aria-current="page"] span { 
 html .fr-survey { bottom: var(--app-tabbar-h); }
 
 .app-install { display: none; }
+/* One slim row: app icon, the line with "Show me how" under it (the whole left side opens the sheet), and a close
+   button. Hidden again by the close or by app-shell.js for 30 days. */
 html.show-app-install .app-install {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 12px 20px 10px;
+  align-items: center;
+  gap: 4px;
+  padding: 8px max(8px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));
   background: var(--color-page);
   border-bottom: 1px solid var(--color-rule);
 }
-.app-install-line { margin: 0; font-size: 16px; line-height: 1.4; color: var(--color-dark); }
-.app-install-orn { color: var(--color-primary); }
-.app-install-actions { display: flex; align-items: center; gap: 18px; }
-.app-install-open { min-height: 44px; }
+.app-install-open {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.app-install-app { flex: none; width: 34px; height: 34px; border-radius: 8px; box-shadow: 0 0 0 1px rgba(29, 27, 24, 0.12); }
+.app-install-txt { display: flex; flex-direction: column; min-width: 0; }
+.app-install-line { font: 400 15px/1.3 var(--font-body); color: var(--color-dark); }
+.app-install-how { margin-top: 2px; font: 600 12px/1.3 var(--font-body); letter-spacing: .04em; color: var(--color-primary-text); }
 .app-install-later,
 .app-install-close {
   min-height: 44px;
@@ -30429,11 +30449,15 @@ html.show-app-install .app-install {
   text-decoration-color: var(--color-rule);
   text-underline-offset: 4px;
   cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
 }
-.app-install-later:hover,
+.app-install-later { display: grid; place-items: center; flex: none; padding: 0; color: var(--color-muted); }
+.app-install-later svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.app-install-later:hover { color: var(--color-dark); }
 .app-install-close:hover { text-decoration-color: var(--color-primary); }
 @media (min-width: 641px) {
-  html.show-app-install .app-install { flex-direction: row; align-items: center; justify-content: space-between; padding: 8px 40px; }
+  html.show-app-install .app-install { padding-left: 40px; padding-right: 32px; }
 }
 
 .app-install-sheet {
