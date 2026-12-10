@@ -1,0 +1,80 @@
+/* The 2027 skin for the pages that keep their old markup: forums and replays, ebooks, writers meetings and the
+   rest of the long tail. A page opts in by putting .pg27 on its <main> and loading this file inside
+   {{#> flip/new}}. Every rule is under html.flip-2027 .pg27, so the public page and the old view are untouched.
+   The look is the article header's and the Dallas page's: a dark evening band with grain and the badge's spires at
+   its foot, IM Fell titles, no italics, no highlight, no kicker mark, then the page on warm paper with hairlines,
+   clay buttons and underlined fields. */
+
+html.flip-2027 .pg27 {
+  --pg-ink: #2D2927; --pg-soft: #4A423D; --pg-mute: #6B615A; --pg-label: #8F857C;
+  --pg-paper: #F6F3EE; --pg-line: rgba(45, 41, 39, .16); --pg-clay: #A94A30; --pg-clay-dk: #8F3D27; --pg-band-ink: #F3EBE0;
+  --pg-fell: "IM Fell Great Primer", Georgia, serif; --pg-serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  background: var(--pg-paper); color: var(--pg-ink);
+}
+/* No italics anywhere a reader sees (Deslop D25). */
+html.flip-2027 .pg27 :is(em, i, cite, h1, h2, h3, h4, h5, blockquote, .hero-sub, .eyebrow) { font-style: normal }
+html.flip-2027 .pg27 :is(section, .container) { background-color: transparent }
+html.flip-2027 .pg27 > section:not(.hero) { background: var(--pg-paper); background-image: none }
+
+/* ---- The band ---------------------------------------------------------------------------------------------- */
+html.flip-2027 .pg27 :is(.hero, .event-hero) {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: clamp(56px, 7vw, 96px) 0 clamp(132px, 13vw, 176px);
+  background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%); color: var(--pg-band-ink);
+}
+html.flip-2027 .pg27 :is(.hero, .event-hero)::before {
+  content: ""; position: absolute; inset: auto 56px 0 auto; z-index: 0; width: 300px; height: 235px;
+  border-radius: 0; background: url("../../images/flip/article/spires.svg") no-repeat right bottom / contain; pointer-events: none;
+}
+html.flip-2027 .pg27 :is(.hero, .event-hero)::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .35; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html.flip-2027 .pg27 :is(.hero, .event-hero) > * { position: relative; z-index: 1 }
+html.flip-2027 .pg27 .hero-kicker { margin: 0 0 22px; color: rgba(243, 235, 224, .6); font: 600 12px/1.3 var(--pg-serif); letter-spacing: .22em }
+html.flip-2027 .pg27 .hero-kicker .dot { display: none }
+html.flip-2027 .pg27 :is(.hero-headline, .event-title, .ebook-hero-headline) {
+  margin: 0 0 24px; max-width: 16ch; color: var(--pg-band-ink); font: 400 clamp(48px, 6vw, 84px)/1 var(--pg-fell); letter-spacing: -.01em; text-wrap: balance;
+}
+html.flip-2027 .pg27 .highlight { padding: 0; background: none; color: inherit; animation: none }
+html.flip-2027 .pg27 :is(.hero-sub, .event-dek) { max-width: 40ch; margin: 0; color: rgba(243, 235, 224, .74); font: 400 20px/1.55 var(--pg-serif) }
+html.flip-2027 .pg27 :is(.hero, .event-hero) a:not(.btn) { color: var(--pg-band-ink); text-decoration-color: #EE7D51 }
+
+/* ---- Type on paper --------------------------------------------------------------------------------------- */
+html.flip-2027 .pg27 > section:not(.hero) :is(h2, h3) { color: var(--pg-ink); font-family: var(--pg-fell); font-weight: 400 }
+html.flip-2027 .pg27 .eyebrow { color: var(--pg-label); font: 600 11.5px/1.4 var(--pg-serif); letter-spacing: .22em }
+html.flip-2027 .pg27 .flourish { display: none }
+html.flip-2027 .pg27 a { text-decoration-color: #EE7D51 }
+
+/* ---- Buttons ------------------------------------------------------------------------------------------------ */
+html.flip-2027 .pg27 :is(.btn, .btn-primary, .btn-solid, .digest-submit, .site-form-submit) {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px;
+  border: 0; border-radius: 4px; background: var(--pg-clay); color: #FFF8F0;
+  font: 600 17px/1 var(--pg-serif); letter-spacing: 0; text-transform: none; text-decoration: none; box-shadow: none;
+}
+html.flip-2027 .pg27 :is(.btn, .btn-primary, .btn-solid, .digest-submit, .site-form-submit):hover { background: var(--pg-clay-dk); color: #FFF8F0 }
+html.flip-2027 .pg27 :is(.btn, .digest-submit, .site-form-submit)::after { content: none }
+html.flip-2027 .pg27 :is(.btn, .digest-submit, .site-form-submit):focus-visible { outline: 2px solid #EE7D51; outline-offset: 3px }
+html.flip-2027 .pg27 .btn-ghost { background: transparent; color: var(--pg-ink); box-shadow: inset 0 0 0 1px rgba(45, 41, 39, .4) }
+html.flip-2027 .pg27 .btn-ghost:hover { background: transparent; color: var(--pg-clay); box-shadow: inset 0 0 0 1px var(--pg-clay) }
+html.flip-2027 .pg27 :is(.hero, .event-hero) .btn-ghost { color: var(--pg-band-ink); box-shadow: inset 0 0 0 1px rgba(243, 235, 224, .45) }
+html.flip-2027 .pg27 :is(.hero, .event-hero) .btn-ghost:hover { color: #fff; box-shadow: inset 0 0 0 1px #fff }
+
+/* ---- Fields: underlined, like the Dallas form --------------------------------------------------------------- */
+html.flip-2027 .pg27 :is(.digest-field, .site-form-field) label {
+  color: var(--pg-soft); font: 600 13px/1.3 var(--pg-serif); letter-spacing: 0; text-transform: none;
+}
+html.flip-2027 .pg27 :is(.digest-field, .site-form-field) :is(input, select, textarea) {
+  min-height: 0; padding: 10px 0 9px; border: 0; border-bottom: 1px solid #94805E; border-radius: 0;
+  background: transparent; color: var(--pg-ink); font: 400 18px/1.3 var(--pg-serif); box-shadow: none;
+}
+html.flip-2027 .pg27 :is(.digest-field, .site-form-field) textarea { min-height: 120px; padding: 10px 12px; border: 1px solid #94805E; border-radius: 4px }
+html.flip-2027 .pg27 :is(.digest-field, .site-form-field) :is(input, select, textarea):focus { outline: none; border-color: var(--pg-clay); box-shadow: 0 1px 0 var(--pg-clay) }
+html.flip-2027 .pg27 :is(.digest-fineprint, .digest-status) { color: var(--pg-mute); font: 400 15px/1.45 var(--pg-serif) }
+
+@media (max-width: 840px) {
+  html.flip-2027 .pg27 :is(.hero, .event-hero) { padding: 44px 0 108px }
+  html.flip-2027 .pg27 :is(.hero, .event-hero)::before { right: 14px; width: 150px; height: 118px }
+  html.flip-2027 .pg27 :is(.hero-headline, .event-title, .ebook-hero-headline) { font-size: clamp(42px, 11vw, 56px); margin-bottom: 18px }
+  html.flip-2027 .pg27 :is(.hero-sub, .event-dek) { font-size: 18px }
+}

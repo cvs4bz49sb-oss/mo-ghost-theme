@@ -16,7 +16,8 @@
      When that event ends and the replay is pasted in, /forum/ rotates
      to the next upcoming event automatically. --}}
 
-<main class="events-page">
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=281f258d3960d6c4" />{{/flip/new}}
+<main class="events-page pg27">
 
   <div data-events-source hidden>
     {{#get "posts" filter="tag:hash-event" include="tags" order="published_at desc" limit="all"}}
