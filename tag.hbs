@@ -9,7 +9,6 @@
 
 {{!-- 2027 design (flip): topic pages wear the shared page skin (css/flip/pages.css) plus css/flip/pg-tail.css. The
      topic header becomes the evening band; the author- branch is the contributor page and is left alone here. --}}
-{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-tail.css"}}&amp;frv=d98fa9cffca17f30" />{{/flip/new}}
 <div class="tag-page{{#tag}}{{#match slug "~^" "author-"}}{{else}} pg27{{/match}}{{/tag}}" data-tag-slug="{{#tag}}{{slug}}{{/tag}}">
 
     {{#tag}}
@@ -45,6 +44,7 @@
     {{/flip/old}}
     {{#> flip/new}}<script src="{{asset "js/flip/prune.js"}}"></script>{{/flip/new}}
     {{else}}
+    {{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-tail.css"}}&amp;frv=2d934307537b2573" />{{/flip/new}}
     {{#> flip/old}}
     <header class="archive-header tag-page-archive flip-old">
         <div class="archive-header-inner">
