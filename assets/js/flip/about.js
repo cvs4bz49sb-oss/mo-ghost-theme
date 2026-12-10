@@ -39,16 +39,35 @@
     titles.style.setProperty("--mw", `${orth.offsetLeft + orth.offsetWidth}px`);
   }
 
-  function onScroll() {
-    let p = 1;
-    // Phones get the finished name without the scroll run (Ian, Dec 10), as reduced motion does.
-    if (!reduce && !phone.matches) {
-      const r = track.getBoundingClientRect();
-      const stage = track.firstElementChild.offsetHeight;
-      p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - stage) * 1.25));
-    }
+  // Phones: the section stays one screen tall and the merge plays on a clock
+  // once it is on screen, instead of running on scroll (Ian, Dec 10).
+  let played = false;
+  function set(p) {
     titles.style.setProperty("--p", Math.min(1, p / 0.8).toFixed(3));
     titles.style.setProperty("--q", Math.min(1, Math.max(0, (p - 0.8) / 0.2)).toFixed(3));
+  }
+  function play() {
+    const start = performance.now() + 700;
+    const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2);
+    const step = (now) => {
+      const t = Math.min(1, Math.max(0, (now - start) / 3000));
+      set(ease(t));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function onScroll() {
+    if (reduce) return set(1);
+    if (phone.matches) {
+      if (played) return;
+      set(0);
+      if (track.getBoundingClientRect().top < window.innerHeight * 0.55) { played = true; play(); }
+      return;
+    }
+    const r = track.getBoundingClientRect();
+    const stage = track.firstElementChild.offsetHeight;
+    set(Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - stage) * 1.25)));
   }
 
   function all() { measure(); fit(); onScroll(); }

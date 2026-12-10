@@ -313,7 +313,7 @@ html.flip-2027 .ab-give a:hover b { color:var(--deep) }
 @media (max-width: 560px) {
   html.flip-2027 .ab-index { flex-direction:column; gap:10px; padding-top:18px; padding-bottom:20px } html.flip-2027 .ab-est { font-size:20px }
   html.flip-2027 .ab-index ul { display:flex; flex-wrap:wrap; gap:8px 18px } html.flip-2027 .ab-index a { font-size:14px; white-space:nowrap }
-  /* Namesake on phones (Ian, Dec 10): no scroll run; the finished name shows at once (about.js), as with reduced motion. */
+  /* Namesake on phones (Ian, Dec 10): no scroll run; the merge plays on a clock once the section is on screen (about.js). */
   html.flip-2027 .ab-name-track { height:auto } html.flip-2027 .ab-stage { position:relative; top:0; height:auto; min-height:0; padding-block:64px 40px }
   html.flip-2027 .ab-name-copy { padding-top:8px }
   html.flip-2027 .ab-staff { grid-template-columns:minmax(0, 1fr) } html.flip-2027 .ab-staff li { display:grid; grid-template-columns:112px minmax(0, 1fr); gap:0 18px; align-items:end } html.flip-2027 .ab-staff .ab-face { font-size:18px } html.flip-2027 .ab-staff .ab-face-link { grid-row:1 / span 3 } html.flip-2027 .ab-staff .ab-role { margin-top:0 !important } html.flip-2027 .ab-staff .ab-bio { grid-column:1 / -1; margin-top:14px !important }
