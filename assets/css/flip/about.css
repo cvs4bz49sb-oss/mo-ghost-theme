@@ -27,9 +27,7 @@ html.flip-2027 .ab-go { display:inline-block; margin-top:24px }
 html.flip-2027 .ab-go::after { content:" →"; font-weight:400 }
 html.flip-2027 .ab-go-off { text-decoration:none; opacity:.8 } html.flip-2027 .ab-go-off::after { content:"" }
 html.flip-2027 .ab-prose p { font-size:19px; line-height:1.65 }
-/* Ian, Dec 10: body paragraphs set justified, with hyphenation so phone lines do not open rivers. */
-html.flip-2027 :is(.ab-prose, .ab-lede, .ab-rn, .ab-hero) p, html.flip-2027 .ab-coda { text-align:justify; hyphens:auto; -webkit-hyphens:auto }
-html.flip-2027 .ab-ctas { text-align:left !important } html.flip-2027 .ab-prose p + p { margin-top:1.1em }
+html.flip-2027 .ab-prose p + p { margin-top:1.1em }
 
 /* hero */
 html.flip-2027 .ab-hero { position:relative; background:var(--tan) }
@@ -315,8 +313,8 @@ html.flip-2027 .ab-give a:hover b { color:var(--deep) }
 @media (max-width: 560px) {
   html.flip-2027 .ab-index { flex-direction:column; gap:10px; padding-top:18px; padding-bottom:20px } html.flip-2027 .ab-est { font-size:20px }
   html.flip-2027 .ab-index ul { display:flex; flex-wrap:wrap; gap:8px 18px } html.flip-2027 .ab-index a { font-size:14px; white-space:nowrap }
-  /* Namesake on phones (Ian, Dec 10): a short run, not two screens of empty ink. */
-  html.flip-2027 .ab-name-track { height:100vh } html.flip-2027 .ab-stage { height:52vh; min-height:0 }
+  /* Namesake on phones (Ian, Dec 10): no scroll run; the finished name shows at once (about.js), as with reduced motion. */
+  html.flip-2027 .ab-name-track { height:auto } html.flip-2027 .ab-stage { position:relative; top:0; height:auto; min-height:0; padding-block:64px 40px }
   html.flip-2027 .ab-name-copy { padding-top:8px }
   html.flip-2027 .ab-staff { grid-template-columns:minmax(0, 1fr) } html.flip-2027 .ab-staff li { display:grid; grid-template-columns:112px minmax(0, 1fr); gap:0 18px; align-items:end } html.flip-2027 .ab-staff .ab-face { font-size:18px } html.flip-2027 .ab-staff .ab-face-link { grid-row:1 / span 3 } html.flip-2027 .ab-staff .ab-role { margin-top:0 !important } html.flip-2027 .ab-staff .ab-bio { grid-column:1 / -1; margin-top:14px !important }
   html.flip-2027 .ab-board { grid-template-columns:minmax(0, 1fr) }
