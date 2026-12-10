@@ -12,7 +12,8 @@
      Loads institution info via the membership API, validates the code,
      and signs the member up as a comped paid member. --}}
 
-<main class="membership membership-support" data-institution-join data-api-base="{{@custom.membership_api_base}}">
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-tail.css"}}&amp;frv=c2b163241e6c7e8e" />{{/flip/new}}
+<main class="membership membership-support pg27" data-institution-join data-api-base="{{@custom.membership_api_base}}">
 
   {{!-- Loading state --}}
   <section class="page-hero" data-join-loading>
