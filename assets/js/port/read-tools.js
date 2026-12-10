@@ -101,7 +101,7 @@ document.addEventListener("keydown",e=>{if(e.key==="u"&&!e.metaKey&&!e.ctrlKey&&
 // that doubles as the Open Graph image dimension.
 function makeCard(text,cite,onReady){
   const W=1200,H=630,c=el("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
-  const SITE={"faith-received":{a:"#775B43",o:"❧"},aquinas:{a:"#9A3328",o:"✚"},pld:{a:"#7E2E22",o:"§"},graeca:{a:"#2E6E66",o:"☩"}};
+  const SITE={"faith-received":{a:"#775B43",o:""},aquinas:{a:"#9A3328",o:"✚"},pld:{a:"#7E2E22",o:"§"},graeca:{a:"#2E6E66",o:"☩"}};
   const S=SITE[document.documentElement.dataset.site]||SITE["faith-received"];
   const own=S===SITE["faith-received"],paper=own?"#FFFFFF":"#FCFBF8",ink=own?"#1C1C1A":"#2A231D",accent=S.a,soft=own?"#C6B7A7":"#C9A96E",disp="Georgia,'IM Fell Great Primer',serif";
   x.fillStyle=paper;x.fillRect(0,0,W,H);

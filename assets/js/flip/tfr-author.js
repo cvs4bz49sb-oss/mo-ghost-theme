@@ -292,10 +292,7 @@
     img.alt = a.alt;
     img.decoding = "async";
     holder.appendChild(img);
-    const cap = document.createElement("figcaption");
-    cap.className = "tfr-por-credit fx-author-art-cap";
-    cap.textContent = a.cap;
-    fig.replaceChildren(holder, cap);
+    fig.replaceChildren(holder);
     fig.dataset.fxArt = key;
     return true;
   }
