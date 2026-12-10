@@ -3,6 +3,13 @@
    and the membership flows. Loaded after pages.css inside {{#> flip/new}}; every rule sits under html.flip-2027 .pg27,
    so the public page and the old view are untouched. Same tokens as pages.css (--pg-*). */
 
+/* The same tokens as pages.css, so the Daily Liturgy pages, which load this file without pages.css, have them. */
+html.flip-2027 .pg27 {
+  --pg-ink: #2D2927; --pg-soft: #4A423D; --pg-mute: #6B615A; --pg-label: #8F857C;
+  --pg-paper: #F6F3EE; --pg-line: rgba(45, 41, 39, .16); --pg-clay: #A94A30; --pg-clay-dk: #8F3D27; --pg-band-ink: #F3EBE0;
+  --pg-fell: "IM Fell Great Primer", Georgia, serif; --pg-serif: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+}
+
 /* ---- Listings: topic pages and the archive keep Home's entries (Fell titles, no italics) on warm paper ---------- */
 html.flip-2027 .pg27 .tl-hero .hero-headline { max-width: 18ch }
 html.flip-2027 .pg27 :is(.archive-body, .archive-listing) { padding: clamp(40px, 5vw, 64px) 0 clamp(64px, 8vw, 96px); background: var(--pg-paper) }
@@ -84,23 +91,23 @@ html.flip-2027 .pg27 :is(.contact-page-hero, .privacy-hero, .sponsorship-hero, .
 }
 
 /* ---- The evening band for headers that are not .hero (same paint as pages.css) ----------------------------- */
-html.flip-2027 .pg27 :is(.listen-hero, .pg-band) {
+html.flip-2027 .pg27 :is(.listen-hero, .pg-band, .org-hero) {
   position: relative; overflow: hidden; isolation: isolate; color: var(--pg-band-ink);
   background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%);
 }
 /* pages.css paints every non-.hero section paper; a band section outranks it. */
-html.flip-2027 .pg27 > section.pg-band { background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%) }
-html.flip-2027 .pg27 :is(.listen-hero, .pg-band)::before {
+html.flip-2027 .pg27 > section:is(.pg-band, .org-hero) { background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%) }
+html.flip-2027 .pg27 :is(.listen-hero, .pg-band, .org-hero)::before {
   content: ""; position: absolute; inset: auto 56px 0 auto; top: auto; z-index: 0; width: 300px; height: 235px;
   border-radius: 0; background: url("../../images/flip/article/spires.svg") no-repeat right bottom / contain; pointer-events: none;
 }
-html.flip-2027 .pg27 :is(.listen-hero, .pg-band)::after {
+html.flip-2027 .pg27 :is(.listen-hero, .pg-band, .org-hero)::after {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .35; mix-blend-mode: soft-light;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-html.flip-2027 .pg27 :is(.listen-hero, .pg-band) > * { position: relative; z-index: 1 }
+html.flip-2027 .pg27 :is(.listen-hero, .pg-band, .org-hero) > * { position: relative; z-index: 1 }
 @media (max-width: 840px) {
-  html.flip-2027 .pg27 :is(.listen-hero, .pg-band)::before { right: 14px; width: 150px; height: 118px }
+  html.flip-2027 .pg27 :is(.listen-hero, .pg-band, .org-hero)::before { right: 14px; width: 150px; height: 118px }
 }
 
 /* ---- Listen (/listen/): the band carries the three covers; shows below on paper, names in Fell. --------------- */
@@ -233,3 +240,24 @@ html.flip-2027 .pg27 .mb-hero .eyebrow { color: rgba(243, 235, 224, .6) }
 html.flip-2027 .pg27 .mb-hero :is(.mb-hero-headline, .section-heading) { color: var(--pg-band-ink); font-family: var(--pg-fell); font-weight: 400 }
 html.flip-2027 .pg27 .mb-hero .mb-hero-sub { color: rgba(243, 235, 224, .78) }
 html.flip-2027 .pg27 .mb-hero-image img { border-radius: 6px; box-shadow: none }
+
+/* ---- Organization guide (/institutions/guide/): the dark hero becomes the band; no pilcrow in the eyebrow. ---- */
+html.flip-2027 .pg27 .org-hero { padding: clamp(56px, 7vw, 96px) 0 clamp(124px, 12vw, 164px) }
+html.flip-2027 .pg27 .org-hero .org-eyebrow span[aria-hidden] { display: none }
+html.flip-2027 .pg27 .org-hero .org-eyebrow { color: rgba(243, 235, 224, .6) }
+html.flip-2027 .pg27 .org-hero__title { color: var(--pg-band-ink); font-size: clamp(44px, 5.4vw, 68px); line-height: 1.04; letter-spacing: -.01em }
+html.flip-2027 .pg27 .org-hero__sub { color: rgba(243, 235, 224, .74) }
+@media (max-width: 840px) { html.flip-2027 .pg27 .org-hero { padding: 44px 0 108px } html.flip-2027 .pg27 .org-hero__title { font-size: clamp(38px, 10vw, 50px) } }
+
+/* ---- Year-end (/year-end/): pages.css does the band; the ways to give keep one clay button, the rest outlined. - */
+html.flip-2027 .pg27 .eoy-way-btn { background: transparent; color: var(--pg-ink); box-shadow: inset 0 0 0 1px rgba(45, 41, 39, .4) }
+html.flip-2027 .pg27 .eoy-way-btn:hover { background: transparent; color: var(--pg-clay); box-shadow: inset 0 0 0 1px var(--pg-clay) }
+html.flip-2027 .pg27 .eoy-hero .hero-headline { max-width: 14ch }
+html.flip-2027 .pg27 .eoy-hero-image img { border-radius: 6px; box-shadow: none }
+html.flip-2027 .pg27.eoy :is(.eoy-hero-image, .eoy-year-photo, .eoy-way-photo, .eoy-thanks-photo) img, html.flip-2027 .pg27.eoy :is(.eoy-year-photo, .eoy-way-photo) { border-radius: 8px }
+html.flip-2027 .pg27 .eoy-hero .hero-ctas .btn:not(.btn-solid) { background: transparent; color: var(--pg-band-ink); box-shadow: inset 0 0 0 1px rgba(243, 235, 224, .45) }
+html.flip-2027 .pg27 .eoy-hero .hero-ctas .btn:not(.btn-solid):hover { color: #fff; box-shadow: inset 0 0 0 1px #fff }
+html.flip-2027 .pg27 .eoy-hero .hero-sub { margin-bottom: 28px }
+html.flip-2027 .pg27.eoy .eoy-hero-image, html.flip-2027 .pg27.eoy .eoy-hero-image img { border-radius: 8px }
+html.flip-2027 .pg27.pg-dl .dlr-nav-today { border-radius: 4px }
+html.flip-2027 .pg27.eoy :is(.eoy-hero-image img, .eoy-way-photo, .eoy-year-photo) { -webkit-mask-image: none; mask-image: none; border-radius: 8px }
