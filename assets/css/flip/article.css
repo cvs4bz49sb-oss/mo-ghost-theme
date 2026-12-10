@@ -238,7 +238,7 @@ html.flip-2027 body.post-template .article-body .article-content > p.ah-first::f
   html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) .ah-main { margin-top: auto; padding-top: 160px }
   html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) .ah-fig { position: absolute; inset: 0; z-index: 0; margin: 0 }
   html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) .ah-fig::after { content: ""; position: absolute; inset: 0; pointer-events: none; background:
-    linear-gradient(0deg, rgba(26, 22, 19, .99) 0%, rgba(26, 22, 19, .95) 36%, rgba(26, 22, 19, .74) 60%, rgba(26, 22, 19, .5) 80%, rgba(26, 22, 19, .6) 100%) }
+    linear-gradient(0deg, rgba(26, 22, 19, .99) 0%, rgba(26, 22, 19, .97) 44%, rgba(26, 22, 19, .84) 66%, rgba(26, 22, 19, .62) 84%, rgba(26, 22, 19, .64) 100%) } /* thicker, higher (Ian, Dec 10) */
   html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) .ah-fig-in { height: 100%; padding: 0; border: 0; border-radius: 0; background: none }
   html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) .ah-fig-in img { width: 100%; height: 100%; object-fit: cover; border-radius: 0 }
   html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) .ah-cap { position: absolute; z-index: 2; left: 24px; right: 180px; bottom: 16px; margin: 0; font-size: 12px; color: rgba(241, 233, 221, .5) }
