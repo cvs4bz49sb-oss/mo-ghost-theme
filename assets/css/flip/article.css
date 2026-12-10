@@ -226,33 +226,22 @@ html.flip-2027 body.post-template .article-body .article-content > p.ah-first::f
 }
 /* Phones: the same full-width image and dense gradient as desktop (Ian, Dec 9: "I want the same full width dense
    gradient on mobile"). Photos fill the band, dark from the foot, the headline block low over the darkest part. Book
-   reviews and #cover posts: see the block below. */
+   reviews and #cover posts get the same (Ian, Dec 10: "Don't do the book thing on mobile. Just make it like the rest"). */
 @media (max-width: 840px) {
   html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) { display: flex; flex-direction: column }
   html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig)::after { z-index: 3 }
   html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) .ah-spires { z-index: 2 }
 
-  html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) { min-height: min(86svh, 760px) }
-  html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) .ah-in { position: static; flex: 1 0 auto; display: flex; flex-direction: column; width: 100% }
-  html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) :is(.ah-tags, .ah-main) { position: relative; z-index: 2 }
-  html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) .ah-main { margin-top: auto; padding-top: 160px }
-  html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) .ah-fig { position: absolute; inset: 0; z-index: 0; margin: 0 }
-  html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) .ah-fig::after { content: ""; position: absolute; inset: 0; pointer-events: none; background:
+  html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) { min-height: min(86svh, 760px) }
+  html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) .ah-in { position: static; flex: 1 0 auto; display: flex; flex-direction: column; width: 100% }
+  html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) :is(.ah-tags, .ah-main) { position: relative; z-index: 2 }
+  html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) .ah-main { margin-top: auto; padding-top: 160px }
+  html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) .ah-fig { position: absolute; inset: 0; z-index: 0; margin: 0 }
+  html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) .ah-fig::after { content: ""; position: absolute; inset: 0; pointer-events: none; background:
     linear-gradient(0deg, rgba(26, 22, 19, .99) 0%, rgba(26, 22, 19, .95) 36%, rgba(26, 22, 19, .74) 60%, rgba(26, 22, 19, .5) 80%, rgba(26, 22, 19, .6) 100%) }
-  html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) .ah-fig-in { height: 100%; padding: 0; border: 0; border-radius: 0; background: none }
-  html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) .ah-fig-in img { width: 100%; height: 100%; object-fit: cover; border-radius: 0 }
-  html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) .ah-cap { position: absolute; z-index: 2; left: 24px; right: 180px; bottom: 16px; margin: 0; font-size: 12px; color: rgba(241, 233, 221, .5) }
-
-  /* Book reviews and #cover posts (Ian, Dec 10: "Mobile essays should have the same fill width gradient effect"): the
-     whole image runs edge to edge at its own proportions, so the cover is never cropped, and dissolves into the band
-     under the headline. */
-  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-fig { margin: 18px calc(-1 * max(24px, env(safe-area-inset-right, 0px))) 0 calc(-1 * max(24px, env(safe-area-inset-left, 0px))) }
-  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-fig-in { padding: 0; border: 0; border-radius: 0; background: none;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 86%, transparent 100%);
-    mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 86%, transparent 100%) }
-  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-fig-in img { border-radius: 0 }
-  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-main { position: relative; z-index: 2; margin-top: -8px }
-  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-main > .ah-title { margin-top: 0 }
+  html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) .ah-fig-in { height: 100%; padding: 0; border: 0; border-radius: 0; background: none }
+  html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) .ah-fig-in img { width: 100%; height: 100%; object-fit: cover; border-radius: 0 }
+  html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) .ah-cap { position: absolute; z-index: 2; left: 24px; right: 180px; bottom: 16px; margin: 0; font-size: 12px; color: rgba(241, 233, 221, .5) }
 }
 @media (prefers-reduced-motion: reduce) { html.flip-2027 body.post-template .ah-page * { transition: none } }
 
