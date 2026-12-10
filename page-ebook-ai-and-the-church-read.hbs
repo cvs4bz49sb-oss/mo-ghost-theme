@@ -5,7 +5,7 @@
      to the landing page. --}}
 {{#if @member}}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"{{#match @custom.flip_2027 "On"}} class="flip-2027"{{else match @custom.flip_2027 "Staff preview"}}{{#> flip/new}} class="flip-staff" data-flip-for="{{@member.uuid}}"{{/flip/new}}{{/match}}>
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
@@ -19,8 +19,10 @@
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+Great+Primer:ital@1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{asset "css/magazine.css"}}">
   <script src="{{asset "js/reader-init.js"}}"></script>
+  {{!-- The 2027 design (flip): boot.js sets the staff choice before paint; css/flip/pg-ebooks.css styles the reader under html.flip-2027. --}}
+  {{#> flip/new}}{{#match @custom.flip_2027 "Staff preview"}}<script src="{{asset "js/flip/boot.js"}}"></script>{{/match}}<link rel="stylesheet" href="{{asset "css/flip/pg-ebooks.css"}}&amp;frv=1475973be65d2249" />{{/flip/new}}
 </head>
-<body data-reader data-reader-kind="ebook"
+<body class="pg27-read" data-reader data-reader-kind="ebook"
       data-reader-share-title="Christians and Artificial Intelligence &mdash; Mere Orthodoxy"
       data-reader-share-text="Christians and Artificial Intelligence &mdash; Mere Orthodoxy"
       data-reader-attr-full="\n\n&mdash; Christians and Artificial Intelligence, Mere Orthodoxy"

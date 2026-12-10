@@ -1,0 +1,262 @@
+/* The ebook pages, 2027 design (flip), on top of css/flip/pages.css: the /ebooks/ catalog (custom-ebooks.hbs), the
+   five landing pages (custom-ebook-*.hbs with partials/ebook-signup.hbs), the member libraries at /dashboard/ebooks/
+   and /dashboard/journals/ (partials/ebooks-list.hbs, journals-list.hbs, journal-shelf.hbs) and the ebook readers
+   (page-ebook-*-read.hbs, opted in with body.pg27-read). The landing band follows the Dallas page: title and dek on
+   the left, the cover framed whole on the right over a soft glow of itself; then the copy and the form on paper.
+   Covers are the typeset covers the library already draws (.lib-ecover), never cropped, set in a thin frame with
+   rounded corners. Every rule is under html.flip-2027, so the public page and the old view are untouched. */
+
+/* ---- Covers: rounded, in a thin frame, no lift ------------------------------------------------------------- */
+html.flip-2027 .pg27 :is(.lib-ecover, .lib-jcover, .lib-cover-img, .lib-latest-cover img) {
+  border-radius: 6px; box-shadow: 0 0 0 5px #FBF8F2, 0 0 0 6px rgba(45, 41, 39, .16); transform: none; transition: none;
+}
+html.flip-2027 .pg27 :is(.lib-book-cover, .lib-item, .lib-latest-cover):hover :is(.lib-ecover, .lib-jcover, .lib-cover-img, img) {
+  transform: none; box-shadow: 0 0 0 5px #FBF8F2, 0 0 0 6px rgba(169, 74, 48, .5);
+}
+html.flip-2027 .pg27 .lib-book-cover:hover { transform: none }
+html.flip-2027 .pg27 .lib-ecover--cream .lib-ecover-mast { color: var(--pg-clay) }
+
+/* ---- The band on the landing pages ------------------------------------------------------------------------- */
+html.flip-2027 .pg27 .eb-band-in { display: grid; gap: 40px; align-items: center }
+html.flip-2027 .pg27 .eb-band .hero-headline { max-width: 13ch }
+html.flip-2027 .pg27 .eb-band-cta { margin-top: 32px }
+html.flip-2027 .pg27 .eb-art { position: relative; justify-self: start; width: min(170px, 46vw); margin: 6px }
+html.flip-2027 .pg27 .eb-art::before {
+  content: ""; position: absolute; inset: -40px; z-index: -1; border-radius: 50%; background: #B45F3D; filter: blur(60px); opacity: .3; pointer-events: none;
+}
+html.flip-2027 .pg27 .eb-art .lib-ecover { box-shadow: 0 0 0 6px rgba(241, 233, 221, .08), 0 0 0 7px rgba(241, 233, 221, .2) }
+html.flip-2027 .pg27 .eb-art:has(.lib-ecover--sand)::before { background: #D9C6A7 }
+html.flip-2027 .pg27 .eb-art:has(.lib-ecover--cream)::before { background: #F1E0C9 }
+html.flip-2027 .pg27 .eb-art:has(.lib-ecover--dark)::before { background: #8A6A55 }
+@media (min-width: 841px) {
+  html.flip-2027 .pg27 .eb-band-in { grid-template-columns: minmax(0, 1fr) auto; gap: 64px }
+  html.flip-2027 .pg27 .eb-band { padding-bottom: clamp(176px, 19vw, 250px) }
+  html.flip-2027 .pg27 .eb-art { justify-self: end; width: 240px; margin: 6px 48px 6px 6px }
+}
+
+/* ---- The copy and the form on paper ------------------------------------------------------------------------ */
+html.flip-2027 .pg27 .ebook-hero:not(.eb-band) {
+  padding: clamp(56px, 7vw, 96px) 0 clamp(72px, 8vw, 120px); overflow: visible; background: var(--pg-paper); color: var(--pg-ink);
+}
+html.flip-2027 .pg27 .ebook-hero:not(.eb-band)::before,
+html.flip-2027 .pg27 .ebook-hero:not(.eb-band)::after { content: none }
+html.flip-2027 .pg27 .ebook-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: clamp(40px, 7vw, 96px) }
+html.flip-2027 .pg27 .ebook-hero-grid:has(.ebook-landing[data-member-email]:not([data-member-email=""])) { grid-template-columns: minmax(0, 1fr) }
+html.flip-2027 .pg27 .ebook-landing[data-member-email]:not([data-member-email=""]) { display: none }
+@media (min-width: 881px) {
+  html.flip-2027 .pg27 .ebook-hero-grid:has(.ebook-landing[data-member-email]:not([data-member-email=""])) .ebook-hero-content {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: clamp(40px, 7vw, 96px); align-items: start; max-width: none;
+  }
+  html.flip-2027 .pg27 .ebook-hero-grid:has(.ebook-landing[data-member-email]:not([data-member-email=""])) .ebook-hero-meta { margin-top: 6px }
+}
+html.flip-2027 .pg27 .ebook-hero-content { display: flex; flex-direction: column; max-width: 640px }
+html.flip-2027 .pg27 .ebook-hero-prose { order: 1 }
+html.flip-2027 .pg27 .ebook-hero-prose p { max-width: 44ch; margin: 0 0 18px; color: var(--pg-soft); font: 400 20px/1.55 var(--pg-serif) }
+html.flip-2027 .pg27 .ebook-hero-prose p:first-of-type { color: var(--pg-ink); font-size: 22px; line-height: 1.5 }
+html.flip-2027 .pg27 .ebook-hero-meta { order: 2; gap: 0; margin: 26px 0 0; padding: 0; border: 0; border-bottom: 1px solid var(--pg-line) }
+html.flip-2027 .pg27 .ebook-meta-row {
+  grid-template-columns: 120px minmax(0, 1fr); gap: 0; padding: 16px 0; border-top: 1px solid var(--pg-line);
+  color: var(--pg-ink); font: 400 18px/1.4 var(--pg-serif);
+}
+html.flip-2027 .pg27 .ebook-meta-row .eyebrow { color: var(--pg-label); font: 600 11.5px/1.9 var(--pg-serif); letter-spacing: .22em }
+
+/* The card: a quiet panel with a hairline, the fields underlined (pages.css) */
+html.flip-2027 .pg27 .ebook-landing { scroll-margin-top: 110px }
+html.flip-2027 .pg27 .ebook-landing-card {
+  padding: 40px 40px 44px; border: 0; border-radius: 12px; background: #FBF8F2; color: var(--pg-ink); box-shadow: 0 0 0 1px rgba(60, 40, 25, .14);
+}
+html.flip-2027 .pg27 .ebook-landing-card .eyebrow,
+html.flip-2027 .pg27 .ebook-landing-open .ebook-landing-form-sub,
+html.flip-2027 .pg27 .ebook-landing .digest-fineprint { display: none }
+html.flip-2027 .pg27 .ebook-landing-form-title { margin: 0 0 12px; color: var(--pg-ink); font: 400 36px/1.1 var(--pg-fell) }
+html.flip-2027 .pg27 .ebook-landing-form-sub { margin: 0 0 22px; color: var(--pg-soft); font: 400 17px/1.5 var(--pg-serif) }
+html.flip-2027 .pg27 .ebook-landing-form-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 24px }
+html.flip-2027 .pg27 .ebook-landing-form-fields > :not(.digest-field:nth-child(-n+2)) { grid-column: 1 / -1 }
+html.flip-2027 .pg27 .ebook-landing-form-fields .digest-field { display: grid; gap: 4px; margin: 0 }
+html.flip-2027 .pg27 .ebook-landing-form-fields .digest-field label { color: var(--pg-soft) }
+html.flip-2027 .pg27 .ebook-landing-form-fields .digest-field input { color: var(--pg-ink) }
+html.flip-2027 .pg27 .ebook-landing-form-fields .digest-field input::placeholder { color: #A89E94 }
+html.flip-2027 .pg27 .ebook-landing-form-fields .digest-submit { width: 100%; min-height: 54px; margin-top: 6px; font-size: 18px }
+html.flip-2027 .pg27 .ebook-landing-form-fields .digest-status { margin: 0; color: var(--pg-soft) }
+html.flip-2027 .pg27 .ebook-landing-form-fields .digest-status:empty { display: none }
+html.flip-2027 .pg27 .ebook-landing-form-fields .digest-status.is-error { color: var(--pg-clay) }
+html.flip-2027 .pg27 .ebook-landing-open-btn { width: 100%; margin-top: 10px }
+
+@media (max-width: 880px) {
+  html.flip-2027 .pg27 .ebook-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 48px }
+}
+@media (max-width: 520px) {
+  html.flip-2027 .pg27 .ebook-landing-card { padding: 28px 22px 32px }
+  html.flip-2027 .pg27 .ebook-landing-form-title { font-size: 30px }
+  html.flip-2027 .pg27 .ebook-meta-row { grid-template-columns: 84px minmax(0, 1fr); font-size: 17px }
+  html.flip-2027 .pg27 .ebook-hero-prose p { font-size: 18px }
+  html.flip-2027 .pg27 .ebook-hero-prose p:first-of-type { font-size: 20px }
+}
+
+/* ---- The /ebooks/ catalog ---------------------------------------------------------------------------------- */
+html.flip-2027 .pg27 .ebooks-hero { text-align: left }
+html.flip-2027 .pg27 .ebooks-hero .hero-kicker { justify-content: flex-start }
+html.flip-2027 .pg27 .ebooks-hero .hero-sub { max-width: 40ch; margin: 0 }
+html.flip-2027 .pg27 .ebooks-body { padding: clamp(56px, 7vw, 88px) 0 clamp(72px, 8vw, 112px) }
+html.flip-2027 .pg27 .ebooks-catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px }
+html.flip-2027 .pg27 .ebooks-catalog-item { border-top: 1px solid var(--pg-line) }
+html.flip-2027 .pg27 .ebooks-catalog-link {
+  display: grid; grid-template-columns: 150px minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; column-gap: 32px; align-items: start;
+  height: 100%; padding: 36px 0 40px; border: 0; background: none; transition: none;
+}
+html.flip-2027 .pg27 .ebooks-catalog-link > * { grid-column: 2 }
+html.flip-2027 .pg27 .ebooks-catalog-link > .eb-cv { grid-column: 1; grid-row: 1 / -1; margin: 6px }
+html.flip-2027 .pg27 .ebooks-catalog-link .eyebrow { margin: 0 0 10px }
+html.flip-2027 .pg27 .ebooks-catalog-title { margin: 0 0 12px; color: var(--pg-ink); font: 400 30px/1.1 var(--pg-fell); text-wrap: balance }
+html.flip-2027 .pg27 .ebooks-catalog-excerpt { margin: 0 0 18px; color: var(--pg-soft); font: 400 17px/1.5 var(--pg-serif) }
+html.flip-2027 .pg27 .ebooks-catalog-cta { color: var(--pg-clay); font: 600 16px/1.3 var(--pg-serif); letter-spacing: 0; text-transform: none }
+html.flip-2027 .pg27 .ebooks-catalog-link:hover { border: 0 }
+html.flip-2027 .pg27 .ebooks-catalog-link:hover .ebooks-catalog-title,
+html.flip-2027 .pg27 .ebooks-catalog-link:hover .ebooks-catalog-cta { color: var(--pg-clay-dk) }
+html.flip-2027 .pg27 .ebooks-catalog-link:hover .lib-ecover { box-shadow: 0 0 0 5px #FBF8F2, 0 0 0 6px rgba(169, 74, 48, .5) }
+html.flip-2027 .pg27 .ebooks-catalog-link:focus-visible { outline: 2px solid #EE7D51; outline-offset: 4px }
+html.flip-2027 .pg27 .ebooks-catalog-note {
+  max-width: 60ch; margin: 24px 0 0; padding-top: 28px; border-top: 1px solid var(--pg-line);
+  color: var(--pg-mute); font: 400 17px/1.55 var(--pg-serif); text-align: left;
+}
+html.flip-2027 .pg27 .ebooks-catalog-note a { color: var(--pg-ink); text-decoration-color: #EE7D51 }
+@media (max-width: 900px) {
+  html.flip-2027 .pg27 .ebooks-catalog { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 520px) {
+  html.flip-2027 .pg27 .ebooks-catalog-link { grid-template-columns: 104px minmax(0, 1fr); column-gap: 22px; padding: 28px 0 30px }
+  html.flip-2027 .pg27 .ebooks-catalog-title { font-size: 25px }
+  html.flip-2027 .pg27 .ebooks-catalog-excerpt { font-size: 16px }
+}
+
+/* ---- The member libraries: /dashboard/ebooks/ and /dashboard/journals/ ------------------------------------ */
+html.flip-2027 .pg27 .dashboard-breadcrumb { margin: 28px 0 0; font: 400 16px/1.3 var(--pg-serif); letter-spacing: 0 }
+html.flip-2027 .pg27 .dashboard-breadcrumb a { color: rgba(243, 235, 224, .78); text-decoration: underline; text-decoration-color: #EE7D51; text-underline-offset: 4px }
+html.flip-2027 .pg27 .dashboard-breadcrumb a:hover { color: var(--pg-band-ink) }
+html.flip-2027 .pg27 .dashboard-hero:has(+ .lib-page) .hero-sub { display: none }
+html.flip-2027 .pg27 .dashboard-hero > .container > p:not([class]) { max-width: 48ch; color: rgba(243, 235, 224, .74); font: 400 19px/1.55 var(--pg-serif) }
+html.flip-2027 .pg27 .dashboard-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px }
+
+html.flip-2027 .pg27 .lib-page { padding-top: clamp(56px, 7vw, 88px); padding-bottom: clamp(72px, 8vw, 112px) }
+html.flip-2027 .pg27 .lib-book { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 56px; padding: 44px 0 }
+html.flip-2027 .pg27 .lib-book + .lib-book { border-top: 1px solid var(--pg-line) }
+html.flip-2027 .pg27 .lib-book-cover { margin: 6px }
+html.flip-2027 .pg27 :is(.lib-book-title, .lib-latest-title, .lib-shelf-title) { color: var(--pg-ink); font-family: var(--pg-fell); font-weight: 400 }
+html.flip-2027 .pg27 .lib-book-title { font-size: 34px; line-height: 1.08 }
+html.flip-2027 .pg27 .lib-book-title a:hover { color: var(--pg-clay) }
+html.flip-2027 .pg27 .lib-latest-title { font-size: 40px; line-height: 1.05; margin-bottom: 14px }
+html.flip-2027 .pg27 .lib-shelf-title { margin: 80px 0 28px; padding-top: 40px; border-top: 1px solid var(--pg-line); font-size: 36px; line-height: 1.1 }
+html.flip-2027 .pg27 .lib-book-meta { margin: 8px 0 14px; color: var(--pg-mute); font: 400 16px/1.3 var(--pg-serif) }
+html.flip-2027 .pg27 :is(.lib-book-desc, .lib-latest-desc) { color: var(--pg-soft); font: 400 19px/1.55 var(--pg-serif) }
+html.flip-2027 .pg27 .lib-actions { gap: 12px; margin-bottom: 28px }
+html.flip-2027 .pg27 .lib-actions .btn:not(.btn-solid) { background: transparent; color: var(--pg-ink); box-shadow: inset 0 0 0 1px rgba(45, 41, 39, .4) }
+html.flip-2027 .pg27 .lib-actions .btn:not(.btn-solid):hover { color: var(--pg-clay); box-shadow: inset 0 0 0 1px var(--pg-clay) }
+html.flip-2027 .pg27 .lib-fold > summary { color: var(--pg-clay); font: 600 16px/1.3 var(--pg-serif) }
+html.flip-2027 .pg27 :is(.lib-toc, .lib-contents-title) { color: var(--pg-ink); font-family: var(--pg-serif) }
+html.flip-2027 .pg27 .lib-toc { font-size: 16px }
+html.flip-2027 .pg27 .lib-toc li { border-color: var(--pg-line) }
+html.flip-2027 .pg27 .lib-toc--numbered li::before { color: var(--pg-label) }
+html.flip-2027 .pg27 .lib-latest { gap: 64px }
+html.flip-2027 .pg27 .lib-latest-cover { margin: 6px }
+html.flip-2027 .pg27 .lib-contents-title { margin: 8px 0 12px; font-size: 17px; font-weight: 600 }
+html.flip-2027 .pg27 .lib-shelf { gap: 44px 32px }
+html.flip-2027 .pg27 .lib-item .lib-cover-img { margin: 6px 6px 20px; width: calc(100% - 12px) }
+html.flip-2027 .pg27 .lib-item-title { color: var(--pg-ink); font: 600 17px/1.3 var(--pg-serif) }
+html.flip-2027 .pg27 .lib-item-meta { color: var(--pg-mute); font: 400 15px/1.4 var(--pg-serif) }
+html.flip-2027 .pg27 .lib-item-desc { color: var(--pg-soft); font: 400 15px/1.45 var(--pg-serif) }
+html.flip-2027 .pg27 .lib-item:hover .lib-item-title { color: var(--pg-clay) }
+html.flip-2027 .pg27 .lib-item-pdf { color: var(--pg-clay); font: 600 15px/1.3 var(--pg-serif) }
+@media (max-width: 900px) {
+  html.flip-2027 .pg27 .lib-book { grid-template-columns: minmax(0, 160px) minmax(0, 1fr); gap: 36px }
+  html.flip-2027 .pg27 .lib-latest { gap: 40px }
+}
+@media (max-width: 640px) {
+  html.flip-2027 .pg27 .lib-book { grid-template-columns: minmax(0, 112px) minmax(0, 1fr); gap: 22px; padding: 32px 0 }
+  html.flip-2027 .pg27 .lib-book-body { display: contents }
+  html.flip-2027 .pg27 .lib-book-title { grid-column: 2; align-self: center; font-size: 27px }
+  html.flip-2027 .pg27 :is(.lib-book-meta, .lib-book-desc, .lib-actions, .lib-fold) { grid-column: 1 / -1 }
+  html.flip-2027 .pg27 .lib-latest-title { font-size: 32px }
+  html.flip-2027 .pg27 .lib-actions { gap: 10px }
+  html.flip-2027 .pg27 .lib-actions .btn { min-height: 46px; padding: 0 18px; font-size: 16px }
+  html.flip-2027 .pg27 .lib-shelf-title { margin-top: 56px; font-size: 30px }
+}
+
+/* ---- The ebook readers (page-ebook-*-read.hbs, body.pg27-read) -------------------------------------------- */
+/* The shared reader (css/reader-v2.css) keeps its tools, themes and column. The title page becomes the evening band:
+   cover and title on the dark gradient with grain and the spires at its foot, the contents below on paper. */
+html.flip-2027:not([data-theme]) body.pg27-read, html.flip-2027[data-theme="paper"] body.pg27-read { --rd-bg: #F6F3EE; --rd-panel: #EFE9DF }
+html.flip-2027:not([data-theme="dark"]) body.pg27-read { --rd-accent: #A94A30; --rd-accent-strong: #8F3D27; --rd-rule: rgba(45, 41, 39, .16) }
+html.flip-2027 body.pg27-read * { font-style: normal }
+html.flip-2027 body.pg27-read .rd-main { overflow-x: clip }
+
+html.flip-2027 body.pg27-read .rd-title-page {
+  position: relative; isolation: isolate; max-width: 1000px; padding: 0 0 56px;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto auto 1fr auto auto;
+  grid-template-areas: "cover ." "cover title" "cover sub" "cover actions" "cover ." "toch toch" "toc toc";
+  column-gap: 64px; row-gap: 0; align-items: start; border-bottom: 1px solid var(--rd-rule);
+}
+html.flip-2027 body.pg27-read .rd-title-page > div:not(.rd-cover) { display: contents }
+html.flip-2027 body.pg27-read .rd-title-page::before {
+  content: ""; grid-row: 1 / 6; grid-column: 1 / -1; align-self: stretch; z-index: -1; margin: 0 -100vw;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%);
+  background-blend-mode: soft-light, normal;
+}
+html.flip-2027 body.pg27-read .rd-title-page::after {
+  content: ""; grid-row: 1 / 6; grid-column: 1 / -1; z-index: -1; align-self: end; justify-self: end; width: 300px; height: 235px; margin-right: -24px;
+  background: url("../../images/flip/article/spires.svg") no-repeat right bottom / contain; pointer-events: none;
+}
+html.flip-2027 body.pg27-read .rd-cover { grid-area: cover; margin: 72px 6px 168px }
+html.flip-2027 body.pg27-read .rd-cover .lib-ecover {
+  border-radius: 6px; box-shadow: 0 0 0 6px rgba(241, 233, 221, .08), 0 0 0 7px rgba(241, 233, 221, .2), 0 0 120px 10px rgba(180, 95, 61, .28);
+}
+html.flip-2027 body.pg27-read .rd-cover .lib-ecover--cream .lib-ecover-mast { color: #A94A30 }
+html.flip-2027 body.pg27-read .rd-title { grid-area: title; margin: 0 0 14px; color: #F3EBE0; font-size: clamp(44px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.01em }
+html.flip-2027 body.pg27-read .rd-sub { grid-area: sub; margin: 0 0 30px; color: rgba(243, 235, 224, .7); font-size: 19px }
+html.flip-2027 body.pg27-read .rd-actions { grid-area: actions; gap: 12px; margin: 0 }
+html.flip-2027 body.pg27-read .rd-title-page .rd-cta {
+  min-height: 52px; padding: 0 24px; border: 0; border-radius: 4px; background: transparent; color: #F3EBE0;
+  box-shadow: inset 0 0 0 1px rgba(243, 235, 224, .45); font-size: 17px; filter: none;
+}
+html.flip-2027 body.pg27-read .rd-title-page .rd-cta:hover { color: #fff; box-shadow: inset 0 0 0 1px #fff }
+html.flip-2027 body.pg27-read .rd-title-page .rd-cta--solid { background: #A94A30; color: #FFF8F0; box-shadow: none }
+html.flip-2027 body.pg27-read .rd-title-page .rd-cta--solid:hover { background: #8F3D27; color: #FFF8F0; box-shadow: none }
+html.flip-2027 body.pg27-read .rd-title-page .rd-cta:focus-visible { outline: 2px solid #EE7D51; outline-offset: 3px }
+html.flip-2027 body.pg27-read .rd-contents-title { grid-area: toch; margin: 56px 0 14px; font: 400 32px/1.1 var(--rd-title) }
+html.flip-2027 body.pg27-read .rd-contents { grid-area: toc; column-gap: 48px }
+
+/* The text: titles in IM Fell, everything else in Source Serif */
+html.flip-2027 body.pg27-read .rd-essay-n { color: var(--rd-accent); font-weight: 600; font-size: 14px; letter-spacing: .12em }
+html.flip-2027 body.pg27-read .content-section > .contributor-bio { font-family: var(--rd-text); font-size: .62em; font-weight: 600; letter-spacing: .14em; line-height: 1.7 }
+html.flip-2027 body.pg27-read .letter-sig { font-family: var(--rd-text); font-weight: 600 }
+html.flip-2027 body.pg27-read .rd-next { border-radius: 4px }
+html.flip-2027 body.pg27-read .rd-next:hover { background: none }
+
+@media (max-width: 900px) {
+  html.flip-2027 body.pg27-read .rd-title-page { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); column-gap: 36px }
+  html.flip-2027 body.pg27-read .rd-cover { margin-top: 48px; margin-bottom: 140px }
+}
+@media (max-width: 640px) {
+  html.flip-2027 body.pg27-read .rd-title-page {
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto auto auto auto;
+    grid-template-areas: "cover" "title" "sub" "actions" "toch" "toc";
+  }
+  html.flip-2027 body.pg27-read .rd-title-page::before { grid-row: 1 / 5; margin-bottom: 0 }
+  html.flip-2027 body.pg27-read .rd-title-page::after { grid-row: 1 / 5; width: 150px; height: 118px; margin-right: -6px }
+  html.flip-2027 body.pg27-read .rd-cover { width: 52%; margin: 36px auto 30px }
+  html.flip-2027 body.pg27-read .rd-title { font-size: 38px; text-align: left }
+  html.flip-2027 body.pg27-read .rd-sub { text-align: left; margin-bottom: 24px }
+  html.flip-2027 body.pg27-read .rd-actions { justify-content: flex-start; padding-bottom: 132px }
+  html.flip-2027 body.pg27-read .rd-contents-title { margin-top: 40px; font-size: 28px }
+}
+
+/* Blueprint for Renewal keeps its own older reader (inline styles, body.pg27-bp): the 2027 paper, type and colors. */
+html.flip-2027:not([data-theme="dark"]) body.pg27-bp { --page-bg: #F6F3EE; --secondary: #A94A30; --tertiary: #8F3D27 }
+html.flip-2027 body.pg27-bp * { font-style: normal }
+html.flip-2027 body.pg27-bp .hero { margin-bottom: 56px; padding-bottom: 40px; border-bottom: 1px solid rgba(45, 41, 39, .16) }
+html.flip-2027 body.pg27-bp .hero-title { font-size: clamp(48px, 6vw, 76px); line-height: 1; letter-spacing: -.01em }
+html.flip-2027 body.pg27-bp .hero-subtitle { margin: 18px 0 0; font: 400 21px/1.45 "Source Serif 4", Georgia, serif; opacity: .8 }
+html.flip-2027 body.pg27-bp .org-name { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 15px; letter-spacing: .2em }
+html.flip-2027 body.pg27-bp .about-btn { border-radius: 4px }

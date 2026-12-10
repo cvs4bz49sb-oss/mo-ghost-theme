@@ -1,0 +1,16 @@
+{{!-- A person's page header, 2027 design (flip): a contributor's author-* tag page (tag.hbs) or a staff author page
+     (author.hbs). The evening band from css/flip/pages.css, the person's own photo in a plain circle in a thin frame
+     (no photo: a terra circle with the first letter), the role line from author-title on tag pages, the name and the
+     bio. Called in the tag or author scope. Params: photo, bio, role (true on tag pages). Styled by css/flip/pg-people.css. --}}
+<div class="pg27 pp pp-top flip-new" data-flip-prune>
+  <section class="hero pp-hero">
+    <div class="container pp-hero-in">
+      <div class="pp-face" aria-hidden="true">{{#if photo}}<img src="{{img_url photo size="m"}}" alt="" width="160" height="160" decoding="async">{{else}}<b class="pp-ini">{{name}}</b>{{/if}}</div>
+      <div class="pp-who">
+        {{#if role}}<div class="pp-role">{{> "author-title"}}</div>{{/if}}
+        <h1 class="hero-headline pp-name">{{name}}</h1>
+        {{#if bio}}<p class="hero-sub pp-bio">{{bio}}</p>{{/if}}
+      </div>
+    </div>
+  </section>
+</div>

@@ -14,7 +14,7 @@
      from ebooks/blueprint-for-renewal/public/index.html. --}}
 {{#if @member}}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"{{#match @custom.flip_2027 "On"}} class="flip-2027"{{else match @custom.flip_2027 "Staff preview"}}{{#> flip/new}} class="flip-staff" data-flip-for="{{@member.uuid}}"{{/flip/new}}{{/match}}>
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
@@ -955,8 +955,10 @@
       width: 0%;
     }
   </style>
+  {{!-- The 2027 design (flip): boot.js sets the staff choice before paint; css/flip/pg-ebooks.css styles the reader under html.flip-2027. --}}
+  {{#> flip/new}}{{#match @custom.flip_2027 "Staff preview"}}<script src="{{asset "js/flip/boot.js"}}"></script>{{/match}}<link rel="stylesheet" href="{{asset "css/flip/pg-ebooks.css"}}&amp;frv=1475973be65d2249" />{{/flip/new}}
 </head>
-<body data-reader
+<body class="pg27-bp" data-reader
       data-reader-share-title="Blueprint for Renewal — Mere Orthodoxy"
       data-reader-share-text="Blueprint for Renewal: Protestant Catholicity and Solidarity Conservatism"
       data-reader-attr-full="\n\n— Blueprint for Renewal, Mere Orthodoxy"

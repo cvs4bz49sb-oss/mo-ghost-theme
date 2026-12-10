@@ -12,18 +12,33 @@
      Free signup → label ebook:ai-and-the-church →
      access to this ebook only. --}}
 
-{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" />{{/flip/new}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-ebooks.css"}}&amp;frv=1475973be65d2249" />{{/flip/new}}
 <main class="ebook-page pg27">
+
+  {{#> flip/new}}
+  <header class="hero eb-band flip-new">
+    <div class="container eb-band-in">
+      <div class="eb-band-hd">
+        <h1 class="hero-headline">The church in an age of artificial intelligence.</h1>
+        <p class="hero-sub">Fourteen essays on AI, formation, and faithful life in a world of intelligent machines.</p>
+        {{#if @member}}<a class="btn eb-band-cta" href="/ebook/ai-and-the-church/read/">Open the Ebook</a>{{else}}<a class="btn eb-band-cta" href="#ebook-signup">Read it free</a>{{/if}}
+      </div>
+      <div class="eb-art" aria-hidden="true"><span class="lib-ecover lib-ecover--sand"><span class="lib-ecover-mast">Mere Orthodoxy</span><span class="lib-ecover-title">Christians and Artificial Intelligence</span><span class="lib-ecover-foot">14 essays</span></span></div>
+    </div>
+  </header>
+  {{/flip/new}}
 
   <section class="hero ebook-hero">
     <div class="container">
       <div class="ebook-hero-grid">
         <div class="ebook-hero-content">
+          {{#> flip/old}}<div class="flip-old">
           <p class="hero-kicker"><span class="dot"></span> A Mere Orthodoxy Ebook</p>
           <h1 class="hero-headline ebook-hero-headline">
             The church in an age of <span class="highlight"><em>artificial intelligence</em></span>.
           </h1>
           <p class="hero-sub">Fourteen essays on AI, formation, and faithful life in a world of intelligent machines.</p>
+          </div>{{/flip/old}}
 
           <div class="ebook-hero-meta">
             <p class="ebook-meta-row"><span class="eyebrow">For</span> Pastors, parents, educators, and thoughtful Christians.</p>

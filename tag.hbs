@@ -19,7 +19,12 @@
          decides which header is built at all. The CSS swap stays, so the
          classes keep working if this ever renders both again. --}}
     {{#match slug "~^" "author-"}}
-    <header class="contributor-header tag-page-contributor">
+    {{!-- 2027 design (flip): the old header below is flip/old; the new one is partials/flip/person-head.hbs, styled
+         by css/flip/pg-people.css. prune.js drops the copy that is not showing, so staff get one h1. --}}
+    {{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-people.css"}}&amp;frv=5a2ff949ff500843" />
+    {{> "flip/person-head" photo=feature_image bio=description role=true}}{{/flip/new}}
+    {{#> flip/old}}
+    <header class="contributor-header tag-page-contributor flip-old" data-flip-prune>
         <div class="contributor-header-inner">
             <div class="contributor-portrait" aria-hidden="true">
                 {{#if feature_image}}
@@ -37,6 +42,8 @@
             </div>
         </div>
     </header>
+    {{/flip/old}}
+    {{#> flip/new}}<script src="{{asset "js/flip/prune.js"}}"></script>{{/flip/new}}
     {{else}}
     {{#> flip/old}}
     <header class="archive-header tag-page-archive flip-old">
@@ -60,7 +67,7 @@
     {{/match}}
     {{/tag}}
 
-    <section class="archive-body">
+    <section class="archive-body{{#tag}}{{#match slug "~^" "author-"}} pg27 pp pp-list{{/match}}{{/tag}}">
         <div class="container">
             <div class="week-grid">
                 {{#foreach posts}}
