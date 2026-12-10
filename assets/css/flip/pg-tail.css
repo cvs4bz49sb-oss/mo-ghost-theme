@@ -88,6 +88,8 @@ html.flip-2027 .pg27 :is(.listen-hero, .pg-band) {
   position: relative; overflow: hidden; isolation: isolate; color: var(--pg-band-ink);
   background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%);
 }
+/* pages.css paints every non-.hero section paper; a band section outranks it. */
+html.flip-2027 .pg27 > section.pg-band { background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%) }
 html.flip-2027 .pg27 :is(.listen-hero, .pg-band)::before {
   content: ""; position: absolute; inset: auto 56px 0 auto; top: auto; z-index: 0; width: 300px; height: 235px;
   border-radius: 0; background: url("../../images/flip/article/spires.svg") no-repeat right bottom / contain; pointer-events: none;
@@ -150,3 +152,84 @@ html.flip-2027 .pg27 .store-item-title { font-size: clamp(32px, 3.4vw, 40px) }
 html.flip-2027 .pg27 .store-note { font-style: normal; font-size: 15px }
 html.flip-2027 .pg27 .store-note a { text-decoration-color: #EE7D51 }
 html.flip-2027 .pg27 .sponsorship-form-header .eyebrow { display: none }
+
+/* ---- Error page (error.hbs): the whole message sits in the band; the status code is a plain label. ------------ */
+html.flip-2027 .pg27 .error-section { padding: clamp(64px, 8vw, 112px) 0 clamp(150px, 15vw, 200px); text-align: left }
+html.flip-2027 .pg27 .error-inner { max-width: 1180px }
+html.flip-2027 .pg27 .error-numeral { margin: 0 0 22px; color: rgba(243, 235, 224, .6); font: 600 12px/1.3 var(--pg-serif); letter-spacing: .22em }
+html.flip-2027 .pg27 .error-title { max-width: 18ch; margin: 0 0 24px; color: var(--pg-band-ink); font: 400 clamp(44px, 5.6vw, 76px)/1.02 var(--pg-fell); letter-spacing: -.01em; text-wrap: balance }
+html.flip-2027 .pg27 .error-message { max-width: 44ch; color: rgba(243, 235, 224, .74); font: 400 20px/1.55 var(--pg-serif) }
+html.flip-2027 .pg27 .error-section .hero-ctas { justify-content: flex-start !important }
+@media (max-width: 840px) {
+  html.flip-2027 .pg27 .error-section { padding: 48px 0 120px }
+  html.flip-2027 .pg27 .error-title { font-size: clamp(38px, 10vw, 50px) }
+  html.flip-2027 .pg27 .error-message { font-size: 18px }
+}
+
+/* ---- Membership flows: welcome-back, offers, manage, email preferences, migrate, complete-membership, the
+   organization pages. The dark page hero becomes the evening band; nothing is italic; plan names in Fell, prices in
+   Source Serif; one clay button per choice and the rest outlined. ------------------------------------------------ */
+html.flip-2027 .pg27, html.flip-2027 .pg27 :is(*, *::before, *::after) { font-style: normal !important }
+html.flip-2027 .pg27 :is(.btn-outline, .btn-dark):not(.btn-solid) { background: transparent; color: var(--pg-ink); box-shadow: inset 0 0 0 1px rgba(45, 41, 39, .4) }
+html.flip-2027 .pg27 :is(.btn-outline, .btn-dark):not(.btn-solid):hover { background: transparent; color: var(--pg-clay); box-shadow: inset 0 0 0 1px var(--pg-clay) }
+html.flip-2027 .pg27.membership-support .page-hero {
+  position: relative; overflow: hidden; isolation: isolate; padding: clamp(56px, 7vw, 96px) 0 clamp(124px, 12vw, 164px);
+  background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%); color: var(--pg-band-ink);
+}
+html.flip-2027 .pg27.membership-support .page-hero::before {
+  content: ""; position: absolute; inset: auto 56px 0 auto; z-index: 0; width: 300px; height: 235px;
+  background: url("../../images/flip/article/spires.svg") no-repeat right bottom / contain; pointer-events: none;
+}
+html.flip-2027 .pg27.membership-support .page-hero > * { position: relative; z-index: 1 }
+html.flip-2027 .pg27.membership-support .page-hero .container { max-width: 1180px }
+html.flip-2027 .pg27.membership-support .page-hero .eyebrow { margin: 0 0 20px; color: rgba(243, 235, 224, .6) }
+html.flip-2027 .pg27.membership-support .page-hero-headline:not(.page-hero-headline--dark) {
+  max-width: 17ch; margin: 0 0 24px; color: var(--pg-band-ink); font: 400 clamp(46px, 5.6vw, 76px)/1.02 var(--pg-fell); letter-spacing: -.01em; text-wrap: balance;
+}
+html.flip-2027 .pg27.membership-support .page-hero-sub:not(.page-hero-sub--dark) { max-width: 44ch; color: rgba(243, 235, 224, .74); font: 400 19px/1.55 var(--pg-serif) }
+html.flip-2027 .pg27.membership-support .page-hero-sub a { color: var(--pg-band-ink) }
+html.flip-2027 .pg27.membership-support .page-hero .btn:not(.btn-solid):not(.btn-primary) { color: var(--pg-band-ink); background: transparent; box-shadow: inset 0 0 0 1px rgba(243, 235, 224, .45) }
+@media (max-width: 840px) {
+  html.flip-2027 .pg27.membership-support .page-hero { padding: 44px 0 108px }
+  html.flip-2027 .pg27.membership-support .page-hero::before { right: 14px; width: 150px; height: 118px }
+  html.flip-2027 .pg27.membership-support .page-hero-headline:not(.page-hero-headline--dark) { font-size: clamp(40px, 10.5vw, 54px) }
+}
+
+/* Simple centered pages (manage, email preferences): a working surface on paper. */
+html.flip-2027 .pg27.page-simple .centered-main { background: var(--pg-paper) }
+html.flip-2027 .pg27 .page-hero-headline--dark, html.flip-2027 .pg27.page-simple .page-hero-headline { color: var(--pg-ink); font: 400 clamp(40px, 4.6vw, 56px)/1.05 var(--pg-fell) }
+html.flip-2027 .pg27 .page-hero-sub--dark, html.flip-2027 .pg27.page-simple .page-hero-sub { color: var(--pg-soft); font: 400 18px/1.55 var(--pg-serif) }
+
+/* Plan cards. */
+html.flip-2027 .pg27 .cards::before { background: var(--pg-line) }
+html.flip-2027 .pg27 .card-label { color: var(--pg-ink); font: 400 34px/1 var(--pg-fell) }
+html.flip-2027 .pg27 .card-flag { color: var(--pg-clay); font: 600 11px/1.3 var(--pg-serif); letter-spacing: .22em; font-variant: normal }
+html.flip-2027 .pg27 .card-flag::after { background: var(--pg-clay) }
+html.flip-2027 .pg27 .price-amount { color: var(--pg-ink); font-family: var(--pg-serif) }
+html.flip-2027 .pg27 :is(.card-subtext, .price-interval, .btn-tagline) { color: var(--pg-mute) }
+html.flip-2027 .pg27 .card-pitch { color: var(--pg-soft) }
+html.flip-2027 .pg27 .benefits li::before { color: var(--pg-clay) }
+
+/* What You're Supporting: the terracotta band becomes the evening band, as on the 2027 /membership/. */
+html.flip-2027 .pg27 .included, html.flip-2027 .pg27 > section.included { background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%); color: var(--pg-band-ink) }
+html.flip-2027 .pg27 .included-heading, html.flip-2027 .pg27 > section.included .included-heading { color: var(--pg-band-ink); font: 400 clamp(34px, 4vw, 48px)/1.05 var(--pg-fell) }
+html.flip-2027 .pg27 .benefit-item { border-top-color: rgba(243, 235, 224, .18) }
+html.flip-2027 .pg27 .benefit-numeral { color: #EE7D51; font-family: var(--pg-serif); font-weight: 600 }
+html.flip-2027 .pg27 .benefit-item h3, html.flip-2027 .pg27 > section.included .benefit-item h3 { color: var(--pg-band-ink); font-family: var(--pg-fell) }
+html.flip-2027 .pg27 .benefit-item p { color: rgba(243, 235, 224, .74) }
+html.flip-2027 .pg27 .capstone { border: 1px solid rgba(243, 235, 224, .18); border-radius: 8px; background: transparent }
+html.flip-2027 .pg27 .capstone-title, html.flip-2027 .pg27 > section.included .capstone-title { color: var(--pg-band-ink); font-family: var(--pg-fell) }
+html.flip-2027 .pg27 .included-cta .btn { background: var(--pg-clay); color: #FFF8F0; box-shadow: none }
+html.flip-2027 .pg27 .included-cta .btn:hover { background: var(--pg-clay-dk) }
+/* Old .btn-primary is an outline; pages.css fills it. Where a page already has a filled choice, the rest go back to
+   outlines so there is one clay button per choice. */
+html.flip-2027 .pg27 :is(.cards, .migrate-cta-options, .button-row):has(.btn-solid) .btn-primary:not(.btn-solid) { background: transparent; color: var(--pg-ink); box-shadow: inset 0 0 0 1px rgba(45, 41, 39, .4) }
+html.flip-2027 .pg27 :is(.cards, .migrate-cta-options, .button-row):has(.btn-solid) .btn-primary:not(.btn-solid):hover { color: var(--pg-clay); box-shadow: inset 0 0 0 1px var(--pg-clay) }
+html.flip-2027 .pg27.membership-support .page-hero .button-row { justify-content: flex-start }
+
+/* ---- Kirk offer (/kirk-offer/): its dark hero (text set for a dark ground) becomes the evening band. --------- */
+html.flip-2027 .pg27 > section.mb-hero { position: relative; isolation: isolate; background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%); color: var(--pg-band-ink) }
+html.flip-2027 .pg27 .mb-hero .eyebrow { color: rgba(243, 235, 224, .6) }
+html.flip-2027 .pg27 .mb-hero :is(.mb-hero-headline, .section-heading) { color: var(--pg-band-ink); font-family: var(--pg-fell); font-weight: 400 }
+html.flip-2027 .pg27 .mb-hero .mb-hero-sub { color: rgba(243, 235, 224, .78) }
+html.flip-2027 .pg27 .mb-hero-image img { border-radius: 6px; box-shadow: none }
