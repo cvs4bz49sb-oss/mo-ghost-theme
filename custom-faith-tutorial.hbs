@@ -12,6 +12,22 @@
 <meta name="twitter:description" content="Six short guided tours of The Faith Received (reading a work, Scripture, Topics, Search, the research tools and Connections) and a guide to how the shelves are organized." />
 <link rel="stylesheet" href="{{asset "css/faith-tour.css"}}&amp;frv=b628ce8e92391292">
 {{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-tools.css"}}&amp;frv=e3774a5e7fd8aec2">{{/flip/new}}
+{{!-- og-card: link preview card from MOCA website/tools/og-cards (build.mjs, wire.mjs) --}}
+{{#> flip/old}}
+<meta property="og:image" content="{{@site.url}}{{asset "images/og/mo/custom-faith-tutorial.jpg"}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="{{@site.url}}{{asset "images/og/mo/custom-faith-tutorial.jpg"}}" />
+<meta name="twitter:card" content="summary_large_image" />
+{{/flip/old}}
+{{#> flip/new}}
+<meta property="og:image" content="{{@site.url}}{{asset "images/og/tfr/custom-faith-tutorial.jpg"}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="{{@site.url}}{{asset "images/og/tfr/custom-faith-tutorial.jpg"}}" />
+<meta name="twitter:card" content="summary_large_image" />
+{{/flip/new}}
+{{!-- /og-card --}}
 {{/contentFor}}
 {{!-- /the-faith-received/tutorial/ (Ian, 2026-09-25). The five guided tours,
      in the order a new reader needs them. Each card's Start link opens the

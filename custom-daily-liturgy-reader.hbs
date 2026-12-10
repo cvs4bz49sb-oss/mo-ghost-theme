@@ -7,6 +7,22 @@
 <meta name="twitter:title" content="The Daily Liturgy Reader" />
 <meta name="twitter:description" content="Read today's Daily Liturgy: a Scripture meditation with opening prayer, confession, and reading, plus the full archive of past days." />
 <link rel="stylesheet" href="{{asset "css/app-liturgy.css"}}&amp;frv=10208c5cfbb859f1">
+{{!-- og-card: link preview card from MOCA website/tools/og-cards (build.mjs, wire.mjs) --}}
+{{#> flip/old}}
+<meta property="og:image" content="{{@site.url}}{{asset "images/og/mo/custom-daily-liturgy-reader.jpg"}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="{{@site.url}}{{asset "images/og/mo/custom-daily-liturgy-reader.jpg"}}" />
+<meta name="twitter:card" content="summary_large_image" />
+{{/flip/old}}
+{{#> flip/new}}
+<meta property="og:image" content="{{@site.url}}{{asset "images/og/dl/custom-daily-liturgy-reader.jpg"}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="{{@site.url}}{{asset "images/og/dl/custom-daily-liturgy-reader.jpg"}}" />
+<meta name="twitter:card" content="summary_large_image" />
+{{/flip/new}}
+{{!-- /og-card --}}
 {{/contentFor}}
 {{!-- /daily-liturgy/read/ — routed via routes.yaml with
      `data: page.daily-liturgy-reader`. Displays one devotional per
