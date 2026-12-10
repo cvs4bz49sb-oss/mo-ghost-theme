@@ -1,0 +1,106 @@
+/* Online forums, 2027 design: /events/ (custom-events.hbs), /forum/ (custom-forum.hbs) and each forum post
+   (partials/event-post.hbs). Builds on css/flip/pages.css. The next forum is one large entry, its art framed whole
+   beside the title; past forums are ruled entries with the art as a framed plate, like the essay listings.
+   Cards come from assets/js/events.js (library) and the event-post partial (More forums). */
+
+html.flip-2027 .pg27 :is(.events-library-body, .events-body, .event-body, .event-more) { padding: clamp(56px, 7vw, 96px) 0 clamp(72px, 8vw, 112px); background: var(--pg-paper) }
+html.flip-2027 .pg27 .event-more { padding-top: clamp(56px, 6vw, 80px); border-top: 1px solid var(--pg-line) }
+html.flip-2027 .pg27 .ev27-h { margin: 0 0 28px; color: var(--pg-ink); font: 400 clamp(34px, 3.4vw, 44px)/1.08 var(--pg-fell); letter-spacing: -.005em }
+html.flip-2027 .pg27 .events-library-section + .events-library-section { margin-top: clamp(64px, 7vw, 96px); padding-top: 0; border-top: 0 }
+
+/* Every forum entry */
+html.flip-2027 .pg27 .events-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; padding: 0; list-style: none }
+html.flip-2027 .pg27 .events-card { display: block; border-top: 1px solid var(--pg-line) }
+html.flip-2027 .pg27 .events-card:last-child { border-bottom: 1px solid var(--pg-line) }
+html.flip-2027 .pg27 .events-card-link {
+  display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 40px; align-items: center;
+  height: auto; padding: 32px 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; transform: none; text-decoration: none;
+}
+html.flip-2027 .pg27 .events-card-link:hover { box-shadow: none; transform: none }
+html.flip-2027 .pg27 .events-card-media {
+  display: block; aspect-ratio: auto; height: auto; padding: 5px; border: 1px solid rgba(45, 41, 39, .14); border-radius: 12px; background: #FFFCF7; overflow: hidden;
+}
+html.flip-2027 .pg27 .events-card-media img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 7px }
+html.flip-2027 .pg27 .events-card-media--empty { aspect-ratio: 16 / 9; background: #EDE5D8; border-color: transparent }
+html.flip-2027 .pg27 .events-card-body { padding: 0; background: none }
+html.flip-2027 .pg27 .events-card-kicker { margin: 0 0 10px; color: var(--pg-mute); font: 400 16px/1.4 var(--pg-serif); letter-spacing: 0; text-transform: none }
+html.flip-2027 .pg27 .events-card-title { margin: 0 0 12px; color: var(--pg-ink); font: 400 30px/1.12 var(--pg-fell); text-wrap: balance }
+html.flip-2027 .pg27 .events-card-link:hover .events-card-title { color: var(--pg-clay) }
+html.flip-2027 .pg27 .events-card-summary {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+  max-width: 60ch; margin: 0 0 16px; color: var(--pg-soft); font: 400 17px/1.55 var(--pg-serif);
+}
+html.flip-2027 .pg27 .events-card-cta { color: var(--pg-clay); font: 600 16px/1.3 var(--pg-serif); letter-spacing: 0; text-transform: none }
+html.flip-2027 .pg27 .events-card-cta::after { content: "\2192"; margin-left: .3em }
+
+/* Past forums and More forums: the kicker only ever says "Online forum" */
+html.flip-2027 .pg27 :is([data-events-library-past-list], .event-more) .events-card-kicker { display: none }
+
+/* The next forum: one large entry */
+html.flip-2027 .pg27 [data-events-library-upcoming-list] .events-card:first-child { border-top: 0; border-bottom: 1px solid var(--pg-line) }
+html.flip-2027 .pg27 [data-events-library-upcoming-list] .events-card:first-child .events-card-link { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 56px; padding: 0 0 48px }
+html.flip-2027 .pg27 [data-events-library-upcoming-list] .events-card:first-child .events-card-title { font-size: clamp(36px, 3.8vw, 48px); line-height: 1.04 }
+html.flip-2027 .pg27 [data-events-library-upcoming-list] .events-card:first-child .events-card-cta {
+  display: inline-flex; align-items: center; align-self: flex-start; width: auto; min-height: 52px; margin-top: 8px; padding: 0 26px; border-radius: 4px; background: var(--pg-clay); color: #FFF8F0; font-size: 17px;
+}
+html.flip-2027 .pg27 [data-events-library-upcoming-list] .events-card:first-child .events-card-link:hover .events-card-cta { background: var(--pg-clay-dk) }
+html.flip-2027 .pg27 [data-events-library-upcoming-list] .events-card:first-child .events-card-link:hover .events-card-title { color: var(--pg-ink) }
+
+/* No forum scheduled */
+html.flip-2027 .pg27 .events-none { max-width: none; padding: 28px 0 0; border: 0; border-top: 1px solid var(--pg-line); border-radius: 0; background: none; box-shadow: none }
+html.flip-2027 .pg27 .events-none-title { margin: 0 0 6px; color: var(--pg-ink); font: 400 26px/1.2 var(--pg-fell) }
+html.flip-2027 .pg27 .events-none-sub { color: var(--pg-soft); font: 400 17px/1.55 var(--pg-serif) }
+
+/* ---- One forum: /forum/ and the forum post ---------------------------------------------------------------- */
+html.flip-2027 .pg27 :is(.forum-hero-grid, .event-hero-grid) { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; align-items: center }
+html.flip-2027 .pg27 :is(.forum-hero-image, .event-hero-image) { position: relative; margin: 0; padding: 6px; border: 1px solid rgba(241, 233, 221, .18); border-radius: 12px; background: rgba(241, 233, 221, .06); box-shadow: none }
+html.flip-2027 .pg27 :is(.forum-hero-image, .event-hero-image) img { display: block; width: 100%; height: auto; border: 0; border-radius: 7px; box-shadow: none }
+html.flip-2027 .pg27 .forum-hero-image-inner { border: 0; border-radius: 7px; box-shadow: none; overflow: hidden }
+html.flip-2027 .pg27 .forum-hero-headline { max-width: 14ch }
+html.flip-2027 .pg27 .events-hero-link { color: inherit; text-decoration: none }
+html.flip-2027 .pg27 .event-breadcrumb { margin: 0 0 28px; font: 400 16px/1.3 var(--pg-serif) }
+html.flip-2027 .pg27 .event-breadcrumb a { color: rgba(243, 235, 224, .7); text-decoration: none }
+html.flip-2027 .pg27 .event-breadcrumb a:hover { color: var(--pg-band-ink) }
+html.flip-2027 .pg27 .event-hero-ctas { margin-top: 28px }
+html.flip-2027 .pg27 .event-hero .btn { background: #C1593C }
+html.flip-2027 .pg27 .event-hero .btn:hover { background: var(--pg-clay) }
+
+/* The prose and the details beside it */
+html.flip-2027 .pg27 :is(.events-prose, .event-content) { color: var(--pg-ink); font: 400 19px/1.7 var(--pg-serif) }
+html.flip-2027 .pg27 :is(.events-prose, .event-content) :is(h2, h3) { margin: 1.6em 0 .5em; font: 400 30px/1.15 var(--pg-fell) }
+html.flip-2027 .pg27 :is(.events-prose, .event-content) :is(strong, b) { font-weight: 600 }
+html.flip-2027 .pg27 :is(.events-prose, .event-content) :is(iframe, .kg-embed-card, .kg-video-card) { border-radius: 10px }
+html.flip-2027 .pg27 .event-body-grid { gap: clamp(40px, 6vw, 88px) }
+html.flip-2027 .pg27 .event-aside-card { padding: 4px 0 0; border: 0; border-top: 1px solid var(--pg-line); border-radius: 0; background: none; box-shadow: none }
+html.flip-2027 .pg27 .event-aside-label { margin: 18px 0 4px; color: var(--pg-label); font: 600 11.5px/1.4 var(--pg-serif); letter-spacing: .22em; text-transform: uppercase }
+html.flip-2027 .pg27 .event-aside-value { margin: 0 0 4px; padding-bottom: 16px; border-bottom: 1px solid var(--pg-line); color: var(--pg-ink); font: 400 19px/1.4 var(--pg-serif) }
+html.flip-2027 .pg27 .event-aside-note { margin: 16px 0 0; color: var(--pg-mute); font: 400 16px/1.5 var(--pg-serif) }
+html.flip-2027 .pg27 .event-aside .btn { width: 100%; margin-top: 22px }
+html.flip-2027 .pg27 .event-replay-gate { margin-top: 32px; padding: 32px 0 0; border: 0; border-top: 1px solid var(--pg-line); border-radius: 0; background: none; box-shadow: none }
+html.flip-2027 .pg27 .event-replay-gate h3 { margin: 0 0 10px; font: 400 30px/1.15 var(--pg-fell) }
+
+/* Register (on /forum/) */
+html.flip-2027 .pg27 .events-register { margin-top: 56px; padding: 40px 0 0; border: 0; border-top: 1px solid var(--pg-line); border-radius: 0; background: none; box-shadow: none; text-align: left }
+html.flip-2027 .pg27 .events-register .eyebrow { display: none }
+html.flip-2027 .pg27 .events-register-title { margin: 0 0 12px; font: 400 clamp(34px, 3.4vw, 44px)/1.08 var(--pg-fell) }
+html.flip-2027 .pg27 .events-register-sub { max-width: 58ch; margin: 0 0 28px; color: var(--pg-soft); font: 400 17px/1.55 var(--pg-serif) }
+html.flip-2027 .pg27 .events-register-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px 24px; max-width: 640px; margin: 0 }
+html.flip-2027 .pg27 .events-register-form .digest-field:nth-of-type(3),
+html.flip-2027 .pg27 .events-register-form :is(.events-register-turnstile, .digest-status) { grid-column: 1 / -1 }
+html.flip-2027 .pg27 .events-register-form .digest-submit { justify-self: start }
+
+@media (max-width: 840px) {
+  html.flip-2027 .pg27 .events-card-link { grid-template-columns: 136px minmax(0, 1fr); gap: 18px; align-items: start; padding: 22px 0 }
+  html.flip-2027 .pg27 .events-card-media { padding: 3px; border-radius: 8px }
+  html.flip-2027 .pg27 .events-card-media img { border-radius: 5px }
+  html.flip-2027 .pg27 .events-card-title { font-size: 22px; margin-bottom: 6px }
+  html.flip-2027 .pg27 .events-card-summary { -webkit-line-clamp: 2; font-size: 15.5px; margin-bottom: 8px }
+  html.flip-2027 .pg27 .events-card-cta { font-size: 15px }
+  html.flip-2027 .pg27 [data-events-library-upcoming-list] .events-card:first-child .events-card-link { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-bottom: 36px }
+  html.flip-2027 .pg27 [data-events-library-upcoming-list] .events-card:first-child .events-card-media { padding: 5px; border-radius: 12px }
+  html.flip-2027 .pg27 [data-events-library-upcoming-list] .events-card:first-child .events-card-media img { aspect-ratio: auto; border-radius: 7px }
+  html.flip-2027 .pg27 [data-events-library-upcoming-list] .events-card:first-child .events-card-title { font-size: 34px }
+  html.flip-2027 .pg27 :is(.forum-hero-grid, .event-hero-grid) { grid-template-columns: minmax(0, 1fr); gap: 32px }
+  html.flip-2027 .pg27 :is(.events-prose, .event-content) { font-size: 17.5px }
+  html.flip-2027 .pg27 .events-register-form { grid-template-columns: minmax(0, 1fr) }
+}

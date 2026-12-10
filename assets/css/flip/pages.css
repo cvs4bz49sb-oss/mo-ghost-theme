@@ -68,6 +68,7 @@ html.flip-2027 .pg27 :is(.digest-field, .site-form-field) :is(input, select, tex
   min-height: 0; padding: 10px 0 9px; border: 0; border-bottom: 1px solid #94805E; border-radius: 0;
   background: transparent; color: var(--pg-ink); font: 400 18px/1.3 var(--pg-serif); box-shadow: none;
 }
+html.flip-2027 .pg27 :is(input, textarea)::placeholder { color: #9A9088; font-style: normal; opacity: 1 }
 html.flip-2027 .pg27 :is(.digest-field, .site-form-field) textarea { min-height: 120px; padding: 10px 12px; border: 1px solid #94805E; border-radius: 4px }
 html.flip-2027 .pg27 :is(.digest-field, .site-form-field) :is(input, select, textarea):focus { outline: none; border-color: var(--pg-clay); box-shadow: 0 1px 0 var(--pg-clay) }
 html.flip-2027 .pg27 :is(.digest-fineprint, .digest-status) { color: var(--pg-mute); font: 400 15px/1.45 var(--pg-serif) }

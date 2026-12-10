@@ -8,7 +8,7 @@
      Ghost's own post access (visibility "paid" plus the public-preview
      divider); event-gate.js additionally swaps any replay iframe that
      reaches a non-paying reader for a membership card. --}}
-{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=281f258d3960d6c4" />{{/flip/new}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-events.css"}}&amp;frv=415aaedea53cf826" />{{/flip/new}}
 <main class="event-page pg27">
 <article class="event-article" data-event-post>
 
@@ -84,8 +84,9 @@
 {{#if more}}
 <section class="event-more">
   <div class="container">
-    <p class="eyebrow">More forums</p>
-    <h2 class="events-library-title"><em>From the archive.</em></h2>
+    {{#> flip/old}}<p class="eyebrow flip-old">More forums</p>
+    <h2 class="events-library-title flip-old"><em>From the archive.</em></h2>{{/flip/old}}
+    {{#> flip/new}}<h2 class="events-library-title ev27-h flip-new">More forums</h2>{{/flip/new}}
     <ol class="events-grid">
       {{#foreach more}}
       <li class="events-card">
