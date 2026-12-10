@@ -214,9 +214,9 @@
     if (!b || !tools.contains(b)) return;
     if (b.dataset.fxClick) {
       const target = $(b.dataset.fxClick);
-      if (target) target.click();
-      // Panels and dialogs the original opens want the dialog out of the way.
+      // Panels and dialogs the original opens want the dialog out of the way first, so the focus they take stays theirs.
       if (b.classList.contains("fx-ri") || b.classList.contains("fx-rbig")) { close(); shutSheet(); }
+      if (target) target.click();
     } else if (b.dataset.fxToggle) {
       const target = $(b.dataset.fxToggle);
       if (b.dataset.fxToggle === "#m-modern") store(MODERN_KEY, b.dataset.v === "on" ? "1" : "0");
@@ -264,8 +264,9 @@
     const v = document.getElementById("fxJump").value.trim();
     if (!form || !input || !v) return;
     input.value = v;
-    if (typeof form.requestSubmit === "function") form.requestSubmit();
     close();
+    shutSheet();
+    if (typeof form.requestSubmit === "function") form.requestSubmit();
   });
 
   function paintAll() {

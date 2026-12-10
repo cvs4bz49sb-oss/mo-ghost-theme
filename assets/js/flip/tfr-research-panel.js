@@ -109,7 +109,7 @@
   });
   // Arrow keys walk all six tabs. The engine's own handler counts five, so this one answers first.
   tabs.addEventListener("keydown", (e) => {
-    if (resTab.hidden || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     const all = [...tabs.querySelectorAll('[role="tab"]')].filter((t) => !t.hidden);
@@ -166,6 +166,16 @@
     resPanel.innerHTML = `<div class="fx-res-tabs" role="tablist" aria-label="Resources">${tabRow}<a class="fx-res-all" href="${esc(g.allHref || "/the-faith-received/resources/")}">All resources</a></div>${paneRow}`;
     return true;
   }
+  resPanel.addEventListener("keydown", (e) => {
+    const t = e.target.closest("[data-rt]");
+    if (!t || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    e.preventDefault();
+    const all = [...resPanel.querySelectorAll("[data-rt]")];
+    const i = all.indexOf(t);
+    const n = e.key === "Home" ? 0 : e.key === "End" ? all.length - 1 : (i + (e.key === "ArrowRight" ? 1 : all.length - 1)) % all.length;
+    all[n].click();
+    all[n].focus();
+  });
   resPanel.addEventListener("click", (e) => {
     const t = e.target.closest("[data-rt]");
     if (!t) return;
