@@ -357,7 +357,9 @@ function calEntries(ids) {
         if (bid) seen.add(bid);
         const state = gone ? "cancelled" : fail ? "failed" : q?.status === "sending" ? "sending" : rec?.published_now ? "published" : bid ? (ahead(rec.due_at) ? "scheduled" : "due")
           : rec ? "held" : e.status === "approved" ? "approved" : e.status === "changes" ? "changes" : "waiting";
-        out.push({ key: `${id}/${p.id}/${ch}`, at: rec?.due_at || atOf(item, p), ch, title: p.title, state, item, p, rec, bid, q, gone: gone || null, text: captionOf(item, p, ch), error: q?.error || (!rec && errs[`${p.id}/${ch}`]) || null });
+        // what Buffer will post wins over the desk's copy: a caption can be changed in Buffer itself
+        const built = captionOf(item, p, ch), text = q && typeof q.text === "string" ? q.text : built;
+        out.push({ key: `${id}/${p.id}/${ch}`, at: rec?.due_at || atOf(item, p), ch, title: p.title, state, item, p, rec, bid, q, gone: gone || null, text, inBuffer: text !== built, error: q?.error || (!rec && errs[`${p.id}/${ch}`]) || null });
       }
     }
   }
@@ -723,10 +725,73 @@ function view() {
 
   // -------------------------------------------------------------- one post: a mock-up and its publishing details, a tab per channel
   function preview(g) {
-    const close = () => dlg.close();
-    const openDesk = (id, post) => { close(); go({ kind: "week", id, focus: post }); };
+    // ed: the caption being edited { e, orig, busy, err }; ask: what to do once unsaved changes are let go
+    let ed = null, ask = null;
+    const askBox = h("div", { class: "rs-pvask", role: "alert" });
+    const dirty = () => { const ta = dlg.querySelector(".rs-capedit textarea"); return !!ed && !!ta && ta.value !== ed.orig; };
+    function guard(fn) {
+      if (!dirty()) { ed = null; return fn(); }
+      ask = fn;
+      put(askBox, h("div", { class: "rd-confirm" }, h("p", {}, "Discard your caption changes?"),
+        h("div", { class: "rd-acts" },
+          h("button", { type: "button", class: "btn solid", onclick: () => { const f = ask; ask = null; ed = null; put(askBox); f(); } }, "Discard"),
+          h("button", { type: "button", class: "btn quiet", onclick: () => { ask = null; put(askBox); dlg.querySelector(".rs-capedit textarea")?.focus(); } }, "Keep editing"))));
+      askBox.querySelector(".btn.quiet").focus();
+    }
+    const close = () => guard(() => dlg.close());
+    const openDesk = (id, post) => guard(() => { dlg.close(); go({ kind: "week", id, focus: post }); });
     let cur = g.entries.find(e => e.state === "failed") || g.entries[0];
     const tabs = h("div", { class: "rs-pvtabs", role: "tablist", "aria-label": "Channels" }), title = h("h2", { id: "rs-pvt" }), body = h("div", { class: "rs-pvbody" });
+    // A caption can change unless the post has gone out, is going, or is only a claim
+    const editable = e => !["cancelled", "sending", "published", "due", "held"].includes(e.state);
+    async function saveCaption(e, text) {
+      const ch = e.ch, label = entryLabel(e);
+      Object.assign(ed, { busy: true, err: "" }); show(e);
+      try {
+        if (e.bid && e.item) {        // in Buffer from the desk: the Edit text flow, so Buffer and the desk agree
+          merge(e.item.id, (await API.edit(e.item.id, e.p.id, ch, { text })).item);
+        } else if (e.bid) {           // Buffer only: the Buffer queue's route
+          await API.editBuffer(e.bid, { text });
+        } else {                      // the desk's caption edit, as the week page saves it
+          merge(e.item.id, (r => r.item || r)(await API.save(e.item.id, { posts: { [e.p.id]: { captions: { [ch]: text === (e.p.captions?.[ch] ?? "") ? null : text } } } })));
+        }
+      } catch (x) {
+        Object.assign(ed, { busy: false, err: e.bid ? bufferErr(x, label) : `Couldn't save: ${errText(x)}` });
+        if (e.item && ["in_buffer", "edit_conflict", "not_recorded", "not_scheduled", "already_sent"].includes(errCode(x))) await loadItem(e.item.id).catch(reloadFailed);
+        return show(e);
+      }
+      if (e.q) e.q.text = text;
+      if (e.item) e.item = MEM.items.get(e.item.id)?.item || e.item;
+      Object.assign(e, { text, inBuffer: false });
+      ed = null;
+      toast(`${label} caption saved${e.bid ? " to Buffer" : ""}`);
+      show(e);
+      repaintCal();
+    }
+    function captionBox(e) {
+      if (!editable(e)) return null;
+      const built = e.p?.captions?.[e.ch] ?? "", lim = CH[e.ch]?.limit || 0;
+      if (!ed || ed.e !== e) {
+        const revert = e.item && !e.bid && e.text !== built;
+        return h("div", { class: "rs-capedit" }, h("div", { class: "rd-acts" },
+          h("button", { type: "button", class: "btn quiet", "data-act": "edit-caption", onclick: () => { ed = { e, orig: e.text }; show(e); dlg.querySelector(".rs-capedit textarea")?.focus(); } }, "Edit caption"),
+          revert ? h("button", { type: "button", class: "plain rd-link", onclick: () => { ed = { e, orig: e.text }; saveCaption(e, built); } }, "Revert to the built text") : null));
+      }
+      const count = h("span", { class: "lbl" });
+      const ta = h("textarea", { rows: 8, value: ed.text ?? e.text, "aria-label": `${entryLabel(e)} caption`, disabled: ed.busy,
+        oninput: () => { ed.text = ta.value; paintCount(); },
+        onkeydown: x => {
+          if (x.key === "Escape") { x.preventDefault(); x.stopPropagation(); ed = null; show(e); dlg.querySelector('[data-act="edit-caption"]')?.focus(); }
+          else if (x.key === "Enter" && (x.metaKey || x.ctrlKey)) { x.preventDefault(); saveCaption(e, ta.value); }
+        } });
+      const paintCount = () => { const n = lengthOn(e.ch, ta.value); count.textContent = lim ? `${fmt(n)} of ${fmt(lim)}` : plural(n, "character", "characters"); count.classList.toggle("rs-over", !!lim && n > lim); };
+      paintCount();
+      return h("div", { class: "rs-capedit editing" }, ta, count,
+        ed.err ? h("p", { class: "rd-warn" }, icon("rd-alert"), ed.err) : null,
+        h("div", { class: "rd-acts" },
+          h("button", { type: "button", class: "btn solid", disabled: ed.busy, onclick: () => saveCaption(e, ta.value) }, ed.busy ? "Saving" : e.bid ? "Save to Buffer" : "Save caption"),
+          h("button", { type: "button", class: "btn quiet", disabled: ed.busy, onclick: () => { ed = null; show(e); } }, "Cancel")));
+    }
     function show(e, focus) {
       cur = e;
       const label = entryLabel(e), menu = { mode: "menu" };
@@ -738,12 +803,13 @@ function view() {
       const link = linkOf(e);
       put(title, logo(e.ch), `${label}: ${e.title}`);
       put(tabs, g.entries.length > 1 ? g.entries.map(x => h("button", { type: "button", role: "tab", class: "chip", "aria-selected": String(x === e), "aria-label": `${entryLabel(x)}, ${MARK[x.state][1]}`, tabindex: x === e ? 0 : -1,
-        onclick: () => show(x, true) }, logo(x.ch), entryLabel(x), MARK[x.state][0] === "warn" ? h("span", { class: "rs-st bad" }, marker(x.state)) : null)) : null);
-      put(body, h("div", { class: "rs-pvmock", role: g.entries.length > 1 ? "tabpanel" : null }, mockup(e, label)), h("div", { class: "rs-pvside" },
+        onclick: () => x === cur || guard(() => show(x, true)) }, logo(x.ch), entryLabel(x), MARK[x.state][0] === "warn" ? h("span", { class: "rs-st bad" }, marker(x.state)) : null)) : null);
+      put(body, h("div", { class: "rs-pvmock", role: g.entries.length > 1 ? "tabpanel" : null }, mockup(e, label), captionBox(e)), h("div", { class: "rs-pvside" },
         h("dl", { class: "rs-pvd" },
           row("Channel", e.q?.channel_name ? `${label}, ${e.q.channel_name}` : label),
           row("When", `${whenLabel(e.at)} Central`),
           row("Status", statusOf({ state: e.state })),
+          e.inBuffer ? row("Caption", "Edited in Buffer") : null,
           row("Type", CTYPES[g.type]),
           row("Buffer post", e.bid || (e.gone?.buffer_id ? `${e.gone.buffer_id} (deleted from Buffer)` : "Not in Buffer")),
           e.gone ? row("Cancelled", e.gone.off ? "Switched off in the desk" : `${e.gone.by}, ${new Date(e.gone.at).toLocaleString("en-US", { timeZone: TZ, month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}`) : null,
@@ -768,10 +834,12 @@ function view() {
       if (!d) return;
       x.preventDefault();
       const i = g.entries.indexOf(cur);
-      show(g.entries[(i + d + g.entries.length) % g.entries.length], true);
+      guard(() => show(g.entries[(i + d + g.entries.length) % g.entries.length], true));
     });
     const dlg = h("dialog", { class: "moos-dlg rs-pv", "aria-labelledby": "rs-pvt", onclose: () => { dlg.remove(); el.querySelector(`[data-key="${CSS.escape(g.key)}"] .rs-open`)?.focus(); }, onclick: x => { if (x.target === dlg) close(); } },
-      h("div", { class: "rs-pvhead" }, title, h("button", { type: "button", class: "btn quiet", onclick: close }, "Close")), tabs, body);
+      h("div", { class: "rs-pvhead" }, title, h("button", { type: "button", class: "btn quiet", onclick: close }, "Close")), askBox, tabs, body);
+    // Escape asks first when a caption has unsaved changes (in the caption box itself it only stops editing)
+    dlg.addEventListener("cancel", x => { if (dirty() || document.activeElement?.matches(".rs-capedit textarea")) { x.preventDefault(); if (!document.activeElement?.matches(".rs-capedit textarea")) close(); } });
     // keep Tab inside the panel
     dlg.addEventListener("keydown", x => {
       if (x.key !== "Tab") return;
@@ -1446,7 +1514,9 @@ document.head.append(h("style", { id: "rs-style" }, `
 .rs-pacts .rs-yes[aria-pressed="true"] { background: var(--cat-8); border-color: var(--cat-8); color: #fff } .rs-pacts .rs-no[aria-pressed="true"] { background: var(--rs-bad); border-color: var(--rs-bad); color: #fff }
 .rs-pacts.compact { gap: 4px } .rs-pacts.compact .btn { min-height: 28px; width: 30px; padding: 0; justify-content: center; border-color: var(--rule-strong); background: var(--card) } .rs-pacts.compact .btn.solid { color: var(--on-accent); background: var(--accent); border-color: var(--accent) }
 .rs-arow > .rs-pacts { grid-column: 1 / -1; justify-content: flex-end }
-.rs-bulk { margin: 0 } .rs-calconfirm { margin-top: 0 }
+.rs-bulk { margin: 0 }
+.rs-capedit { display: grid; gap: 8px; max-width: 380px; margin-top: 12px } .rs-capedit textarea { width: 100%; min-height: 160px; font-size: 15px; line-height: 1.5 }
+.rs-pvask:not(:empty) { padding: 12px 22px 0 } .rs-pvask .rd-confirm { margin: 0 } .rs-calconfirm { margin-top: 0 }
 :is(.rs-cchip, .rs-arow).gone { opacity: .6; background: var(--card) } :is(.rs-cchip, .rs-arow).gone :is(.rs-cname, .rs-aname) { text-decoration: line-through }
 .rs-ldot.m-cancel { background: var(--muted) } .rs-schip { gap: 6px } .rs-schip .rs-mark { color: var(--ink) } .rs-schip.bad .rs-mark { color: var(--rs-bad) }
 .rs-schip[aria-pressed="true"] { background: var(--tint); border-color: var(--accent); color: var(--ink) } .rs-schip[aria-pressed="false"] { opacity: .6; text-decoration: line-through }
@@ -1507,7 +1577,7 @@ document.head.append(h("style", { id: "rs-style" }, `
 @media (max-width: 760px) {
   .rs-calnav { margin-left: 0; flex-wrap: wrap } .rs-calnav h2 { flex-basis: 100%; margin: 4px 0 0; font-size: 18px }
   .rs-mwd { padding: 6px 2px; font-size: 11px; text-align: center } .rs-mcell { min-height: 72px; padding: 3px } .rs-mgrid.week .rs-mcell { min-height: 200px }
-  .rs-pacts.compact { display: none } .rs-pacts .btn { min-height: 44px }
+  .rs-pacts.compact { display: none } .rs-capedit { max-width: none } .rs-pacts .btn { min-height: 44px }
   .rs-cchip { padding: 4px 3px 4px 4px } .rs-ctime, .rs-cname { display: none } .rs-cchip .rs-logos { gap: 4px } .rs-pvtabs .chip { min-height: 44px }
   .rs-arow { grid-template-columns: 56px minmax(0, 1fr); grid-template-areas: "thumb main" "thumb state"; gap: 2px 12px; padding: 10px 12px }
   .rs-arow .rs-atime { display: none } .rs-atime2 { display: inline } .rs-athumb { grid-area: thumb } .rs-amain { grid-area: main } .rs-arow > .rs-st { grid-area: state }
