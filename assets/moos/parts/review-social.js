@@ -325,7 +325,8 @@ const QUEUE_DAYS = 60;  // the queue route's most; it reads from a day back
 const ICON_URL = "https://mereorthodoxy.com/assets/images/app/icon-180.png";
 // Runtime only. art holds every week's files for the calendar (the desk's artUrl keeps one week at a time).
 const CAL = { queue: null, queueErr: null, loading: false, failed: new Set(), itemErr: null, art: new Map() };
-MEM.cal = { range: keep("cal-range") || "week", anchor: null, filter: "", type: "", keyOpen: false, statuses: new Set(Object.keys(SFILTER).filter(k => k !== "cancelled")), layout: { phone: keep("cal-layout2-phone") || "list", wide: keep("cal-layout2-wide") || "list" } };  // layout2: List became the default (Dec 9)
+MEM.cal = { range: keep("cal-range2") || "day",  // range2: Today became the default (Dec 10)
+  anchor: null, filter: "", type: "", keyOpen: false, statuses: new Set(Object.keys(SFILTER).filter(k => k !== "cancelled")), layout: { phone: keep("cal-layout2-phone") || "list", wide: keep("cal-layout2-wide") || "list" } };  // layout2: List became the default (Dec 9)
 const todayCentral = () => wall(Date.now()).date;
 const layoutOf = () => MEM.cal.range === "day" ? "list" : MEM.cal.layout[PHONE.matches ? "phone" : "wide"];
 function calRange() {
@@ -571,7 +572,7 @@ function view() {
         onclick: () => { if (c.statuses.has(k)) c.statuses.delete(k); else c.statuses.add(k); paint(); } }, SFILTER[k].filter(s => s !== "sending" && s !== "held").map(marker), SFILTER_LABEL[k]))));
     put(el, listHead(),
       h("div", { class: "rs-calbar rise" },
-        M.chipset([["day", "Today"], ["week", "This Week"], ["month", "This Month"]], c.range, v => { keep("cal-range", v); c.anchor = null; set("range", v); }),
+        M.chipset([["day", "Today"], ["week", "This Week"], ["month", "This Month"]], c.range, v => { keep("cal-range2", v); c.anchor = null; set("range", v); }),
         c.range === "day" ? null : M.chipset([["grid", "Grid"], ["list", "List"]], layout, v => { c.layout[PHONE.matches ? "phone" : "wide"] = v; keep(`cal-layout2-${PHONE.matches ? "phone" : "wide"}`, v); paint(); }),
         h("div", { class: "rs-calnav" },
           h("button", { type: "button", class: "rs-nudge", "aria-label": `Previous ${c.range}`, onclick: () => step(-1) }, "‹"),
@@ -583,14 +584,116 @@ function view() {
       CAL.queueErr ? h("p", { class: "rd-warn" }, icon("rd-alert"), `Couldn't read Buffer, so only the desk's posts show: ${CAL.queueErr}`) : null,
       CAL.itemErr ? h("p", { class: "rd-warn" }, icon("rd-alert"), `Couldn't load a week: ${CAL.itemErr}`) : null,
       partial ? h("p", { class: "lbl rs-calnote" }, `Posts made outside the desk show from ${shortDay(qFrom)} to ${shortDay(qTo)}, as far as Buffer's queue reaches.`) : null,
+      waiting ? null : bulkBar(shown),
+      CAL.confirm ? confirmBox() : null,
       waiting ? h("div", { class: "skel", style: "height: 360px" }) : layout === "grid" ? calGrid(r, shown) : calList(r, shown));
   }
   const describe = g => `${clockOf(g.at)}, ${g.title}, ${CTYPES[g.type]}, ${g.entries.map(e => `${entryLabel(e)} ${MARK[e.state][1].toLowerCase()}`).join(", ")}`;
   const statusOf = g => h("span", { class: `rs-st${MARK[g.state][0] === "warn" ? " bad" : ""}` }, marker(g.state), h("span", { class: "rs-stl" }, MARK[g.state][1]));
-  const chipFor = g => h("button", { type: "button", class: `rs-cchip rs-t-${g.type}${g.state === "cancelled" ? " gone" : ""}`, "data-key": g.key, "aria-label": describe(g), onclick: () => preview(g) },
+  // -------------------------------------------------------------- approve and schedule from the calendar (the desk's own save and schedule routes)
+  const deskOf = g => g.entries[0].item ? { item: MEM.items.get(g.entries[0].item.id)?.item || g.entries[0].item, p: g.entries[0].p } : null;
+  const waitingSched = d => toSchedule(d.item).find(x => x.p.id === d.p.id) || null;  // approved, ahead, channels not yet in Buffer
+  const uniq = list => [...new Map(list.filter(Boolean).map(d => [`${d.item.id}/${d.p.id}`, d])).values()];
+  // Repaint, keeping the focus on the same action of the same post
+  function repaintCal() {
+    const a = document.activeElement, k = a?.closest?.("[data-key]")?.dataset.key, act = a?.dataset?.act;
+    if (onList()) paint();
+    if (k && act) el.querySelector(`[data-key="${CSS.escape(k)}"] [data-act="${act}"]`)?.focus();
+  }
+  async function setStatus(posts, status, said) {
+    const byItem = new Map();
+    for (const d of posts) (byItem.get(d.item.id) || byItem.set(d.item.id, []).get(d.item.id)).push(d.p.id);
+    for (const [id, ids] of byItem) {
+      try { merge(id, (r => r.item || r)(await API.save(id, { posts: Object.fromEntries(ids.map(pid => [pid, { status }])) }))); }
+      catch (e) { toast(`Couldn't save: ${errText(e)}`); if (["in_buffer", "edit_conflict"].includes(errCode(e))) await loadItem(id).catch(reloadFailed); repaintCal(); return; }
+    }
+    toast(said);
+    repaintCal();
+  }
+  // refresh: the preview redraws its own copy after a change (the calendar behind it repaints itself)
+  function postActs(g, compact, closePanel, refresh) {
+    const d = deskOf(g);
+    if (!d || g.state === "cancelled") return null;
+    const st = edOf(d.item, d.p).status, can = waitingSched(d);
+    const b = (act, label, cls, pressed, onclick, kid) => h("button", { type: "button", class: `btn ${cls}`, "data-act": act, "aria-label": compact ? label : null, "aria-pressed": pressed == null ? null : String(pressed), title: compact ? label : null, onclick }, kid, compact ? null : label);
+    return h("div", { class: `rs-pacts${compact ? " compact" : ""}` },
+      b("approve", st === "approved" ? "Approved" : "Approve", "rs-yes", st === "approved", () => setStatus([d], st === "approved" ? null : "approved", st === "approved" ? `${d.p.title}: approval taken back` : `Approved ${d.p.title}`).then(refresh), icon("rd-check")),
+      b("changes", "Needs changes", "rs-no", st === "changes", () => setStatus([d], st === "changes" ? null : "changes", st === "changes" ? `${d.p.title}: back to waiting` : `${d.p.title}: needs changes`).then(refresh), compact ? marker("changes") : null),
+      can ? b("schedule", compact ? "Schedule" : closePanel ? "Schedule this post" : "Schedule", "solid", null, () => { closePanel?.(); askCalSchedule([d]); }, compact ? marker("scheduled") : null) : null);
+  }
+  function bulkBar(shown) {
+    const posts = uniq(shown.filter(g => g.state !== "cancelled").map(deskOf));
+    const toApprove = posts.filter(d => edOf(d.item, d.p).status !== "approved"), toSched = posts.filter(waitingSched);
+    if (!toApprove.length && !toSched.length) return null;
+    return h("div", { class: "rd-acts rs-bulk" },
+      h("button", { type: "button", class: "btn quiet", disabled: !toApprove.length, onclick: () => { CAL.confirm = { approve: toApprove }; repaintCal(); } }, `Approve all shown (${fmt(toApprove.length)})`),
+      h("button", { type: "button", class: "btn solid", disabled: !toSched.length, onclick: () => askCalSchedule(toSched) }, `Schedule all shown (${fmt(toSched.length)})`));
+  }
+  function askCalSchedule(posts) {
+    const list = posts.map(d => { const x = waitingSched(d); return x && { item: d.item, p: x.p, chs: x.chs }; }).filter(Boolean);
+    if (!list.length) return toast("No approved post here is waiting to go to Buffer");
+    CAL.confirm = { list };
+    repaintCal();
+    el.querySelector(".rs-calconfirm")?.scrollIntoView({ block: "nearest" });
+    el.querySelector(".rs-calconfirm .btn.solid")?.focus();
+  }
+  // The week page's confirmation, for posts from any week: every post, channel and time before anything goes to Buffer
+  function confirmBox() {
+    const c = CAL.confirm, done = () => { CAL.confirm = null; repaintCal(); };
+    if (c.approve) {
+      const back = c.approve.filter(d => edOf(d.item, d.p).status === "changes").length;
+      return h("div", { class: "rd-confirm rs-calconfirm" },
+        h("p", {}, `Approve ${plural(c.approve.length, "post", "posts")}?${back ? ` ${plural(back, "is", "are")} marked Needs changes.` : ""}`),
+        h("ul", { class: "rs-slist" }, c.approve.map(d => h("li", {}, h("span", { class: "rs-when" }, whenLabel(atOf(d.item, d.p))), h("strong", {}, d.p.title)))),
+        h("div", { class: "rd-acts" },
+          h("button", { type: "button", class: "btn solid", onclick: () => { CAL.confirm = null; setStatus(c.approve, "approved", `Approved ${plural(c.approve.length, "post", "posts")}`); } }, `Yes, approve ${plural(c.approve.length, "post", "posts")}`),
+          h("button", { type: "button", class: "btn quiet", onclick: done }, "Cancel")));
+    }
+    if (c.results) {
+      const bad = c.results.filter(r => !r.ok);
+      return h("div", { class: "rd-confirm rs-calconfirm" },
+        h("p", {}, bad.length ? `${plural(c.results.length - bad.length, "channel post is", "channel posts are")} on Buffer. ${fmt(bad.length)} failed.` : `All ${plural(c.results.length, "channel post is", "channel posts are")} on Buffer.`),
+        h("span", { class: "rs-chips" }, c.results.map(r => h("span", { class: `rs-chip ${r.ok ? "ok" : "bad"}` }, `${r.title}, ${chLabel(r.channel)}${r.ok ? "" : `: ${r.error || "failed"}`}`))),
+        c.err ? h("p", { class: "rd-warn" }, icon("rd-alert"), c.err) : null,
+        h("div", { class: "rd-acts" }, h("button", { type: "button", class: "btn quiet", onclick: done }, "Done")));
+    }
+    const total = c.list.reduce((n, x) => n + x.chs.length, 0);
+    return h("div", { class: "rd-confirm rs-calconfirm" },
+      h("p", {}, `Schedule ${plural(c.list.length, "post", "posts")} on Buffer? That is ${plural(total, "Buffer post", "Buffer posts")} in all. Times are Central.`),
+      h("ul", { class: "rs-slist" }, c.list.map(({ item, p, chs }) => h("li", {}, h("span", { class: "rs-when" }, whenLabel(atOf(item, p))), h("strong", {}, p.title), h("span", { class: "lbl" }, chs.map(chLabel).join(", "))))),
+      c.err ? h("p", { class: "rd-warn" }, icon("rd-alert"), c.err) : null,
+      h("div", { class: "rd-acts" },
+        h("button", { type: "button", class: "btn solid", disabled: !!c.sending, onclick: () => sendCalSchedule(c) }, c.sending ? "Sending to Buffer" : `Yes, schedule ${plural(c.list.length, "post", "posts")}`),
+        h("button", { type: "button", class: "btn quiet", disabled: !!c.sending, onclick: done }, "Cancel")));
+  }
+  // One schedule call per week, as the week page makes it
+  async function sendCalSchedule(c) {
+    c.sending = true; repaintCal();
+    const byItem = new Map(), results = [], errs = [];
+    for (const x of c.list) (byItem.get(x.item.id) || byItem.set(x.item.id, []).get(x.item.id)).push(x.p);
+    for (const [id, posts] of byItem) {
+      try {
+        const r = await API.schedule(id, posts.map(p => p.id));
+        merge(id, r.item);
+        MEM.results.set(id, Object.fromEntries((r.results || []).filter(x => !x.ok).map(x => [`${x.post}/${x.channel}`, x.error || "failed"])));
+        for (const x of r.results || []) results.push({ ...x, title: posts.find(p => p.id === x.post)?.title || x.post });
+      } catch (e) {
+        errs.push(`${posts.map(p => p.title).join(", ")}: ${errText(e)}. Check each post's channels before scheduling again.`);
+        await loadItem(id).catch(reloadFailed);  // some channels may have gone before the failure
+      }
+    }
+    CAL.queue = null;  // Buffer has new posts: read the queue again
+    CAL.confirm = { results, err: errs.join(" ") };
+    repaintCal();
+  }
+
+  // A row or chip is a div: one button over the whole of it opens the preview, and the actions sit above that button
+  const opener = g => h("button", { type: "button", class: "rs-open", "aria-label": describe(g), onclick: () => preview(g) });
+  const chipFor = g => h("div", { class: `rs-cchip rs-t-${g.type}${g.state === "cancelled" ? " gone" : ""}`, "data-key": g.key }, opener(g),
     h("span", { class: "rs-cmeta2" }, h("span", { class: "rs-ctime" }, clockOf(g.at)), statusOf(g)),
     h("span", { class: "rs-cname" }, g.title),
-    logos(g, MEM.cal.filter));
+    logos(g, MEM.cal.filter),
+    postActs(g, true));
   function calGrid(r, list) {
     const today = todayCentral(), n = Math.round((Date.parse(r.gridTo) - Date.parse(r.gridFrom)) / 864e5) + 1;
     return h("div", { class: `rs-mgrid rise${MEM.cal.range === "week" ? " week" : ""}` },
@@ -609,11 +712,12 @@ function view() {
       MEM.cal.range === "day" ? null : h("h3", {}, dayHead(d), d === today ? h("span", { class: "rs-todaytag" }, "Today") : null),
       h("div", { class: "rs-arows" }, list.filter(g => g.day === d).map(g => {
         const first = g.entries[0], job = pictureOf(first, first.ch === "story" && g.entries.length === 1 ? "story" : "thumb");
-        return h("button", { type: "button", class: `rs-arow rs-t-${g.type}${g.state === "cancelled" ? " gone" : ""}`, "data-key": g.key, "aria-label": describe(g), onclick: () => preview(g) },
+        return h("div", { class: `rs-arow rs-t-${g.type}${g.state === "cancelled" ? " gone" : ""}`, "data-key": g.key }, opener(g),
           h("span", { class: "rs-atime" }, clockOf(g.at)),
           h("span", { class: "rs-athumb" }, job ? pic(job) : null),
           h("span", { class: "rs-amain" }, h("span", { class: "rs-aname" }, g.title), h("span", { class: "lbl" }, h("span", { class: "rs-atime2" }, `${clockOf(g.at)} · `), CTYPES[g.type]), logos(g, MEM.cal.filter)),
-          statusOf(g));
+          statusOf(g),
+          postActs(g, false));
       })))));
   }
 
@@ -655,6 +759,7 @@ function view() {
             remove: async () => { const r = await API.deleteBuffer(e.bid); after(r); return r.buffer === "not_found" ? `${label} wasn't in Buffer anymore` : `${label} post canceled`; },
             done: msg => { toast(msg); close(); if (onList()) paint(); },
           }) : null,
+          e.item ? (() => { const box = h("div"), fill = () => put(box, postActs(g, false, close, fill)); fill(); return box; })() : null,
           deskRef ? h("button", { type: "button", class: "btn quiet", onclick: () => openDesk(deskRef.id, deskRef.post) }, "Open in desk") : null)));
       if (focus) tabs.querySelector("[aria-selected=true]")?.focus();
     }
@@ -665,7 +770,7 @@ function view() {
       const i = g.entries.indexOf(cur);
       show(g.entries[(i + d + g.entries.length) % g.entries.length], true);
     });
-    const dlg = h("dialog", { class: "moos-dlg rs-pv", "aria-labelledby": "rs-pvt", onclose: () => { dlg.remove(); el.querySelector(`[data-key="${CSS.escape(g.key)}"]`)?.focus(); }, onclick: x => { if (x.target === dlg) close(); } },
+    const dlg = h("dialog", { class: "moos-dlg rs-pv", "aria-labelledby": "rs-pvt", onclose: () => { dlg.remove(); el.querySelector(`[data-key="${CSS.escape(g.key)}"] .rs-open`)?.focus(); }, onclick: x => { if (x.target === dlg) close(); } },
       h("div", { class: "rs-pvhead" }, title, h("button", { type: "button", class: "btn quiet", onclick: close }, "Close")), tabs, body);
     // keep Tab inside the panel
     dlg.addEventListener("keydown", x => {
@@ -1335,6 +1440,13 @@ document.head.append(h("style", { id: "rs-style" }, `
 .rs-cmeta2 { display: flex; justify-content: space-between; align-items: center; gap: 6px; color: var(--muted); font-variant-numeric: tabular-nums }
 .rs-cname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px }
 .rs-cchip .rs-stl { display: none }
+.rs-cchip, .rs-arow { position: relative } .rs-open { position: absolute; inset: 0; z-index: 0; width: 100%; padding: 0; border: 0; border-radius: inherit; background: none; cursor: pointer }
+.rs-open:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px } :is(.rs-cchip, .rs-arow) > :not(.rs-open) { position: relative; pointer-events: none } :is(.rs-cchip, .rs-arow) > .rs-pacts { z-index: 1; pointer-events: auto }
+.rs-pacts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center } .rs-pacts .btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 14px; font-weight: 400 } .rs-pacts .btn svg { width: 15px; height: 15px }
+.rs-pacts .rs-yes[aria-pressed="true"] { background: var(--cat-8); border-color: var(--cat-8); color: #fff } .rs-pacts .rs-no[aria-pressed="true"] { background: var(--rs-bad); border-color: var(--rs-bad); color: #fff }
+.rs-pacts.compact { gap: 4px } .rs-pacts.compact .btn { min-height: 28px; width: 30px; padding: 0; justify-content: center; border-color: var(--rule-strong); background: var(--card) } .rs-pacts.compact .btn.solid { color: var(--on-accent); background: var(--accent); border-color: var(--accent) }
+.rs-arow > .rs-pacts { grid-column: 1 / -1; justify-content: flex-end }
+.rs-bulk { margin: 0 } .rs-calconfirm { margin-top: 0 }
 :is(.rs-cchip, .rs-arow).gone { opacity: .6; background: var(--card) } :is(.rs-cchip, .rs-arow).gone :is(.rs-cname, .rs-aname) { text-decoration: line-through }
 .rs-ldot.m-cancel { background: var(--muted) } .rs-schip { gap: 6px } .rs-schip .rs-mark { color: var(--ink) } .rs-schip.bad .rs-mark { color: var(--rs-bad) }
 .rs-schip[aria-pressed="true"] { background: var(--tint); border-color: var(--accent); color: var(--ink) } .rs-schip[aria-pressed="false"] { opacity: .6; text-decoration: line-through }
@@ -1395,6 +1507,7 @@ document.head.append(h("style", { id: "rs-style" }, `
 @media (max-width: 760px) {
   .rs-calnav { margin-left: 0; flex-wrap: wrap } .rs-calnav h2 { flex-basis: 100%; margin: 4px 0 0; font-size: 18px }
   .rs-mwd { padding: 6px 2px; font-size: 11px; text-align: center } .rs-mcell { min-height: 72px; padding: 3px } .rs-mgrid.week .rs-mcell { min-height: 200px }
+  .rs-pacts.compact { display: none } .rs-pacts .btn { min-height: 44px }
   .rs-cchip { padding: 4px 3px 4px 4px } .rs-ctime, .rs-cname { display: none } .rs-cchip .rs-logos { gap: 4px } .rs-pvtabs .chip { min-height: 44px }
   .rs-arow { grid-template-columns: 56px minmax(0, 1fr); grid-template-areas: "thumb main" "thumb state"; gap: 2px 12px; padding: 10px 12px }
   .rs-arow .rs-atime { display: none } .rs-atime2 { display: inline } .rs-athumb { grid-area: thumb } .rs-amain { grid-area: main } .rs-arow > .rs-st { grid-area: state }
