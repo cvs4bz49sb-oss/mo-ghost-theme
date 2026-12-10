@@ -1,8 +1,13 @@
 {{!< default}}
 {{#contentFor "moHead"}}<title>{{meta_title}}</title>{{/contentFor}}
 
+{{!-- 2027 design (flip): the old header is flip/old; the new one is partials/flip/person-head.hbs, styled by
+     css/flip/pg-people.css. prune.js drops the copy that is not showing. --}}
 {{#author}}
-<header class="archive-header">
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-people.css"}}&amp;frv=5a2ff949ff500843" />
+{{> "flip/person-head" photo=profile_image bio=bio}}{{/flip/new}}
+{{#> flip/old}}
+<header class="archive-header flip-old" data-flip-prune>
     <div class="archive-header-inner">
         <p class="eyebrow">Browse by author</p>
         <div class="archive-avatar" aria-hidden="true">
@@ -18,9 +23,11 @@
         {{/if}}
     </div>
 </header>
+{{/flip/old}}
+{{#> flip/new}}<script src="{{asset "js/flip/prune.js"}}"></script>{{/flip/new}}
 {{/author}}
 
-<section class="archive-body">
+<section class="archive-body pg27 pp pp-list">
     <div class="container">
         <div class="week-grid">
             {{#foreach posts}}

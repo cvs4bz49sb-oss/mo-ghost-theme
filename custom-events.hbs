@@ -20,7 +20,8 @@
 {{#is "post"}}
 {{#post}}{{> "event-post"}}{{/post}}
 {{else}}
-<main class="events-page">
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-events.css"}}&amp;frv=415aaedea53cf826" />{{/flip/new}}
+<main class="events-page pg27">
 
   <div data-events-source hidden>
     {{#get "posts" filter="tag:hash-event" include="tags" order="published_at desc" limit="all"}}
@@ -53,10 +54,11 @@
     <div class="container">
 
       <div class="events-library-section">
-        <div class="events-library-head">
+        {{#> flip/old}}<div class="events-library-head flip-old">
           <p class="eyebrow">Upcoming</p>
           <h2 class="events-library-title"><em>What's next.</em></h2>
-        </div>
+        </div>{{/flip/old}}
+        {{#> flip/new}}<h2 class="events-library-title ev27-h flip-new">Upcoming</h2>{{/flip/new}}
         <ol class="events-grid" data-events-library-upcoming-list></ol>
         <div class="events-none{{#unless @member}} events-none--signup{{/unless}}" data-events-library-none hidden>
           <div class="events-none-copy">
@@ -88,11 +90,12 @@
       </div>
 
       <div class="events-library-section" data-events-library-past hidden>
-        <div class="events-library-head">
+        {{#> flip/old}}<div class="events-library-head flip-old">
           <p class="eyebrow">Past Events</p>
           <h2 class="events-library-title"><em>The archive.</em></h2>
           <p class="events-library-sub">Members can watch every replay in <a href="/dashboard/replays/">the replay library</a>.</p>
-        </div>
+        </div>{{/flip/old}}
+        {{#> flip/new}}<h2 class="events-library-title ev27-h flip-new">Past forums</h2>{{/flip/new}}
         <ol class="events-grid" data-events-library-past-list></ol>
       </div>
 

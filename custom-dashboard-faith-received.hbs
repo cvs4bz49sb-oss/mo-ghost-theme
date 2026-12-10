@@ -10,7 +10,8 @@
 {{!-- The library base the panels resolve catalogue requests against. In
       the head rather than at the foot, where it used to sit: the
       partials now bring their own scripts and those render inside
-      <main>, so a meta tag after them is a meta tag below its readers.
+      {{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-dashboard.css"}}&amp;frv=4746304482e8a4b5" />{{/flip/new}}
+<main class="pg27">, so a meta tag after them is a meta tag below its readers.
       It happens to work either way, because the only panel script that
       reads it (lib/faith-dictionary-refs.js) reads it lazily inside
       base() and falls back to this same URL. Depending on that is how
