@@ -3,9 +3,13 @@
 
 {{#post}}
 
-<article>
+{{!-- 2027 design (flip): the shared page skin (css/flip/pages.css, css/flip/pg-tail.css). The title and dek sit in
+     the evening band; the feature image follows it whole, rounded in a thin frame. --}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-tail.css"}}&amp;frv=2d934307537b2573" />{{/flip/new}}
+<article class="pg27 pg-generic">
     {{#if @page.show_title_and_feature_image}}
-        <header class="article-header">
+        {{#> flip/old}}
+        <header class="article-header flip-old">
             <div class="article-header-inner">
                 <h1 class="article-title">{{title}}</h1>
                 {{#if custom_excerpt}}
@@ -15,10 +19,22 @@
         </header>
 
         {{#if feature_image}}
-            <div class="article-feature-img">
+            <div class="article-feature-img flip-old">
                 <div class="article-feature-img-inner" style="background-image: url({{img_url feature_image size="xl"}}); background-size: cover; background-position: center;"></div>
             </div>
         {{/if}}
+        {{/flip/old}}
+        {{#> flip/new}}
+        <header class="hero pg-hero flip-new">
+            <div class="container">
+                <h1 class="hero-headline">{{title}}</h1>
+                {{#if custom_excerpt}}<p class="hero-sub">{{custom_excerpt}}</p>{{/if}}
+            </div>
+        </header>
+        {{#if feature_image}}
+        <figure class="pg-feat flip-new"><span class="pg-frame"><img src="{{img_url feature_image size="xl"}}" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" fetchpriority="high"></span></figure>
+        {{/if}}
+        {{/flip/new}}
     {{/if}}
 
     <div class="article-body">

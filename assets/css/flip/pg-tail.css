@@ -57,3 +57,96 @@ html.flip-2027 .pg27 .sp-year:hover .sp-year-bar { background: var(--pg-clay) }
 @media (max-width: 840px) {
   html.flip-2027 .pg27 .sp-title { font-size: clamp(38px, 10vw, 48px); margin-bottom: 18px }
 }
+
+/* ---- Generic Ghost page (page.hbs): band, then the feature image whole in a thin frame, then the body. --------- */
+html.flip-2027 .pg27.pg-generic { background: var(--pg-paper) }
+html.flip-2027 .pg27 .pg-hero .hero-headline { max-width: 20ch }
+html.flip-2027 .pg27 .pg-feat { max-width: 960px; margin: clamp(32px, 5vw, 56px) auto 0; padding: 0 24px }
+html.flip-2027 .pg27 .pg-frame { display: block; padding: 6px; border: 1px solid rgba(45, 41, 39, .16); border-radius: 8px; background: #fff }
+html.flip-2027 .pg27 .pg-frame img { display: block; width: 100%; height: auto; border-radius: 4px }
+html.flip-2027 .pg27.pg-generic .article-body { background: transparent }
+html.flip-2027 .pg27.pg-generic .article-content :is(h2, h3, h4) { color: var(--pg-ink); font-family: var(--pg-fell); font-weight: 400; font-style: normal }
+/* The essay page's 2027 drop cap is roman Fell; the old one is an italic initial. Pages take the essay's roman one. */
+html.flip-2027 .pg27.pg-generic .article-content > p:first-of-type::first-letter {
+  float: left; margin: 0; padding: .06em .09em 0 0; color: inherit; font: 400 4.1em/.78 var(--pg-fell); font-style: normal
+}
+html.flip-2027 .pg27.pg-generic .article-content blockquote::before { font-style: normal }
+
+/* ---- Bands whose title and dek carry a page's own class ------------------------------------------------------ */
+html.flip-2027 .pg27 :is(.contact-page-headline, .privacy-headline, .sponsorship-headline) {
+  margin: 0 0 24px; max-width: 16ch; color: var(--pg-band-ink); font: 400 clamp(48px, 6vw, 84px)/1 var(--pg-fell); letter-spacing: -.01em; text-wrap: balance;
+}
+html.flip-2027 .pg27 :is(.contact-page-sub, .privacy-sub, .sponsorship-sub) { max-width: 40ch; margin: 0; color: rgba(243, 235, 224, .74); font: 400 20px/1.55 var(--pg-serif) }
+html.flip-2027 .pg27 :is(.contact-page-hero, .privacy-hero, .sponsorship-hero, .store-hero) .container { text-align: left }
+@media (max-width: 840px) {
+  html.flip-2027 .pg27 :is(.contact-page-headline, .privacy-headline, .sponsorship-headline) { font-size: clamp(42px, 11vw, 56px); margin-bottom: 18px }
+  html.flip-2027 .pg27 :is(.contact-page-sub, .privacy-sub, .sponsorship-sub) { font-size: 18px }
+}
+
+/* ---- The evening band for headers that are not .hero (same paint as pages.css) ----------------------------- */
+html.flip-2027 .pg27 :is(.listen-hero, .pg-band) {
+  position: relative; overflow: hidden; isolation: isolate; color: var(--pg-band-ink);
+  background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%);
+}
+html.flip-2027 .pg27 :is(.listen-hero, .pg-band)::before {
+  content: ""; position: absolute; inset: auto 56px 0 auto; top: auto; z-index: 0; width: 300px; height: 235px;
+  border-radius: 0; background: url("../../images/flip/article/spires.svg") no-repeat right bottom / contain; pointer-events: none;
+}
+html.flip-2027 .pg27 :is(.listen-hero, .pg-band)::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .35; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html.flip-2027 .pg27 :is(.listen-hero, .pg-band) > * { position: relative; z-index: 1 }
+@media (max-width: 840px) {
+  html.flip-2027 .pg27 :is(.listen-hero, .pg-band)::before { right: 14px; width: 150px; height: 118px }
+}
+
+/* ---- Listen (/listen/): the band carries the three covers; shows below on paper, names in Fell. --------------- */
+html.flip-2027 .pg27.listen-page { background: var(--pg-paper) }
+html.flip-2027 .pg27 .listen-hero { padding: clamp(44px, 6vw, 80px) 0 clamp(120px, 12vw, 160px) }
+html.flip-2027 .pg27 .listen-hero .app-k { color: rgba(243, 235, 224, .6); font: 600 12px/1.3 var(--pg-serif); letter-spacing: .22em }
+html.flip-2027 .pg27 .listen-hero .app-t { margin-top: 14px; color: var(--pg-band-ink); font: 400 clamp(44px, 5.4vw, 72px)/1.02 var(--pg-fell); letter-spacing: -.01em }
+html.flip-2027 .pg27 .listen-hero .app-s { margin-top: 16px; max-width: 40ch; color: rgba(243, 235, 224, .74); font: 400 19px/1.55 var(--pg-serif) }
+html.flip-2027 .pg27 .listen-hero .listen-cover { color: var(--pg-band-ink) }
+html.flip-2027 .pg27 .listen-cover-plate { border-color: rgba(243, 235, 224, .2); border-radius: 6px }
+html.flip-2027 .pg27 .listen-show { border-top-color: var(--pg-ink) }
+html.flip-2027 .pg27 .listen-show-plate { border-color: rgba(45, 41, 39, .16); box-shadow: none }
+html.flip-2027 .pg27 .listen-show-t { font: 400 28px/1.1 var(--pg-fell) }
+html.flip-2027 .pg27 .listen-show-d { color: var(--pg-mute) }
+html.flip-2027 .pg27 :is(.listen-fallback, .listen-ep) { border-top-color: var(--pg-line) }
+html.flip-2027 .pg27 .listen-ep:hover .listen-play { background: var(--pg-clay); border-color: var(--pg-clay); color: #FFF8F0 }
+@media (max-width: 840px) {
+  html.flip-2027 .pg27 .listen-hero { padding: 36px 0 100px }
+  html.flip-2027 .pg27 .listen-hero .app-t { font-size: clamp(40px, 11vw, 52px) }
+}
+
+/* ---- Contact (/contact/): band aligned to the body's 1040px grid, left-set like every other band. ------------- */
+html.flip-2027 .pg27 .contact-page-hero .container { max-width: 1096px }
+html.flip-2027 .pg27 .contact-page-left .flourish + .contact-section { margin-top: 24px }
+html.flip-2027 .pg27 .contact-section .eyebrow { margin-bottom: 6px }
+html.flip-2027 .pg27 .contact-section a { color: var(--pg-clay); border-bottom-color: rgba(169, 74, 48, .35) }
+html.flip-2027 .pg27 .contact-panel-heading { color: var(--pg-ink); font-family: var(--pg-fell) }
+
+/* ---- Privacy (/privacy/): band set to the text column; the date line is plain. ------------------------------- */
+html.flip-2027 .pg27 .privacy-hero .container { max-width: 720px }
+html.flip-2027 .pg27 .privacy-sub { font-size: 17px; letter-spacing: 0; text-transform: none }
+html.flip-2027 .pg27 .privacy-heading { font-style: normal }
+
+/* ---- Sponsorship (/sponsorship/): band on the body's container; no italic notes; quieter card edges. ----------- */
+html.flip-2027 .pg27 .sponsorship-hero .container { max-width: 1180px }
+html.flip-2027 .pg27 .sponsorship-sub { max-width: 34ch }
+html.flip-2027 .pg27 :is(.stats-note, .sponsor-schedule-empty) { font-style: normal }
+html.flip-2027 .pg27 .stat-number { color: var(--pg-clay) }
+html.flip-2027 .pg27 .sponsor-category { border-color: rgba(45, 41, 39, .16); border-radius: 8px; box-shadow: none }
+html.flip-2027 .pg27 .sponsor-category-header { border-bottom-color: var(--pg-line) }
+
+/* ---- Store (/store/): band on the 880px product column; the issue on paper with a hairline, cover framed whole. */
+html.flip-2027 .pg27 .store-hero .container { max-width: 936px }
+html.flip-2027 .pg27 .store-body { padding: clamp(40px, 5vw, 64px) 0 clamp(64px, 8vw, 96px) }
+html.flip-2027 .pg27 .store-item { border-color: rgba(45, 41, 39, .16); border-radius: 8px; background: #FBF8F3 }
+html.flip-2027 .pg27 .store-item-cover { padding: 6px; border: 1px solid rgba(45, 41, 39, .16); border-radius: 8px; background: #fff }
+html.flip-2027 .pg27 .store-item-image { border-radius: 4px; box-shadow: none }
+html.flip-2027 .pg27 .store-item-title { font-size: clamp(32px, 3.4vw, 40px) }
+html.flip-2027 .pg27 .store-note { font-style: normal; font-size: 15px }
+html.flip-2027 .pg27 .store-note a { text-decoration-color: #EE7D51 }
+html.flip-2027 .pg27 .sponsorship-form-header .eyebrow { display: none }
