@@ -18,7 +18,8 @@
 <link rel="stylesheet" href="{{asset "css/app-player.css"}}&amp;frv=a55fc6be419e34aa" />
 <link rel="stylesheet" href="{{asset "css/dl-follow.css"}}" />
 
-<main class="dlr-page" data-dlr-page>
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pg-tail.css"}}&amp;frv=c2b163241e6c7e8e" />{{/flip/new}}
+<main class="pg27 pg-dl dlr-page" data-dlr-page>
   <meta name="mo-bible-base" content="{{@custom.bible_worker_url}}" />
 
   {{!-- Phone header (840px and below): the candle photo, the day, and the
@@ -330,7 +331,8 @@
 {{else}}
 {{!-- Not signed in: show gate --}}
 
-<main class="dlr-gate">
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pg-tail.css"}}&amp;frv=c2b163241e6c7e8e" />{{/flip/new}}
+<main class="pg27 pg-dl dlr-gate">
   {{!-- Phone header (840px and below). app-liturgy.js fills in the day from the calendar. --}}
   <header class="app-hero dlm-hero app-only" data-dlm-gate>
     <div class="app-hero-in">
