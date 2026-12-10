@@ -524,7 +524,23 @@
       "</div>";
   }
 
+  /* 2027 (Ian, Dec 10 2026): Tools on a phone is the desktop's own dialog (#fxTools, assets/js/flip/tfr-reader.js) set in
+     this sheet, so both widths offer the same doors and settings. It goes back where it lives whenever the sheet changes. */
+  function fxHome() {
+    var fx = window.FXTools && window.FXTools.el;
+    if (fx && panel.contains(fx)) { fx.hidden = true; (fx.__home || document.body).appendChild(fx); }
+  }
   function render() {
+    fxHome();
+    var fx = flip && openKey === "tools" && window.FXTools && window.FXTools.el;
+    if (fx) {
+      panel.innerHTML = panelHead("Tools");
+      fx.__home = fx.__home || fx.parentNode;
+      panel.appendChild(fx);
+      fx.hidden = false;
+      window.FXTools.paint();
+      return;
+    }
     var html = openKey === "contents" ? contentsHtml() : openKey === "text" ? textHtml() : openKey === "lang" ? langHtml() : toolsHtml();
     panel.innerHTML = html;
   }
@@ -549,6 +565,7 @@
   function shut() {
     if (wrap.hidden) return;
     wrap.hidden = true;
+    fxHome();
     openKey = null;
     document.documentElement.classList.remove("frm-sheet-open");
     head.querySelectorAll(".frm-dock [data-frm-open]").forEach(function (d) { d.setAttribute("aria-pressed", "false"); });
@@ -627,6 +644,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !wrap.hidden) { e.stopPropagation(); shut(); }
   }, true);
+  window.FRMSheet = { shut: shut };
 
   /* ── Keeping the header current ───────────────────────────────── */
   var queued = false;

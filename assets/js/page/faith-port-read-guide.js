@@ -24,6 +24,10 @@
 
   const slug = new URLSearchParams(location.search).get("w");
   if (!slug) return;
+  /* THE 2027 WORK TAB (Ian, Dec 10 2026 mockup, MOCA website/previews/tfr-reader-panels-2026-12): the page in view under its
+     own name ("Page 121"), each part of the index a fold of its own (Subjects, Scripture, Persons, Terms, Questions), then what
+     it argues, its sources and later readers; the whole work opens on its indexes, then its sections. */
+  const FLIP = document.documentElement.classList.contains("flip-2027");
   const HUB = window.FRWorkHub;
   const BASE = window.__FR_BLOB_BASE__ || "https://mo-tfr-library.mo-podcast-feed.workers.dev";
   const READ = "/the-faith-received/read/?w=";
@@ -83,7 +87,7 @@
     d.dataset.sec = id;
     if (id in kept ? kept[id] : open) d.open = true;
     // each page fold opens the work page on the tab that holds its whole-work list
-    const desk = id === "cited" ? "" : id === "later-page" ? "citedby" : id === "in-index" || /^index-/.test(id) ? "index" : id;
+    const desk = id === "cited" || /^page-/.test(id) ? "" : id === "later-page" ? "citedby" : id === "in-index" || /^index-/.test(id) ? "index" : id;
     d.innerHTML = `<summary><span class="wh-sum">${esc(title)}</span>${n == null ? "" : `<span class="wh-count">${Number(n).toLocaleString()}</span>`}</summary><div class="wrs-section-body">${body}${desk ? `<a class="wrs-link wh-desk" href="${esc(deskHref(desk))}">${desk === "citedby" && id === "later-page" ? "Every later citation of this work" : "Open on the work page"}</a>` : ""}</div>`;
     remember(d, id);
     return d;
@@ -93,7 +97,7 @@
     const c = d.querySelector(":scope > summary .wh-count");
     if (c) c.textContent = Number(n).toLocaleString();
     d.classList.toggle("wh-zero", !n);
-    const open = !!n && (id in kept ? kept[id] : true);
+    const open = !!n && (id in kept ? kept[id] : d.dataset.shut !== "1");
     if (d.open !== open) d.open = open;
   }
 
@@ -175,6 +179,55 @@
     d.addEventListener("toggle", () => { if (d.open) { shown = null; draw(page); } });
     return { id: "in-index", el: d, count: (p) => at(p).length, draw, reset() { shown = null; } };
   }
+  // 2027: the page's index entries, one fold per part. Subjects and Scripture open; the rest wait to be opened.
+  function kindFolds(data) {
+    const P = data && HUB.parts ? HUB.parts(data) : null;
+    if (!P || !KINDS.some(([k]) => (P[k] || []).length)) return [];
+    const byPage = new Map();
+    for (const [k, , name] of KINDS) for (const e of P[k] || []) {
+      const n = String(name(e) || "").trim();
+      if (!n) continue;
+      for (const pg of k === "questions" ? [e.page] : (e.pages || [])) {
+        const key = bare(pg);
+        if (!byPage.has(key)) byPage.set(key, []);
+        byPage.get(key).push([k, n]);
+      }
+    }
+    const FIRST = 12;
+    const ORDER27 = ["subjects", "scripture", "persons", "terms", "questions"];
+    return ORDER27.map((k) => KINDS.find((x) => x[0] === k)).filter((x) => x && (P[x[0]] || []).length).map(([k, label]) => {
+      const id = `page-${k}`;
+      const d = fold(id, label, `<ul class="fx-ix-e"></ul>`, k === "subjects" || k === "scripture", 0);
+      if (k !== "subjects" && k !== "scripture") d.dataset.shut = "1";
+      const box = d.querySelector(".fx-ix-e");
+      const names = (pg) => {
+        const seen = new Set();
+        return keysOf(pg).flatMap((key) => byPage.get(bare(key)) || []).filter((r) => r[0] === k && !seen.has(r[1]) && seen.add(r[1])).map((r) => r[1]);
+      };
+      let shown = null, wide = false;
+      function draw(pg) {
+        if (!pg || !d.open || !railOpen() || pg === shown) return;
+        shown = pg;
+        const all = names(pg), cut = wide ? all : all.slice(0, FIRST);
+        box.innerHTML = cut.map((n) => `<li><button type="button" class="wh-pix-e" data-part="${k}" data-q="${esc(n)}">${esc(n)}</button></li>`).join("")
+          + (cut.length < all.length ? `<li><button type="button" class="wh-pix-more">${(all.length - cut.length).toLocaleString()} more</button></li>` : "");
+      }
+      box.addEventListener("click", (e) => {
+        if (e.target.closest(".wh-pix-more")) { wide = true; const pg = shown; shown = null; draw(pg); return; }
+        const b = e.target.closest(".wh-pix-e");
+        if (b) openIndex(b.dataset.part, b.dataset.q);
+      });
+      d.addEventListener("toggle", () => { if (d.open) { shown = null; draw(page); } });
+      return { id, el: d, count: (pg) => names(pg).length, draw, reset() { shown = null; wide = false; } };
+    });
+  }
+  // "p. 121" as a heading: "Page 121".
+  const pageHead = (pg) => {
+    const w = where(pg);
+    const long = w.replace(/^pp?\. /, "Page ").replace(/^cols?\. /, "Column ").replace(/^fols?\. /, "Folio ");
+    return long.charAt(0).toUpperCase() + long.slice(1);
+  };
+
   // The whole work's Index, open on a part and found to an entry.
   const fills = {};
   function openIndex(part, q) {
@@ -277,7 +330,7 @@
     const p = pageInView();
     if (!p || (p === page && !force)) return;
     page = p;
-    if (head) head.textContent = `On ${where(p)}`;
+    if (head) head.textContent = FLIP ? pageHead(p) : `On ${where(p)}`;
     for (const f of pageFolds) {
       setCount(f.el, f.count(p), f.id);
       if (force) f.reset();
@@ -304,7 +357,7 @@
     head = group("On this page");
     head.classList.add("wh-group-page");
     guide.appendChild(head);
-    for (const f of [indexFold(data), citedFold(cites), laterFold(later)]) {
+    for (const f of [...(FLIP ? kindFolds(data) : [indexFold(data)]), citedFold(cites), laterFold(later)]) {
       if (!f) continue;
       pageFolds.push(f);
       guide.appendChild(f.el);
@@ -317,13 +370,14 @@
       if (kept.analysis) analysis.open = true;
       remember(analysis, "analysis");
       // what the page argues sits under what the page indexes, before what it cites and who cites it
-      const ix = pageFolds.length && pageFolds[0].id === "in-index" ? pageFolds[0].el : null;
+      const kinds = pageFolds.filter((f) => f.id === "in-index" || /^page-/.test(f.id));
+      const ix = kinds.length ? kinds[kinds.length - 1].el : null;
       if (ix) ix.after(analysis); else guide.appendChild(analysis);
     }
     guide.appendChild(group("The whole work"));
     // the whole work: what it is (overview, argument, sections, quotations), then finding things in it (the index), then the
     // library around it (positions by topic and sources cited, from work-research-sources.js, then later readers, last)
-    const ORDER = ["overview", "argument", "sections", "quotes", "index"].filter((id) => HUB.GUIDE.includes(id));
+    const ORDER = (FLIP ? ["index", "sections", "overview", "argument", "quotes"] : ["overview", "argument", "sections", "quotes", "index"]).filter((id) => HUB.GUIDE.includes(id));
     // a fold built the first time it is opened, with the rail open (the indexes are long)
     const lazyFold = (id, title, n, render) => {
       const f = fold(id, title, `<div class="wh-lazy"></div>`, false, n > 1 ? n : null);
@@ -355,7 +409,9 @@
     });
     // the Topic index keeps its own loader in work-research-sources.js, which mounts when the rail opens; it moves up to follow
     // the Scripture index as soon as it exists
-    const lastIndex = guide.querySelector('[data-sec="index-scripture"]') || guide.querySelector('[data-sec="index-subjects"]') || guide.querySelector('[data-sec="index"]');
+    const ixFolds = guide.querySelectorAll('[data-sec^="index-"]');
+    const lastIndex = FLIP ? (ixFolds[ixFolds.length - 1] || guide.querySelector('[data-sec="index"]'))
+      : guide.querySelector('[data-sec="index-scripture"]') || guide.querySelector('[data-sec="index-subjects"]') || guide.querySelector('[data-sec="index"]');
     const sources = $("nbWorkSources");
     if (lastIndex && sources) {
       const place = () => { const t = sources.querySelector('details[data-sec="topics"]'); if (t) lastIndex.after(t); return !!t; };

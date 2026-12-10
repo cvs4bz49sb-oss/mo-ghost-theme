@@ -79,7 +79,7 @@
 {{!-- Phones and tablets: the reader screen of the approved app mockup (assets/js/app-reader.js builds it). Last, so it follows the reader's own sheets. --}}
 <link rel="stylesheet" href="{{asset "css/app-reader.css"}}&amp;frv=217aa93c794f30ad">
 {{!-- The 2027 design (FLIP-PREP 3.7), after every skin. tfr-system.css comes through the rail. --}}
-{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-reader.css"}}&amp;frv=daf3b8d125b6f925">{{/flip/new}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-reader.css"}}&amp;frv=0a2eef6358e9cc28">{{/flip/new}}
 {{/contentFor}}
 
 {{!-- /the-faith-received/read/ — the ported page-native reader.
@@ -322,7 +322,7 @@
 <script src="{{asset "js/page/faith-port-read-tools.js"}}&amp;frv=b798a6b6a500b73b"></script>
 {{!-- The Research rail's Work tab. read-tools.js owns the panel; this names the
      work in it and routes the four shortcuts the restore left unbound. --}}
-<script src="{{asset "js/page/faith-port-read-research.js"}}&amp;frv=6acdf77bce1393b4"></script>
+<script src="{{asset "js/page/faith-port-read-research.js"}}&amp;frv=8fa11bf53e54312d"></script>
 {{!-- Export work, Export pages and the two Copy buttons. read-tools.js reads DATA.pages raw: no text on
      TEI-only works, marker characters on PG works, a dead source link. This answers the four buttons
      before his handlers do; see the file head. --}}
@@ -331,11 +331,11 @@
 <script src="{{asset "js/lib/mo-articles-dv.js"}}"></script>
 <script src="{{asset "js/lib/mo-articles.js"}}"></script>
 <script src="/assets/js/lib/mo-articles-module.js?v=ad673df3043d17ec"></script>
-<script src="/assets/js/page/mo-articles-placements.js?v=dfbc2f515b946664"></script>
+<script src="/assets/js/page/mo-articles-placements.js?v=ac2dd704bdf99935"></script>
 {{!-- The Work tab's sections: the work page's own (work-hub.js), in its order and under its names, from v1/enrich on the
      library worker, and the citations on the page in view. A work without notes shows only the folds it has. --}}
 <script defer src="{{asset "js/port/research-rail.js"}}&amp;frv=b8070ded16285af6"></script>
-<script defer src="{{asset "js/page/faith-port-read-guide.js"}}&amp;frv=21c45c332fa50665"></script>
+<script defer src="{{asset "js/page/faith-port-read-guide.js"}}&amp;frv=2c1ea7b345b50c8f"></script>
 {{!-- Find in this work belongs to read-tools.js: it builds #findbar and owns
      window._frSearch. This file adds only the door the port leaves unbound,
      Ctrl/⌘+Shift+F, and routes it there. It used to be a second find whose
@@ -357,7 +357,7 @@
 {{!-- The disclosure panel, then the resolver that tells it which
      collection this work is in. This order, because the resolver calls
      into the panel the moment it knows. --}}
-<script src="{{asset "js/faith-work-status.js"}}&amp;frv=94502e967cc20c51"></script>
+<script src="{{asset "js/faith-work-status.js"}}&amp;frv=7bc9982a9f0c0cbd"></script>
 <script src="{{asset "js/page/faith-port-work-status.js"}}&amp;frv=7aaa4ac924c03896"></script>
 {{!-- Reading settings joins the dock on a phone; see the file head. --}}
 <script src="{{asset "js/page/faith-port-read-aa-dock.js"}}&amp;frv=4095809a94686ad4"></script>
@@ -395,7 +395,7 @@
 {{!-- Phones and tablets: the mockup's header, dock and sheets over the engine's own controls. --}}
 {{!-- Music while you read (Tools > Music, app-reader.js): the four licensed ambient tracks, versioned by Ghost. --}}
 <div hidden data-frm-music data-song1="{{asset "audio/dl-ambient-like-a-midnight-song.mp3"}}" data-song2="{{asset "audio/dl-ambient-on-a-knee.mp3"}}" data-song3="{{asset "audio/dl-ambient-beyond-dreams.mp3"}}" data-song4="{{asset "audio/dl-ambient-velvet-uniform.mp3"}}"></div>
-<script src="{{asset "js/app-reader.js"}}" defer></script>
+<script src="{{asset "js/app-reader.js"}}&amp;frv=412e5eaf40273922" defer></script>
 {{!-- The 2027 toolbar: Language, Bookmark and the Tools dialog over the engine's own controls (assets/js/flip/tfr-reader.js). --}}
-{{#> flip/new}}{{> "flip/tfr-reader-tools"}}<script defer src="{{asset "js/flip/tfr-reader.js"}}&amp;frv=e1292f8fb18628ef"></script>{{/flip/new}}
+{{#> flip/new}}{{> "flip/tfr-reader-tools"}}<script defer src="{{asset "js/flip/tfr-reader.js"}}&amp;frv=d27d36dd46ca2889"></script><script defer src="{{asset "js/flip/tfr-research-panel.js"}}&amp;frv=47d73f723ac79cfe"></script>{{/flip/new}}
 {{ghost_foot}}
