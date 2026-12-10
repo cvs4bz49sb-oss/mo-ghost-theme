@@ -9,6 +9,22 @@
 <meta name="twitter:title" content="Daily Devotional | The Faith Received" />
 <meta name="twitter:description" content="A daily reading from the catechisms and classic works of the Christian tradition." />
 {{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-today.css"}}&amp;frv=384cc3ee018f9b21"><link rel="stylesheet" href="{{asset "css/flip/tfr-devotional.css"}}&amp;frv=8875c6ab3c6c4767">{{/flip/new}}
+{{!-- og-card: link preview card from MOCA website/tools/og-cards (build.mjs, wire.mjs) --}}
+{{#> flip/old}}
+<meta property="og:image" content="{{@site.url}}{{asset "images/og/mo/custom-faith-devotional.jpg"}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="{{@site.url}}{{asset "images/og/mo/custom-faith-devotional.jpg"}}" />
+<meta name="twitter:card" content="summary_large_image" />
+{{/flip/old}}
+{{#> flip/new}}
+<meta property="og:image" content="{{@site.url}}{{asset "images/og/tfr/custom-faith-devotional.jpg"}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="{{@site.url}}{{asset "images/og/tfr/custom-faith-devotional.jpg"}}" />
+<meta name="twitter:card" content="summary_large_image" />
+{{/flip/new}}
+{{!-- /og-card --}}
 {{/contentFor}}
 {{!-- /the-faith-received/devotional/ — Devotional plan engine.
      Two states on the same page (no plan: setup view; plan saved:

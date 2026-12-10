@@ -22,6 +22,22 @@
 
 <link rel="stylesheet" href="{{asset "css/faith-port-reader-skin.css"}}&amp;frv=3a29abe96e9e253f">
 <link rel="stylesheet" href="{{asset "css/faith-port-surfaces.css"}}&amp;frv=7e958aba97002376">
+{{!-- og-card: link preview card from MOCA website/tools/og-cards (build.mjs, wire.mjs) --}}
+{{#> flip/old}}
+<meta property="og:image" content="{{@site.url}}{{asset "images/og/mo/custom-faith-port-readen.jpg"}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="{{@site.url}}{{asset "images/og/mo/custom-faith-port-readen.jpg"}}" />
+<meta name="twitter:card" content="summary_large_image" />
+{{/flip/old}}
+{{#> flip/new}}
+<meta property="og:image" content="{{@site.url}}{{asset "images/og/tfr/custom-faith-port-readen.jpg"}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="{{@site.url}}{{asset "images/og/tfr/custom-faith-port-readen.jpg"}}" />
+<meta name="twitter:card" content="summary_large_image" />
+{{/flip/new}}
+{{!-- /og-card --}}
 {{/contentFor}}
 <div class="faith-port-readen-page">
 

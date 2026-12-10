@@ -257,12 +257,19 @@
          routes Ghost emits `twitter:card = summary` (small card), and
          first-tag-wins is what keeps those unfurling as
          summary_large_image. --}}
+    {{!-- The house card is the homepage's link preview card (images/og/mo/home.jpg, made by MOCA
+         website/tools/og-cards). A post or tag that has its own og_image or feature image keeps it:
+         every public tag and contributor has an og_image card set in Ghost (og-cards/tags.mjs). --}}
+    {{#unless post.og_image}}
     {{#unless post.feature_image}}
+    {{#unless tag.og_image}}
     {{#unless tag.feature_image}}
     {{#unless author.cover_image}}
-    <meta property="og:image" content="{{asset "images/mo-share-card.jpg"}}" />
-    <meta name="twitter:image" content="{{asset "images/mo-share-card.jpg"}}" />
+    <meta property="og:image" content="{{@site.url}}{{asset "images/og/mo/home.jpg"}}" />
+    <meta name="twitter:image" content="{{@site.url}}{{asset "images/og/mo/home.jpg"}}" />
     <meta name="twitter:card" content="summary_large_image" />
+    {{/unless}}
+    {{/unless}}
     {{/unless}}
     {{/unless}}
     {{/unless}}

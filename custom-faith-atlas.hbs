@@ -144,6 +144,22 @@
 .tfr-tool .more,.tfr-tool .tg-more,.tfr-tool .tg-hold>summary{border-radius:3px}
 </style>
 {{#> flip/new}}{{> "flip/tfr-browse/head"}}{{> "flip/tfr-rtools-head"}}{{/flip/new}}
+{{!-- og-card: link preview card from MOCA website/tools/og-cards (build.mjs, wire.mjs) --}}
+{{#> flip/old}}
+<meta property="og:image" content="{{@site.url}}{{asset "images/og/mo/custom-faith-atlas.jpg"}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="{{@site.url}}{{asset "images/og/mo/custom-faith-atlas.jpg"}}" />
+<meta name="twitter:card" content="summary_large_image" />
+{{/flip/old}}
+{{#> flip/new}}
+<meta property="og:image" content="{{@site.url}}{{asset "images/og/tfr/custom-faith-atlas.jpg"}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="{{@site.url}}{{asset "images/og/tfr/custom-faith-atlas.jpg"}}" />
+<meta name="twitter:card" content="summary_large_image" />
+{{/flip/new}}
+{{!-- /og-card --}}
 {{/contentFor}}
 {{!-- /the-faith-received/disputed-questions/: Disputed questions, as The Faith Received has it (tools/prdl_reader_prototype/atlas.html), in this site's
      shell: the hero is the theme's, the body and its script (faith-atlas.js) the library's, reading the library worker. --}}

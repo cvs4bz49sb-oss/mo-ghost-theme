@@ -1,0 +1,1240 @@
+[
+ {
+  "id": "custom-about",
+  "url": "/about/",
+  "title": "About",
+  "mo": "images/og/mo/custom-about.jpg"
+ },
+ {
+  "id": "custom-all-contributors",
+  "url": "/contributors/all/",
+  "title": "All Contributors",
+  "mo": "images/og/mo/custom-all-contributors.jpg"
+ },
+ {
+  "id": "custom-archive",
+  "url": "/archive/",
+  "title": "Essay Archive",
+  "mo": "images/og/mo/custom-archive.jpg"
+ },
+ {
+  "id": "custom-bookstore",
+  "url": "/books/",
+  "title": "The Bookshelf",
+  "mo": "images/og/mo/custom-bookstore.jpg"
+ },
+ {
+  "id": "custom-christians-reading-classics",
+  "url": "/podcasts/christians-reading-classics/",
+  "title": "Christians Reading Classics",
+  "mo": "images/og/mo/custom-christians-reading-classics.jpg",
+  "brand": "crc",
+  "flip": "images/og/crc/custom-christians-reading-classics.jpg"
+ },
+ {
+  "id": "custom-contact",
+  "url": "/contact/",
+  "title": "Contact",
+  "mo": "images/og/mo/custom-contact.jpg"
+ },
+ {
+  "id": "custom-contributors",
+  "url": "/contributors/",
+  "title": "Contributors",
+  "mo": "images/og/mo/custom-contributors.jpg"
+ },
+ {
+  "id": "custom-daily-liturgy-reader",
+  "url": "/daily-liturgy/read/",
+  "title": "Read today’s office",
+  "mo": "images/og/mo/custom-daily-liturgy-reader.jpg",
+  "brand": "dl",
+  "flip": "images/og/dl/custom-daily-liturgy-reader.jpg"
+ },
+ {
+  "id": "custom-daily-liturgy",
+  "url": "/daily-liturgy/",
+  "title": "Morning prayer from the Book of Common Prayer and the church’s older prayers.",
+  "mo": "images/og/mo/custom-daily-liturgy.jpg",
+  "brand": "dl",
+  "flip": "images/og/dl/custom-daily-liturgy.jpg"
+ },
+ {
+  "id": "custom-ebook-ai-and-the-church",
+  "url": "/ebook/ai-and-the-church/",
+  "title": "Christians and Artificial Intelligence",
+  "mo": "images/og/mo/custom-ebook-ai-and-the-church.jpg"
+ },
+ {
+  "id": "custom-ebook-formation",
+  "url": "/ebook/formation/",
+  "title": "Christian Formation in the Modern World",
+  "mo": "images/og/mo/custom-ebook-formation.jpg"
+ },
+ {
+  "id": "custom-ebook-navigating-the-fracture",
+  "url": "/ebook/navigating-the-fracture/",
+  "title": "Navigating the Evangelical Fracture",
+  "mo": "images/og/mo/custom-ebook-navigating-the-fracture.jpg"
+ },
+ {
+  "id": "custom-ebook-spiritual-formation-for-the-family",
+  "url": "/ebook/spiritual-formation-for-the-family/",
+  "title": "Spiritual Formation for the Family",
+  "mo": "images/og/mo/custom-ebook-spiritual-formation-for-the-family.jpg"
+ },
+ {
+  "id": "custom-ebooks",
+  "url": "/ebooks/",
+  "title": "The Ebook Library",
+  "mo": "images/og/mo/custom-ebooks.jpg"
+ },
+ {
+  "id": "custom-events",
+  "url": "/events/",
+  "title": "Events",
+  "mo": "images/og/mo/custom-events.jpg"
+ },
+ {
+  "id": "custom-faith-1689",
+  "url": "/the-faith-received/1689/",
+  "title": "London Baptist Confession",
+  "mo": "images/og/mo/custom-faith-1689.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-1689.jpg"
+ },
+ {
+  "id": "custom-faith-1928-bcp",
+  "url": "/the-faith-received/1928-bcp/",
+  "title": "The Book of Common Prayer",
+  "mo": "images/og/mo/custom-faith-1928-bcp.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-1928-bcp.jpg"
+ },
+ {
+  "id": "custom-faith-anf-athenagoras-plea",
+  "url": "/the-faith-received/anf-athenagoras-plea/",
+  "title": "A Plea for the Christians",
+  "mo": "images/og/mo/custom-faith-anf-athenagoras-plea.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-athenagoras-plea.jpg"
+ },
+ {
+  "id": "custom-faith-anf-athenagoras-resurrection",
+  "url": "/the-faith-received/anf-athenagoras-resurrection/",
+  "title": "On the Resurrection of the Dead",
+  "mo": "images/og/mo/custom-faith-anf-athenagoras-resurrection.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-athenagoras-resurrection.jpg"
+ },
+ {
+  "id": "custom-faith-anf-barnabas",
+  "url": "/the-faith-received/anf-barnabas/",
+  "title": "The Epistle of Barnabas",
+  "mo": "images/og/mo/custom-faith-anf-barnabas.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-barnabas.jpg"
+ },
+ {
+  "id": "custom-faith-anf-clement-alexandria-exhortation",
+  "url": "/the-faith-received/anf-clement-alexandria-exhortation/",
+  "title": "Exhortation to the Heathen",
+  "mo": "images/og/mo/custom-faith-anf-clement-alexandria-exhortation.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-clement-alexandria-exhortation.jpg"
+ },
+ {
+  "id": "custom-faith-anf-clement-alexandria-instructor",
+  "url": "/the-faith-received/anf-clement-alexandria-instructor/",
+  "title": "The Instructor",
+  "mo": "images/og/mo/custom-faith-anf-clement-alexandria-instructor.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-clement-alexandria-instructor.jpg"
+ },
+ {
+  "id": "custom-faith-anf-clement-alexandria-rich-man",
+  "url": "/the-faith-received/anf-clement-alexandria-rich-man/",
+  "title": "Who Is the Rich Man That Shall Be Saved?",
+  "mo": "images/og/mo/custom-faith-anf-clement-alexandria-rich-man.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-clement-alexandria-rich-man.jpg"
+ },
+ {
+  "id": "custom-faith-anf-clement-alexandria-stromata",
+  "url": "/the-faith-received/anf-clement-alexandria-stromata/",
+  "title": "The Stromata, or Miscellanies",
+  "mo": "images/og/mo/custom-faith-anf-clement-alexandria-stromata.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-clement-alexandria-stromata.jpg"
+ },
+ {
+  "id": "custom-faith-anf-clement-corinthians",
+  "url": "/the-faith-received/anf-clement-corinthians/",
+  "title": "First Epistle to the Corinthians",
+  "mo": "images/og/mo/custom-faith-anf-clement-corinthians.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-clement-corinthians.jpg"
+ },
+ {
+  "id": "custom-faith-anf-hermas-shepherd",
+  "url": "/the-faith-received/anf-hermas-shepherd/",
+  "title": "The Shepherd of Hermas",
+  "mo": "images/og/mo/custom-faith-anf-hermas-shepherd.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-hermas-shepherd.jpg"
+ },
+ {
+  "id": "custom-faith-anf-ignatius-epistles",
+  "url": "/the-faith-received/anf-ignatius-epistles/",
+  "title": "The Epistles of Ignatius",
+  "mo": "images/og/mo/custom-faith-anf-ignatius-epistles.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-ignatius-epistles.jpg"
+ },
+ {
+  "id": "custom-faith-anf-irenaeus-against-heresies",
+  "url": "/the-faith-received/anf-irenaeus-against-heresies/",
+  "title": "Against Heresies",
+  "mo": "images/og/mo/custom-faith-anf-irenaeus-against-heresies.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-irenaeus-against-heresies.jpg"
+ },
+ {
+  "id": "custom-faith-anf-irenaeus-fragments",
+  "url": "/the-faith-received/anf-irenaeus-fragments/",
+  "title": "Fragments from the Lost Writings of Irenaeus",
+  "mo": "images/og/mo/custom-faith-anf-irenaeus-fragments.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-irenaeus-fragments.jpg"
+ },
+ {
+  "id": "custom-faith-anf-justin-dialogue-trypho",
+  "url": "/the-faith-received/anf-justin-dialogue-trypho/",
+  "title": "Dialogue with Trypho",
+  "mo": "images/og/mo/custom-faith-anf-justin-dialogue-trypho.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-justin-dialogue-trypho.jpg"
+ },
+ {
+  "id": "custom-faith-anf-justin-discourse-greeks",
+  "url": "/the-faith-received/anf-justin-discourse-greeks/",
+  "title": "The Discourse to the Greeks",
+  "mo": "images/og/mo/custom-faith-anf-justin-discourse-greeks.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-justin-discourse-greeks.jpg"
+ },
+ {
+  "id": "custom-faith-anf-justin-first-apology",
+  "url": "/the-faith-received/anf-justin-first-apology/",
+  "title": "The First Apology",
+  "mo": "images/og/mo/custom-faith-anf-justin-first-apology.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-justin-first-apology.jpg"
+ },
+ {
+  "id": "custom-faith-anf-justin-hortatory",
+  "url": "/the-faith-received/anf-justin-hortatory/",
+  "title": "Hortatory Address to the Greeks",
+  "mo": "images/og/mo/custom-faith-anf-justin-hortatory.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-justin-hortatory.jpg"
+ },
+ {
+  "id": "custom-faith-anf-justin-second-apology",
+  "url": "/the-faith-received/anf-justin-second-apology/",
+  "title": "The Second Apology",
+  "mo": "images/og/mo/custom-faith-anf-justin-second-apology.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-justin-second-apology.jpg"
+ },
+ {
+  "id": "custom-faith-anf-justin-sole-government",
+  "url": "/the-faith-received/anf-justin-sole-government/",
+  "title": "On the Sole Government of God",
+  "mo": "images/og/mo/custom-faith-anf-justin-sole-government.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-justin-sole-government.jpg"
+ },
+ {
+  "id": "custom-faith-anf-martyrdom-ignatius",
+  "url": "/the-faith-received/anf-martyrdom-ignatius/",
+  "title": "The Martyrdom of Ignatius",
+  "mo": "images/og/mo/custom-faith-anf-martyrdom-ignatius.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-martyrdom-ignatius.jpg"
+ },
+ {
+  "id": "custom-faith-anf-martyrdom-polycarp",
+  "url": "/the-faith-received/anf-martyrdom-polycarp/",
+  "title": "The Martyrdom of Polycarp",
+  "mo": "images/og/mo/custom-faith-anf-martyrdom-polycarp.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-martyrdom-polycarp.jpg"
+ },
+ {
+  "id": "custom-faith-anf-papias-fragments",
+  "url": "/the-faith-received/anf-papias-fragments/",
+  "title": "Fragments of Papias",
+  "mo": "images/og/mo/custom-faith-anf-papias-fragments.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-papias-fragments.jpg"
+ },
+ {
+  "id": "custom-faith-anf-perpetua-felicitas",
+  "url": "/the-faith-received/anf-perpetua-felicitas/",
+  "title": "The Passion of Perpetua and Felicitas",
+  "mo": "images/og/mo/custom-faith-anf-perpetua-felicitas.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-perpetua-felicitas.jpg"
+ },
+ {
+  "id": "custom-faith-anf-polycarp-philippians",
+  "url": "/the-faith-received/anf-polycarp-philippians/",
+  "title": "Epistle to the Philippians",
+  "mo": "images/og/mo/custom-faith-anf-polycarp-philippians.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-polycarp-philippians.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tatian-address",
+  "url": "/the-faith-received/anf-tatian-address/",
+  "title": "Address to the Greeks",
+  "mo": "images/og/mo/custom-faith-anf-tatian-address.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tatian-address.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-ad-martyras",
+  "url": "/the-faith-received/anf-tertullian-ad-martyras/",
+  "title": "Ad Martyras",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-ad-martyras.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-ad-martyras.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-against-hermogenes",
+  "url": "/the-faith-received/anf-tertullian-against-hermogenes/",
+  "title": "Against Hermogenes",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-against-hermogenes.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-against-hermogenes.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-against-marcion",
+  "url": "/the-faith-received/anf-tertullian-against-marcion/",
+  "title": "Against Marcion",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-against-marcion.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-against-marcion.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-against-praxeas",
+  "url": "/the-faith-received/anf-tertullian-against-praxeas/",
+  "title": "Against Praxeas",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-against-praxeas.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-against-praxeas.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-against-valentinians",
+  "url": "/the-faith-received/anf-tertullian-against-valentinians/",
+  "title": "Against the Valentinians",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-against-valentinians.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-against-valentinians.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-answer-jews",
+  "url": "/the-faith-received/anf-tertullian-answer-jews/",
+  "title": "An Answer to the Jews",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-answer-jews.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-answer-jews.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-apology",
+  "url": "/the-faith-received/anf-tertullian-apology/",
+  "title": "Apology",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-apology.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-apology.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-chaplet",
+  "url": "/the-faith-received/anf-tertullian-chaplet/",
+  "title": "The Chaplet, or De Corona",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-chaplet.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-chaplet.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-flesh-of-christ",
+  "url": "/the-faith-received/anf-tertullian-flesh-of-christ/",
+  "title": "On the Flesh of Christ",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-flesh-of-christ.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-flesh-of-christ.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-idolatry",
+  "url": "/the-faith-received/anf-tertullian-idolatry/",
+  "title": "On Idolatry",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-idolatry.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-idolatry.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-on-baptism",
+  "url": "/the-faith-received/anf-tertullian-on-baptism/",
+  "title": "On Baptism",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-on-baptism.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-on-baptism.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-on-patience",
+  "url": "/the-faith-received/anf-tertullian-on-patience/",
+  "title": "On Patience",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-on-patience.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-on-patience.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-on-prayer",
+  "url": "/the-faith-received/anf-tertullian-on-prayer/",
+  "title": "On Prayer",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-on-prayer.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-on-prayer.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-on-repentance",
+  "url": "/the-faith-received/anf-tertullian-on-repentance/",
+  "title": "On Repentance",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-on-repentance.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-on-repentance.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-prescription",
+  "url": "/the-faith-received/anf-tertullian-prescription/",
+  "title": "The Prescription Against Heretics",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-prescription.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-prescription.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-resurrection",
+  "url": "/the-faith-received/anf-tertullian-resurrection/",
+  "title": "On the Resurrection of the Flesh",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-resurrection.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-resurrection.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-scapula",
+  "url": "/the-faith-received/anf-tertullian-scapula/",
+  "title": "To Scapula",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-scapula.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-scapula.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-scorpiace",
+  "url": "/the-faith-received/anf-tertullian-scorpiace/",
+  "title": "Scorpiace",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-scorpiace.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-scorpiace.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-shows",
+  "url": "/the-faith-received/anf-tertullian-shows/",
+  "title": "The Shows",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-shows.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-shows.jpg"
+ },
+ {
+  "id": "custom-faith-anf-tertullian-soul",
+  "url": "/the-faith-received/anf-tertullian-soul/",
+  "title": "A Treatise on the Soul",
+  "mo": "images/og/mo/custom-faith-anf-tertullian-soul.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-tertullian-soul.jpg"
+ },
+ {
+  "id": "custom-faith-anf-theophilus-autolycus",
+  "url": "/the-faith-received/anf-theophilus-autolycus/",
+  "title": "Theophilus to Autolycus",
+  "mo": "images/og/mo/custom-faith-anf-theophilus-autolycus.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-anf-theophilus-autolycus.jpg"
+ },
+ {
+  "id": "custom-faith-apostles-creed",
+  "url": "/the-faith-received/apostles-creed/",
+  "title": "The Apostles’ Creed",
+  "mo": "images/og/mo/custom-faith-apostles-creed.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-apostles-creed.jpg"
+ },
+ {
+  "id": "custom-faith-ask-workspace",
+  "url": "/the-faith-received/ask/",
+  "title": "Ask the Library",
+  "mo": "images/og/mo/custom-faith-ask-workspace.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-ask-workspace.jpg"
+ },
+ {
+  "id": "custom-faith-athanasian",
+  "url": "/the-faith-received/athanasian/",
+  "title": "The Athanasian Creed",
+  "mo": "images/og/mo/custom-faith-athanasian.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-athanasian.jpg"
+ },
+ {
+  "id": "custom-faith-athanasius-incarnation",
+  "url": "/the-faith-received/athanasius-incarnation/",
+  "title": "On the Incarnation",
+  "mo": "images/og/mo/custom-faith-athanasius-incarnation.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-athanasius-incarnation.jpg"
+ },
+ {
+  "id": "custom-faith-atlas",
+  "url": "/the-faith-received/disputed-questions/",
+  "title": "Disputed Questions",
+  "mo": "images/og/mo/custom-faith-atlas.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-atlas.jpg"
+ },
+ {
+  "id": "custom-faith-augsburg",
+  "url": "/the-faith-received/augsburg/",
+  "title": "The Augsburg Confession",
+  "mo": "images/og/mo/custom-faith-augsburg.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-augsburg.jpg"
+ },
+ {
+  "id": "custom-faith-augustine-confessions",
+  "url": "/the-faith-received/augustine-confessions/",
+  "title": "Confessions",
+  "mo": "images/og/mo/custom-faith-augustine-confessions.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-augustine-confessions.jpg"
+ },
+ {
+  "id": "custom-faith-author",
+  "url": "/the-faith-received/fathers/",
+  "title": "Authors",
+  "mo": "images/og/mo/custom-faith-author.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-author.jpg"
+ },
+ {
+  "id": "custom-faith-belgic",
+  "url": "/the-faith-received/belgic/",
+  "title": "The Belgic Confession",
+  "mo": "images/og/mo/custom-faith-belgic.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-belgic.jpg"
+ },
+ {
+  "id": "custom-faith-browse",
+  "url": "/the-faith-received/curated/",
+  "title": "Browse the Library",
+  "mo": "images/og/mo/custom-faith-browse.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-browse.jpg"
+ },
+ {
+  "id": "custom-faith-calvin-institutes",
+  "url": "/the-faith-received/calvin-institutes/",
+  "title": "Institutes of the Christian Religion",
+  "mo": "images/og/mo/custom-faith-calvin-institutes.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-calvin-institutes.jpg"
+ },
+ {
+  "id": "custom-faith-centuries",
+  "url": "/the-faith-received/all-works/",
+  "title": "All Works",
+  "mo": "images/og/mo/custom-faith-centuries.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-centuries.jpg"
+ },
+ {
+  "id": "custom-faith-chalcedonian",
+  "url": "/the-faith-received/chalcedonian/",
+  "title": "The Chalcedonian Definition",
+  "mo": "images/og/mo/custom-faith-chalcedonian.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-chalcedonian.jpg"
+ },
+ {
+  "id": "custom-faith-charnock-attributes",
+  "url": "/the-faith-received/charnock-attributes/",
+  "title": "The Existence and Attributes of God",
+  "mo": "images/og/mo/custom-faith-charnock-attributes.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-charnock-attributes.jpg"
+ },
+ {
+  "id": "custom-faith-decks",
+  "url": "/the-faith-received/commentary-decks/",
+  "title": "Commentary Decks",
+  "mo": "images/og/mo/custom-faith-decks.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-decks.jpg"
+ },
+ {
+  "id": "custom-faith-devotional",
+  "url": "/the-faith-received/devotional/",
+  "title": "Daily Devotional",
+  "mo": "images/og/mo/custom-faith-devotional.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-devotional.jpg"
+ },
+ {
+  "id": "custom-faith-didache",
+  "url": "/the-faith-received/didache/",
+  "title": "The Didache",
+  "mo": "images/og/mo/custom-faith-didache.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-didache.jpg"
+ },
+ {
+  "id": "custom-faith-diognetus",
+  "url": "/the-faith-received/diognetus/",
+  "title": "Letter to Diognetus",
+  "mo": "images/og/mo/custom-faith-diognetus.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-diognetus.jpg"
+ },
+ {
+  "id": "custom-faith-doctrines",
+  "url": "/the-faith-received/doctrines/",
+  "title": "Every Doctrine",
+  "mo": "images/og/mo/custom-faith-doctrines.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-doctrines.jpg"
+ },
+ {
+  "id": "custom-faith-edwards-resolutions",
+  "url": "/the-faith-received/edwards-resolutions/",
+  "title": "Resolutions",
+  "mo": "images/og/mo/custom-faith-edwards-resolutions.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-edwards-resolutions.jpg"
+ },
+ {
+  "id": "custom-faith-fathers",
+  "url": "/the-faith-received/fathers/reading-guides/",
+  "title": "The Ante-Nicene Fathers",
+  "mo": "images/og/mo/custom-faith-fathers.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-fathers.jpg"
+ },
+ {
+  "id": "custom-faith-glossary",
+  "url": "/the-faith-received/glossary/",
+  "title": "Glossary",
+  "mo": "images/og/mo/custom-faith-glossary.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-glossary.jpg"
+ },
+ {
+  "id": "custom-faith-guide",
+  "url": "/the-faith-received/guide/",
+  "title": "Guides to the Shelves",
+  "mo": "images/og/mo/custom-faith-guide.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-guide.jpg"
+ },
+ {
+  "id": "custom-faith-heidelberg-memorize",
+  "url": "/the-faith-received/heidelberg/memorize/",
+  "title": "Memorize the Heidelberg Catechism",
+  "mo": "images/og/mo/custom-faith-heidelberg-memorize.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-heidelberg-memorize.jpg"
+ },
+ {
+  "id": "custom-faith-heidelberg",
+  "url": "/the-faith-received/heidelberg/",
+  "title": "The Heidelberg Catechism",
+  "mo": "images/og/mo/custom-faith-heidelberg.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-heidelberg.jpg"
+ },
+ {
+  "id": "custom-faith-imitation-of-christ",
+  "url": "/the-faith-received/imitation-of-christ/",
+  "title": "The Imitation of Christ",
+  "mo": "images/og/mo/custom-faith-imitation-of-christ.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-imitation-of-christ.jpg"
+ },
+ {
+  "id": "custom-faith-lausanne",
+  "url": "/the-faith-received/lausanne/",
+  "title": "The Lausanne Covenant",
+  "mo": "images/og/mo/custom-faith-lausanne.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-lausanne.jpg"
+ },
+ {
+  "id": "custom-faith-lexicon",
+  "url": "/the-faith-received/lexicon/",
+  "title": "Lexicon",
+  "mo": "images/og/mo/custom-faith-lexicon.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-lexicon.jpg"
+ },
+ {
+  "id": "custom-faith-manifesto",
+  "url": "/the-faith-received/manifesto/",
+  "title": "About The Faith Received",
+  "mo": "images/og/mo/custom-faith-manifesto.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-manifesto.jpg"
+ },
+ {
+  "id": "custom-faith-nicene-creed",
+  "url": "/the-faith-received/nicene-creed/",
+  "title": "The Nicene Creed",
+  "mo": "images/og/mo/custom-faith-nicene-creed.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-nicene-creed.jpg"
+ },
+ {
+  "id": "custom-faith-ninety-five-theses",
+  "url": "/the-faith-received/ninety-five-theses/",
+  "title": "The 95 Theses",
+  "mo": "images/og/mo/custom-faith-ninety-five-theses.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-ninety-five-theses.jpg"
+ },
+ {
+  "id": "custom-faith-polanus-syntagma",
+  "url": "/the-faith-received/polanus-syntagma/",
+  "title": "Syntagma Theologiae Christianae",
+  "mo": "images/og/mo/custom-faith-polanus-syntagma.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-polanus-syntagma.jpg"
+ },
+ {
+  "id": "custom-faith-port-compare",
+  "url": "/the-faith-received/compare/",
+  "title": "Compare Authors",
+  "mo": "images/og/mo/custom-faith-port-compare.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-port-compare.jpg"
+ },
+ {
+  "id": "custom-faith-port-read",
+  "url": "/the-faith-received/review/",
+  "title": "Read",
+  "mo": "images/og/mo/custom-faith-port-read.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-port-read.jpg"
+ },
+ {
+  "id": "custom-faith-port-readen",
+  "url": "/the-faith-received/readen/",
+  "title": "Early English Books Reader",
+  "mo": "images/og/mo/custom-faith-port-readen.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-port-readen.jpg"
+ },
+ {
+  "id": "custom-faith-port-search",
+  "url": "/the-faith-received/search/",
+  "title": "Search",
+  "mo": "images/og/mo/custom-faith-port-search.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-port-search.jpg"
+ },
+ {
+  "id": "custom-faith-port-web",
+  "url": "/the-faith-received/connections/",
+  "title": "Connections",
+  "mo": "images/og/mo/custom-faith-port-web.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-port-web.jpg"
+ },
+ {
+  "id": "custom-faith-questions",
+  "url": "/the-faith-received/shared-questions/",
+  "title": "Shared Questions",
+  "mo": "images/og/mo/custom-faith-questions.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-questions.jpg"
+ },
+ {
+  "id": "custom-faith-reader",
+  "url": "/the-faith-received/reader/",
+  "title": "The Library Reader",
+  "mo": "images/og/mo/custom-faith-reader.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-reader.jpg"
+ },
+ {
+  "id": "custom-faith-rerum-novarum",
+  "url": "/the-faith-received/rerum-novarum/",
+  "title": "Rerum Novarum",
+  "mo": "images/og/mo/custom-faith-rerum-novarum.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-rerum-novarum.jpg"
+ },
+ {
+  "id": "custom-faith-research",
+  "url": "/the-faith-received/research/",
+  "title": "Research",
+  "mo": "images/og/mo/custom-faith-research.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-research.jpg"
+ },
+ {
+  "id": "custom-faith-resources",
+  "url": "/the-faith-received/resources/",
+  "title": "Resources",
+  "mo": "images/og/mo/custom-faith-resources.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-resources.jpg"
+ },
+ {
+  "id": "custom-faith-room-augustine",
+  "url": "/the-faith-received/augustine/",
+  "title": "Augustine of Hippo",
+  "mo": "images/og/mo/custom-faith-room-augustine.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-room-augustine.jpg"
+ },
+ {
+  "id": "custom-faith-room-confessions",
+  "url": "/the-faith-received/confessions/",
+  "title": "Creeds, Confessions, & Catechisms",
+  "mo": "images/og/mo/custom-faith-room-confessions.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-room-confessions.jpg"
+ },
+ {
+  "id": "custom-faith-room-early-english-books",
+  "url": "/the-faith-received/early-english-books/",
+  "title": "Early English Books",
+  "mo": "images/og/mo/custom-faith-room-early-english-books.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-room-early-english-books.jpg"
+ },
+ {
+  "id": "custom-faith-room-english-editions",
+  "url": "/the-faith-received/english-editions/",
+  "title": "English Editions",
+  "mo": "images/og/mo/custom-faith-room-english-editions.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-room-english-editions.jpg"
+ },
+ {
+  "id": "custom-faith-room-patrologia-graeca",
+  "url": "/the-faith-received/patrologia-graeca/",
+  "title": "Patrologia Graeca",
+  "mo": "images/og/mo/custom-faith-room-patrologia-graeca.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-room-patrologia-graeca.jpg"
+ },
+ {
+  "id": "custom-faith-room-patrologia-latina",
+  "url": "/the-faith-received/patrologia-latina/",
+  "title": "Patrologia Latina",
+  "mo": "images/og/mo/custom-faith-room-patrologia-latina.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-room-patrologia-latina.jpg"
+ },
+ {
+  "id": "custom-faith-room-patrologia-orientalis",
+  "url": "/the-faith-received/patrologia-orientalis/",
+  "title": "Eastern Fathers",
+  "mo": "images/og/mo/custom-faith-room-patrologia-orientalis.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-room-patrologia-orientalis.jpg"
+ },
+ {
+  "id": "custom-faith-room",
+  "url": "/the-faith-received/room/",
+  "title": "The Library",
+  "mo": "images/og/mo/custom-faith-room.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-room.jpg"
+ },
+ {
+  "id": "custom-faith-scans",
+  "url": "/the-faith-received/scans/",
+  "title": "Page Scans",
+  "mo": "images/og/mo/custom-faith-scans.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-scans.jpg"
+ },
+ {
+  "id": "custom-faith-set-index",
+  "url": "/the-faith-received/set-index/",
+  "title": "Set Indexes",
+  "mo": "images/og/mo/custom-faith-set-index.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-set-index.jpg"
+ },
+ {
+  "id": "custom-faith-shelf-anglicans",
+  "url": "/the-faith-received/anglicans/",
+  "title": "Anglicans",
+  "mo": "images/og/mo/custom-faith-shelf-anglicans.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-shelf-anglicans.jpg"
+ },
+ {
+  "id": "custom-faith-shelf-augustinians",
+  "url": "/the-faith-received/augustinians/",
+  "title": "Augustinians",
+  "mo": "images/og/mo/custom-faith-shelf-augustinians.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-shelf-augustinians.jpg"
+ },
+ {
+  "id": "custom-faith-shelf-dominicans",
+  "url": "/the-faith-received/dominicans/",
+  "title": "Dominicans",
+  "mo": "images/og/mo/custom-faith-shelf-dominicans.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-shelf-dominicans.jpg"
+ },
+ {
+  "id": "custom-faith-shelf-franciscans",
+  "url": "/the-faith-received/franciscans/",
+  "title": "Franciscans",
+  "mo": "images/og/mo/custom-faith-shelf-franciscans.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-shelf-franciscans.jpg"
+ },
+ {
+  "id": "custom-faith-shelf-jesuits",
+  "url": "/the-faith-received/jesuits/",
+  "title": "Jesuits",
+  "mo": "images/og/mo/custom-faith-shelf-jesuits.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-shelf-jesuits.jpg"
+ },
+ {
+  "id": "custom-faith-shelf-methodists",
+  "url": "/the-faith-received/methodists/",
+  "title": "Methodists",
+  "mo": "images/og/mo/custom-faith-shelf-methodists.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-shelf-methodists.jpg"
+ },
+ {
+  "id": "custom-faith-shelf-puritans",
+  "url": "/the-faith-received/puritans/",
+  "title": "Puritans",
+  "mo": "images/og/mo/custom-faith-shelf-puritans.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-shelf-puritans.jpg"
+ },
+ {
+  "id": "custom-faith-shelf-westminster-assembly",
+  "url": "/the-faith-received/westminster-assembly/",
+  "title": "Westminster Assembly",
+  "mo": "images/og/mo/custom-faith-shelf-westminster-assembly.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-shelf-westminster-assembly.jpg"
+ },
+ {
+  "id": "custom-faith-thirty-nine-articles",
+  "url": "/the-faith-received/thirty-nine-articles/",
+  "title": "Thirty-Nine Articles of Religion",
+  "mo": "images/og/mo/custom-faith-thirty-nine-articles.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-thirty-nine-articles.jpg"
+ },
+ {
+  "id": "custom-faith-today",
+  "url": "/the-faith-received/today/",
+  "title": "Today’s Reading",
+  "mo": "images/og/mo/custom-faith-today.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-today.jpg"
+ },
+ {
+  "id": "custom-faith-topic-christ-and-the-incarnation",
+  "url": "/the-faith-received/topics/christ-and-the-incarnation/",
+  "title": "Christ & the Incarnation",
+  "mo": "images/og/mo/custom-faith-topic-christ-and-the-incarnation.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-topic-christ-and-the-incarnation.jpg"
+ },
+ {
+  "id": "custom-faith-topic-creation-and-providence",
+  "url": "/the-faith-received/topics/creation-and-providence/",
+  "title": "Creation & Providence",
+  "mo": "images/og/mo/custom-faith-topic-creation-and-providence.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-topic-creation-and-providence.jpg"
+ },
+ {
+  "id": "custom-faith-topic-god-and-trinity",
+  "url": "/the-faith-received/topics/god-and-trinity/",
+  "title": "God & Trinity",
+  "mo": "images/og/mo/custom-faith-topic-god-and-trinity.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-topic-god-and-trinity.jpg"
+ },
+ {
+  "id": "custom-faith-topic-last-things",
+  "url": "/the-faith-received/topics/last-things/",
+  "title": "Last Things",
+  "mo": "images/og/mo/custom-faith-topic-last-things.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-topic-last-things.jpg"
+ },
+ {
+  "id": "custom-faith-topic-prayer",
+  "url": "/the-faith-received/topics/prayer/",
+  "title": "Prayer",
+  "mo": "images/og/mo/custom-faith-topic-prayer.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-topic-prayer.jpg"
+ },
+ {
+  "id": "custom-faith-topic-sacraments-and-ordinances",
+  "url": "/the-faith-received/topics/sacraments-and-ordinances/",
+  "title": "Sacraments & Ordinances",
+  "mo": "images/og/mo/custom-faith-topic-sacraments-and-ordinances.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-topic-sacraments-and-ordinances.jpg"
+ },
+ {
+  "id": "custom-faith-topic-salvation-and-justification",
+  "url": "/the-faith-received/topics/salvation-and-justification/",
+  "title": "Salvation & Justification",
+  "mo": "images/og/mo/custom-faith-topic-salvation-and-justification.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-topic-salvation-and-justification.jpg"
+ },
+ {
+  "id": "custom-faith-topic-scripture-and-revelation",
+  "url": "/the-faith-received/topics/scripture-and-revelation/",
+  "title": "Scripture & Revelation",
+  "mo": "images/og/mo/custom-faith-topic-scripture-and-revelation.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-topic-scripture-and-revelation.jpg"
+ },
+ {
+  "id": "custom-faith-topic-sin-and-the-fall",
+  "url": "/the-faith-received/topics/sin-and-the-fall/",
+  "title": "Sin & the Fall",
+  "mo": "images/og/mo/custom-faith-topic-sin-and-the-fall.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-topic-sin-and-the-fall.jpg"
+ },
+ {
+  "id": "custom-faith-topic-the-christian-life",
+  "url": "/the-faith-received/topics/the-christian-life/",
+  "title": "The Christian Life",
+  "mo": "images/og/mo/custom-faith-topic-the-christian-life.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-topic-the-christian-life.jpg"
+ },
+ {
+  "id": "custom-faith-topic-the-church",
+  "url": "/the-faith-received/topics/the-church/",
+  "title": "The Church",
+  "mo": "images/og/mo/custom-faith-topic-the-church.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-topic-the-church.jpg"
+ },
+ {
+  "id": "custom-faith-topic-the-holy-spirit",
+  "url": "/the-faith-received/topics/the-holy-spirit/",
+  "title": "The Holy Spirit",
+  "mo": "images/og/mo/custom-faith-topic-the-holy-spirit.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-topic-the-holy-spirit.jpg"
+ },
+ {
+  "id": "custom-faith-topic-the-law-and-ethics",
+  "url": "/the-faith-received/topics/the-law-and-ethics/",
+  "title": "The Law & Ethics",
+  "mo": "images/og/mo/custom-faith-topic-the-law-and-ethics.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-topic-the-law-and-ethics.jpg"
+ },
+ {
+  "id": "custom-faith-topics-dev",
+  "url": "/the-faith-received/topics/",
+  "title": "Topics",
+  "mo": "images/og/mo/custom-faith-topics-dev.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-topics-dev.jpg"
+ },
+ {
+  "id": "custom-faith-topics",
+  "url": "/the-faith-received/topics/reading-guides/",
+  "title": "Topics",
+  "mo": "images/og/mo/custom-faith-topics.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-topics.jpg"
+ },
+ {
+  "id": "custom-faith-tradition",
+  "url": "/the-faith-received/tradition/",
+  "title": "Traditions",
+  "mo": "images/og/mo/custom-faith-tradition.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-tradition.jpg"
+ },
+ {
+  "id": "custom-faith-transparency",
+  "url": "/the-faith-received/transparency/",
+  "title": "Our Commitment to Transparency",
+  "mo": "images/og/mo/custom-faith-transparency.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-transparency.jpg"
+ },
+ {
+  "id": "custom-faith-tutorial",
+  "url": "/the-faith-received/tutorial/",
+  "title": "Tutorial",
+  "mo": "images/og/mo/custom-faith-tutorial.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-tutorial.jpg"
+ },
+ {
+  "id": "custom-faith-westminster-larger-memorize",
+  "url": "/the-faith-received/westminster-larger/memorize/",
+  "title": "Memorize Westminster Larger Catechism",
+  "mo": "images/og/mo/custom-faith-westminster-larger-memorize.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-westminster-larger-memorize.jpg"
+ },
+ {
+  "id": "custom-faith-westminster-larger",
+  "url": "/the-faith-received/westminster-larger/",
+  "title": "Westminster Larger Catechism",
+  "mo": "images/og/mo/custom-faith-westminster-larger.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-westminster-larger.jpg"
+ },
+ {
+  "id": "custom-faith-westminster-shorter-memorize",
+  "url": "/the-faith-received/westminster-shorter/memorize/",
+  "title": "Memorize Westminster Shorter Catechism",
+  "mo": "images/og/mo/custom-faith-westminster-shorter-memorize.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-westminster-shorter-memorize.jpg"
+ },
+ {
+  "id": "custom-faith-westminster-shorter",
+  "url": "/the-faith-received/westminster-shorter/",
+  "title": "Westminster Shorter Catechism",
+  "mo": "images/og/mo/custom-faith-westminster-shorter.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-faith-westminster-shorter.jpg"
+ },
+ {
+  "id": "custom-kirk-offer",
+  "url": "/kirk-offer/",
+  "title": "Russell Kirk’s On America",
+  "mo": "images/og/mo/custom-kirk-offer.jpg"
+ },
+ {
+  "id": "custom-listen",
+  "url": "/listen/",
+  "title": "Listen",
+  "mo": "images/og/mo/custom-listen.jpg"
+ },
+ {
+  "id": "custom-membership",
+  "url": "/membership/",
+  "title": "Become a Member",
+  "mo": "images/og/mo/custom-membership.jpg"
+ },
+ {
+  "id": "custom-mere-fidelity",
+  "url": "/podcasts/mere-fidelity/",
+  "title": "Mere Fidelity",
+  "mo": "images/og/mo/custom-mere-fidelity.jpg",
+  "brand": "mf",
+  "flip": "images/og/mf/custom-mere-fidelity.jpg"
+ },
+ {
+  "id": "custom-passages-nicaea",
+  "url": "/podcasts/passages-nicaea/",
+  "title": "Passages: Nicaea",
+  "mo": "images/og/mo/custom-passages-nicaea.jpg",
+  "brand": "passages",
+  "flip": "images/og/passages/custom-passages-nicaea.jpg"
+ },
+ {
+  "id": "custom-privacy",
+  "url": "/privacy/",
+  "title": "Privacy Policy",
+  "mo": "images/og/mo/custom-privacy.jpg"
+ },
+ {
+  "id": "custom-scripture-dev-desk",
+  "url": "/the-faith-received/scripture/desk/",
+  "title": "Verse Desk",
+  "mo": "images/og/mo/custom-scripture-dev-desk.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-scripture-dev-desk.jpg"
+ },
+ {
+  "id": "custom-scripture-dev",
+  "url": "/the-faith-received/scripture/",
+  "title": "Scripture",
+  "mo": "images/og/mo/custom-scripture-dev.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-scripture-dev.jpg"
+ },
+ {
+  "id": "custom-sponsorship",
+  "url": "/sponsorship/",
+  "title": "Sponsorship Opportunities",
+  "mo": "images/og/mo/custom-sponsorship.jpg"
+ },
+ {
+  "id": "custom-student",
+  "url": "/student/",
+  "title": "Student Membership",
+  "mo": "images/og/mo/custom-student.jpg"
+ },
+ {
+  "id": "custom-submissions",
+  "url": "/submissions/",
+  "title": "Write for Mere Orthodoxy",
+  "mo": "images/og/mo/custom-submissions.jpg"
+ },
+ {
+  "id": "custom-the-faith-received",
+  "url": "/the-faith-received/",
+  "title": "The Faith Received",
+  "mo": "images/og/mo/custom-the-faith-received.jpg",
+  "brand": "tfr",
+  "flip": "images/og/tfr/custom-the-faith-received.jpg"
+ },
+ {
+  "id": "custom-writers-meetings",
+  "url": "/writers-meetings/",
+  "title": "New Writers Meetings",
+  "mo": "images/og/mo/custom-writers-meetings.jpg"
+ },
+ {
+  "id": "home",
+  "url": "/",
+  "title": "Shaping the conversations that shape the Church and culture.",
+  "mo": "images/og/mo/home.jpg"
+ }
+]
