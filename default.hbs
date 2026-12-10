@@ -104,9 +104,9 @@
     <script src="{{asset "js/page/faith-site-theme.js"}}&amp;frv=908938b20b808b3c"></script>
     <link rel="stylesheet" href="{{asset "css/faith-site-theme.css"}}&amp;frv=0f20fdb4cbab780f">
     {{!-- Mobile page treatments shared by every tab (dark photo header). Each page links its own app-<page>.css. --}}
-    <link rel="stylesheet" href="{{asset "css/app-pages.css"}}">
+    <link rel="stylesheet" href="{{asset "css/app-pages.css"}}&amp;frv=ab45d073bd627763">
     {{!-- Mobile header, menu, Home Screen strip and install sheet from the approved mockup (840px and below). --}}
-    <link rel="stylesheet" href="{{asset "css/app-chrome.css"}}">
+    <link rel="stylesheet" href="{{asset "css/app-chrome.css"}}&amp;frv=4217b9e5a273ff4a">
     <meta name="theme-color" content="#1d1b18">
     {{!-- Home Screen install: manifest for Android and desktop, Apple tags for iOS. --}}
     <link rel="manifest" href="{{asset "manifest.json"}}">
@@ -123,7 +123,7 @@
     {{!-- Phones and tablets set body text in Source Serif 4, as the approved mobile mockup does (app-pages.css). The media query keeps desktop from loading it. --}}
     <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" media="(max-width: 840px)" />
 
-    <link rel="stylesheet" type="text/css" href="{{asset "built/screen.min.css"}}" />
+    <link rel="stylesheet" type="text/css" href="{{asset "built/screen.min.css"}}&amp;frv=c7a100dc28118cfb" />
     {{!-- The Faith Received, split out of screen.css so contributors can
          own it without write access to the shared stylesheet. Loaded
          AFTER screen.min.css so its rules keep the cascade position they
@@ -132,7 +132,7 @@
          Loaded on every page, not only TFR pages: the file still carries
          a site-wide @media print block. Do not make this conditional
          until those rules are back in screen.css. --}}
-    <link rel="stylesheet" type="text/css" href="{{asset "built/faith-received.min.css"}}&amp;frv=2a35f8309859cf41" />
+    <link rel="stylesheet" type="text/css" href="{{asset "built/faith-received.min.css"}}&amp;frv=0e69bacc280252c9" />
     {{!-- The January 1, 2027 redesign switch (STAFF-SWITCH.md in MOCA). boot.js sets the staff choice before paint. --}}
     {{#> flip/new}}
     <link rel="stylesheet" href="/assets/css/flip/base.css?v=bd5c8289960659d1">
@@ -354,7 +354,7 @@
          Both jobs are now server-rendered in each template's moHead
          block, and the client-side map was actively overwriting the
          better server titles. --}}
-    <script src="{{asset "built/boot.min.js"}}"></script>
+    <script src="{{asset "built/boot.min.js"}}&amp;frv=41943e4b14530bf9"></script>
 
     <header class="site-header" data-hm-section="header" data-keep-href>
         <div class="container header-inner">
@@ -572,7 +572,7 @@
     <script src="{{asset "js/flip/toggle.js"}}" defer></script>
     {{/match}}{{/flip/new}}
     {{> "year-end-bar"}}
-    <script src="{{asset "built/site.min.js"}}"></script>
+    <script src="{{asset "built/site.min.js"}}&amp;frv=67be3d93edf72bee"></script>
     <script src="{{asset "js/page/bookshop-affiliate.js"}}" defer></script>
     <script src="{{asset "js/page/eoy-track-v2.js"}}"></script>
     <script src="{{asset "js/page/eoy-bar-v3.js"}}"></script>

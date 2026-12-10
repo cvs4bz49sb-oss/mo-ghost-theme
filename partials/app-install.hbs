@@ -1,4 +1,5 @@
-{{!-- Add to Home Screen: a strip under the header on phones and tablets, and a
+{{!-- Add to Home Screen: one slim row under the header on phones and tablets (icon, line, Show me how, close; Ian
+     Dec 10: "needs major redesigning and simplifying. I also can't close it"), and a
      sheet with the steps for the reader's browser. The strip shows only under
      html.show-app-install, which assets/js/boot/app-shell.js sets before this
      is parsed, so it never appears late and pushes the page down.
@@ -7,11 +8,11 @@
      assets/css/app-chrome.css. The drawings are aria-hidden: the step text
      says everything they show. --}}
 <aside class="app-install" data-app-install aria-label="Add to Home Screen">
-    <p class="app-install-line">Keep Mere Orthodoxy on your Home Screen</p>
-    <div class="app-install-actions">
-        <button type="button" class="btn btn-solid app-install-open" data-app-install-open data-hm-goal="app-install-open">Show me how</button>
-        <button type="button" class="app-install-later" data-app-install-dismiss data-hm-goal="app-install-not-now">Not now</button>
-    </div>
+    <button type="button" class="app-install-open" data-app-install-open data-hm-goal="app-install-open">
+        <img class="app-install-app" src="{{asset "images/app/icon-180.png"}}" alt="" width="34" height="34" data-app-icon-img>
+        <span class="app-install-txt"><span class="app-install-line">Mere Orthodoxy on your Home Screen</span><span class="app-install-how">Show me how</span></span>
+    </button>
+    <button type="button" class="app-install-later" data-app-install-dismiss data-hm-goal="app-install-not-now" aria-label="Not now"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </aside>
 
 <dialog class="app-install-sheet" data-app-install-sheet aria-labelledby="app-install-title">
@@ -23,12 +24,6 @@
         <button type="button" class="app-install-close" data-app-install-close>Close</button>
     </div>
 
-    <ul class="app-install-why">
-        <li>One tap to the day&rsquo;s Daily Liturgy.</li>
-        <li>Essays, The Faith Received and the podcasts in one place.</li>
-        <li>It opens full screen without the browser&rsquo;s address bar and toolbars.</li>
-        <li>Get a notification for new essays, the day&rsquo;s Daily Liturgy and new episodes.</li>
-    </ul>
 
     {{!-- iPhone and iPad: the reader picks the Home Screen icon before adding it.
          iOS takes whatever icon the page offers when Add to Home Screen is
@@ -41,7 +36,6 @@
             <label class="app-install-icon-opt"><input type="radio" name="app-icon" value="light" checked><img src="{{asset "images/app/icon-180.png"}}" alt="" width="56" height="56"><span>Light</span></label>
             <label class="app-install-icon-opt"><input type="radio" name="app-icon" value="dark"><img src="{{asset "images/app/icon-180-dark.png"}}" alt="" width="56" height="56"><span>Dark</span></label>
         </div>
-        <p class="app-install-icons-d">Dark suits dark, tinted and clear Home Screens.</p>
     </fieldset>
 
     <ol class="app-install-steps" data-device="ios-safari" data-sub="Steps for Safari on iPhone." hidden>
