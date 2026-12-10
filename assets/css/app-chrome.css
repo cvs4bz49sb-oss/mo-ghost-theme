@@ -183,23 +183,11 @@
   .mobile-nav .mobile-nav-panel { padding-left: 40px; padding-right: 40px; }
 }
 
-/* ---------- Home Screen strip ---------- */
-html.show-app-install .app-install[data-app-install] {
-  gap: 6px;
-  padding: 12px 20px 6px;
-}
-html.show-app-install .app-install-line { font-size: 16px; line-height: 1.4; }
-html.show-app-install .app-install-actions { gap: 18px; }
-html.show-app-install .app-install .app-install-open {
-  min-height: 44px;
-  padding: 0 18px;
-  font: 400 15px/1.2 var(--font-body);
-}
-html.show-app-install .app-install-later,
-html.show-app-install .app-install-close { font: 400 15px/1.55 var(--font-body); }
-@media (min-width: 641px) {
-  html.show-app-install .app-install[data-app-install] { padding: 8px 40px; }
-}
+/* ---------- Home Screen strip ----------
+   Its layout is in screen.css. The hide/show pair is repeated here so the strip can always be closed, even if
+   screen.min.css arrives cut short (Dec 10: a truncated copy from the CDN left the strip stuck open). */
+[data-app-install] { display: none; }
+html.show-app-install [data-app-install] { display: flex; }
 
 /* ---------- install sheet: rises from the tab bar under the header ---------- */
 html.show-app-install .app-install-sheet {

@@ -252,6 +252,35 @@ for (const sheet of STYLESHEETS) {
   }
 }
 
+// Stamp every <link href> and <script src> of a built file with a hash of its contents (&amp;frv=). Ghost's own ?v=
+// does not change between theme uploads and Cloudflare keeps an asset for a year, so without this a deploy can leave
+// readers on an old copy, or on a truncated one: on Dec 10 Cloudflare served a cut-off screen.min.css (493 KB of
+// 607 KB) and every rule after the cut, the Home Screen strip's among them, vanished site-wide.
+const { createHash } = await import("node:crypto");
+// Built files and the app chrome stylesheets (css/app-*.css), which every page loads.
+const builtHash = {};
+const hashOf = async (rel) => createHash("sha256").update(await fs.readFile(path.join(REPO, "assets", rel))).digest("hex").slice(0, 16);
+for (const name of await fs.readdir(BUILT)) if (/\.(css|js)$/.test(name)) builtHash[`built/${name}`] = await hashOf(`built/${name}`);
+for (const name of await fs.readdir(path.join(REPO, "assets/css"))) if (/^app-.*\.css$/.test(name)) builtHash[`css/${name}`] = await hashOf(`css/${name}`);
+const STAMP = /((?:href|src)="\{\{asset "((?:built|css)\/[^"]+)"\}\})(?:&amp;frv=[0-9a-f]+)?"/g;
+const templates = [];
+for (const dir of [REPO, path.join(REPO, "partials")]) {
+  for (const entry of await fs.readdir(dir, { recursive: dir !== REPO, withFileTypes: true })) {
+    if (entry.isFile() && entry.name.endsWith(".hbs")) templates.push(path.join(entry.parentPath || entry.path, entry.name));
+  }
+}
+for (const file of templates) {
+  const src = await fs.readFile(file, "utf8");
+  const out = src.replace(STAMP, (all, head, name) => (builtHash[name] ? `${head}&amp;frv=${builtHash[name]}"` : all));
+  if (out === src) continue;
+  if (checkMode) {
+    console.error(`STALE: ${path.relative(REPO, file)} links a built file without its current hash — run \`npm run build\` and commit.`);
+    stale = true;
+  } else {
+    await fs.writeFile(file, out);
+    console.log(`  ✓ stamped ${path.relative(REPO, file)}`);
+  }
+}
 
 if (checkMode && stale) {
   process.exit(1);
