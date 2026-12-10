@@ -28,7 +28,7 @@ html.flip-2027 .ab-go::after { content:" →"; font-weight:400 }
 html.flip-2027 .ab-go-off { text-decoration:none; opacity:.8 } html.flip-2027 .ab-go-off::after { content:"" }
 html.flip-2027 .ab-prose p { font-size:19px; line-height:1.65 }
 /* Ian, Dec 10: body paragraphs set justified, with hyphenation so phone lines do not open rivers. */
-html.flip-2027 :is(.ab-prose, .ab-lede, .ab-rn, .ab-hero) p, html.flip-2027 .ab-coda { text-align:justify; hyphens:auto; -webkit-hyphens:auto }
+html.flip-2027 :is(.ab-prose, .ab-lede, .ab-rn) p, html.flip-2027 .ab-coda { text-align:justify; hyphens:auto; -webkit-hyphens:auto }
 html.flip-2027 .ab-ctas { text-align:left !important } html.flip-2027 .ab-prose p + p { margin-top:1.1em }
 
 /* hero */
