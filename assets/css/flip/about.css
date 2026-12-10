@@ -33,7 +33,7 @@ html.flip-2027 .ab-hero { position:relative; background:var(--tan) }
 html.flip-2027 .ab-hero::after, html.flip-2027 .ab-name::after, html.flip-2027 .ab-fam::after, html.flip-2027 .ab-join::after { content:""; position:absolute; inset:0; background:url("../../images/flip/tfr/grain.webp") 0 0/1000px 500px; mix-blend-mode:multiply; opacity:.22; pointer-events:none }
 /* Full-bleed band: the window photo fills the width; a tan wash from the left carries the headline over the plaster wall. */
 html.flip-2027 .ab-hero-band { position:relative; display:flex; align-items:center; min-height:clamp(560px, calc(100svh - var(--mast) - 76px), 880px); overflow:hidden; isolation:isolate }
-html.flip-2027 .ab .ab-hero-bg { position:absolute; inset:0; z-index:-2; width:100%; height:100%; max-width:none; object-fit:cover; object-position:78% 15% }
+html.flip-2027 .ab .ab-hero-bg { position:absolute; inset:0; z-index:-2; width:100%; height:100%; max-width:none; object-fit:cover; object-position:100% 50% }
 html.flip-2027 .ab-hero-band::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg, rgba(241,224,201,.96) 0%, rgba(241,224,201,.9) 30%, rgba(241,224,201,.62) 44%, rgba(241,224,201,0) 60%) }
 html.flip-2027 .ab-hero-in { position:relative; z-index:1; padding-block:clamp(56px, 7vw, 112px) }
 html.flip-2027 .ab-hero-copy { max-width:min(54%, 720px) }
@@ -289,7 +289,7 @@ html.flip-2027 .ab-give a:hover b { color:var(--deep) }
 @media (max-width: 899px) {
   html.flip-2027 .ab-hero-band { display:block; min-height:0 }
   html.flip-2027 .ab-hero-band::before { display:none }
-  html.flip-2027 .ab .ab-hero-bg { position:relative; z-index:auto; height:auto; aspect-ratio:4 / 3; object-position:80% 20% }
+  html.flip-2027 .ab .ab-hero-bg { position:relative; z-index:auto; height:auto; aspect-ratio:4 / 3; object-position:85% 50% }
   html.flip-2027 .ab-hero-in { padding-block:36px 8px } html.flip-2027 .ab-hero-copy { max-width:none }
   html.flip-2027 .ab-name-copy, html.flip-2027 .ab-method-in, html.flip-2027 .ab-hold, html.flip-2027 .ab-more-in, html.flip-2027 .ab-mast, html.flip-2027 .ab-contact-in, html.flip-2027 .ab-join-lede { grid-template-columns:minmax(0, 1fr) }
   html.flip-2027 .ab-method h2 { position:static }
