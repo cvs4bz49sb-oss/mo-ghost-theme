@@ -289,10 +289,10 @@ const GENERATED = (what) =>
   "     `node scripts/build-moos.mjs`. Included by custom-admin-moos-app.hbs. --}}\n";
 
 const asset = (p) => `{{asset "${p.replace(/^assets\//, "")}"}}`;
-// Ghost's ?v= stays the same across theme uploads and Cloudflare keeps a file for a year, so each link to a MOOS file
-// also carries a hash of its bytes (&amp;frv=), as build-theme.mjs does for built/. Without it the web MOOS kept
-// serving an old review-social.js after a deploy (Dec 10).
-const stamped = (p) => `${asset(p)}&amp;frv=${createHash("sha256").update(files.get(p)).digest("hex").slice(0, 16)}`;
+// Ghost's ?v= stays the same across theme uploads and Cloudflare keeps a file for a year, so each MOOS file is linked
+// with a hash of its bytes as ?v= itself. An extra parameter (&frv=) is not enough: Cloudflare's cache key leaves it
+// out (checked Dec 10, when the web MOOS kept serving an old review-social.js).
+const stamped = (p) => `/${p}?v=${createHash("sha256").update(files.get(p)).digest("hex").slice(0, 16)}`;
 
 const head = `${GENERATED("the fonts, MOOS's stylesheet and the two map libraries")}${[
   ...headOut,
