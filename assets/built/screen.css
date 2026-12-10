@@ -2620,6 +2620,17 @@ a.btn-solid:focus-visible {
 .article-content .poem p:last-child,
 .article-content .verse p:last-child { margin-bottom: 0; }
 
+/* Poems typed straight into the Ghost editor (Ian, Dec 10: "We need to figure out a way to format poetry on our
+   site so we don't have to do screenshots"). On a post tagged Poetry, or with the internal tag #poem, any paragraph
+   with a line break is verse: one line per Shift+Enter, one stanza per paragraph. The tag gate keeps the archive's
+   hard-wrapped Markdown prose (the rule above) reflowing everywhere else. */
+:is(body.tag-poetry, body.tag-hash-poem) .article-content p br { display: inline; }
+:is(body.tag-poetry, body.tag-hash-poem) .article-content :is(p:has(br), p.verse-stanza) { line-height: 1.5; margin: 0 0 1.35em 0; text-indent: 0; padding-left: 0; }
+/* js/article-verse.js turns each line into a block: a long line wraps under itself, indented, so it never reads as a
+   new line of the poem. A blank line (two Shift+Enters) keeps its space. */
+.article-content .verse-line { display: block; padding-left: 1.4em; text-indent: -1.4em; }
+.article-content .verse-line:empty { height: 1.5em; }
+
 .kg-bookmark-card {
   width: 100%;
   margin: 24px 0;
