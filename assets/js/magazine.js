@@ -382,7 +382,7 @@
     });
 
     // The back cover closes the book on a left-hand page.
-    if (pages.length % 2 === 0) page(book, "mp-blank", '<div class="mp-orn" aria-hidden="true">❦</div>');
+    if (pages.length % 2 === 0) page(book, "mp-blank", '');
     page(book, "mp-back", `<div class="mp-backin"><div class="mp-mast">Mere<br>Orthodoxy</div><div class="mp-est">Est. MMV</div><div class="mp-url">mereorthodoxy.com</div></div>`);
 
     book.querySelectorAll("[data-mag-pg]").forEach((el) => {
