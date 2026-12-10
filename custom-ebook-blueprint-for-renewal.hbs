@@ -12,18 +12,33 @@
      Free signup → label ebook:blueprint-for-renewal → access to this
      ebook only. --}}
 
-{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=281f258d3960d6c4" />{{/flip/new}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=281f258d3960d6c4" /><link rel="stylesheet" href="{{asset "css/flip/pg-ebooks.css"}}&amp;frv=1475973be65d2249" />{{/flip/new}}
 <main class="ebook-page pg27">
+
+  {{#> flip/new}}
+  <header class="hero eb-band flip-new">
+    <div class="container eb-band-in">
+      <div class="eb-band-hd">
+        <h1 class="hero-headline">A blueprint for Christian renewal.</h1>
+        <p class="hero-sub">A strategic outline for the long work of recovering Christian witness in education, institutions, and public life.</p>
+        {{#if @member}}<a class="btn eb-band-cta" href="/ebook/blueprint-for-renewal/read/">Open the Ebook</a>{{else}}<a class="btn eb-band-cta" href="#ebook-signup">Read it free</a>{{/if}}
+      </div>
+      <div class="eb-art" aria-hidden="true"><span class="lib-ecover lib-ecover--sand"><span class="lib-ecover-mast">Mere Orthodoxy</span><span class="lib-ecover-title">Blueprint for Renewal</span></span></div>
+    </div>
+  </header>
+  {{/flip/new}}
 
   <section class="hero ebook-hero">
     <div class="container">
       <div class="ebook-hero-grid">
         <div class="ebook-hero-content">
+          {{#> flip/old}}<div class="flip-old">
           <p class="hero-kicker"><span class="dot"></span> A Mere Orthodoxy Ebook</p>
           <h1 class="hero-headline ebook-hero-headline">
             A blueprint for <span class="highlight"><em>Christian renewal</em></span>.
           </h1>
           <p class="hero-sub">A strategic outline for the long work of recovering Christian witness in education, institutions, and public life.</p>
+          </div>{{/flip/old}}
 
           <div class="ebook-hero-meta">
             <p class="ebook-meta-row"><span class="eyebrow">For</span> Builders, founders, and patient strategists.</p>
@@ -31,8 +46,14 @@
           </div>
 
           <div class="ebook-hero-prose">
+            {{#> flip/old}}<div class="flip-old">
             <p>Christian cultural renewal is generational work. It happens in classrooms before it happens in legislation, in friendships before it happens in publications, in habits before it happens in headlines. The people who do it well think long, build slow, and refuse the short loop of outrage.</p>
             <p><em>Blueprint for Renewal</em> sketches the shape of that work — what to build, what to recover, what to leave behind — for anyone with a long enough horizon to take it seriously.</p>
+            </div>{{/flip/old}}
+            {{#> flip/new}}<div class="flip-new">
+            <p>Christian cultural renewal is generational work. It happens in classrooms before it happens in legislation, in friendships before it happens in publications, in habits before it happens in headlines. The people who do it well think long, build slow, and refuse the short loop of outrage.</p>
+            <p>Blueprint for Renewal sketches the shape of that work for anyone with a long enough horizon to take it seriously: what to build, what to recover, what to leave behind.</p>
+            </div>{{/flip/new}}
           </div>
         </div>
 

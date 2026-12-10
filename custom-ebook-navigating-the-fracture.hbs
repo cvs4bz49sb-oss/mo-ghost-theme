@@ -18,18 +18,33 @@
 
      Copy below is starter copy. Edit freely; structure should stay. --}}
 
-{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=281f258d3960d6c4" />{{/flip/new}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=281f258d3960d6c4" /><link rel="stylesheet" href="{{asset "css/flip/pg-ebooks.css"}}&amp;frv=1475973be65d2249" />{{/flip/new}}
 <main class="ebook-page pg27">
+
+  {{#> flip/new}}
+  <header class="hero eb-band flip-new">
+    <div class="container eb-band-in">
+      <div class="eb-band-hd">
+        <h1 class="hero-headline">Leading the church through cultural fracture.</h1>
+        <p class="hero-sub">A field guide for pastors and lay leaders navigating the institutional and cultural upheaval reshaping Christian community.</p>
+        {{#if @member}}<a class="btn eb-band-cta" href="/ebook/navigating-the-fracture/read/">Open the Ebook</a>{{else}}<a class="btn eb-band-cta" href="#ebook-signup">Read it free</a>{{/if}}
+      </div>
+      <div class="eb-art" aria-hidden="true"><span class="lib-ecover lib-ecover--dark"><span class="lib-ecover-mast">Mere Orthodoxy</span><span class="lib-ecover-title">Navigating the Evangelical Fracture</span><span class="lib-ecover-foot">6 essays</span></span></div>
+    </div>
+  </header>
+  {{/flip/new}}
 
   <section class="hero ebook-hero">
     <div class="container">
       <div class="ebook-hero-grid">
         <div class="ebook-hero-content">
+          {{#> flip/old}}<div class="flip-old">
           <p class="hero-kicker"><span class="dot"></span> A Mere Orthodoxy Ebook</p>
           <h1 class="hero-headline ebook-hero-headline">
             Leading the church through <span class="highlight"><em>cultural fracture</em></span>.
           </h1>
           <p class="hero-sub">A field guide for pastors and lay leaders navigating the institutional and cultural upheaval reshaping Christian community.</p>
+          </div>{{/flip/old}}
 
           <div class="ebook-hero-meta">
             <p class="ebook-meta-row"><span class="eyebrow">For</span> Pastors, elders, and lay leaders.</p>
