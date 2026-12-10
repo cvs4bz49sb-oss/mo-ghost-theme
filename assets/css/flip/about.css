@@ -32,10 +32,10 @@ html.flip-2027 .ab-prose p { font-size:19px; line-height:1.65 } html.flip-2027 .
 html.flip-2027 .ab-hero { position:relative; background:var(--tan) }
 html.flip-2027 .ab-hero::after, html.flip-2027 .ab-name::after, html.flip-2027 .ab-fam::after, html.flip-2027 .ab-join::after { content:""; position:absolute; inset:0; background:url("../../images/flip/tfr/grain.webp") 0 0/1000px 500px; mix-blend-mode:multiply; opacity:.22; pointer-events:none }
 /* Full-bleed band (Ian picked layout B, Dec 10; mockup MOCA website/previews/about-hero-2026-12): Oxford from the river fills
-   the band, a tan shade rises from the bottom into the index strip (Ian, Dec 10), and the copy sits on it, bottom left. It sits above the grain. */
+   the top of the band (lifted above the shade, Ian, Dec 10), a tan shade rises from the bottom into the index strip (Ian, Dec 10), and the copy sits on it, bottom left. It sits above the grain. */
 html.flip-2027 .ab-hero-band { position:relative; z-index:2; display:flex; align-items:flex-end; min-height:clamp(600px, 90vh, 940px); overflow:hidden; isolation:isolate; color:var(--ink) }
-html.flip-2027 .ab .ab-hero-bg { position:absolute; inset:0; z-index:-2; width:100%; height:100%; max-width:none; object-fit:cover; object-position:30% 100% }
-html.flip-2027 .ab-hero-band::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(241,224,201,0) 50%, rgba(241,224,201,.82) 68%, rgba(241,224,201,.96) 84%, var(--tan) 100%) }
+html.flip-2027 .ab .ab-hero-bg { position:absolute; inset:0 0 auto; z-index:-2; width:100%; height:74%; max-width:none; object-fit:cover; object-position:30% 72% }
+html.flip-2027 .ab-hero-band::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(241,224,201,0) 46%, rgba(241,224,201,.72) 60%, var(--tan) 74%) }
 html.flip-2027 .ab-hero-in { position:relative; z-index:1; padding-block:0 clamp(32px, 4vw, 56px) }
 html.flip-2027 .ab-hero h1 { font:400 clamp(38px, 5vw, 80px)/1.03 var(--fell); letter-spacing:-.012em; text-wrap:balance }
 html.flip-2027 .ab-hero-sub { margin-top:22px; max-width:31em; font-size:clamp(17px, 1.4vw, 20px); line-height:1.55; color:#3F3936 }
