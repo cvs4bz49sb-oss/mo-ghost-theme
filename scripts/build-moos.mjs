@@ -289,21 +289,25 @@ const GENERATED = (what) =>
   "     `node scripts/build-moos.mjs`. Included by custom-admin-moos-app.hbs. --}}\n";
 
 const asset = (p) => `{{asset "${p.replace(/^assets\//, "")}"}}`;
+// Ghost's ?v= stays the same across theme uploads and Cloudflare keeps a file for a year, so each MOOS file is linked
+// with a hash of its bytes as ?v= itself. An extra parameter (&frv=) is not enough: Cloudflare's cache key leaves it
+// out (checked Dec 10, when the web MOOS kept serving an old review-social.js).
+const stamped = (p) => `/${p}?v=${createHash("sha256").update(files.get(p)).digest("hex").slice(0, 16)}`;
 
 const head = `${GENERATED("the fonts, MOOS's stylesheet and the two map libraries")}${[
   ...headOut,
-  `<link rel="stylesheet" href="${asset(`${OUT}/moos.css`)}">`,
+  `<link rel="stylesheet" href="${stamped(`${OUT}/moos.css`)}">`,
 ].join("\n")}\n`;
 
 const bodyLines = [];
 if (webJs !== null) {
   bodyLines.push(webIsModule
-    ? `<script type="module" src="${asset(`${OUT}/web.js`)}"></script>`
-    : `<script src="${asset(`${OUT}/web.js`)}"></script>`);
+    ? `<script type="module" src="${stamped(`${OUT}/web.js`)}"></script>`
+    : `<script src="${stamped(`${OUT}/web.js`)}"></script>`);
 }
 bodyLines.push(markup);
-bodyLines.push(`<script type="module" src="${asset(`${OUT}/moos.js`)}"></script>`);
-for (const p of parts) bodyLines.push(`<script type="module" src="${asset(`${OUT}/${p}`)}"></script>`);
+bodyLines.push(`<script type="module" src="${stamped(`${OUT}/moos.js`)}"></script>`);
+for (const p of parts) bodyLines.push(`<script type="module" src="${stamped(`${OUT}/${p}`)}"></script>`);
 const body = `${GENERATED("web.js, the markup, the core and every part, in moos.html's order")}${bodyLines.join("\n")}\n`;
 
 files.set(HEAD_PARTIAL, head);

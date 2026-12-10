@@ -15,8 +15,8 @@
 <link rel="stylesheet" href="{{asset "css/book-launch.css"}}" />
 {{/contentFor}}
 {{!-- /the-literate-soul/ book launch page. A Ghost Page (slug the-literate-soul) using this
-     template. Full screen: the site header stays hidden until the
-     floating Mere O circle is tapped (book-launch.css, book-launch.js).
+     template. The normal site header and menu show; the full-screen
+     mode and its floating Mere O circle were removed (Ian, Dec 9).
      The sign-up form posts to mo-ebook-access /grant with book=the-literate-soul,
      which labels the member book:the-literate-soul and source:book-the-literate-soul; mo-kit
      mirrors both to Kit tags. Source mockup: MOCA
@@ -40,10 +40,10 @@
           <div><dt>From</dt><dd>Brazos Press</dd></div>
         </dl>
         <div class="ls-buy">
-          <a class="ls-btn ls-btn--clay" href="https://bookshop.org/p/books/the-literate-soul-what-four-thousand-years-of-reading-books-teaches-us-about-loving-god-nadya-williams/e1cb257a73e4ccff?affiliate=13748" target="_blank" rel="noopener">Pre-order on Bookshop</a>
+          <a class="ls-btn ls-btn--clay" href="https://www.amazon.com/dp/1587437074?tag=mereorthodo01-20" target="_blank" rel="sponsored noopener">Pre-order on Amazon</a>
           <a class="ls-btn ls-btn--line" href="#ls-sample">Read the introduction free</a>
         </div>
-        <p class="ls-retail">Also at <a href="https://www.amazon.com/Literate-Soul-Thousand-Reading-Teaches/dp/1587437074" target="_blank" rel="noopener">Amazon</a>, <a href="https://www.barnesandnoble.com/s/9781587437076" target="_blank" rel="noopener">Barnes &amp; Noble</a> and <a href="https://bakerpublishinggroup.com/products/9781587437076_the-literate-soul" target="_blank" rel="noopener">Baker Book House</a>.</p>
+        <p class="ls-retail">Also at <a href="https://bookshop.org/p/books/the-literate-soul-what-four-thousand-years-of-reading-books-teaches-us-about-loving-god-nadya-williams/e1cb257a73e4ccff?affiliate=13748" target="_blank" rel="noopener">Bookshop</a>, <a href="https://www.barnesandnoble.com/s/9781587437076" target="_blank" rel="noopener">Barnes &amp; Noble</a> and <a href="https://bakerpublishinggroup.com/products/9781587437076_the-literate-soul" target="_blank" rel="noopener">Baker Book House</a>.</p>
       </div>
       <div class="ls-book"><img src="{{asset "images/books/ls-book.webp"}}" width="760" height="1105" alt="The Literate Soul by Nadya Williams: a gold title framed by terracotta leaves, scrolls, inkwells and two cats on slate blue."></div>
     </div>
@@ -193,10 +193,10 @@
         <li><b>3</b><h3>Build a home library</h3><p>Chapter ten has practical ways to start a reading household and a reading church.</p></li>
       </ol>
       <div class="ls-buy">
-        <a class="ls-btn ls-btn--clay" href="https://bookshop.org/p/books/the-literate-soul-what-four-thousand-years-of-reading-books-teaches-us-about-loving-god-nadya-williams/e1cb257a73e4ccff?affiliate=13748" target="_blank" rel="noopener">Pre-order on Bookshop</a>
-        <a class="ls-btn ls-btn--line" href="https://bakerpublishinggroup.com/products/9781587437076_the-literate-soul" target="_blank" rel="noopener">Order from Baker</a>
+        <a class="ls-btn ls-btn--clay" href="https://www.amazon.com/dp/1587437074?tag=mereorthodo01-20" target="_blank" rel="sponsored noopener">Pre-order on Amazon</a>
+        <a class="ls-btn ls-btn--line" href="https://bakerpublishinggroup.com/products/9781587437076_the-literate-soul" target="_blank" rel="noopener">Order from Baker<span class="ls-btn__badge">40% off Pre-Order!</span></a>
       </div>
-      <p class="ls-retail">Also at <a href="https://www.amazon.com/Literate-Soul-Thousand-Reading-Teaches/dp/1587437074" target="_blank" rel="noopener">Amazon</a> and <a href="https://www.barnesandnoble.com/s/9781587437076" target="_blank" rel="noopener">Barnes &amp; Noble</a>.</p>
+      <p class="ls-retail">Also at <a href="https://bookshop.org/p/books/the-literate-soul-what-four-thousand-years-of-reading-books-teaches-us-about-loving-god-nadya-williams/e1cb257a73e4ccff?affiliate=13748" target="_blank" rel="noopener">Bookshop</a> and <a href="https://www.barnesandnoble.com/s/9781587437076" target="_blank" rel="noopener">Barnes &amp; Noble</a>.</p>
       <dl class="ls-specs">
         <div><dt>Publisher</dt><dd>Brazos Press</dd></div>
         <div><dt>On sale</dt><dd>February 23, 2027</dd></div>
@@ -218,5 +218,4 @@
     </div>
   </section>
 </main>
-<button class="mo-fab" type="button" aria-controls="site-header" aria-expanded="false" aria-label="Show site navigation" data-nav-fab><img src="{{asset "images/books/mo-circle.png"}}" alt="" width="192" height="192"></button>
 <script src="{{asset "js/page/book-launch.js"}}" defer></script>

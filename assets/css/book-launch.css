@@ -198,12 +198,14 @@
 .ls-launch > div{display:grid;gap:2px}
 .ls-launch dt{font:700 10.5px/1.2 var(--ls-label);letter-spacing:.22em;text-transform:uppercase;color:#a9bccb}
 .ls-launch dd{margin:0;font:400 21px/1.25 var(--ls-body);color:var(--ls-gilt);font-variant-numeric:lining-nums tabular-nums}
-.ls-buy{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.ls-buy{display:flex;flex-wrap:wrap;gap:22px 12px;margin-top:30px}
 .ls-btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:3px;text-decoration:none;font:700 13px/1 var(--ls-label);letter-spacing:.16em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
 .ls-btn--clay{background:var(--ls-clay);color:#fff8ee;border:1px solid var(--ls-clay)}
 .ls-btn--clay:hover{background:var(--ls-clay-d);border-color:var(--ls-clay-d)}
 .ls-btn--line{border:1px solid rgba(238,217,163,.5);color:var(--ls-gilt)}
 .ls-btn--line:hover{border-color:var(--ls-gilt);background:rgba(238,217,163,.08)}
+.ls-btn:has(.ls-btn__badge){position:relative}
+.ls-btn__badge{position:absolute;top:-13px;right:-8px;padding:6px 9px 5px;border-radius:2px;background:var(--ls-gilt);color:var(--ls-slate-d);font:700 10.5px/1 var(--ls-label);letter-spacing:.12em;white-space:nowrap;text-transform:none;transform:rotate(3deg);box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .ls-btn--ink{background:var(--ls-ink);color:var(--ls-page);border:1px solid var(--ls-ink)}
 .ls-btn--ink:hover{background:var(--ls-clay-d);border-color:var(--ls-clay-d)}
 .ls-retail{margin:16px 0 0;font:400 15.5px/1.6 var(--ls-body);color:#b8c7d3}
@@ -213,6 +215,12 @@
 .ls-book::before{content:"";position:absolute;inset:8% -10% 0;background:radial-gradient(closest-side,rgba(207,111,59,.35),transparent);z-index:0}
 .ls-book img{position:relative;display:block;width:100%;height:auto;rotate:-2deg;transition:rotate .6s ease}
 .ls-book:hover img{rotate:0deg}
+/* Desktop: the text column runs past the fold, so centering the book on it pushed the cover below the
+   bottom of the screen (Ian, Dec 9). Sit it level with the title and size it to the window height. */
+@media (min-width:901px){
+  .ls-hero__grid{align-items:start}
+  .ls-book{margin-top:clamp(40px,9vh,110px);width:min(100%,440px,calc((100svh - 85px - 220px) * .688))}
+}
 
 /* burglar hook */
 .ls-hook{padding-block:96px}
@@ -394,33 +402,3 @@
 @keyframes fl-dot{from{opacity:0;transform:scale(0)}to{opacity:1;transform:none}}
 
 
-/* ============================================================
-   FULL SCREEN WITH A NAV TOGGLE
-   The book pages hide the site header. The floating Mere O circle
-   (.mo-fab, assets/js/page/book-launch.js) slides it back in and out.
-   header-behaviors.js pads the body by the fixed header's height;
-   these pages give that space back.
-   ============================================================ */
-body.page-church-matters,body.page-the-literate-soul{padding-top:0!important}
-html:has(body.page-church-matters,body.page-the-literate-soul){scroll-padding-top:0!important}
-body.page-church-matters .site-header,body.page-the-literate-soul .site-header{transform:translateY(-101%);transition:transform .28s ease}
-html.site-nav-open body.page-church-matters .site-header,html.site-nav-open body.page-the-literate-soul .site-header{transform:none;box-shadow:0 10px 30px rgba(0,0,0,.18)}
-.mo-fab{position:fixed;z-index:1100;right:max(16px,env(safe-area-inset-right,0px));
-  width:52px;height:52px;border-radius:50%;border:0;padding:4px;background:#fffdfa;cursor:pointer;
-  box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .2s ease,box-shadow .2s ease}
-.mo-fab img{display:block;width:100%;height:100%}
-/* Sit above the members' journal address tabs. */
-.mo-fab{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + var(--app-tabbar-h,0px))}
-/* The phone tab bar is a nav bar too: hidden with the header, back with it. Its height goes to 0 while hidden,
-   so the year-end bar and the circle drop to the bottom edge (every bottom bar adds --app-tabbar-h). */
-@media (max-width:840px){
-  html:not(.no-app-tabbar):not(.site-nav-open):has(body.page-church-matters,body.page-the-literate-soul){--app-tabbar-h:0px}
-  body.page-church-matters .app-tabbar,body.page-the-literate-soul .app-tabbar{transition:transform .28s ease}
-  html:not(.site-nav-open) body.page-church-matters .app-tabbar,html:not(.site-nav-open) body.page-the-literate-soul .app-tabbar{transform:translateY(101%)}
-  html:not(.site-nav-open) body.page-church-matters .app-tabbar-space,html:not(.site-nav-open) body.page-the-literate-soul .app-tabbar-space{display:none}
-}
-body.has-journal-address .mo-fab{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 56px)}
-.mo-fab:hover{transform:scale(1.06)}
-.mo-fab[aria-expanded="true"]{box-shadow:0 0 0 3px #c1593c,0 6px 18px rgba(0,0,0,.35)}
-.mo-fab:focus-visible{outline:3px solid #e08a5e;outline-offset:3px}
-@media (prefers-reduced-motion:reduce){body.page-church-matters .site-header,body.page-the-literate-soul .site-header,body.page-church-matters .app-tabbar,body.page-the-literate-soul .app-tabbar,.mo-fab{transition:none}}
