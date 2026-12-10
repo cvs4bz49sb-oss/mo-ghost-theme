@@ -14,12 +14,26 @@
 
 {{> "topic-rail"}}
 
+{{!-- 2027 design (flip): the shared page skin (css/flip/pages.css) plus css/flip/pg-tail.css. The intro becomes the
+     evening band; the listing keeps Home's entries. --}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-tail.css"}}&amp;frv=d98fa9cffca17f30" />{{/flip/new}}
+<div class="pg27 archive-page">
+{{#> flip/new}}
+<section class="hero tl-hero flip-new">
+    <div class="container">
+        <p class="hero-kicker">The Archive</p>
+        <h1 class="hero-headline">Every essay.</h1>
+    </div>
+</section>
+{{/flip/new}}
 <section class="archive-listing">
     <div class="container">
-        <div class="section-intro">
+        {{#> flip/old}}
+        <div class="section-intro flip-old">
             <p class="eyebrow">The Archive</p>
             <h1 class="section-heading"><em>Every essay.</em></h1>
         </div>
+        {{/flip/old}}
 
         <div class="week-grid">
             {{#foreach posts}}
@@ -81,5 +95,6 @@
         </div>
     </div>
 </section>
+</div>
 
 <script src="{{asset "js/page/archive-pagination.js"}}"></script>
