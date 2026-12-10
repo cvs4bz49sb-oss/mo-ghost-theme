@@ -10,6 +10,22 @@
 <link rel="stylesheet" href="{{asset "css/flip/tfr-core.css"}}&amp;frv=149525c72e38da31">
 <link rel="stylesheet" href="{{asset "css/flip/tfr-allworks.css"}}&amp;frv=7d1a4d619b19751b">
 {{/flip/new}}
+{{!-- og-card: link preview card from MOCA website/tools/og-cards (build.mjs, wire.mjs) --}}
+{{#> flip/old}}
+<meta property="og:image" content="{{@site.url}}{{asset "images/og/mo/custom-faith-centuries.jpg"}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="{{@site.url}}{{asset "images/og/mo/custom-faith-centuries.jpg"}}" />
+<meta name="twitter:card" content="summary_large_image" />
+{{/flip/old}}
+{{#> flip/new}}
+<meta property="og:image" content="{{@site.url}}{{asset "images/og/tfr/custom-faith-centuries.jpg"}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="{{@site.url}}{{asset "images/og/tfr/custom-faith-centuries.jpg"}}" />
+<meta name="twitter:card" content="summary_large_image" />
+{{/flip/new}}
+{{!-- /og-card --}}
 {{/contentFor}}
 {{!-- /the-faith-received/century/ — every collection at once, cut by date.
 

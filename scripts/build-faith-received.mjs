@@ -8,7 +8,19 @@
 // Pure Node — no TypeScript, no external deps. Designed to run
 // post-import or as part of a pre-commit step.
 
-import { mkdir, readFile, writeFile, readdir } from "node:fs/promises";
+import { mkdir, readFile, writeFile as rawWriteFile, readdir } from "node:fs/promises";
+
+// Templates carry a link preview card block ({{!-- og-card --}} ... {{!-- /og-card --}}) written by MOCA
+// website/tools/og-cards/wire.mjs. Regenerating a template keeps the block it already has.
+const OG_CARD = /\{\{!-- og-card:[\s\S]*?\{\{!-- \/og-card --\}\}\n/;
+async function writeFile(file, data, ...rest) {
+  if (typeof file === "string" && file.endsWith(".hbs") && typeof data === "string" && !OG_CARD.test(data)) {
+    const old = await readFile(file, "utf8").catch(() => "");
+    const card = old.match(OG_CARD);
+    if (card && data.includes("{{/contentFor}}")) data = data.replace("{{/contentFor}}", card[0] + "{{/contentFor}}");
+  }
+  return rawWriteFile(file, data, ...rest);
+}
 import path from "node:path";
 
 const ROOT = path.join(import.meta.dirname, "..");

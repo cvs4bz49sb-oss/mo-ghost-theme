@@ -7,7 +7,15 @@
 <link rel="stylesheet" href="{{asset "css/flip/home-dl.css"}}&amp;frv=b3920e62148de1b4">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="/assets/css/flip/home-hero.css?v=0aa5999ce4509b67">
-{{/flip/new}}{{/contentFor}}
+{{/flip/new}}
+{{!-- og-card: link preview card from MOCA website/tools/og-cards (build.mjs, wire.mjs) --}}
+<meta property="og:image" content="{{@site.url}}{{asset "images/og/mo/home.jpg"}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="{{@site.url}}{{asset "images/og/mo/home.jpg"}}" />
+<meta name="twitter:card" content="summary_large_image" />
+{{!-- /og-card --}}
+{{/contentFor}}
 
 {{!-- PHONE AND TABLET HOMEPAGE (840px and below): the Essays tab of the app
      mockup (website/previews/pwa-install-mockup.html, essays() and digest()).

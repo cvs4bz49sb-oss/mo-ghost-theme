@@ -8,6 +8,13 @@
 <meta name="twitter:description" content="Mere Orthodoxy is a reader-supported publication. Membership brings the print journal, the ebook library, audio essays, and the full archive." />
 <link rel="stylesheet" href="{{asset "css/app-join.css"}}&amp;frv=76f71bc73608bb7b">
 {{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/membership.css"}}&amp;frv=08cca42c333c6c23">{{/flip/new}}
+{{!-- og-card: link preview card from MOCA website/tools/og-cards (build.mjs, wire.mjs) --}}
+<meta property="og:image" content="{{@site.url}}{{asset "images/og/mo/custom-membership.jpg"}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="{{@site.url}}{{asset "images/og/mo/custom-membership.jpg"}}" />
+<meta name="twitter:card" content="summary_large_image" />
+{{!-- /og-card --}}
 {{/contentFor}}
 {{!-- custom-membership: Mere Orthodoxy membership landing page. Body
      content lives in partials/membership-body.hbs so the homepage
