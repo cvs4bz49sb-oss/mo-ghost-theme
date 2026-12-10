@@ -226,7 +226,7 @@ html.flip-2027 body.post-template .article-body .article-content > p.ah-first::f
 }
 /* Phones: the same full-width image and dense gradient as desktop (Ian, Dec 9: "I want the same full width dense
    gradient on mobile"). Photos fill the band, dark from the foot, the headline block low over the darkest part. Book
-   reviews and #cover posts keep the whole image, now over a blurred, darkened copy of itself that fills the band. */
+   reviews and #cover posts: see the block below. */
 @media (max-width: 840px) {
   html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) { display: flex; flex-direction: column }
   html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig)::after { z-index: 3 }
@@ -243,13 +243,16 @@ html.flip-2027 body.post-template .article-body .article-content > p.ah-first::f
   html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) .ah-fig-in img { width: 100%; height: 100%; object-fit: cover; border-radius: 0 }
   html.flip-2027 body.post-template .ah-page .ah:not(.ah--cover):has(.ah-fig) .ah-cap { position: absolute; z-index: 2; left: 24px; right: 180px; bottom: 16px; margin: 0; font-size: 12px; color: rgba(241, 233, 221, .5) }
 
-  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-in { position: static; z-index: auto } /* a flex item with a z-index is its own layer; without auto the blur paints over the shade */
-  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig)::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background:
-    linear-gradient(0deg, rgba(26, 22, 19, .99) 0%, rgba(26, 22, 19, .95) 42%, rgba(26, 22, 19, .9) 72%, rgba(26, 22, 19, .86) 100%) }
-  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-fig-in { padding: 0; border: 0; background: none }
-  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-fig-in .ah-blur { display: block; position: absolute; z-index: 0; inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); max-width: none; object-fit: cover; filter: blur(40px) saturate(1.1); opacity: .5; border-radius: 0 }
-  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-fig-in img:not(.ah-blur) { position: relative; z-index: 2; box-shadow: 0 24px 40px -26px rgba(0, 0, 0, .7) }
-  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) :is(.ah-tags, .ah-main, .ah-cap) { position: relative; z-index: 2 }
+  /* Book reviews and #cover posts (Ian, Dec 10: "Mobile essays should have the same fill width gradient effect"): the
+     whole image runs edge to edge at its own proportions, so the cover is never cropped, and dissolves into the band
+     under the headline. */
+  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-fig { margin: 18px calc(-1 * max(24px, env(safe-area-inset-right, 0px))) 0 calc(-1 * max(24px, env(safe-area-inset-left, 0px))) }
+  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-fig-in { padding: 0; border: 0; border-radius: 0; background: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 86%, transparent 100%) }
+  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-fig-in img { border-radius: 0 }
+  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-main { position: relative; z-index: 2; margin-top: -8px }
+  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-main > .ah-title { margin-top: 0 }
 }
 @media (prefers-reduced-motion: reduce) { html.flip-2027 body.post-template .ah-page * { transition: none } }
 
