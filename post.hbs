@@ -1,5 +1,5 @@
 {{!< default}}
-{{#contentFor "moHead"}}<title>{{meta_title}}</title>{{#> flip/new}}<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/css/flip/article.css?v=401cce4f0acd522e">{{/flip/new}}{{/contentFor}}
+{{#contentFor "moHead"}}<title>{{meta_title}}</title>{{#> flip/new}}<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/css/flip/article.css?v=a8e2cefb80fdb1d9">{{/flip/new}}{{/contentFor}}
 
 {{#post}}
 
@@ -477,6 +477,7 @@
 <script src="{{asset "js/page/legacy-donation-strip.js"}}"></script>
 <script src="{{asset "js/app-essay.js"}}" defer></script>
 {{#> flip/new}}<script src="/assets/js/flip/article.js?v=7fd8803ba3cb143a" defer></script>{{/flip/new}}
+{{#has tag="Books"}}{{#> flip/new}}<script src="/assets/js/flip/review-buy-head.js?v=d0c6716a84409aa2" defer></script>{{/flip/new}}{{/has}}
 {{#has tag="Books"}}<script src="{{asset "js/page/review-buy.js"}}" defer></script>{{/has}}
 <script src="{{asset "js/app-player.js"}}" defer></script>
 

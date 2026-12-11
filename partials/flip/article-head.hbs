@@ -36,6 +36,7 @@
     </div>
   </header>
 
+  {{#has tag="Books"}}<div class="ah-buy" data-review-buy-head data-slug="{{slug}}" data-src="{{asset "data/review-books.json"}}" hidden></div>{{/has}}
   <div class="ah-acts">
     {{#if @custom.audio_worker_url}}
     <div class="article-audio"
