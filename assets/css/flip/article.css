@@ -319,3 +319,10 @@ html.flip-2027[data-theme="dark"] body.post-template .article-content.is-followi
   html.flip-2027 body .mo-player .mo-player-speed { border-color: var(--mo-line) }
   html.flip-2027 body .mo-player .app-pb-mini { color: var(--mo-ink); font-family: var(--mo-ss) }
 }
+
+/* Book reviews: Buy on Amazon and Buy on Bookshop in a row of their own just above the action row, in its type
+   (.ah-act), sharing its width and its top hairline (partials/flip/article-head.hbs, js/flip/review-buy-head.js). */
+html.flip-2027 body.post-template .ah-page .ah-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; box-sizing: border-box; max-width: 640px; margin: 22px auto 0; padding: 4px 0 }
+html.flip-2027 body.post-template .ah-page .ah-buy[hidden] { display: none }
+html.flip-2027 body.post-template .ah-page .ah-buy:not([hidden]) + .ah-acts { margin-top: 0 }
+@media (max-width: 840px) { html.flip-2027 body.post-template .ah-page .ah-buy { margin-left: 24px; margin-right: 24px } }
