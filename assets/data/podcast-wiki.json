@@ -1,7 +1,28 @@
 {
   "christians-reading-classics": {
-    "updated": "2026-12-09T22:42:58.074Z",
+    "updated": "2026-12-11T00:34:27.505Z",
     "episodes": [
+      {
+        "id": 20175279,
+        "title": "Tolkien and the Inklings: Men of the West, with Bradley Birzer",
+        "slug": "tolkien-and-the-inklings-men-of-the-west-with-bradley-birzer",
+        "pubDate": "2026-12-10T04:00:00.000-05:00",
+        "episode": 46,
+        "season": 2,
+        "duration": 2407,
+        "artwork": "https://storage.buzzsprout.com/2un9yr8vlv10xq05wrov9gidr29v",
+        "audioUrl": "https://www.buzzsprout.com/2612793/episodes/20175279-tolkien-and-the-inklings-men-of-the-west-with-bradley-birzer.mp3",
+        "description": "Will people read Tolkien five hundred years from now the way we read Homer and Dante? Historian Bradley Birzer thinks so. He joins Nadya to talk about his book Tolkien and the Inklings: Men of the West and the Oxford friends who read their stories aloud to one another. They talk about the box set of Tolkien he bought as a boy with lawn-mowing money, what Christian humanism means, the late-night co",
+        "embedUrl": "https://www.buzzsprout.com/2612793/20175279?client_source=small_player&iframe=true",
+        "hasTranscript": true,
+        "transcriptUrl": "/transcript/christians-reading-classics/tolkien-and-the-inklings-men-of-the-west-with-bradley-birzer/",
+        "guests": [
+          "Bradley Birzer"
+        ],
+        "topics": [
+          "Myth & Imagination"
+        ]
+      },
       {
         "id": 20174965,
         "title": "Sherlock Holmes and Advent Classics, with Tim Larsen",
@@ -1370,7 +1391,7 @@
     ]
   },
   "mere-fidelity": {
-    "updated": "2026-12-09T22:42:58.509Z",
+    "updated": "2026-12-11T00:34:27.899Z",
     "episodes": [
       {
         "id": 20245724,
