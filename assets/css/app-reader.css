@@ -7,7 +7,7 @@
  * own toolbar (still on the page, still pressed by app-reader.js).
  * Linked from custom-faith-port-read.hbs only. Desktop never sees any of it.
  */
-.frm-head, .frm-sheet { display: none; }
+.frm-head, .frm-sheet, .frm-dock { display: none; }
 
 @media (max-width: 840px) {
   html.frm-on {
@@ -70,7 +70,7 @@
     color: var(--ffg);
     font-family: var(--fserif);
   }
-  .frm-head button, .frm-sheet button {
+  .frm-head button, .frm-sheet button, .frm-dock button {
     margin: 0;
     padding: 0;
     border: 0;
@@ -85,7 +85,7 @@
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  .frm-head svg, .frm-sheet svg { flex: none; }
+  .frm-head svg, .frm-sheet svg, .frm-dock svg { flex: none; }
   .frm-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .frm-head .frm-btn {
     display: inline-flex;
@@ -169,13 +169,45 @@
     font-size: 13px;
     font-variant-numeric: tabular-nums;
   }
-  .frm-dock {
+  /* ── The dock: at the foot of the screen, on the tab bar (Stiven, 2026-12-05) ──
+     The four buttons stood in the header, at the top of a 306px block, out
+     of the thumb's reach; on thefaithreceived.vercel.app the reader's bar is
+     at the foot. app-reader.js moves the dock out of the header to <body>.
+     It stands on the tab bar and, by the shell's own rule (every bottom bar
+     adds --app-tabbar-h), everything that stood on the tab bar now stands
+     on the dock: --frm-tabbar-h keeps the tab bar's own height, and below
+     <body> --app-tabbar-h is that plus the dock. So the sheets, the music
+     player, the year-end bar and the text's bottom padding need no rule of
+     their own. Where the tab bar does not show (--app-tabbar-h 0) the dock
+     sits on the screen's edge and keeps the home indicator's inset. */
+  html.frm-on { --frm-tabbar-h: var(--app-tabbar-h, 0px); --frm-dock-h: 51px; }
+  html.frm-on.no-app-tabbar { --frm-dock-h: calc(51px + env(safe-area-inset-bottom, 0px)); }
+  html.frm-on body { --app-tabbar-h: calc(var(--frm-tabbar-h, 0px) + var(--frm-dock-h, 0px)); }
+  /* The tab bar pads itself from the same variable: it keeps its own. */
+  html.frm-on .app-tabbar,
+  html.frm-on .app-tabbar-space { --app-tabbar-h: var(--frm-tabbar-h, 0px); }
+  html.frm-on .frm-dock {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    margin: 4px -20px 0;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--frm-tabbar-h, 0px);
+    z-index: 985;
+    box-sizing: border-box;
+    height: var(--frm-dock-h);
+    background: var(--fside);
     border-top: 1px solid var(--fbor);
+    color: var(--ffg);
+    font-family: var(--fserif);
   }
-  .frm-head .frm-dock button {
+  html.frm-on.no-app-tabbar .frm-dock { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html.frm-on.no-app-tabbar #app #scroll #reading { padding-bottom: calc(40px + var(--app-tabbar-h, 0px)); }
+  /* The site menu and the engine's own contents drawer take the whole screen. */
+  html.frm-on:has(.mobile-nav:not([hidden]), body.faith-toc-open) { --frm-dock-h: 0px; }
+  html.frm-on:has(.mobile-nav:not([hidden]), body.faith-toc-open) .frm-dock { display: none; }
+  html.frm-on .frm-head { padding-bottom: 8px; }
+  html.frm-on .frm-dock button {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -187,8 +219,8 @@
     text-align: center;
   }
   .frm-dock svg { width: 20px; height: 20px; }
-  .frm-head .frm-dock button[aria-pressed="true"] { color: var(--fhot); font-weight: 600; }
-  .frm-head :focus-visible, .frm-sheet :focus-visible { outline: 2px solid var(--fhot); outline-offset: 2px; }
+  html.frm-on .frm-dock button[aria-pressed="true"] { color: var(--fhot); font-weight: 600; }
+  .frm-head :focus-visible, .frm-sheet :focus-visible, .frm-dock :focus-visible { outline: 2px solid var(--fhot); outline-offset: 2px; }
 
   /* ── The text (mockup .fr-text, .fr-pair, .fr-hd, .fr-chip) ── */
   /* fr-reading-system.css and the reader skin pin the phone gutters with !important. */
@@ -493,7 +525,7 @@
   /* ── Tablet (mockup hw-ipad) ── */
   @media (min-width: 600px) {
     .frm-head-in, html.frm-on #reading { max-width: 700px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
-    .frm-head-in .frm-dock { margin-left: -20px; margin-right: -20px; }
+    html.frm-on .frm-dock { grid-template-columns: repeat(4, minmax(0, 175px)); justify-content: center; }
     .frm-panel, html.frm-on .fr-tt-modal .fr-tt-box { left: 50%; right: auto; width: 560px; margin-left: -280px; border: 1px solid var(--fbor); border-bottom: 0; }
   }
   /* ── Music while you read: the essays' audio player (.mo-player in
@@ -591,19 +623,23 @@
      music player drops by the tab bar's height and stays. All come back on
      the way up, on the header's own timing. */
   html.frm-on .app-tabbar,
+  html.frm-on .frm-dock,
   html.frm-on .eoy-bar,
   html.frm-on .frm-music { transition: transform var(--hdr-ms, 280ms) var(--hdr-ease, cubic-bezier(0.45, 0, 0.55, 1)); }
   html.frm-on:is(.mh-hide, .mh-mini, .fr-bar-hidden) .app-tabbar { transform: translateY(101%); }
+  html.frm-on:is(.mh-hide, .mh-mini, .fr-bar-hidden) .frm-dock { transform: translateY(calc(101% + var(--frm-tabbar-h, 0px))); }
   html.frm-on:is(.mh-hide, .mh-mini, .fr-bar-hidden) .eoy-bar { transform: translateY(calc(100% + var(--app-tabbar-h, 0px) + 32px)); }
   html.frm-on:is(.mh-hide, .mh-mini, .fr-bar-hidden) .frm-music { transform: translateY(var(--app-tabbar-h, 0px)); }
   /* Tabbing into a hidden bar brings it back, as focus does the header. */
   html.frm-on .app-tabbar:focus-within,
+  html.frm-on .frm-dock:focus-within,
   html.frm-on .eoy-bar:focus-within { transform: none; }
   /* Show toolbar sits above the music player while it plays. The tab bar
      and the year-end bar are off the screen whenever the button shows. */
   html.frm-on.frm-music-on .fr-read-restore:not(.fr-read-restore-sb) { bottom: calc(14px + var(--frm-music-h, 0px)); }
   @media (prefers-reduced-motion: reduce) {
     html.frm-on .app-tabbar,
+    html.frm-on .frm-dock,
     html.frm-on .eoy-bar,
     html.frm-on .frm-music { transition: none; }
   }

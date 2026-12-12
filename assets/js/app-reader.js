@@ -223,7 +223,16 @@
     .observe(bar, { childList: true });
   document.documentElement.classList.add("frm-on");
 
-  var q = function (sel) { return head.querySelector(sel); };
+  /* The dock stands at the foot of the screen, under the thumb, as the
+     reader's bar does on thefaithreceived.vercel.app (Stiven, 2026-12-05).
+     It is written in the header's markup above and moved out here: the
+     engine's toolbar slides away by a transform, and a fixed bar inside a
+     transformed box would ride up with it. app-reader.css stands it on the
+     tab bar and sends it away and back with the header. */
+  const dock = head.querySelector(".frm-dock");
+  document.body.appendChild(dock);
+
+  var q = function (sel) { return head.querySelector(sel) || dock.querySelector(sel); };
 
   function paintHead() {
     var t = text(byId("h1"));
@@ -554,7 +563,7 @@
     sheetTop();
     wrap.hidden = false;
     document.documentElement.classList.add("frm-sheet-open");
-    head.querySelectorAll(".frm-dock [data-frm-open]").forEach(function (d) {
+    dock.querySelectorAll("[data-frm-open]").forEach(function (d) {
       d.setAttribute("aria-pressed", String(d.getAttribute("data-frm-open") === key));
     });
     var cur = panel.querySelector(".frm-toc .on");
@@ -568,17 +577,19 @@
     fxHome();
     openKey = null;
     document.documentElement.classList.remove("frm-sheet-open");
-    head.querySelectorAll(".frm-dock [data-frm-open]").forEach(function (d) { d.setAttribute("aria-pressed", "false"); });
+    dock.querySelectorAll("[data-frm-open]").forEach(function (d) { d.setAttribute("aria-pressed", "false"); });
     if (opener && opener.focus) opener.focus({ preventScroll: true });
     opener = null;
   }
 
-  head.addEventListener("click", function (e) {
+  const onOpen = function (e) {
     var t = e.target.closest("[data-frm-open]");
     if (!t) return;
     var key = t.getAttribute("data-frm-open");
     if (openKey === key) shut(); else open(key, t);
-  });
+  };
+  head.addEventListener("click", onOpen);
+  dock.addEventListener("click", onOpen);
 
   wrap.addEventListener("click", function (e) {
     if (e.target.closest(".frm-scrim") || e.target.closest("[data-frm-close]")) { shut(); return; }
