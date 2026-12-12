@@ -62,6 +62,8 @@
     x: sv('<path d="M6 6l12 12M18 6 6 18"/>', 1.6),
     tick: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 1.8),
     music: sv('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'),
+    paras: sv('<path d="M4 5h16M4 9h11M4 15h16M4 19h9"/>'),
+    pin: sv('<path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2"/>'),
   };
 
   var work = "";
@@ -330,7 +332,8 @@
   }
 
   var arrival = window.__frmArrival;
-  var resumed = (function () {
+  var fromSaved = !!(arrival && arrival.saved);
+  var resumed = fromSaved ? String(arrival.saved.page) : (function () {
     if (!arrival || arrival.p || arrival.hash) return null;
     var e = lastRead();
     if (!e || e.top || e.page == null) return null;
@@ -339,9 +342,10 @@
   })();
   var resumeBox = q("[data-frm-resume]");
   var resumeAt = 0;
-  function hideResume() { if (!resumeBox.hidden) { resumeBox.hidden = true; } }
+  var noteTimer = 0;
+  function hideResume() { clearTimeout(noteTimer); if (!resumeBox.hidden) { resumeBox.hidden = true; } }
   if (resumed) {
-    q("[data-frm-resume-t]").textContent = "Back where you stopped, p. " + resumed + ".";
+    q("[data-frm-resume-t]").textContent = (fromSaved ? "Back at your saved place, p. " : "Back where you stopped, p. ") + resumed + ".";
     resumeBox.hidden = false;
     setTimeout(function () { resumeAt = scroll.scrollTop; }, 2500);
     scroll.addEventListener("scroll", function () {
@@ -356,6 +360,78 @@
     if (first) press(first);
     else scroll.scrollTop = 0;
   });
+
+  /* Save place (Tools): the reader's own mark, kept until they save again.
+     It holds the paragraph being read, the first one whose text reaches
+     below the header, and app-reader-early.js opens the work there next
+     time. The automatic place above still records every page turn; a saved
+     place wins over it. Kept on this device, like that one. */
+  var PLACES = "fr_saved_place";
+  function places() {
+    try { return JSON.parse(window.localStorage.getItem(PLACES) || "{}") || {}; } catch (e) { return {}; }
+  }
+  function rowInView() {
+    var line = headBottom() + 16;
+    return Array.prototype.find.call(document.querySelectorAll("#reading .row[id]:not(.rapp)"), function (r) {
+      return r.getClientRects().length && r.getBoundingClientRect().bottom > line;
+    }) || null;
+  }
+  function savedHere() {
+    var spot = workKey && places()[workKey];
+    var row = spot && rowInView();
+    return !!(row && row.id === spot.ref);
+  }
+  function savePlace() {
+    var row = rowInView();
+    var m = row && /^b(.+)-\d+$/.exec(row.id);
+    if (!m || !workKey) return null;
+    var folio = row.closest(".folio");
+    /* How far into a long paragraph the reader was, as a share of its height, so a new text size keeps the line. */
+    var box = row.getBoundingClientRect();
+    var at = box.height ? Math.min(1, Math.max(0, (headBottom() + 16 - box.top) / box.height)) : 0;
+    var spot = { ref: row.id, at: Math.round(at * 100) / 100, page: (folio && folio.getAttribute("data-page")) || m[1], ts: Date.now() };
+    var all = places();
+    all[workKey] = spot;
+    try { window.localStorage.setItem(PLACES, JSON.stringify(all)); } catch (e) { return null; }
+    return spot;
+  }
+  /* The engine lands an anchor measured from its own toolbar, which this
+     header replaces, so the saved paragraph arrives well down the screen.
+     Once the landing has held still, the paragraph is brought up under the
+     header, unless the reader has started moving. */
+  if (fromSaved) {
+    var moved = false;
+    var stop = function () { moved = true; };
+    ["touchstart", "wheel"].forEach(function (t) { scroll.addEventListener(t, stop, { passive: true, once: true }); });
+    document.addEventListener("keydown", stop, { once: true });
+    var lastY = null, still = 0, settleTries = 0;
+    (function settle() {
+      if (moved || touched || ++settleTries > 60) return;
+      var el = document.getElementById(arrival.saved.ref);
+      var y = el && el.getClientRects().length ? Math.round(el.getBoundingClientRect().top) : null;
+      still = y !== null && y === lastY ? still + 1 : 0;
+      lastY = y;
+      if (still < 3) { setTimeout(settle, 250); return; }
+      keepUntil = Date.now() + 3000;
+      showBar();
+      var into = Math.min(1, Math.max(0, Number(arrival.saved.at) || 0)) * el.getBoundingClientRect().height;
+      scroll.scrollTop += y + into - headBottom() - (into ? 16 : 14);
+      resumeAt = scroll.scrollTop;
+    })();
+  }
+
+  /* The answer to a press, in the resume line's place, without its button. */
+  function note(msg) {
+    q("[data-frm-resume-t]").textContent = msg;
+    q("[data-frm-resume-go]").hidden = true;
+    resumeBox.hidden = false;
+    showBar();
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(function () {
+      resumeBox.hidden = true;
+      q("[data-frm-resume-go]").hidden = false;
+    }, 4000);
+  }
 
   /* The original title and the printing's year: the citation record the
      reader's own Cite tool loads (read-tools.js), the same address, so the
@@ -506,6 +582,8 @@
     var keep = tool("x-keep");
     var kept = pressed(keep) || pressed(byId("rdKeep"));
     var flow = tool("x-flow");
+    var split = document.querySelector(".fr-tb-paras");
+    var here = savedHere();
     var b = function (act, icon, label, isPressed) {
       return '<button type="button" data-frm-tool="' + act + '"' + (isPressed !== undefined ? ' aria-pressed="' + isPressed + '"' : "") + ">" + icon + esc(label) + "</button>";
     };
@@ -515,10 +593,13 @@
       b("nb", I.search, "Research" + gateSuffix("tfr-research")) +
       b("x-ask", I.info, "Ask" + gateSuffix("ask")) +
       b("x-flow", I.pages, text(flow && flow.querySelector(".lb")) || "Pages") +
+      /* The desktop's Split paragraphs (faith-port-read-paragraphs.js), pressed for the phone. */
+      (split && !split.hidden ? b("paras", I.paras, "Split paragraphs", pressed(split)) : "") +
       b("x-theme", theme === "dark" ? I.moon : I.sun, { light: "Light", sepia: "Sepia", dark: "Dark" }[theme]) +
       b("x-tt", I.info, "AI Transparency") +
       b("x-link", I.link, "Copy link") +
       b("x-keep", kept ? I.markF : I.mark, kept ? "Bookmarked" : "Bookmark", kept) +
+      b("place", I.pin, here ? "Place saved" : "Save place") +
       b("x-report", I.flag, "Report") +
       (music.ok ? b("music", I.music, "Music") : "") +
       "</div>";
@@ -619,6 +700,18 @@
     if (!tb) return;
     var act = tb.getAttribute("data-frm-tool");
     if (act === "music") { shut(); music.open(); return; }
+    if (act === "paras") {
+      press(document.querySelector(".fr-tb-paras"));
+      render();
+      panel.querySelector('[data-frm-tool="paras"]').focus();
+      return;
+    }
+    if (act === "place") {
+      var spot = savePlace();
+      shut();
+      note(spot ? "Place saved, p. " + spot.page + ". The work opens here next time." : "This place could not be saved on this device.");
+      return;
+    }
     if (act === "lang") { press(tool("x-lang")); render(); panel.querySelector('[data-frm-tool="lang"]').focus(); return; }
     if (act === "x-theme" || act === "x-keep") {
       var wasKept = pressed(tool("x-keep")) || pressed(byId("rdKeep"));
@@ -695,6 +788,8 @@
      naming a passage keeps the passage the engine scrolled to. */
   var landed = 0;
   function land() {
+    /* A saved place keeps its own line (Save place), not the page's top. */
+    if (fromSaved) return;
     var m = /^#b(\d+)-0$/.exec(window.location.hash);
     if (window.location.hash && !m) return;
     var want = m ? +m[1] : +(new URLSearchParams(window.location.search).get("p") || 0);
