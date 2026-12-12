@@ -28421,7 +28421,9 @@
       "au": [
         "Zacharias Ursinus"
       ],
-      "era": [],
+      "era": [
+        "reformation"
+      ],
       "cover": "baker-017.webp",
       "cw": 170,
       "ch": 256,
@@ -36466,6 +36468,7 @@
         "Reformed"
       ],
       "au": [
+        "David Chytraeus",
         "Heinrich Bullinger",
         "Thomas Cartwright",
         "William Perkins",
@@ -91857,6 +91860,55 @@
       ]
     },
     {
+      "id": "reformers-008",
+      "s": "reformers",
+      "n": 8,
+      "t": "My Only Comfort",
+      "st": "The Heidelberg Catechism for Devotional Reading",
+      "by": [
+        "Zacharias Ursinus"
+      ],
+      "tr": [],
+      "cr": [
+        [
+          "Edited by",
+          [
+            "Amanda Martin"
+          ]
+        ]
+      ],
+      "y": 2024,
+      "isbn13": "9798887791135",
+      "works": [
+        {
+          "w": "rc-061-heidelberg-catechism-1563",
+          "c": "whole",
+          "r": "",
+          "l": "The Heidelberg Catechism"
+        }
+      ],
+      "kind": "translation",
+      "pub": "P&R Publishing",
+      "trad": [],
+      "au": [
+        "Zacharias Ursinus"
+      ],
+      "era": [
+        "reformation"
+      ],
+      "cover_src": "https://commondatastorage.googleapis.com/prpbooks%2Fimages%2Fcovers%2Flg%2F9798887791135.jpg",
+      "cover": "reformers-008.webp",
+      "cw": 240,
+      "ch": 348,
+      "tp": [
+        "de-fide",
+        "de-gratia",
+        "de-lege",
+        "de-sacramentis",
+        "de-oratione"
+      ]
+    },
+    {
       "id": "conc-001",
       "s": "conc",
       "n": 1,
@@ -93299,7 +93351,9 @@
       "au": [
         "Zacharias Ursinus"
       ],
-      "era": [],
+      "era": [
+        "reformation"
+      ],
       "cover": "ptr-001.webp",
       "cw": 240,
       "ch": 381,
