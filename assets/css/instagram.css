@@ -11,9 +11,7 @@
   gap: 32px;
 }
 .ig-head { text-align: center; display: grid; gap: 6px; }
-.ig-eyebrow,
-.ig-featured-kind,
-.ig-grid-label {
+.ig-featured-kind {
   font-family: var(--font-body);
   font-size: 12px;
   font-weight: 600;
@@ -75,7 +73,6 @@
 }
 .ig-item:focus-visible,
 .ig-featured-img:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
-.ig-empty { color: var(--color-muted); font-size: 15px; margin: 0; }
 
 .ig-links { display: grid; gap: 10px; }
 .ig-links .btn,
