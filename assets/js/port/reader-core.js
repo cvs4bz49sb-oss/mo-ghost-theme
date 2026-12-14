@@ -1120,7 +1120,7 @@ function blocks(t){
   // into the body line AND left it duplicated at the body's start — a head immediately
   // followed by a paragraph that OPENS with the same folded text loses the echoed prefix.
   for(let _i=0;_i<out.length-1;_i++){
-    if(out[_i].t!=="h")continue;
+    if(!out[_i]||out[_i].t!=="h")continue;   // null: the echo dropped by the turn before
     const nx=out[_i+1];if(!nx||nx.t!=="p"||!nx.raw)continue;
     const _fold=s=>String(s).toLowerCase().replace(/<[^>]+>/g,"").replace(/[^a-z0-9]/g,"");
     const hf=_fold(out[_i].h);if(hf.length<12)continue;
