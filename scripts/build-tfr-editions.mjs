@@ -150,6 +150,7 @@ for (const b of input.books || []) {
   if (b.set && !(clean(b.set.name) && Number.isInteger(b.set.vol) && b.set.vol >= 1 && (b.set.of == null || (Number.isInteger(b.set.of) && b.set.vol <= b.set.of)))) problems.push(`${where}: set needs name and vol (and of, unless the set is still being published)`);
   for (const e of b.era || []) if (!ERAS.has(e)) problems.push(`${where}: unknown era ${e}`);
   if (k === "s" && b.sub && !SUBS.has(b.sub)) problems.push(`${where}: a contemporary book's type must be biography, study or retelling`);
+  if (k !== "s" && b.sub && !(k === "t" && b.sub === "anthology")) problems.push(`${where}: only a translation can be an anthology`);
   if (b.family !== undefined && typeof b.family !== "boolean") problems.push(`${where}: family must be true or false`);
   const sc = [];
   for (const ref of b.sc || []) {
@@ -166,7 +167,8 @@ for (const b of input.books || []) {
     i13, u, c, cw: c ? b.cw : 0, ch: c ? b.ch : 0, w, k,
     ...(b.set ? { set: [clean(b.set.name), b.set.vol, b.set.of || 0] } : {}),
     ...(b.pub ? { pub: clean(b.pub) } : {}),
-    ...(k === "s" ? { sb: b.sub || "study" } : {}),
+    // sb: a contemporary book's type, or "anthology" for a translation that only gathers excerpts (Ian, 2026-12-14).
+    ...(k === "s" ? { sb: b.sub || "study" } : b.sub === "anthology" ? { sb: "anthology" } : {}),
     // fm: for children and families (the Children & Families filter).
     ...(b.family ? { fm: 1 } : {}),
     td: (b.trad || []).map(clean), er: b.era || [],
@@ -180,7 +182,7 @@ books.forEach((b, i) => b.w.forEach(([slug]) => (byWork[slug] ||= []).push(i)));
 
 const out = {
   v: 1,
-  note: `Built by scripts/build-tfr-editions.mjs from ${IN}. Do not edit by hand. Published translations of the library's works. Book keys: k kind (t translation, e edition of an English work, s contemporary), sb a contemporary book's type (biography, study, retelling), set [name, vol, of], pub publisher when not the series', td traditions, er eras, s series, n volume, t title, st subtitle, by authors, tr translators, y year, i13 ISBN-13, u Amazon link, c cover, w [work slug, coverage, which part, link label, reader page where the part begins (when it is inside a larger work)], sc Scripture ("book", "book.chapter" or "book.first-last"), tp topics (loci ids), au library authors the book serves (their author pages). byWork: work slug -> book indexes. bible: [slug, name, ot|nt|ap] for the books of the Bible the books treat, in canonical order. topics: [id, label, part] in loci order.`,
+  note: `Built by scripts/build-tfr-editions.mjs from ${IN}. Do not edit by hand. Published translations of the library's works. Book keys: k kind (t translation, e edition of an English work, s contemporary), sb a contemporary book's type (biography, study, retelling) or anthology on a translation of excerpts, set [name, vol, of], pub publisher when not the series', td traditions, er eras, s series, n volume, t title, st subtitle, by authors, tr translators, y year, i13 ISBN-13, u Amazon link, c cover, w [work slug, coverage, which part, link label, reader page where the part begins (when it is inside a larger work)], sc Scripture ("book", "book.chapter" or "book.first-last"), tp topics (loci ids), au library authors the book serves (their author pages). byWork: work slug -> book indexes. bible: [slug, name, ot|nt|ap] for the books of the Bible the books treat, in canonical order. topics: [id, label, part] in loci order.`,
   series,
   bible: [...usedBooks].map((k) => [k, BIBLE.get(k)]).sort((a, b) => a[1].i - b[1].i).map(([k, v]) => [k, v.name, v.i < 39 ? "ot" : v.i < 66 ? "nt" : "ap"]),
   topics: [...LOCI].filter(([id]) => usedTopics.has(id)).map(([id, [label, part]]) => [id, label, part]),

@@ -151,12 +151,14 @@
     const books = items("editions");
     const all = items("articles");
     const essays = all.filter((e) => !e.pod), pods = all.filter((e) => e.pod);
-    const trans = books.filter((b) => b.k !== "s"), studies = books.filter((b) => b.k === "s");
+    // Only a translation is a translation (Ian, 2026-12-14): an edition of an English work and an anthology of excerpts have their own groups.
+    const of = (k, anth) => books.filter((b) => b.k === k && (b.sb === "anthology") === anth);
+    const trans = of("t", false), eds = of("e", false), anths = of("t", true), studies = books.filter((b) => b.k === "s");
     const kinds = [["books", "Books", books.length], ["essays", "Essays", essays.length], ["pods", "Podcasts", pods.length]].filter((k) => k[2]);
     if (!kinds.length) return false;
     const grid = (h, list) => (list.length ? `<h4 class="fx-res-sub">${h}${count(list.length)}</h4><ul class="fx-bks">${list.map(cover).join("")}</ul>` : "");
     const panes = {
-      books: grid("Translations", trans) + grid("Studies", studies),
+      books: grid("Translations", trans) + grid("Editions", eds) + grid("Anthologies", anths) + grid("Studies", studies),
       essays: `<ul class="fx-rws">${essays.map((e) => row(e, e.a)).join("")}</ul>`,
       pods: `<ul class="fx-rws">${pods.map((e) => row(e, e.pod)).join("")}</ul>`,
     };
