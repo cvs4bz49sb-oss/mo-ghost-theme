@@ -9409,6 +9409,9 @@ html[data-theme="dark"] .article-content .inline-signup-success p {
   color: var(--color-muted);
 }
 .quote-card-dialog-status:empty { display: none; }
+/* Instagram Story card (article-story.js): the tall image sits centred at its own width, no side bars. */
+.ig-story-dialog { width: min(420px, calc(100vw - 32px)); }
+.ig-story-dialog .quote-card-dialog-preview img { width: auto; max-width: 100%; max-height: min(60dvh, 560px); margin: 0 auto; border: 0; background: none; }
 .quote-card-dialog-actions {
   display: flex;
   flex-wrap: wrap;
