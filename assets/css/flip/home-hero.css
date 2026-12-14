@@ -45,6 +45,18 @@ html.flip-2027 .hh .hh-circ, html.flip-2027 .hw .hw-circ {
   position: absolute; top: -6px; left: -10px; width: calc(100% + 20px); height: calc(100% + 12px);
   fill: none; stroke: var(--hh-orange); stroke-width: 1.2; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: .85
 }
+/* The latest post's tags as a running line under "Latest", the Journal issue first and brightest (as on the phone homepage). */
+html.flip-2027 .hh .hh-tags {
+  display: flex; flex-wrap: wrap; row-gap: 4px; margin: 14px 0 0 -1.6em; color: var(--hh-mute); clip-path: inset(0 0 0 1.6em);
+  font: 600 10.5px/1.5 var(--hh-ss); letter-spacing: .2em; text-transform: uppercase
+}
+html.flip-2027 .hh .hh-tags .card-topic-tag { position: relative; display: inline-block; margin: 0 0 0 1.6em; padding: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit }
+html.flip-2027 .hh .hh-tags .card-topic-tag::before { content: ""; position: absolute; left: calc(-.9em - 1.5px); top: calc(50% - 1.5px); width: 3px; height: 3px; margin: 0; border-radius: 50%; background: var(--hh-terra) }
+html.flip-2027 .hh .hh-tags .card-topic-tag:is([data-tag-slug^="author-"], [data-tag-slug="featured"], [data-tag-slug="uncategorized"]) { display: none }
+html.flip-2027 .hh .hh-tags .card-topic-tag:is([data-tag-slug^="spring-"], [data-tag-slug^="summer-"], [data-tag-slug^="fall-"], [data-tag-slug^="winter-"], [data-tag-slug^="issue-"]) { order: -2; color: var(--hh-ink) }
+html.flip-2027 .hh .hh-tags .card-topic-tag[data-tag-slug="journal"] { order: -1; color: var(--hh-ink) }
+html.flip-2027 .hh .hh-tags:has(.card-topic-tag:is([data-tag-slug^="spring-"], [data-tag-slug^="summer-"], [data-tag-slug^="fall-"], [data-tag-slug^="winter-"], [data-tag-slug^="issue-"])) .card-topic-tag[data-tag-slug="journal"] { margin-left: .55em }
+html.flip-2027 .hh .hh-tags:has(.card-topic-tag:is([data-tag-slug^="spring-"], [data-tag-slug^="summer-"], [data-tag-slug^="fall-"], [data-tag-slug^="winter-"], [data-tag-slug^="issue-"])) .card-topic-tag[data-tag-slug="journal"]::before { content: none }
 html.flip-2027 .hh .hh-t { margin: 10px 0 0; padding: 0; color: var(--hh-ink); font: 400 34px/1.1 var(--hh-fell) }
 html.flip-2027 .hh .hh-by { display: block; margin-top: 8px; color: var(--hh-mute); font: 400 13.5px/1.4 var(--hh-ss) }
 html.flip-2027 .hh .hh-by .byline-author { font-style: normal }
