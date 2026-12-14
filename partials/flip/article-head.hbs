@@ -100,11 +100,23 @@
       <svg class="ah-sun-i" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg>
     </button>
   </div>
-  {{!-- Phones: Share Essay on a line of its own under the action row (Ian, Dec 14). The share sheet, or Copy link where there is none (js/article-share.js). --}}
+  {{!-- Phones: Share Essay on a line of its own under the action row (Ian, Dec 14). It opens a sheet with the desktop share rail's
+       four choices, X, Facebook, Email and Instagram Story, run by the same scripts (js/article-share.js, js/article-story.js). --}}
   <div class="ah-share">
     <button class="ah-act" type="button" data-share-essay data-hm-goal="share" data-share-title="{{title}}" data-share-url="{{url absolute="true"}}">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V4m-4 4 4-4 4 4M6 11v9h12v-9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Share Essay</span>
     </button>
+    <dialog class="quote-card-dialog ah-share-sheet" aria-label="Share this essay">
+      <div class="quote-card-dialog-inner">
+        <div class="ah-share-list" data-share data-share-title="{{title}}" data-share-url="{{url absolute="true"}}">
+          <a class="ah-share-opt" data-share-target="x" href="#" target="_blank" rel="noopener"><span class="share-btn" aria-hidden="true">X</span>X</a>
+          <a class="ah-share-opt" data-share-target="facebook" href="#" target="_blank" rel="noopener"><span class="share-btn" aria-hidden="true">f</span>Facebook</a>
+          <a class="ah-share-opt" data-share-target="email" href="#"><span class="share-btn" aria-hidden="true">@</span>Email</a>
+          <button class="ah-share-opt" type="button" {{> "ig-story-attrs"}}><span class="share-btn share-btn--ig" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></span>Instagram Story</button>
+        </div>
+        <div class="quote-card-dialog-actions"><button type="button" class="btn quote-card-close" data-share-close>Close</button></div>
+      </div>
+    </dialog>
   </div>
 </div>
