@@ -72,22 +72,19 @@
     for (let i = 0; i < boxes.length; i++) init(boxes[i]);
   }
 
-  // Share Essay (phones, flip article head): the share sheet, or the link
-  // copied where the browser has none.
+  // Share Essay (phones, flip article head): a sheet with the desktop
+  // rail's four choices. ready() fills its links like the rail's (it is a
+  // [data-share] box too); picking one closes the sheet.
   document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-share-essay]');
-    if (!btn) return;
-    const title = btn.getAttribute('data-share-title') || document.title;
-    const url = btn.getAttribute('data-share-url') || window.location.href;
-    if (navigator.share) {
-      const author = readAuthor();
-      const text = author ? `${title}\n\nby ${author} at Mere Orthodoxy` : title;
-      navigator.share({ title, text, url }).catch(() => { /* dismissed */ });
+    const open = e.target.closest('[data-share-essay]');
+    if (open) {
+      const sheet = open.parentElement.querySelector('.ah-share-sheet');
+      if (sheet && !sheet.open) sheet.showModal();
       return;
     }
-    const label = btn.querySelector('span');
-    if (!navigator.clipboard) return;
-    navigator.clipboard.writeText(url).then(() => { if (label) label.textContent = 'Link copied'; }).catch(() => {});
+    const sheet = e.target.closest('.ah-share-sheet');
+    if (!sheet) return;
+    if (e.target === sheet || e.target.closest('[data-share-close], [data-share-target], [data-ig-story]')) sheet.close();
   });
 
   if (document.readyState === 'loading') {

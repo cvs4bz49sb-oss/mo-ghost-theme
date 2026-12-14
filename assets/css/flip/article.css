@@ -332,3 +332,11 @@ html.flip-2027 body.post-template .ah-page .ah-buy:not([hidden]) + .ah-acts { ma
    where the share rail sits beside the essay. */
 html.flip-2027 body.post-template .ah-page .ah-share { display: none }
 @media (max-width: 840px) { html.flip-2027 body.post-template .ah-page .ah-share { display: flex; box-sizing: border-box; margin: 0 24px; padding: 4px 0 } }
+/* The Share Essay sheet: the share rail's circles, each with its name, one per row. */
+html.flip-2027 body.post-template .ah-share-sheet .ah-share-list { display: grid; gap: 4px }
+html.flip-2027 body.post-template .ah-share-sheet .ah-share-opt {
+  display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--color-dark); font: 600 16px/1.2 var(--font-body); text-align: left; text-decoration: none
+}
+html.flip-2027 body.post-template .ah-share-sheet .ah-share-opt .share-btn { flex: none; pointer-events: none }
+html.flip-2027 body.post-template .ah-share-sheet .quote-card-dialog-actions { margin-top: 16px }
