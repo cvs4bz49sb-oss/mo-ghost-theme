@@ -227,6 +227,8 @@ html.flip-2027 body.post-template .article-body .article-content > p.ah-first::f
     linear-gradient(0deg, rgba(26, 22, 19, .9) 0%, rgba(26, 22, 19, 0) 30%),
     linear-gradient(180deg, rgba(26, 22, 19, .45) 0%, rgba(26, 22, 19, 0) 18%) }
   html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-cap { right: 380px }
+  /* Book reviews: no spires over the blurred cover (Ian, Dec 14: "looks bad on book reviews"). */
+  html.flip-2027 body.post-template .ah-page .ah--cover:has(.ah-fig) .ah-spires { display: none }
 }
 /* Phones: the same full-width image and dense gradient as desktop (Ian, Dec 9: "I want the same full width dense
    gradient on mobile"). Photos fill the band, dark from the foot, the headline block low over the darkest part. Book
