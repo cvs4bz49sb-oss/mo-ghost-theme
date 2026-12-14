@@ -36,7 +36,13 @@
   function adopt() {
     ws = document.getElementById("fra-workspace");
     if (!ws) return false;
-    if (ws.parentElement !== slot) slot.appendChild(ws);
+    if (ws.parentElement !== slot) {
+      slot.appendChild(ws);
+      // The engine opened as a dialog over the page and marked the rest of <body> inert, <main> included, which now
+      // holds the panel, so nothing could be clicked. Ask it to lay itself out again: ask-workspace.js treats a panel
+      // outside <body> as part of the page and lifts the inert marks it set.
+      window.dispatchEvent(new Event("fr-ask-relayout"));
+    }
     if (plate.parentElement !== ws) ws.insertBefore(plate, ws.firstChild);
     if (side.parentElement !== ws) ws.appendChild(side);
     html.classList.add("fx-ask-in-page");
