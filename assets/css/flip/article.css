@@ -328,3 +328,7 @@ html.flip-2027 body.post-template .ah-page .ah-buy { display: flex; flex-wrap: w
 html.flip-2027 body.post-template .ah-page .ah-buy[hidden] { display: none }
 html.flip-2027 body.post-template .ah-page .ah-buy:not([hidden]) + .ah-acts { margin-top: 0 }
 @media (max-width: 840px) { html.flip-2027 body.post-template .ah-page .ah-buy { margin-left: 24px; margin-right: 24px } }
+/* Phones: Share Essay on its own line under the action row, in its type, no rules of its own. Hidden on desktop,
+   where the share rail sits beside the essay. */
+html.flip-2027 body.post-template .ah-page .ah-share { display: none }
+@media (max-width: 840px) { html.flip-2027 body.post-template .ah-page .ah-share { display: flex; box-sizing: border-box; margin: 0 24px; padding: 4px 0 } }
