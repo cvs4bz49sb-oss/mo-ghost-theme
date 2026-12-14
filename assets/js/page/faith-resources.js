@@ -293,7 +293,7 @@
   let edP = null;
   // A fingerprint of editions.json, stamped by scripts/build-tfr-editions.mjs. Ghost's ?v= stopped changing on deploy (Ian, 2026-12-08:
   // the Books tab showed last night's 1,354 books), and the CDN and browsers key the file on ?v= alone.
-  const ED_V = "ace0a03fa021b2c7";
+  const ED_V = "03ff60bc824fc858";
   function loadEditions() {
     if (!edP) {
       const path = "/assets/data/faith-received/editions.json";
@@ -334,7 +334,8 @@
     let state = blank();
     let data = null;
     // Biographies are their own kind in the filter (Ian, 2026-12-09: "Biography needs to be a filter too"); a ?es=biography link still works.
-    const KIND = [["t", "Translations"], ["e", "Editions"], ["b", "Biographies"], ["s", "Contemporary"]];
+    // Anthologies of excerpts are not translations of the works they quote (Ian, 2026-12-14).
+    const KIND = [["t", "Translations"], ["e", "Editions"], ["a", "Anthologies"], ["b", "Biographies"], ["s", "Contemporary"]];
     const FORMAT = [["single", "Single volumes"], ["set", "Sets"]];
     // A contemporary book's type (Ian, 2026-12-07: "break down translations from contemporary (even biography)").
     const SUB = [["biography", "Biographies"], ["study", "Studies"], ["retelling", "Retellings"]];
@@ -358,13 +359,13 @@
     // A book's Scripture and topics as words, so a search for "Hebrews" or "Baptism" finds the books on them.
     const tagWords = (b) => [...(b.sc || []).map((r) => ((data.bible || []).find((x) => x[0] === r.split(".")[0]) || [])[1]), ...(b.tp || []).map((t) => ((data.topics || []).find((x) => x[0] === t) || [])[1]), ...(b.au || [])].filter(Boolean).join(" ");
     const seriesOf = (b) => { const s = data.series[b.s]; return s && !s.bucket && (s.series || (s.t !== s.p && s.t !== houseOf(s.p))) ? s.t : ""; };
-    const kindOf = (b) => (b.k === "s" && b.sb === "biography" ? "b" : b.k || "t");
+    const kindOf = (b) => (b.k === "s" && b.sb === "biography" ? "b" : b.sb === "anthology" ? "a" : b.k || "t");
     const eraRank = (b) => Math.min(...(b.er || []).map((e) => ERA_RANK[e]).filter((n) => n !== undefined), 99);
 
     function card(b, ts, h) {
       const href = safeUrl(b.u);
       const s = data.series[b.s];
-      const vol = [s ? (s.num === false ? s.short : `${s.short} ${b.n}`) : "", b.set ? `Volume ${b.set[1]}${b.set[2] ? ` of ${b.set[2]}` : ""}` : "", b.fm === 1 ? "Children's" : b.k === "s" ? SUB_ONE[b.sb] || "" : ""].filter(Boolean).join(" · ");
+      const vol = [s ? (s.num === false ? s.short : `${s.short} ${b.n}`) : "", b.set ? `Volume ${b.set[1]}${b.set[2] ? ` of ${b.set[2]}` : ""}` : "", b.fm === 1 ? "Children's" : b.k === "s" ? SUB_ONE[b.sb] || "" : b.sb === "anthology" ? "Anthology" : ""].filter(Boolean).join(" · ");
       const cover = b.c
         ? `<a class="fr-ed-cover" href="${esc(href)}" target="_blank" rel="${relOf(href)}" tabindex="-1" aria-hidden="true"><img src="${esc(asset(b.c))}" width="${Number(b.cw)}" height="${Number(b.ch)}" alt="" loading="lazy" decoding="async"></a>`
         : "";
