@@ -8,7 +8,7 @@
 //    are exempt from this rule only because every include of them is checked.
 // 2. The staff test lives only in partials/flip/new.hbs: no other file may
 //    compare @member.email, and no other file may hold three or more of the
-//    five staff addresses.
+//    staff preview addresses.
 //
 // Run with --self-test to prove each rule fails on a bad sample.
 import { readFileSync, readdirSync } from 'node:fs';
@@ -16,7 +16,7 @@ import { join, relative } from 'node:path';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const SWITCH = 'partials/flip/new.hbs';
-const STAFF = ['ian', 'mark', 'jake', 'nadya', 'leith'].map((n) => `${n}@mereorthodoxy.com`);
+const STAFF = [...['ian', 'mark', 'jake', 'nadya', 'leith'].map((n) => `${n}@mereorthodoxy.com`), 'stivenpeter@gmail.com'];
 const SKIP_DIRS = new Set(['node_modules', '.git', 'built', 'audits', 'docs']);
 
 const OPEN = /\{\{~?#>\s*"?flip\/new"?\s*~?\}\}/g;
