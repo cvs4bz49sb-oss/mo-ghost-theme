@@ -48,7 +48,6 @@
   const local = (u) => new Date(u.getUTCFullYear(), u.getUTCMonth(), u.getUTCDate(), 12);
   const easter = (y) => local(CS.easter(y));
   const advent = (y) => local(CS.adventSunday(y));
-  const COLOR_WORD = { violet: "violet", rose: "rose", gold: "white and gold", green: "green", red: "red", passion: "red" };
   const SEG_COLOR = { Advent: "violet", Christmas: "gold", Epiphany: "green", Lent: "violet", "Holy Week": "passion", Easter: "gold", Pentecost: "red", "Ordinary Time": "green" };
   // One painting per season (two in Ordinary Time, alternating by week): file, width, height, caption, alt.
   const ART = {
@@ -100,7 +99,7 @@
     const wk = Math.floor((today - Y.cur.start) / 864e5 / 7) + 1;
     const dayN = Math.floor((today - Y.cur.start) / 864e5) + 1;
     const label = S.day || (["Christmas", "Holy Week"].includes(Y.cur.name) ? `Day ${dayN}` : `Week ${wk}`);
-    $("[data-fdl-yk]").innerHTML = `<b>${esc(label)}</b> · The liturgical color is ${COLOR_WORD[S.color]}.`;
+    $("[data-fdl-yk]").innerHTML = `<b>${esc(label)}</b>`;
     const oneDay = Y.cur.end - Y.cur.start < 2 * 864e5;
     const began = oneDay ? " is today" : iso(Y.cur.start) === tIso ? " begins today" : ` began ${longDate(Y.cur.start)}`;
     $("[data-fdl-yl]").textContent = `${Y.cur.name}${began}. ${Y.next.name} begins ${longDate(Y.next.start)}.`;
