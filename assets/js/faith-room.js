@@ -358,9 +358,16 @@
   const corpus = isAll ? null : window.MOCorpora.get(collectionId);
   root.innerHTML = '<p class="faith-room-status">Loading the collection&hellip;</p>';
 
+  // The whole library's own total, the figure the TFR home prints (faith-landing-counts.js): every entry of the seven
+  // catalogues, the creeds and Migne's apparatus included (Ian, Dec 14: "19,976", one number everywhere). Shown only
+  // when nothing narrows the list; a filtered view counts what it shows.
+  let wholeTotal = 0;
   const source = isAll
-    ? Promise.all(ALL.map((id) => window.MOFaithCatalogue.load(id).catch(() => [])))
-        .then((sets) => sets.flat())
+    ? Promise.all(ALL.concat("confessions").map((id) => window.MOFaithCatalogue.load(id).catch(() => [])))
+        .then((sets) => {
+          if (sets.every((ws) => ws && ws.length)) wholeTotal = sets.reduce((n, ws) => n + ws.length, 0);
+          return sets.slice(0, -1).flat();
+        })
     : Promise.all([
       window.MOFaithCatalogue.load(collectionId),
       shelfTradition
@@ -1723,6 +1730,9 @@
     // One library: English editions are counted as works (MOFaithCatalogue.countLabel adds "+ N English editions").
     const oneCount = (list) => `${list.length.toLocaleString()} ${nounOf(list.length)}`;
     let counted = `${oneCount(scoped)}${matching} in ${escapeHtml(label)}${within}`;
+    if (isAll && wholeTotal && !q && !letter && !onShelf && !party && !scans && facet.length === works.length && label === "the whole library") {
+      counted = `${wholeTotal.toLocaleString()} works in the whole library`;
+    }
     if (party === ASSEMBLY && rosterState !== "ready") counted = "";
     if (onGrid) {
       const shelved = new Set();
