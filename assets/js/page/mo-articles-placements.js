@@ -94,7 +94,7 @@
   /* Published translations of the work (editions.json, scripts/build-tfr-editions.mjs). 2027 design only until the flip. Each row is
      the book on Amazon, its whole cover, the series and volume, and how much of this work it translates. */
   let edP = null;
-  const ED_V = "ace0a03fa021b2c7";
+  const ED_V = "03ff60bc824fc858";
   const editions = () => {
     if (!edP) {
       const p = "/assets/data/faith-received/editions.json";
@@ -117,7 +117,7 @@
       id: b.id, t: b.t, u: b.u, a: s ? (s.num === false ? s.short : `${s.short} ${b.n}`) : "", d: b.y ? String(b.y) : "", why: [why, ...tr].filter(Boolean).join(" · "),
       img: b.c ? absAsset(b.c) : "", cover: true, cw: b.cw, ch: b.ch, via: AMAZON.test(b.u) ? "Amazon" : b.pub || (s && s.p) || "the publisher", sp: AMAZON.test(b.u),
       // the 2027 Research panel's cover grid: translation or study, and the name under the cover
-      k: b.k, who: (b.by.length ? b.by : b.tr).join(", "), y: b.y || "",
+      k: b.k, sb: b.sb, who: (b.by.length ? b.by : b.tr).join(", "), y: b.y || "",
     };
   }
   /* Books by Scripture and topic (Ian, 2026-12-07: "indexed by scripture and topic too, not just works"). A book's sc refs are
@@ -146,7 +146,7 @@
   const SUB_WHY = { biography: "Biography", study: "Study", retelling: "Retelling" };
   function booksOnAuthor(d, name) {
     return d.books.filter((b) => (b.au || []).includes(name)).sort((x, y) => (x.k === "s") - (y.k === "s") || x.t.localeCompare(y.t))
-      .map((b) => bookItem(d, b, b.fm === 1 ? "Children's" : KIND_WHY[b.k] || SUB_WHY[b.sb] || ""));
+      .map((b) => bookItem(d, b, b.fm === 1 ? "Children's" : b.sb === "anthology" ? "Anthology" : KIND_WHY[b.k] || SUB_WHY[b.sb] || ""));
   }
   function booksOnTopic(d, id) {
     return d.books.map((b) => [(b.tp || []).indexOf(id), b]).filter(([i]) => i >= 0).sort((x, y) => x[0] - y[0] || x[1].t.localeCompare(y[1].t)).map(([, b]) => bookItem(d, b, ""));

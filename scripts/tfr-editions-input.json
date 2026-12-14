@@ -14016,6 +14016,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "English Divines",
         "Lutheran",
@@ -28226,6 +28227,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Greek Fathers"
       ],
@@ -28273,6 +28275,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Latin Fathers"
       ],
@@ -34875,6 +34878,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -34935,6 +34939,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Lutheran",
         "Reformed"
@@ -35004,6 +35009,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Reformed"
       ],
@@ -35062,6 +35068,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "English Divines"
       ],
@@ -35131,6 +35138,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Lutheran",
         "Reformed"
@@ -35201,6 +35209,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Reformed"
       ],
@@ -35270,6 +35279,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "English Divines",
         "Lutheran"
@@ -35342,6 +35352,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Lutheran",
         "Reformed"
@@ -35396,6 +35407,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Reformed"
       ],
@@ -35458,6 +35470,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Lutheran",
         "Reformed"
@@ -35537,6 +35550,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Lutheran",
         "Reformed"
@@ -35608,6 +35622,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Reformed"
       ],
@@ -35674,6 +35689,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Lutheran",
         "Reformed"
@@ -35744,6 +35760,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Lutheran",
         "Reformed"
@@ -35817,6 +35834,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "English Divines",
         "Reformed"
@@ -35888,6 +35906,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Lutheran",
         "Reformed"
@@ -35960,6 +35979,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Lutheran",
         "Reformed"
@@ -36030,6 +36050,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Lutheran",
         "Reformed"
@@ -36101,6 +36122,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "English Divines",
         "Reformed"
@@ -36170,6 +36192,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Lutheran",
         "Reformed"
@@ -36240,6 +36263,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Lutheran",
         "Reformed"
@@ -36315,6 +36339,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Lutheran",
         "Reformed"
@@ -36390,6 +36415,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "Reformed"
       ],
@@ -36463,6 +36489,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "trad": [
         "English Divines",
         "Reformed"
@@ -36526,6 +36553,7 @@
         "vol": 1,
         "of": 5
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -36584,6 +36612,7 @@
         "vol": 2,
         "of": 5
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers"
       ],
@@ -36632,6 +36661,7 @@
         "vol": 3,
         "of": 5
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers"
       ],
@@ -36687,6 +36717,7 @@
         "vol": 4,
         "of": 5
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -36737,6 +36768,7 @@
         "vol": 5,
         "of": 5
       },
+      "sub": "anthology",
       "trad": [
         "Latin Fathers"
       ],
@@ -40619,6 +40651,7 @@
       "isbn13": "9780830834310",
       "works": [],
       "kind": "translation",
+      "sub": "anthology",
       "pub": "IVP Formatio",
       "trad": [],
       "au": [],
@@ -40653,6 +40686,7 @@
       "isbn13": "9780830835560",
       "works": [],
       "kind": "translation",
+      "sub": "anthology",
       "pub": "IVP Formatio",
       "trad": [],
       "au": [],
@@ -40687,6 +40721,7 @@
       "isbn13": "9780830835287",
       "works": [],
       "kind": "translation",
+      "sub": "anthology",
       "pub": "IVP Formatio",
       "trad": [],
       "au": [],
@@ -48877,6 +48912,7 @@
         "vol": 1,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -48952,6 +48988,7 @@
         "vol": 2,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -49031,6 +49068,7 @@
         "vol": 3,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -49114,6 +49152,7 @@
         "vol": 4,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -49177,6 +49216,7 @@
         "vol": 5,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Latin Fathers"
       ],
@@ -49258,6 +49298,7 @@
         "vol": 6,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -49337,6 +49378,7 @@
         "vol": 7,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -49418,6 +49460,7 @@
         "vol": 8,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -49496,6 +49539,7 @@
         "vol": 9,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -49576,6 +49620,7 @@
         "vol": 10,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -49646,6 +49691,7 @@
         "vol": 11,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -49716,6 +49762,7 @@
         "vol": 12,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -49792,6 +49839,7 @@
         "vol": 13,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -49868,6 +49916,7 @@
         "vol": 14,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -49936,6 +49985,7 @@
         "vol": 15,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Latin Fathers"
       ],
@@ -50015,6 +50065,7 @@
         "vol": 16,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -50092,6 +50143,7 @@
         "vol": 17,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -50144,6 +50196,7 @@
         "vol": 18,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [],
       "au": [
         "Augustine of Hippo",
@@ -50214,6 +50267,7 @@
         "vol": 19,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -50290,6 +50344,7 @@
         "vol": 20,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -50360,6 +50415,7 @@
         "vol": 21,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -50427,6 +50483,7 @@
         "vol": 22,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -50500,6 +50557,7 @@
         "vol": 23,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -50577,6 +50635,7 @@
         "vol": 24,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -50657,6 +50716,7 @@
         "vol": 25,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -50738,6 +50798,7 @@
         "vol": 26,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -50818,6 +50879,7 @@
         "vol": 27,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers"
       ],
@@ -50880,6 +50942,7 @@
         "vol": 28,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Latin Fathers"
       ],
@@ -50960,6 +51023,7 @@
         "vol": 29,
         "of": 29
       },
+      "sub": "anthology",
       "trad": [
         "Greek Fathers",
         "Latin Fathers"
@@ -97210,6 +97274,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "pub": "St Vladimir's Seminary Press",
       "trad": [
         "Greek Fathers"
@@ -97815,6 +97880,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "pub": "Holy Cross Orthodox Press",
       "trad": [
         "Greek Fathers"
@@ -97863,6 +97929,7 @@
         }
       ],
       "kind": "translation",
+      "sub": "anthology",
       "pub": "Holy Cross Orthodox Press",
       "trad": [
         "Greek Fathers"
