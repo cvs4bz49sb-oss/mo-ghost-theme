@@ -142,6 +142,12 @@
                         <svg class="app-only app-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14.5 3v4.5H19"/><path d="M12 10.5v6M9.5 14l2.5 2.5 2.5-2.5"/></svg>
                         <span class="article-pdf-label">Download PDF</span>
                     </a>
+                    {{!-- Instagram Story image. Borrows the PDF button's look; article-pdf.js binds [data-article-pdf] only. --}}
+                    <button class="article-pdf article-story" type="button" {{> "ig-story-attrs"}} aria-label="Share to Instagram Stories">
+                        <svg class="article-pdf-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
+                        <svg class="app-only app-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
+                        <span class="article-pdf-label">Instagram Story</span>
+                    </button>
                     {{#if @custom.gift_worker_url}}
                     <button class="article-gift" type="button" data-hm-goal="gift-essay"
                             data-article-gift
@@ -217,6 +223,7 @@
                         <a class="share-btn" data-share-target="x" href="#" target="_blank" rel="noopener" title="Share on X" aria-label="Share on X">X</a>
                         <a class="share-btn" data-share-target="facebook" href="#" target="_blank" rel="noopener" title="Share on Facebook" aria-label="Share on Facebook">f</a>
                         <a class="share-btn" data-share-target="email" href="#" title="Email this essay" aria-label="Email">@</a>
+                        <button class="share-btn share-btn--ig" type="button" {{> "ig-story-attrs"}} title="Share to Instagram Stories" aria-label="Share to Instagram Stories"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></button>
                     </div>
                 </div>
             </aside>
@@ -472,7 +479,7 @@
 
 {{!-- Post bundle: toc, related, post-gate, article-audio,
      article-bookmark, article-pdf, article-gift, article-share --}}
-<script src="{{asset "built/post.min.js"}}&amp;frv=6efdee51469ed62d"></script>
+<script src="{{asset "built/post.min.js"}}&amp;frv=2bb69d1aa0166fc8"></script>
 <script src="{{asset "js/page/legacy-donation-strip.js"}}"></script>
 <script src="{{asset "js/app-essay.js"}}" defer></script>
 {{#> flip/new}}<script src="/assets/js/flip/article.js?v=7fd8803ba3cb143a" defer></script>{{/flip/new}}
