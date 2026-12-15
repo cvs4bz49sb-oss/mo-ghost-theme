@@ -974,8 +974,8 @@ function draftId(v = S.variant) {
   if (typeof have === "string" && have) return have;
   const fresh = newDraftId(); putSetting(draftKey(v), fresh, true); return fresh;
 }
-function resetDrafts(variant) {
-  for (const v of variant ? [variant] : ["free", "paid"]) putSetting(draftKey(v), newDraftId(), true);
+function resetDrafts(variant, idFor = newDraftId) {
+  for (const v of variant ? [variant] : ["free", "paid"]) putSetting(draftKey(v), idFor(v), true);
   if (!variant) putSetting("mo:kit:prefs", { ...(S.settings["mo:kit:prefs"] || {}), criteria: [] }, true);
   if (S.kit) { S.kit.link = null; S.kit.linkFor = null; S.kit.result = null; S.kit.error = null; if (!variant) S.kit.criteria = []; }
 }
@@ -2584,8 +2584,8 @@ function notesSummary(html) {
 const longDate = day => dayDate(day).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 /**
  * A week to a Digest: { send, issue, essays: [Ghost posts], podcasts: [{ label, episode }], title, subject, preheader,
- * letter, more, ps, signature }. The rest (the year-end box, which sections show, their order) is the last Digest's; the sponsors
- * and CTAs are the ones scheduled for the day. Returns { content, notes }.
+ * letter, more, ps, signature, sponsors: { sponsorTop, sponsorBottom }, each an ad or null for none }. The rest (the year-end box, which
+ * sections show, their order) is the last Digest's; the CTAs are the ones scheduled for the day. Returns { content, notes }.
  */
 async function makeDigest(w) {
   await loaded();
@@ -2597,12 +2597,15 @@ async function makeDigest(w) {
   setLetter(c, w);
   if (!sign(c, w.signature)) c.sections = { ...c.sections, signature: false };
   const [placed] = await Promise.all([pullPlaces(c), liveFields(c)]);
+  for (const place of ["sponsorTop", "sponsorBottom"]) {
+    const ad = w.sponsors[place];
+    if (ad) c[place] = sponsorFields(ad);
+    c.sections = { ...c.sections, [place]: !!ad };
+  }
   const notes = placed.bad ? placed.lines : [], order = fullOrder(c);
-  for (const place of Object.keys(PLACES)) {
-    const key = place.startsWith("sponsor") ? place : "membership";
-    if (placed.bad || c.sections[key] === false || !order.includes(key) || scheduledIn(S.settings, place, w.send).length) continue;
-    const now = [c[place]?.name, plain(c[place]?.headline)].filter(Boolean).join(" · ");
-    notes.push(`Nothing is scheduled for the ${PLACES[place].label.toLowerCase()} (${PLACES[place].who}). It still has ${dot(now || "last week's")}`);
+  for (const place of ["membership", "memberThanks"]) {
+    if (placed.bad || c.sections.membership === false || !order.includes("membership") || scheduledIn(S.settings, place, w.send).length) continue;
+    notes.push(`Nothing is scheduled for the ${PLACES[place].label.toLowerCase()} (${PLACES[place].who}). It still has ${dot(plain(c[place]?.headline) || "last week's")}`);
   }
   return { content: c, notes };
 }
@@ -2611,24 +2614,54 @@ async function drawDigest(c, paid) {
   const html = await buildHtml(c, { isMember: paid, ...S.style }, { preheader: autoPre(c) }), size = kb(html);
   return { html, kb: size, over: size > CLIP_KB, checks: checks(c, { paid, size, subject: autoSubject(c), podWarnings: [] }) };
 }
+const holdsDay = day => kindOf(S.content) === "digest" && S.content.dateStr === longDate(day);
+// A week's Kit drafts: the Email Builder's while it has that Digest, else ids made from the day, so the week finds its own
+// broadcasts again and never makes a second pair.
+const weekDraft = (day, v) => `digest-${day}-${v}`;
+const digestDraft = (day, v) => (holdsDay(day) && S.settings[draftKey(v)]) || weekDraft(day, v);
+// A short key for what a Digest says. The year-end figure and the Faith Received picks change by themselves, and block ids
+// are new each time the letter is set, so none of those count.
+function digestKey(c) {
+  const { yearEnd, tfrSpotlight, layouts, ...all } = normalize(c), ids = (all.customBlocks || []).map(b => b.id);
+  const x = JSON.parse(ids.reduce((s, id, i) => s.replaceAll(JSON.stringify(id), `"block ${i}"`), JSON.stringify(all)));
+  x.sections = Object.fromEntries(Object.entries(x.sections || {}).filter(([k]) => !k.startsWith("b_")));
+  x.sectionOrder = fullOrder(x);
+  const text = JSON.stringify(x, (_, v) => v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v);
+  let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) { const n = text.charCodeAt(i); a = Math.imul(a ^ n, 2654435761); b = Math.imul(b ^ n, 1597334677); }
+  return (a >>> 0).toString(36) + (b >>> 0).toString(36);
+}
 /** Put a Digest in the Email Builder. The email there is saved to History first; another issue gets its own Kit drafts, with no audience picked. */
 async function openDigest(c) {
   await reread();
-  const was = S.content, same = kindOf(was) === "digest" && was.dateStr === c.dateStr;
+  const was = S.content, { day } = digestDay(c), same = holdsDay(day);
   if (meaningful(was) && !S.versions.some(v => JSON.stringify(v.content) === JSON.stringify(was))) {
     await api("/digest/versions", { method: "POST", body: { content: clone(was), label: null } });
     S.versions = shapeVersions((await api("/digest/versions?full=1&limit=25")).versions);
   }
-  if (!same) resetDrafts();
+  if (!same) resetDrafts(null, v => weekDraft(day, v));
   if (S.kit) { S.kit.subjectTouched = false; S.kit.preTouched = false; }
   S.variant = "free"; S.podWarnings = []; S.note = null;
   replaceContent(c);
   await saveNow();
   if (S.saveState === "error") throw new Error(S.saveError);
 }
+// Kit, for the Digest page's panel, which sends both versions. The Email Builder looks its own link up again after a change here.
+const kitPost = path => body => { if (S.kit) S.kit.linkFor = null; return kitApi(path, { method: "POST", body, timeout: 90000 }); };
+const digestSend = {
+  draft: async (day, v) => { await loaded(); return digestDraft(day, v); },
+  meta: refresh => kitApi(`/kit/meta${refresh ? "?refresh=1" : ""}`),
+  link: async id => (await kitApi(`/kit/broadcasts?draftId=${encodeURIComponent(id)}`))?.push || null,
+  all: async () => (await kitApi("/kit/broadcasts"))?.pushes || [],
+  push: kitPost("/kit/push"), test: kitPost("/kit/test"), unschedule: kitPost("/kit/unschedule"),
+  prefs: () => { const all = S.settings["mo:kit:prefs"] || {}; return { time: "08:00", zone: "America/Chicago", emailAddress: all.emailAddress || "", templateId: all.templateId || "", ...(S.settings["mo:kit:digest"] || {}) }; },
+  keepPrefs: p => putSetting("mo:kit:digest", p, true),
+  isoAt, splitIn, fmtWhen, kitUrl, ZONES,
+};
 M.digestKit = {
-  isDocLink, esc, md, paras, SIGNATURES, make: makeDigest, draw: drawDigest, open: openDigest, subject: autoSubject, errText, ask,
-  holds: async day => { await reread(); return kindOf(S.content) === "digest" && S.content.dateStr === longDate(day); },
+  isDocLink, esc, md, paras, SIGNATURES, make: makeDigest, draw: drawDigest, open: openDigest, subject: autoSubject, errText, ask, drawer, key: digestKey, send: digestSend, CLIP_KB,
+  // What the Email Builder has for that day, as its key, or null when it holds another email
+  there: async day => { await reread(); return holdsDay(day) ? digestKey(S.content) : null; },
   fetchDoc: url => api("/digest/gdoc", { method: "POST", body: { url } }),
   readDoc: async html => { const r = docToEmail(docBlocks(html)), doc = await settleDoc(r); return doc && { ...doc, title: r.title, subject: r.subject, preheader: r.preheader, ps: r.ps, signature: r.sig }; },
 };
