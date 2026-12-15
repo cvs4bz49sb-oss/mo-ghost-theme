@@ -83,6 +83,13 @@ html.flip-2027 body.post-template .ah-page .ah-by [data-tag-slug^="author-"] ~ [
 html.flip-2027 body.post-template .ah-page .ah-sub { color: var(--ah-band-mute); font: 400 13.5px/1.35 var(--ah-ss); font-variant-numeric: oldstyle-nums }
 html.flip-2027 body.post-template .ah-page .ah-sub .meta-author-sub { all: unset; display: inline }
 html.flip-2027 body.post-template .ah-page .ah-sub .meta-author-sub + .ah-date::before { content: " \00B7  " }
+html.flip-2027 body.post-template .ah-page .ah-read { white-space: nowrap }
+html.flip-2027 body.post-template .ah-page .ah-read::before { content: " \00B7  " }
+@media (min-width: 841px) { html.flip-2027 body.post-template .ah-page .ah-read { display: none } }
+@media (max-width: 840px) {
+  html.flip-2027 body.post-template .ah-page .ah-sub .meta-author-sub { display: block }
+  html.flip-2027 body.post-template .ah-page .ah-sub .meta-author-sub + .ah-date::before { content: none }
+}
 /* One date, on the last author. */
 html.flip-2027 body.post-template .ah-page .ah-by [data-tag-slug^="author-"]:has(~ [data-tag-slug^="author-"]) .ah-date { display: none }
 
@@ -134,6 +141,7 @@ html.flip-2027 body.post-template .ah-page .ah-acts :is(.article-audio-label, .a
 html.flip-2027 body.post-template .ah-page .article-bookmark-label { display: none }
 html.flip-2027 body.post-template .ah-page .article-bookmark::after { content: "Save" }
 html.flip-2027 body.post-template .ah-page .article-bookmark.is-bookmarked::after { content: "Saved" }
+/* The reading time: beside Listen on desktop, after the date on phones, where the row of buttons has no room for it. */
 html.flip-2027 body.post-template .ah-page .ah-min { display: none; color: var(--ah-mute); font: 400 13px/1 var(--ah-ss); opacity: .8; margin-left: -8px }
 html.flip-2027 body.post-template .ah-page .ah-moon { margin-left: auto }
 html.flip-2027 body.post-template .ah-page .ah-moon svg { width: 17px; height: 17px }
