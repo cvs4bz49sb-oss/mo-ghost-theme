@@ -6,7 +6,7 @@
 <link rel="stylesheet" href="{{asset "css/flip/home.css"}}&amp;frv=8969d9e449f0d366">
 <link rel="stylesheet" href="{{asset "css/flip/home-dl.css"}}&amp;frv=b3920e62148de1b4">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap">
-<link rel="stylesheet" href="/assets/css/flip/home-hero.css?v=b3242284b1316483">
+<link rel="stylesheet" href="/assets/css/flip/home-hero.css?v=0b1a871b5d5e019e">
 {{/flip/new}}
 {{!-- og-card: link preview card from MOCA website/tools/og-cards (build.mjs, wire.mjs) --}}
 <meta property="og:image" content="{{asset "images/og/mo/home.jpg"}}" />
@@ -76,6 +76,7 @@
                     <span class="ae-k card-topic--candidates" data-topic>{{#foreach tags visibility="public"}}<span class="card-topic-tag" data-tag-slug="{{slug}}">{{name}}</span>{{/foreach}}</span>
                     <span class="ae-rt">{{title}}</span>
                     <span class="ae-by">By <span class="byline-inline byline-inline--contributors" data-byline>{{#foreach tags}}<span class="byline-author byline-author--candidate" data-tag-slug="{{slug}}">{{name}}</span>{{/foreach}}</span><span class="byline-inline byline-inline--fallback">{{#primary_author}}{{name}}{{/primary_author}}</span></span>
+                    <span class="ae-meta">{{date format="MMM D"}} &middot; {{reading_time minute="1 min read" minutes="% min read"}}</span>
                 </span>
             </a>
             {{/foreach}}
