@@ -1,4 +1,32 @@
 {
-  "mere-fidelity": null,
-  "christians-reading-classics": null
+  "mere-fidelity": {
+    "id": 20273213,
+    "title": "How Do We Wait for Christ's Return?",
+    "slug": "how-do-we-wait-for-christ-s-return",
+    "pubDate": "2026-12-16T06:00:00.000-05:00",
+    "episode": 417,
+    "season": 3,
+    "description": "Two thousand years after the apostles, what does it mean to wait eagerly for Christ's return? Brad East puts the question to Derek Rishmawy and Alastair Roberts this Advent, along with a thesis: we cannot manufacture the expectancy of the first generation after Pentecost, and trying to may be a mistake. The conversation moves from Israel's long wait in Isaiah and Malachi, through the difference between a chronology and a theology of eschatological imminence, to what Christ's coming changed for the whole world and how suffering teaches us to long for his return. Topics covered: Advent as a season of waiting for both comings of Christ, and as a &quot;small Lent&quot; Why Israel's wait in Isaiah 40 and Malachi 3 may be a better model for us than the earliest church's A chronology versus a the",
+    "artwork": "https://storage.buzzsprout.com/mmspvdydeq41q7323myzvbh4zrgk",
+    "audioUrl": "https://www.buzzsprout.com/2612792/episodes/20273213-how-do-we-wait-for-christ-s-return.mp3",
+    "link": "https://mereorthodoxy.com/podcasts/mere-fidelity/",
+    "embedUrl": "https://www.buzzsprout.com/2612792/20273213?client_source=small_player&iframe=true",
+    "hasTranscript": true,
+    "transcriptUrl": "/transcript/mere-fidelity/how-do-we-wait-for-christ-s-return/"
+  },
+  "christians-reading-classics": {
+    "id": 20272963,
+    "title": "The Stories We Live By with Michael Keller",
+    "slug": "the-stories-we-live-by-with-michael-keller",
+    "pubDate": "2026-12-17T06:00:00.000-05:00",
+    "episode": 47,
+    "season": 2,
+    "description": "Why do the slogans of our culture move us more than arguments do? Nadya Williams and Jake Meador talk with Michael Keller about The Stories We Live By, the book he finished from the drafts and notes of his father, Timothy Keller. They ask why Christians should read classic books at all, how the stories of freedom, identity and happiness promise what they cannot give, and why the ending of a story matters so much. Along the way they talk about Jerome and Cicero, Calvin on truth wherever it is found, Eustace and the dragon skin, Solzhenitsyn and Camus, and the owl Tolkien drew for his son Michael. Michael Keller is lead pastor of Redeemer Presbyterian Church Lincoln Square, the longest-tenured senior pastor in the Redeemer network of churches in New York City. He has written for Christianity",
+    "artwork": "https://storage.buzzsprout.com/c9ribf58kvxxip0tiabi1m5nww67",
+    "audioUrl": "https://www.buzzsprout.com/2612793/episodes/20272963-the-stories-we-live-by-with-michael-keller.mp3",
+    "link": "https://mereorthodoxy.com/podcasts/christians-reading-classics/",
+    "embedUrl": "https://www.buzzsprout.com/2612793/20272963?client_source=small_player&iframe=true",
+    "hasTranscript": true,
+    "transcriptUrl": "/transcript/christians-reading-classics/the-stories-we-live-by-with-michael-keller/"
+  }
 }
