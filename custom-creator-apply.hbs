@@ -1,0 +1,105 @@
+{{!< default}}
+{{#contentFor "moHead"}}
+<title>Creators | Mere Orthodoxy</title>
+<meta name="description" content="Apply for a referral link that gives your audience 20% off their first year of Mere Orthodoxy membership. You earn $10 for each new member and every renewal." />
+<meta property="og:title" content="Share Mere Orthodoxy with your audience" />
+<meta property="og:description" content="Apply for a referral link that gives your audience 20% off their first year of Mere Orthodoxy membership. You earn $10 for each new member and every renewal." />
+<meta name="twitter:title" content="Share Mere Orthodoxy with your audience" />
+<meta name="twitter:description" content="Apply for a referral link that gives your audience 20% off their first year of Mere Orthodoxy membership. You earn $10 for each new member and every renewal." />
+{{/contentFor}}
+{{!-- Creator applications at /creators/ (2026-12-07). Make a Ghost Page with slug "creators" and pick this
+     template. Every word on the page is in this file, so the page body in Ghost stays empty. No image: the
+     intro and list fill the column, and one would push the section past a 1280x720 screen. site-forms.js
+     (kind "creator") posts the form to mo-forms /creators/apply, which writes D1 creator_applications. Contract: website/moos/CREATORS.md in MOCA.
+     The fields and panel reuse the gathering page's styles (gathering.css) so the two forms match. --}}
+<link rel="stylesheet" href="{{asset "css/gathering.css"}}" />
+<link rel="stylesheet" href="{{asset "css/creator-apply.css"}}" />
+
+<main class="gather creator">
+  <section class="creator-main">
+    <div class="creator-grid">
+      <div class="creator-intro">
+        <h1 class="creator-title">Share Mere&nbsp;Orthodoxy with your audience</h1>
+        <p>Your referral link gives your audience 20% off their first year of membership. You earn $10 for each new member and $10 every year they renew as long as our partnership remains.</p>
+        <ul class="creator-list">
+          <li>Your work shared with Mere&nbsp;Orthodoxy's readers</li>
+          <li>Invitations to our online forums and gatherings</li>
+          <li>First to know of new partnership opportunities</li>
+          <li>A place among writers, pastors and scholars who take ideas seriously</li>
+          <li>Something worth recommending to the people who trust you</li>
+        </ul>
+      </div>
+
+      <div class="gather-panel creator-panel">
+        <form class="site-form gather-form" data-site-form="creator" data-worker-url="{{@custom.forms_worker_url}}" novalidate>
+          <div class="gather-pair">
+            <div class="gather-field">
+              <label for="c-first">First name</label>
+              <input id="c-first" name="first_name" type="text" autocomplete="given-name" maxlength="40" pattern="[\p{L}\p{M}][\p{L}\p{M} .'’\-]*" required data-error="c-first-error" />
+              <p class="creator-error" id="c-first-error" hidden>Enter a first name using letters only.</p>
+            </div>
+            <div class="gather-field">
+              <label for="c-last">Last name</label>
+              <input id="c-last" name="last_name" type="text" autocomplete="family-name" maxlength="40" pattern="[\p{L}\p{M}][\p{L}\p{M} .'’\-]*" required data-error="c-last-error" />
+              <p class="creator-error" id="c-last-error" hidden>Enter a last name using letters only.</p>
+            </div>
+          </div>
+          <div class="gather-field">
+            <label for="c-email">Email</label>
+            <input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" pattern="[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}" required data-error="c-email-error" />
+            <p class="creator-error" id="c-email-error" hidden>Enter a valid email address.</p>
+          </div>
+          <div class="gather-pair">
+            <div class="gather-field">
+              <label for="c-name">Show, channel or newsletter</label>
+              <input id="c-name" name="creator_name" type="text" autocomplete="off" maxlength="120" required data-error="c-name-error" />
+              <p class="creator-error" id="c-name-error" hidden>Enter the name of your show, channel or newsletter.</p>
+            </div>
+            <div class="gather-field">
+              <label for="c-platform">Platform</label>
+              <select id="c-platform" name="platform" required data-error="c-platform-error">
+                <option value="" selected disabled>Choose one</option>
+                <option value="youtube">YouTube</option>
+                <option value="podcast">Podcast</option>
+                <option value="substack">Substack</option>
+                <option value="other">Other</option>
+              </select>
+              <p class="creator-error" id="c-platform-error" hidden>Choose a platform.</p>
+            </div>
+          </div>
+          <div class="gather-pair">
+            <div class="gather-field">
+              <label for="c-url">Link</label>
+              <input id="c-url" name="url" type="url" autocomplete="url" inputmode="url" maxlength="500" pattern="https?://[^\/\s]+\.\S+" placeholder="https://" required data-error="c-url-error" />
+              <p class="creator-error" id="c-url-error" hidden>Enter a link that starts with https://.</p>
+            </div>
+            <div class="gather-field">
+              <label for="c-audience">Audience size <span class="creator-optional">(optional)</span></label>
+              <input id="c-audience" name="audience" type="text" inputmode="numeric" autocomplete="off" maxlength="13" pattern="[0-9][0-9,]*" data-error="c-audience-error" />
+              <p class="creator-error" id="c-audience-error" hidden>Enter your audience as a number.</p>
+            </div>
+          </div>
+          <div class="gather-field">
+            <label for="c-note">Note <span class="creator-optional">(optional)</span></label>
+            <textarea id="c-note" name="note" rows="2" maxlength="1000"></textarea>
+          </div>
+          <div class="creator-hp" aria-hidden="true">
+            <label for="c-website">Website</label>
+            <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="creator-send">
+            <div class="site-form-field" data-turnstile-wrap></div>
+            <button type="submit" class="site-form-submit">Apply</button>
+          </div>
+          <p class="site-form-status" data-form-status role="status" aria-live="polite"></p>
+        </form>
+        <div class="creator-done" data-form-success tabindex="-1" hidden>
+          <h2>Thanks. We have your application.</h2>
+          <p>We'll write to you once we've looked at your work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="{{asset "js/site-forms.js"}}"></script>

@@ -269,6 +269,17 @@
         <a class="fd-btn" href="/give/">Give from $10</a>
       </section>
 
+      {{!-- Contributors only: contributor-card.js fills this and shows it. --}}
+      <section aria-labelledby="fd-ct-h" data-contributor-card hidden>
+        <h2 id="fd-ct-h">Contributor membership</h2>
+        <p class="fd-d" data-contributor-rate></p>
+        <a class="fd-btn" data-contributor-join hidden>Join for $75 a year</a>
+        <button class="fd-btn" type="button" data-contributor-apply hidden>Use my contributor rate</button>
+        <p class="fd-d"><b>Your gift link.</b> Send it to anyone. They get 25% off annual membership, every year.</p>
+        <div class="fd-rf"><label class="fd-vh" for="fd-ct-l">Your gift link</label><input id="fd-ct-l" data-contributor-link readonly><button type="button" data-contributor-copy aria-live="polite">Copy</button></div>
+        <p class="fd-d" data-contributor-gifts hidden></p>
+      </section>
+
       <section data-s="annual monthly lifetime gift comped" aria-labelledby="fd-rf-h" data-mo-referral-widget hidden>
         <h2 id="fd-rf-h">Refer a friend</h2>
         <p class="fd-d" data-referral-blurb>When a friend becomes a paying member, you earn a reward and they get 20% off their first year.</p>

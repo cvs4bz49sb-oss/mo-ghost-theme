@@ -324,6 +324,7 @@ html.flip-2027 .fd .fd-rl p { font-size: 15.5px }
 html.flip-2027 .fd .fd-d { margin-top: 6px; color: #4f4843 }
 html.flip-2027 .fd .fd-d b { font-weight: 600 }
 html.flip-2027 .fd .fd-rl > section > .fd-btn { margin-top: 14px }
+html.flip-2027 .fd [data-contributor-card] .fd-btn ~ .fd-d { margin-top: 18px }
 html.flip-2027 .fd .fd-rf { display: flex; margin-top: 14px }
 html.flip-2027 .fd .fd-rf input { border-radius: 3px 0 0 3px; font-size: 14.5px; color: var(--muted) }
 html.flip-2027 .fd .fd-rf button { flex: none; min-height: 44px; border: 1px solid var(--ink); border-radius: 0 3px 3px 0; background: var(--ink); color: #fff; font-weight: 600; font-size: 14.5px; padding: 0 16px; cursor: pointer }

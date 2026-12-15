@@ -1,0 +1,58 @@
+{{!< default}}
+{{#contentFor "moHead"}}
+<title>Contributor Membership | Mere Orthodoxy</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="For writers at Mere Orthodoxy: 25% off annual membership, and a gift link to share." />
+<meta property="og:title" content="Contributor Membership" />
+<meta property="og:description" content="For writers at Mere Orthodoxy: 25% off annual membership, and a gift link to share." />
+<meta name="twitter:title" content="Contributor Membership" />
+<meta name="twitter:description" content="For writers at Mere Orthodoxy: 25% off annual membership, and a gift link to share." />
+{{/contentFor}}
+{{!-- /contributor-membership/#<code> (2026-12-15). Where a contributor redeems their membership. The private link in
+     their email carries the code; MOOS Contributors has each one. Nothing is applied to anyone before they press
+     Redeem. Bound to a Ghost Page by slug, so it needs no routes.yaml. contributor-card.js runs the page and the
+     dashboard card. Contract: website/moos/CONTRIBUTORS.md in MOCA. Layout from the creators page. --}}
+<link rel="stylesheet" href="{{asset "css/gathering.css"}}" />
+<link rel="stylesheet" href="{{asset "css/creator-apply.css"}}" />
+<link rel="stylesheet" href="{{asset "css/contributor-membership.css"}}" />
+
+<main class="gather creator contributor">
+  <section class="creator-main">
+    <div class="creator-grid">
+      <div class="creator-intro">
+        <h1 class="creator-title">Thank you for writing for Mere&nbsp;Orthodoxy</h1>
+        <p>As a contributor, you can redeem two things:</p>
+        <ul class="creator-list">
+          <li>Annual membership for $75 a year instead of $100, for as long as you stay a member</li>
+          <li>A gift link of your own, which gives anyone you send it to the same $75 a year</li>
+        </ul>
+        <p>Both are for annual membership only.</p>
+      </div>
+
+      <div class="gather-panel creator-panel" data-contributor-card data-contributor-page aria-live="polite">
+        <p data-contributor-message>Opening your link&hellip;</p>
+        <div data-contributor-offer hidden>
+          <h2 data-contributor-name></h2>
+          <button type="button" class="site-form-submit" data-contributor-redeem>Redeem my contributor membership</button>
+        </div>
+        <div data-contributor-redeemed hidden>
+          <h2>Your membership</h2>
+          <p data-contributor-rate></p>
+          <a class="site-form-submit" data-contributor-join hidden>Join for $75 a year</a>
+          <button type="button" class="site-form-submit" data-contributor-apply hidden>Use my contributor rate</button>
+          {{#unless @member}}<p>Already a member? <a href="#/portal/signin" data-portal="signin">Sign in</a>, then open the link in your email again.</p>{{/unless}}
+          <h2>Your gift link</h2>
+          <p>Send it to anyone. They get 25% off annual membership, every year.</p>
+          <div class="contributor-link">
+            <label class="gather-title" for="contributor-link">Your gift link</label>
+            <input id="contributor-link" data-contributor-link readonly>
+            <button type="button" data-contributor-copy>Copy</button>
+          </div>
+          <p data-contributor-gifts hidden></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="{{asset "js/contributor-card.js"}}" defer></script>

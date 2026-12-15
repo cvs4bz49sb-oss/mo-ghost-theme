@@ -121,7 +121,7 @@
 
     // Native required/email validation first.
     if (!form.checkValidity()) {
-      form.reportValidity();
+      if (!showFieldErrors(form)) form.reportValidity();
       return;
     }
 
@@ -258,6 +258,19 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       };
+    } else if (kind === "creator") {
+      // Creator application (custom-creator-apply.hbs) → mo-forms
+      // /creators/apply. `website` is the honeypot the page hides; the
+      // worker answers ok to a post that fills it and stores nothing.
+      url = `${worker}/creators/apply`;
+      const body = { turnstile_token: turnstileToken };
+      ["first_name", "last_name", "email", "creator_name", "platform", "url", "audience", "note", "website"]
+        .forEach((name) => { body[name] = val(`[name=${name}]`); });
+      init = {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      };
     } else {
       url = `${worker}/submissions`;
       const fd = new FormData(form);
@@ -326,7 +339,45 @@
     }
   }
 
+  // A field with data-error="<id>" shows that line while it is invalid,
+  // in place of the browser's bubble. The line is tied to the field only
+  // while shown: aria-describedby would read a hidden line too.
+  function markField(field) {
+    const line = document.getElementById(field.getAttribute("data-error"));
+    const bad = !field.validity.valid;
+    line.hidden = !bad;
+    if (bad) {
+      field.setAttribute("aria-invalid", "true");
+      field.setAttribute("aria-describedby", line.id);
+    } else {
+      field.removeAttribute("aria-invalid");
+      field.removeAttribute("aria-describedby");
+    }
+    return bad;
+  }
+
+  function showFieldErrors(form) {
+    const bad = Array.from(form.querySelectorAll("[data-error]")).filter(markField);
+    if (bad.length) bad[0].focus();
+    return bad.length > 0;
+  }
+
+  // Clears a field's error as soon as the visitor has fixed it.
+  document.addEventListener("input", (e) => {
+    const field = e.target;
+    if (field && field.matches && field.matches("[data-site-form] [data-error][aria-invalid]")) markField(field);
+  });
+
   function renderSuccess(form, kind, resBody) {
+    // A form can carry its own thank-you beside it, so its words stay in
+    // the template with the rest of the page.
+    const own = form.parentNode.querySelector("[data-form-success]");
+    if (own) {
+      form.remove();
+      own.hidden = false;
+      own.focus();
+      return;
+    }
     const success = document.createElement("div");
     success.className = "site-form-success";
     success.setAttribute("role", "status");
