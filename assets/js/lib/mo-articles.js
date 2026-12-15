@@ -34,6 +34,8 @@
  *
  * MOOS adds articles and episodes between builds (MOOS > Tools > TFR Resources). load() merges them in; withAdded(data, entries) is that merge.
  *
+ *   MOArticles.featured()           Promise of the Featured tab's picks set in MOOS, [{type, id}] in page order, or null to use featured.json
+ *
  * Every lookup answers [] until the data is loaded. Lists come in the order the build set: about the subject first,
  * then newest. Articles are shared objects; do not change them.
  */
@@ -59,7 +61,8 @@
 
   /* What staff added from MOOS (mo-admin admin/lib/tfr-resources.js, 2026-12-15): { articles, podcasts }, in this file's shape, each entry
      with the labels of its tags under lab. Merged into the built lists as they load, so a piece added there is on every TFR page at once.
-     One fetch for both lists. If it fails or takes over two seconds the built lists are used as they are. */
+     featured is the Featured tab's picks set there, or null while the theme's featured.json still stands.
+     One fetch for all three. If it fails or takes over two seconds the built lists are used as they are. */
   const ADDED_WAIT_MS = 2000;
   let addedP = null;
   function added() {
@@ -550,5 +553,6 @@
   // The podcast episodes that serve the library: the same API over mo-podcasts.json (built by scripts/build-mo-podcasts.mjs).
   api.podcasts = create({ dataPath: "/assets/data/faith-received/mo-podcasts.json", indexPath: "/assets/data/faith-received/mo-podcasts-index.json", dvKey: "MO_PODCASTS_DV", indexDvKey: "MO_PODCASTS_INDEX_DV", addedKey: "podcasts" });
   api.withAdded = withAdded;
+  api.featured = () => added().then((x) => (x && Array.isArray(x.featured) ? x.featured : null));
   return api;
 }));

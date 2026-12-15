@@ -412,6 +412,7 @@ async function asyncTest() {
     await L.load();
     assert.deepEqual(seen, [ADDED, "/assets/data/faith-received/mo-articles.json?v=abc123"]);
     assert.equal(warns.length, 3, warns.join(" | "));
+    assert.equal(await MOArticles.featured(), null, "the page uses featured.json when MOOS's picks do not load");
     assert.deepEqual(L.all().map((a) => a.id), ["z"], "the built list stands when the added pieces do not load");
     console.log("ok   load() asks for the data under its own version, in v, and warns on a stale copy");
   } finally { globalThis.fetch = realFetch; console.warn = realWarn; delete globalThis.window; delete globalThis.document; }
