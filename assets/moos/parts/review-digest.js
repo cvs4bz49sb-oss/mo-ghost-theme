@@ -1,6 +1,6 @@
 // MOOS: Review Desk, Weekly Digest (Ian, 2026-12-15). Each Wednesday morning the week's essays and the two shows' episodes
-// arrive on their own. The team pastes the intro's Google Doc, reviews every link in it, picks who signs it, and gets the
-// Free and the Paid Digest. Contract: website/moos/REVIEW-DESK-DIGEST.md.
+// arrive on their own. The team pastes the intro's Google Doc, reviews every link in it, picks who signs it, checks the sponsors,
+// and schedules the Free and the Paid Digest in Kit. Contract: website/moos/REVIEW-DESK-DIGEST.md.
 // Data: mo-admin /review/* (kind digest) through the Tools bridge; every call is in API below. The email is made, drawn and
 // handed over by the Email Builder's own code (M.digestKit, parts/tools/email-builder.js), so it is the email Kit gets.
 // The group and its look belong to parts/review-desk.js: this view carries its "rd" class and reuses its rd- rules.
@@ -19,6 +19,7 @@ const API = {
   get: id => T().api(`/review/items/${enc(id)}`),                                                                      // { item }
   save: (id, body) => T().api(`/review/items/${enc(id)}`, { method: "PUT", body }),                                    // { item }; body.rev is the edits.rev last seen, 409 when behind
   populate: () => T().api("/review/digest/populate", { method: "POST", body: {}, timeout: 90000 }),                    // { item, created, changed }
+  bookings: () => T().api("/sponsors/schedule"),                                                                       // { catalog: [{ slots: [{ id, bookings }] }] }, the Sponsorships board
   links: (id, paragraphs, links) => T().api(`/review/items/${enc(id)}/links`, { method: "POST", body: { paragraphs, links }, timeout: 600000 }),  // { links }
 };
 const errText = e => D()?.errText(e) || e?.message || "Something went wrong";
@@ -123,8 +124,36 @@ const issueOf = item => item.edits.issue ?? item.data.issue;
 const introOf = item => item.edits.intro || { title: "", subject: "", preheader: "", letter: "", more: [], ps: "" };
 function weekOf(item) {
   const intro = linked(introOf(item), linksOf(item)), off = skipped(item, "essays"), quiet = skipped(item, "podcasts");
-  return { send: item.data.send, issue: issueOf(item), essays: essaysOf(item).filter(p => !off.includes(p.id)), podcasts: item.data.podcasts.filter(p => p.episode && !quiet.includes(p.show)), ...intro, signature: item.edits.signature };
+  return { send: item.data.send, issue: issueOf(item), essays: essaysOf(item).filter(p => !off.includes(p.id)), podcasts: item.data.podcasts.filter(p => p.episode && !quiet.includes(p.show)), sponsors: sponsorsOf(item), ...intro, signature: item.edits.signature };
 }
+// ---------------------------------------------------------------- the sponsors
+// Two places in the Free Digest. The ad comes from Sponsorships & CTAs (ads with run dates) and is checked against the Sponsorships
+// board (who is booked). edits.sponsors holds only what the team chose here: an ad, or null for none. A place it leaves out follows
+// the schedule. An ad nobody scheduled is never put in on its own, since a saved one may be out of date.
+const PLACES = [["sponsorTop", "Top", "nl_top"], ["sponsorBottom", "Bottom", "nl_bottom"]];
+const AD_LIB = "mo:sponsorLibrary";
+const AD_FIELDS = ["name", "label", "image", "headline", "body", "cta", "href"];
+const adFields = ad => Object.fromEntries(AD_FIELDS.map(k => [k, ad?.[k] || ""]));
+const ads = () => M.emailKit.libItems(AD_LIB);
+const nameKey = s => (s || "").toLowerCase().replace(/\(.*?\)/g, " ").replace(/[^a-z0-9]+/g, " ").trim() + " ";
+const sameSponsor = (a, b) => { const x = nameKey(a), y = nameKey(b); return x !== " " && y !== " " && (x.startsWith(y) || y.startsWith(x)); };  // "Crossway" is "Crossway Books"
+// What the desk has for a place on the send day: who is booked, the ads scheduled, and the one to use
+function deskFor(item, place) {
+  const day = item.data.send, slot = PLACES.find(p => p[0] === place)[2];
+  const booked = [...new Set((MEM.bookings || []).filter(b => b.slot === slot && b.start_date && b.start_date.slice(0, 10) <= day && (!b.end_date || b.end_date.slice(0, 10) >= day)).map(b => b.sponsor_name))];
+  const due = M.emailKit.scheduledIn({ [AD_LIB]: ads() }, place, day), theirs = due.filter(a => booked.some(b => sameSponsor(a.name, b)));
+  return { booked, due, ad: theirs.length === 1 ? theirs[0] : due.length === 1 ? due[0] : null };
+}
+const chosenAd = (item, place) => item.edits.sponsors?.[place];
+const adFor = (item, place) => { const own = chosenAd(item, place); return own === undefined ? deskFor(item, place).ad : own; };
+const sponsorsOf = item => Object.fromEntries(PLACES.map(([place]) => [place, adFor(item, place)]));
+function adWarning(item, place) {
+  const { booked, due } = deskFor(item, place), ad = adFor(item, place), who = booked.join(" and "), is = booked.length > 1 ? "are" : "is";
+  if (!ad && chosenAd(item, place) === undefined && due.length > 1) return `${due.length} ads are scheduled for ${longDay(item.data.send)}. Pick one.`;
+  if (!booked.length || (ad && booked.some(b => sameSponsor(b, ad.name)))) return "";
+  return ad ? `${who} ${is} booked here, and this ad is for ${ad.name || "someone else"}.` : `${who} ${is} booked here, with no ad for ${longDay(item.data.send)}.`;
+}
+
 function stateOf(x) {
   if (x.status === "approved") return ["Approved", "var(--cat-8)"];
   if (!x.intro) return ["Needs the intro", "var(--accent)"];
@@ -134,20 +163,30 @@ const summaryOf = item => ({ status: item.status, issue: issueOf(item), intro: !
   essays: item.data.essays.filter(p => !skipped(item, "essays").includes(p.id)).length });
 const noteRow = item => { MEM.list = MEM.list && MEM.list.map(x => x.id === item.id ? { ...x, ...summaryOf(item) } : x); M.refresh(); };  // the list and the rail's number
 
-const MEM = { screen: { kind: "list" }, list: null, listErr: null, items: new Map(), revs: new Map(), chain: Promise.resolve(), failed: 0, finding: new Map(), paid: false, repaint: null };
+const MEM = { screen: { kind: "list" }, list: null, listErr: null, items: new Map(), revs: new Map(), chain: Promise.resolve(), failed: 0, finding: new Map(), paid: false, repaint: null,
+  desk: null, bookings: null, bookErr: "", kit: new Map() };  // desk: the read of the ads and the bookings; kit: what Kit has for a week, { free, paid }
 const keep = item => { MEM.items.set(item.id, item); MEM.revs.set(item.id, item.edits.rev || 0); return item; };
 async function loadList() {
   try { MEM.list = (await API.list())?.items || []; MEM.listErr = null; } catch (e) { MEM.listErr = errText(e); }
   M.refresh();
 }
 
+// The ads must be read before a week is drawn. The bookings only check them, so a person without the Sponsorships page goes without.
+function readDesk(again) {
+  if (again) MEM.desk = null;
+  return MEM.desk ||= Promise.all([M.emailKit.refreshLibs(), API.bookings().then(d => {
+    MEM.bookings = (d?.catalog || []).flatMap(c => c.slots || []).flatMap(s => (s.bookings || []).map(b => ({ ...b, slot: s.id }))); MEM.bookErr = "";
+  }, e => { MEM.bookings ||= []; MEM.bookErr = [401, 403].includes(e?.status) ? "" : `The Sponsorships board couldn't be read: ${errText(e)}`; })])
+    .catch(e => { MEM.desk = null; throw new Error(`The sponsors couldn't be read: ${errText(e)}`); });
+}
+
 function view() {
   const el = h("div", { class: "view rd dg" });
   let alive = true, drawTimer = 0, drawing = 0, starting = false;
-  const W = { changing: null, reading: false, readErr: "", adding: false, drawn: null, drawErr: "", handing: false };
+  const W = { changing: null, reading: false, readErr: "", adding: false, drawn: null, drawErr: "", handing: false, ad: null };
   const boxes = {};
   const still = (id, kind) => alive && MEM.screen.id === id && (!kind || MEM.screen.kind === kind);
-  const go = screen => { const id = MEM.screen.id; MEM.screen = screen; Object.assign(W, { changing: null, readErr: "", adding: false }); paint(); scrollTo(0, 0); if (screen.id && screen.id !== id) sync(screen.id).catch(() => {}); };
+  const go = screen => { const id = MEM.screen.id; MEM.screen = screen; Object.assign(W, { changing: null, readErr: "", adding: false, ad: null }); kitPanel?.close(); paint(); scrollTo(0, 0); if (screen.id && screen.id !== id) sync(screen.id).catch(() => {}); };
   const item = () => MEM.items.get(MEM.screen.id);
 
   const back = (label, onclick) => h("button", { type: "button", class: "plain rd-link", onclick }, label);
@@ -239,15 +278,16 @@ function view() {
     const it = item(), approved = it.status === "approved", label = document.activeElement?.getAttribute?.("aria-label");
     if (!el.contains(boxes.stage) || boxes.week !== it.id) {
       boxes.week = it.id; W.drawn = null;
-      for (const k of ["intro", "links", "from", "essays", "podcasts"]) boxes[k] = h("section", { class: "card dg-card" });
+      for (const k of ["intro", "links", "from", "sponsors", "essays", "podcasts"]) boxes[k] = h("section", { class: "card dg-card" });
       boxes.top = h("div", { class: "dg-top" });
       makeStage();
-      put(el, boxes.top, h("div", { class: "dg-grid" }, h("div", { class: "rd-main" }, boxes.intro, boxes.links, boxes.from, boxes.essays, boxes.podcasts), boxes.stage));
+      put(el, boxes.top, h("div", { class: "dg-grid" }, h("div", { class: "rd-main" }, boxes.intro, boxes.links, boxes.from, boxes.sponsors, boxes.essays, boxes.podcasts), boxes.stage));
+      readKit(it.id);
     }
     put(boxes.top, head(longDay(it.data.send), back("All weeks", () => go({ kind: "list" })), status(summaryOf(it)),
       approved ? h("button", { type: "button", class: "btn quiet", onclick: () => save({ status: "new" }) }, "Reopen") : h("button", { type: "button", class: "btn quiet", disabled: starting, onclick: refreshWeek }, starting ? "Refreshing" : "Refresh essays and episodes")),
       it.data.errors.map(warn));
-    paintIntro(); paintLinksCard(); paintFrom(); paintEssays(); paintPodcasts(); paintFinish();
+    paintIntro(); paintLinksCard(); paintFrom(); paintSponsors(); paintEssays(); paintPodcasts(); paintFinish();
     if (label && !el.contains(document.activeElement)) [...el.querySelectorAll("[aria-label]")].find(x => x.getAttribute("aria-label") === label)?.focus({ preventScroll: true });
     scheduleDraw();
   }
@@ -255,7 +295,7 @@ function view() {
     const id = MEM.screen.id;
     starting = true; paint();
     try {
-      const d = await API.populate();
+      const [d] = await Promise.all([API.populate(), readDesk(true)]);
       if (MEM.items.has(d.item.id)) await sync(d.item.id); else keep(d.item);
       if (d.created) await loadList();
       toast(d.item.id !== id ? `${longDay(d.item.data.send)} is ready` : d.changed ? "Refreshed" : "Nothing new");
@@ -412,6 +452,80 @@ function view() {
       h("button", { type: "button", class: `dg-signer${cur === key ? " on" : ""}`, "aria-label": s.name, "aria-pressed": String(cur === key), onclick: () => cur === key || save({ signature: key }) },
         M.emailKit.pic(s.photo), h("span", {}, h("span", { class: "dg-name" }, s.name), h("span", { class: "lbl" }, s.title))))));
   }
+
+  // -------------------------------------------------------------- the sponsors
+  const setAd = (place, ad, o) => {
+    const next = { ...(item().edits.sponsors || {}), [place]: ad };
+    if (ad === undefined) delete next[place];
+    return save({ sponsors: Object.keys(next).length ? next : null }, o);
+  };
+  let deskShown = "";
+  const deskNow = () => JSON.stringify([sponsorsOf(item()), PLACES.map(([p]) => adWarning(item(), p)), MEM.bookErr, ads()]);
+  function paintSponsors() {
+    const title = h("h2", {}, "Sponsors ", h("span", { class: "rd-n" }, "Free only"));
+    if (!MEM.bookings) {
+      readDesk().then(() => MEM.repaint?.(), e => boxes.sponsors && put(boxes.sponsors, title, h("div", { class: "dg-acts" }, warn(errText(e)), h("button", { type: "button", class: "btn quiet", onclick: () => paint() }, "Try again"))));
+      return put(boxes.sponsors, title, h("div", { class: "skel", style: "height: 120px" }));
+    }
+    deskShown = deskNow();
+    put(boxes.sponsors, title, MEM.bookErr ? warn(MEM.bookErr) : null, PLACES.map(([place, name]) => adBlock(place, name)));
+  }
+  function adBlock(place, name) {
+    const it = item(), own = chosenAd(it, place), ad = adFor(it, place), { due, booked, ad: auto } = deskFor(it, place), flag = adWarning(it, place), open = W.ad === place && ad;
+    const T1 = M.emailKit.sponsorTitle, lib = ads(), dueIds = new Set(due.map(a => a.id)), theirs = lib.filter(a => !dueIds.has(a.id) && booked.some(b => sameSponsor(a.name, b))), seen = new Set([...dueIds, ...theirs.map(a => a.id)]);
+    const value = own === undefined ? "auto" : own === null ? "none" : lib.some(a => a.id === own.id) ? own.id : "own";
+    const opt = (v, label) => h("option", { value: v, selected: v === value }, label), some = (label, list) => list.length ? h("optgroup", { label }, [...list].reverse().map(a => opt(a.id, T1(a)))) : null;
+    const pick = h("select", { "aria-label": `${name} sponsor`, onchange: e => {
+      const v = e.target.value, x = lib.find(a => a.id === v);
+      if (v === "own") return;
+      W.ad = v === "new" ? place : null;
+      setAd(place, v === "auto" ? undefined : v === "none" ? null : v === "new" ? { id: "", ...adFields({ label: "Ministry Partner" }) } : { id: x.id, ...adFields(x) });
+    } }, opt("auto", auto ? `Scheduled: ${T1(auto)}` : due.length ? "Pick one" : "Nothing scheduled"), value === "own" ? opt("own", own.name || "New ad") : null,
+      some(`Scheduled for ${shortDay(it.data.send)}`, due), some(booked.join(" and "), theirs), some("Saved", lib.filter(a => !seen.has(a.id))), opt("none", "No sponsor"), opt("new", "New ad"));
+    return h("section", { class: "dg-ad", "aria-label": `${name} sponsor` },
+      h("div", { class: "dg-adtop" }, h("h3", {}, name), pick),
+      flag ? warn(flag) : null,
+      open ? adForm(place, name, ad) : ad ? h("div", { class: "dg-adrow" }, ad.image ? M.emailKit.pic(ad.image) : h("span", { class: "dg-noimg" }),
+        h("span", { class: "dg-meta" }, h("span", {}, ad.headline || ad.name || "New ad"), h("span", { class: "lbl" }, ad.name)),
+        h("button", { type: "button", class: "btn quiet", "aria-label": `Edit the ${name.toLowerCase()} ad`, onclick: () => { W.ad = place; paintSponsors(); boxes.sponsors.querySelector(".dg-adform input")?.focus(); } }, "Edit")) : null);
+  }
+  function adForm(place, name, shown) {
+    // Always the newest copy: fields save one by one, without a redraw
+    const cur = () => adFor(item(), place) || shown, put1 = (k, v, o) => setAd(place, { id: cur().id || "", ...adFields(cur()), [k]: v }, o);
+    const text = (label, k, o = {}) => {
+      const input = o.rows ? M.emailKit.grow(h("textarea", { rows: o.rows })) : h("input", { type: "text", ...o });
+      input.value = shown[k] || "";
+      input.addEventListener("change", () => {
+        let v = input.value.trim();
+        if (v && (k === "href" || k === "image")) { const full = address(v); if (!full) { input.value = cur()[k] || ""; return void toast("That isn't a full address"); } v = input.value = full; }
+        if (v !== (cur()[k] || "")) put1(k, v, { quiet: true });
+      });
+      return h("label", { class: o.rows || o.wide ? "wide" : "" }, h("span", { class: "lbl" }, label), input);
+    };
+    const file = h("input", { type: "file", accept: "image/jpeg,image/png,image/gif,image/webp", hidden: true });
+    const up = h("button", { type: "button", class: "btn quiet", onclick: () => file.click() }, "Upload an image");
+    file.addEventListener("change", async () => {
+      const id = MEM.screen.id, f = file.files?.[0]; if (!f) return;
+      up.disabled = true; up.textContent = "Uploading";
+      const url = await M.emailKit.upload(f);
+      if (url && still(id, "week")) await put1("image", url); else if (up.isConnected) { up.disabled = false; up.textContent = "Upload an image"; }
+    });
+    const store = async () => {
+      const id = MEM.screen.id, day = item().data.send, ad = cur(), known = ads().some(a => a.id === ad.id), libId = known ? ad.id : M.emailKit.newLibId("spon_");
+      if (!ad.name && !ad.headline) return toast("Add a name or headline first");
+      try {
+        await M.emailKit.commitList(AD_LIB, list => known ? list.map(a => a.id === libId ? { ...a, ...adFields(ad) } : a) : [...list, { id: libId, ...adFields(ad), slot: place, runs: [{ from: day, to: day }] }]);
+        if (!known && still(id, "week")) await setAd(place, { ...ad, id: libId });
+        toast(known ? "The saved ad is updated" : `Saved and scheduled for ${longDay(day)}`);
+      } catch (e) { toast(`Couldn't save: ${errText(e)}`); }
+    };
+    return h("div", { class: "dg-adform" },
+      h("div", { class: "rd-form dg-form" }, text("Name", "name", { wide: true }), text("Label", "label", { wide: true }), text("Headline", "headline", { wide: true }), text("Text", "body", { rows: 3 }),
+        text("Button", "cta", { wide: true }), text("Link", "href", { inputmode: "url", placeholder: "https://", wide: true }), text("Image", "image", { inputmode: "url", placeholder: "https://", wide: true })),
+      h("div", { class: "dg-acts" }, file, up, h("button", { type: "button", class: "btn quiet", onclick: store }, ads().some(a => a.id === shown.id) ? "Update the saved ad" : "Save the ad"),
+        h("button", { type: "button", class: "btn", onclick: () => { W.ad = null; paintSponsors(); } }, "Done")));
+  }
+
   const toggle = (kind, id) => { const off = skipped(item(), kind), skip = { essays: skipped(item(), "essays"), podcasts: skipped(item(), "podcasts") }; save({ skip: { ...skip, [kind]: off.includes(id) ? off.filter(x => x !== id) : [...off, id] } }); };
   const pick = (kind, id, label) => h("input", { type: "checkbox", checked: !skipped(item(), kind).includes(id), "aria-label": `Include ${label}`, onchange: () => toggle(kind, id) });
   function paintEssays() {
@@ -438,17 +552,21 @@ function view() {
     boxes.frame = h("iframe", { class: "dg-frame", title: "Digest preview", sandbox: "allow-same-origin allow-popups allow-popups-to-escape-sandbox" });
     boxes.bar = h("div", { class: "dg-bar" });
     boxes.notes = h("div", { class: "dg-notes" });
-    boxes.finish = h("button", { type: "button", class: "btn solid dg-finish", onclick: handOver });
-    boxes.stage = h("section", { class: "dg-stage", "aria-label": "Preview" }, boxes.bar, boxes.frame, boxes.notes, boxes.finish);
+    boxes.kit = h("div", { class: "dg-kitnow" });
+    boxes.send = h("button", { type: "button", class: "btn solid", onclick: openKit });
+    boxes.finish = h("button", { type: "button", class: "btn", onclick: handOver });
+    boxes.stage = h("section", { class: "dg-stage", "aria-label": "Preview" }, boxes.bar, boxes.frame, boxes.notes, boxes.kit, h("div", { class: "dg-acts dg-finish" }, boxes.send, boxes.finish));
   }
   function scheduleDraw() { clearTimeout(drawTimer); drawTimer = setTimeout(redraw, 200); }
   async function redraw() {
     const id = MEM.screen.id, n = ++drawing;
     if (!still(id, "week")) return;
     try {
+      await readDesk();
+      if (!still(id, "week")) return;
       const { content, notes } = await D().make(weekOf(item())), [free, paid] = await Promise.all([D().draw(content, false), D().draw(content, true)]);
       if (n !== drawing || !still(id, "week")) return;
-      W.drawn = { id, content, notes, free, paid }; W.drawErr = "";
+      W.drawn = { id, content, notes, free, paid, key: D().key(content) }; W.drawErr = "";
     } catch (e) { if (n !== drawing || !still(id, "week")) return; W.drawErr = errText(e); }
     paintStage(); paintFinish();
   }
@@ -461,35 +579,230 @@ function view() {
     const frame = boxes.frame, top = frame.contentWindow?.scrollY || 0;
     frame.onload = () => { const doc = frame.contentDocument; if (!doc) return; M.emailKit.hydrate(doc); frame.contentWindow.scrollTo(0, top); };
     frame.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_blank"><style>html,body{margin:0;padding:0}body{background:#fff}</style></head><body>${v.html}</body></html>`;
-    const it = item(), open = openLinks(it).length;
-    const texts = [!it.edits.intro ? "The intro isn't in yet." : "", open ? `${plural(open, "link isn't", "links aren't")} reviewed. ${open === 1 ? "It stays" : "They stay"} plain text.` : "", !it.edits.signature ? "Pick who it's from." : "", ...d.notes, ...v.checks.filter(c => c.key !== "letter" || it.edits.intro).map(c => c.text)].filter(Boolean);
+    const texts = notesFor(d, v);
     put(boxes.notes, h("p", { class: "dg-subject" }, h("span", { class: "lbl" }, "Subject"), " ", D().subject(d.content)), texts.length ? h("ul", {}, texts.map(t => h("li", {}, t))) : null);
   }
+  // Everything to know before a version goes out
+  function notesFor(d, v) {
+    const it = item(), open = openLinks(it).length;
+    return [!it.edits.intro ? "The intro isn't in yet." : "", open ? `${plural(open, "link isn't", "links aren't")} reviewed. ${open === 1 ? "It stays" : "They stay"} plain text.` : "", !it.edits.signature ? "Pick who it's from." : "", ...(v === d.free ? PLACES.map(([p, name]) => { const w = adWarning(it, p); return w && `${name} sponsor: ${w}`; }) : []), ...d.notes, ...v.checks.filter(c => c.key !== "letter" || it.edits.intro).map(c => c.text)].filter(Boolean);
+  }
   function paintFinish() {
-    const it = item();
-    boxes.finish.disabled = W.handing || W.drawn?.id !== it.id || !!W.drawErr || !it.edits.intro || !it.edits.signature;
-    boxes.finish.textContent = W.handing ? "Opening" : "Approve and open in Email Builder";
+    const it = item(), not = W.handing || W.drawn?.id !== it.id || !!W.drawErr || !it.edits.intro || !it.edits.signature;
+    boxes.send.disabled = boxes.finish.disabled = not;
+    boxes.finish.textContent = W.handing === "builder" ? "Opening" : "Approve and open in Email Builder";
+    const L = MEM.kit.get(it.id) || {}, up = VERSIONS.filter(([v]) => L[v]?.sendAt), soon = up.filter(([v]) => !gone(L[v]));
+    boxes.send.textContent = soon.length === 2 ? "Update in Kit" : "Schedule in Kit";
+    const same = up.length === 2 && L.free.sendAt === L.paid.sendAt, line = ([v, name]) => h("p", {}, `${name} ${gone(L[v]) ? "went out" : "is scheduled for"} ${D().send.fmtWhen(L[v].sendAt, "America/Chicago")}.`);
+    const stale = soon.filter(([v]) => it.edits.kit?.[v] && W.drawn?.id === it.id && it.edits.kit[v] !== W.drawn.key).map(([, name]) => name);
+    put(boxes.kit, same ? h("p", {}, `Free and Paid ${gone(L.free) ? "went out" : "are scheduled for"} ${D().send.fmtWhen(L.free.sendAt, "America/Chicago")}.`) : up.map(line),
+      stale.length ? warn(`${stale.join(" and ")} changed since. Kit still has the earlier one until you update it.`) : null);
+  }
+  // Put a week in the Email Builder. Asks first when the Digest there has changes made there. Null when the team said no.
+  async function toBuilder(content, key) {
+    const there = await D().there(item().data.send);
+    if (there && there !== key && there !== item().edits.kit?.builder && !(await D().ask("The Email Builder has a different version of this Digest. Replace it? The one there is kept in History.", { ok: "Replace" }))) return false;
+    await D().open(content);
+    return true;
   }
   async function handOver() {
     const id = MEM.screen.id;
-    W.handing = true; paintFinish();
+    W.handing = "builder"; paintFinish();
     try {
       // What is approved is what was on screen: a week that changed elsewhere is shown first
       if (await sync(id)) return toast("This week changed. Check it, then approve again.");
-      if (await D().holds(item().data.send) && !(await D().ask("The Email Builder already has this Digest. Replace it? The one there is kept in History.", { ok: "Replace" }))) return;
       await MEM.chain;
-      const { content } = await D().make(weekOf(item()));
-      await D().open(content);
-      if (still(id) && await save({ status: "approved" })) { toast("Free and Paid are in the Email Builder"); M.go("email-builder"); }
+      const { content } = await D().make(weekOf(item())), key = D().key(content);
+      if (!(await toBuilder(content, key))) return;
+      if (still(id) && await save({ status: "approved", kit: { ...(item().edits.kit || {}), builder: key } })) { toast("Free and Paid are in the Email Builder"); M.go("email-builder"); }
     } catch (e) { toast(`Couldn't open it: ${errText(e)}`); }
     finally { W.handing = false; if (still(id, "week")) paintFinish(); }
   }
 
+  // -------------------------------------------------------------- Kit: both versions, one panel
+  const VERSIONS = [["free", "Free"], ["paid", "Paid"]];
+  const gone = L => !!L?.sendAt && Date.parse(L.sendAt) <= Date.now();
+  const briefly = e => errText(e).replace(/ Use "Start new".*$/, "").replace(/^Kit [A-Z]+ \S+ -> (\d+): */, "Kit refused it ($1). ");
+  let kitPanel = null, P = null;
+  async function kitLinks(day) {
+    const ids = await Promise.all(VERSIONS.map(([v]) => D().send.draft(day, v))), links = await Promise.all(ids.map(id => D().send.link(id)));
+    return { ids: { free: ids[0], paid: ids[1] }, links: { free: links[0], paid: links[1] } };
+  }
+  const linkKey = L => JSON.stringify(VERSIONS.map(([v]) => [L[v]?.broadcastId || null, L[v]?.sendAt || null]));
+  // What Kit has for the week on screen. A read that fails says nothing here; the panel says it.
+  async function readKit(id) {
+    const day = item().data.send;
+    try { MEM.kit.set(id, (await kitLinks(day)).links); if (still(id, "week")) paintFinish(); } catch (e) { console.warn("Digest: Kit", e); }
+  }
+  const usual = v => new RegExp(`weekly digest\\s*\\|\\s*${v}$`, "i");  // "Newsletter: The Weekly Digest | Free"
+  function openKit() {
+    const it = item(), pr = D().send.prefs();
+    kitPanel ||= D().drawer("dg-kit");
+    P = { id: it.id, day: it.data.send, meta: null, metaErr: "", links: null, linkErr: "", on: { free: true, paid: true }, aud: { free: pr.free || null, paid: pr.paid || null }, date: it.data.send, time: pr.time, zone: pr.zone, from: pr.emailAddress, templateId: pr.templateId,
+      picking: null, filter: "", busy: "", err: {}, fresh: {}, sent: {}, note: "" };
+    kitPanel.onClose = () => { P = null; };
+    kitPanel.open(); paintKit(); loadKitMeta(false); loadKitLinks();
+  }
+  async function loadKitMeta(refresh) {
+    const p = P; p.metaErr = ""; p.meta = null; paintKit();
+    try {
+      const m = await D().send.meta(refresh), all = [...(m.segments || []).map(x => ({ type: "segment", ...x })), ...(m.tags || []).map(x => ({ type: "tag", ...x }))];
+      p.meta = { ...m, all };
+      for (const [v] of VERSIONS) {
+        const a = p.aud[v], kept = (a?.criteria || []).map(c => all.find(x => x.type === c.type && x.id === c.id)).filter(Boolean), first = all.find(x => x.type === "segment" && usual(v).test(x.name));
+        p.aud[v] = { mode: a?.mode === "all" ? "all" : "any", criteria: (kept.length ? kept : !a && first ? [first] : []).map(({ type, id, name }) => ({ type, id, name })) };
+      }
+      if (!(m.sendingAddresses || []).some(a => a.confirmed && a.email === p.from)) p.from = "";
+    } catch (e) { p.metaErr = errText(e); }
+    if (p === P) paintKit();
+  }
+  async function loadKitLinks() {
+    const p = P; p.linkErr = ""; p.links = null; paintKit();
+    try {
+      p.links = (await kitLinks(p.day)).links;
+      MEM.kit.set(p.id, p.links);
+      for (const [v] of VERSIONS) if (gone(p.links[v])) p.on[v] = false;
+      const at = VERSIONS.map(([v]) => p.links[v]?.sendAt).find(x => x && Date.parse(x) > Date.now()), s = at && D().send.splitIn(at, p.zone);
+      if (s) { p.date = s.date; p.time = s.time; }
+    } catch (e) { p.linkErr = errText(e); }
+    if (p === P) { paintKit(); if (still(p.id, "week")) paintFinish(); }
+  }
+  const audience = a => !a?.criteria.length ? "" : a.criteria.map(c => c.name).join(a.mode === "any" ? " or " : " and ");
+  const list = names => names.join(" and ");
+  function kitReady() {
+    const on = VERSIONS.filter(([v]) => P.on[v]), sendAt = P.date && P.time ? D().send.isoAt(P.date, P.time, P.zone) : null, d = W.drawn;
+    const empty = on.find(([v]) => !P.aud[v]?.criteria.length), both = on.length === 2 && P.aud.free?.criteria.find(c => P.aud.paid?.criteria.some(x => x.type === c.type && x.id === c.id));
+    const block = P.busy ? "" : P.linkErr || P.metaErr ? "Kit has to answer first." : !P.links || !P.meta ? "Checking Kit." : W.drawErr || d?.id !== P.id ? "The Digest isn't drawn yet."
+      : VERSIONS.every(([v]) => gone(P.links[v])) ? "Both have gone out." : !on.length ? "Pick Free, Paid or both." : empty ? `Pick who gets ${empty[1]}.` : both ? `Free and Paid both go to ${both.name}.`
+        : !sendAt ? "Pick a day and a time." : Date.parse(sendAt) < Date.now() + 2 * 60e3 ? "That time has passed." : "";
+    return { on, sendAt, block };
+  }
+  async function schedule() {
+    const p = P, id = p.id, { on, sendAt, block } = kitReady();
+    if (block || p.busy) return;
+    const S = D().send, when = S.fmtWhen(sendAt, p.zone), same = () => p === P && still(id, "week");
+    p.busy = "check"; p.err = {}; p.note = ""; W.handing = "kit"; paintKit(); paintFinish();
+    const stop = note => { p.note = note; };
+    try {
+      if (await sync(id)) return stop("This week changed. Check it, then schedule again.");
+      await MEM.chain;
+      const { content } = await D().make(weekOf(item())), key = D().key(content);
+      if (!same()) return;
+      if (key !== W.drawn?.key) { await redraw(); return stop("The Digest changed. Check the preview, then schedule again."); }
+      const now = await kitLinks(p.day);
+      if (linkKey(now.links) !== linkKey(p.links)) { p.links = now.links; return stop("Kit changed. Check it, then schedule again."); }
+      const ours = Object.values(now.ids), dayOf = at => S.splitIn(at, "America/Chicago")?.date;
+      const twin = (await S.all()).find(x => !ours.includes(x.draftId) && x.sendAt && Date.parse(x.sendAt) > Date.now() && dayOf(x.sendAt) === dayOf(sendAt) && /weekly digest/i.test(x.subject));
+      const who = on.map(([v, name]) => `${name} to ${audience(p.aud[v])}`).join(", and "), open = openLinks(item()).length;
+      const yes = await D().ask(`${who}. ${on.length === 2 ? "Both send" : "It sends"} ${when}.` + (twin ? ` Another Weekly Digest is already scheduled that day, so people may get two.` : "") + (open ? ` ${plural(open, "link isn't", "links aren't")} reviewed.` : ""),
+        { title: `Schedule ${list(on.map(x => x[1]))}?`, ok: "Schedule", danger: !!twin });
+      if (!yes || !same()) return;
+      if (!(await toBuilder(content, key))) return;
+      const { ids, links } = await kitLinks(p.day);
+      if (linkKey(links) !== linkKey(p.links)) { p.links = links; return stop("Kit changed. Check it, then schedule again."); }
+      const done = {};
+      for (const [v, name] of on) {
+        const from = p.from || null, sig = JSON.stringify([key, sendAt, p.aud[v], from]);
+        if (p.sent[v] === sig && p.links[v]?.sendAt) { done[v] = key; continue; }  // this one is in; only the other is tried again
+        p.busy = v; if (p === P) paintKit();
+        try {
+          const { html } = await D().draw(content, v === "paid");
+          const r = await S.push({ draftId: ids[v], subject: D().subject(content), previewText: content.preheader, description: `${D().subject(content)} (${name})`, html, templateId: p.templateId || null, emailAddress: from, sendAt, audience: p.aud[v], confirmEveryone: false, forceNew: !!p.fresh[v] });
+          p.links = { ...p.links, [v]: { broadcastId: r.broadcastId, sendAt: r.sendAt, state: r.state, editUrl: r.editUrl } };
+          p.sent[v] = sig; p.fresh[v] = false; done[v] = key;
+          if (r.warning) p.err[v] = { text: r.warning };
+        } catch (e) {
+          p.err[v] = { text: briefly(e), stale: !!e?.data?.stale };
+          // An update Kit refuses may have been taken off the schedule, so ask what it has now
+          try { p.links = { ...p.links, [v]: await S.link(ids[v]) }; } catch { p.linkErr = "Couldn't check what Kit has now."; }
+        }
+      }
+      MEM.kit.set(id, p.links);
+      const good = Object.keys(done);
+      if (good.length) {
+        S.keepPrefs({ time: p.time, zone: p.zone, emailAddress: p.from, templateId: p.templateId, free: p.aud.free, paid: p.aud.paid });
+        toast(`${list(on.filter(([v]) => done[v]).map(x => x[1]))} scheduled in Kit`);
+      }
+      await save({ status: good.length ? "approved" : item().status, kit: { ...(item().edits.kit || {}), builder: key, ...done } }, { id });
+    } catch (e) { stop(briefly(e)); }
+    finally { p.busy = ""; W.handing = false; if (p === P) paintKit(); if (still(id, "week")) paintFinish(); }
+  }
+  async function unschedule(v, name) {
+    const p = P;
+    if (!(await D().ask(`${name} goes back to a draft in Kit and won't send.`, { title: `Unschedule ${name}?`, ok: "Unschedule" })) || p !== P) return;
+    p.busy = v; delete p.err[v]; paintKit();
+    try {
+      await D().send.unschedule({ draftId: await D().send.draft(p.day, v) });
+      p.links = { ...p.links, [v]: { ...p.links[v], sendAt: null, state: "draft" } }; p.sent[v] = null;
+      MEM.kit.set(p.id, p.links); toast(`${name} is a draft in Kit`);
+    } catch (e) { p.err[v] = { text: briefly(e) }; }
+    p.busy = ""; if (p === P) paintKit(); if (still(p.id, "week")) paintFinish();
+  }
+  async function sendTest(v, name) {
+    const p = P, d = W.drawn;
+    p.busy = `test-${v}`; delete p.err[v]; paintKit();
+    try {
+      const r = await D().send.test({ subject: `${D().subject(d.content)} (${name})`, previewText: d.content.preheader, html: d[v].html, templateId: p.templateId || null, emailAddress: p.from || null });
+      toast(`Test queued for ${r?.email || "you"}`);
+    } catch (e) { p.err[v] = { text: briefly(e) }; }
+    p.busy = ""; if (p === P) paintKit();
+  }
+  function paintKit() {
+    const d = kitPanel; if (!P || !d?.isOpen) return;
+    const it = item(), w = W.drawn?.id === P.id ? W.drawn : null, S = D().send, busy = !!P.busy, keepAt = document.activeElement?.dataset?.kf, caret = keepAt ? document.activeElement.selectionStart : 0, top = d.body.scrollTop;
+    const { sendAt, block, on } = kitReady(), btn = (label, onclick, o = {}) => h("button", { type: "button", class: "btn quiet", disabled: busy, onclick, ...o }, label);
+    const addrs = (P.meta?.sendingAddresses || []).filter(a => a.confirmed), def = addrs.find(a => a.isDefault)?.email;
+    const part = (title, ...kids) => h("section", { class: "dg-kpart" }, title ? h("h3", {}, title) : null, kids);
+    put(d.body,
+      h("div", { class: "eb-dhead" }, h("div", {}, h("h2", {}, "Schedule in Kit"), h("p", { class: "lbl" }, `Issue ${issueOf(it) ?? ""}, ${longDay(P.day)}`)), h("button", { type: "button", class: "x", "aria-label": "Close", onclick: () => d.close() }, icon("x"))),
+      w ? h("div", { class: "dg-ksubj" }, h("p", {}, D().subject(w.content)), w.content.preheader ? h("p", { class: "lbl" }, w.content.preheader) : null) : null,
+      P.linkErr ? h("div", { class: "dg-acts" }, warn(`Couldn't check what's already in Kit. ${P.linkErr}`), btn("Try again", loadKitLinks)) : null,
+      P.metaErr ? h("div", { class: "dg-acts" }, warn(`Couldn't load the audiences from Kit. ${P.metaErr}`), btn("Try again", () => loadKitMeta(false))) : null,
+      VERSIONS.map(([v, name]) => kitVersion(v, name, w, btn)),
+      part("When", h("div", { class: "eb-form eb-when" },
+        h("input", { type: "date", value: P.date, "aria-label": "Send date", disabled: busy, onchange: e => { P.date = e.target.value; paintKit(); } }),
+        h("input", { type: "time", value: P.time, "aria-label": "Send time", disabled: busy, onchange: e => { P.time = e.target.value; paintKit(); } }),
+        h("select", { "aria-label": "Time zone", disabled: busy, onchange: e => { P.zone = e.target.value; paintKit(); } }, S.ZONES.map(([z, l]) => h("option", { value: z, selected: z === P.zone }, l)))),
+        sendAt && P.date !== P.day ? warn(`This Digest is dated ${longDay(P.day)}.`) : null),
+      part("From", h("select", { "aria-label": "From", disabled: busy || !P.meta, onchange: e => { P.from = e.target.value; } },
+        h("option", { value: "" }, !P.meta ? "Loading" : def ? `Kit's default: ${def}` : "Kit's default"), addrs.map(a => h("option", { value: a.email, selected: a.email === P.from }, (a.fromNames || []).length === 1 ? `${a.fromNames[0]} <${a.email}>` : a.email)))));
+    const armed = on.length && on.every(([v]) => P.links?.[v]?.sendAt);
+    put(d.foot, P.note ? h("div", { class: "dg-knote" }, warn(P.note)) : null,
+      h("span", { class: "eb-why" }, busy ? "" : block || `${list(on.map(x => x[1]))} send${on.length === 1 ? "s" : ""} ${S.fmtWhen(sendAt, P.zone)}.`),
+      h("button", { type: "button", class: "btn solid", disabled: busy || !!block, onclick: schedule }, ["check", "free", "paid"].includes(P.busy) ? P.busy === "check" ? "Checking" : `Scheduling ${P.busy === "free" ? "Free" : "Paid"}` : `${armed ? "Update" : "Schedule"} ${on.length ? list(on.map(x => x[1])) : ""}`.trim()));
+    d.body.scrollTop = top;
+    if (keepAt) { const n = d.body.querySelector(`[data-kf="${keepAt}"]`); if (n) { n.focus(); n.setSelectionRange?.(caret, caret); } }
+  }
+  function kitVersion(v, name, w, btn) {
+    const L = P.links?.[v], out = gone(L), a = P.aud[v], busy = !!P.busy, S = D().send, err = P.err[v], picking = P.picking === v, needle = P.filter.trim().toLowerCase();
+    const has = x => a.criteria.some(c => c.type === x.type && c.id === x.id);
+    const flip = x => { a.criteria = has(x) ? a.criteria.filter(c => !(c.type === x.type && c.id === x.id)) : [...a.criteria, { type: x.type, id: x.id, name: x.name }]; paintKit(); };
+    const hits = picking ? P.meta.all.filter(x => !needle || x.name.toLowerCase().includes(needle)) : [], notes = w ? notesFor(w, w[v]) : [];
+    return h("section", { class: `dg-kv${P.on[v] ? "" : " off"}`, "aria-label": name },
+      h("div", { class: "dg-kvtop" }, h("label", { class: "toggle" }, h("input", { type: "checkbox", checked: P.on[v], disabled: busy || out, onchange: e => { P.on[v] = e.target.checked; paintKit(); } }), h("h3", {}, name)),
+        w ? h("span", { class: "lbl" }, `${w[v].kb} KB`) : null),
+      L?.broadcastId ? h("div", { class: "dg-acts" }, h("span", { class: "rd-status", style: `--c: ${out ? "var(--cat-8)" : L.sendAt ? "var(--accent)" : "var(--c-subscriber)"}` }, out ? `Sent ${S.fmtWhen(L.sendAt, P.zone)}` : L.sendAt ? `Scheduled ${S.fmtWhen(L.sendAt, P.zone)}` : "Draft in Kit"),
+        h("span", { class: "dg-kacts" }, S.kitUrl(L.editUrl) ? h("a", { class: "btn quiet", href: S.kitUrl(L.editUrl), target: "_blank", rel: "noopener noreferrer" }, "Open in Kit") : null, L.sendAt && !out ? btn("Unschedule", () => unschedule(v, name)) : null)) : null,
+      err ? h("div", { class: "dg-acts" }, warn(err.text), err.stale ? btn("Make a new one", () => { P.fresh[v] = true; delete P.err[v]; paintKit(); }) : null) : null,
+      out || !P.on[v] ? null : [
+        !P.meta ? P.metaErr ? null : h("div", { class: "skel", style: "height: 44px" }) : h("div", { class: "dg-kaud" }, a.criteria.length ? h("div", { class: "chips" }, a.criteria.map(c => h("button", { type: "button", class: "chip", "aria-pressed": "true", "aria-label": `Remove ${c.name}`, disabled: busy, onclick: () => flip(c) }, c.name, icon("x")))) : h("span", { class: "lbl" }, "No audience"),
+          btn(picking ? "Done" : a.criteria.length ? "Change" : "Pick an audience", () => { P.picking = picking ? null : v; P.filter = ""; paintKit(); }, { "aria-label": picking ? "Done picking" : `Change who gets ${name}` })),
+        P.meta && a.criteria.length > 1 ? M.chipset([["any", "In any of these"], ["all", "In all of these"]], a.mode, m => { a.mode = m; paintKit(); }) : null,
+        picking ? h("div", { class: "dg-kpick" }, h("div", { class: "eb-form" }, h("input", { type: "search", value: P.filter, "data-kf": "filter", placeholder: "Find a segment or tag", "aria-label": "Find a segment or tag", oninput: e => { P.filter = e.target.value; paintKit(); } }), btn("Refresh", () => { P.picking = null; loadKitMeta(true); })),
+          h("div", { class: "eb-aud-list" }, hits.slice(0, 12).map(x => h("button", { type: "button", class: "eb-audopt", "aria-pressed": String(has(x)), onclick: () => flip(x) }, h("span", { class: "eb-box" }, icon("check")), h("span", {}, x.name), h("span", { class: "eb-is" }, x.type === "segment" ? "Segment" : "Tag"))),
+            hits.length > 12 ? h("p", { class: "lbl" }, `${hits.length - 12} more. Type to find one.`) : hits.length ? null : h("p", { class: "lbl" }, "Nothing matches."))) : null,
+        notes.length ? h("ul", { class: "dg-knotes" }, notes.map(t => h("li", {}, t))) : null,
+        w && P.meta ? h("div", { class: "dg-acts" }, btn(P.busy === `test-${v}` ? "Sending" : "Send a test", () => sendTest(v, name), { "aria-label": `Send a ${name} test` }), h("span", { class: "lbl" }, `Goes to everyone tagged ${P.meta.testTag || "mo-email-test"}`)) : null]);
+  }
+
   const off = T().onChange(paint);
+  // The ads changed, here or in Sponsorships & CTAs. Every draw reads them, so only a real change redraws.
+  const offAds = M.emailKit.onLibs(() => { if (still(MEM.screen.id, "week") && MEM.bookings && item() && boxes.sponsors && deskNow() !== deskShown) { paintSponsors(); scheduleDraw(); } });
   MEM.repaint = paint;
+  readDesk(true).then(() => MEM.repaint?.(), () => {});
   paint();
   if (MEM.screen.id) sync(MEM.screen.id).catch(() => {});
-  return { el, update() {}, leave() { alive = false; if (MEM.repaint === paint) MEM.repaint = null; clearTimeout(drawTimer); off?.(); } };
+  return { el, update() {}, leave() { alive = false; if (MEM.repaint === paint) MEM.repaint = null; clearTimeout(drawTimer); kitPanel?.close(); offAds(); off?.(); } };
 }
 
 document.head.append(h("style", { id: "dg-style" }, `
@@ -515,6 +828,16 @@ document.head.append(h("style", { id: "dg-style" }, `
 .dg-items input { width: 18px; height: 18px; accent-color: var(--accent) } .dg-items img, .dg-noimg { width: 64px; height: 48px; border-radius: 5px; object-fit: cover; background: var(--tint) }
 .dg-items li.off img, .dg-items li.off .dg-meta { opacity: .45 } .dg-meta { display: grid; gap: 2px; overflow-wrap: anywhere } .dg-meta a:hover { text-decoration: underline } .dg-meta .lbl { font-size: 14px }
 .dg-move { display: grid } .dg-move button { display: grid; place-items: center; width: 34px; height: 26px; color: var(--muted) } .dg-move button:hover { color: var(--ink) } .dg-move button:disabled { opacity: .25 } .dg-move svg { width: 18px; height: 18px }
+.dg-ad { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); padding-top: 16px; border-top: 1px solid var(--rule) } .dg-ad h3, .dg-kv h3, .dg-kpart h3 { margin: 0; font-size: 17px; font-weight: 600 }
+.dg-adtop { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center } .dg-adtop select { width: 100%; min-width: 0 }
+.dg-adrow { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center } .dg-adrow img { width: 64px; height: 48px; border-radius: 5px; object-fit: cover } .dg-adrow .dg-meta > span:first-child { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.dg-adform { display: grid; gap: 16px } .dg-adform textarea { width: 100% }
+.dg-kitnow { display: grid; gap: 6px } .dg-kitnow p { margin: 0 } .dg-kitnow:empty { display: none }
+.dg-ksubj { display: grid; gap: 4px } .dg-ksubj p { margin: 0; overflow-wrap: anywhere } .dg-ksubj p:first-child { font-size: 18px }
+.dg-kv { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); padding: 18px 20px; border: 1px solid var(--rule-strong); border-radius: 8px } .dg-kv.off { border-color: var(--rule) } .dg-kv.off h3 { color: var(--muted) }
+.dg-kvtop { display: flex; justify-content: space-between; align-items: center; gap: 12px } .dg-kvtop .toggle { display: inline-flex; align-items: center; gap: 12px; cursor: pointer }
+.dg-kv .dg-acts { justify-content: space-between } .dg-kacts { display: flex; flex-wrap: wrap; gap: 8px } .dg-kaud { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px } .dg-kaud .chip { text-align: left; white-space: normal } .dg-kaud .chip svg { width: 13px; height: 13px; flex: none }
+.dg-kpick { display: grid; gap: 10px } .dg-knotes { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px } .dg-kpart { display: grid; gap: 12px } .dg-kpart > select { width: 100% } .dg-knote { flex: 1 1 100% }
 .dg-stage { position: sticky; top: 20px; display: grid; gap: 14px; min-width: 0 } .dg-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px } .dg-bar .btn svg { width: 16px; height: 16px }
 .dg-frame { width: 100%; height: min(66vh, 900px); border: 1px solid var(--rule); border-radius: 10px; background: #fff }
 .dg-notes { font-size: 15px } .dg-notes ul { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 4px } .dg-subject { margin: 0; overflow-wrap: anywhere }
