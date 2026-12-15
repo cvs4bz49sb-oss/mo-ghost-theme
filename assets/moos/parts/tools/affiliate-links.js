@@ -101,7 +101,7 @@ function view() {
   };
   const off = T().onChange(paint);
   paint();
-  return { el, leave() { off(); ui = null; } };
+  return { el, update() {}, leave() { off(); ui = null; } };
 }
 
 document.head.append(h("style", { id: "af-style" }, `
