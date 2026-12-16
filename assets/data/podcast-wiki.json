@@ -1,6 +1,6 @@
 {
   "christians-reading-classics": {
-    "updated": "2026-12-16T03:06:40.540Z",
+    "updated": "2026-12-16T18:18:06.457Z",
     "episodes": [
       {
         "id": 20175279,
@@ -1391,8 +1391,27 @@
     ]
   },
   "mere-fidelity": {
-    "updated": "2026-12-16T03:06:40.968Z",
+    "updated": "2026-12-16T18:18:07.079Z",
     "episodes": [
+      {
+        "id": 20273213,
+        "title": "How Do We Wait for Christ's Return?",
+        "slug": "how-do-we-wait-for-christ-s-return",
+        "pubDate": "2026-12-16T06:00:00.000-05:00",
+        "episode": 417,
+        "season": 3,
+        "duration": 3850,
+        "artwork": "https://storage.buzzsprout.com/mmspvdydeq41q7323myzvbh4zrgk",
+        "audioUrl": "https://www.buzzsprout.com/2612792/episodes/20273213-how-do-we-wait-for-christ-s-return.mp3",
+        "description": "Two thousand years after the apostles, what does it mean to wait eagerly for Christ's return? Brad East puts the question to Derek Rishmawy and Alastair Roberts this Advent, along with a thesis: we cannot manufacture the expectancy of the first generation after Pentecost, and trying to may be a mistake. The conversation moves from Israel's long wait in Isaiah and Malachi, through the difference be",
+        "embedUrl": "https://www.buzzsprout.com/2612792/20273213?client_source=small_player&iframe=true",
+        "hasTranscript": true,
+        "transcriptUrl": "/transcript/mere-fidelity/how-do-we-wait-for-christ-s-return/",
+        "guests": [],
+        "topics": [
+          "Biblical Theology & Typology"
+        ]
+      },
       {
         "id": 20245724,
         "title": "From Bethlehem to Nicaea - Tracking Belief in Incarnation",
