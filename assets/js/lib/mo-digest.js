@@ -25,7 +25,7 @@
     <input type="radio" id="${id}-weekly" name="${id}-updates" value="weekly-digest" data-signup-newsletter>
     <label for="${id}-weekly">Weekly</label>
   </span>
-  <span class="digest-toggle-note" aria-live="polite"><span data-when="daily">Only what's published each day.</span><span data-when="weekly">A roundup of what was published this week.</span></span>
+  <span class="digest-toggle-note" aria-live="polite"><span data-when="daily">Only what’s published each day.</span><span data-when="weekly">A roundup of what was published this week.</span></span>
 </fieldset>`,
   };
 })();

@@ -37,6 +37,12 @@
     --ae-mat-line: rgba(233, 222, 200, 0.12);
   }
 
+  /* The gift banner stays tan in the dark, so its text stays dark. */
+  html[data-theme="dark"] body.post-template .gift-banner {
+    --ae-text: var(--color-dark);
+    --ae-muted: var(--color-muted);
+  }
+
   /* ---------- Header (.post-head) ---------- */
   body.post-template .article-header {
     padding: 30px 0 100px;

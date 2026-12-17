@@ -301,7 +301,7 @@ function digestAt(now) {
   return window.MODigest;
 }
 
-async function digestSignup(value, now) {
+async function digestSignup(value, now, MODigest = digestAt(now)) {
   const listeners = {};
   let sent = null;
   const attrs = { "data-newsletter": "mere-o-daily", "data-source": "home" };
@@ -318,7 +318,7 @@ async function digestSignup(value, now) {
   root.parentNode = { replaceChild: (node) => { success = node; } };
   const button = { disabled: false, textContent: "Subscribe", closest: () => root };
   vm.runInNewContext(source, {
-    window: { location: new URL("https://mereorthodoxy.com/"), MODigest: digestAt(now) },
+    window: { location: new URL("https://mereorthodoxy.com/"), MODigest },
     document: {
       referrer: "", addEventListener: (n, h) => { listeners[n] = h; }, querySelector: () => null, querySelectorAll: () => [],
       createElement: () => ({ setAttribute() {}, focus() {}, innerHTML: "" }),
@@ -359,8 +359,8 @@ test("an existing subscriber's daily is turned on through preferences", async ()
   const after = landing({ ...link, preferences: { digest: true, daily: false }, MODigest: digestAt(AFTER) });
   await settle();
   assert.deepEqual(JSON.parse(before.calls[1].init.body), { daily: true });
-  assert.ok(before.appended[0].children[0].textContent.includes(PENDING));
-  assert.equal(after.appended[0].children[0].textContent, "You're signed up. The Mere O Digest arrives each weekday.");
+  assert.equal(before.appended[0].children[0].textContent, "You’re signed up. The daily starts January 1.");
+  assert.equal(after.appended[0].children[0].textContent, "You’re signed up. The Mere O Digest arrives each weekday.");
 });
 
 test("a mo-kit that does not return daily yet is never written to", async () => {
@@ -372,6 +372,58 @@ test("a mo-kit that does not return daily yet is never written to", async () => 
   await settle();
   assert.equal(page.calls.length, 1);
   assert.equal(page.appended.length, 0);
+});
+
+test("someone with the weekly only until the daily starts can choose to keep it", async () => {
+  const link = { href: "https://mereorthodoxy.com/?mo_optin=weekly-digest.abc123def456", MODigest: digestAt(BEFORE) };
+  const stored = { newsletter: "weekly-digest", nonce: "abc123def456", at: Date.now() };
+  const here = landing({ ...link, stored, preferences: { digest: true, daily: true } });
+  const elsewhere = landing({ ...link, preferences: { digest: true, daily: true } });
+  await settle();
+  assert.equal(here.calls.length, 2);
+  assert.deepEqual(JSON.parse(here.calls[1].init.body), { digest: true });
+  assert.equal(here.appended[0].children[0].textContent, "You’re signed up. The Mere O Digest arrives each week.");
+  assert.equal(elsewhere.calls.length, 1);
+  assert.equal(elsewhere.appended[0].children[0].textContent, "Get the Mere O Digest by email each week?");
+});
+
+test("an older cached boot script breaks neither the signup nor the gate", async () => {
+  const daily = await digestSignup("mere-o-daily", BEFORE, null);
+  assert.ok(daily.html.includes("We sent a link"));
+
+  // post-gate.js on a ten-paragraph essay old enough to gate.
+  const gate = (window, broken) => {
+    const el = (tagName) => ({
+      tagName, children: [], attrs: {}, html: "", classList: { add() {} },
+      setAttribute(k, v) { this.attrs[k] = v; },
+      getAttribute(k) { return this.attrs[k] ?? null; },
+      appendChild(c) { if (broken && c.className === "post-gate-form") throw new Error("broken"); this.children.push(c); c.parentNode = this; return c; },
+      removeChild(c) { this.children.splice(this.children.indexOf(c), 1); },
+      insertAdjacentHTML(_at, html) { this.html += html; },
+    });
+    const root = el("DIV");
+    root.attrs = { "data-gate-days": "1", "data-gate-tier": "members", "data-published-at": "2020-01-01", "data-post-visibility": "public", "data-is-member": "false" };
+    for (let i = 0; i < 10; i++) root.appendChild(el("P"));
+    try {
+      vm.runInNewContext(readFileSync(new URL("../assets/js/post-gate.js", import.meta.url), "utf8"), {
+        window: { innerWidth: 1280, location: new URL("https://mereorthodoxy.com/essay/"), ...window },
+        document: { querySelector: () => root, createElement: (t) => el(t.toUpperCase()), createTextNode: () => el("#text"), addEventListener() {} },
+        URL, URLSearchParams,
+      });
+    } catch (e) { if (!broken) throw e; }
+    const card = root.children.find((c) => c.className === "post-gate-card");
+    return { paragraphs: root.children.filter((c) => c.tagName === "P").length, form: card?.children.find((c) => c.className === "post-gate-form") };
+  };
+  const current = gate({ MODigest: digestAt(BEFORE) });
+  assert.equal(current.paragraphs, 8);
+  assert.match(current.form.html, /digest-toggle/);
+  assert.equal(current.form.attrs["data-newsletter"], "mere-o-daily");
+  const older = gate({});
+  assert.equal(older.paragraphs, 8);
+  assert.equal(older.form.html, "");
+  // No toggle to choose with, so the form signs up for what it always did.
+  assert.equal(older.form.attrs["data-newsletter"], "weekly-digest");
+  assert.equal(gate({}, true).paragraphs, 10, "a card that cannot be built leaves the essay whole");
 });
 
 test("the toggle drawn by script matches partials/digest-toggle.hbs", () => {

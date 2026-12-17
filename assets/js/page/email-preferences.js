@@ -39,6 +39,10 @@
     if (btn) btn.setAttribute('aria-checked', on ? 'true' : 'false');
   };
 
+  // Someone who chose only the daily gets the weekly until it starts. mo-kit
+  // says so with `digestUntilDaily`; without that field nothing shows.
+  const weeklyEnds = wrap.querySelector('[data-pref-weekly-ends]');
+
   const setEnabled = (enabled) => {
     Object.keys(toggles).forEach((key) => { toggles[key].disabled = !enabled; });
   };
@@ -48,6 +52,10 @@
     Object.keys(toggles).forEach((key) => {
       if (typeof prefs[key] === 'boolean') setToggle(key, prefs[key]);
     });
+    if (weeklyEnds) {
+      weeklyEnds.hidden = !(prefs.digest && prefs.digestUntilDaily === true
+        && window.MODigest?.dailyStarted() === false);
+    }
   };
 
   const load = async () => {
@@ -74,6 +82,7 @@
   const save = async (key, next) => {
     if (saving) return;
     saving = true;
+    const was = toggles[key].getAttribute('aria-checked') === 'true';
     toggles[key].disabled = true; // only the active switch; `saving` guards the rest
     setToggle(key, next); // optimistic; reconciled or reverted below
     setStatus('Saving…');
@@ -86,10 +95,10 @@
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error || 'save');
       applyState(body.preferences);
-      setStatus(key === 'daily' && next && !window.MODigest.dailyStarted()
+      setStatus(key === 'daily' && next && window.MODigest?.dailyStarted() === false
         ? 'Saved. The daily starts January 1.' : 'Saved.');
     } catch (err) {
-      setToggle(key, !next);
+      setToggle(key, was);
       setStatus(err && err.message && err.message !== 'save'
         ? err.message
         : 'Could not save that change. Please try again.', true);
@@ -104,6 +113,12 @@
       const on = toggles[key].getAttribute('aria-checked') === 'true';
       save(key, !on);
     });
+  });
+
+  wrap.querySelector('[data-pref-keep-weekly]')?.addEventListener('click', async () => {
+    await save('digest', true);
+    // The button goes once the weekly is kept; leave focus on its switch.
+    if (weeklyEnds.hidden) toggles.digest.focus();
   });
 
   // Unsubscribe from all — two-step confirm.

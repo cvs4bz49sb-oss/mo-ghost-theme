@@ -28142,6 +28142,8 @@ body:has(.welcome-page) .site-header { position: static; flex: 0 0 auto; }
 }
 .pref-option[hidden] { display: none; }
 .pref-option-title { margin: 0 0 2px; font: 600 1rem/1.4 var(--font-body); }
+.pref-keep { display: block; min-height: 44px; padding: 0; border: 0; background: none; color: var(--color-secondary); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.pref-keep:focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 3px; }
 .pref-chip {
   display: inline-block;
   margin-left: 8px;

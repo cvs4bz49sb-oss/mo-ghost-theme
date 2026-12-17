@@ -557,8 +557,10 @@
 
   function subscriberInner(featureName, feature) {
     const account = featureName === "ask" || featureName.indexOf("tfr-") === 0;
-    const signupAttr = account ? " data-account-signup" : ' data-newsletter="mere-o-daily"';
-    const toggle = account ? "" : window.MODigest.toggleHtml("fg");
+    // An older cached boot script has no toggle to draw. The form then signs
+    // up for the weekly.
+    const toggle = !account && window.MODigest ? window.MODigest.toggleHtml("fg") : "";
+    const signupAttr = account ? " data-account-signup" : ` data-newsletter="${toggle ? "mere-o-daily" : "weekly-digest"}"`;
     const submitText = account ? "Create free account" : "Subscribe";
     // Mirrors partials/digest-form.hbs so inline-signup.js
     // picks it up unchanged.

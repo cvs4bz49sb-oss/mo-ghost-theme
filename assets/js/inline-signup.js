@@ -702,7 +702,7 @@
     const confirmation = root.getAttribute("data-signup-confirmation")
       || (root.hasAttribute("data-account-signup")
         ? "Open it to confirm your email and sign in to your free account."
-        : "Open it to finish subscribing and you'll land right back on this page.");
+        : "Open it to finish subscribing and you’ll land right back on this page.");
     success.innerHTML = `<p class="eyebrow">Check your inbox</p><h4>Almost there.</h4><p>We sent a link to <strong>${escapeHtml(email)}</strong>. ${escapeHtml(confirmation)}${dailyPending(newsletterOf(root)) ? ` ${DAILY_PENDING}` : ""}</p>`;
     // The form may declare a larger container to swap out (e.g. the
     // whole post-gate card with its pitch copy above the form) so the
@@ -743,7 +743,7 @@
 
   // Until the first daily goes out, someone who picked it hears when it starts.
   function dailyPending(newsletter) {
-    return newsletter === "mere-o-daily" && !window.MODigest.dailyStarted();
+    return newsletter === "mere-o-daily" && window.MODigest?.dailyStarted() === false;
   }
   const DAILY_PENDING = "The daily starts January 1 and the weekly comes until then.";
 
@@ -820,12 +820,12 @@
     "weekly-digest": {
       pref: "digest",
       ask: "Get the Mere O Digest by email each week?",
-      done: "You're signed up. The Mere O Digest arrives each week.",
+      done: "You’re signed up. The Mere O Digest arrives each week.",
     },
     "mere-o-daily": {
       pref: "daily",
       ask: "Get the Mere O Digest by email each weekday?",
-      done: "You're signed up. The Mere O Digest arrives each weekday.",
+      done: "You’re signed up. The Mere O Digest arrives each weekday.",
     },
     "daily-liturgy": {
       pref: "liturgy",
@@ -948,7 +948,7 @@
       body: JSON.stringify({ [optin.pref]: true }),
     }).then((res) => {
       if (!res.ok) throw new Error(`preferences ${res.status}`);
-      optinBar(dailyPending(newsletter) ? `You're signed up. ${DAILY_PENDING}` : optin.done, []);
+      optinBar(dailyPending(newsletter) ? "You’re signed up. The daily starts January 1." : optin.done, []);
     });
 
     window.MOAuth.fetch(`${base}/preferences`)
@@ -957,7 +957,10 @@
         // A mo-kit that does not know this newsletter yet cannot turn it on.
         if (!data || !data.preferences || typeof data.preferences[optin.pref] !== "boolean") return null;
         // A brand-new member already carries the label from signup.
-        if (data.preferences[optin.pref]) return null;
+        // Someone who chose the daily may have the weekly only until it starts,
+        // so their choice of the weekly is still written down.
+        const mayEnd = newsletter === "weekly-digest" && data.preferences.daily;
+        if (data.preferences[optin.pref] && !mayEnd) return null;
         if (sameDevice) return turnOn();
         optinBar(optin.ask, [
           { label: "Yes", primary: true, onClick(bar) { bar.remove(); turnOn().catch(optinFailed); } },
