@@ -46,38 +46,42 @@ html[data-theme="dark"] .dlr-body.is-following-along [data-mo-follow]::after { b
 html[data-theme="dark"] .dlr-page .dlr-apps a { color: var(--dlr-accent-light); }
 
 /* ---------- The audio bar (dl-follow.js) in the Daily Liturgy's own colors ----------
-   Not the essay player's orange (Ian, Dec 1): the reading ground in Light,
-   the reader's dark brown in Dark. Same bar and layout as the essay's;
+   Not the essay player's orange (Ian, Dec 1), and not tan (Dec 17): frosted
+   glass over the page, light in Light and dark in Dark. Same bar and layout as the essay's;
    only the colors change. Linked after app-player.css, and .dlr-mini adds
    the weight to beat its phone rules. */
 html .mo-player.dlr-mini,
 html .mo-player.app-pb.dlr-mini,
 html .mo-player.app-pb.dlr-mini.is-open.is-collapsed {
   --mo-ink: #1c1917;
-  --mo-ground: #f1e0c9;
+  --mo-ground: rgba(250, 248, 247, 0.76);
   --mo-line: rgba(28, 25, 23, 0.5);
   --mo-rail: rgba(28, 25, 23, 0.2);
-  border-top: 1px solid #d9c6a7;
-  box-shadow: 0 -8px 24px -14px rgba(28, 25, 23, 0.35);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+  border-top: 1px solid rgba(45, 41, 39, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 -8px 24px -14px rgba(28, 25, 23, 0.22);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
 }
 html .mo-player.dlr-mini .mo-player-grip { background: rgba(28, 25, 23, 0.35); }
 html .mo-player.dlr-mini .mo-player-scrub { --mo-rail: rgba(28, 25, 23, 0.2); }
 html .mo-player.dlr-mini .mo-player-play { background: #1c1917; color: #f6f3f2; }
-html .mo-player.dlr-mini .mo-player-art { box-shadow: 0 0 0 1px #d9c6a7; }
+html .mo-player.dlr-mini .mo-player-art { box-shadow: 0 0 0 1px rgba(45, 41, 39, 0.13); }
 
 html[data-theme="dark"] .mo-player.dlr-mini,
 html[data-theme="dark"] .mo-player.app-pb.dlr-mini,
 html[data-theme="dark"] .mo-player.app-pb.dlr-mini.is-open.is-collapsed {
   --mo-ink: #e8ddd0;
-  --mo-ground: #2a2320;
+  --mo-ground: rgba(34, 29, 26, 0.76);
   --mo-line: rgba(232, 221, 208, 0.5);
   --mo-rail: rgba(232, 221, 208, 0.22);
-  border-top-color: #3d3530;
-  box-shadow: 0 -8px 24px -14px rgba(0, 0, 0, 0.6);
+  border-top-color: rgba(232, 221, 208, 0.15);
+  box-shadow: inset 0 1px 0 rgba(232, 221, 208, 0.08), 0 -8px 24px -14px rgba(0, 0, 0, 0.6);
 }
 html[data-theme="dark"] .mo-player.dlr-mini .mo-player-grip { background: rgba(232, 221, 208, 0.4); }
 html[data-theme="dark"] .mo-player.dlr-mini .mo-player-scrub { --mo-rail: rgba(232, 221, 208, 0.22); }
 html[data-theme="dark"] .mo-player.dlr-mini .mo-player-play { background: #e8ddd0; color: #1a1714; }
 html[data-theme="dark"] .mo-player.dlr-mini .mo-player-art { box-shadow: 0 0 0 1px #3d3530; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html .mo-player.dlr-mini { --mo-ground: #faf8f7; }
+  html[data-theme="dark"] .mo-player.dlr-mini { --mo-ground: #221d1a; }
+}
