@@ -87,14 +87,20 @@ function stateOf(x) {
 }
 
 // items: each day as the page shows it. base: as the server last gave it. unsaved: text that stays in its box because someone else changed the same field.
+// seen: what the server had for each text box when the box was drawn, or last saved from it. A box can sit behind base while someone types in it.
 // holds: goes up as a hold or release starts and as it ends, so an answer asked for before that is known to be old.
-const MEM = { screen: { kind: "list" }, list: null, listErr: null, missing: null, items: new Map(), base: new Map(), unsaved: new Map(), holds: 0, chain: Promise.resolve(), failed: 0, member: false, phone: innerWidth <= 760, resync: null };
+const MEM = { screen: { kind: "list" }, list: null, listErr: null, missing: null, items: new Map(), base: new Map(), unsaved: new Map(), seen: new Map(), holds: 0, chain: Promise.resolve(), failed: 0, member: false, phone: innerWidth <= 760, resync: null };
 const keep = item => {
   const x = { ...item, edits: { ...item.edits, ...foldAll(item.edits, MEM.unsaved.get(item.id) || {}) } };
   MEM.base.set(item.id, item); MEM.items.set(item.id, x); return x;
 };
 // Only what Kit has, for when the rest of the day on the page is newer than this answer
 const withKit = (x, from) => ({ ...x, data: { ...x.data, kit: from.data.kit }, edits: { ...x.edits, hold: from.edits.hold } });
+// A patch's text boxes, as [name, what `edits` has for it, what the patch says]. Empty and missing are the same.
+const textsIn = (patch, edits) => Object.entries(patch).flatMap(([k, v]) => k === "blurbs" ? Object.entries(v).map(([e, w]) => [`blurbs ${e}`, edits.blurbs?.[e], w])
+  : ["subject", "preview", "note", "promo"].includes(k) ? [[k, edits[k], v]] : []).map(([k, ...two]) => [k, ...two.map(v => JSON.stringify(v || null))]);
+const see = (id, patch, edits) => textsIn(patch, edits).forEach(([k, has]) => MEM.seen.set(`${id} ${k}`, has));
+const behind = (id, patch, edits) => textsIn(patch, edits).some(([k, has, mine]) => { const was = MEM.seen.get(`${id} ${k}`); return was !== undefined && has !== was && has !== mine; });
 const keepKit = from => { const x = MEM.items.get(from.id); if (!x) return keep(from); const y = withKit(x, from); MEM.items.set(y.id, y); return y; };
 /** An answer asked for when MEM.holds was `holds`. After a hold or release since then, what it says about Kit is old. */
 const newest = (item, holds) => { const x = MEM.items.get(item.id); return holds === MEM.holds || !x ? item : withKit(item, x); };
@@ -179,7 +185,7 @@ function view() {
       : valueOf(base, k) !== valueOf(theirs, k) && valueOf(theirs, k) !== JSON.stringify(change ?? null);
   const overlaps = (mine, patch) => Object.keys(patch).some(k => k in mine && (k !== "blurbs" || Object.keys(patch.blurbs).some(id => id in mine.blurbs)));
   const joined = (mine = {}, patch) => ({ ...mine, ...patch, ...(mine.blurbs && patch.blurbs && { blurbs: { ...mine.blurbs, ...patch.blurbs } }) });
-  function save(patch, { quiet = false } = {}) {
+  function save(patch, { quiet = false, over = false } = {}) {
     const id = MEM.screen.id, was = MEM.items.get(id), since = MEM.failed, { status: st, ...edits } = patch;
     MEM.items.set(id, { ...was, ...(st ? { status: st } : {}), edits: { ...was.edits, ...foldAll(was.edits, edits) } });
     dropUnsaved(id, patch);
@@ -189,18 +195,20 @@ function view() {
       const mine = MEM.unsaved.get(id);
       if (mine && overlaps(mine, patch)) return void MEM.unsaved.set(id, joined(mine, patch));
       let { holds } = MEM;
+      const leave = (k, theirs) => { MEM.unsaved.set(id, joined(MEM.unsaved.get(id), patch)); toast(`Someone else changed the ${TEXTS[k]} too. Yours isn’t saved.`); return theirs; };
       try {
         let now;
         for (let tries = 0; !now; tries++) {
           const base = MEM.base.get(id);
-          try { now = (await API.save(id, { ...foldAll(base.edits, patch), rev: base.edits.rev || 0 })).item; }
+          if (!over && behind(id, patch, base.edits)) { now = leave(Object.keys(patch)[0], base); break; }
+          try { now = (await API.save(id, { ...foldAll(base.edits, patch), rev: base.edits.rev || 0 })).item; see(id, patch, now.edits); }
           catch (e) {
             if (e?.data?.code !== "edit_conflict" || tries > 4) throw e;
             holds = MEM.holds;
             const theirs = (await API.get(id)).item, both = Object.keys(patch).filter(k => clashes(k, patch[k], base, theirs));
             if (both.some(k => !TEXTS[k])) throw e;
             MEM.base.set(id, theirs);
-            if (both.length) { MEM.unsaved.set(id, joined(MEM.unsaved.get(id), patch)); toast(`Someone else changed the ${TEXTS[both[0]]} too. Yours isn’t saved.`); now = theirs; }
+            if (both.length) now = leave(both[0], theirs);
           }
         }
         MEM.base.set(id, now);
@@ -228,7 +236,7 @@ function view() {
     const mine = MEM.unsaved.get(id); if (!mine) return null;
     const names = Object.keys(mine).map(k => TEXTS[k]).join(" and the ");
     return [warn(`Someone else changed the ${names} too. Yours is still in the box, but it isn’t saved.`), h("div", { class: "dy-acts" },
-      btn("Save mine", () => save(MEM.unsaved.get(id))), btn("Use theirs", () => { MEM.unsaved.delete(id); keep(withKit(MEM.base.get(id), item())); paint(); }))];
+      btn("Save mine", () => save(MEM.unsaved.get(id), { over: true })), btn("Use theirs", () => { MEM.unsaved.delete(id); keep(withKit(MEM.base.get(id), item())); paint(); }))];
   }
   // Never shown ahead of the answer, because only Kit can say it is held. A hold goes at once; a release waits for the saves before it.
   async function hold(on) {
@@ -360,7 +368,8 @@ function view() {
     return h("label", { class: "wide" }, label ? h("span", { class: "lbl" }, label) : null, input);
   }
   function paintWords() {
-    const { edits } = item(), one = (label, k, o) => field(label, edits[k] || "", v => { save({ [k]: v }, { quiet: true }); }, o);
+    const { edits, id } = item(); see(id, { subject: "", preview: "", note: "" }, MEM.base.get(id).edits);
+    const one = (label, k, o) => field(label, edits[k] || "", v => { save({ [k]: v }, { quiet: true }); }, o);
     put(boxes.words, h("h2", {}, "Subject and note"), h("div", { class: "rd-form dg-form" },
       one("Subject", "subject", { maxlength: 255, placeholder: W.drawn?.subject }), one("Preview text", "preview", { maxlength: 255, placeholder: W.drawn?.preview }), one("Note at the top", "note", { rows: 4, maxlength: 5000 })));
   }
@@ -380,6 +389,7 @@ function view() {
   function blurb(e) {
     const own = item().edits.blurbs || {}, words = own[e.id] ?? e.blurb, open = on => { W.blurb = on ? e.id : null; paintCards(); };
     if (W.blurb !== e.id) return h("div", { class: "dy-blurb" }, words ? h("p", {}, words) : null, h("button", { type: "button", class: "plain rd-link", "aria-label": `Rewrite the blurb for ${e.title}`, onclick: () => { open(true); el.querySelector(".dy-blurb textarea")?.focus(); } }, words ? "Rewrite" : "Write a blurb"));
+    see(item().id, { blurbs: { [e.id]: "" } }, MEM.base.get(item().id).edits);
     const original = btn("Use the original", () => { W.blurb = null; set(e.blurb); });
     const offer = v => { original.style.display = v === e.blurb ? "none" : ""; };
     const set = (v, o) => { offer(v); save({ blurbs: { [e.id]: v === e.blurb ? null : v } }, o); };
@@ -404,6 +414,7 @@ function view() {
   function paintPromo() {
     const p = item().edits.promo, title = h("h2", {}, "Promo ", h("span", { class: "rd-n" }, "Free readers only"));
     if (!p && !W.promo) return put(boxes.promo, title, h("div", {}, btn("Add a promo", () => { W.promo = true; paintCards(); boxes.promo.querySelector("input")?.focus(); })));
+    see(item().id, { promo: null }, MEM.base.get(item().id).edits);
     // Held here until it has a title, which is when there is something to save
     const now = { title: "", body: "", label: "", url: "", image: "", ...p }, needs = h("div", {});
     const tell = () => put(needs, now.title && now.url ? null : h("p", { class: "lbl" }, "It needs a title and a link before it goes in the email."));
