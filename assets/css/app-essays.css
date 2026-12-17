@@ -142,53 +142,6 @@
     padding-top: 16px;
     border-top: 1px solid var(--color-dark);
   }
-  .ae .ae-dek {
-    margin: 6px 0 0;
-    font-size: 17px;
-    line-height: 1.5;
-  }
-  .ae-form {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 14px;
-  }
-  .ae-form label { display: block; margin: 0; }
-  .ae-form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .ae .ae-field {
-    display: block;
-    width: 100%;
-    min-height: 44px;
-    margin: 0;
-    padding: 0 12px;
-    border: 1px solid var(--color-dark);
-    border-radius: 3px;
-    background: var(--color-white);
-    color: var(--color-dark);
-    font: 400 16px var(--font-body);
-  }
-  .ae .ae-submit {
-    width: 100%;
-    min-height: 44px;
-    margin-top: 4px;
-    padding: 0 18px;
-    font: 400 15px/1.2 var(--font-body);
-  }
-  .ae .ae-status { margin: 0; font-size: 15px; color: var(--color-muted); }
-  .ae .ae-status:empty { display: none; }
-  .ae .ae-status.is-error { color: var(--color-alert-text); }
-  .ae-sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
 
   /* ---------- Must reads, This week ---------- */
   .ae-set {

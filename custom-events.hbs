@@ -68,14 +68,13 @@
         </div>{{/flip/old}}
         {{#> flip/new}}<h2 class="events-library-title ev27-h flip-new">Upcoming</h2>{{/flip/new}}
         <ol class="events-grid" data-events-library-upcoming-list></ol>
-        <div class="events-none{{#unless @member}} events-none--signup{{/unless}}" data-events-library-none hidden>
-          <div class="events-none-copy">
-            <p class="events-none-title">No upcoming events right now.</p>
-            <p class="events-none-sub">We announce new forums in the Mere O Digest first. Free.</p>
-          </div>
-          {{#unless @member}}
-          {{> "digest-form" id="events-digest" source="events-page" goal="digest-signup"}}
-          {{/unless}}
+        <div class="{{#if @member}}events-none{{else}}events-signup{{/if}}" data-events-library-none hidden>
+          {{#if @member}}
+          <p class="events-none-title">No upcoming events right now.</p>
+          <p class="events-none-sub">We announce new forums in the Mere O Digest first.</p>
+          {{else}}
+          {{> "signup-card" id="events-digest" source="events-page" goal="digest-signup" headline="No upcoming events right now." line="We announce new forums in the Mere O Digest first."}}
+          {{/if}}
         </div>
       </div>
 

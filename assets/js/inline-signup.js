@@ -971,6 +971,9 @@
       .catch(optinFailed);
   }
 
+  // ebook-landing.js posts to its own worker but asks the same question.
+  window.MOSignup = { newsletterOf, withOptin };
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", claimOptin);
   } else {

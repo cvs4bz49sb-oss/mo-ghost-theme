@@ -7,7 +7,7 @@
 {{#has tag="#event"}}{{> "event-post"}}{{else}}
 
 {{!-- Phone and tablet layout from the approved app mockup (840px and below). It loads after screen.min.css to win the cascade. --}}
-<link rel="stylesheet" href="{{asset "css/app-essay.css"}}&amp;frv=9fd6ed0ab51b646a" />
+<link rel="stylesheet" href="{{asset "css/app-essay.css"}}&amp;frv=c76c0394c3e25a24" />
 {{#has tag="Books"}}<link rel="stylesheet" href="{{asset "css/review-buy.css"}}" />{{/has}}
 <link rel="stylesheet" href="{{asset "css/app-player.css"}}&amp;frv=a55fc6be419e34aa" />
 <article>
@@ -261,26 +261,9 @@
                     </div>
                 {{else}}
                     {{!-- Anonymous visitor — convert to digest subscriber first. --}}
-                    <div class="inline-support app-desk-only" data-hm-section="inline-cta">
-                        <p class="eyebrow">The Mere O Digest</p>
-                        <h3>Daily or weekly.</h3>
-                        <p>All of our recent essays and podcasts, delivered to you. Free.</p>
-                        {{> "digest-form" id="article-digest" source="article" goal="digest-cta"}}
+                    <div class="essay-signup" data-hm-section="inline-cta">
+                        {{> "signup-card" id="article-digest" source="article" goal="digest-cta"}}
                     </div>
-                    {{!-- Phones and tablets: the Mere O Digest end card. --}}
-                    <section class="app-endcard app-only" aria-labelledby="app-endcard-t">
-                        <p class="app-label">The Mere O Digest</p>
-                        <h3 id="app-endcard-t">Daily or weekly.</h3>
-                        <p class="app-muted">All of our recent essays and podcasts, delivered to you. Free.</p>
-                        <div data-inline-signup data-newsletter="mere-o-daily" data-source="article">
-                            <label><span class="visually-hidden">First name</span><input class="app-field" type="text" autocomplete="given-name" placeholder="First Name" data-signup-first required /></label>
-                            <label><span class="visually-hidden">Last name</span><input class="app-field" type="text" autocomplete="family-name" placeholder="Last Name" data-signup-last required /></label>
-                            <label><span class="visually-hidden">Email</span><input class="app-field" type="email" autocomplete="email" placeholder="Email" data-signup-email required /></label>
-                            {{> "digest-toggle" id="endcard-digest"}}
-                            <div class="app-actions"><button type="button" class="app-btn" data-hm-goal="digest-cta" data-signup-submit>Subscribe</button></div>
-                            <p class="app-status" data-signup-status role="status"></p>
-                        </div>
-                    </section>
                 {{/if}}
                 {{/match}}{{/match}}
                 {{/match}}
@@ -457,7 +440,7 @@
 
 {{!-- Post bundle: toc, related, post-gate, article-audio,
      article-bookmark, article-pdf, article-gift, article-share --}}
-<script src="{{asset "built/post.min.js"}}&amp;frv=42a2824e3a1cee3e"></script>
+<script src="{{asset "built/post.min.js"}}&amp;frv=928009b84e667d24"></script>
 <script src="{{asset "js/page/legacy-donation-strip.js"}}"></script>
 <script src="{{asset "js/app-essay.js"}}" defer></script>
 {{#> flip/new}}<script src="/assets/js/flip/article.js?v=7fd8803ba3cb143a" defer></script>{{/flip/new}}

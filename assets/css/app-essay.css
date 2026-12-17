@@ -321,7 +321,6 @@
     color: var(--ae-muted);
   }
   body.post-template .app-field,
-  body.post-template .post-gate-field input,
   body.post-template .feature-gate-modal-form input {
     display: block;
     width: 100%;
@@ -334,11 +333,7 @@
     color: #2d2927;
     font: 400 16px var(--font-body);
   }
-  html[data-theme="dark"] body.post-template .post-gate-card .post-gate-field input {
-    border-color: var(--ae-text) !important;
-  }
   body.post-template .app-field::placeholder,
-  body.post-template .post-gate-field input::placeholder,
   body.post-template .feature-gate-modal-form input::placeholder {
     color: #6b6660;
     font-style: normal;
@@ -351,7 +346,6 @@
     margin-top: 12px;
   }
   body.post-template .app-btn,
-  body.post-template .post-gate-card .post-gate-submit,
   body.post-template .post-gate-actions .btn-solid,
   body.post-template .feature-gate-modal-cta,
   body.post-template .feature-gate-modal-form .digest-submit {
@@ -380,38 +374,6 @@
     font-size: 15px;
     line-height: 1.55;
     color: var(--ae-muted);
-  }
-
-  /* ---------- Mere O Digest end card (.endcard, visitors only) ---------- */
-  body.post-template .article-content .app-endcard {
-    margin: 34px 0 0;
-    padding: 20px 0;
-    border-top: 1px solid var(--ae-hair);
-    border-bottom: 1px solid var(--ae-hair);
-    font-size: 17px;
-    line-height: 1.55;
-  }
-  body.post-template .article-content .app-endcard h3 {
-    margin: 4px 0 0;
-    font: 600 20px/1.3 var(--font-body);
-    color: var(--ae-text);
-  }
-  body.post-template .article-content .app-endcard p.app-label { margin: 0; color: var(--ae-muted); }
-  body.post-template .article-content .app-endcard p.app-muted {
-    margin: 6px 0 0;
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--ae-muted);
-  }
-  body.post-template .app-endcard label { display: block; }
-  body.post-template .article-content .app-endcard p.app-status { margin: 8px 0 0; font-size: 15px; }
-  body.post-template .article-content .app-endcard p.app-status:empty { display: none; }
-
-  /* Daily or weekly, on the page's own ground in both themes. The gift
-     banner keeps its tan, so it keeps the dark ink. */
-  body.post-template :is(.app-endcard, .post-gate-card:not(.gift-banner), .feature-gate-modal-panel) .digest-toggle {
-    --dt-ink: var(--ae-text);
-    --dt-paper: var(--ae-bg);
   }
 
   /* ---------- Gate (post-gate.js, .gate) ---------- */
@@ -461,12 +423,6 @@
     line-height: 1.35;
     color: var(--ae-muted) !important;
   }
-  body.post-template .post-gate-form {
-    display: block;
-    max-width: none;
-    margin: 0;
-  }
-  body.post-template .post-gate-field label,
   body.post-template .feature-gate-modal-form .digest-field label {
     position: absolute;
     width: 1px;
@@ -475,7 +431,6 @@
     clip: rect(0 0 0 0);
     white-space: nowrap;
   }
-  body.post-template .post-gate-card .post-gate-submit { margin-top: 12px; }
   body.post-template .post-gate-actions {
     display: flex;
     flex-direction: column;
@@ -487,26 +442,6 @@
     width: 100%;
     min-height: 44px;
     border-radius: 3px;
-  }
-  body.post-template .article-content .post-gate-card p.post-gate-status { margin: 8px 0 0; }
-  body.post-template .post-gate-card .post-gate-field:first-child input { margin-top: 0; }
-  body.post-template .article-content .post-gate-card p.post-gate-status:empty { display: none; }
-  body.post-template .article-content .post-gate-card p.post-gate-signin,
-  html[data-theme="dark"] body.post-template .article-content .post-gate-card p.post-gate-signin {
-    margin: 10px 0 24px;
-    font-size: 15px;
-    line-height: 1.55;
-    text-align: center;
-    color: var(--ae-text) !important;
-  }
-  body.post-template .post-gate-signin-link {
-    min-height: 44px;
-    padding: 0;
-    color: inherit;
-    font: inherit;
-    text-decoration: underline;
-    text-decoration-color: var(--ae-accent);
-    text-underline-offset: 3px;
   }
 
   /* ---------- The Author (.post-bio) ---------- */
@@ -759,9 +694,6 @@
   html[data-theme="dark"] body.post-template .article-content a:not(.btn):not(.app-btn) { color: var(--ae-link); }
   html[data-theme="dark"] body.post-template .article-content blockquote { color: var(--ae-text); }
   html[data-theme="dark"] body.post-template .article-content > p:first-of-type::first-letter { color: var(--ae-link); }
-  html[data-theme="dark"] body.post-template .article-content .app-endcard h3 { color: var(--ae-text); }
-  html[data-theme="dark"] body.post-template .article-content .app-endcard p.app-muted,
-  html[data-theme="dark"] body.post-template .article-content .app-endcard p.app-label { color: var(--ae-muted); }
 }
 
 /* ---------- iPad and other tablets (.hw-ipad): a 640px column under the full-width header ---------- */
