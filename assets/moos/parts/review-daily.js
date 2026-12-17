@@ -3,7 +3,7 @@
 // Data: mo-admin /review/* (kind daily) through the Tools bridge; every call is in API below. mo-kit draws the email and owns Kit.
 // The group and its look belong to parts/review-desk.js and the cards to parts/review-digest.js: this view reuses their rd- and dg- rules.
 //
-// What this page says about Kit comes from data.kit, which is what mo-kit last confirmed. "Held" is only ever said when Kit confirmed it.
+// What this page says about Kit comes from data.kit, which is what mo-kit last confirmed. "Held" and "Sent" are only ever said when Kit confirmed them.
 const M = window.MOOS;
 const { h, put, icon, toast } = M;
 const T = () => M.tools;
@@ -37,33 +37,50 @@ function address(raw) {
 
 // ---------------------------------------------------------------- one day, from the item or its row in the list
 const SECTIONS = { liturgy: "The Daily Liturgy", podcasts: "Podcasts", spotlight: "The Faith Received" };
-const PARTS = { essays: "Essays", ...SECTIONS };
+const PARTS = { essays: "Essays", ...SECTIONS, reading: SECTIONS.spotlight };
 const skipOf = item => ({ essays: [], episodes: [], sections: [], ...item.edits.skip });
 // The team's order, then anything that came in after it, as mo-kit's renderer does
 const essaysOf = item => { const o = item.edits.order || [], at = e => o.includes(e.id) ? o.indexOf(e.id) : o.length; return [...item.data.essays].sort((a, b) => at(a) - at(b)); };
 const factsOf = item => ({ send: item.data.date, sendAt: item.data.sendAt, hold: item.edits.hold === true, kit: item.data.kit || {}, status: item.status,
   essays: essaysOf(item).filter(e => !skipOf(item).essays.includes(e.id)).map(e => e.title) });
+// blurbs and skip are saved by the entry, so two people can change different ones at once: { <essay id>: words, or null for the original }
+// and { <kind>: { <id>: true to leave out } }. fold makes the whole field, which is what the server takes.
+const fold = (k, was, change) => {
+  if (k === "blurbs") return Object.fromEntries(Object.entries({ ...was, ...change }).filter(([, v]) => v !== null));
+  if (k !== "skip") return change;
+  const out = { essays: [], episodes: [], sections: [], ...was };
+  for (const [kind, ids] of Object.entries(change)) out[kind] = [...out[kind].filter(id => !(id in ids)), ...Object.keys(ids).filter(id => ids[id])];
+  return out;
+};
+const foldAll = (edits, patch) => Object.fromEntries(Object.entries(patch).map(([k, v]) => [k, fold(k, edits[k], v)]));
 const isOver = x => Date.now() >= Date.parse(x.sendAt);
 const OK = "var(--cat-8)", GO = "var(--accent)", BAD = "var(--alert)", QUIET = "var(--c-subscriber)";
+const NEAR = 15 * 60e3;  // how long before the send time a hold can be too late
 /** A day's status: [label, color, why, trouble]. `why` is shown on the day, and as a warning when there's trouble. */
 function stateOf(x) {
-  const { state, error, also } = x.kit, at = clock(x.sendAt), said = error ? ` ${error.message}` : "";
+  const { state, error, also, recheck, plan } = x.kit, at = clock(x.sendAt), said = error ? ` ${error.message}` : "", late = Date.now() - Date.parse(x.sendAt);
   const emails = also ? `${also === 1 ? "Two" : also + 1} emails` : "This email";
-  if (isOver(x)) {
-    if (state === "scheduled") return ["Sent", OK, [x.hold && "Kit didn’t take the hold. This one went out.", also && `${emails} were set to go out that morning.`].filter(Boolean).join(" "), x.hold || !!also];
-    if (state === "held" && !error) return x.hold ? ["Held", QUIET, ""] : ["Not sent", BAD, "Kit didn’t release this one.", true];
-    if (error || state === "unknown") return ["Not confirmed", BAD, `Kit didn’t say whether this one went out.${said}`, true];
-    return ["Not sent", QUIET, ""];
+  // changed: something was saved that Kit hasn't been asked about. open: that, or the server is due to ask Kit again and hasn't.
+  const changed = !!recheck && recheck !== plan, open = changed || (!!recheck && Date.now() >= recheck + (error ? 0 : 70e3)), sure = !error && !open;
+  if (state === "sent") return ["Sent", OK, x.hold ? "Kit didn’t take the hold. This one went out." : "", x.hold];
+  if (state === "sending") return ["Sending", GO, x.hold ? "Kit didn’t take the hold. This one is going out." : "", x.hold];
+  if (late >= 0) {
+    if (state === "held" && sure) return x.hold ? ["Held", QUIET, ""] : ["Not sent", BAD, "Kit didn’t release this one.", true];
+    if (["draft", "rehearsal"].includes(state) && sure) return ["Not sent", QUIET, ""];
+    const trouble = x.hold || !!error || !!also || changed || state !== "scheduled" || late > 600e3;
+    return ["Not confirmed", trouble ? BAD : QUIET, `${trouble ? "Kit didn’t say whether this one went out." : "Kit hasn’t said yet whether this one went out."}${also ? ` ${emails} were set to go out that morning.` : ""}${said}`, trouble];
   }
   if (x.hold) {
-    if (state === "held" && !error) return ["Held", QUIET, ""];
-    if (state === "held") return ["Not confirmed", BAD, `Kit took this hold but can’t be reached to check it. This email could still go out at ${at}.${said}`, true];
-    return ["Not held", BAD, state === "scheduled" ? `Kit hasn’t taken the hold. ${emails} will still go out at ${at}.${said}` : `Kit hasn’t confirmed the hold. This email could still go out at ${at}.${said}`, true];
+    if (state === "held" && sure) return ["Held", QUIET, ""];
+    if (state === "held" && error) return ["Not confirmed", BAD, `Kit took this hold but can’t be reached to check it. This email could still go out at ${at}.${said}`, true];
+    if (state === "scheduled" && !changed) return ["Not held", BAD, `Kit hasn’t taken the hold. ${emails} will still go out at ${at}.${said}`, true];
+    return ["Not confirmed", BAD, `Kit hasn’t confirmed the hold. This email could still go out at ${at}.${said}`, true];
   }
+  if (state === "rehearsal") return ["Not scheduled", QUIET, "The Daily starts January 1."];
+  if (changed) return ["Not confirmed", BAD, state === "held" ? "Kit hasn’t confirmed the release. This email may not go out." : `Kit hasn’t confirmed the latest change. An email could still go out at ${at}.`, true];
   if (state === "held") return ["Still held", BAD, `Kit hasn’t released this email yet.${error?.code === "still_held" ? "" : said}`, true];
   if (state === "scheduled" && also) return [`Scheduled for ${at}`, BAD, `${emails} are set to go out at ${at}. Hold takes off ${also === 1 ? "both" : "all of them"}.`, true];
-  if (state === "scheduled") return [`Scheduled for ${at}`, GO, error ? `Kit hasn’t confirmed the latest version. An email still goes out at ${at}.${said}` : "", !!error];
-  if (state === "rehearsal") return ["Not scheduled", QUIET, "The Daily starts January 1."];
+  if (state === "scheduled") return [open ? "Not confirmed" : `Scheduled for ${at}`, open ? BAD : GO, error ? `Kit hasn’t confirmed the latest version. An email still goes out at ${at}.${said}` : "", !!error];
   if (state === "unknown") return ["Not confirmed", BAD, `Kit hasn’t confirmed this email. It could still go out at ${at}.${said}`, true];
   if (error) return ["Not scheduled", BAD, `Kit didn’t schedule this email.${said}`, true];
   return ["Not scheduled", BAD, state === "draft" ? "Kit has this email with no send time." : "Kit hasn’t been asked yet.", true];
@@ -73,7 +90,7 @@ function stateOf(x) {
 // holds: goes up as a hold or release starts and as it ends, so an answer asked for before that is known to be old.
 const MEM = { screen: { kind: "list" }, list: null, listErr: null, missing: null, items: new Map(), base: new Map(), unsaved: new Map(), holds: 0, chain: Promise.resolve(), failed: 0, member: false, phone: innerWidth <= 760, resync: null };
 const keep = item => {
-  const x = { ...item, edits: { ...item.edits, ...MEM.unsaved.get(item.id) } };
+  const x = { ...item, edits: { ...item.edits, ...foldAll(item.edits, MEM.unsaved.get(item.id) || {}) } };
   MEM.base.set(item.id, item); MEM.items.set(item.id, x); return x;
 };
 // Only what Kit has, for when the rest of the day on the page is newer than this answer
@@ -95,7 +112,7 @@ async function tick() { if (T().status() === "connected" && !document.hidden) { 
 // The server asks Kit again within a minute of kit.recheck. Show what it found.
 let again = 0;
 function lookAgain() {
-  const next = Math.min(...(MEM.list || []).filter(x => !isOver(x)).map(x => x.kit.recheck || Infinity));
+  const next = Math.min(...(MEM.list || []).map(x => x.kit.recheck || Infinity));
   clearTimeout(again);
   if (next < Infinity) again = setTimeout(tick, Math.max(60e3, next - Date.now() + 70e3));
 }
@@ -152,31 +169,38 @@ function view() {
   }
   // Saves go one at a time. The page shows a change at once; a refused one is put right from the server, along with any made on top of it.
   // When someone else saved first, a change to another field goes again. Text they changed too stays in its box until someone picks.
+  // patch holds fields, and for blurbs and skip only the entries that changed (fold above).
   // quiet: a text field saves as it loses focus, so the button being clicked must not be redrawn under the pointer.
-  const TEXTS = { subject: "subject", preview: "preview text", note: "note", blurbs: "blurbs", promo: "promo" };
+  const TEXTS = { subject: "subject", preview: "preview text", note: "note", blurbs: "blurb", promo: "promo" };
   const valueOf = (x, k) => JSON.stringify((k === "status" ? x.status : x.edits[k]) ?? null);
+  // Someone else changed what this patch changes, and not to the same thing
+  const clashes = (k, change, base, theirs) => k === "skip" ? false
+    : k === "blurbs" ? Object.entries(change).some(([id, v]) => { const now = theirs.edits.blurbs?.[id] ?? null; return now !== (base.edits.blurbs?.[id] ?? null) && now !== v; })
+      : valueOf(base, k) !== valueOf(theirs, k) && valueOf(theirs, k) !== JSON.stringify(change ?? null);
+  const overlaps = (mine, patch) => Object.keys(patch).some(k => k in mine && (k !== "blurbs" || Object.keys(patch.blurbs).some(id => id in mine.blurbs)));
+  const joined = (mine = {}, patch) => ({ ...mine, ...patch, ...(mine.blurbs && patch.blurbs && { blurbs: { ...mine.blurbs, ...patch.blurbs } }) });
   function save(patch, { quiet = false } = {}) {
     const id = MEM.screen.id, was = MEM.items.get(id), since = MEM.failed, { status: st, ...edits } = patch;
-    MEM.items.set(id, { ...was, ...(st ? { status: st } : {}), edits: { ...was.edits, ...edits } });
-    dropUnsaved(id, Object.keys(patch));
+    MEM.items.set(id, { ...was, ...(st ? { status: st } : {}), edits: { ...was.edits, ...foldAll(was.edits, edits) } });
+    dropUnsaved(id, patch);
     if (quiet) paintCards(true); else paint();
     const job = MEM.chain.then(async () => {
       if (since !== MEM.failed) return;
       const mine = MEM.unsaved.get(id);
-      if (mine && Object.keys(patch).some(k => k in mine)) return void MEM.unsaved.set(id, { ...mine, ...patch });
+      if (mine && overlaps(mine, patch)) return void MEM.unsaved.set(id, joined(mine, patch));
       let { holds } = MEM;
       try {
         let now;
         for (let tries = 0; !now; tries++) {
           const base = MEM.base.get(id);
-          try { now = (await API.save(id, { ...patch, rev: base.edits.rev || 0 })).item; }
+          try { now = (await API.save(id, { ...foldAll(base.edits, patch), rev: base.edits.rev || 0 })).item; }
           catch (e) {
             if (e?.data?.code !== "edit_conflict" || tries > 4) throw e;
             holds = MEM.holds;
-            const theirs = (await API.get(id)).item, both = Object.keys(patch).filter(k => valueOf(base, k) !== valueOf(theirs, k) && valueOf(theirs, k) !== JSON.stringify(patch[k] ?? null));
+            const theirs = (await API.get(id)).item, both = Object.keys(patch).filter(k => clashes(k, patch[k], base, theirs));
             if (both.some(k => !TEXTS[k])) throw e;
             MEM.base.set(id, theirs);
-            if (both.length) { MEM.unsaved.set(id, { ...MEM.unsaved.get(id), ...patch }); toast(`Someone else changed the ${TEXTS[both[0]]} too. Yours isn’t saved.`); now = theirs; }
+            if (both.length) { MEM.unsaved.set(id, joined(MEM.unsaved.get(id), patch)); toast(`Someone else changed the ${TEXTS[both[0]]} too. Yours isn’t saved.`); now = theirs; }
           }
         }
         MEM.base.set(id, now);
@@ -194,15 +218,17 @@ function view() {
     if (!st) scheduleDraw();
     return job;
   }
-  function dropUnsaved(id, keys) {
-    const left = Object.fromEntries(Object.entries(MEM.unsaved.get(id) || {}).filter(([k]) => !keys.includes(k)));
+  function dropUnsaved(id, patch) {
+    const { blurbs, ...left } = Object.fromEntries(Object.entries(MEM.unsaved.get(id) || {}).filter(([k]) => k === "blurbs" || !(k in patch)));
+    const words = Object.entries(blurbs || {}).filter(([e]) => !(e in (patch.blurbs || {})));
+    if (words.length) left.blurbs = Object.fromEntries(words);
     if (Object.keys(left).length) MEM.unsaved.set(id, left); else MEM.unsaved.delete(id);
   }
   function unsavedNote(id) {
     const mine = MEM.unsaved.get(id); if (!mine) return null;
     const names = Object.keys(mine).map(k => TEXTS[k]).join(" and the ");
     return [warn(`Someone else changed the ${names} too. Yours is still in the box, but it isn’t saved.`), h("div", { class: "dy-acts" },
-      btn("Save mine", () => save(Object.fromEntries(Object.keys(mine).map(k => [k, item().edits[k] ?? null])))), btn("Use theirs", () => { MEM.unsaved.delete(id); keep(withKit(MEM.base.get(id), item())); paint(); }))];
+      btn("Save mine", () => save(MEM.unsaved.get(id))), btn("Use theirs", () => { MEM.unsaved.delete(id); keep(withKit(MEM.base.get(id), item())); paint(); }))];
   }
   // Never shown ahead of the answer, because only Kit can say it is held. A hold goes at once; a release waits for the saves before it.
   async function hold(on) {
@@ -277,22 +303,22 @@ function view() {
     }
     paintTop(); paintCards();
     if (label && !el.contains(document.activeElement)) [...el.querySelectorAll("[aria-label]")].find(x => x.getAttribute("aria-label") === label)?.focus({ preventScroll: true });
-    const key = JSON.stringify([it.data.essays, it.data.liturgy, it.data.episodes, it.data.spotlight]);
+    const key = drawnFrom(it);
     if (W.drawn?.key !== key) scheduleDraw();
   }
-  // "liturgy: what went wrong", in words. These two keep the last good read when today's fails.
+  const drawnFrom = ({ data }) => JSON.stringify([data.essays, data.liturgy, data.episodes, data.spotlight, data.reading]);
+  // "liturgy: what went wrong", in words. data.kept names the parts that came from the last good read.
   function problemOf(it, text) {
     const [, part, what] = /^(\w+): (.*)$/s.exec(text) || [];
     if (!PARTS[part]) return text;
-    const kept = part === "liturgy" ? it.data.liturgy : part === "spotlight" && it.data.spotlight.length;
-    return `${PARTS[part]}: ${what}${kept ? ". The last one read is still in this email." : ""}`;
+    return `${PARTS[part]}: ${what}${it.data.kept?.includes(part) ? ". The last one read is still in this email." : ""}`;
   }
   function paintTop() {
-    const it = item(), x = factsOf(it), over = isOver(x), [,, why, trouble] = stateOf(x), busy = !!W.busy, approved = it.status === "approved";
+    const it = item(), x = factsOf(it), over = isOver(x), [label,, why, trouble] = stateOf(x), busy = !!W.busy, approved = it.status === "approved", sendAt = Date.parse(x.sendAt);
     boxes.fields.disabled = over;
-    const held = x.hold && x.kit.state === "held" && !x.kit.error, retry = x.hold && !held, stuck = !x.hold && x.kit.state === "held";
+    const held = label === "Held", retry = x.hold && !held, stuck = !x.hold && x.kit.state === "held", near = !held && !over && sendAt - Date.now() <= NEAR;
     // Left alone when nothing in it changed, so a background read can't take a button away in the middle of a press
-    const key = JSON.stringify([T().status(), stateOf(x), x.hold, held, stuck, approved, over, W.busy, W.problem, it.data.errors, Object.keys(MEM.unsaved.get(it.id) || {})]);
+    const key = JSON.stringify([T().status(), stateOf(x), x.hold, held, stuck, near, approved, over, W.busy, W.problem, it.data.errors, Object.keys(MEM.unsaved.get(it.id) || {})]);
     if (shown.top === key && boxes.top.firstChild) return;
     shown.top = key;
     put(boxes.top, head(longDay(x.send), back(), status(x)),
@@ -303,6 +329,7 @@ function view() {
         retry ? h("button", { type: "button", class: "btn solid", disabled: busy, onclick: () => hold(true) }, W.busy === "hold" ? "Holding" : "Hold again") : null,
         stuck ? btn(W.busy === "release" ? "Releasing" : "Release again", () => hold(false), { disabled: busy }) : null,
         x.hold ? btn(W.busy === "release" ? "Releasing" : held ? "Release" : "Cancel the hold", () => hold(false), { disabled: busy }) : btn(W.busy === "hold" ? "Holding" : "Hold", () => hold(true), { disabled: busy }),
+        near ? h("span", { class: "lbl" }, `A hold after ${clock(sendAt - 300e3)} may not reach Kit in time.`) : null,
         btn(approved ? "Undo approval" : "Approve", () => save({ status: approved ? "new" : "approved" }), { disabled: busy }),
         btn(W.busy === "refresh" ? "Refreshing" : "Refresh", () => populate(it.id), { disabled: busy }),
         approved ? h("span", { class: "rd-status", style: `--c: ${OK}` }, "Approved") : null));
@@ -312,7 +339,7 @@ function view() {
     const { data, edits } = item();
     for (const [k, from, draw] of [
       ["words", [edits.subject, edits.preview, edits.note], paintWords], ["essays", [data.essays, edits.order, edits.skip?.essays, edits.blurbs, W.blurb], paintEssays],
-      ["sections", [data.liturgy, data.episodes, data.spotlight, edits.skip], paintSections], ["promo", [edits.promo, W.promo], paintPromo],
+      ["sections", [data.liturgy, data.episodes, data.spotlight, data.reading, edits.skip], paintSections], ["promo", [edits.promo, W.promo], paintPromo],
     ]) {
       const key = JSON.stringify(from);
       if (shown[k] === key) continue;
@@ -339,7 +366,7 @@ function view() {
   }
 
   const check = (on, label, onchange) => h("label", { class: "dy-check" }, h("input", { type: "checkbox", checked: on, "aria-label": `Include ${label}`, onchange }));
-  const flip = (kind, id) => { const skip = skipOf(item()), off = skip[kind]; save({ skip: { ...skip, [kind]: off.includes(id) ? off.filter(x => x !== id) : [...off, id] } }); };
+  const flip = (kind, id) => save({ skip: { [kind]: { [id]: !skipOf(item())[kind].includes(id) } } });
   function paintEssays() {
     const it = item(), list = essaysOf(it), off = skipOf(it).essays, ids = list.map(e => e.id);
     const move = (i, to) => { ids.splice(to, 0, ids.splice(i, 1)[0]); save({ order: ids }); };
@@ -355,7 +382,7 @@ function view() {
     if (W.blurb !== e.id) return h("div", { class: "dy-blurb" }, words ? h("p", {}, words) : null, h("button", { type: "button", class: "plain rd-link", "aria-label": `Rewrite the blurb for ${e.title}`, onclick: () => { open(true); el.querySelector(".dy-blurb textarea")?.focus(); } }, words ? "Rewrite" : "Write a blurb"));
     const original = btn("Use the original", () => { W.blurb = null; set(e.blurb); });
     const offer = v => { original.style.display = v === e.blurb ? "none" : ""; };
-    const set = (v, o) => { const { [e.id]: _, ...rest } = item().edits.blurbs || {}; offer(v); save({ blurbs: v === e.blurb ? rest : { ...rest, [e.id]: v } }, o); };
+    const set = (v, o) => { offer(v); save({ blurbs: { [e.id]: v === e.blurb ? null : v } }, o); };
     offer(words);
     return h("div", { class: "dy-blurb" }, field("", words, v => { set(v, { quiet: true }); }, { rows: 4, maxlength: 2000, aria: `Blurb for ${e.title}` }),
       h("div", { class: "dy-acts" }, btn("Done", () => open(false)), original));
@@ -363,15 +390,15 @@ function view() {
 
   // The Daily Liturgy and The Faith Received are in every email, so one that didn't come in is a warning. Podcasts run only when one is new.
   function paintSections() {
-    const it = item(), { sections, episodes: quiet } = skipOf(it), { liturgy, episodes, spotlight } = it.data;
+    const it = item(), { sections, episodes: quiet } = skipOf(it), { liturgy, episodes, spotlight, reading } = it.data;
     const row = (k, ...lines) => h("li", { class: sections.includes(k) ? "off" : "" }, check(!sections.includes(k), SECTIONS[k], () => flip("sections", k)),
-      h("span", { class: "dg-meta" }, h("span", {}, SECTIONS[k]), lines.map(t => h("span", { class: "lbl" }, t))));
+      h("span", { class: "dg-meta" }, h("span", {}, SECTIONS[k]), lines.map(t => typeof t === "string" ? h("span", { class: "lbl" }, t) : t)));
     const missing = k => h("li", { class: "none" }, warn(`${SECTIONS[k]} didn’t come in. It isn’t in this email.`));
     put(boxes.sections, h("h2", {}, "Sections"), h("ul", { class: "dg-items dy-sections" },
       liturgy ? row("liturgy", liturgy.title) : missing("liturgy"),
       !episodes.length ? h("li", { class: "none" }, h("span", { class: "dg-meta" }, h("span", {}, SECTIONS.podcasts), h("span", { class: "lbl" }, "No new episodes"))) : row("podcasts", ...(episodes.length === 1 ? [`${episodes[0].label}: ${episodes[0].title}`] : [])),
       episodes.length > 1 && !sections.includes("podcasts") ? episodes.map(e => h("li", { class: `dy-ep${quiet.includes(e.id) ? " off" : ""}` }, check(!quiet.includes(e.id), e.title, () => flip("episodes", e.id)), h("span", { class: "dg-meta" }, h("span", {}, e.title), h("span", { class: "lbl" }, e.label)))) : null,
-      spotlight.length ? row("spotlight", ...spotlight.map(w => [w.title, w.author].filter(Boolean).join(", "))) : missing("spotlight")));
+      reading ? row("spotlight", [reading.author, reading.work].filter(Boolean).join(", "), h("p", { class: "dy-passage" }, reading.excerpt || reading.text)) : spotlight.length ? row("spotlight", ...spotlight.map(w => [w.title, w.author].filter(Boolean).join(", "))) : missing("spotlight")));
   }
 
   function paintPromo() {
@@ -429,7 +456,7 @@ function view() {
     if (!still(id) || !item()) return;
     await MEM.chain;
     if (n !== drawing || !still(id) || !item()) return;
-    const { data } = item(), key = JSON.stringify([data.essays, data.liturgy, data.episodes, data.spotlight]);
+    const key = drawnFrom(item());
     try { const d = await API.preview(id); if (n !== drawing || !still(id)) return; W.drawn = { key, ...d }; W.drawErr = ""; }
     catch (e) { if (n !== drawing || !still(id)) return; W.drawErr = errText(e); }
     paintStage();
@@ -447,9 +474,11 @@ function view() {
 
   const off = T().onChange(paint), resync = () => MEM.screen.id ? sync(MEM.screen.id) : paint();
   MEM.resync = resync;
+  // The send time, and the minutes before it, change what the day says without anything being loaded
+  const minute = setInterval(() => { if (alive && !document.hidden && MEM.items.has(MEM.screen.id) && el.contains(boxes.stage) && !T().gate()) paintTop(); }, 10e3);
   paint();
   if (MEM.screen.id) sync(MEM.screen.id);
-  return { el, update() {}, leave() { alive = false; if (MEM.resync === resync) MEM.resync = null; clearTimeout(drawTimer); watch?.disconnect(); off?.(); } };
+  return { el, update() {}, leave() { alive = false; if (MEM.resync === resync) MEM.resync = null; clearTimeout(drawTimer); clearInterval(minute); watch?.disconnect(); off?.(); } };
 }
 
 document.head.append(h("style", { id: "dy-style" }, `
@@ -462,6 +491,7 @@ document.head.append(h("style", { id: "dy-style" }, `
 .dy .dg-move { grid-row: 1 / span 2; grid-column: 4 } .dy .dg-move button { width: 44px; height: 44px }
 .dy .dg-items li.off .dy-blurb > p { opacity: .45 }
 .dy-blurb { grid-column: 3; display: grid; gap: 10px; justify-items: start } .dy-blurb > label { width: 100% } .dy-blurb > p { margin: 0; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere }
+.dy-passage { margin: 6px 0 0; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere } .dy .dg-items li.off .dy-passage { opacity: .45 }
 .dy-note { display: grid; gap: 4px } .dy-note:empty { display: none } .dy-note p { margin: 0; overflow-wrap: anywhere } .dy-note .btn { justify-self: start } .dy .dg-subject { font-size: 18px }
 .dy-wrap { height: min(72vh, 900px); overflow: hidden; border: 1px solid var(--rule); border-radius: 10px; background: var(--tint) } .dy-wrap .dg-frame { display: block; border: 0; border-radius: 0; transform-origin: 0 0 } .dy .chip { min-height: 44px }
 @media (max-width: 1080px) { .dy .dg-stage { order: -1 } }
