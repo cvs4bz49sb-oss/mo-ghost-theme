@@ -15,7 +15,7 @@ Object.assign(M.ICONS, {
 const enc = encodeURIComponent;
 const SLOW = 180000;  // a save waits for Kit, and for anything already on its way there
 const API = {
-  list: () => T().api("/review/items?kind=daily"),                                                              // { items: [summary] }
+  list: () => T().api("/review/items?kind=daily"),                                                              // { items: [summary], missing }; missing: the next day, when it should have been made and was not
   get: id => T().api(`/review/items/${enc(id)}`),                                                                // { item }
   save: (id, body) => T().api(`/review/items/${enc(id)}`, { method: "PUT", body, timeout: SLOW }),               // { item }; body.rev is the edits.rev last seen, 409 when behind
   hold: (id, hold) => T().api(`/review/items/${enc(id)}/hold`, { method: "POST", body: { hold }, timeout: SLOW }), // { item }
@@ -47,31 +47,57 @@ const isOver = x => Date.now() >= Date.parse(x.sendAt);
 const OK = "var(--cat-8)", GO = "var(--accent)", BAD = "var(--alert)", QUIET = "var(--c-subscriber)";
 /** A day's status: [label, color, why, trouble]. `why` is shown on the day, and as a warning when there's trouble. */
 function stateOf(x) {
-  const { state, error } = x.kit, at = clock(x.sendAt), said = error ? ` ${error.message}` : "";
+  const { state, error, also } = x.kit, at = clock(x.sendAt), said = error ? ` ${error.message}` : "";
+  const emails = also ? `${also === 1 ? "Two" : also + 1} emails` : "This email";
   if (isOver(x)) {
-    if (state === "scheduled") return ["Sent", OK, x.hold ? "Kit didn't take the hold. This one went out." : "", x.hold];
-    if (state === "held" && !error) return ["Held", QUIET, ""];
-    if (error || state === "unknown") return ["Not confirmed", BAD, `Kit didn't say whether this one went out.${said}`, true];
+    if (state === "scheduled") return ["Sent", OK, [x.hold && "Kit didn’t take the hold. This one went out.", also && `${emails} were set to go out that morning.`].filter(Boolean).join(" "), x.hold || !!also];
+    if (state === "held" && !error) return x.hold ? ["Held", QUIET, ""] : ["Not sent", BAD, "Kit didn’t release this one.", true];
+    if (error || state === "unknown") return ["Not confirmed", BAD, `Kit didn’t say whether this one went out.${said}`, true];
     return ["Not sent", QUIET, ""];
   }
-  if (x.hold && state !== "held") {
-    return state === "scheduled" ? ["Not held", BAD, `Kit didn't take the hold. This email will still go out at ${at}.${said}`, true]
-      : ["Not held", BAD, `Kit didn't confirm the hold. This email could still go out at ${at}.${said}`, true];
+  if (x.hold) {
+    if (state === "held" && !error) return ["Held", QUIET, ""];
+    if (state === "held") return ["Not confirmed", BAD, `Kit took this hold but can’t be reached to check it. This email could still go out at ${at}.${said}`, true];
+    return ["Not held", BAD, state === "scheduled" ? `Kit hasn’t taken the hold. ${emails} will still go out at ${at}.${said}` : `Kit hasn’t confirmed the hold. This email could still go out at ${at}.${said}`, true];
   }
-  if (state === "held" && x.hold && error) return ["Not confirmed", BAD, `Kit took this hold but can't be reached to check it. This email could still go out at ${at}.${said}`, true];
-  if (state === "held") return !error ? ["Held", QUIET, ""] : ["Held", BAD, `Kit didn't release this email. It won't go out.${said}`, true];
-  if (state === "scheduled") return [`Scheduled for ${at}`, GO, error ? `Kit didn't take the latest version. The one before it goes out at ${at}.${said}` : "", !!error];
+  if (state === "held") return ["Still held", BAD, `Kit hasn’t released this email yet.${error?.code === "still_held" ? "" : said}`, true];
+  if (state === "scheduled" && also) return [`Scheduled for ${at}`, BAD, `${emails} are set to go out at ${at}. Hold takes off ${also === 1 ? "both" : "all of them"}.`, true];
+  if (state === "scheduled") return [`Scheduled for ${at}`, GO, error ? `Kit hasn’t confirmed the latest version. An email still goes out at ${at}.${said}` : "", !!error];
   if (state === "rehearsal") return ["Not scheduled", QUIET, "The Daily starts January 1."];
-  if (error) return ["Not scheduled", BAD, `Kit didn't schedule this email.${said}`, true];
-  return ["Not scheduled", BAD, state === "draft" ? "Kit has this email with no send time." : "Kit hasn't been asked yet.", true];
+  if (state === "unknown") return ["Not confirmed", BAD, `Kit hasn’t confirmed this email. It could still go out at ${at}.${said}`, true];
+  if (error) return ["Not scheduled", BAD, `Kit didn’t schedule this email.${said}`, true];
+  return ["Not scheduled", BAD, state === "draft" ? "Kit has this email with no send time." : "Kit hasn’t been asked yet.", true];
 }
 
-const MEM = { screen: { kind: "list" }, list: null, listErr: null, items: new Map(), revs: new Map(), chain: Promise.resolve(), failed: 0, member: false, phone: innerWidth <= 760, resync: null };
-const keep = item => { MEM.items.set(item.id, item); MEM.revs.set(item.id, item.edits.rev || 0); return item; };
-const noteRow = item => { MEM.list = MEM.list && MEM.list.map(x => x.id === item.id ? { ...x, ...factsOf(item) } : x); M.refresh(); };  // the list and the rail's number
+// items: each day as the page shows it. base: as the server last gave it. unsaved: text that stays in its box because someone else changed the same field.
+// holds: goes up as a hold or release starts and as it ends, so an answer asked for before that is known to be old.
+const MEM = { screen: { kind: "list" }, list: null, listErr: null, missing: null, items: new Map(), base: new Map(), unsaved: new Map(), holds: 0, chain: Promise.resolve(), failed: 0, member: false, phone: innerWidth <= 760, resync: null };
+const keep = item => {
+  const x = { ...item, edits: { ...item.edits, ...MEM.unsaved.get(item.id) } };
+  MEM.base.set(item.id, item); MEM.items.set(item.id, x); return x;
+};
+// Only what Kit has, for when the rest of the day on the page is newer than this answer
+const withKit = (x, from) => ({ ...x, data: { ...x.data, kit: from.data.kit }, edits: { ...x.edits, hold: from.edits.hold } });
+const keepKit = from => { const x = MEM.items.get(from.id); if (!x) return keep(from); const y = withKit(x, from); MEM.items.set(y.id, y); return y; };
+/** An answer asked for when MEM.holds was `holds`. After a hold or release since then, what it says about Kit is old. */
+const newest = (item, holds) => { const x = MEM.items.get(item.id); return holds === MEM.holds || !x ? item : withKit(item, x); };
+const noteRow = item => { MEM.list = MEM.list && MEM.list.map(x => x.id === item.id ? { ...x, ...factsOf(item) } : x); lookAgain(); M.refresh(); };  // the list and the rail's number
 async function loadList() {
-  try { MEM.list = (await API.list())?.items || []; MEM.listErr = null; } catch (e) { MEM.listErr = errText(e); }
-  M.refresh();
+  const { holds } = MEM;
+  try {
+    const d = await API.list();
+    if (holds !== MEM.holds) return loadList();
+    MEM.list = d?.items || []; MEM.missing = d?.missing || null; MEM.listErr = null;
+  } catch (e) { MEM.listErr = errText(e); }
+  lookAgain(); M.refresh();
+}
+async function tick() { if (T().status() === "connected" && !document.hidden) { await loadList(); MEM.resync?.(); } }
+// The server asks Kit again within a minute of kit.recheck. Show what it found.
+let again = 0;
+function lookAgain() {
+  const next = Math.min(...(MEM.list || []).filter(x => !isOver(x)).map(x => x.kit.recheck || Infinity));
+  clearTimeout(again);
+  if (next < Infinity) again = setTimeout(tick, Math.max(60e3, next - Date.now() + 70e3));
 }
 
 // The email as one kind of reader gets it. The only conditions in it ask whether the reader is a member, so {% if %} holds what members
@@ -93,8 +119,9 @@ const page = html => `<!doctype html><html><head><meta charset="utf-8"><meta htt
 
 function view() {
   const el = h("div", { class: "view rd dg dy" });
-  let alive = true, drawTimer = 0, checkTimer = 0, drawing = 0;
-  const W = { busy: "", problem: "", blurb: null, promo: false, drawn: null, drawErr: "" };
+  let alive = true, drawTimer = 0, drawing = 0;
+  const W = { busy: "", typing: false, problem: "", blurb: null, promo: false, drawn: null, drawErr: "" };
+  const late = new Set();  // cards left alone because someone was typing in them, to draw next time
   const boxes = {}, shown = {};  // shown: what each card was last drawn from, so a field being typed in isn't replaced
   const still = id => alive && MEM.screen.id === id;
   const item = () => MEM.items.get(MEM.screen.id);
@@ -112,39 +139,54 @@ function view() {
     if (!MEM.items.has(id)) return;
     const turn = MEM.chain;
     await turn;
+    const { holds } = MEM, old = () => turn !== MEM.chain || holds !== MEM.holds || W.busy;
+    // While someone types, the rest of the day waits, so a save from that box still meets anyone else's change
+    const show = now => { noteRow(W.typing ? keepKit(now) : keep(now)); if (still(id)) { if (W.typing) paintTop(); else paint(); } };
     try {
       const { item: now } = await API.get(id);
-      if (turn !== MEM.chain || W.busy) return;
-      keep(now); noteRow(now);
-      if (still(id)) paint();
-      const { kit, item: checked } = await API.kit(id), it = MEM.items.get(id);
-      if (turn !== MEM.chain || W.busy || it !== now) return;
-      // A held day was held again on the server, and what came of that is in the item
-      if (checked.edits.hold && !isOver(factsOf(checked))) { noteRow(keep(checked)); if (still(id)) paint(); return; }
-      // For the rest only whether it is going out is taken from this, because a hold counts as held when Kit confirmed the hold itself.
-      // A day long past has no broadcast to find, which doesn't mean it wasn't sent.
-      if ((kit.state === "scheduled") === (it.data.kit.state === "scheduled") || (isOver(factsOf(it)) && !kit.broadcastId)) return;
-      keep({ ...it, data: { ...it.data, kit } }); noteRow(MEM.items.get(id));
-      if (still(id)) paintTop();
-    } catch (e) { if (still(id)) toast(`Couldn't check this day: ${errText(e)}`); }
+      if (old()) return;
+      show(now);
+      const { item: checked } = await API.kit(id);
+      if (!old()) show(checked);
+    } catch (e) { if (still(id)) toast(`Couldn’t check this day: ${errText(e)}`); }
   }
   // Saves go one at a time. The page shows a change at once; a refused one is put right from the server, along with any made on top of it.
+  // When someone else saved first, a change to another field goes again. Text they changed too stays in its box until someone picks.
   // quiet: a text field saves as it loses focus, so the button being clicked must not be redrawn under the pointer.
+  const TEXTS = { subject: "subject", preview: "preview text", note: "note", blurbs: "blurbs", promo: "promo" };
+  const valueOf = (x, k) => JSON.stringify((k === "status" ? x.status : x.edits[k]) ?? null);
   function save(patch, { quiet = false } = {}) {
     const id = MEM.screen.id, was = MEM.items.get(id), since = MEM.failed, { status: st, ...edits } = patch;
     MEM.items.set(id, { ...was, ...(st ? { status: st } : {}), edits: { ...was.edits, ...edits } });
+    dropUnsaved(id, Object.keys(patch));
     if (quiet) paintCards(true); else paint();
     const job = MEM.chain.then(async () => {
       if (since !== MEM.failed) return;
+      const mine = MEM.unsaved.get(id);
+      if (mine && Object.keys(patch).some(k => k in mine)) return void MEM.unsaved.set(id, { ...mine, ...patch });
+      let { holds } = MEM;
       try {
-        const { item: now } = await API.save(id, { ...patch, rev: MEM.revs.get(id) || 0 });
-        MEM.revs.set(id, now.edits.rev);
-        if (job !== MEM.chain) return;
-        keep(now); noteRow(now);
+        let now;
+        for (let tries = 0; !now; tries++) {
+          const base = MEM.base.get(id);
+          try { now = (await API.save(id, { ...patch, rev: base.edits.rev || 0 })).item; }
+          catch (e) {
+            if (e?.data?.code !== "edit_conflict" || tries > 4) throw e;
+            holds = MEM.holds;
+            const theirs = (await API.get(id)).item, both = Object.keys(patch).filter(k => valueOf(base, k) !== valueOf(theirs, k) && valueOf(theirs, k) !== JSON.stringify(patch[k] ?? null));
+            if (both.some(k => !TEXTS[k])) throw e;
+            MEM.base.set(id, theirs);
+            if (both.length) { MEM.unsaved.set(id, { ...MEM.unsaved.get(id), ...patch }); toast(`Someone else changed the ${TEXTS[both[0]]} too. Yours isn’t saved.`); now = theirs; }
+          }
+        }
+        MEM.base.set(id, now);
+        if (job === MEM.chain) noteRow(keep(newest(now, holds)));
+        else if (!MEM.unsaved.has(id)) return;
       } catch (e) {
         MEM.failed++;
-        toast(e?.data?.code === "edit_conflict" || e?.data?.code === "already_sent" ? e.message : `Couldn't save: ${errText(e)}`);
-        try { noteRow(keep((await API.get(id)).item)); } catch { MEM.items.delete(id); }
+        toast(e?.data?.code === "edit_conflict" ? "Someone else changed that too. This is theirs." : e?.data?.code === "already_sent" ? e.message : `Couldn’t save: ${errText(e)}`);
+        ({ holds } = MEM);
+        try { noteRow(keep(newest((await API.get(id)).item, holds))); } catch { MEM.items.delete(id); }
       }
       if (still(id)) paint();
     });
@@ -152,21 +194,31 @@ function view() {
     if (!st) scheduleDraw();
     return job;
   }
-  // Never shown ahead of the answer, because only Kit can say it is held
+  function dropUnsaved(id, keys) {
+    const left = Object.fromEntries(Object.entries(MEM.unsaved.get(id) || {}).filter(([k]) => !keys.includes(k)));
+    if (Object.keys(left).length) MEM.unsaved.set(id, left); else MEM.unsaved.delete(id);
+  }
+  function unsavedNote(id) {
+    const mine = MEM.unsaved.get(id); if (!mine) return null;
+    const names = Object.keys(mine).map(k => TEXTS[k]).join(" and the ");
+    return [warn(`Someone else changed the ${names} too. Yours is still in the box, but it isn’t saved.`), h("div", { class: "dy-acts" },
+      btn("Save mine", () => save(Object.fromEntries(Object.keys(mine).map(k => [k, item().edits[k] ?? null])))), btn("Use theirs", () => { MEM.unsaved.delete(id); keep(withKit(MEM.base.get(id), item())); paint(); }))];
+  }
+  // Never shown ahead of the answer, because only Kit can say it is held. A hold goes at once; a release waits for the saves before it.
   async function hold(on) {
     const id = MEM.screen.id;
     W.busy = on ? "hold" : "release"; W.problem = ""; paint();
-    await MEM.chain;
-    try { noteRow(keep((await API.hold(id, on)).item)); }
+    if (!on) await MEM.chain;
+    MEM.holds++;
+    try { const { item: now } = await API.hold(id, on); noteRow(keepKit(now)); }
     catch (e) {
       // The answer may be all that was lost, so ask what was saved
-      const now = await API.get(id).then(d => keep(d.item), () => null), x = now && factsOf(now);
+      const now = await API.get(id).then(d => keepKit(d.item), () => null), x = now && factsOf(now);
       if (now) noteRow(now);
-      if (!x || x.hold !== on) W.problem = on ? `The hold wasn't saved. ${!x || x.kit.state === "scheduled" ? `This email will still go out at ${clock((x || factsOf(item())).sendAt)}. ` : ""}${errText(e)}` : `The release wasn't saved. ${errText(e)}`;
+      if (!x || x.hold !== on) W.problem = on ? `The hold wasn’t saved. ${!x || x.kit.state === "scheduled" ? `This email will still go out at ${clock((x || factsOf(item())).sendAt)}. ` : ""}${errText(e)}` : `The release wasn’t saved. ${errText(e)}`;
     }
+    MEM.holds++;
     W.busy = ""; if (still(id)) paint();
-    // A send already on its way to Kit can undo a hold, so the server asks again after a minute. Show what it found.
-    if (on) { clearTimeout(checkTimer); checkTimer = setTimeout(() => loadList().then(() => alive && resync()), 150000); }
   }
   async function populate(from) {
     W.busy = "refresh"; paint();
@@ -188,24 +240,25 @@ function view() {
     const id = MEM.screen.id;
     if (MEM.items.has(id)) return paintDay();
     put(el, head("Daily", back()), h("div", { class: "skel" }));
-    API.get(id).then(d => { keep(d.item); if (still(id)) { paint(); sync(id); } }, e => still(id) && put(el, head("Daily", back()), failCard("Couldn't load the day", errText(e), paint)));
+    API.get(id).then(d => { keep(d.item); if (still(id)) { paint(); sync(id); } }, e => still(id) && put(el, head("Daily", back()), failCard("Couldn’t load the day", errText(e), paint)));
   }
 
   // -------------------------------------------------------------- the days
   function paintList() {
     if (!MEM.list) {
-      if (MEM.listErr) return put(el, head("Daily"), failCard("Couldn't load the days", MEM.listErr, () => { MEM.listErr = null; paint(); }));
+      if (MEM.listErr) return put(el, head("Daily"), failCard("Couldn’t load the days", MEM.listErr, () => { MEM.listErr = null; paint(); }));
       loadList().then(() => MEM.screen.kind === "list" && paint());
       return put(el, head("Daily"), h("div", { class: "skel", style: "height: 64px" }));
     }
     const rows = [...MEM.list].sort((a, b) => b.send.localeCompare(a.send));
-    put(el, head("Daily", null, rows.some(x => !isOver(x)) ? null : h("button", { type: "button", class: "btn solid", disabled: !!W.busy, onclick: () => populate() }, W.busy ? "Making it" : "Make the next one")),
+    put(el, head("Daily", null, rows.some(x => !isOver(x)) && !MEM.missing ? null : h("button", { type: "button", class: "btn solid", disabled: !!W.busy, onclick: () => populate() }, W.busy ? "Making it" : "Make the next one")),
+      MEM.missing ? warn(`The email for ${longDay(MEM.missing)} hasn’t been made. Nothing goes out that morning unless it is.`) : null,
       rows.length ? h("div", { class: "rd-rows rise" }, rows.map(x => { const [,, why] = stateOf(x); return h("div", { class: "rd-row" },
         h("button", { type: "button", class: "rd-rbtn", "aria-label": `Open ${longDay(x.send)}`, onclick: () => go({ kind: "day", id: x.id }) }),
         h("span", { class: "rd-show", style: "--c: var(--accent)" }, longDay(x.send)),
         h("div", { class: "rd-rmain" }, h("span", { class: "rd-rtitle" }, x.essays[0] || "No essays"), h("span", { class: "rd-rmeta" }, why || [plural(x.essays.length, "essay", "essays"), x.status === "approved" ? "approved" : ""].filter(Boolean).join(", "))),
         h("div", { class: "rd-rside" }, status(x))); }))
-        : h("div", { class: "card empty rise" }, h("h2", {}, "No emails yet"), h("p", { class: "lbl" }, "Each weekday's email appears here at 3 PM the day before.")));
+        : MEM.missing ? null : h("div", { class: "card empty rise" }, h("h2", {}, "No emails yet"), h("p", { class: "lbl" }, "Each weekday’s email appears here at 3 PM the day before.")));
   }
 
   // -------------------------------------------------------------- one day
@@ -215,6 +268,7 @@ function view() {
     if (!el.contains(boxes.stage) || boxes.day !== it.id) {
       boxes.day = it.id; W.drawn = null; W.drawErr = "";
       for (const k of ["words", "essays", "sections", "promo"]) { boxes[k] = h("section", { class: "card dg-card" }); delete shown[k]; }
+      delete shown.top; late.clear();
       boxes.top = h("div", { class: "dg-top" });
       boxes.fields = h("fieldset", { class: "rd-main dy-fields" }, boxes.words, boxes.essays, boxes.sections, boxes.promo);
       makeStage();
@@ -236,12 +290,18 @@ function view() {
   function paintTop() {
     const it = item(), x = factsOf(it), over = isOver(x), [,, why, trouble] = stateOf(x), busy = !!W.busy, approved = it.status === "approved";
     boxes.fields.disabled = over;
-    const held = x.hold && x.kit.state === "held" && !x.kit.error, retry = x.hold && !held;
+    const held = x.hold && x.kit.state === "held" && !x.kit.error, retry = x.hold && !held, stuck = !x.hold && x.kit.state === "held";
+    // Left alone when nothing in it changed, so a background read can't take a button away in the middle of a press
+    const key = JSON.stringify([T().status(), stateOf(x), x.hold, held, stuck, approved, over, W.busy, W.problem, it.data.errors, Object.keys(MEM.unsaved.get(it.id) || {})]);
+    if (shown.top === key && boxes.top.firstChild) return;
+    shown.top = key;
     put(boxes.top, head(longDay(x.send), back(), status(x)),
       W.problem ? warn(W.problem) : why ? trouble ? warn(why) : h("p", { class: "dy-why" }, why) : null,
+      over ? null : unsavedNote(it.id),
       it.data.errors.map(e => warn(problemOf(it, e))),
       over ? null : h("div", { class: "dy-acts" },
         retry ? h("button", { type: "button", class: "btn solid", disabled: busy, onclick: () => hold(true) }, W.busy === "hold" ? "Holding" : "Hold again") : null,
+        stuck ? btn(W.busy === "release" ? "Releasing" : "Release again", () => hold(false), { disabled: busy }) : null,
         x.hold ? btn(W.busy === "release" ? "Releasing" : held ? "Release" : "Cancel the hold", () => hold(false), { disabled: busy }) : btn(W.busy === "hold" ? "Holding" : "Hold", () => hold(true), { disabled: busy }),
         btn(approved ? "Undo approval" : "Approve", () => save({ status: approved ? "new" : "approved" }), { disabled: busy }),
         btn(W.busy === "refresh" ? "Refreshing" : "Refresh", () => populate(it.id), { disabled: busy }),
@@ -255,7 +315,10 @@ function view() {
       ["sections", [data.liturgy, data.episodes, data.spotlight, edits.skip], paintSections], ["promo", [edits.promo, W.promo], paintPromo],
     ]) {
       const key = JSON.stringify(from);
-      if (!quiet && shown[k] !== key) draw();
+      if (shown[k] === key) continue;
+      if (W.typing && boxes[k].contains(document.activeElement)) { late.add(k); continue; }
+      if (quiet && late.has(k)) continue;
+      if (!quiet) { draw(); late.delete(k); }
       shown[k] = key;
     }
   }
@@ -264,7 +327,9 @@ function view() {
   function field(label, value, set, { rows, aria, ...o } = {}) {
     const input = h(rows ? "textarea" : "input", { ...(rows ? { rows } : { type: "text" }), "aria-label": aria, ...o });
     input.value = value;
-    input.addEventListener("change", () => { if (set(input.value.trim(), input) === false) input.value = value; else value = input.value; });
+    input.addEventListener("input", () => { W.typing = true; });
+    input.addEventListener("blur", () => { W.typing = false; });
+    input.addEventListener("change", () => { W.typing = false; if (set(input.value.trim(), input) === false) input.value = value; else value = input.value; });
     return h("label", { class: "wide" }, label ? h("span", { class: "lbl" }, label) : null, input);
   }
   function paintWords() {
@@ -301,7 +366,7 @@ function view() {
     const it = item(), { sections, episodes: quiet } = skipOf(it), { liturgy, episodes, spotlight } = it.data;
     const row = (k, ...lines) => h("li", { class: sections.includes(k) ? "off" : "" }, check(!sections.includes(k), SECTIONS[k], () => flip("sections", k)),
       h("span", { class: "dg-meta" }, h("span", {}, SECTIONS[k]), lines.map(t => h("span", { class: "lbl" }, t))));
-    const missing = k => h("li", { class: "none" }, warn(`${SECTIONS[k]} didn't come in. It isn't in this email.`));
+    const missing = k => h("li", { class: "none" }, warn(`${SECTIONS[k]} didn’t come in. It isn’t in this email.`));
     put(boxes.sections, h("h2", {}, "Sections"), h("ul", { class: "dg-items dy-sections" },
       liturgy ? row("liturgy", liturgy.title) : missing("liturgy"),
       !episodes.length ? h("li", { class: "none" }, h("span", { class: "dg-meta" }, h("span", {}, SECTIONS.podcasts), h("span", { class: "lbl" }, "No new episodes"))) : row("podcasts", ...(episodes.length === 1 ? [`${episodes[0].label}: ${episodes[0].title}`] : [])),
@@ -317,7 +382,7 @@ function view() {
     const tell = () => put(needs, now.title && now.url ? null : h("p", { class: "lbl" }, "It needs a title and a link before it goes in the email."));
     const one = (label, k, o = {}) => field(label, now[k], (v, input) => {
       const next = o.inputmode ? address(v) : v;
-      if (next === null) { toast("That isn't a full https address"); return false; }
+      if (next === null) { toast("That isn’t a full https address"); return false; }
       if (k === "title" && !next && item().edits.promo) { toast("A promo needs a title. Remove it to leave it out."); return false; }
       input.value = now[k] = next; tell();
       if (now.title) save({ promo: { ...now } }, { quiet: true });
@@ -371,7 +436,7 @@ function view() {
   }
   function paintStage() {
     const d = W.drawn;
-    put(boxes.note, W.drawErr ? [warn(`The preview couldn't be drawn. ${W.drawErr}`), btn("Try again", redraw)] : null,
+    put(boxes.note, W.drawErr ? [warn(`The preview couldn’t be drawn. ${W.drawErr}`), btn("Try again", redraw)] : null,
       d ? [h("p", { class: "dg-subject" }, d.subject), h("p", { class: "lbl" }, d.preview)] : null);
     if (!d) return;
     for (const [i, k] of ["subject", "preview"].entries()) { const input = boxes.words.querySelectorAll("input")[i]; if (input && !item().edits[k]) input.placeholder = d[k]; }
@@ -384,7 +449,7 @@ function view() {
   MEM.resync = resync;
   paint();
   if (MEM.screen.id) sync(MEM.screen.id);
-  return { el, update() {}, leave() { alive = false; if (MEM.resync === resync) MEM.resync = null; clearTimeout(drawTimer); clearTimeout(checkTimer); watch?.disconnect(); off?.(); } };
+  return { el, update() {}, leave() { alive = false; if (MEM.resync === resync) MEM.resync = null; clearTimeout(drawTimer); watch?.disconnect(); off?.(); } };
 }
 
 document.head.append(h("style", { id: "dy-style" }, `
@@ -406,10 +471,10 @@ document.head.append(h("style", { id: "dy-style" }, `
 (function boot() {
   if (!M.tools?.register || !M.ICONS["group-review"] || !M.emailKit) return void setTimeout(boot, 60);
   M.addView("review-daily", "Daily", view, { group: "review", icon: M.ICONS["review-daily"] });
-  // the rail's number: emails still to go out that Kit doesn't have right
-  if (Array.isArray(M.hooks?.count)) M.hooks.count.push(() => ({ "review-daily": (MEM.list || []).filter(x => !isOver(x) && stateOf(x)[3]).length }));
-  const tick = () => { if (T().status() === "connected" && !document.hidden) loadList().then(() => MEM.resync?.()); };
+  // the rail's number: emails still to go out that Kit doesn't have right, and a next one nobody made
+  if (Array.isArray(M.hooks?.count)) M.hooks.count.push(() => ({ "review-daily": (MEM.list || []).filter(x => !isOver(x) && stateOf(x)[3]).length + (MEM.missing ? 1 : 0) }));
   T().ready.then(tick);
   T().onChange(s => { if (s === "connected") tick(); });
   setInterval(tick, 10 * 60e3);
+  document.addEventListener("visibilitychange", tick);
 })();
