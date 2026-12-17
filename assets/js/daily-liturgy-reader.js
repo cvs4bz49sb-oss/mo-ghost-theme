@@ -328,26 +328,29 @@
     el.innerHTML = "Loading&hellip;";
 
     // Set like TFR Scripture: paragraphs, poetry lines, headings (lib/bible-format.js).
-    function show(result, note) {
+    function show(result, note, shown) {
       el.innerHTML = note + result.html;
       const boxes = el.querySelectorAll(".bolls-scripture");
-      if (!result.spans || boxes.length !== result.spans.length) return;
+      const spans = result.spans && boxes.length === result.spans.length ? result.spans : null;
+      if (spans) boxes.forEach((box) => { window.MOBibleFormat.wrapVerses(box); });
+      // The verse numbers and the line to the Chapter Desk (dl-study.js).
+      window.MODailyStudy.attach(el, boxes, spans, TRANSLATION_CODES[shown]);
+      if (!spans) return;
       boxes.forEach((box, i) => {
-        const { book, chapter } = result.spans[i];
-        window.MOBibleFormat.wrapVerses(box);
-        window.MOBibleFormat.format(box, window.MOBibleFormat.libOf(book), chapter);
+        window.MOBibleFormat.format(box, window.MOBibleFormat.libOf(spans[i].book), spans[i].chapter);
       });
     }
 
-    fetchScripture(ref, translation).then((result) => {
+    const asked = translation;
+    fetchScripture(ref, asked).then((result) => {
       if (result.fallback) {
         return fetchScripture(ref, "ESV").then((esv) => {
-          show(esv, result.html);
+          show(esv, result.html, "ESV");
           const refEl = el.parentElement.querySelector(".dlr-scripture-ref");
           if (refEl) refEl.textContent = `${ref} (ESV)`;
         });
       }
-      show(result, "");
+      show(result, "", asked);
     });
   }
 

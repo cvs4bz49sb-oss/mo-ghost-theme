@@ -345,6 +345,77 @@ html[data-theme="dark"] .dlr-page .dlr-scripture {
   --dlr-glass-shade: rgba(0, 0, 0, 0.16);
 }
 
+/* Ways to The Faith Received's desks (js/dl-study.js). The number's tap area reaches into
+   the space before it and the line's own height, never over the words after it. */
+.dlr-page { position: relative; }
+.dlr-page .dlr-scripture.is-collapsed .dlr-scripture-text { visibility: hidden; }
+/* Only the number is a control here: no whole-verse hover, which would say the words are. */
+.dlr-page .dlr-scripture .bible-verse,
+.dlr-page .dlr-scripture .bible-verse:hover { background: none; cursor: inherit; }
+.dlr-page:not(.is-study-off) .dlr-scripture sup[data-dl-verse] {
+  position: relative;
+  cursor: pointer;
+  transition: color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.dlr-page:not(.is-study-off) .dlr-scripture sup[data-dl-verse]::before {
+  content: "";
+  position: absolute;
+  inset: -7px 0 -9px -7px;
+}
+.dlr-page:not(.is-study-off) .dlr-scripture .fx-ql > sup[data-dl-verse]::before { left: -14px; }
+.dlr-page .dlr-scripture sup[data-dl-verse][aria-expanded="true"] { color: var(--dlr-accent); }
+.dlr-page .dlr-scripture sup[data-dl-verse]:focus-visible { outline: 2px solid var(--dlr-accent); outline-offset: 2px; border-radius: 2px; }
+@media (hover: hover) {
+  .dlr-page:not(.is-study-off) .dlr-scripture sup[data-dl-verse]:hover { color: var(--dlr-text); }
+}
+.dlr-verse-card {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: calc(100vw - 52px);
+  padding: 0 14px;
+  border: 1px solid rgba(45, 41, 39, 0.16);
+  border-radius: 10px;
+  background: rgba(252, 251, 250, 0.86);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 8px 24px -10px rgba(28, 25, 23, 0.35);
+  font: 400 15px/1.3 var(--font-body);
+  white-space: nowrap;
+  color: var(--dlr-text);
+}
+.dlr-verse-card[hidden] { display: none; }
+.dlr-verse-card a,
+.dlr-page .dlr-desk-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  color: var(--dlr-text);
+  text-decoration: underline;
+  text-decoration-color: var(--dlr-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.dlr-page .dlr-desk-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin: 0 14px;
+  padding: 4px 0;
+  border-top: 1px solid var(--dlr-glass-line);
+}
+.dlr-page .dlr-scripture.is-collapsed .dlr-desk-links,
+.dlr-page.is-study-off .dlr-desk-links { display: none; }
+html[data-theme="dark"] .dlr-verse-card {
+  border-color: rgba(232, 221, 208, 0.18);
+  background: rgba(44, 38, 34, 0.88);
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.7);
+}
+
 /* ---- Footer ---- */
 .dlr-page .dlr-footer {
   margin: 0;
