@@ -2585,8 +2585,8 @@ const longDate = day => dayDate(day).toLocaleDateString("en-US", { month: "long"
 /**
  * A week to a Digest: { send, issue, essays: [Ghost posts], podcasts: [{ label, episode }], title, subject, preheader,
  * letter, more, ps, signature, sponsors: { sponsorTop, sponsorBottom }, each an ad or null for none, bottom: the linked
- * picture that ends both versions, { image, alt, cta, href } }. The rest (the year-end box, which
- * sections show, their order) is the last Digest's; the CTAs are the ones scheduled for the day. Returns { content, notes }.
+ * picture that ends both versions, { image, alt, cta, href } }. The rest (the year-end box, which sections show, their
+ * order) is the last Digest's; the CTAs are the ones scheduled for the day. Returns { content, notes }.
  */
 async function makeDigest(w) {
   await loaded();

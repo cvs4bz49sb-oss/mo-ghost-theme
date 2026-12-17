@@ -547,7 +547,7 @@ function view() {
       : h("li", { class: "none" }, warn(`${label} has no episode out or scheduled this week.`)))));
   }
 
-  // -------------------------------------------------------------- the picture that ends both versions
+  // -------------------------------------------------------------- the picture that ends both versions: edits.bottom
   function paintBottom() {
     const title = h("h2", {}, "At the bottom ", h("span", { class: "rd-n" }, "Free and Paid")), shown = item().edits.bottom;
     if (!shown) return put(boxes.bottom, title, h("div", { class: "dg-acts" }, h("button", { type: "button", class: "btn quiet", onclick: () => save({ bottom: { image: "", alt: "", cta: "", href: "" } }) }, "Add a picture")));
