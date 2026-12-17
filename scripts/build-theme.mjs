@@ -68,6 +68,8 @@ const BUNDLES = [
       // it. See assets/js/boot/tfr-tier.js.
       "assets/js/boot/tfr-tier.js",
       "assets/js/boot/app-shell.js",
+      // The digest signup toggle: post-gate.js needs it before site.min.js.
+      "assets/js/lib/mo-digest.js",
       "assets/js/vendor/purify.min.js",
     ],
   },

@@ -42,7 +42,13 @@
   </section>
 
   <nav class="ig-links" aria-label="More from Mere Orthodoxy">
-    <a class="btn" href="#/portal/signup">Subscribe for free</a>
+    {{#unless @member}}
+    <details class="ig-digest">
+      <summary class="btn">Subscribe for free</summary>
+      <p class="ig-digest-name">The Mere O Digest</p>
+      {{> "digest-form" id="ig-digest" source="instagram"}}
+    </details>
+    {{/unless}}
     <a class="btn" href="/membership/">Become a Member</a>
   </nav>
 

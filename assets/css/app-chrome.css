@@ -136,6 +136,33 @@
   .app-mi-t { display: block; font-size: 16px; line-height: 1.55; }
   .app-mi-d { display: block; font-size: 14px; line-height: 1.55; color: var(--color-muted); }
 
+  /* The Mere O Digest signup in the Read group (visitors). */
+  .app-menu .digest-form { grid-template-columns: 1fr 1fr; gap: 10px; padding: 4px 0 8px; }
+  .app-menu .digest-field--email,
+  .app-menu .digest-submit { grid-column: 1 / -1; }
+  .app-menu .digest-field label { font: 400 14px/1.4 var(--font-body); letter-spacing: 0; text-transform: none; }
+  .app-menu .digest-field input {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--color-dark);
+    border-radius: 3px;
+    background: var(--color-white);
+  }
+  .app-menu .digest-field input::placeholder { font-style: normal; opacity: 1; }
+  .app-menu .digest-field input:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  .app-menu .digest-toggle { margin-top: 2px; }
+  .app-menu .digest-toggle + .digest-submit {
+    justify-self: stretch;
+    min-height: 44px;
+    border-radius: 3px;
+    background: var(--color-secondary);
+    color: var(--color-white);
+    font: 400 15px/1.2 var(--font-body);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .app-menu .digest-submit::after { content: none; }
+
   .app-menu-foot {
     display: flex;
     flex-direction: column;

@@ -189,7 +189,7 @@ test("a newsletter form marks its sign-in link and remembers the nonce here", as
   assert.ok(body.labels.includes("source:nav-daily-liturgy"));
 });
 
-function landing({ href, signedIn = true, stored = null, preferences = { liturgy: false, digest: true }, failPost = false }) {
+function landing({ href, signedIn = true, stored = null, preferences = { liturgy: false, digest: true }, failPost = false, MODigest }) {
   const calls = [];
   const appended = [];
   let replaced = null;
@@ -225,7 +225,7 @@ function landing({ href, signedIn = true, stored = null, preferences = { liturgy
   };
   const location = new URL(href);
   vm.runInNewContext(source, {
-    window: { location, localStorage, MOAuth, history: { state: null, replaceState: (_s, _t, u) => { replaced = u; } } },
+    window: { location, localStorage, MOAuth, MODigest, history: { state: null, replaceState: (_s, _t, u) => { replaced = u; } } },
     document,
     fetch: () => { throw new Error("no plain fetch on landing"); },
     URL, URLSearchParams, Promise, WeakMap, setTimeout, console,
@@ -284,6 +284,152 @@ test("signed out, unknown newsletters and expired nonces never write", async () 
   assert.equal(out.replaced, "/");
   assert.equal(odd.calls.length, 0);
   assert.equal(old.calls.filter((c) => c.init?.method === "POST").length, 0);
+});
+
+// ---------------------------------------------------------------------
+// The Mere O Digest toggle: daily or weekly, never both
+// ---------------------------------------------------------------------
+
+const digestSource = readFileSync(new URL("../assets/js/lib/mo-digest.js", import.meta.url), "utf8");
+const BEFORE = Date.parse("2027-01-01T05:59:59Z"); // a second before midnight Central
+const AFTER = Date.parse("2027-01-01T06:00:00Z");
+const PENDING = "The daily starts January 1 and the weekly comes until then.";
+
+function digestAt(now) {
+  const window = {};
+  vm.runInNewContext(digestSource, { window, Date: { UTC: Date.UTC, now: () => now } });
+  return window.MODigest;
+}
+
+async function digestSignup(value, now, MODigest = digestAt(now)) {
+  const listeners = {};
+  let sent = null;
+  const attrs = { "data-newsletter": "mere-o-daily", "data-source": "home" };
+  const fields = {
+    "[data-signup-email]": { value: "reader@example.test", checkValidity: () => true },
+    "[data-signup-newsletter]:checked": { value },
+  };
+  const root = {
+    getAttribute: (k) => attrs[k] ?? null,
+    hasAttribute: (k) => k in attrs,
+    querySelector: (s) => fields[s] ?? null,
+  };
+  let success = null;
+  root.parentNode = { replaceChild: (node) => { success = node; } };
+  const button = { disabled: false, textContent: "Subscribe", closest: () => root };
+  vm.runInNewContext(source, {
+    window: { location: new URL("https://mereorthodoxy.com/"), MODigest },
+    document: {
+      referrer: "", addEventListener: (n, h) => { listeners[n] = h; }, querySelector: () => null, querySelectorAll: () => [],
+      createElement: () => ({ setAttribute() {}, focus() {}, innerHTML: "" }),
+    },
+    fetch: (url, init) => {
+      if (init?.method === "POST") sent = JSON.parse(init.body);
+      return Promise.resolve({ ok: true, text: () => Promise.resolve("t") });
+    },
+    URL, URLSearchParams, Promise, WeakMap, setTimeout, console,
+  });
+  listeners.click({ target: { closest: () => button }, preventDefault() {} });
+  await settle();
+  return {
+    newsletters: sent.labels.filter((l) => l.startsWith("Newsletter:")),
+    optin: new URL(sent.redirect).searchParams.get("mo_optin").split(".")[0],
+    html: success.innerHTML,
+  };
+}
+
+test("each choice sends its own label and the daily says when it starts", async () => {
+  const daily = await digestSignup("mere-o-daily", BEFORE);
+  assert.deepEqual(daily.newsletters, ["Newsletter:mere-o-daily"]);
+  assert.equal(daily.optin, "mere-o-daily");
+  assert.ok(daily.html.includes(PENDING));
+  const weekly = await digestSignup("weekly-digest", BEFORE);
+  assert.deepEqual(weekly.newsletters, ["Newsletter:weekly-digest"]);
+  assert.equal(weekly.optin, "weekly-digest");
+  assert.ok(!weekly.html.includes(PENDING));
+  assert.ok(!(await digestSignup("mere-o-daily", AFTER)).html.includes(PENDING));
+});
+
+test("an existing subscriber's daily is turned on through preferences", async () => {
+  const link = {
+    href: "https://mereorthodoxy.com/?mo_optin=mere-o-daily.abc123def456",
+    stored: { newsletter: "mere-o-daily", nonce: "abc123def456", at: Date.now() },
+  };
+  const before = landing({ ...link, preferences: { digest: true, daily: false }, MODigest: digestAt(BEFORE) });
+  const after = landing({ ...link, preferences: { digest: true, daily: false }, MODigest: digestAt(AFTER) });
+  await settle();
+  assert.deepEqual(JSON.parse(before.calls[1].init.body), { daily: true });
+  assert.equal(before.appended[0].children[0].textContent, "You’re signed up. The daily starts January 1.");
+  assert.equal(after.appended[0].children[0].textContent, "You’re signed up. The Mere O Digest arrives each weekday.");
+});
+
+test("a mo-kit that does not return daily yet is never written to", async () => {
+  const page = landing({
+    href: "https://mereorthodoxy.com/?mo_optin=mere-o-daily.abc123def456",
+    stored: { newsletter: "mere-o-daily", nonce: "abc123def456", at: Date.now() },
+    preferences: { digest: true }, MODigest: digestAt(BEFORE),
+  });
+  await settle();
+  assert.equal(page.calls.length, 1);
+  assert.equal(page.appended.length, 0);
+});
+
+test("someone with the weekly only until the daily starts can choose to keep it", async () => {
+  const link = { href: "https://mereorthodoxy.com/?mo_optin=weekly-digest.abc123def456", MODigest: digestAt(BEFORE) };
+  const stored = { newsletter: "weekly-digest", nonce: "abc123def456", at: Date.now() };
+  const here = landing({ ...link, stored, preferences: { digest: true, daily: true } });
+  const elsewhere = landing({ ...link, preferences: { digest: true, daily: true } });
+  await settle();
+  assert.equal(here.calls.length, 2);
+  assert.deepEqual(JSON.parse(here.calls[1].init.body), { digest: true });
+  assert.equal(here.appended[0].children[0].textContent, "You’re signed up. The Mere O Digest arrives each week.");
+  assert.equal(elsewhere.calls.length, 1);
+  assert.equal(elsewhere.appended[0].children[0].textContent, "Get the Mere O Digest by email each week?");
+});
+
+test("an older cached boot script breaks neither the signup nor the gate", async () => {
+  const daily = await digestSignup("mere-o-daily", BEFORE, null);
+  assert.ok(daily.html.includes("We sent a link"));
+
+  // post-gate.js on a ten-paragraph essay old enough to gate.
+  const gate = (window, broken) => {
+    const el = (tagName) => ({
+      tagName, children: [], attrs: {}, html: "", classList: { add() {} },
+      setAttribute(k, v) { this.attrs[k] = v; },
+      getAttribute(k) { return this.attrs[k] ?? null; },
+      appendChild(c) { if (broken && c.className === "post-gate-form") throw new Error("broken"); this.children.push(c); c.parentNode = this; return c; },
+      removeChild(c) { this.children.splice(this.children.indexOf(c), 1); },
+      insertAdjacentHTML(_at, html) { this.html += html; },
+    });
+    const root = el("DIV");
+    root.attrs = { "data-gate-days": "1", "data-gate-tier": "members", "data-published-at": "2020-01-01", "data-post-visibility": "public", "data-is-member": "false" };
+    for (let i = 0; i < 10; i++) root.appendChild(el("P"));
+    try {
+      vm.runInNewContext(readFileSync(new URL("../assets/js/post-gate.js", import.meta.url), "utf8"), {
+        window: { innerWidth: 1280, location: new URL("https://mereorthodoxy.com/essay/"), ...window },
+        document: { querySelector: () => root, createElement: (t) => el(t.toUpperCase()), createTextNode: () => el("#text"), addEventListener() {} },
+        URL, URLSearchParams,
+      });
+    } catch (e) { if (!broken) throw e; }
+    const card = root.children.find((c) => c.className === "post-gate-card");
+    return { paragraphs: root.children.filter((c) => c.tagName === "P").length, form: card?.children.find((c) => c.className === "post-gate-form") };
+  };
+  const current = gate({ MODigest: digestAt(BEFORE) });
+  assert.equal(current.paragraphs, 8);
+  assert.match(current.form.html, /digest-toggle/);
+  assert.equal(current.form.attrs["data-newsletter"], "mere-o-daily");
+  const older = gate({});
+  assert.equal(older.paragraphs, 8);
+  assert.equal(older.form.html, "");
+  // No toggle to choose with, so the form signs up for what it always did.
+  assert.equal(older.form.attrs["data-newsletter"], "weekly-digest");
+  assert.equal(gate({}, true).paragraphs, 10, "a card that cannot be built leaves the essay whole");
+});
+
+test("the toggle drawn by script matches partials/digest-toggle.hbs", () => {
+  const partial = readFileSync(new URL("../partials/digest-toggle.hbs", import.meta.url), "utf8");
+  const markup = partial.replace(/\{\{!--[\s\S]*?--\}\}/g, "").replaceAll("{{id}}", "x").trim();
+  assert.equal(digestAt(BEFORE).toggleHtml("x").trim(), markup);
 });
 
 test("a failed write points to email preferences", async () => {
