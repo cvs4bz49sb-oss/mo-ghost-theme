@@ -18,7 +18,7 @@
      /contact/: editorial guidelines + AI policy on the left,
      submission form pinned top-right. --}}
 
-{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-people.css"}}&amp;frv=5a2ff949ff500843" />{{/flip/new}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-people.css"}}&amp;frv=26305ec9e42bf8cd" />{{/flip/new}}
 <main class="contact-page submissions-page pg27">
 
   <section class="hero contact-page-hero">
@@ -114,6 +114,35 @@
               <div class="site-form-field">
                 <label for="sub-phone">Phone</label>
                 <input id="sub-phone" name="phone" type="tel" autocomplete="tel" required />
+              </div>
+              <div class="site-form-field">
+                <label for="sub-country">Where are you from?</label>
+                <select id="sub-country" name="country" autocomplete="country" required>
+                  <option value="">Choose a country</option>
+                  {{> "country-options"}}
+                </select>
+              </div>
+              {{!-- The state field is a list or a text box, by country: js/page/submission-place.js --}}
+              <div class="site-form-row">
+                <div class="site-form-field">
+                  <label for="sub-state" data-state-label>State</label>
+                  <select id="sub-state" name="state" autocomplete="address-level1" required disabled>
+                    <option value="">Choose a country first</option>
+                  </select>
+                  <input id="sub-region" name="state" type="text" autocomplete="address-level1" maxlength="100" required disabled hidden />
+                </div>
+                <div class="site-form-field">
+                  <label for="sub-city">City</label>
+                  <input id="sub-city" name="city" type="text" autocomplete="address-level2" maxlength="100" required />
+                </div>
+              </div>
+              <div class="site-form-field">
+                <label for="sub-church">Where do you attend church?</label>
+                <input id="sub-church" name="church" type="text" maxlength="200" required />
+              </div>
+              <div class="site-form-field">
+                <label for="sub-occupation">What is your occupation?</label>
+                <input id="sub-occupation" name="occupation" type="text" autocomplete="organization-title" maxlength="200" required />
               </div>
               <div class="site-form-field">
                 <label for="sub-about">What is your essay about?</label>
@@ -222,4 +251,5 @@
   ]
 }
 </script>
+<script src="{{asset "js/page/submission-place.js"}}"></script>
 <script src="{{asset "js/site-forms.js"}}"></script>

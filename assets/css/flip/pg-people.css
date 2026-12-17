@@ -176,6 +176,7 @@ html.flip-2027 .submissions-page.pg27 .contact-panel-heading { margin: 0 0 22px;
 html.flip-2027 .submissions-page.pg27 .contact-panel-heading em { font: inherit }
 html.flip-2027 .submissions-page.pg27 .site-form { gap: 18px }
 html.flip-2027 .submissions-page.pg27 .site-form-row { gap: 24px }
+html.flip-2027 .submissions-page.pg27 .site-form-field select { padding-right: 24px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b625c' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 4px center }
 html.flip-2027 .submissions-page.pg27 .site-form-note { margin: 2px 0 6px; color: var(--pg-mute); font: 400 14px/1.45 var(--pg-serif); letter-spacing: 0 }
 html.flip-2027 .submissions-page.pg27 .site-form-upload { gap: 14px; font-weight: 400 }
 html.flip-2027 .submissions-page.pg27 .site-form-upload-btn { padding: 10px 16px; border: 0; border-radius: 4px; background: transparent; box-shadow: inset 0 0 0 1px rgba(45, 41, 39, .4); color: var(--pg-ink); font: 600 15px/1 var(--pg-serif); letter-spacing: 0; text-transform: none }
