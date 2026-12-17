@@ -1,0 +1,149 @@
+/*
+ * Folding phones. Classes come from js/boot/duo-boot.js: duo-wide and duo-tall (open),
+ * duo-cover and duo-slim (closed), duo-fold (half folded). Layouts are the site's own;
+ * these rules only fit the menus to a short screen and place a second page beside the first.
+ */
+
+/* ---------- menus: same parts, less tall ---------- */
+html.duo-wide .site-header > .header-inner { min-height: 0; height: 61px; padding-block: 4px; }
+html.duo-wide .site-header .brand-logo { height: 50px; width: auto; }
+html:is(.duo-tall, .duo-slim, .duo-pane) { --app-tabbar-h: 0px !important; }
+html:is(.duo-tall, .duo-slim, .duo-pane) :is(.app-tabbar, .app-tabbar-space),
+html:is(.duo-wide, .duo-tall, .duo-slim, .duo-pane) .app-install { display: none !important; }
+
+/* The year-end bar keeps its headline and button on one row. */
+html:is(.duo-wide, .duo-tall, .duo-cover, .duo-slim) .eoy-bar { display: flex; align-items: center; gap: 14px; padding: 8px 56px 8px 16px; }
+html:is(.duo-wide, .duo-tall, .duo-cover, .duo-slim) .eoy-bar[hidden] { display: none; }
+html:is(.duo-wide, .duo-tall, .duo-cover, .duo-slim) .eoy-bar :is(.eoy-bar-photo, .eoy-bar-sub, .eoy-bar-meter) { display: none; }
+html:is(.duo-wide, .duo-tall, .duo-cover, .duo-slim) .eoy-bar .eoy-bar-text { flex: 1; min-width: 0; margin: 0; text-align: left; }
+html:is(.duo-wide, .duo-tall, .duo-cover, .duo-slim) .eoy-bar .eoy-bar-headline { margin: 0; font-size: 18px; line-height: 1.2; }
+html:is(.duo-wide, .duo-tall, .duo-cover, .duo-slim) .eoy-bar .eoy-bar-btn { width: auto; margin: 0; padding-block: 10px; white-space: nowrap; }
+
+/* ---------- a page in one half ---------- */
+html.duo-pane :is(.eoy-bar, .site-footer) { display: none !important; }
+html.duo-pane { --eoy-bar-h: 0px !important; }
+html.duo-b .site-header { display: none !important; }
+html.duo-b body { padding-top: 0 !important; }
+html.duo-b { --mo-mast: 0px !important; --flip-head: 0px !important; }
+
+/* ---------- the two halves ---------- */
+.duo-shell { position: fixed; inset: 0; z-index: 900; /* over-head: each half shows its own page, with its own menu */ display: none; color: #2d2927; font-family: "Source Serif 4", "Source Serif Pro", Georgia, serif; }
+html.duo-open .duo-shell { display: block; }
+html.duo-open:not(.duo-two, .duo-whole) .duo-shell { inset: 50% 0 0; }
+html.duo-two .duo-shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+html:is(.duo-two, .duo-whole), html:is(.duo-two, .duo-whole) body { overflow: hidden; }
+.duo-first { display: none; opacity: 0; transition: opacity .22s ease-out; }
+.duo-first.is-in { opacity: 1; }
+html.duo-two .duo-first { display: block; min-height: 0; }
+.duo-frame { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+.duo-second { display: flex; flex-direction: column; min-width: 0; height: 100%; min-height: 0; background: #fff; outline: 0; box-shadow: 0 0 0 1px #d9c6a7; animation: duo-in .34s cubic-bezier(.2, .7, .2, 1); }
+html.duo-open:not(.duo-two, .duo-whole) .duo-second { animation-name: duo-up; }
+@keyframes duo-in { from { transform: translateX(28px); opacity: 0; } }
+@keyframes duo-up { from { transform: translateY(28px); opacity: 0; } }
+.duo-second .duo-frame { flex: 1; min-height: 0; opacity: 0; transition: opacity .2s ease-out; }
+.duo-second.is-in .duo-frame { opacity: 1; }
+.duo-bar { display: flex; align-items: center; flex: none; min-height: 44px; padding-left: 18px; border-bottom: 1px solid #d9c6a7; }
+.duo-name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 15px; line-height: 1.3; color: inherit; text-decoration: none; }
+.duo-shell button, .duo-table button { font: inherit; color: inherit; background: none; border: 0; border-radius: 3px; padding: 0; cursor: pointer; }
+.duo-bar button { width: 48px; height: 44px; display: grid; place-items: center; }
+.duo-shell svg, .duo-table svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.duo-shell button:focus-visible, .duo-table button:focus-visible, .duo-name:focus-visible { outline: 2px solid #c1593c; outline-offset: -2px; }
+.duo-back { display: none !important; }
+/* Closed again with a second page open: that page takes the cover, and Back returns to the first. */
+html.duo-whole .duo-bar { padding-left: 0; }
+html.duo-whole .duo-back { display: grid !important; }
+html.duo-whole .duo-x { display: none; }
+
+/* Half folded like a laptop: what was opened stands up, the page lies flat. */
+html.duo-two.duo-tall .duo-shell { grid-template: minmax(0, 1fr) minmax(0, 1fr) / minmax(0, 1fr); }
+html.duo-two.duo-tall .duo-second { order: -1; }
+
+/* ---------- transcript ---------- */
+.duo-lines { display: none; position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 14px 20px 40px; }
+.duo-second.is-lines .duo-lines { display: block; }
+.duo-second.is-lines .duo-frame { display: none; }
+.duo-shell .duo-line { display: block; width: 100%; padding: 8px 12px; text-align: left; font-size: 18px; line-height: 1.5; }
+.duo-line b { display: block; margin-top: 10px; font-size: 15px; font-weight: 600; color: #8c3f2a; }
+.duo-shell .duo-line[aria-current] { background: #f3cfb4; }
+
+/* ---------- player ---------- */
+.duo-player { display: flex; align-items: center; gap: 12px; }
+.duo-keys { display: flex; align-items: center; gap: 4px; }
+.duo-keys button { width: 44px; height: 44px; display: grid; place-items: center; }
+.duo-keys .duo-play svg { fill: currentColor; }
+.duo-seek { flex: 1; min-width: 0; height: 44px; margin: 0; accent-color: #c1593c; background: none; }
+.duo-time { flex: none; font-size: 14px; font-variant-numeric: tabular-nums; }
+.duo-player-bar { display: none; }
+.duo-player .duo-end { display: none; flex: none; width: 44px; height: 44px; place-items: center; }
+html.duo-sound:not(.duo-open) .duo-end { display: grid; }
+html.duo-sound .duo-player-bar { display: flex; padding: 4px 16px 4px 8px; background: #f6f3f2; border-top: 1px solid #d9c6a7; }
+html.duo-sound.duo-two .duo-shell { grid-template-rows: minmax(0, 1fr) auto; }
+html.duo-sound.duo-two:not(.duo-tall) .duo-second { grid-area: 1 / 2 / 3 / 3; }
+html.duo-sound.duo-two.duo-tall .duo-shell { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto; }
+/* Sound from a page that has been closed keeps its controls at the foot of the screen. */
+html.duo-sound:not(.duo-open) .duo-shell { display: block; inset: auto 0 0; }
+html.duo-sound:not(.duo-open) .duo-second { display: none; }
+html.duo-sound:not(.duo-open) .duo-first { display: block; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- laptop pose: the page above the hinge, its player and contents below ---------- */
+.duo-table { display: none; }
+html.duo-table-on .duo-table { position: fixed; inset: 50% 0 0; z-index: 900; /* over-head: bottom half only */ display: flex; gap: 26px; padding: 18px 30px; background: #24272c; color: #f1ece3; font-family: "Source Serif 4", "Source Serif Pro", Georgia, serif; }
+html.duo-table-on body, html.duo-open:not(.duo-two, .duo-whole) body { padding-bottom: 50vh; }
+.duo-jumps { flex: 0 1 290px; overflow-y: auto; overscroll-behavior: contain; align-self: center; max-height: 100%; }
+.duo-table .duo-jumps button { display: block; width: 100%; min-height: 44px; padding: 8px 10px; text-align: left; font-size: 18px; line-height: 1.25; }
+.duo-table .duo-player { flex: 1; flex-wrap: wrap; justify-content: center; align-content: center; gap: 12px; }
+.duo-table .duo-keys { order: 1; flex-basis: 100%; justify-content: center; gap: 26px; }
+.duo-table .duo-keys button { width: 56px; height: 56px; }
+.duo-table .duo-keys .duo-play { width: 84px; height: 84px; border-radius: 50%; background: #c98f6c; color: #1c1f23; }
+.duo-table .duo-keys svg { width: 28px; height: 28px; }
+.duo-table .duo-seek { flex-basis: 100%; accent-color: #c98f6c; }
+
+@media (prefers-reduced-motion: reduce) {
+  .duo-second, .duo-first, .duo-second .duo-frame { animation: none; transition: none; }
+}
+
+/* The shows' own docked player leaves room for a tab bar that is not here. While sound plays from outside a side page, the shell has the one player. */
+html.flip-2027:is(.duo-tall, .duo-slim, .duo-pane) :is(.mf-page .mf-dock, .crc-page .crc-np, .pn-page .pn-np, .fdl .fdl-dock) { bottom: var(--eoy-bar-h, 0px); }
+html.duo-away :is(.mf-dock, .crc-np, .pn-np, .fdl-dock) { display: none !important; }
+
+/* ---------- The Faith Received reader ---------- */
+html.duo-pane { --mo-head: 0px !important; }
+/* Phone bar: title, page and tools. The library link and the edition line are a tap away in the menu and in About this work. */
+html:is(.duo-cover, .duo-slim, .duo-tall, .duo-pane).frm-on .frm-head-in > .frm-row:first-child,
+html:is(.duo-cover, .duo-slim, .duo-tall, .duo-pane).frm-on .frm-head .frm-meta { display: none; }
+html:is(.duo-slim, .duo-tall).frm-on .frm-head-in,
+html.duo-pane.frm-on .frm-head-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 18px; }
+html:is(.duo-slim, .duo-tall, .duo-pane).frm-on .frm-head-in > * { grid-column: 1 / -1; }
+html:is(.duo-slim, .duo-tall, .duo-pane).frm-on .frm-head-in > .frm-h1 { grid-area: 1 / 1; }
+html:is(.duo-slim, .duo-tall, .duo-pane).frm-on .frm-head-in > .frm-h1 + .frm-meta + .frm-row { grid-area: 1 / 2; gap: 18px; }
+html.duo-b.frm-on .frm-head .frm-ai { display: none; }
+
+/* Open: the rail and the toolbar lose their spare height. */
+html.duo-wide .tfr-rail .tfr-rail-inner { min-height: 47px; }
+html.duo-wide .tfr-rail .tfr-rail-brand .t-seal { width: 36px; height: 36px; }
+html.flip-2027.duo-wide:not(.g-mobile) #app.faith-port-read-page .ph.fr-reader-head { gap: 0 4px; min-height: 0; padding-block: 1px 4px; }
+html.duo-wide { --duo-top: calc(var(--mo-head, 110px) + var(--phh, 74px)); }
+html.duo-wide.mh-mini { --duo-top: calc(var(--mo-head, 110px) - var(--mo-mast, 62px) + var(--phh, 74px)); }
+
+/* Two languages: the gutter is the hinge. */
+html.duo-wide #app.faith-port-read-page:not(.only-en, .only-la) #reading { width: 100%; max-width: none; margin: 0; padding-inline: 0; }
+html.duo-wide #app.faith-port-read-page:not(.only-en, .only-la) #reading .row.prow { grid-template-columns: 50% 50% !important; gap: 0; margin-inline: 0; padding-inline: 0; border: 0; }
+html.duo-wide #app.faith-port-read-page:not(.only-en, .only-la) #reading .row.prow > .la { padding: 0 34px 0 54px; border: 0; }
+html.duo-wide #app.faith-port-read-page:not(.only-en, .only-la) #reading .row.prow > .en { padding: 0 50px 0 34px; border: 0; }
+html.duo-wide #app.faith-port-read-page #colgrip { display: none; }
+
+/* Tools and Research take the right half, and the text keeps the left. */
+html.duo-wide #fxTools:not([hidden]), html.duo-wide #notebook.open { position: fixed; inset: var(--duo-top) 0 0 50% !important; width: 50% !important; max-width: none; max-height: none; border-radius: 0; box-shadow: none; border: 0; border-left: 1px solid var(--border); overflow-y: auto; }
+html.duo-wide #fxTools .fx-rtop { grid-template-columns: 1fr 1fr; }
+html.duo-wide #fxTools .fx-rtools-in { grid-template-columns: minmax(0, 1fr); }
+html.duo-wide:has(#fxTools:not([hidden]), #notebook.open) #app.faith-port-read-page #scroll > .main { width: 50%; }
+html.duo-wide:has(#fxTools:not([hidden]), #notebook.open) #app.faith-port-read-page.only-en #reading { max-width: none; margin-inline: 0; padding-inline: 24px; }
+html.duo-wide:has(#fxTools:not([hidden]), #notebook.open) #app.faith-port-read-page.only-en #reading .row.prow > * { padding-inline: 0; }
+html.duo-wide:has(#notebook.open) #nbScrim { display: none; }
+
+/* Laptop pose: the passage stands, its title, pages and tools lie flat. */
+html.duo-tall.duo-fold #app.faith-port-read-page .ph.fr-reader-head { top: 50%; bottom: 0; padding: 0; transform: none; }
+html.duo-tall.duo-fold #app.faith-port-read-page .frm-head { display: grid; align-content: center; height: 100%; padding: 28px 30px; }
+html.duo-tall.duo-fold #app.faith-port-read-page .frm-dock { margin-top: 28px; }
+html.duo-tall.duo-fold #app.faith-port-read-page .frm-dock button { min-height: 96px; font-size: 16px; }
+html.duo-tall.duo-fold #app.faith-port-read-page #scroll { height: calc(50dvh - var(--mo-head, 62px)); padding-top: 0; scroll-padding-top: 0; }

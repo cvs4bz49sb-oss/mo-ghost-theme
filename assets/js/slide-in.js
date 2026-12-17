@@ -45,6 +45,7 @@
   if (eoyBar && Date.now() < Date.parse(eoyBar.getAttribute("data-ends") || "")) return;
   // A page can opt out of slide-ins altogether: the book launch pages run full screen (Ian, Dec 3).
   if (document.querySelector("[data-no-slide-ins]")) return;
+  if (/^mo-duo-/.test(window.name)) return; // half of an open folding phone (duo.js)
   const workerUrl = (document.body.getAttribute("data-admin-worker-url") || "").replace(/\/$/, "");
   if (!workerUrl) return;
 

@@ -416,7 +416,8 @@
   function guessWidth() {
     const w = stage.getBoundingClientRect().width;
     const h = w / 2 * TRIM_H / TRIM_W;
-    return Math.round(w < 700 || h < 220 ? w : w / 2);
+    const one = w < 700 && window.innerHeight > window.innerWidth;
+    return Math.round(one || h < 220 ? w : w / 2);
   }
 
   function setup(at) {
@@ -433,9 +434,12 @@
     pages[0].el.setAttribute("data-density", "hard");
     pages[pages.length - 1].el.setAttribute("data-density", "hard");
     const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // page-flip shows one page when two of minWidth do not fit. An open
+    // folding phone held upright is wide enough for two small ones.
+    const upright = touch && window.innerWidth <= 720 && window.innerHeight > window.innerWidth;
     flip = new window.St.PageFlip(book, {
       width: TRIM_W, height: TRIM_H, size: "stretch",
-      minWidth: 240, maxWidth: 1400, minHeight: 312, maxHeight: 1820,
+      minWidth: upright ? Math.max(240, Math.ceil(stage.getBoundingClientRect().width / 2) + 1) : 240, maxWidth: 1400, minHeight: 312, maxHeight: 1820,
       showCover: true, maxShadowOpacity: 0.45, mobileScrollSupport: false,
       flippingTime: reduce ? 1 : 800, usePortrait: true, startPage: 0,
       clickEventForward: true, useMouseEvents: true, swipeDistance: 30, showPageCorners: true,
