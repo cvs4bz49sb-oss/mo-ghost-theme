@@ -50,7 +50,8 @@
     {{!-- connect-src is named-host, not wildcard. `https://*.workers.dev`
          would allow any attacker.workers.dev as a JWT exfiltration
          target (Codex audit 2026-05-11: "MOAuth.fetch sends member
-         JWTs to any URL"). The 12 hosts below are exactly the workers
+         JWTs to any URL"). www.buzzsprout.com is there for the podcast
+         transcripts js/duo.js reads, and no JWT goes to it. The 12 hosts below are exactly the workers
          that BACKEND-INVENTORY.md §6 lists as theme-callable. New
          worker → add it here AND to the MOAuth.fetch allowlist
          harvest in admin-auth.js.
@@ -64,7 +65,7 @@
          gone, any code path still reaching for Vercel fails loudly in
          the console instead of quietly depending on it. See the
          CATALOGUES note in assets/js/faith-corpora.js. --}}
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://challenges.cloudflare.com https://js.stripe.com https://plausible.io https://mo-admin.mo-podcast-feed.workers.dev https://mo-tfr-library.mo-podcast-feed.workers.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.buzzsprout.com https://js.stripe.com https://challenges.cloudflare.com https://embed.spotify.com https://open.spotify.com https://mereorthodoxy.com https://mo-test.ghost.io; connect-src 'self' https://mo-test.ghost.io https://mo-admin.mo-podcast-feed.workers.dev https://mo-audio.mo-podcast-feed.workers.dev https://mo-bible.mo-podcast-feed.workers.dev https://mo-ebook-access.mo-podcast-feed.workers.dev https://mo-email.mo-podcast-feed.workers.dev https://mo-errors.mo-podcast-feed.workers.dev https://mo-forms.mo-podcast-feed.workers.dev https://mo-gift.mo-podcast-feed.workers.dev https://mo-kit.mo-podcast-feed.workers.dev https://mo-kit-bridge.mo-podcast-feed.workers.dev https://mo-membership.mo-podcast-feed.workers.dev https://mo-pdf.mo-podcast-feed.workers.dev https://mo-podcast-feed.mo-podcast-feed.workers.dev https://mo-push.mo-podcast-feed.workers.dev https://mo-search.mo-podcast-feed.workers.dev https://mo-store.mo-podcast-feed.workers.dev https://mo-tfr-library.mo-podcast-feed.workers.dev https://mo-tfr-verse.mo-podcast-feed.workers.dev https://mo-tfr-ask-dev.mo-podcast-feed.workers.dev https://mo-tfr.mo-podcast-feed.workers.dev https://mo-tfr-events.mo-podcast-feed.workers.dev https://mo-tfr-plans.mo-podcast-feed.workers.dev https://mereorthodoxy.com https://www.mereorthodoxy.com https://api.stripe.com https://plausible.io https://challenges.cloudflare.com; form-action 'self' https://challenges.cloudflare.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://challenges.cloudflare.com https://js.stripe.com https://plausible.io https://mo-admin.mo-podcast-feed.workers.dev https://mo-tfr-library.mo-podcast-feed.workers.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.buzzsprout.com https://js.stripe.com https://challenges.cloudflare.com https://embed.spotify.com https://open.spotify.com https://mereorthodoxy.com https://mo-test.ghost.io; connect-src 'self' https://www.buzzsprout.com https://mo-test.ghost.io https://mo-admin.mo-podcast-feed.workers.dev https://mo-audio.mo-podcast-feed.workers.dev https://mo-bible.mo-podcast-feed.workers.dev https://mo-ebook-access.mo-podcast-feed.workers.dev https://mo-email.mo-podcast-feed.workers.dev https://mo-errors.mo-podcast-feed.workers.dev https://mo-forms.mo-podcast-feed.workers.dev https://mo-gift.mo-podcast-feed.workers.dev https://mo-kit.mo-podcast-feed.workers.dev https://mo-kit-bridge.mo-podcast-feed.workers.dev https://mo-membership.mo-podcast-feed.workers.dev https://mo-pdf.mo-podcast-feed.workers.dev https://mo-podcast-feed.mo-podcast-feed.workers.dev https://mo-push.mo-podcast-feed.workers.dev https://mo-search.mo-podcast-feed.workers.dev https://mo-store.mo-podcast-feed.workers.dev https://mo-tfr-library.mo-podcast-feed.workers.dev https://mo-tfr-verse.mo-podcast-feed.workers.dev https://mo-tfr-ask-dev.mo-podcast-feed.workers.dev https://mo-tfr.mo-podcast-feed.workers.dev https://mo-tfr-events.mo-podcast-feed.workers.dev https://mo-tfr-plans.mo-podcast-feed.workers.dev https://mereorthodoxy.com https://www.mereorthodoxy.com https://api.stripe.com https://plausible.io https://challenges.cloudflare.com; form-action 'self' https://challenges.cloudflare.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     {{!-- Per-template document title + social meta.
@@ -108,6 +109,7 @@
     {{!-- Mobile header, menu, Home Screen strip and install sheet from the approved mockup (840px and below). --}}
     <link rel="stylesheet" href="{{asset "css/app-chrome.css"}}&amp;frv=5aadf47e1b776e77">
     <meta name="theme-color" content="#1d1b18">
+    {{> "duo"}}
     {{!-- Home Screen install: manifest for Android and desktop, Apple tags for iOS. --}}
     <link rel="manifest" href="{{asset "manifest.json"}}">
     <meta name="mobile-web-app-capable" content="yes">
@@ -123,7 +125,7 @@
     {{!-- Phones and tablets set body text in Source Serif 4, as the approved mobile mockup does (app-pages.css). The media query keeps desktop from loading it. --}}
     <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" media="(max-width: 840px)" />
 
-    <link rel="stylesheet" type="text/css" href="{{asset "built/screen.min.css"}}&amp;frv=ad546503b7c3fd62" />
+    <link rel="stylesheet" type="text/css" href="{{asset "built/screen.min.css"}}&amp;frv=040ca41518c71c1f" />
     {{!-- The Faith Received, split out of screen.css so contributors can
          own it without write access to the shared stylesheet. Loaded
          AFTER screen.min.css so its rules keep the cascade position they
@@ -580,7 +582,7 @@
     <script src="{{asset "js/flip/toggle.js"}}" defer></script>
     {{/match}}{{/flip/new}}
     {{> "year-end-bar"}}
-    <script src="{{asset "built/site.min.js"}}&amp;frv=ccfeab58e4a973f2"></script>
+    <script src="{{asset "built/site.min.js"}}&amp;frv=34a55dc6f0b57a83"></script>
     <script src="{{asset "js/page/bookshop-affiliate.js"}}" defer></script>
     <script src="{{asset "js/page/eoy-track-v2.js"}}"></script>
     <script src="{{asset "js/page/eoy-bar-v3.js"}}"></script>

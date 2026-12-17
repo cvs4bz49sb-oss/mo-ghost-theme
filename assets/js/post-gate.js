@@ -108,7 +108,10 @@
     // Mobile readers get fewer free paragraphs so the gate sits at a
     // comparable scroll depth on a phone vs a desktop. 640px matches
     // the rest of the theme's mobile breakpoint.
-    const maxParagraphs = (window.innerWidth || 1024) <= 640 ? 4 : 8;
+    // The left page of an open folding phone (js/duo.js) is the same page
+    // moved over, so it keeps the cut of the full screen.
+    const screenWidth = document.documentElement.classList.contains("duo-a") ? window.parent.innerWidth : window.innerWidth;
+    const maxParagraphs = (screenWidth || 1024) <= 640 ? 4 : 8;
     const kids = Array.prototype.slice.call(root.children);
     let pCount = 0;
     let cutIndex = -1;

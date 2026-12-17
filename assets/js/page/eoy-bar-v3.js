@@ -29,6 +29,7 @@
 (function () {
   const bar = document.querySelector("[data-eoy-bar]");
   if (!bar) return;
+  if (/^mo-duo-/.test(window.name)) return; // half of an open folding phone (duo.js): the bar is not shown, so it is not counted
 
   const ends = Date.parse(bar.getAttribute("data-ends") || "");
   if (!isFinite(ends) || Date.now() >= ends) return;

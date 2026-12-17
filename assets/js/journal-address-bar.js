@@ -30,6 +30,7 @@
   const CACHE_KEY = "mo_member_prompts";
   const CACHE_MS = 30 * 60 * 1000;
 
+  if (/^mo-duo-/.test(window.name)) return; // half of an open folding phone (duo.js)
   const path = String(window.location.pathname || "/").toLowerCase().replace(/\/+$/, "");
   if (path.indexOf("/the-faith-received") === 0) return;
 

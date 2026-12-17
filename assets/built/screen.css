@@ -1870,7 +1870,7 @@ html[data-theme="dark"] :is(.inline-support, .feature-gate-modal-panel) .digest-
 
 .entry {
   display: grid;
-  grid-template-columns: 150px 1fr;
+  grid-template-columns: 150px minmax(0, 1fr);
   gap: 28px;
   align-items: flex-start;
   padding: 36px 0;
@@ -1980,9 +1980,10 @@ html[data-theme="dark"] :is(.inline-support, .feature-gate-modal-panel) .digest-
 
 .entry-meta {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 18px;
+  gap: 4px 18px;
   border-top: 1px solid var(--color-rule);
   padding-top: 14px;
   margin-top: 4px;
@@ -4276,6 +4277,14 @@ html[data-theme="dark"] .article-content .inline-signup-success p {
   .article-content blockquote { margin: 40px 0; padding: 0 20px 0 40px; }
   .article-content blockquote::before { font-size: 56px; top: -20px; left: 0; }
   .inline-support { margin: 56px 0; }
+}
+
+/* Two columns on an upright tablet: the phone's small picture, so the headline has room beside it. */
+@media (min-width: 641px) and (max-width: 900px) {
+  .week-grid { column-gap: 48px; }
+  .entry { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; }
+  .entry-plate { width: 96px; }
+  .entry-date { white-space: normal; }
 }
 
 @media (max-width: 640px) {
