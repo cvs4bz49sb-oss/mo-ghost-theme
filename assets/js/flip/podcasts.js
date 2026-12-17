@@ -52,7 +52,8 @@
     audio: e.audioUrl || "",
     season: Number(e.season) || 0,
     episode: Number(e.episode) || 0,
-    transcript: e.hasTranscript && e.hasTranscript !== "False" ? e.transcriptUrl || "" : "",
+    // The feed gives a path on its own host, which is where the transcript pages live.
+    transcript: e.hasTranscript && e.hasTranscript !== "False" && e.transcriptUrl ? new URL(e.transcriptUrl, FEED || window.location.href).href : "",
     desc: e.description || "",
     topics: Array.isArray(e.topics) ? e.topics : [],
     guests: Array.isArray(e.guests) ? e.guests : [],
