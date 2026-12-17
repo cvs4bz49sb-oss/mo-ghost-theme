@@ -129,6 +129,15 @@
     if (row.email) contactMeta.push(`<a href="mailto:${escapeAttr(row.email)}">${escapeHtml(row.email)}</a>`);
     if (row.phone) contactMeta.push(escapeHtml(row.phone));
 
+    const answers = [
+      ["From", [row.city, row.state, row.country].filter(Boolean).join(", ")],
+      ["Church", row.church],
+      ["Occupation", row.occupation],
+      ["About the essay", row.essay_about],
+    ].filter(([, value]) => value)
+      .map(([label, value]) => `<div class="editorial-card-section"><p class="eyebrow">${label}</p><p>${escapeHtml(value)}</p></div>`)
+      .join("");
+
     let decision = "";
     if (isInbox) {
       decision =
@@ -145,7 +154,7 @@
     return (
       `<div class="editorial-card-body">${ 
         contactMeta.length ? `<p class="editorial-card-contact">${contactMeta.join(' &middot; ')}</p>` : '' 
-        }${bioFull ? `<div class="editorial-card-section"><p class="eyebrow">Bio</p><p>${bioFull}</p></div>` : '' 
+        }${answers}${bioFull ? `<div class="editorial-card-section"><p class="eyebrow">Bio</p><p>${bioFull}</p></div>` : '' 
         }<div class="editorial-card-section">` +
           `<p class="eyebrow">Files</p>` +
           `<div class="editorial-card-files">${
