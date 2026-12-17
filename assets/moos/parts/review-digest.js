@@ -124,7 +124,7 @@ const issueOf = item => item.edits.issue ?? item.data.issue;
 const introOf = item => item.edits.intro || { title: "", subject: "", preheader: "", letter: "", more: [], ps: "" };
 function weekOf(item) {
   const intro = linked(introOf(item), linksOf(item)), off = skipped(item, "essays"), quiet = skipped(item, "podcasts");
-  return { send: item.data.send, issue: issueOf(item), essays: essaysOf(item).filter(p => !off.includes(p.id)), podcasts: item.data.podcasts.filter(p => p.episode && !quiet.includes(p.show)), sponsors: sponsorsOf(item), ...intro, signature: item.edits.signature };
+  return { send: item.data.send, issue: issueOf(item), essays: essaysOf(item).filter(p => !off.includes(p.id)), podcasts: item.data.podcasts.filter(p => p.episode && !quiet.includes(p.show)), sponsors: sponsorsOf(item), bottom: item.edits.bottom, ...intro, signature: item.edits.signature };
 }
 // ---------------------------------------------------------------- the sponsors
 // Two places in the Free Digest. The ad comes from Sponsorships & CTAs (ads with run dates) and is checked against the Sponsorships
@@ -278,16 +278,16 @@ function view() {
     const it = item(), approved = it.status === "approved", label = document.activeElement?.getAttribute?.("aria-label");
     if (!el.contains(boxes.stage) || boxes.week !== it.id) {
       boxes.week = it.id; W.drawn = null;
-      for (const k of ["intro", "links", "from", "sponsors", "essays", "podcasts"]) boxes[k] = h("section", { class: "card dg-card" });
+      for (const k of ["intro", "links", "from", "sponsors", "essays", "podcasts", "bottom"]) boxes[k] = h("section", { class: "card dg-card" });
       boxes.top = h("div", { class: "dg-top" });
       makeStage();
-      put(el, boxes.top, h("div", { class: "dg-grid" }, h("div", { class: "rd-main" }, boxes.intro, boxes.links, boxes.from, boxes.sponsors, boxes.essays, boxes.podcasts), boxes.stage));
+      put(el, boxes.top, h("div", { class: "dg-grid" }, h("div", { class: "rd-main" }, boxes.intro, boxes.links, boxes.from, boxes.sponsors, boxes.essays, boxes.podcasts, boxes.bottom), boxes.stage));
       readKit(it.id);
     }
     put(boxes.top, head(longDay(it.data.send), back("All weeks", () => go({ kind: "list" })), status(summaryOf(it)),
       approved ? h("button", { type: "button", class: "btn quiet", onclick: () => save({ status: "new" }) }, "Reopen") : h("button", { type: "button", class: "btn quiet", disabled: starting, onclick: refreshWeek }, starting ? "Refreshing" : "Refresh essays and episodes")),
       it.data.errors.map(warn));
-    paintIntro(); paintLinksCard(); paintFrom(); paintSponsors(); paintEssays(); paintPodcasts(); paintFinish();
+    paintIntro(); paintLinksCard(); paintFrom(); paintSponsors(); paintEssays(); paintPodcasts(); paintBottom(); paintFinish();
     if (label && !el.contains(document.activeElement)) [...el.querySelectorAll("[aria-label]")].find(x => x.getAttribute("aria-label") === label)?.focus({ preventScroll: true });
     scheduleDraw();
   }
@@ -547,6 +547,36 @@ function view() {
       : h("li", { class: "none" }, warn(`${label} has no episode out or scheduled this week.`)))));
   }
 
+  // -------------------------------------------------------------- the picture that ends both versions
+  function paintBottom() {
+    const title = h("h2", {}, "At the bottom ", h("span", { class: "rd-n" }, "Free and Paid")), shown = item().edits.bottom;
+    if (!shown) return put(boxes.bottom, title, h("div", { class: "dg-acts" }, h("button", { type: "button", class: "btn quiet", onclick: () => save({ bottom: { image: "", alt: "", cta: "", href: "" } }) }, "Add a picture")));
+    // Always the newest copy: fields save one by one, without a redraw
+    const put1 = (k, v, o) => save({ bottom: { ...(item().edits.bottom || shown), [k]: v } }, o);
+    const text = (label, k, web) => {
+      const input = h("input", { type: "text", ...(web ? { inputmode: "url", placeholder: "https://" } : {}) });
+      input.value = shown[k];
+      input.addEventListener("change", () => {
+        const v = input.value.trim(), next = web && v ? address(v) : v, was = item().edits.bottom?.[k] || "";
+        if (next === null) { input.value = was; return void toast("That isn't a full address"); }
+        input.value = next;
+        if (next !== was) put1(k, next, { quiet: true });
+      });
+      return h("label", { class: "wide" }, h("span", { class: "lbl" }, label), input);
+    };
+    const file = h("input", { type: "file", accept: "image/jpeg,image/png,image/gif,image/webp", hidden: true });
+    const up = h("button", { type: "button", class: "btn quiet", onclick: () => file.click() }, "Upload an image");
+    file.addEventListener("change", async () => {
+      const id = MEM.screen.id, f = file.files?.[0]; if (!f) return;
+      up.disabled = true; up.textContent = "Uploading";
+      const url = await M.emailKit.upload(f);
+      if (url && still(id, "week")) await put1("image", url); else if (up.isConnected) { up.disabled = false; up.textContent = "Upload an image"; }
+    });
+    put(boxes.bottom, title, h("div", { class: "dg-adform" },
+      h("div", { class: "rd-form dg-form" }, text("Image", "image", true), text("Link", "href", true), text("Link text", "cta"), text("Picture description", "alt")),
+      h("div", { class: "dg-acts" }, file, up, h("button", { type: "button", class: "btn quiet", onclick: () => save({ bottom: null }) }, "Remove"))));
+  }
+
   // -------------------------------------------------------------- the two versions
   function makeStage() {
     boxes.frame = h("iframe", { class: "dg-frame", title: "Digest preview", sandbox: "allow-same-origin allow-popups allow-popups-to-escape-sandbox" });
@@ -585,7 +615,8 @@ function view() {
   // Everything to know before a version goes out
   function notesFor(d, v) {
     const it = item(), open = openLinks(it).length;
-    return [!it.edits.intro ? "The intro isn't in yet." : "", open ? `${plural(open, "link isn't", "links aren't")} reviewed. ${open === 1 ? "It stays" : "They stay"} plain text.` : "", !it.edits.signature ? "Pick who it's from." : "", ...(v === d.free ? PLACES.map(([p, name]) => { const w = adWarning(it, p); return w && `${name} sponsor: ${w}`; }) : []), ...d.notes, ...v.checks.filter(c => c.key !== "letter" || it.edits.intro).map(c => c.text)].filter(Boolean);
+    const foot = it.edits.bottom;
+    return [!it.edits.intro ? "The intro isn't in yet." : "", foot && !(foot.image && foot.href) ? "The picture at the bottom needs an image and a link, so it isn't in the email." : "", open ? `${plural(open, "link isn't", "links aren't")} reviewed. ${open === 1 ? "It stays" : "They stay"} plain text.` : "", !it.edits.signature ? "Pick who it's from." : "", ...(v === d.free ? PLACES.map(([p, name]) => { const w = adWarning(it, p); return w && `${name} sponsor: ${w}`; }) : []), ...d.notes, ...v.checks.filter(c => c.key !== "letter" || it.edits.intro).map(c => c.text)].filter(Boolean);
   }
   function paintFinish() {
     const it = item(), not = W.handing || W.drawn?.id !== it.id || !!W.drawErr || !it.edits.intro || !it.edits.signature;
