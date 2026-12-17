@@ -2584,7 +2584,8 @@ function notesSummary(html) {
 const longDate = day => dayDate(day).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 /**
  * A week to a Digest: { send, issue, essays: [Ghost posts], podcasts: [{ label, episode }], title, subject, preheader,
- * letter, more, ps, signature, sponsors: { sponsorTop, sponsorBottom }, each an ad or null for none }. The rest (the year-end box, which
+ * letter, more, ps, signature, sponsors: { sponsorTop, sponsorBottom }, each an ad or null for none, bottom: the linked
+ * picture that ends both versions, { image, alt, cta, href } }. The rest (the year-end box, which
  * sections show, their order) is the last Digest's; the CTAs are the ones scheduled for the day. Returns { content, notes }.
  */
 async function makeDigest(w) {
@@ -2601,6 +2602,11 @@ async function makeDigest(w) {
     const ad = w.sponsors[place];
     if (ad) c[place] = sponsorFields(ad);
     c.sections = { ...c.sections, [place]: !!ad };
+  }
+  if (w.bottom?.image && w.bottom.href) {
+    const id = newBlockId();
+    c.sectionOrder = [...fullOrder(c), id];
+    c.customBlocks = [...c.customBlocks, { id, type: "image", heading: "", src: w.bottom.image, body: "", url: w.bottom.href, linkText: w.bottom.cta, alt: w.bottom.alt }];
   }
   const notes = placed.bad ? placed.lines : [], order = fullOrder(c);
   for (const place of ["membership", "memberThanks"]) {
