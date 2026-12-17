@@ -1,6 +1,6 @@
 // /instagram/ (custom-instagram.hbs): show each post once its time has
 // passed, newest first, and lift the newest live post into the featured
-// card. The grid markup is written by MOCA website/tools/instagram-page/sync.mjs.
+// card. The grid markup is written by mo-admin (mo-workers admin/lib/instagram-links.js).
 (function () {
   const grid = document.querySelector("[data-ig-feed]");
   const featured = document.querySelector("[data-ig-featured]");

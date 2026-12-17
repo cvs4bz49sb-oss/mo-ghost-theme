@@ -1,6 +1,7 @@
 /* /instagram/ link-in-bio page (custom-instagram.hbs). Phone first: one
-   column, at most 520px wide on larger screens. Images are 4:5 exports, so
-   aspect-ratio only reserves space; nothing is cropped. */
+   column, at most 520px wide on larger screens. Most images are 4:5 exports.
+   Another shape (a Reel cover, a square post) fills a 4:5 tile in the grid,
+   as on Instagram; the featured card shows it whole, up to 4:5 tall. */
 .ig-page {
   max-width: 520px;
   margin: 0 auto;
@@ -37,7 +38,9 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: auto 4 / 5;
+  max-height: min(610px, calc((100vw - 32px) * 1.25));
+  object-fit: cover;
   border-radius: 6px;
   background: var(--color-card-border);
 }
@@ -69,6 +72,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 5;
+  object-fit: cover;
   background: var(--color-card-border);
 }
 .ig-item:focus-visible,

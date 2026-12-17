@@ -12,11 +12,12 @@
 {{!-- /instagram/ — the link in the Instagram bio. A Ghost Page with the
      slug "instagram" and this template (no routes.yaml change needed).
 
-     The page body is written by MOCA website/tools/instagram-page/sync.mjs,
-     never by hand: one HTML card holding .ig-grid, an <a class="ig-item">
-     per Instagram post, newest first, each with data-at (ISO time it goes
-     live), data-kind, data-title, data-cta and the post's 4:5 image.
-     Items not yet live at sync time carry `hidden`.
+     The page body is written by mo-admin (mo-workers
+     admin/lib/instagram-links.js) whenever a link is set in MOOS's
+     Instagram Links tool, never by hand: one HTML card holding .ig-grid, an
+     <a class="ig-item"> per Instagram post, newest first, each with data-at
+     (ISO time it goes live), data-kind, data-title, data-cta and the post's
+     image. Items not yet live when it was written carry `hidden`.
 
      assets/js/page/instagram-feed.js shows each item once its time has
      passed and lifts the newest live one into the featured card. Below it:
