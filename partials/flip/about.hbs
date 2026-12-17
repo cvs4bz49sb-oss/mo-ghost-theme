@@ -299,18 +299,11 @@
     </div>
     <div class="ab-paths">
       <div class="ab-path">
-        <h3>Subscribe</h3>
         {{#if @member}}
+        <h3>Subscribe</h3>
         <p class="ab-path-sub">You’re subscribed. Thank you for reading.</p>
         {{else}}
-        <p class="ab-path-sub">The Mere O Digest. Free.</p>
-        <div class="ab-form" data-inline-signup data-newsletter="mere-o-daily" data-source="about">
-          <div class="ab-names"><label for="ab-first"><span>First name</span><input id="ab-first" type="text" autocomplete="given-name" data-signup-first required></label><label for="ab-last"><span>Last name</span><input id="ab-last" type="text" autocomplete="family-name" data-signup-last required></label></div>
-          <label for="ab-email"><span>Email</span><input id="ab-email" type="email" autocomplete="email" data-signup-email required></label>
-          {{> "digest-toggle" id="ab-digest"}}
-          <button class="ab-btn ab-btn-dark" type="button" data-signup-submit>Subscribe</button>
-          <p class="ab-status" data-signup-status role="status" aria-live="polite"></p>
-        </div>
+        {{> "signup-card" id="ab-digest" source="about" headline="Subscribe" line="Premier Christian thought straight to you."}}
         {{/if}}
       </div>
       <div class="ab-path">

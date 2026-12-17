@@ -83,7 +83,10 @@
         ebook: slug,
         name,
         source: "ebook-landing",
-        redirect: window.location.href,
+        // New members are labeled with this choice. Someone already subscribed
+        // confirms it by opening the link, as on every other form.
+        newsletter: window.MOSignup ? window.MOSignup.newsletterOf(signupEl) : undefined,
+        redirect: window.MOSignup ? window.MOSignup.withOptin(signupEl, window.location.href) : window.location.href,
       }),
     })
       .then((r) => { return r.ok ? r.json() : r.json().then((j) => { throw new Error(j.error || "Couldn't sign you up."); }); })
@@ -92,10 +95,9 @@
         const card = root.querySelector("[data-ebook-card]");
         if (!card) return;
         card.innerHTML =
-          `<p class="eyebrow">Check your inbox</p>` +
-          `<h2 class="ebook-landing-form-title"><em>Almost there.</em></h2>` +
-          `<p class="ebook-landing-form-sub">We sent a link to <strong>${escapeHtml(email)}</strong>. ` +
-          `Open it and you'll land back here with <em>${escapeHtml(title)}</em> ready to read.</p>`;
+          `<div class="mos"><div class="inline-signup-success" role="status"><h2>Almost there.</h2>` +
+          `<p>We sent a link to <strong>${escapeHtml(email)}</strong>. ` +
+          `Open it and you’ll land back here with ${escapeHtml(title)} ready to read.</p></div></div>`;
       })
       .catch((err) => {
         btn.disabled = false;

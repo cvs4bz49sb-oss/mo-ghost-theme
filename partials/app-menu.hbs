@@ -24,12 +24,11 @@
             <a class="app-mi" href="/ebook/spiritual-formation-for-the-family/"><span class="app-mi-t">Spiritual Formation for the Family</span><span class="app-mi-d">9 essays</span></a>
             <a class="app-mi" href="/ebook/navigating-the-fracture/"><span class="app-mi-t">Navigating the Evangelical Fracture</span><span class="app-mi-d">6 essays</span></a>
             <a class="app-mi" href="/ebooks/"><span class="app-mi-t">All ebooks</span></a>
-            <p class="app-mg-sub">The Mere O Digest</p>
             {{#if @member}}
-            <a class="app-mi" href="/email-preferences/"><span class="app-mi-t">Premier thought daily or weekly.</span><span class="app-mi-d">All of our recent essays and podcasts, delivered to you. Free.</span></a>
+            <p class="app-mg-sub">The Mere O Digest</p>
+            <a class="app-mi" href="/email-preferences/"><span class="app-mi-t">Premier Christian thought straight to you.</span></a>
             {{else}}
-            <div class="app-mi"><span class="app-mi-t">Premier thought daily or weekly.</span><span class="app-mi-d">All of our recent essays and podcasts, delivered to you. Free.</span></div>
-            {{> "digest-form" id="menu-digest" source="app-menu-digest"}}
+            {{> "signup-card" id="menu-digest" source="app-menu-digest" signin=true}}
             {{/if}}
         </div>
     </details>

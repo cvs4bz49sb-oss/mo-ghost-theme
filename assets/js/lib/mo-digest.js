@@ -17,15 +17,16 @@
 
     // `id` is written into the markup as is: pass a literal, never input.
     toggleHtml: (id) => `
-<fieldset class="digest-toggle" aria-labelledby="${id}-updates">
-  <span class="digest-toggle-text" id="${id}-updates">I want to receive updates</span>
-  <span class="digest-toggle-switch">
+<fieldset class="mos-toggle" aria-labelledby="${id}-updates">
+  <span class="mos-toggle-text" id="${id}-updates">I want to receive updates</span>
+  <span class="mos-switch">
     <input type="radio" id="${id}-daily" name="${id}-updates" value="mere-o-daily" data-signup-newsletter checked>
-    <label for="${id}-daily">Daily</label>
     <input type="radio" id="${id}-weekly" name="${id}-updates" value="weekly-digest" data-signup-newsletter>
+    <label for="${id}-daily">Daily</label>
+    <span class="mos-track" aria-hidden="true"></span>
     <label for="${id}-weekly">Weekly</label>
   </span>
-  <span class="digest-toggle-note" aria-live="polite"><span data-when="daily">Only what’s published each day.</span><span data-when="weekly">A roundup of what was published this week.</span></span>
+  <span class="mos-note" aria-live="polite"><span data-when="daily">Only what’s published each day.</span><span data-when="weekly">A roundup of what was published this week.</span></span>
 </fieldset>`,
   };
 })();

@@ -60,26 +60,15 @@ html.flip-2027 .pg27 .ebook-meta-row {
 }
 html.flip-2027 .pg27 .ebook-meta-row .eyebrow { color: var(--pg-label); font: 600 11.5px/1.9 var(--pg-serif); letter-spacing: .22em }
 
-/* The card: a quiet panel with a hairline, the fields underlined (pages.css) */
+/* The card: a quiet panel with a hairline, for someone signed in */
 html.flip-2027 .pg27 .ebook-landing { scroll-margin-top: 110px }
 html.flip-2027 .pg27 .ebook-landing-card {
   padding: 40px 40px 44px; border: 0; border-radius: 12px; background: #FBF8F2; color: var(--pg-ink); box-shadow: 0 0 0 1px rgba(60, 40, 25, .14);
 }
 html.flip-2027 .pg27 .ebook-landing-card .eyebrow,
-html.flip-2027 .pg27 .ebook-landing-open .ebook-landing-form-sub,
-html.flip-2027 .pg27 .ebook-landing .digest-fineprint { display: none }
+html.flip-2027 .pg27 .ebook-landing-open .ebook-landing-form-sub { display: none }
 html.flip-2027 .pg27 .ebook-landing-form-title { margin: 0 0 12px; color: var(--pg-ink); font: 400 36px/1.1 var(--pg-fell) }
 html.flip-2027 .pg27 .ebook-landing-form-sub { margin: 0 0 22px; color: var(--pg-soft); font: 400 17px/1.5 var(--pg-serif) }
-html.flip-2027 .pg27 .ebook-landing-form-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 24px }
-html.flip-2027 .pg27 .ebook-landing-form-fields > :not(.digest-field:nth-child(-n+2)) { grid-column: 1 / -1 }
-html.flip-2027 .pg27 .ebook-landing-form-fields .digest-field { display: grid; gap: 4px; margin: 0 }
-html.flip-2027 .pg27 .ebook-landing-form-fields .digest-field label { color: var(--pg-soft) }
-html.flip-2027 .pg27 .ebook-landing-form-fields .digest-field input { color: var(--pg-ink) }
-html.flip-2027 .pg27 .ebook-landing-form-fields .digest-field input::placeholder { color: #A89E94 }
-html.flip-2027 .pg27 .ebook-landing-form-fields .digest-submit { width: 100%; min-height: 54px; margin-top: 6px; font-size: 18px }
-html.flip-2027 .pg27 .ebook-landing-form-fields .digest-status { margin: 0; color: var(--pg-soft) }
-html.flip-2027 .pg27 .ebook-landing-form-fields .digest-status:empty { display: none }
-html.flip-2027 .pg27 .ebook-landing-form-fields .digest-status.is-error { color: var(--pg-clay) }
 html.flip-2027 .pg27 .ebook-landing-open-btn { width: 100%; margin-top: 10px }
 
 @media (max-width: 880px) {

@@ -1,6 +1,6 @@
 {{!< default}}
 {{#contentFor "moHead"}}<title>{{meta_title}}</title>
-<link rel="stylesheet" href="{{asset "css/app-essays.css"}}&amp;frv=6c3587f8ccee87c3">
+<link rel="stylesheet" href="{{asset "css/app-essays.css"}}&amp;frv=b2538e13262872a6">
 {{~#> flip/new}}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=EB+Garamond:wght@400;500&display=swap">
 <link rel="stylesheet" href="{{asset "css/flip/home.css"}}&amp;frv=8969d9e449f0d366">
@@ -47,21 +47,7 @@
     {{#> flip/new}}{{> "flip/home/whatsnew"}}{{/flip/new}}
 
     {{#unless @member}}
-    <section class="ae-digest" aria-labelledby="ae-digest-t">
-        <p class="ae-label">The Mere O Digest</p>
-        <h2 class="ae-sec" id="ae-digest-t">Premier thought daily or weekly.</h2>
-        <p class="ae-dek">All of our recent essays and podcasts, delivered to you. Free.</p>
-        <div class="ae-form" data-inline-signup data-newsletter="mere-o-daily" data-source="home-app">
-            <div class="ae-form-row">
-                <label><span class="ae-sr">First Name</span><input class="ae-field" type="text" autocomplete="given-name" placeholder="First" data-signup-first required></label>
-                <label><span class="ae-sr">Last Name</span><input class="ae-field" type="text" autocomplete="family-name" placeholder="Last" data-signup-last required></label>
-            </div>
-            <label><span class="ae-sr">Email</span><input class="ae-field" type="email" autocomplete="email" placeholder="you@example.com" data-signup-email required></label>
-            {{> "digest-toggle" id="home-app-digest"}}
-            <button type="button" class="btn btn-solid ae-submit" data-signup-submit data-hm-goal="digest-signup">Subscribe</button>
-            <p class="ae-status" data-signup-status role="status"></p>
-        </div>
-    </section>
+    <div class="ae-digest">{{> "signup-card" id="home-app-digest" source="home-app" goal="digest-signup"}}</div>
     {{/unless}}
 
     {{!-- Same list as the desktop Must Reads: posts marked featured in Ghost. --}}
@@ -213,15 +199,10 @@
                     {{!-- Mere O Digest signup for signed-out visitors, under the
                          feature so it fills the left column instead of taking a
                          full-width band of its own (Ian, 2026-11-10). The form
-                         is partials/digest-form.hbs. --}}
+                         is partials/signup-card.hbs. --}}
                     {{#unless @member}}
-                    <div class="today-digest" id="digest" data-hm-section="digest">
-                        <div class="today-digest-copy">
-                            <p class="eyebrow"><svg class="eyebrow-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>The Mere O Digest</p>
-                            <h3>Premier thought daily or weekly.</h3>
-                            <p>All of our recent essays and podcasts, delivered to you. Free.</p>
-                        </div>
-                        {{> "digest-form" id="digest" source="home" goal="digest-signup"}}
+                    <div class="today-signup" id="digest" data-hm-section="digest">
+                        {{> "signup-card" id="digest" source="home" goal="digest-signup"}}
                     </div>
                     {{/unless}}
                 </div>

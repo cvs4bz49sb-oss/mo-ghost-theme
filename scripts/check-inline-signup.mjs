@@ -397,7 +397,7 @@ test("an older cached boot script breaks neither the signup nor the gate", async
       tagName, children: [], attrs: {}, html: "", classList: { add() {} },
       setAttribute(k, v) { this.attrs[k] = v; },
       getAttribute(k) { return this.attrs[k] ?? null; },
-      appendChild(c) { if (broken && c.className === "post-gate-form") throw new Error("broken"); this.children.push(c); c.parentNode = this; return c; },
+      appendChild(c) { if (broken && c.className === "mos-form") throw new Error("broken"); this.children.push(c); c.parentNode = this; return c; },
       removeChild(c) { this.children.splice(this.children.indexOf(c), 1); },
       insertAdjacentHTML(_at, html) { this.html += html; },
     });
@@ -407,16 +407,16 @@ test("an older cached boot script breaks neither the signup nor the gate", async
     try {
       vm.runInNewContext(readFileSync(new URL("../assets/js/post-gate.js", import.meta.url), "utf8"), {
         window: { innerWidth: 1280, location: new URL("https://mereorthodoxy.com/essay/"), ...window },
-        document: { querySelector: () => root, createElement: (t) => el(t.toUpperCase()), createTextNode: () => el("#text"), addEventListener() {} },
+        document: { documentElement: { classList: { contains: () => false } }, querySelector: () => root, createElement: (t) => el(t.toUpperCase()), createTextNode: () => el("#text"), addEventListener() {} },
         URL, URLSearchParams,
       });
     } catch (e) { if (!broken) throw e; }
-    const card = root.children.find((c) => c.className === "post-gate-card");
-    return { paragraphs: root.children.filter((c) => c.tagName === "P").length, form: card?.children.find((c) => c.className === "post-gate-form") };
+    const card = root.children.find((c) => c.className === "mos");
+    return { paragraphs: root.children.filter((c) => c.tagName === "P").length, form: card?.children[0].children.find((c) => c.className === "mos-form") };
   };
   const current = gate({ MODigest: digestAt(BEFORE) });
   assert.equal(current.paragraphs, 8);
-  assert.match(current.form.html, /digest-toggle/);
+  assert.match(current.form.html, /mos-toggle/);
   assert.equal(current.form.attrs["data-newsletter"], "mere-o-daily");
   const older = gate({});
   assert.equal(older.paragraphs, 8);

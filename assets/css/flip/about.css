@@ -260,12 +260,6 @@ html.flip-2027 .ab-price { margin-top:14px !important; font:400 56px/1 var(--fel
 html.flip-2027 .ab-path .ab-btn { margin-top:20px }
 html.flip-2027 .ab-path p + p { margin-top:10px }
 html.flip-2027 .ab-fine { margin-top:14px !important; font-size:14px !important; color:var(--muted) }
-html.flip-2027 .ab-form { display:grid; gap:12px; margin-top:18px }
-html.flip-2027 .ab-names { display:grid; grid-template-columns:1fr 1fr; gap:12px }
-html.flip-2027 .ab-form label span { display:block; font:600 13px/1.2 var(--ss); margin-bottom:6px }
-html.flip-2027 .ab-form input { width:100%; min-height:48px; padding:10px 12px; border:1px solid #B9AC98; border-radius:3px; background:#fff; font:400 16px var(--ss); color:var(--ink) }
-html.flip-2027 .ab-form .ab-btn { justify-self:start; margin-top:4px }
-html.flip-2027 .ab-status { font-size:14px !important; line-height:1.5; color:var(--muted) } html.flip-2027 .ab-status:empty { display:none }
 html.flip-2027 .ab-give { margin-top:14px !important }
 html.flip-2027 .ab-give li { border-top:1px solid rgba(45,41,39,.2) } html.flip-2027 .ab-give li:last-child { border-bottom:1px solid rgba(45,41,39,.2) }
 html.flip-2027 .ab-give a { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:13px 0; text-decoration:none }
@@ -320,7 +314,6 @@ html.flip-2027 .ab-give a:hover b { color:var(--deep) }
   html.flip-2027 .ab-board { grid-template-columns:minmax(0, 1fr) }
   html.flip-2027 .ab-more a, html.flip-2027 .ab-contact a { grid-template-columns:minmax(0, 1fr) 20px } html.flip-2027 .ab-more a > span, html.flip-2027 .ab-contact a > span { grid-column:1; grid-row:2 } html.flip-2027 .ab-more a::after, html.flip-2027 .ab-contact a::after { grid-row:1 / span 2; grid-column:2; align-self:center }
   html.flip-2027 .ab-issues { grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px }
-  html.flip-2027 .ab-names { grid-template-columns:minmax(0, 1fr) }
   html.flip-2027 .ab-years li { grid-template-columns:84px minmax(0, 1fr); gap:12px } html.flip-2027 .ab-years b { font-size:28px }
   html.flip-2027 .ab-code li { grid-template-columns:48px minmax(0, 1fr); gap:12px } html.flip-2027 .ab-code .ab-num { font-size:32px }
   html.flip-2027 .ab-count b { font-size:64px }

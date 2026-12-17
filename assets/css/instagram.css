@@ -79,8 +79,5 @@
 .ig-grid-wrap .ig-more { display: flex; box-sizing: border-box; width: 100%; min-height: 48px; }
 .ig-digest > summary { list-style: none; cursor: pointer; }
 .ig-digest > summary::-webkit-details-marker { display: none; }
-.ig-digest-name { margin: 16px 0 10px; font: 600 18px/1.3 var(--font-body); }
-.ig-digest .digest-form { grid-template-columns: 1fr 1fr; gap: 12px; padding-bottom: 14px; }
-.ig-digest :is(.digest-field--email, .digest-submit) { grid-column: 1 / -1; }
 .ig-more[hidden] { display: none; }
 .ig-grid-wrap[hidden] { display: none; }
