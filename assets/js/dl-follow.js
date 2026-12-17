@@ -303,6 +303,17 @@
     const sel = window.getSelection && window.getSelection();
     return !!(sel && !sel.isCollapsed);
   };
+  function playFrom(block) {
+    const x = block && byEl.get(block);
+    if (!x) return;
+    audio.currentTime = x.t;
+    following = true;
+    returnBtn.hidden = true;
+    tick();
+    if (audio.paused) P.play();
+  }
+  // "Play from here" on a verse's card (dl-study.js).
+  content.addEventListener("dlr-play-from", (e) => { playFrom(e.target); });
   let wasSelecting = false;
   let pending = 0;
   content.addEventListener("pointerdown", () => { wasSelecting = selecting(); });
@@ -312,16 +323,8 @@
     if (e.target.closest("a, button, input, textarea, select, summary, label, [role=button]")) return;
     if (selecting()) return;
     const b = e.target.closest("[data-mo-follow]");
-    const x = b && byEl.get(b);
-    if (!x) return;
-    pending = setTimeout(() => {
-      if (selecting()) return;
-      audio.currentTime = x.t;
-      following = true;
-      returnBtn.hidden = true;
-      tick();
-      if (audio.paused) P.play();
-    }, 250);
+    if (!b || !byEl.get(b)) return;
+    pending = setTimeout(() => { if (!selecting()) playFrom(b); }, 250);
   });
 
   // ── Mini player ───────────────────────────────────────────────

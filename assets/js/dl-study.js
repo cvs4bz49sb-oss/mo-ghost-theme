@@ -1,7 +1,8 @@
 /* Daily Liturgy reader: ways from a reading to The Faith Received (Ian, Dec 17).
-   A verse number opens a small card with that verse's Verse Desk; under each open reading a line leads to its
-   Chapter Desk. Desks open in a new tab, so the liturgy keeps its place and its audio. The words themselves stay
-   as they are: a tap on them moves the audio (dl-follow.js). Options > Study off takes both away.
+   A tap on a verse opens a small card with that verse's Verse Desk; under each open reading a line leads to its
+   Chapter Desk. Desks open in a new tab, so the liturgy keeps its place and its audio. Elsewhere a tap on the words
+   moves the audio (dl-follow.js); in a reading the card offers that as "Play from here". The number is the verse's
+   button for a keyboard. Options > Study off takes it all away, and a tap moves the audio again.
    daily-liturgy-reader.js calls attach() each time it draws a reading. Styles: css/app-liturgy.css. */
 (function () {
   "use strict";
@@ -39,43 +40,66 @@
   card.setAttribute("role", "group");
   card.hidden = true;
   page.appendChild(card);
-  let openAt = null;
+  let openVerse = null; // { els, sup }: the verse's pieces (a line of poetry can be one each) and its number
 
-  function close(refocus) {
-    if (!openAt) return;
-    const was = openAt;
-    openAt = null;
-    card.hidden = true;
-    was.setAttribute("aria-expanded", "false");
-    if (refocus) was.focus({ preventScroll: true });
+  function verseAt(el) {
+    const box = el.closest("[data-dl-book]");
+    const verse = el.closest(".bible-verse[data-v]");
+    if (!box || !verse) return null;
+    const els = [...box.querySelectorAll(`.bible-verse[data-v="${verse.dataset.v}"]`)];
+    const sup = els.map((x) => x.querySelector("sup[data-dl-verse]")).find(Boolean);
+    return sup ? { els, sup } : null;
   }
 
-  // Under the number, or over it where the player bar or the window's edge is in the way.
-  function place(sup) {
-    const at = sup.getBoundingClientRect(), host = page.getBoundingClientRect();
+  function close(refocus) {
+    if (!openVerse) return;
+    const { els, sup } = openVerse;
+    openVerse = null;
+    card.hidden = true;
+    els.forEach((x) => x.classList.remove("is-studied"));
+    sup.setAttribute("aria-expanded", "false");
+    if (refocus) sup.focus({ preventScroll: true });
+  }
+
+  // Under the line tapped (`at`), or over it where the player bar or the window's edge is in the way.
+  function place(at, sup) {
+    const host = page.getBoundingClientRect();
     const reading = sup.closest(".dlr-scripture").getBoundingClientRect();
     const bar = document.querySelector(".dlr-mini:not([hidden])");
-    const barTop = bar ? bar.getBoundingClientRect().top : window.innerHeight;
-    const floor = Math.min(window.innerHeight, barTop > 0 ? barTop : window.innerHeight);
+    const barTop = bar ? bar.getBoundingClientRect().top : 0;
+    const floor = barTop > 0 ? Math.min(window.innerHeight, barTop) : window.innerHeight;
     const below = at.bottom + 10 + card.offsetHeight <= floor;
     const left = Math.max(reading.left + 6, Math.min(at.left - 12, reading.right - 6 - card.offsetWidth));
     card.style.left = `${left - host.left}px`;
     card.style.top = `${(below ? at.bottom + 10 : at.top - 10 - card.offsetHeight) - host.top}px`;
   }
 
-  function open(sup) {
-    close();
+  function open(verse, at, byKey) {
+    const { els, sup } = verse;
     const { book, chapter, code } = readingOf(sup);
     const name = document.createElement("span");
     name.textContent = label(book, chapter, sup.dataset.dlVerse);
     const link = deskLink("Open Verse Desk", book, chapter, sup.dataset.dlVerse, code);
     card.replaceChildren(name, link);
+    // Once the episode has played, its timed parts can be played from (dl-follow.js).
+    const timed = sup.closest(".dlr-body.is-following-along [data-mo-follow]");
+    if (timed) {
+      const play = document.createElement("button");
+      play.type = "button";
+      play.textContent = "Play from here";
+      play.addEventListener("click", () => {
+        close();
+        timed.dispatchEvent(new CustomEvent("dlr-play-from", { bubbles: true }));
+      });
+      card.appendChild(play);
+    }
     card.setAttribute("aria-label", name.textContent);
     card.hidden = false;
-    openAt = sup;
+    openVerse = verse;
+    els.forEach((x) => x.classList.add("is-studied"));
     sup.setAttribute("aria-expanded", "true");
-    place(sup);
-    link.focus({ preventScroll: true });
+    place(at, sup);
+    if (byKey) link.focus({ preventScroll: true });
   }
 
   function readingOf(sup) {
@@ -83,34 +107,58 @@
     return { book: Number(d.dlBook), chapter: Number(d.dlChapter), code: d.dlCode };
   }
 
-  // Ahead of the page's own handlers: the tap that puts the card away does nothing else, so it cannot move the audio.
+  const selecting = () => {
+    const sel = window.getSelection();
+    return !!(sel && !sel.isCollapsed);
+  };
+  let wasSelecting = false;
+  document.addEventListener("pointerdown", () => { wasSelecting = selecting(); }, true);
+
+  // Ahead of the page's own handlers. A tap with the card open only puts it away. Selecting words never opens it.
   document.addEventListener("click", (e) => {
-    const sup = on && e.target.closest(NUMBER);
-    if (sup) {
-      e.preventDefault();
-      e.stopPropagation();
-      if (sup === openAt) close(); else open(sup);
+    if (openVerse) {
+      if (card.contains(e.target)) {
+        if (e.target.closest("a")) setTimeout(close, 0);
+        return;
+      }
+      close();
+      if (e.target.closest(".dlr-body") && !e.target.closest("a, button, input, select, summary, label")) e.stopPropagation();
       return;
     }
-    if (!openAt) return;
-    if (card.contains(e.target)) {
-      if (e.target.closest("a")) setTimeout(close, 0);
-      return;
-    }
-    close();
-    if (e.target.closest(".dlr-body") && !e.target.closest("a, button, input, select, summary, label")) e.stopPropagation();
+    const verse = on && e.target.closest(".dlr-scripture-text") && verseAt(e.target);
+    if (!verse) return;
+    e.stopPropagation();
+    if (e.detail > 1 || wasSelecting || selecting()) return;
+    // Clear of the verse's own words, unless it runs on far below the tap.
+    const end = Math.max(...verse.els.map((x) => x.getBoundingClientRect().bottom));
+    const bottom = end - e.clientY < 150 ? end - 4 : e.clientY + 8;
+    open(verse, { left: e.clientX, top: e.clientY - 12, bottom }, e.detail === 0);
   }, true);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") { close(true); return; }
     const sup = on && (e.key === "Enter" || e.key === " ") && e.target.closest(NUMBER);
-    if (sup) { e.preventDefault(); open(sup); }
+    if (!sup) return;
+    e.preventDefault();
+    close();
+    open(verseAt(sup), sup.getBoundingClientRect(), true);
   });
   window.addEventListener("resize", () => close());
+
+  // The verse under a mouse is tinted whole, however many lines it runs to.
+  let hovered = [];
+  page.addEventListener("pointerover", (e) => {
+    const verse = on && e.pointerType === "mouse" && e.target.closest(".dlr-scripture-text") && verseAt(e.target);
+    const next = verse ? verse.els : [];
+    if (next[0] === hovered[0]) return;
+    hovered.forEach((x) => x.classList.remove("is-hovered"));
+    next.forEach((x) => x.classList.add("is-hovered"));
+    hovered = next;
+  });
 
   // ── A reading ─────────────────────────────────────────────────
   // `boxes` are the reading's .bolls-scripture elements and `spans` the passage each one holds.
   function attach(text, boxes, spans, code) {
-    if (openAt && !openAt.isConnected) close();
+    if (openVerse && !openVerse.sup.isConnected) close();
     const reading = text.closest(".dlr-scripture");
     const old = reading.querySelector(".dlr-desk-links");
     if (old) old.remove();
