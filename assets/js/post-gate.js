@@ -123,11 +123,13 @@
     // hide behind and the cutoff UX feels abrupt.
     if (cutIndex < 0 || cutIndex >= kids.length - 1) return;
 
+    // Built before anything is cut: if the card fails, the essay stays whole.
+    const card = buildCard(tier);
     for (let j = kids.length - 1; j > cutIndex; j--) {
       kids[j].parentNode.removeChild(kids[j]);
     }
     kids[cutIndex].classList.add("is-gate-fade");
-    root.appendChild(buildCard(tier));
+    root.appendChild(card);
   }
 
   function buildCard(tier) {
@@ -205,6 +207,10 @@
     const form = document.createElement("div");
     form.className = "post-gate-form";
     form.setAttribute("data-inline-signup", "");
+    // An older cached boot script has no toggle to draw. The form then signs
+    // up for the weekly.
+    const toggle = window.MODigest ? window.MODigest.toggleHtml(idPrefix) : "";
+    form.setAttribute("data-newsletter", toggle ? "mere-o-daily" : "weekly-digest");
     form.setAttribute("data-source", o.source || "gate-modal");
     // On successful subscribe, swap the entire card (pitch copy +
     // form + Sign-in row) for the success state so the messaging
@@ -214,6 +220,7 @@
     form.appendChild(field(`${idPrefix}-first`, "First Name", "text", "given-name", "data-signup-first"));
     form.appendChild(field(`${idPrefix}-last`, "Last Name", "text", "family-name", "data-signup-last"));
     form.appendChild(field(`${idPrefix}-email`, "Email", "email", "email", "data-signup-email"));
+    form.insertAdjacentHTML("beforeend", toggle);
 
     const submit = document.createElement("button");
     submit.type = "button";
@@ -225,6 +232,7 @@
     const status = document.createElement("p");
     status.className = "post-gate-status";
     status.setAttribute("data-signup-status", "");
+    status.setAttribute("role", "status");
     form.appendChild(status);
 
     return form;

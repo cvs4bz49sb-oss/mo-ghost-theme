@@ -1409,7 +1409,7 @@ a.btn-solid:focus-visible {
   gap: 0;
 }
 
-/* Weekly Digest card under the homepage feature (signed-out only). It
+/* Mere O Digest card under the homepage feature (signed-out only). It
    grows to fill the rest of the left column, so the column ends level
    with Must Reads instead of leaving a blank space under the form. */
 .today-digest {
@@ -1434,7 +1434,7 @@ a.btn-solid:focus-visible {
 .today-digest-copy h3 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-style: italic;
+  font-style: normal;
   font-size: 32px;
   line-height: 1.15;
   color: var(--color-dark);
@@ -1615,7 +1615,7 @@ a.btn-solid:focus-visible {
 }
 .tag-more-link:hover { color: var(--color-primary); text-decoration: none; }
 
-/* -------- Weekly Digest (typographic signup) -------- */
+/* -------- Mere O Digest (typographic signup) -------- */
 
 .digest-section {
   padding: 56px 0;
@@ -1743,6 +1743,66 @@ a.btn-solid:focus-visible {
 }
 .digest-form .digest-status:empty { display: none; }
 .digest-form .digest-status.is-error { color: var(--color-secondary); }
+
+/* Daily or weekly (partials/digest-toggle.hbs, lib/mo-digest.js): two radio
+   buttons drawn as a two-part switch. It sits in forms with very different
+   field styles, whose input and label rules would otherwise restyle it, so
+   the radios are hidden with !important and the class is doubled below.
+   --dt-ink and --dt-paper are the two colors, for dark grounds. */
+.digest-toggle {
+  --dt-ink: var(--color-dark);
+  --dt-paper: var(--color-white);
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  min-width: 0;
+  margin: 10px 0 0;
+  padding: 0;
+  border: 0;
+  color: var(--dt-ink);
+  font: 400 16px/1.4 var(--font-body);
+  text-align: left;
+}
+.digest-toggle-switch {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--dt-ink);
+  border-radius: 4px;
+}
+.digest-toggle.digest-toggle input {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+}
+.digest-toggle.digest-toggle .digest-toggle-switch label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 14px;
+  color: inherit;
+  font: 600 15px/1 var(--font-body);
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+.digest-toggle.digest-toggle .digest-toggle-switch input:checked + label { background: var(--dt-ink); color: var(--dt-paper); }
+.digest-toggle.digest-toggle .digest-toggle-switch:has(input:focus-visible) { outline: 2px solid var(--color-secondary); outline-offset: 2px; }
+.digest-toggle-note { flex: 1 0 100%; font-size: 15px; }
+/* Under the toggle, on its left edge. */
+.digest-toggle + .digest-submit { justify-self: start; min-height: 44px; }
+html[data-theme="dark"] :is(.inline-support, .feature-gate-modal-panel) .digest-toggle { --dt-ink: #e8ddd0; --dt-paper: var(--color-dark); }
+.digest-toggle:has([value="weekly-digest"]:checked) [data-when="daily"],
+.digest-toggle:not(:has([value="weekly-digest"]:checked)) [data-when="weekly"] { display: none; }
 
 /* -------- Divider flourish -------- */
 
@@ -3400,7 +3460,7 @@ body {
 .inline-signup-success h4 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-style: italic;
+  font-style: normal;
   font-size: clamp(22px, 2.4vw, 28px);
   margin: 0 0 10px;
   color: var(--color-dark);
@@ -28057,7 +28117,7 @@ body:has(.welcome-page) .site-header { position: static; flex: 0 0 auto; }
 }
 
 /* ── Email preferences (/email-preferences/) ─────────────────────────
-   Three newsletter switches + universal unsubscribe. Sits on the
+   Newsletter switches + universal unsubscribe. Sits on the
    membership-support page-simple shell, same as /manage/. The toggle is
    a real button[role=switch]; the ::after pseudo expands the hit area to
    ≥44px without inflating the 52×30 visual track. */
@@ -28081,6 +28141,18 @@ body:has(.welcome-page) .site-header { position: static; flex: 0 0 auto; }
   font-size: 0.92rem;
   line-height: 1.55;
 }
+.pref-row--group { display: block; }
+.pref-option {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 16px;
+}
+.pref-option[hidden] { display: none; }
+.pref-option-title { margin: 0 0 2px; font: 600 1rem/1.4 var(--font-body); }
+.pref-keep { display: block; min-height: 44px; padding: 0; border: 0; background: none; color: var(--color-secondary); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.pref-keep:focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 3px; }
 .pref-chip {
   display: inline-block;
   margin-left: 8px;
@@ -28784,7 +28856,7 @@ html.mm-is-open .site-header { z-index: 111; }
 /* A second heading in the same column (Support: Join, then Give). */
 .mm .mm-col-title--next { margin-top: 32px; }
 
-/* Mail mark before the Weekly Digest eyebrow (homepage box, digest-cta). */
+/* Mail mark before the Mere O Digest eyebrow (homepage box, digest-cta). */
 .eyebrow .eyebrow-icon { display: inline-block; vertical-align: -2px; margin-right: 9px; }
 
 /* Read panel, signed out: the lead essay sits at the top of the middle
@@ -28817,12 +28889,12 @@ html.mm-is-open .site-header { z-index: 111; }
   .shelf.is-clamped .shelf-book:nth-child(n+11) { display: none; }
 }
 
-/* Read panel, signed out: the homepage Weekly Digest card in the right
+/* Read panel, signed out: the homepage Mere O Digest card in the right
    column. Names share a row; email takes the next. */
-.mm .mm-digest-card { margin-top: 0; padding: 30px 28px 26px; align-self: start; min-height: 572px; }
+.mm .mm-digest-card { margin-top: 0; padding: 30px 28px 26px; align-self: start; min-height: 648px; }
 .mm .mm-digest-title { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.15; color: var(--color-dark); margin: 0 0 10px; }
 .mm .mm-digest-card .digest-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 14px; }
-.mm .mm-digest-card .mm-digest-email { grid-column: 1 / -1; }
+.mm .mm-digest-card :is(.mm-digest-email, .digest-field--email) { grid-column: 1 / -1; }
 /* Resources: "Get RSS feed" sits at the foot of the left column. */
 .mm [data-mm-panel="resources"] .mm-grid > div:first-child { display: flex; flex-direction: column; }
 .mm .mm-rss { align-self: flex-start; margin-top: auto; padding-top: 28px; font-size: 14px; }

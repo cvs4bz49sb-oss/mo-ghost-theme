@@ -60,14 +60,22 @@
   // Each prayer line, paragraph and reading; a container only when it has
   // no paragraphs of its own. Hidden parts (collapsed Scripture) are left out.
   function blocks() {
-    const all = Array.from(content.querySelectorAll("p, .dlr-line, .dlr-prayer-text, .dlr-scripture-text"));
+    // .fx-bq is a stanza and .fx-bd a psalm's title, which the episode may not read (lib/bible-format.js).
+    const all = Array.from(content.querySelectorAll("p:not(.fx-bd), .fx-bq, .dlr-line, .dlr-prayer-text, .dlr-scripture-text"));
     return all.filter((b) => {
       if (b.closest("button, summary, .dlr-scripture-gap")) return false;
-      if (b.matches(".dlr-prayer-text, .dlr-scripture-text") && b.querySelector("p, .dlr-line")) return false;
+      if (b.matches(".dlr-prayer-text, .dlr-scripture-text") && b.querySelector("p, .fx-bq, .dlr-line")) return false;
       if (b.tagName === "P" && b.parentElement && b.parentElement.closest("p")) return false;
       if (!b.getClientRects().length) return false;
-      return words(b.textContent).length > 0;
+      return spoken(b).length > 0;
     });
+  }
+
+  // A block's words without its verse numbers, which sit against the word after them ("1The").
+  function spoken(b) {
+    const copy = b.cloneNode(true);
+    copy.querySelectorAll("sup").forEach((s) => s.remove());
+    return words(copy.textContent);
   }
 
   // Where block words `bw` begin in the transcript, searching from `from`.
@@ -151,7 +159,7 @@
     const all = blocks();
     let from = 0;
     all.forEach((b) => {
-      const bw = words(b.textContent);
+      const bw = spoken(b);
       const i = find(bw, W, from);
       if (i < 0) return;
       timed.push({ el: b, t: W[i].t });
