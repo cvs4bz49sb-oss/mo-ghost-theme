@@ -8,7 +8,7 @@
  * post-gate.js, feature-gate.js, inline-signup.js and toc.js. This file
  * restyles what they draw. app-essay.js swaps the player's icons and
  * sets the mockup's placeholders. The .app-only markup in post.hbs (tool
- * icons, the Weekly Digest end card, Read Next) shows only here.
+ * icons, the Mere O Digest end card, Read Next) shows only here.
  *
  * post.hbs links it after screen.min.css. Equal specificity wins here.
  * Desktop (841px and up) never sees any of it.
@@ -35,6 +35,12 @@
     --ae-link: #ee7d51;
     --ae-mat: #3b3835;
     --ae-mat-line: rgba(233, 222, 200, 0.12);
+  }
+
+  /* The gift banner stays tan in the dark, so its text stays dark. */
+  html[data-theme="dark"] body.post-template .gift-banner {
+    --ae-text: var(--color-dark);
+    --ae-muted: var(--color-muted);
   }
 
   /* ---------- Header (.post-head) ---------- */
@@ -376,7 +382,7 @@
     color: var(--ae-muted);
   }
 
-  /* ---------- Weekly Digest end card (.endcard, visitors only) ---------- */
+  /* ---------- Mere O Digest end card (.endcard, visitors only) ---------- */
   body.post-template .article-content .app-endcard {
     margin: 34px 0 0;
     padding: 20px 0;
@@ -397,10 +403,16 @@
     line-height: 1.55;
     color: var(--ae-muted);
   }
-  body.post-template .article-content .app-endcard p.app-endcard-fine { margin-top: 8px; }
   body.post-template .app-endcard label { display: block; }
   body.post-template .article-content .app-endcard p.app-status { margin: 8px 0 0; font-size: 15px; }
   body.post-template .article-content .app-endcard p.app-status:empty { display: none; }
+
+  /* Daily or weekly, on the page's own ground in both themes. The gift
+     banner keeps its tan, so it keeps the dark ink. */
+  body.post-template :is(.app-endcard, .post-gate-card:not(.gift-banner), .feature-gate-modal-panel) .digest-toggle {
+    --dt-ink: var(--ae-text);
+    --dt-paper: var(--ae-bg);
+  }
 
   /* ---------- Gate (post-gate.js, .gate) ---------- */
   body.post-template .article-content .is-gate-fade {
@@ -690,14 +702,13 @@
     line-height: 1.55;
     color: var(--ae-muted);
   }
-  /* Subscriber popup: email, then Subscribe and Not now. */
+  /* Subscriber popup: the fields, then Subscribe and Not now. */
   body.post-template .feature-gate-modal-form {
     display: block;
     margin-top: 14px;
   }
-  body.post-template .feature-gate-modal-form .digest-field { display: none; }
-  body.post-template .feature-gate-modal-form .digest-field:has([data-signup-email]) { display: block; }
-  body.post-template .feature-gate-modal-form .digest-field input { margin: 0; }
+  body.post-template .feature-gate-modal-form .digest-field { display: block; }
+  body.post-template .feature-gate-modal-form .digest-field:first-child input { margin: 0; }
   body.post-template .feature-gate-modal-form .digest-submit { margin-top: 12px; }
   body.post-template .feature-gate-modal-form .app-modal-not-now {
     display: flex;

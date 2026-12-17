@@ -13,16 +13,16 @@
 </article>
 {{#unless @member}}
 <section class="bt-digest" aria-labelledby="boty-digest-h" data-hm-section="inline-cta">
-  <p class="bt-digest-k">The Weekly Digest</p>
-  <h2 id="boty-digest-h">Every Thursday morning.</h2>
+  <p class="bt-digest-k">The Mere O Digest</p>
+  <h2 id="boty-digest-h">Daily or weekly.</h2>
   <p class="bt-digest-d">All of our recent essays and podcasts, delivered to you. Free.</p>
-  <div class="bt-digest-form" data-inline-signup data-newsletter="weekly-digest" data-source="books-of-the-year">
+  <div class="bt-digest-form" data-inline-signup data-newsletter="mere-o-daily" data-source="books-of-the-year">
     <label><span>First Name</span><input type="text" autocomplete="given-name" placeholder="First" data-signup-first required /></label>
     <label><span>Last Name</span><input type="text" autocomplete="family-name" placeholder="Last" data-signup-last required /></label>
     <label class="bt-wide"><span>Email</span><input type="email" autocomplete="email" placeholder="you@example.com" data-signup-email required /></label>
+    {{> "digest-toggle" id="boty-digest"}}
     <button type="button" class="bt-wide" data-hm-goal="digest-cta" data-signup-submit>Subscribe</button>
-    <p class="bt-wide bt-digest-fine">Free. Delivered Thursday mornings.</p>
-    <p class="bt-digest-status" data-signup-status></p>
+    <p class="bt-digest-status" data-signup-status role="status"></p>
   </div>
   <p class="bt-digest-in">Already a subscriber? <a href="#/portal/signin" data-portal="signin">Sign in</a>.</p>
 </section>

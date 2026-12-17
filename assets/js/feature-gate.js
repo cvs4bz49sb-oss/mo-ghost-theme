@@ -557,18 +557,22 @@
 
   function subscriberInner(featureName, feature) {
     const account = featureName === "ask" || featureName.indexOf("tfr-") === 0;
-    const accountAttr = account ? " data-account-signup" : "";
+    // An older cached boot script has no toggle to draw. The form then signs
+    // up for the weekly.
+    const toggle = !account && window.MODigest ? window.MODigest.toggleHtml("fg") : "";
+    const signupAttr = account ? " data-account-signup" : ` data-newsletter="${toggle ? "mere-o-daily" : "weekly-digest"}"`;
     const submitText = account ? "Create free account" : "Subscribe";
-    // Mirrors partials/digest-cta.hbs form structure so inline-signup.js
+    // Mirrors partials/digest-form.hbs so inline-signup.js
     // picks it up unchanged.
     return (
-      `<div class="feature-gate-modal-form digest-form" data-inline-signup${accountAttr} data-source="feature-gate:${escapeAttr(featureName)}">` +
+      `<div class="feature-gate-modal-form digest-form" data-inline-signup${signupAttr} data-source="feature-gate:${escapeAttr(featureName)}">` +
         `<div class="digest-field"><label for="fg-first">First Name</label>` +
           `<input id="fg-first" type="text" autocomplete="given-name" placeholder="First" data-signup-first required /></div>` +
         `<div class="digest-field"><label for="fg-last">Last Name</label>` +
           `<input id="fg-last" type="text" autocomplete="family-name" placeholder="Last" data-signup-last required /></div>` +
         `<div class="digest-field"><label for="fg-email">Email</label>` +
           `<input id="fg-email" type="email" autocomplete="email" placeholder="you@example.com" data-signup-email required /></div>` +
+        `${toggle}` +
         `<button type="button" class="digest-submit" data-signup-submit>${submitText}</button>` +
         `<p class="digest-fineprint">Free. Unsubscribe anytime.</p>` +
         `<p class="digest-status" data-signup-status role="status" aria-live="polite"></p>` +

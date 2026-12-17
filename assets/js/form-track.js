@@ -68,13 +68,15 @@
   // Signup blocks driven by inline-signup.js (and the ebook card, which
   // ebook-landing.js drives). Kind from what the block signs you up for;
   // placement from its data-source, which already names where it sits.
+  // Daily or weekly is not counted here: the choice comes after the view,
+  // so it would split a form's rate in two. The Ghost label records it.
   function inlineSignup(el) {
     let kind = "signup";
     const newsletter = el.getAttribute("data-newsletter");
     if (el.hasAttribute("data-ebook-signup")) kind = "ebook-signup";
     else if (el.hasAttribute("data-register-endpoint")) kind = "event-register";
     else if (el.hasAttribute("data-account-signup")) kind = "tfr-account";
-    else if (newsletter === "weekly-digest") kind = "digest-signup";
+    else if (newsletter === "mere-o-daily" || newsletter === "weekly-digest") kind = "digest-signup";
     else if (newsletter === "daily-liturgy") kind = "liturgy-signup";
     return { kind, placement: el.getAttribute("data-source") };
   }
