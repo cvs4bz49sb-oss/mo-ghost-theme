@@ -297,7 +297,16 @@ main.dlr-page {
 .dlr-page .dlr-advent-summary .dlr-label { text-align: left; }
 
 /* Scripture: the reference is the bar you tap; the text opens under it. */
+/* A pane of glass, not a tan card (Ian, Dec 17). */
 .dlr-page .dlr-scripture {
+  --dlr-glass: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.42));
+  --dlr-glass-line: rgba(45, 41, 39, 0.13);
+  --dlr-glass-lit: rgba(255, 255, 255, 0.95);
+  --dlr-glass-shade: rgba(45, 41, 39, 0.05);
+  border: 1px solid var(--dlr-glass-line);
+  border-radius: 10px;
+  background: var(--dlr-glass);
+  box-shadow: inset 0 1px 0 var(--dlr-glass-lit), 0 1px 3px var(--dlr-glass-shade);
   padding: 0;
   font-size: 16px;
   line-height: 1.75;
@@ -328,6 +337,13 @@ main.dlr-page {
 }
 .dlr-page .dlr-scripture-text { padding: 0 14px 14px; }
 .dlr-page .dlr-scripture.is-collapsed .dlr-scripture-text { padding-bottom: 0; }
+
+html[data-theme="dark"] .dlr-page .dlr-scripture {
+  --dlr-glass: linear-gradient(180deg, rgba(232, 221, 208, 0.075), rgba(232, 221, 208, 0.03));
+  --dlr-glass-line: rgba(232, 221, 208, 0.15);
+  --dlr-glass-lit: rgba(232, 221, 208, 0.08);
+  --dlr-glass-shade: rgba(0, 0, 0, 0.16);
+}
 
 /* ---- Footer ---- */
 .dlr-page .dlr-footer {
