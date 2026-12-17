@@ -327,15 +327,27 @@
     if (!el) return;
     el.innerHTML = "Loading&hellip;";
 
+    // Set like TFR Scripture: paragraphs, poetry lines, headings (lib/bible-format.js).
+    function show(result, note) {
+      el.innerHTML = note + result.html;
+      const boxes = el.querySelectorAll(".bolls-scripture");
+      if (!result.spans || boxes.length !== result.spans.length) return;
+      boxes.forEach((box, i) => {
+        const { book, chapter } = result.spans[i];
+        window.MOBibleFormat.wrapVerses(box);
+        window.MOBibleFormat.format(box, window.MOBibleFormat.libOf(book), chapter);
+      });
+    }
+
     fetchScripture(ref, translation).then((result) => {
       if (result.fallback) {
-        return fetchScripture(ref, "ESV").then((csb) => {
-          el.innerHTML = result.html + csb.html;
+        return fetchScripture(ref, "ESV").then((esv) => {
+          show(esv, result.html);
           const refEl = el.parentElement.querySelector(".dlr-scripture-ref");
           if (refEl) refEl.textContent = `${ref} (ESV)`;
         });
       }
-      el.innerHTML = result.html;
+      show(result, "");
     });
   }
 
