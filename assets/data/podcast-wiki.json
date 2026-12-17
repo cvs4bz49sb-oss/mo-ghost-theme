@@ -1,7 +1,30 @@
 {
   "christians-reading-classics": {
-    "updated": "2026-12-16T18:18:06.457Z",
+    "updated": "2026-12-17T14:33:44.196Z",
     "episodes": [
+      {
+        "id": 20272963,
+        "title": "The Stories We Live By with Michael Keller",
+        "slug": "the-stories-we-live-by-with-michael-keller",
+        "pubDate": "2026-12-17T06:00:00.000-05:00",
+        "episode": 47,
+        "season": 2,
+        "duration": 2814,
+        "artwork": "https://storage.buzzsprout.com/c9ribf58kvxxip0tiabi1m5nww67",
+        "audioUrl": "https://www.buzzsprout.com/2612793/episodes/20272963-the-stories-we-live-by-with-michael-keller.mp3",
+        "description": "Why do the slogans of our culture move us more than arguments do? Nadya Williams and Jake Meador talk with Michael Keller about The Stories We Live By, the book he finished from the drafts and notes of his father, Timothy Keller. They ask why Christians should read classic books at all, how the stories of freedom, identity and happiness promise what they cannot give, and why the ending of a story ",
+        "embedUrl": "https://www.buzzsprout.com/2612793/20272963?client_source=small_player&iframe=true",
+        "hasTranscript": true,
+        "transcriptUrl": "/transcript/christians-reading-classics/the-stories-we-live-by-with-michael-keller/",
+        "guests": [
+          "Michael Keller"
+        ],
+        "topics": [
+          "Russian Literature",
+          "Theology & Faith",
+          "Myth & Imagination"
+        ]
+      },
       {
         "id": 20175279,
         "title": "Tolkien and the Inklings: Men of the West, with Bradley Birzer",
@@ -1391,7 +1414,7 @@
     ]
   },
   "mere-fidelity": {
-    "updated": "2026-12-16T18:18:07.079Z",
+    "updated": "2026-12-17T14:33:44.592Z",
     "episodes": [
       {
         "id": 20273213,
