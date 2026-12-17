@@ -21,7 +21,7 @@ const API = {
   hold: (id, hold) => T().api(`/review/items/${enc(id)}/hold`, { method: "POST", body: { hold }, timeout: SLOW }), // { item }
   populate: () => T().api("/review/daily/populate", { method: "POST", body: {}, timeout: SLOW }),                // { item, created, changed }
   preview: id => T().api(`/review/items/${enc(id)}/preview`, { method: "POST", body: {}, timeout: 60000 }),      // { subject, preview, html }
-  kit: id => T().api(`/review/items/${enc(id)}/kit`, { timeout: 60000 }),                                        // { kit }
+  kit: id => T().api(`/review/items/${enc(id)}/kit`, { timeout: SLOW }),                                         // { kit, item }; a held day is held again first
 };
 const errText = e => e?.message || "Something went wrong.";
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
@@ -50,14 +50,16 @@ function stateOf(x) {
   const { state, error } = x.kit, at = clock(x.sendAt), said = error ? ` ${error.message}` : "";
   if (isOver(x)) {
     if (state === "scheduled") return ["Sent", OK, x.hold ? "Kit didn't take the hold. This one went out." : "", x.hold];
-    if (state === "held") return ["Held", QUIET, ""];
-    return state === "rehearsal" ? ["Not sent", QUIET, ""] : ["Not sent", BAD, `Kit didn't confirm this one.${said}`, true];
+    if (state === "held" && !error) return ["Held", QUIET, ""];
+    if (error || state === "unknown") return ["Not confirmed", BAD, `Kit didn't say whether this one went out.${said}`, true];
+    return ["Not sent", QUIET, ""];
   }
   if (x.hold && state !== "held") {
     return state === "scheduled" ? ["Not held", BAD, `Kit didn't take the hold. This email will still go out at ${at}.${said}`, true]
       : ["Not held", BAD, `Kit didn't confirm the hold. This email could still go out at ${at}.${said}`, true];
   }
-  if (state === "held") return x.hold || !error ? ["Held", QUIET, ""] : ["Held", BAD, `Kit didn't release this email. It won't go out.${said}`, true];
+  if (state === "held" && x.hold && error) return ["Not confirmed", BAD, `Kit took this hold but can't be reached to check it. This email could still go out at ${at}.${said}`, true];
+  if (state === "held") return !error ? ["Held", QUIET, ""] : ["Held", BAD, `Kit didn't release this email. It won't go out.${said}`, true];
   if (state === "scheduled") return [`Scheduled for ${at}`, GO, error ? `Kit didn't take the latest version. The one before it goes out at ${at}.${said}` : "", !!error];
   if (state === "rehearsal") return ["Not scheduled", QUIET, "The Daily starts January 1."];
   if (error) return ["Not scheduled", BAD, `Kit didn't schedule this email.${said}`, true];
@@ -72,13 +74,26 @@ async function loadList() {
   M.refresh();
 }
 
-// The email as one kind of reader gets it. What only free readers see stands between mo-kit's {% unless %} tags, and Kit fills in the {{ }} links.
-const asReader = (html, member) => html.replace(/\{% unless [^%]*%\}([\s\S]*?)\{% endunless %\}/g, (_, free) => member ? "" : free).replace(/\{\{ \w+ \}\}/g, "#");
+// The email as one kind of reader gets it. The only conditions in it ask whether the reader is a member, so {% if %} holds what members
+// see and {% unless %} what free readers see, at any depth, whatever the condition says. Other Liquid is dropped, and links Kit fills in go nowhere.
+function asReader(html, member) {
+  const open = [];
+  let out = "";
+  for (const part of html.split(/(\{%[\s\S]*?%\})/)) {
+    const tag = /^\{%-?\s*(\w+)/.exec(part)?.[1], last = open.at(-1);
+    if (!tag) { if (open.every(x => x.on)) out += part; }
+    else if (tag === "if" || tag === "unless") { const first = (tag === "if") === member; open.push({ first, on: first }); }
+    else if (tag === "elsif" && last) last.on = false;
+    else if (tag === "else" && last) last.on = !last.first;
+    else if (tag === "endif" || tag === "endunless") open.pop();
+  }
+  return out.replace(/\{\{[\s\S]*?\}\}/g, "#");
+}
 const page = html => `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data: blob:; style-src 'unsafe-inline'"><meta name="viewport" content="width=device-width, initial-scale=1"><base target="_blank"><style>html,body{margin:0;padding:0}</style></head><body>${html}</body></html>`;
 
 function view() {
   const el = h("div", { class: "view rd dg dy" });
-  let alive = true, drawTimer = 0, drawing = 0;
+  let alive = true, drawTimer = 0, checkTimer = 0, drawing = 0;
   const W = { busy: "", problem: "", blurb: null, promo: false, drawn: null, drawErr: "" };
   const boxes = {}, shown = {};  // shown: what each card was last drawn from, so a field being typed in isn't replaced
   const still = id => alive && MEM.screen.id === id;
@@ -102,9 +117,11 @@ function view() {
       if (turn !== MEM.chain || W.busy) return;
       keep(now); noteRow(now);
       if (still(id)) paint();
-      const { kit } = await API.kit(id), it = MEM.items.get(id);
+      const { kit, item: checked } = await API.kit(id), it = MEM.items.get(id);
       if (turn !== MEM.chain || W.busy || it !== now) return;
-      // Only whether it is going out is taken from this: a hold counts as held when Kit confirmed the hold itself.
+      // A held day was held again on the server, and what came of that is in the item
+      if (checked.edits.hold && !isOver(factsOf(checked))) { noteRow(keep(checked)); if (still(id)) paint(); return; }
+      // For the rest only whether it is going out is taken from this, because a hold counts as held when Kit confirmed the hold itself.
       // A day long past has no broadcast to find, which doesn't mean it wasn't sent.
       if ((kit.state === "scheduled") === (it.data.kit.state === "scheduled") || (isOver(factsOf(it)) && !kit.broadcastId)) return;
       keep({ ...it, data: { ...it.data, kit } }); noteRow(MEM.items.get(id));
@@ -148,6 +165,8 @@ function view() {
       if (!x || x.hold !== on) W.problem = on ? `The hold wasn't saved. ${!x || x.kit.state === "scheduled" ? `This email will still go out at ${clock((x || factsOf(item())).sendAt)}. ` : ""}${errText(e)}` : `The release wasn't saved. ${errText(e)}`;
     }
     W.busy = ""; if (still(id)) paint();
+    // A send already on its way to Kit can undo a hold, so the server asks again after a minute. Show what it found.
+    if (on) { clearTimeout(checkTimer); checkTimer = setTimeout(() => loadList().then(() => alive && resync()), 150000); }
   }
   async function populate(from) {
     W.busy = "refresh"; paint();
@@ -217,7 +236,7 @@ function view() {
   function paintTop() {
     const it = item(), x = factsOf(it), over = isOver(x), [,, why, trouble] = stateOf(x), busy = !!W.busy, approved = it.status === "approved";
     boxes.fields.disabled = over;
-    const held = x.hold && x.kit.state === "held", retry = x.hold && !held;
+    const held = x.hold && x.kit.state === "held" && !x.kit.error, retry = x.hold && !held;
     put(boxes.top, head(longDay(x.send), back(), status(x)),
       W.problem ? warn(W.problem) : why ? trouble ? warn(why) : h("p", { class: "dy-why" }, why) : null,
       it.data.errors.map(e => warn(problemOf(it, e))),
@@ -251,7 +270,7 @@ function view() {
   function paintWords() {
     const { edits } = item(), one = (label, k, o) => field(label, edits[k] || "", v => { save({ [k]: v }, { quiet: true }); }, o);
     put(boxes.words, h("h2", {}, "Subject and note"), h("div", { class: "rd-form dg-form" },
-      one("Subject", "subject", { maxlength: 300, placeholder: W.drawn?.subject }), one("Preview text", "preview", { maxlength: 500, placeholder: W.drawn?.preview }), one("Note at the top", "note", { rows: 4, maxlength: 5000 })));
+      one("Subject", "subject", { maxlength: 255, placeholder: W.drawn?.subject }), one("Preview text", "preview", { maxlength: 255, placeholder: W.drawn?.preview }), one("Note at the top", "note", { rows: 4, maxlength: 5000 })));
   }
 
   const check = (on, label, onchange) => h("label", { class: "dy-check" }, h("input", { type: "checkbox", checked: on, "aria-label": `Include ${label}`, onchange }));
@@ -365,7 +384,7 @@ function view() {
   MEM.resync = resync;
   paint();
   if (MEM.screen.id) sync(MEM.screen.id);
-  return { el, update() {}, leave() { alive = false; if (MEM.resync === resync) MEM.resync = null; clearTimeout(drawTimer); watch?.disconnect(); off?.(); } };
+  return { el, update() {}, leave() { alive = false; if (MEM.resync === resync) MEM.resync = null; clearTimeout(drawTimer); clearTimeout(checkTimer); watch?.disconnect(); off?.(); } };
 }
 
 document.head.append(h("style", { id: "dy-style" }, `
