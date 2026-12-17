@@ -122,7 +122,7 @@
     a.href = BZ + e.id; a.target = "_blank"; a.rel = "noopener";
     h.append(a);
     const v = make("p", "ep-v");
-    if (e.transcript) { const tr = make("a", "", "Transcript"); tr.href = e.transcript; v.append(tr); }
+    if (e.transcript) { const tr = make("a", "", "Transcript"); tr.href = e.transcript; tr.dataset.audio = e.audio; v.append(tr); }
     v.append(make("span", "", mins(e.dur)));
     main.append(h, v);
     li.append(date, main, mfPlay(e));
@@ -137,7 +137,7 @@
     f("mins").textContent = `· ${mins(n.dur)}`;
     f("title").href = BZ + n.id;
     f("title").textContent = n.title;
-    if (n.transcript) { f("transcript").href = n.transcript; f("transcript").hidden = false; }
+    if (n.transcript) { f("transcript").href = n.transcript; f("transcript").dataset.audio = n.audio; f("transcript").hidden = false; }
     f("desc").textContent = lede(n.desc, 3);
     f("clock").textContent = clock(n.dur);
     f("pl").dataset.src = n.audio;
@@ -304,7 +304,7 @@
     li.dataset.id = e.id;
     const tt = make("span", "tt"), a = make("a", "", e.title), dt = make("span", "dt", MEDIUM.format(e.date));
     a.href = BZ + e.id; a.rel = "noopener";
-    if (e.transcript) { const tr = make("a", "", "Transcript"); tr.href = e.transcript; dt.append(" · ", tr); }
+    if (e.transcript) { const tr = make("a", "", "Transcript"); tr.href = e.transcript; tr.dataset.audio = e.audio; dt.append(" · ", tr); }
     tt.append(a, dt);
     const ld = make("span", "ld"); ld.setAttribute("aria-hidden", "true");
     const b = make("button", "pl"); b.type = "button"; b.dataset.play = e.id; b.setAttribute("aria-label", `Play ${e.title}`); b.innerHTML = PLAY;
@@ -340,7 +340,7 @@
     const meta = (e) => {
       const m = f("meta");
       m.replaceChildren(`${(e.episode ? `Season ${e.season}, Episode ${e.episode} · ` : "") + MEDIUM.format(e.date)} · ${mins(e.dur)}`);
-      if (e.transcript) { const a = make("a", "", "Transcript"); a.href = e.transcript; m.append(" · ", a); }
+      if (e.transcript) { const a = make("a", "", "Transcript"); a.href = e.transcript; a.dataset.audio = e.audio; m.append(" · ", a); }
     };
     f("title").textContent = L.title;
     meta(L);
