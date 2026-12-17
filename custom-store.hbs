@@ -4,10 +4,15 @@
 <meta name="description" content="Print copies of the Mere Orthodoxy journal. Limited print runs, while they last." />
 <meta property="og:title" content="The Store" />
 <meta property="og:description" content="Print copies of the Mere Orthodoxy journal. Limited print runs, while they last." />
-<meta property="og:image" content="{{asset "images/journal-issue-010-cover.jpg"}}" />
 <meta name="twitter:title" content="The Store" />
 <meta name="twitter:description" content="Print copies of the Mere Orthodoxy journal. Limited print runs, while they last." />
-<meta name="twitter:image" content="{{asset "images/journal-issue-010-cover.jpg"}}" />
+{{!-- og-card: link preview card from MOCA website/tools/og-cards (build.mjs, wire.mjs) --}}
+<meta property="og:image" content="{{asset "images/og/mo/custom-store.jpg"}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="{{asset "images/og/mo/custom-store.jpg"}}" />
+<meta name="twitter:card" content="summary_large_image" />
+{{!-- /og-card --}}
 {{/contentFor}}
 {{!-- /store/ — public storefront for physical goods (today: back issues
      of the print journal). Anyone can view; checkout is a Stripe Payment
