@@ -6,7 +6,7 @@
 {{/contentFor}}
 {{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-tail.css"}}&amp;frv=c2b163241e6c7e8e" />{{/flip/new}}
 {{!-- page-email-preferences: /email-preferences/. One page to manage the
-     three opt-in emails (Weekly Digest, Mere O Mailbag, Daily Liturgy)
+     opt-in emails (Mere O Digest, daily and weekly; Mailbag; Daily Liturgy)
      plus a universal unsubscribe. Backend: mo-kit GET/POST /preferences
      and POST /unsubscribe-all, authed with the Ghost member JWT via
      MOAuth.fetch (same pattern as /manage/'s address editor).
@@ -32,16 +32,31 @@
 
           <div class="pref-list" data-pref-list aria-busy="true">
 
-            <div class="pref-row">
-              <div class="pref-row-text">
-                <h2 class="pref-row-title">Weekly Digest</h2>
-                <p class="pref-row-desc">One email each week with our latest essays, reviews, and news.</p>
+            <div class="pref-row pref-row--group" role="group" aria-labelledby="pref-digest-t">
+              <h2 class="pref-row-title" id="pref-digest-t">Mere O Digest</h2>
+              {{!-- Hidden by email-preferences.js if mo-kit does not return `daily`. --}}
+              <div class="pref-option" data-pref-option="daily">
+                <div class="pref-row-text">
+                  <h3 class="pref-option-title">Daily</h3>
+                  <p class="pref-row-desc">Only what's published each day.</p>
+                </div>
+                <button type="button" class="pref-toggle" role="switch" aria-checked="false"
+                        data-pref-toggle="daily" disabled>
+                  <span class="pref-toggle-knob" aria-hidden="true"></span>
+                  <span class="sr-only">Receive the Mere O Digest daily</span>
+                </button>
               </div>
-              <button type="button" class="pref-toggle" role="switch" aria-checked="false"
-                      data-pref-toggle="digest" disabled>
-                <span class="pref-toggle-knob" aria-hidden="true"></span>
-                <span class="sr-only">Receive the Weekly Digest</span>
-              </button>
+              <div class="pref-option">
+                <div class="pref-row-text">
+                  <h3 class="pref-option-title">Weekly</h3>
+                  <p class="pref-row-desc">A roundup of what was published this week.</p>
+                </div>
+                <button type="button" class="pref-toggle" role="switch" aria-checked="false"
+                        data-pref-toggle="digest" disabled>
+                  <span class="pref-toggle-knob" aria-hidden="true"></span>
+                  <span class="sr-only">Receive the Mere O Digest weekly</span>
+                </button>
+              </div>
             </div>
 
             {{#match @member.status "free"}}
@@ -97,7 +112,7 @@
               </p>
             {{else}}
               <p class="pref-row-desc">
-                This turns off all three emails above. As a member you will still receive occasional
+                This turns off every email above. As a member you will still receive occasional
                 membership announcements and account emails.
               </p>
             {{/match}}
@@ -110,7 +125,7 @@
               {{#match @member.status "free"}}
                 <p>Are you sure? This unsubscribes you from everything and closes your account.</p>
               {{else}}
-                <p>Are you sure? This turns off the Weekly Digest, the Mailbag, and the Daily Liturgy.</p>
+                <p>Are you sure? This turns off the Mere O Digest, the Mailbag, and the Daily Liturgy.</p>
               {{/match}}
               <div class="pref-unsub-actions">
                 <button type="button" class="btn btn-dark btn-inline" data-pref-unsub-yes>Yes, unsubscribe me</button>

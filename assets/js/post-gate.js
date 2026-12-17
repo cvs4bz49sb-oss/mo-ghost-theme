@@ -202,6 +202,7 @@
     const form = document.createElement("div");
     form.className = "post-gate-form";
     form.setAttribute("data-inline-signup", "");
+    form.setAttribute("data-newsletter", "mere-o-daily");
     form.setAttribute("data-source", o.source || "gate-modal");
     // On successful subscribe, swap the entire card (pitch copy +
     // form + Sign-in row) for the success state so the messaging
@@ -211,6 +212,7 @@
     form.appendChild(field(`${idPrefix}-first`, "First Name", "text", "given-name", "data-signup-first"));
     form.appendChild(field(`${idPrefix}-last`, "Last Name", "text", "family-name", "data-signup-last"));
     form.appendChild(field(`${idPrefix}-email`, "Email", "email", "email", "data-signup-email"));
+    form.insertAdjacentHTML("beforeend", window.MODigest.toggleHtml(idPrefix));
 
     const submit = document.createElement("button");
     submit.type = "button";
@@ -222,6 +224,7 @@
     const status = document.createElement("p");
     status.className = "post-gate-status";
     status.setAttribute("data-signup-status", "");
+    status.setAttribute("role", "status");
     form.appendChild(status);
 
     return form;

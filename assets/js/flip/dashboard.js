@@ -309,7 +309,8 @@
       setLine("[data-fd-subscribed]", created ? `Subscribed since ${monthYear(created)}` : "");
       kit("/preferences").then((data) => {
         const p = (data && data.preferences) || {};
-        const names = [p.digest && "The Weekly Digest", p.liturgy && "The Daily Liturgy", p.mailbag && "The Mailbag"].filter(Boolean);
+        const digest = [p.daily && "daily", p.digest && "weekly"].filter(Boolean).join(" and ");
+        const names = [digest && `The Mere O Digest (${digest})`, p.liturgy && "The Daily Liturgy", p.mailbag && "The Mailbag"].filter(Boolean);
         setRow("emails", names.length ? names.join(names.length === 2 ? " and " : ", ") : "None right now");
       }).catch((err) => console.warn("email preferences failed", err && err.message));
     }

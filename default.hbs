@@ -106,7 +106,7 @@
     {{!-- Mobile page treatments shared by every tab (dark photo header). Each page links its own app-<page>.css. --}}
     <link rel="stylesheet" href="{{asset "css/app-pages.css"}}&amp;frv=ab45d073bd627763">
     {{!-- Mobile header, menu, Home Screen strip and install sheet from the approved mockup (840px and below). --}}
-    <link rel="stylesheet" href="{{asset "css/app-chrome.css"}}&amp;frv=4217b9e5a273ff4a">
+    <link rel="stylesheet" href="{{asset "css/app-chrome.css"}}&amp;frv=5aadf47e1b776e77">
     <meta name="theme-color" content="#1d1b18">
     {{!-- Home Screen install: manifest for Android and desktop, Apple tags for iOS. --}}
     <link rel="manifest" href="{{asset "manifest.json"}}">
@@ -123,7 +123,7 @@
     {{!-- Phones and tablets set body text in Source Serif 4, as the approved mobile mockup does (app-pages.css). The media query keeps desktop from loading it. --}}
     <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" media="(max-width: 840px)" />
 
-    <link rel="stylesheet" type="text/css" href="{{asset "built/screen.min.css"}}&amp;frv=991bed08fc2595f5" />
+    <link rel="stylesheet" type="text/css" href="{{asset "built/screen.min.css"}}&amp;frv=7fe370805770c58e" />
     {{!-- The Faith Received, split out of screen.css so contributors can
          own it without write access to the shared stylesheet. Loaded
          AFTER screen.min.css so its rules keep the cascade position they
@@ -361,7 +361,7 @@
          Both jobs are now server-rendered in each template's moHead
          block, and the client-side map was actively overwriting the
          better server titles. --}}
-    <script src="{{asset "built/boot.min.js"}}&amp;frv=41943e4b14530bf9"></script>
+    <script src="{{asset "built/boot.min.js"}}&amp;frv=788501e690826118"></script>
 
     <header class="site-header" data-hm-section="header" data-keep-href>
         <div class="container header-inner">
@@ -580,7 +580,7 @@
     <script src="{{asset "js/flip/toggle.js"}}" defer></script>
     {{/match}}{{/flip/new}}
     {{> "year-end-bar"}}
-    <script src="{{asset "built/site.min.js"}}&amp;frv=e3dd7efd4e44c91f"></script>
+    <script src="{{asset "built/site.min.js"}}&amp;frv=6812afc90054f542"></script>
     <script src="{{asset "js/page/bookshop-affiliate.js"}}" defer></script>
     <script src="{{asset "js/page/eoy-track-v2.js"}}"></script>
     <script src="{{asset "js/page/eoy-bar-v3.js"}}"></script>

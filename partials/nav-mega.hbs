@@ -59,38 +59,23 @@
         <div data-mm-lead></div>
         {{else}}
         {{!-- Signed out: the lead essay heads the middle column and the
-             right column is the Weekly Digest sign-up (same inline signup
+             right column is the Mere O Digest sign-up (same inline signup
              as the homepage box). --}}
         <div>
           <div class="mm-set-head"><p class="mm-col-title" data-mm-set-title>Latest</p><a class="mm-more" data-mm-set-more href="/archive/">All essays</a></div>
           <div class="mm-lead-inline" data-mm-lead></div>
           <ul class="mm-rows" data-mm-rows></ul>
         </div>
-        {{!-- Same card as the homepage Weekly Digest box (index.hbs
+        {{!-- Same card as the homepage Mere O Digest box (index.hbs
              .today-digest), sized for the column. --}}
         <div>
           <div class="today-digest mm-digest-card">
             <div class="today-digest-copy">
-              <p class="eyebrow"><svg class="eyebrow-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>The Weekly Digest</p>
-              <p class="mm-digest-title">Premier thought every Thursday.</p>
+              <p class="eyebrow"><svg class="eyebrow-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>The Mere O Digest</p>
+              <p class="mm-digest-title">Premier thought daily or weekly.</p>
               <p>All of our recent essays and podcasts, delivered to you. Free.</p>
             </div>
-            <div class="digest-form" data-inline-signup data-newsletter="weekly-digest" data-source="nav-weekly-digest">
-              <div class="digest-field">
-                <label for="nav-digest-first">First Name</label>
-                <input id="nav-digest-first" type="text" autocomplete="given-name" placeholder="First" data-signup-first required />
-              </div>
-              <div class="digest-field">
-                <label for="nav-digest-last">Last Name</label>
-                <input id="nav-digest-last" type="text" autocomplete="family-name" placeholder="Last" data-signup-last required />
-              </div>
-              <div class="digest-field mm-digest-email">
-                <label for="nav-digest-email">Email</label>
-                <input id="nav-digest-email" type="email" autocomplete="email" placeholder="you@example.com" data-signup-email required />
-              </div>
-              <button type="button" class="digest-submit" data-signup-submit>Subscribe</button>
-              <p class="digest-status" data-signup-status></p>
-            </div>
+            {{> "digest-form" id="nav-digest" source="nav-weekly-digest"}}
             <p class="mm-signup-fine">Already subscribed? <button type="button" class="mm-link-btn" data-portal="signin">Sign in</button></p>
           </div>
         </div>
