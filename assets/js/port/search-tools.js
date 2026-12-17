@@ -78,8 +78,10 @@ function setOrder(x,y){const a=setPart(x.title_en||x.title),b=setPart(y.title_en
 // 3 the word is only in an author's epithet.
 function authorNamePart(a){return str(a).replace(/\([^)]*\)/g,' ').split(/\s+(?:of|in|von|van|de|da|di|du|des|der|from|at|to)\s+/i)[0];}
 const DUBIA=/^(uncertain|various|anonymous|auctor|auctores)/i;
-function titleRank(e,toks,foldFn=fold){
-  const has=s=>{const h=foldFn(s);return toks.length>0&&toks.every(t=>h.indexOf(t)>=0);};
+// lead (2026-12-08): ' ' = a word of the query must BEGIN a word ("ames" counted James Ussher's works as the writer's own);
+// '' = anywhere inside a word, as before, and what a caller that gives none gets
+function titleRank(e,toks,foldFn=fold,lead=''){
+  const has=s=>{const h=lead?' '+foldFn(s).replace(/[^\p{L}\p{N}]+/gu,' '):foldFn(s);return toks.length>0&&toks.every(t=>h.indexOf(lead+t)>=0);};
   const dubia=DUBIA.test(str(e&&e.a));
   if(has(authorNamePart(e.a)+' '+authorNamePart(e.al)))return dubia?1:0;
   if(dubia&&has(authorNamePart((str(e.a).match(/\(([^)]*)\)/)||[])[1]||'')))return 1;
