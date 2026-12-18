@@ -1,6 +1,8 @@
-{{!-- "Try MOOS" (Ian, 2026-11-25; MOCA website/moos/WEB.md, "Host page and
-     switch"). A switch fixed to the bottom right that moves between MOAdmin
-     and MOOS and remembers the choice. assets/js/moos-switch.js wires it.
+{{!-- The admin/MOOS switch (Ian, 2026-12-18; MOCA website/moos/WEB.md, "Host
+     page and switch"). Fixed to the bottom right, it moves between MOOS (the
+     admin home) and the old dashboard and remembers the choice. Its label
+     names where it goes: "Go to MOOS" on admin pages, "Go to admin" in MOOS.
+     assets/js/moos-switch.js wires it.
 
      Two places include it:
        admin-sidebar.hbs           every /admin page. Off. Rendered hidden and
@@ -72,8 +74,8 @@
     background: var(--ms-muted);
     transition: transform 0.15s, background-color 0.15s;
   }
-  .moos-switch[aria-checked="true"] .moos-switch-track { background: var(--ms-accent); border-color: var(--ms-accent); }
-  .moos-switch[aria-checked="true"] .moos-switch-track::before { transform: translateX(14px); background: var(--ms-on); }
+  .moos-switch[data-on="true"] .moos-switch-track { background: var(--ms-accent); border-color: var(--ms-accent); }
+  .moos-switch[data-on="true"] .moos-switch-track::before { transform: translateX(14px); background: var(--ms-on); }
   @media (prefers-reduced-motion: reduce) {
     .moos-switch-track, .moos-switch-track::before { transition: none; }
   }
@@ -96,8 +98,8 @@
     .moos-switch--app { bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
   }
 </style>
-<button type="button" class="moos-switch{{#if app}} moos-switch--app{{/if}}" role="switch" aria-checked="{{#if app}}true{{else}}false{{/if}}" data-moos-switch{{#unless app}} hidden{{/unless}}>
-  <span class="moos-switch-label">Try MOOS</span>
+<button type="button" class="moos-switch{{#if app}} moos-switch--app{{/if}}" data-on="{{#if app}}true{{else}}false{{/if}}" data-moos-switch{{#unless app}} hidden{{/unless}}>
+  <span class="moos-switch-label">{{#if app}}Go to admin{{else}}Go to MOOS{{/if}}</span>
   <span class="moos-switch-track" aria-hidden="true"></span>
 </button>
-<script src="{{asset "js/moos-switch.js"}}&amp;frv=a804c290daaba53a"></script>
+<script src="{{asset "js/moos-switch.js"}}&amp;frv=de8f4929e97d8c8f"></script>
