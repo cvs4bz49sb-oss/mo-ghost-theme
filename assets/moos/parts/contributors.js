@@ -12,7 +12,7 @@ const errText = e => e?.message || "Something went wrong";
 const day = iso => iso ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
 const lower = s => String(s || "").toLowerCase();
 const giftsOf = c => C.gifts.filter(g => g.contributor_id === c.id);
-// Gift memberships a contributor paid for at $75 (mo-membership contributor_gift_purchases): paid, or paid and claimed.
+// Gift memberships a contributor paid for at $75 (mo-membership contributor_gift_purchases): paid, or paid and then claimed.
 const boughtBy = c => C.bought.filter(b => b.contributor_id === c.id);
 const byId = id => C.list.find(c => c.id === id);
 const changed = () => { for (const fn of [...C.subs]) fn(); };
