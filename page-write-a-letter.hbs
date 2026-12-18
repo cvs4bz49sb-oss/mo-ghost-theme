@@ -1,0 +1,91 @@
+{{!< default}}
+{{#contentFor "moHead"}}
+<title>Write a letter | Mere Orthodoxy</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="For Mere Orthodoxy contributors: send someone a letter with your 25% off." />
+{{/contentFor}}
+{{!-- /write-a-letter/ (2026-12-18). A redeemed contributor writes a letter to one person: where they are now picks
+     four places to start (changing them is optional), then a note, then Seal gives the link. Bound to a Ghost Page by
+     slug, so it needs no routes.yaml. js/page/write-a-letter.js; mo-membership GET /api/letter (the preview) and
+     POST /api/contributor/letter. Contract: website/moos/CONTRIBUTORS.md in MOCA. --}}
+<link rel="stylesheet" href="{{asset "css/letter.css"}}&amp;frv=10fd46999fa70de0" />
+
+<main class="lt wl" data-write-letter>
+  <section class="lt-hero wl-hero">
+    <div class="lt-hero-in"><div class="lt-hero-text">
+      <h1>Send someone a letter</h1>
+      <p>Your note, a few places to start, and your 25% off, sealed in a letter.</p>
+    </div></div>
+  </section>
+
+  <div class="wl-body">
+    <p class="wl-wait" data-wl-wait aria-live="polite">{{#if @member}}Loading&hellip;{{else}}<a href="#/portal/signin" data-portal="signin">Sign in</a> to write a letter.{{/if}}</p>
+
+    <div data-wl-form hidden>
+      <section class="wl-step" aria-labelledby="wl-1">
+        <h2 id="wl-1"><span>1</span>Where are they now?</h2>
+        <input class="wl-range" type="range" min="0" max="4" step="1" value="1" data-wl-range aria-labelledby="wl-1">
+        <div class="wl-stops" data-wl-stops></div>
+        <div class="wl-callout"><b data-wl-stage-name></b><span data-wl-stage-desc></span></div>
+      </section>
+
+      <section class="wl-step" aria-labelledby="wl-2">
+        <div class="wl-step-top">
+          <h2 id="wl-2"><span>2</span>Where they'll start</h2>
+          <button type="button" class="wl-change" data-wl-change aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M11 2l3 3-8 8H3v-3z"/></svg><span data-wl-change-label>Change the picks</span></button>
+        </div>
+        <p class="wl-heading" data-wl-heading></p>
+        <div class="wl-cards" data-wl-cards aria-live="polite"></div>
+        <form class="wl-add" data-wl-add hidden>
+          <label for="wl-add-url">Add a piece from Mere Orthodoxy</label>
+          <div><input id="wl-add-url" type="url" placeholder="Paste its link" data-wl-add-url><button type="submit">Add</button></div>
+          <p class="wl-error" data-wl-add-error hidden></p>
+        </form>
+      </section>
+
+      <section class="wl-step wl-write" aria-labelledby="wl-3">
+        <div class="wl-fields">
+          <h2 id="wl-3"><span>3</span>Write the letter</h2>
+          <div class="wl-pair">
+            <label>To<input data-wl-to maxlength="40" placeholder="Their first name" autocomplete="off"></label>
+            <label>From<input data-wl-from readonly></label>
+          </div>
+          <label><span>A note <span class="wl-opt">optional</span></span><textarea rows="4" maxlength="300" data-wl-note placeholder="A line or two, in your own words."></textarea>
+            <small data-wl-count>0 of 300</small></label>
+          <div class="wl-chips" data-wl-chips>
+            <button type="button">I thought of you when I read these.</button>
+            <button type="button">This is where I write. I think you'll like it.</button>
+            <button type="button">Start with these and tell me what you think.</button>
+          </div>
+        </div>
+        <div class="wl-inside">
+          <span class="lt-eyebrow">Inside the letter</span>
+          <div class="wl-mini">
+            <div class="wl-mini-in">
+              <img src="{{asset "images/flip/about/mo-badge.svg"}}" alt="">
+              <b data-wl-dear>Dear friend,</b>
+              <p data-wl-note-shown></p>
+              <span data-wl-from-shown></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wl-seal">
+        <button type="button" class="lt-btn" data-wl-seal>Seal the letter</button>
+        <p class="wl-error" data-wl-error hidden></p>
+        <div data-wl-sealed hidden>
+          <div class="wl-link">
+            <label class="lt-vh" for="wl-link">Their link</label>
+            <input id="wl-link" readonly data-wl-link>
+            <button type="button" data-wl-copy>Copy</button>
+          </div>
+          <div class="wl-after"><a data-wl-open target="_blank" rel="noopener">Open it like they will</a><button type="button" data-wl-again>Write another</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<script src="{{asset "js/page/write-a-letter.js"}}&amp;frv=dbe1497131ad36ca" defer></script>

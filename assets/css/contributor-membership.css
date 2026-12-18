@@ -1,24 +1,19 @@
-/* The contributor redeem page (page-contributor-membership.hbs, 2026-12-15). Layout, panel and type come from
-   gathering.css and creator-apply.css; this adds the button as a link and the gift link with its copy button. */
-.contributor .gather-panel p { margin: 0 0 18px; font-size: 18px; line-height: 1.55; }
-.contributor .gather-panel p:last-child { margin-bottom: 0; }
-.contributor .gather-panel h2:not(:first-child) { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--g-rule); }
-.contributor .gather-panel [hidden] { display: none; }
-.contributor .site-form-submit {
-  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; margin: 0 0 18px; padding: 10px 20px;
-  border: 0; border-radius: 8px; background: var(--g-button); color: #fff; font-size: 18px; font-weight: 600; font-variant: normal; letter-spacing: 0; text-transform: none; text-decoration: none; cursor: pointer;
-}
-.contributor .site-form-submit::after { content: none; }
-.contributor [data-contributor-offer] .site-form-submit { margin-bottom: 0; }
-.contributor .site-form-submit:disabled { opacity: .6; cursor: default; }
-.contributor :is(a, button, input):focus-visible { outline: 2px solid var(--g-ink); outline-offset: 2px; }
-.contributor-link { position: relative; display: flex; gap: 10px; }
-.contributor-link input {
-  flex: 1 1 auto; min-width: 0; min-height: 48px; padding: 10px 12px; border: 1px solid var(--g-field); border-radius: 8px;
-  background: #fff; color: var(--g-ink); font: 16px/1.3 var(--font-body, "Source Serif Pro", Georgia, serif);
-}
-.contributor-link button {
-  flex: none; min-width: 92px; min-height: 48px; padding: 0 16px; border: 1px solid var(--g-button); border-radius: 8px;
-  background: #fff; color: var(--g-button); font: 600 16px/1 var(--font-body, "Source Serif Pro", Georgia, serif); cursor: pointer;
-}
-.contributor .contributor-link + p { margin-top: 18px; }
+/* The contributor redeem page (page-contributor-membership.hbs). The envelope, the letter and the hero come from
+   letter.css; this is the page after Redeem: three cards, the gift link with its copy button, and their essays. */
+.ct-cards { max-width: 1120px; margin: 0 auto; padding: 48px 24px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.ct-card { background: #fff; border: 1px solid var(--lt-rule); border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+.ct-card h2 { margin: 0; font: 600 24px/1.2 var(--lt-serif); }
+.ct-card p { margin: 0; font: 400 16px/1.5 var(--lt-serif); color: var(--lt-soft); }
+.ct-card .lt-btn { margin-top: auto; width: 100%; }
+.ct-card p.ct-small { font-size: 14px; }
+.ct-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.ct-links a { font: 600 14px/1.3 var(--lt-serif); color: var(--lt-clay); }
+.ct-links a:hover { color: var(--lt-clay-dk); }
+.ct-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.contributor-link { margin-top: auto; display: flex; gap: 8px; }
+.contributor-link input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 10px 12px; border: 1px solid #CDBFAF; border-radius: 4px; background: var(--lt-paper); color: var(--lt-soft); font: 400 14px/1.3 var(--lt-serif); }
+.contributor-link button { flex: none; min-width: 76px; min-height: 44px; padding: 0 16px; border: 1px solid var(--lt-clay); border-radius: 4px; background: #fff; color: var(--lt-clay); font: 600 14px/1 var(--lt-serif); cursor: pointer; }
+.ct-essays { padding-bottom: 88px; }
+@media (max-width: 719px) { .ct-cards { padding: 32px 20px 16px; } .ct-card { padding: 22px; } .ct-essays { padding-bottom: 64px; } }
+.ct-small a { color: var(--lt-clay); }
+.ct-small a:hover { color: var(--lt-clay-dk); }
