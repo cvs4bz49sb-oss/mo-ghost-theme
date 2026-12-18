@@ -2,8 +2,8 @@
    Port of the approved mockup, MOCA website/previews/mo-pages-2026-12/dashboard/ (Ian, Dec 4).
    Every rule sits under html.flip-2027 (STAFF-SWITCH.md rule 2) and every class carries the
    fd- prefix, because the mockup's bare names (.btn, .hd, .lk, .pl, .in) already exist in
-   screen.css. The masthead takes the member's church-year colors from body.lc-<season>
-   (--lc-bg, --lc-dot), the same palette liturgical-calendar.js sets for the live header. */
+   screen.css. With a church season set (body.lc-<season>, liturgical-calendar.js) the masthead
+   takes that season's evening band and rule (--eb-*, screen.css). */
 
 html.flip-2027 .fd { --ink: #2D2927; --page: #F6F3F2; --work: #FBFAF7; --tan: #F1E0C9; --paper: #EFE6D4; --terra: #EE7D51; --deep: #C1593C; --acc: #A8492E; --muted: #6B6660; --rule: #D9C6A7; --rule2: #E6DCCB;
   --fell: "IM Fell Great Primer", Georgia, serif; --ss: "Source Serif 4", "Source Serif Pro", Georgia, serif;
@@ -11,6 +11,8 @@ html.flip-2027 .fd { --ink: #2D2927; --page: #F6F3F2; --work: #FBFAF7; --tan: #F
   /* app-push.hbs and app-push-ask.hbs read these (css/app-dashboard.css). */
   --ad-ink: #2d2927; --ad-muted: #6b6660; --ad-hair: #d9c6a7; --ad-deep: #c1593c; --ad-accent: #ee7d51;
   display: block; background: var(--work); color: var(--ink); font: 400 17px/1.6 var(--ss); -webkit-font-smoothing: antialiased; overflow-x: hidden }
+html.flip-2027 :is(body.lc-advent, body.lc-christmas, body.lc-epiphany, body.lc-lent, body.lc-easter, body.lc-pentecost, body.lc-ordinary) .fd {
+  --mh-bg: linear-gradient(180deg, var(--eb-top) 0%, var(--eb-mid) 42%, var(--eb-foot) 100%); --mh-dot: var(--eb-dot) }
 html.flip-2027 .fd *, html.flip-2027 .fd *::before, html.flip-2027 .fd *::after { box-sizing: border-box }
 html.flip-2027 .fd :where(em, i, cite, blockquote, q) { font-style: normal }
 html.flip-2027 .fd a { color: inherit }

@@ -20,7 +20,7 @@ html.flip-2027 .pg27 > section:not(.hero) { background: var(--pg-paper); backgro
 html.flip-2027 .pg27 :is(.hero, .event-hero) {
   position: relative; overflow: hidden; isolation: isolate;
   padding: clamp(56px, 7vw, 96px) 0 clamp(132px, 13vw, 176px);
-  background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%); color: var(--pg-band-ink);
+  background: linear-gradient(180deg, var(--eb-top, #392B24) 0%, var(--eb-mid, #251E1A) 42%, var(--eb-foot, #1A1613) 100%); color: var(--pg-band-ink);
 }
 html.flip-2027 .pg27 :is(.hero, .event-hero)::before {
   content: ""; position: absolute; inset: auto 56px 0 auto; z-index: 0; width: 300px; height: 235px;

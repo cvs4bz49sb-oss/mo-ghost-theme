@@ -16394,6 +16394,15 @@ a.sp-match-title:hover { color: var(--color-primary-text); }
    keeps its season. The two surfaces are disjoint, so neither wins.
    ═══════════════════════════════════════════════════════════════ */
 
+/* The 2027 design reads only the --eb-* tokens: the three stops of its
+   evening band (article header, home hero, page bands, dashboard
+   masthead), each nudged a little toward the season's color from the
+   Daily Liturgy's church-year palette (violet, gold, green, red), plus
+   --eb-dot for the masthead rule and --eb-scrim (bare channels) for the
+   dark wash over an essay's header photo. Subtle on purpose (Ian, 2026-12-18).
+   Every flip gradient falls back to the plain band, so a body with no
+   season paints exactly what it paints today. */
+
 /* ── Season palettes ─────────────────────────────────────────────
    --lc-rgb is the same colour as --lc-bg, written as bare channels
    so a surface can mix its own alpha against it: rgb(var(--lc-rgb)
@@ -16407,6 +16416,11 @@ body.lc-advent {
   --lc-accent-hero: rgba(70, 110, 180, 0.28);
   --lc-accent-article: rgba(70, 110, 180, 0.22);
   --lc-dot: #6e8fbe;
+  --eb-top: #3F3137;
+  --eb-mid: #2E252A;
+  --eb-foot: #201B1C;
+  --eb-dot: #7D7184;
+  --eb-scrim: 38 31 37;
 }
 body.lc-christmas {
   --lc-rgb: 28 46 30;
@@ -16416,6 +16430,11 @@ body.lc-christmas {
   --lc-accent-hero: rgba(180, 45, 40, 0.55);
   --lc-accent-article: rgba(180, 45, 40, 0.40);
   --lc-dot: #c44040;
+  --eb-top: #53402B;
+  --eb-mid: #392E20;
+  --eb-foot: #231D16;
+  --eb-dot: #C9A24A;
+  --eb-scrim: 47 39 26;
 }
 body.lc-epiphany {
   --lc-rgb: 53 44 24;
@@ -16425,6 +16444,11 @@ body.lc-epiphany {
   --lc-accent-hero: rgba(195, 160, 55, 0.30);
   --lc-accent-article: rgba(195, 160, 55, 0.22);
   --lc-dot: #c4a037;
+  --eb-top: #433E2D;
+  --eb-mid: #312E23;
+  --eb-foot: #211F18;
+  --eb-dot: #858B6F;
+  --eb-scrim: 40 40 30;
 }
 body.lc-lent {
   --lc-rgb: 40 32 48;
@@ -16434,6 +16458,11 @@ body.lc-lent {
   --lc-accent-hero: rgba(115, 80, 150, 0.24);
   --lc-accent-article: rgba(115, 80, 150, 0.18);
   --lc-dot: #8a5cb0;
+  --eb-top: #3F3137;
+  --eb-mid: #2E252A;
+  --eb-foot: #201B1C;
+  --eb-dot: #7D7184;
+  --eb-scrim: 38 31 37;
 }
 body.lc-easter {
   --lc-rgb: 50 42 26;
@@ -16443,6 +16472,11 @@ body.lc-easter {
   --lc-accent-hero: rgba(220, 195, 100, 0.55);
   --lc-accent-article: rgba(220, 195, 100, 0.40);
   --lc-dot: #d4b84e;
+  --eb-top: #53402B;
+  --eb-mid: #392E20;
+  --eb-foot: #231D16;
+  --eb-dot: #C9A24A;
+  --eb-scrim: 47 39 26;
 }
 body.lc-pentecost {
   --lc-rgb: 53 28 30;
@@ -16452,6 +16486,11 @@ body.lc-pentecost {
   --lc-accent-hero: rgba(170, 58, 62, 0.28);
   --lc-accent-article: rgba(170, 58, 62, 0.22);
   --lc-dot: #c43e42;
+  --eb-top: #4C2F26;
+  --eb-mid: #35221D;
+  --eb-foot: #221915;
+  --eb-dot: #AC7063;
+  --eb-scrim: 43 28 23;
 }
 body.lc-ordinary {
   --lc-rgb: 30 42 32;
@@ -16461,6 +16500,11 @@ body.lc-ordinary {
   --lc-accent-hero: rgba(80, 138, 85, 0.25);
   --lc-accent-article: rgba(80, 138, 85, 0.20);
   --lc-dot: #5d9a62;
+  --eb-top: #433E2D;
+  --eb-mid: #312E23;
+  --eb-foot: #211F18;
+  --eb-dot: #858B6F;
+  --eb-scrim: 40 40 30;
 }
 
 /* ── Hero overlay (homepage, dashboard, about, etc.) ─────────── */
