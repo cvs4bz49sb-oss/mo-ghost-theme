@@ -28,8 +28,9 @@
   const form = document.querySelector("[data-gift-checkout]");
   if (!form) return;
 
-  // Read at submit: contributor-gift.js swaps in the contributor tier once mo-membership confirms one.
   const tierId = () => form.getAttribute("data-gift-tier");
+  // Set by contributor-gift.js for a contributor who has redeemed: the checkout then comes from mo-membership, the only
+  // place that can open the $75 contributor tier, and Ghost is never asked from here.
   const contributorGift = () => form.hasAttribute("data-contributor-gift");
 
   // Paid-ad tracking (2026-11-30). An ad links here with ?utm_campaign= and
@@ -221,20 +222,29 @@
     submit.textContent = "Opening checkout…";
     if (adTag && !adTag.started) { adTag.started = true; sendAd("start", adTag); }
 
-    body.identity = await identity();
-    if (!body.identity && signedInEmail) body.customerEmail = signedInEmail;
+    const contributor = contributorGift();
+    if (!contributor) {
+      body.identity = await identity();
+      if (!body.identity && signedInEmail) body.customerEmail = signedInEmail;
+    }
 
     try {
-      const r = await fetch("/members/api/create-stripe-checkout-session/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "same-origin",
-        body: JSON.stringify(body),
-      });
+      const r = contributor
+        ? await window.MOAuth.fetch(`${window.MO_API_BASE}/api/contributor/gift`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        })
+        : await fetch("/members/api/create-stripe-checkout-session/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "same-origin",
+          body: JSON.stringify(body),
+        });
       let json = {};
       try { json = await r.json(); } catch (err) { json = {}; }
       if (!r.ok || !json.url) {
-        return fail("We couldn't open the checkout. Please try again, or email ian@mereorthodoxy.com.");
+        return fail((contributor && json.error) || "We couldn't open the checkout. Please try again, or email ian@mereorthodoxy.com.");
       }
       if (window.MOForms) window.MOForms.done(form);
       window.MOSafeRedirect.go(json.url);
