@@ -30144,7 +30144,8 @@ html.has-eoy-bar:not(.has-mo-player) body:not(.has-journal-address) { padding-bo
 :root { --app-tabbar-h: 0px; }
 .app-tabbar,
 .app-tabbar-space { display: none; }
-@media (max-width: 719px) {
+/* Phones, and touch screens of any size: iPads keep the bar under the full design (Ian, 2026-12-18; tablet.css lays it out). */
+@media (max-width: 719px), (pointer: coarse) {
   html:not(.no-app-tabbar) { --app-tabbar-h: calc(53px + env(safe-area-inset-bottom, 0px)); }
   /* From the Home Screen iOS reports no inset without viewport-fit=cover,
      so leave room for the home indicator. */
@@ -30183,13 +30184,13 @@ html.has-eoy-bar:not(.has-mo-player) body:not(.has-journal-address) { padding-bo
 @media (min-width: 600px) {
   .app-tabbar { grid-template-columns: repeat(5, minmax(0, 120px)); justify-content: center; }
 }
-/* Essays and the Daily Liturgy on phones: the tab bar leaves with the
+/* Essays and the Daily Liturgy on phones and tablets: the tab bar leaves with the
    header and comes back with it (Ian, 2026-12-02), as in the Faith Received
    reader (app-reader.css). header-behaviors.js marks the hidden header
    .is-hidden. The year-end bar leaves too; the audio player, journal address
    prompt and slide-in drop by the bar's height and stay. `translate`, not
    `transform`, so the player's and slide-in's own transforms still apply. */
-@media (max-width: 719px) {
+@media (max-width: 719px), (pointer: coarse) {
   body:is(.post-template, :has(.dlr-page)) .app-tabbar,
   body:is(.post-template, :has(.dlr-page)) .eoy-bar,
   body:is(.post-template, :has(.dlr-page)) .journal-address { transition: translate var(--hdr-ms) var(--hdr-ease); }
@@ -30208,7 +30209,7 @@ html.has-eoy-bar:not(.has-mo-player) body:not(.has-journal-address) { padding-bo
   /* Tabbing into the hidden bar brings it back. */
   body:is(.post-template, :has(.dlr-page)):has(.site-header.is-hidden):not(:has(.mobile-nav:not([hidden]))) .app-tabbar:focus-within { translate: none; }
 }
-@media (max-width: 719px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 719px) and (prefers-reduced-motion: reduce), (pointer: coarse) and (prefers-reduced-motion: reduce) {
   body:is(.post-template, :has(.dlr-page)) .app-tabbar,
   body:is(.post-template, :has(.dlr-page)) .eoy-bar,
   body:is(.post-template, :has(.dlr-page)) .journal-address,

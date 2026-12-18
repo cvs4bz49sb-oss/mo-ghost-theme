@@ -8,6 +8,13 @@
 html.duo-wide .site-header > .header-inner { min-height: 0; height: 61px; padding-block: 4px; }
 html.duo-wide .site-header .brand-logo { height: 50px; width: auto; }
 html:is(.duo-tall, .duo-slim, .duo-pane) { --app-tabbar-h: 0px !important; }
+/* An open Duo shows the page as approved, without the tab bar a touch screen of its width would get (screen.css). */
+@media (min-width: 720px) {
+  html:is(.duo-wide, .duo-fold) { --app-tabbar-h: 0px !important; }
+  html:is(.duo-wide, .duo-fold) :is(.app-tabbar, .app-tabbar-space) { display: none !important; }
+}
+/* Two pages, or one brought up from a list, cover the screen: the bar comes back when they close. */
+html:is(.duo-two, .duo-whole) .app-tabbar,
 html:is(.duo-tall, .duo-slim, .duo-pane) :is(.app-tabbar, .app-tabbar-space),
 html:is(.duo-wide, .duo-tall, .duo-slim, .duo-pane) .app-install { display: none !important; }
 
