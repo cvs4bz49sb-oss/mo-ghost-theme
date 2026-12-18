@@ -42,7 +42,7 @@
 
      RENEWAL: a recipient who continues after their gift pays the gift
      tier's price on the day they continue. mo-gift's scheduled job raises
-     the tier to $10/$100 at GIFT_SALE_ENDS (midnight Central, March 1,
+     the tier to $10/$100 at GIFT_SALE_ENDS (midnight Central, February 1,
      2027), and gift-checkout-v2.js swaps every [data-full] price on this
      page and hides every [data-sale-only] at data-sale-ends, the same
      instant. Change the two together. The prices are written out because
@@ -50,7 +50,7 @@
 
      To end the sale for good, point the CTAs at Portal (data-portal="gift",
      which must be in the served HTML, never injected) and remove the
-     form. After March 1 the form keeps working at full price.
+     form. After January 31 the form keeps working at full price.
 
      Lifetime ($995) cannot run on Portal and lives on /give/lifetime/
      (custom-gift-lifetime.hbs).
@@ -81,7 +81,7 @@
         <span class="give-price-amount" data-full="$100">$80</span>
         <s class="give-price-was" data-sale-only><span class="visually-hidden">was </span>$100</s>
       </p>
-      <p class="give-price-note" data-sale-only>20% off through February 28</p>
+      <p class="give-price-note" data-sale-only>20% off through January 31</p>
       <a class="btn btn-solid btn-primary btn-lg give-hero-cta" href="#gift-form" data-hm-goal="gift-checkout">Give a Membership</a>
       <p class="give-assure">Never renews. They are never asked for a card.</p>
     </div>
@@ -166,7 +166,7 @@
     <div class="container">
       <div class="gift-checkout give-checkout" id="gift-form">
         <h2 class="gift-checkout-title" id="gift-form-title">Choose a gift</h2>
-        <form class="gift-checkout-form" method="post" data-gift-checkout data-gift-tier="6af751e9a28c1600017e7d61" data-sale-ends="2027-03-01T06:00:00Z" novalidate>
+        <form class="gift-checkout-form" method="post" data-gift-checkout data-gift-tier="6af751e9a28c1600017e7d61" data-sale-ends="2027-02-01T06:00:00Z" novalidate>
           <fieldset class="gift-checkout-group">
             <legend class="gift-checkout-legend">How long</legend>
             <div class="gift-lengths">
