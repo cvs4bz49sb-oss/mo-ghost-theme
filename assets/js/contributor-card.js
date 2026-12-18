@@ -1,10 +1,11 @@
 /*
- * The contributor membership, in two places that share their markup:
- *   /contributor-membership/#<code>   a contributor redeems it (page-contributor-membership.hbs)
+ * The contributor membership, in two places:
+ *   /contributor-membership/#<code>   a letter from Mere Orthodoxy; Redeem is in it (page-contributor-membership.hbs)
  *   /dashboard/                       their card, only once they have (partials/flip/dashboard-new.hbs)
  * On the dashboard a contributor who hasn't redeemed sees the offer and a Redeem button (no code: their account's
  * email is on our record), and once redeemed it names their membership "Contributor member" while the rate is on.
- * Giving a year at $75 happens on /give/?contributor (js/page/contributor-gift.js).
+ * Their gift link is shared as a letter (/letter/#<slug>, js/page/letter.js); they write one to a person on
+ * /write-a-letter/. Giving a year at $75 happens on /give/?contributor (js/page/contributor-gift.js).
  * mo-membership decides everything: the code says which contributor, the member token which account.
  */
 (function () {
@@ -16,11 +17,12 @@
   if (!card || !window.MO_API_BASE || (!onPage && !signedIn)) return;
 
   const part = (name) => card.querySelector(`[data-contributor-${name}]`);
+  const hide = (name, hidden) => { const el = part(name); if (el) el.hidden = hidden; };
   // Read once: signing in through Portal replaces the hash.
   const code = onPage ? location.hash.slice(1) : "";
   const RETRY = "That didn't work. Try again in a minute.";
   const RATES = {
-    join: "You get 25% off annual membership: $75 a year instead of $100.",
+    join: "$75 a year, 25% off, for as long as you stay a member.",
     apply: "You get 25% off annual membership every year. Press the button and it starts with your next renewal. Nothing is charged today.",
     monthly: "You pay monthly now, and the contributor rate is for annual membership. Switch to annual first, then come back here.",
     active: "Your contributor rate is on: 25% off annual membership, every year.",
@@ -40,7 +42,7 @@
   function showRate(rate) {
     part("rate").textContent = RATES[rate];
     part("join").hidden = rate !== "join";
-    part("own").hidden = rate !== "join";
+    hide("own", rate !== "join");
     part("apply").hidden = rate !== "apply";
     const ledger = !onPage && document.querySelector("[data-contributor-ledger]");
     if (ledger && rate === "active") ledger.textContent = "Contributor member";
@@ -50,9 +52,10 @@
     showRate(me.rate);
     if (me.join_link) {
       part("join").href = me.join_link;
-      part("own-link").value = me.join_link;
+      if (part("own-link")) part("own-link").value = me.join_link;
     }
-    part("link").value = me.gift_link;
+    part("link").value = me.letter_link || me.gift_link;
+    if (part("see")) part("see").href = me.letter_link;
     // Signed out on the redeem page, /give/ can't tell who they are.
     part("give").hidden = !me.give || !signedIn;
     const joined = !me.gifts ? "" : me.gifts === 1 ? "One person has joined through your link." : `${me.gifts} people have joined through your link.`;
@@ -103,15 +106,45 @@
     return;
   }
 
-  function showPage(me) {
-    part("message").hidden = true;
-    part("offer").hidden = me.redeemed;
-    part("redeemed").hidden = !me.redeemed;
-    part("name").textContent = me.name;
-    if (me.redeemed) show(me);
-  }
-  press("redeem", "message", async () => showPage(await call("redeem", { code })));
+  // The redeem page: an envelope from Mere Orthodoxy, the letter with Redeem, then their page.
+  const status = (text) => { part("status-text").textContent = text; };
 
-  if (!code) part("message").textContent = "Open this page from the link in your email.";
-  else call("invite", { code }).then(showPage).catch((err) => { part("message").textContent = err instanceof TypeError ? RETRY : err.message; });
+  function essays(slug) {
+    fetch(`${window.MO_API_BASE}/api/letter?from=${encodeURIComponent(slug)}`).then((res) => res.ok && res.json()).then((d) => {
+      if (!d || !d.essays.length) return;
+      part("essays").replaceChildren(...d.essays.map((e) => {
+        const a = document.createElement("a");
+        a.className = "lt-piece"; a.href = e.url;
+        if (e.image) {
+          const frame = document.createElement("div"); frame.className = "lt-frame";
+          const img = document.createElement("img"); img.src = e.image; img.alt = ""; img.loading = "lazy";
+          frame.append(img); a.append(frame);
+        }
+        const title = document.createElement("strong"); title.textContent = e.title; a.append(title);
+        return a;
+      }));
+      part("essays-section").hidden = false;
+    }).catch(() => {});
+  }
+
+  function showPage(me) {
+    part("status").hidden = true;
+    card.querySelector("[data-lt-sealed]").hidden = true;
+    card.querySelector("[data-lt-letter]").hidden = true;
+    part("redeemed").hidden = false;
+    show(me);
+    if (me.slug) essays(me.slug);
+  }
+
+  press("redeem", "message", async () => { showPage(await call("redeem", { code })); window.scrollTo(0, 0); });
+
+  if (!code) status("Open this page from the link in your email.");
+  else call("invite", { code }).then((me) => {
+    if (me.redeemed) return showPage(me);
+    part("name").textContent = me.name;
+    part("dear").textContent = `Dear ${me.name.split(" ")[0]},`;
+    part("status").hidden = true;
+    card.querySelector("[data-lt-sealed]").hidden = false;
+    window.MOLetterOpen(card.querySelector("[data-lt-sealed]"), card.querySelector("[data-lt-letter]"));
+  }).catch((err) => status(err instanceof TypeError ? RETRY : err.message));
 })();
