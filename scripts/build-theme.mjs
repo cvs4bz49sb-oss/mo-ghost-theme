@@ -276,6 +276,7 @@ for (const dir of ["css", "js"]) {
     builtHash[rel] ??= await hashOf(rel);
   }
 }
+const RAW = /((?:href|src)="\/assets\/((?:built|css|js)\/[^"?]+\.(?:css|js)))\?v=[0-9a-f]{16}"/g;
 const templates = [];
 for (const dir of [REPO, path.join(REPO, "partials")]) {
   for (const entry of await fs.readdir(dir, { recursive: dir !== REPO, withFileTypes: true })) {
@@ -284,7 +285,10 @@ for (const dir of [REPO, path.join(REPO, "partials")]) {
 }
 for (const file of templates) {
   const src = await fs.readFile(file, "utf8");
-  const out = src.replace(STAMP, (all, head, name) => (builtHash[name] ? `${head}&amp;frv=${builtHash[name]}"` : all));
+  const out = src
+    .replace(STAMP, (all, head, name) => (builtHash[name] ? `${head}&amp;frv=${builtHash[name]}"` : all))
+    // Links written as a plain path (the flip/new partial blocks) carry the same hash in ?v=.
+    .replace(RAW, (all, head, name) => (builtHash[name] ? `${head}?v=${builtHash[name]}"` : all));
   if (out === src) continue;
   if (checkMode) {
     console.error(`STALE: ${path.relative(REPO, file)} links a built file without its current hash — run \`npm run build\` and commit.`);
