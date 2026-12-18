@@ -10,7 +10,9 @@
  *     creates or finds the Ghost member, adds the labels book:<slug> and
  *     source:book-<slug> (existing members too, which Ghost's own signup
  *     skips), and sends the sign-in email. mo-kit mirrors the labels to
- *     Kit tags.
+ *     Kit tags. A form with a [data-signup-done] panel swaps to it on
+ *     success (The Literate Soul: a link to the free excerpt PDF; the Kit
+ *     sequence "The Literate Soul: Free Introduction" emails the same link).
  */
 (function () {
   "use strict";
@@ -70,6 +72,15 @@
         .then((res) => {
           if (res.ok) {
             form.reset();
+            const done = form.querySelector("[data-signup-done]");
+            if (done) {
+              say("");
+              form.classList.add("is-done");
+              done.hidden = false;
+              const title = done.querySelector("[tabindex]");
+              if (title) title.focus();
+              return;
+            }
             say("Thanks. Check your inbox for an email from Mere Orthodoxy.");
             return;
           }
