@@ -6,18 +6,20 @@ const M = window.MOOS;
 const { h, put, icon, toast, fmt, S } = M;
 const T = () => M.tools;
 
-const C = { list: null, gifts: null, err: null, loading: null, subs: new Set(), staff: false };
+const C = { list: null, gifts: null, bought: [], err: null, loading: null, subs: new Set(), staff: false };
 const V = { one: null, tab: "contributors", pick: "all", q: "", adding: false };
 const errText = e => e?.message || "Something went wrong";
 const day = iso => iso ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
 const lower = s => String(s || "").toLowerCase();
 const giftsOf = c => C.gifts.filter(g => g.contributor_id === c.id);
+// Gift memberships a contributor paid for at $75 (mo-membership contributor_gift_purchases): paid, or paid and claimed.
+const boughtBy = c => C.bought.filter(b => b.contributor_id === c.id);
 const byId = id => C.list.find(c => c.id === id);
 const changed = () => { for (const fn of [...C.subs]) fn(); };
 
 async function load() {
   C.loading ||= (async () => {
-    try { const r = await T().api("/contributors"); C.list = r.contributors; C.gifts = r.gifts; C.err = null; }
+    try { const r = await T().api("/contributors"); C.list = r.contributors; C.gifts = r.gifts; C.bought = r.bought || []; C.err = null; }
     catch (e) { C.err = e; }
     C.loading = null;
     changed();
@@ -102,7 +104,8 @@ function drawList(el) {
       h("button", { type: "button", class: "btn quiet", onclick: load }, "Refresh"), h("button", { type: "button", class: "btn solid", onclick: () => { V.adding = true; changed(); } }, "Add contributor"))),
     V.adding ? addForm() : null,
     h("div", { class: "tiles" }, tile("Contributors", n("all"), 0), tile("Redeemed", n("redeemed"), 1), tile("On the contributor membership", n("on"), 2),
-      tile("Active gift members", fmt(C.gifts.filter(g => g.status === "active").length), 3), tile("No email on file", n("noemail"), 4)),
+      tile("Active gift members", fmt(C.gifts.filter(g => g.status === "active").length), 3), tile("Gifts bought at $75", fmt(C.bought.length), 4),
+      tile("No email on file", n("noemail"), 5)),
     h("section", { class: "card rise" }, h("div", { class: "ms-bar" },
       M.chipset([["contributors", "Contributors"], ["gifts", "Gift members"]], V.tab, v => { V.tab = v; changed(); }),
       V.tab === "contributors" ? M.chipset(PICKS, V.pick, v => { V.pick = v; changed(); }) : null, search), rows));
@@ -114,14 +117,18 @@ function drawOne(el, c) {
   email.value = c.email || ""; note.value = c.note || "";
   const status = h("select", {}, [["active", "On the program"], ["ended", "Off the program"]].map(([k, l]) => h("option", { value: k }, l)));
   status.value = c.status;
-  const gifts = giftsOf(c);
+  const gifts = giftsOf(c), bought = boughtBy(c);
   put(el, h("button", { type: "button", class: "plain ms-back", onclick: () => open(null) }, icon("back"), "All contributors"),
     h("div", { class: "head rise" }, h("h1", {}, c.name)),
     h("div", { class: "ms-grid" },
       h("section", { class: "card rise" }, h("h2", {}, "Membership"), M.facts(facts(c)), c.email ? h("p", {}, personLink(c.email, "Open their profile")) : null),
       h("form", { class: "card rise ct-form", novalidate: true, onsubmit: e => { e.preventDefault(); send(`/contributors/${c.id}`, "PUT", { email: email.value, status: status.value, note: note.value }, "Saved"); } },
         h("h2", {}, "Details"), field("Email", email), field("Status", status), field("Note", note), h("div", { class: "actions" }, h("button", { type: "submit", class: "btn solid" }, "Save"))),
-      h("section", { class: "card rise ms-wide" }, h("h2", {}, `Gift members (${fmt(gifts.length)})`), gifts.length ? giftTable(gifts, false) : h("p", { class: "lbl" }, "None yet."))));
+      h("section", { class: "card rise ms-wide" }, h("h2", {}, `Gift members (${fmt(gifts.length)})`), gifts.length ? giftTable(gifts, false) : h("p", { class: "lbl" }, "None yet.")),
+      h("section", { class: "card rise ms-wide" }, h("h2", {}, `Gifts bought at $75 (${fmt(bought.length)})`), bought.length
+        ? table("ct-gifts", ["Bought", "Claimed by", "Claimed"], bought.map(b => h("div", { class: "trow" },
+          h("span", {}, day(b.paid_at || b.created_at)), h("span", {}, b.redeemed_email ? personLink(b.redeemed_email, b.redeemed_email) : "Not claimed yet"), h("span", {}, day(b.redeemed_at)))))
+        : h("p", { class: "lbl" }, "None yet."))));
 }
 
 function view() {
