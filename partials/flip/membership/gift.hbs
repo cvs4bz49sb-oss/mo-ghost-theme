@@ -6,6 +6,8 @@
          data-gift-tier and data-sale-ends, the field names, [data-gift-email-fields],
          [data-gift-buyer-email], [data-gift-date], [data-gift-error], [data-full]
          and [data-sale-only]. It posts Portal's gift request to Ghost.
+       assets/js/page/contributor-gift.js  /give/?contributor: [data-contributor-gift-note],
+         and the contributor tier and $75 price for a redeemed contributor.
        assets/js/page/give-hero.js  [data-give-headline], the ad headline swap
          (loaded again after prune.js so it finds this h1).
      The form keeps no required attributes, as live: the script checks it. --}}
@@ -16,6 +18,7 @@
     <p class="fmb-lede">Every gift includes the quarterly print journal. Their first issue is the Winter issue, out in January.</p>
     <p class="fmb-price"><span class="fmb-price-k">One year</span><b data-full="$100">$80</b><s data-sale-only><span class="visually-hidden">was </span>$100</s></p>
     <p class="fmb-small" data-sale-only>20% off through February 28</p>
+    <p class="fmb-small" data-contributor-gift-note hidden>Your contributor rate, 25% off</p>
     <div class="fmb-acts"><a class="fmb-btn solid" href="#gift-form" data-hm-goal="gift-checkout">Give a Membership</a></div>
     <p class="fmb-small fmb-mt14">Never renews. They are never asked for a card.</p>
   </div></div>
@@ -89,6 +92,7 @@
       </div>
       <div>
         <noscript><p class="fmb-small">Checkout needs JavaScript. Email ian@mereorthodoxy.com and we will set up your gift by hand.</p></noscript>
+        <p class="fmb-small" data-contributor-gift-note hidden>A year at your contributor rate, $75.</p>
         <p class="fmb-err" role="alert" data-gift-error></p>
         <button type="submit" class="fmb-btn solid" data-hm-goal="gift-checkout-submit">Continue to payment</button>
         <p class="fmb-note">You pay through Stripe.</p>

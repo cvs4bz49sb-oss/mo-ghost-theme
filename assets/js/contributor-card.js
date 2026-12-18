@@ -2,6 +2,8 @@
  * The contributor membership, in two places that share their markup:
  *   /contributor-membership/#<code>   a contributor redeems it (page-contributor-membership.hbs)
  *   /dashboard/                       their card, only once they have (partials/flip/dashboard-new.hbs)
+ * On the dashboard it also names their membership "Contributor member" while the rate is on.
+ * Giving a year at $75 happens on /give/?contributor (js/page/contributor-gift.js).
  * mo-membership decides everything: the code says which contributor, the member token which account.
  */
 (function () {
@@ -37,13 +39,21 @@
   function showRate(rate) {
     part("rate").textContent = RATES[rate];
     part("join").hidden = rate !== "join";
+    part("own").hidden = rate !== "join";
     part("apply").hidden = rate !== "apply";
+    const ledger = !onPage && document.querySelector("[data-contributor-ledger]");
+    if (ledger && rate === "active") ledger.textContent = "Contributor member";
   }
 
   function show(me) {
     showRate(me.rate);
-    if (me.join_link) part("join").href = me.join_link;
+    if (me.join_link) {
+      part("join").href = me.join_link;
+      part("own-link").value = me.join_link;
+    }
     part("link").value = me.gift_link;
+    // Signed out on the redeem page, /give/ can't tell who they are.
+    part("give").hidden = !me.gift_tier || !signedIn;
     part("gifts").hidden = !me.gifts;
     part("gifts").textContent = me.gifts === 1 ? "One person has joined through your link." : `${me.gifts} people have joined through your link.`;
   }
@@ -65,13 +75,13 @@
 
   press("apply", "rate", async () => showRate((await call("rate", code ? { code } : {})).rate));
 
-  part("copy").addEventListener("click", async (event) => {
-    const button = event.currentTarget;
-    part("link").select();
-    await navigator.clipboard.writeText(part("link").value);
+  card.querySelectorAll("[data-contributor-copy]").forEach((button) => button.addEventListener("click", async () => {
+    const field = part(button.getAttribute("data-contributor-copy"));
+    field.select();
+    await navigator.clipboard.writeText(field.value);
     button.textContent = "Copied";
     setTimeout(() => { button.textContent = "Copy"; }, 1500);
-  });
+  }));
 
   if (!onPage) {
     call("me").then((me) => {
