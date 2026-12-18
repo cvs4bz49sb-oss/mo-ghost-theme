@@ -1,29 +1,34 @@
 /*
- * /admin/ opens MOOS while the "Try MOOS" switch is on (Ian, 2026-11-25; MOCA
- * website/moos/WEB.md). The switch stores localStorage["mo-moos"]: "1" on,
- * "0" off (assets/js/moos-switch.js).
+ * MOOS is the admin home (Ian, 2026-12-18; was opt-in "Try MOOS" since
+ * 2026-11-25; MOCA website/moos/WEB.md). /admin/ opens MOOS for everyone
+ * MOOS answers (Ghost staff and delegated users granted the MOOS tool),
+ * unless they chose the old dashboard with the switch.
  *
- * Loaded in custom-admin.hbs's head, for signed-in members only, so the
- * classic dashboard never paints before the move. replace() keeps /admin/ out
- * of the history, so Back does not bounce.
+ * localStorage, written by assets/js/moos-switch.js:
+ *   "mo-admin-home"    "admin" after "Go to admin", "moos" after "Go to MOOS".
+ *   "mo-moos-allowed"  the email /my-permissions last said MOOS answers.
+ * The old opt-in key "mo-moos" is ignored, so a choice made while the
+ * dashboard was the default does not hold the flip back.
  *
- * It also needs "mo-moos-ok", which the MOOS page stores once it has
- * rendered in this browser, so a click made before routes.yaml carried
- * /admin/moos/app/ (a 404) cannot trap /admin/.
+ * Loaded in custom-admin.hbs's head with the member's email on the tag, so
+ * a known MOOS user moves before the dashboard paints. replace() keeps
+ * /admin/ out of the history, so Back does not bounce. Someone not yet known
+ * here is moved by moos-switch.js once /my-permissions answers.
  *
- * /admin/?moos=0 turns the switch off from here and stays. It is the way out
- * if MOOS will not load, since the switch inside MOOS is the usual one.
+ * /admin/?moos=0 picks the dashboard from here and stays: the way out if
+ * MOOS will not load.
  */
 (function () {
   "use strict";
-  let on = false;
+  const me = (document.currentScript?.getAttribute("data-email") || "").trim().toLowerCase();
+  let go = false;
   try {
-    if (/(?:^|[?&])moos=0(?:&|$)/.test(window.location.search.slice(1))) localStorage.setItem("mo-moos", "0");
-    on = localStorage.getItem("mo-moos") === "1" && localStorage.getItem("mo-moos-ok") === "1";
+    if (/(?:^|[?&])moos=0(?:&|$)/.test(window.location.search.slice(1))) localStorage.setItem("mo-admin-home", "admin");
+    go = localStorage.getItem("mo-admin-home") !== "admin" && !!me && localStorage.getItem("mo-moos-allowed") === me;
   } catch (_) {
-    return; // storage blocked: the switch cannot have been turned on
+    return; // storage blocked: moos-switch.js still moves a MOOS user
   }
-  if (!on) return;
+  if (!go) return;
   // eslint-disable-next-line no-restricted-syntax -- a fixed same-origin path, never data
   window.location.replace("/admin/moos/app/");
 })();
