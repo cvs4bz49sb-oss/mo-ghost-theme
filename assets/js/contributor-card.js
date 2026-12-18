@@ -136,7 +136,13 @@
     if (me.slug) essays(me.slug);
   }
 
-  press("redeem", "message", async () => { showPage(await call("redeem", { code })); window.scrollTo(0, 0); });
+  press("redeem", "message", async () => {
+    showPage(await call("redeem", { code }));
+    window.scrollTo(0, 0);
+    const heading = part("redeemed").querySelector("h1");
+    heading.setAttribute("tabindex", "-1");
+    heading.focus({ preventScroll: true });
+  });
 
   if (!code) status("Open this page from the link in your email.");
   else call("invite", { code }).then((me) => {

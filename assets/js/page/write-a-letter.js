@@ -18,7 +18,7 @@
   const COUNT = ["", "one", "two", "three"];
   const badge = root.querySelector(".wl-mini-in img").src;
 
-  let me = null, names = [], stage = 1, picks = null, shown = [], editing = false, essays = 0, asked = 0;
+  let me = null, names = [], stage = 1, picks = null, shown = [], editing = false, essays = 0, asked = 0, adding = null;
 
   async function api(path, init) {
     const res = await (init ? window.MOAuth.fetch : fetch)(`${window.MO_API_BASE}${path}`, init);
@@ -43,11 +43,11 @@
     const kind = document.createElement("span");
     kind.textContent = p.kind || "Your pick";
     wrap.append(tile, kind);
-    if (editing) {
+    if (editing && shown.length > 1) {
       const remove = document.createElement("button");
       remove.type = "button"; remove.className = "wl-remove"; remove.textContent = "Remove";
       remove.setAttribute("aria-label", `Remove ${p.title}`);
-      remove.addEventListener("click", () => { picks = shown.map((s) => s.slug).filter((s) => s !== p.slug); load(); });
+      remove.addEventListener("click", () => { picks = shown.map((s) => s.slug).filter((s) => s !== p.slug); load().then(() => one("change").focus()); });
       wrap.append(remove);
     }
     return wrap;
@@ -82,6 +82,11 @@
       one("heading").textContent = d.start.heading;
       drawStops();
       draw();
+      if (adding && !shown.some((p) => p.slug === adding)) {
+        one("add-error").textContent = "That link isn't an essay on Mere Orthodoxy we can add.";
+        one("add-error").hidden = false;
+      }
+      adding = null;
     } catch (err) {
       if (n === asked) one("heading").textContent = err instanceof TypeError ? RETRY : err.message;
     }
@@ -108,7 +113,9 @@
     drawStops();
     load();
   }
-  one("range").addEventListener("input", (e) => setStage(Number(e.target.value)));
+  // Labels follow the slider as it moves; the picks load once it is let go.
+  one("range").addEventListener("input", (e) => { const i = Number(e.target.value); one("stage-name").textContent = names[i]; one("stage-desc").textContent = DESC[i]; });
+  one("range").addEventListener("change", (e) => setStage(Number(e.target.value)));
 
   one("change").addEventListener("click", () => {
     editing = !editing;
@@ -139,6 +146,7 @@
       return;
     }
     picks = [...current.filter((s) => s !== slug), slug];
+    adding = slug;
     one("add-url").value = "";
     load();
   });
@@ -147,10 +155,10 @@
     const to = one("to").value.trim();
     one("dear").textContent = `Dear ${to || "friend"},`;
     one("note-shown").textContent = one("note").value.trim() || DEFAULT_NOTE;
-    one("from-shown").textContent = one("from").value.trim() || me.name;
+    one("from-shown").textContent = me.name;
     one("count").textContent = `${one("note").value.length} of 300`;
   }
-  ["to", "from", "note"].forEach((name) => one(name).addEventListener("input", preview));
+  ["to", "note"].forEach((name) => one(name).addEventListener("input", preview));
   one("chips").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { one("note").value = b.textContent; preview(); }));
 
   one("seal").addEventListener("click", async () => {
@@ -160,7 +168,7 @@
     try {
       const { url } = await api("/api/contributor/letter", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ to: one("to").value, from: one("from").value, note: one("note").value, stage, picks: picks || undefined }),
+        body: JSON.stringify({ to: one("to").value, note: one("note").value, stage, picks: picks || undefined }),
       });
       one("link").value = url;
       one("open").href = url;
