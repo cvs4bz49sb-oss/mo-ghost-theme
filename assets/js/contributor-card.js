@@ -2,7 +2,8 @@
  * The contributor membership, in two places that share their markup:
  *   /contributor-membership/#<code>   a contributor redeems it (page-contributor-membership.hbs)
  *   /dashboard/                       their card, only once they have (partials/flip/dashboard-new.hbs)
- * On the dashboard it also names their membership "Contributor member" while the rate is on.
+ * On the dashboard a contributor who hasn't redeemed sees the offer and a Redeem button (no code: their account's
+ * email is on our record), and once redeemed it names their membership "Contributor member" while the rate is on.
  * Giving a year at $75 happens on /give/?contributor (js/page/contributor-gift.js).
  * mo-membership decides everything: the code says which contributor, the member token which account.
  */
@@ -53,9 +54,11 @@
     }
     part("link").value = me.gift_link;
     // Signed out on the redeem page, /give/ can't tell who they are.
-    part("give").hidden = !me.gift_tier || !signedIn;
-    part("gifts").hidden = !me.gifts;
-    part("gifts").textContent = me.gifts === 1 ? "One person has joined through your link." : `${me.gifts} people have joined through your link.`;
+    part("give").hidden = !me.give || !signedIn;
+    const joined = !me.gifts ? "" : me.gifts === 1 ? "One person has joined through your link." : `${me.gifts} people have joined through your link.`;
+    const given = !me.gifts_bought ? "" : me.gifts_bought === 1 ? "You have given one membership." : `You have given ${me.gifts_bought} memberships.`;
+    part("gifts").textContent = [joined, given].filter(Boolean).join(" ");
+    part("gifts").hidden = !part("gifts").textContent;
   }
 
   // A button that waits for its answer, and gives the reason in `where` if there isn't one.
@@ -84,9 +87,17 @@
   }));
 
   if (!onPage) {
+    const redeemed = (me) => {
+      part("offer").hidden = true;
+      part("redeemed").hidden = false;
+      show(me);
+    };
+    // Their account's email is on our record, so no code: the offer waits here until they press Redeem.
+    press("redeem", "message", async () => redeemed(await call("redeem", {})));
     call("me").then((me) => {
       if (!me.contributor) return;
-      show(me);
+      if (me.redeemed) redeemed(me);
+      else part("offer").hidden = false;
       card.hidden = false;
     }).catch((err) => console.error("contributor card", err));
     return;

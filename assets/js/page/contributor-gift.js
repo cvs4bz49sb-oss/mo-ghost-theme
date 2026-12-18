@@ -3,10 +3,11 @@
  * Contract: MOCA website/moos/CONTRIBUTORS.md.
  *
  * Ghost refuses Offers on gifts, so the rate is a hidden tier, "Contributor Gift
- * Membership". mo-membership sends its id only to a signed-in contributor who has
- * redeemed (GET /api/contributor/me, gift_tier). This swaps it onto the gift form,
- * shows $75, and leaves one year as the only length. gift-checkout-v2.js reads the
- * tier at submit. Anyone else sees /give/ as it is.
+ * Membership", kept archived. Only mo-membership opens it, for a signed-in
+ * contributor who has redeemed (POST /api/contributor/gift). For them (GET
+ * /api/contributor/me says give) this shows $75, leaves one year as the only
+ * length, and marks the form so gift-checkout-v2.js sends it to mo-membership.
+ * Anyone else sees /give/ as it is.
  */
 (function () {
   "use strict";
@@ -26,8 +27,7 @@
   window.MOAuth.fetch(`${window.MO_API_BASE}/api/contributor/me`)
     .then((res) => (res.ok ? res.json() : {}))
     .then((me) => {
-      if (!me.contributor || !me.gift_tier) return;
-      form.setAttribute("data-gift-tier", me.gift_tier);
+      if (!me.contributor || !me.redeemed || !me.give) return;
       form.setAttribute("data-contributor-gift", "");
       document.querySelectorAll('[data-full="$100"]').forEach((el) => {
         el.setAttribute("data-full", "$75");

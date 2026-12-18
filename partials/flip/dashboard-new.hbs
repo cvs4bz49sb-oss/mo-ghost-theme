@@ -269,9 +269,16 @@
         <a class="fd-btn" href="/give/">Give from $10</a>
       </section>
 
-      {{!-- Contributors only: contributor-card.js fills this and shows it. --}}
+      {{!-- Contributors only: contributor-card.js fills this and shows it. Before they redeem, only the offer and its
+           button; nothing applies until they press it. --}}
       <section aria-labelledby="fd-ct-h" data-contributor-card hidden>
         <h2 id="fd-ct-h">Contributor membership</h2>
+        <div data-contributor-offer hidden>
+          <p class="fd-d">Thank you for writing for Mere&nbsp;Orthodoxy. As a contributor, you get annual membership for $75 a year instead of $100. You also get a gift link that gives anyone the same rate. And you can give memberships for $75.</p>
+          <button class="fd-btn" type="button" data-contributor-redeem>Redeem my contributor membership</button>
+          <p class="fd-d" data-contributor-message hidden></p>
+        </div>
+        <div data-contributor-redeemed hidden>
         <p class="fd-d" data-contributor-rate></p>
         <div data-contributor-own hidden>
           <p class="fd-d"><b>Your 25% off link.</b> It is for you alone and works once.</p>
@@ -285,6 +292,7 @@
         <div data-contributor-give hidden>
           <p class="fd-d"><b>Give a membership at your rate.</b> Give someone a year with the print journal for $75 instead of $100.</p>
           <a class="fd-btn" href="/give/?contributor#gift-form">Give a year for $75</a>
+        </div>
         </div>
       </section>
 
