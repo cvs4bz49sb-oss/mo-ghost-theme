@@ -58,8 +58,8 @@
       {{/if}}
     </div>
   </section>
-<script src="{{asset "js/lib/faith-public-slugs.js"}}"></script>
-<script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
+<script src="{{asset "js/lib/faith-public-slugs.js"}}&amp;frv=0844b8cac3d89cd6"></script>
+<script src="{{asset "js/page/faith-tfr-rail.js"}}&amp;frv=a965f81eca712f3e" defer></script>
 
 
   {{!-- BETA GATE, tools branch. Every mode on this page is a research
@@ -274,12 +274,12 @@
      where it is the only membership prompt there is. Those need a
      replacement written for a library rather than a deletion. --}}
 
-<script src="{{asset "js/page/membership-toggle.js"}}&amp;frv=2c4f9e088ba77ef3"></script>
+<script src="{{asset "js/page/membership-toggle.js"}}&amp;frv=59da0532be8c62e8"></script>
 <script src="{{asset "js/page/membership-cards.js"}}&amp;frv=0031a360f4bd09eb"></script>
 
 {{!-- Claims the TFR / TFR-Beta Kit tags for a signed-in member. Hides
      and reveals nothing; see the file header. --}}
-<script src="{{asset "js/faith-beta-gate.js"}}"></script>
+<script src="{{asset "js/faith-beta-gate.js"}}&amp;frv=cd9f89330e3668d2"></script>
 
 {{!-- The search scripts ride inside the same member branch as the
      markup they bind to. A signed-out visitor has no panels. --}}
@@ -294,12 +294,12 @@
      The tier feature-gate.js enforces is a constant in that file. It is
      subscriber-tier for the beta and member-tier otherwise, so this
      comment deliberately does not name one. --}}
-<script src="{{asset "js/feature-gate.js"}}"></script>
+<script src="{{asset "js/feature-gate.js"}}&amp;frv=b2eb7f8562c58ebd"></script>
 <script src="{{asset "js/page/faith-ask.js"}}&amp;frv=73e38ea5011d7243"></script>
 
 {{!-- The six-mode search page itself: mode tabs, the Pagefind-backed
      Find/Full text/Tradition modes, and the Scripture shortcut. Loads
      no CDN script — the old fuse.js dependency went with the Fuse-based
      search this page no longer runs (see the file's own header). --}}
-<script src="{{asset "js/faith-tfr-search.js"}}"></script>
+<script src="{{asset "js/faith-tfr-search.js"}}&amp;frv=7cda242df006e3c4"></script>
 {{/if}}

@@ -162,12 +162,12 @@ html.flip-2027 .pn-page.pn-fitted [data-fit] { visibility: visible }
   html.flip-2027 .pn-page .pn-np .pn-bar { grid-column: 1 / -1 }
   html.flip-2027 .pn-page .pn-np .pn-bar input { height: 18px }
 }
-/* The site's phone tab bar (partials/app-tabbar.hbs) is 53px plus the safe area at 840px and below. */
-@media (max-width: 840px) {
+/* The site's phone tab bar (partials/app-tabbar.hbs) is 53px plus the safe area at 719px and below. */
+@media (max-width: 719px) {
   html.flip-2027 .pn-page .pn-np { bottom: calc(53px + env(safe-area-inset-bottom, 0px)) }
   html.flip-2027.has-eoy-bar .pn-page .pn-np { bottom: calc(53px + env(safe-area-inset-bottom, 0px) + var(--eoy-bar-h, 0px)) }
 }
-@media (min-width: 841px) {
+@media (min-width: 720px) {
   html.flip-2027.has-eoy-bar .pn-page .pn-np { bottom: var(--eoy-bar-h, 0px) }
 }
 @media (prefers-reduced-motion: reduce) {

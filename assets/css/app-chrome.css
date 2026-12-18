@@ -3,7 +3,7 @@
  * appHead() the header bar, menu() the site menu, strip() the Home Screen strip
  * and sheet() the install sheet.
  *
- * Header and menu rules sit inside max-width: 840px (the tab bar's breakpoint),
+ * Header and menu rules sit inside max-width: 719px (the tab bar's breakpoint),
  * so desktop never sees them. The strip and sheet rules are keyed to
  * html.show-app-install instead of a width: app-shell.js sets that class only on
  * phones and tablets, and only then can the strip or the sheet appear.
@@ -14,7 +14,7 @@
  */
 
 /* ---------- header: logo left, menu button right, on the page colour ---------- */
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html .site-header {
     background-color: var(--color-page);
     border-bottom: 1px solid var(--color-rule);
@@ -58,12 +58,12 @@
   }
   .site-header .nav-toggle:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
 }
-@media (min-width: 600px) and (max-width: 840px) {
+@media (min-width: 600px) and (max-width: 719px) {
   .site-header > .header-inner { padding-left: 28px; padding-right: 20px; }
 }
 
 /* ---------- menu: fills the space between the header and the tab bar ---------- */
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html .mobile-nav {
     top: var(--mo-mast, 60px);
     bottom: var(--app-tabbar-h, 0px);
@@ -179,7 +179,7 @@
     color: #fff;
   }
 }
-@media (min-width: 600px) and (max-width: 840px) {
+@media (min-width: 600px) and (max-width: 719px) {
   .mobile-nav .mobile-nav-panel { padding-left: 40px; padding-right: 40px; }
 }
 

@@ -4469,6 +4469,8 @@ html[data-theme="dark"] .article-content .inline-signup-success p {
   z-index: -1;
 }
 .other-way.is-featured { isolation: isolate; }
+/* The glow reaches 60px past the card; past the screen edge it widens the page on a tablet. */
+.other-ways, .membership .cards { overflow-x: clip; }
 
 .card-flag {
   position: absolute;
@@ -11107,7 +11109,8 @@ label.site-form-field-check {
   line-height: 1.5;
   color: var(--color-muted);
 }
-@media (max-width: 640px) {
+/* Up to the phone cutoff: three columns of unbroken labels are wider than a 700px screen. */
+@media (max-width: 719px) {
   .stats-bar {
     grid-template-columns: repeat(2, 1fr);
     gap: 28px 24px;
@@ -30141,7 +30144,7 @@ html.has-eoy-bar:not(.has-mo-player) body:not(.has-journal-address) { padding-bo
 :root { --app-tabbar-h: 0px; }
 .app-tabbar,
 .app-tabbar-space { display: none; }
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html:not(.no-app-tabbar) { --app-tabbar-h: calc(53px + env(safe-area-inset-bottom, 0px)); }
   /* From the Home Screen iOS reports no inset without viewport-fit=cover,
      so leave room for the home indicator. */
@@ -30186,7 +30189,7 @@ html.has-eoy-bar:not(.has-mo-player) body:not(.has-journal-address) { padding-bo
    .is-hidden. The year-end bar leaves too; the audio player, journal address
    prompt and slide-in drop by the bar's height and stay. `translate`, not
    `transform`, so the player's and slide-in's own transforms still apply. */
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   body:is(.post-template, :has(.dlr-page)) .app-tabbar,
   body:is(.post-template, :has(.dlr-page)) .eoy-bar,
   body:is(.post-template, :has(.dlr-page)) .journal-address { transition: translate var(--hdr-ms) var(--hdr-ease); }
@@ -30205,7 +30208,7 @@ html.has-eoy-bar:not(.has-mo-player) body:not(.has-journal-address) { padding-bo
   /* Tabbing into the hidden bar brings it back. */
   body:is(.post-template, :has(.dlr-page)):has(.site-header.is-hidden):not(:has(.mobile-nav:not([hidden]))) .app-tabbar:focus-within { translate: none; }
 }
-@media (max-width: 840px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 719px) and (prefers-reduced-motion: reduce) {
   body:is(.post-template, :has(.dlr-page)) .app-tabbar,
   body:is(.post-template, :has(.dlr-page)) .eoy-bar,
   body:is(.post-template, :has(.dlr-page)) .journal-address,

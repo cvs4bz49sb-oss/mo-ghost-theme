@@ -9,9 +9,9 @@
  * referral.js and liturgical-calendar.js fill is the same element as on
  * desktop. Anyone who is not a member gets the join screen instead
  * (partials/app-dashboard-join.hbs, styled by app-join.css).
- * Desktop (841px and up) is untouched.
+ * Desktop (720px and up) is untouched.
  */
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   /* The mockup's type: Source Serif 4 (--font-body, app-pages.css) at
      17px/1.55. main.dashboard also maps the display face onto this one. */
   .app-dash {

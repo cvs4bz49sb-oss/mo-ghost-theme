@@ -3823,10 +3823,10 @@ html.g-mobile .fr-read-restore:not(.fr-read-restore-sb) {
   padding: 11px 14px;
   z-index: 985; /* over the year-end bar (900) and the music player (980) */
 }
-/* From 841 to 880px the year-end bar stays on the screen while the toolbar
+/* From 720 to 880px the year-end bar stays on the screen while the toolbar
    is hidden (below that it leaves with the bars, app-reader.css), so Show
    toolbar stands on it. Its height carries the safe area. */
-@media (min-width: 841px) {
+@media (min-width: 720px) {
   html.g-mobile.has-eoy-bar body:not(.has-journal-address) .fr-read-restore:not(.fr-read-restore-sb) { bottom: calc(14px + var(--eoy-bar-h, 0px)); }
 }
 

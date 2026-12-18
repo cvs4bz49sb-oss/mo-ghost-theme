@@ -6,8 +6,8 @@
 <meta property="og:description" content="Mere Orthodoxy is a reader-supported publication. Membership brings the print journal, the ebook library, audio essays, and the full archive." />
 <meta name="twitter:title" content="Become a Member" />
 <meta name="twitter:description" content="Mere Orthodoxy is a reader-supported publication. Membership brings the print journal, the ebook library, audio essays, and the full archive." />
-<link rel="stylesheet" href="{{asset "css/app-join.css"}}&amp;frv=76f71bc73608bb7b">
-{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/membership.css"}}&amp;frv=08cca42c333c6c23">{{/flip/new}}
+<link rel="stylesheet" href="{{asset "css/app-join.css"}}&amp;frv=5f8bdd0b2e44c301">
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/membership.css"}}&amp;frv=7ddab1e020078994">{{/flip/new}}
 {{!-- og-card: link preview card from MOCA website/tools/og-cards (build.mjs, wire.mjs) --}}
 <meta property="og:image" content="{{asset "images/og/mo/custom-membership.jpg"}}" />
 <meta property="og:image:width" content="1200" />
@@ -18,7 +18,7 @@
 {{/contentFor}}
 {{!-- custom-membership: Mere Orthodoxy membership landing page. Body
      content lives in partials/membership-body.hbs so the homepage
-     bottom CTA can include the same block. On phones (840px and below)
+     bottom CTA can include the same block. On phones (719px and below)
      partials/app-join.hbs takes its place, per the approved mobile
      mockup; app-join.css hides the shared sections there without
      touching the shared partial. is-app-member keeps the "already a
@@ -37,7 +37,7 @@
 <main class="flip-new fmb" data-flip-prune>
   {{> "flip/membership/membership"}}
 </main>
-<script src="{{asset "js/flip/prune.js"}}"></script>
+<script src="{{asset "js/flip/prune.js"}}&amp;frv=cc2480fd6e276780"></script>
 {{/flip/new}}
 {{#> flip/old}}
 <main class="membership membership--app flip-old{{#match @member.status "paid"}} is-app-member{{else}}{{#match @member.status "comped"}} is-app-member{{else}}{{#match @member.status "gift"}} is-app-member{{/match}}{{/match}}{{/match}}" data-flip-prune>
@@ -46,14 +46,14 @@
 </main>
 {{/flip/old}}
 {{#> flip/new}}
-<script src="{{asset "js/flip/prune.js"}}"></script>
+<script src="{{asset "js/flip/prune.js"}}&amp;frv=cc2480fd6e276780"></script>
 {{#match @custom.flip_2027 "On"}}
-<script src="{{asset "js/page/membership-toggle.js"}}"></script>
-<script src="{{asset "js/lib/safe-redirect.js"}}"></script>
-<script src="{{asset "js/lifetime-checkout.js"}}"></script>
-<script src="{{asset "js/page/lifetime-upgrade.js"}}"></script>
+<script src="{{asset "js/page/membership-toggle.js"}}&amp;frv=59da0532be8c62e8"></script>
+<script src="{{asset "js/lib/safe-redirect.js"}}&amp;frv=a15d3f96401e7fbd"></script>
+<script src="{{asset "js/lifetime-checkout.js"}}&amp;frv=4aa1b6bb610af3e1"></script>
+<script src="{{asset "js/page/lifetime-upgrade.js"}}&amp;frv=78ea4fcf178b4746"></script>
 {{/match}}
-<script src="{{asset "js/page/gift-checkout-v2.js"}}"></script>
-<script src="{{asset "js/flip/membership.js"}}" defer></script>
+<script src="{{asset "js/page/gift-checkout-v2.js"}}&amp;frv=00ac30748c7e41a9"></script>
+<script src="{{asset "js/flip/membership.js"}}&amp;frv=4132b21f553b9e5d" defer></script>
 {{/flip/new}}
-<script src="{{asset "js/app-join.js"}}" defer></script>
+<script src="{{asset "js/app-join.js"}}&amp;frv=c5c75aec4edf30a4" defer></script>

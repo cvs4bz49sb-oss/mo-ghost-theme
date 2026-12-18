@@ -33,7 +33,7 @@
   aspect-ratio: 1;
   padding: 5px;
 }
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   /* The mockup's covers stop growing at 156px (iPad); phones fill the column. */
   .listen-cover-plate { max-width: 156px; }
   .listen-hero .app-hero-in { padding-bottom: 22px; }
@@ -48,7 +48,7 @@
 }
 
 /* Desktop: the same dark header in a centered column. */
-@media (min-width: 841px) {
+@media (min-width: 720px) {
   .listen-hero {
     position: relative;
     overflow: hidden;
@@ -113,10 +113,10 @@
   margin: 0 auto;
   padding: 24px 20px 40px;
 }
-@media (min-width: 600px) and (max-width: 840px) {
+@media (min-width: 600px) and (max-width: 719px) {
   .listen-body { padding-left: 40px; padding-right: 40px; }
 }
-@media (min-width: 841px) {
+@media (min-width: 720px) {
   .listen-body { padding-top: 32px; padding-bottom: 80px; }
 }
 .listen-show {

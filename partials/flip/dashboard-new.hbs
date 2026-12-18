@@ -24,7 +24,7 @@
      data-liturgical-select (liturgical-calendar.js), data-dashboard-address
      (dashboard-address.js), data-journal-issue and data-journal-stage
      (site-settings.js), data-app-push and data-app-push-ask (app-push.js). --}}
-<main class="flip-new fd" data-fd data-flip-prune data-state="{{#match @member.status "free"}}free{{else match @member.status "comped"}}comped{{else match @member.status "gift"}}gift{{else}}annual{{/match}}" data-corpora-src="{{asset "js/faith-corpora.js"}}">
+<main class="flip-new fd" data-fd data-flip-prune data-state="{{#match @member.status "free"}}free{{else match @member.status "comped"}}comped{{else match @member.status "gift"}}gift{{else}}annual{{/match}}" data-corpora-src="{{asset "js/faith-corpora.js"}}&amp;frv=1ab82af9b90f5497">
   {{!-- The notifications ask: a direct child of main, as on the live
        page, so the sheet can stand in for the rest of the page. --}}
   {{> "app-push-ask"}}

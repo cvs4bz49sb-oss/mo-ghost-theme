@@ -31,7 +31,7 @@ html.flip-2027 .pg27 .rp-card-title { color: var(--pg-ink); font: 400 22px/1.2 v
 html.flip-2027 .pg27 .rp-card-btn:hover .rp-card-title { color: var(--pg-clay) }
 html.flip-2027 .pg27 .rp-empty { color: var(--pg-mute); font: 400 17px/1.55 var(--pg-serif) }
 
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027 .pg27 :is(.dashboard-hero, .hero) { padding: 36px 0 88px }
   html.flip-2027 .pg27 :is(.dashboard-hero, .hero)::before { width: 130px; height: 102px }
   html.flip-2027 .pg27 .hero-headline { font-size: clamp(38px, 10vw, 48px) }

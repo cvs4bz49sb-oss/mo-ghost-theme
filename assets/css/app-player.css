@@ -1,5 +1,5 @@
 /*
- * The audio bar on phones and tablets (840px and below), as the app mockup
+ * The audio bar on phones and tablets (719px and below), as the app mockup
  * draws it: the essay player (article-audio.js) and the Daily Liturgy mini
  * player (dl-follow.js). app-player.js marks each bar .app-pb and adds the
  * mockup's icons and the tucked-away title line. Desktop keeps screen.css.
@@ -11,7 +11,7 @@
 /* The tucked-away title line is the phone layout's; desktop keeps the sliver. */
 .app-pb-mini { display: none; }
 
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   /* ---------- The bar ----------
      The bar's own grid is flattened (display: contents) and laid out as
      the mockup: art, title and close; the scrubber with its two times;

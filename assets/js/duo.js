@@ -3,7 +3,8 @@
  *
  * Pages keep their own layout. On the open screen a tapped story, cited source or
  * transcript opens beside the page (landscape) or below it (portrait) instead of
- * replacing it. Half folded, two pages pair up on their own, and a phone standing
+ * replacing it. A tablet held sideways does the same for what a page
+ * cites (a source, a Faith Received passage, a transcript); stories open whole. Half folded, two pages pair up on their own, and a phone standing
  * like a laptop gets the page on top and the player and contents on the bottom half.
  *
  * Landscape needs the page itself at half width, which one document cannot do, so
@@ -21,8 +22,8 @@
   const pane = has("duo-pane");
   const host = pane ? window.parent.moDuo : null;
   if (pane && !host) return;
-  const SHAPES = ["duo-wide", "duo-tall", "duo-cover", "duo-slim", "duo-fold"];
-  const open = () => has("duo-wide") || has("duo-tall");
+  const SHAPES = ["duo-wide", "duo-tall", "duo-cover", "duo-slim", "duo-fold", "duo-side"];
+  const open = () => has("duo-wide") || has("duo-tall") || has("duo-side");
 
   /* ---------- the reader's place: a paragraph, so it survives a change of width ---------- */
   const BLOCKS = "p, h1, h2, h3, h4, li, figure, blockquote, .dlr-line";
@@ -96,6 +97,8 @@
     "a.entry", "a.feature-entry", ".read-list a", "a.hh-lat", "a.hw-it", "a.ae-row", "a.hdl-btn", ".article-content a", ".fd a",
     "a[href*='/the-faith-received/read/']",
   ].join(",");
+  // A tablet has room for a whole story, so only what a page cites opens beside it there.
+  const CITED = [".article-content a", "[data-dlr-body] a", "a[href*='/the-faith-received/read/']"].join(",");
   // Account, payment and whole tools keep the whole screen: checkout leaves for Stripe or Anedot, which refuse a frame. Files do too.
   const WHOLE = new RegExp(`^/(?:${[
     "membership", "offer", "kirk-offer", "join", "give", "donate", "year-end", "store", "student", "groups", "group-manage",
@@ -105,7 +108,7 @@
   const opensBeside = (a, url) => {
     const here = window.location.pathname;
     return url.origin === window.location.origin && url.pathname !== here && !here.startsWith("/the-faith-received/read")
-      && !WHOLE.test(url.pathname) && !url.hash.startsWith("#/portal") && a.matches(BESIDE);
+      && !WHOLE.test(url.pathname) && !url.hash.startsWith("#/portal") && a.matches(has("duo-side") ? CITED : BESIDE);
   };
   const EPISODE = /buzzsprout\.com\/(\d+)\/(?:episodes\/)?(\d+)/;
   function transcriptOf(src) {
@@ -450,7 +453,7 @@
   }
   function layout() {
     if (!ui.shell) return;
-    const two = !!shown && (has("duo-wide") || has("duo-fold"));
+    const two = !!shown && (has("duo-wide") || has("duo-fold") || has("duo-side"));
     const whole = !!shown && !open();
     const was = has("duo-two") || has("duo-whole");
     if (two && !ui.a) {
@@ -523,8 +526,10 @@
 
   /* ---------- start ---------- */
   let started = false;
-  function shapeChanged() {
-    if (!SHAPES.some(has)) return;
+  function shapeChanged(e) {
+    // A tablet turned upright has no shape left, and what it has open still needs a new layout.
+    // A Duo turning passes through no shape for a moment, and that moment is not acted on.
+    if (!SHAPES.some(has) && !(started && e && e.detail === "side")) return;
     if (!started) {
       started = true;
       place = readPlace();

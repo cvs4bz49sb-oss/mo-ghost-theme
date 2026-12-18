@@ -6,10 +6,10 @@
 {{!-- Event posts get their own page layout (partials/event-post.hbs). --}}
 {{#has tag="#event"}}{{> "event-post"}}{{else}}
 
-{{!-- Phone and tablet layout from the approved app mockup (840px and below). It loads after screen.min.css to win the cascade. --}}
-<link rel="stylesheet" href="{{asset "css/app-essay.css"}}&amp;frv=c76c0394c3e25a24" />
-{{#has tag="Books"}}<link rel="stylesheet" href="{{asset "css/review-buy.css"}}" />{{/has}}
-<link rel="stylesheet" href="{{asset "css/app-player.css"}}&amp;frv=a55fc6be419e34aa" />
+{{!-- Phone and tablet layout from the approved app mockup (719px and below). It loads after screen.min.css to win the cascade. --}}
+<link rel="stylesheet" href="{{asset "css/app-essay.css"}}&amp;frv=98fb73f2a12d02b0" />
+{{#has tag="Books"}}<link rel="stylesheet" href="{{asset "css/review-buy.css"}}&amp;frv=5801c92fd9b29a17" />{{/has}}
+<link rel="stylesheet" href="{{asset "css/app-player.css"}}&amp;frv=7f53da069bfd1d4b" />
 <article>
     {{!-- 2027 design (FLIP-PREP, article header): the old header and feature image below are the flip-old copy;
          partials/flip/article-head.hbs is the new one. Under Staff preview both are sent and flip/prune.js keeps the one
@@ -192,7 +192,7 @@
         </div>
     {{/if}}
     {{/flip/old}}
-    {{#> flip/new}}{{> "flip/article-head"}}<script src="{{asset "js/flip/prune.js"}}"></script>{{/flip/new}}
+    {{#> flip/new}}{{> "flip/article-head"}}<script src="{{asset "js/flip/prune.js"}}&amp;frv=cc2480fd6e276780"></script>{{/flip/new}}
 
     {{!-- Mobile-only TOC slot. JS populates both this and the desktop rail from
          the article's <h2> headings. Hidden on desktop via CSS; hidden on mobile
@@ -441,12 +441,12 @@
 {{!-- Post bundle: toc, related, post-gate, article-audio,
      article-bookmark, article-pdf, article-gift, article-share --}}
 <script src="{{asset "built/post.min.js"}}&amp;frv=928009b84e667d24"></script>
-<script src="{{asset "js/page/legacy-donation-strip.js"}}"></script>
-<script src="{{asset "js/app-essay.js"}}" defer></script>
+<script src="{{asset "js/page/legacy-donation-strip.js"}}&amp;frv=0f8fc9047f5b9ee3"></script>
+<script src="{{asset "js/app-essay.js"}}&amp;frv=4e80401f467eeaeb" defer></script>
 {{#> flip/new}}<script src="/assets/js/flip/article.js?v=7fd8803ba3cb143a" defer></script>{{/flip/new}}
 {{#has tag="Books"}}{{#> flip/new}}<script src="/assets/js/flip/review-buy-head.js?v=d0c6716a84409aa2" defer></script>{{/flip/new}}{{/has}}
-{{#has tag="Books"}}<script src="{{asset "js/page/review-buy.js"}}" defer></script>{{/has}}
-<script src="{{asset "js/app-player.js"}}" defer></script>
+{{#has tag="Books"}}<script src="{{asset "js/page/review-buy.js"}}&amp;frv=9f6b3cea89069e03" defer></script>{{/has}}
+<script src="{{asset "js/app-player.js"}}&amp;frv=6acf9a65d3c161dc" defer></script>
 
 {{!-- Plausible custom event — "Article Read" — fires once per
      article page load with title, primary_tag, and author as
@@ -459,11 +459,11 @@
      native authors. Same convention the byline and topic-pill CSS
      selectors already rely on. --}}
 {{#if @custom.plausible_domain}}
-<script src="{{asset "js/page/article-plausible.js"}}"></script>
+<script src="{{asset "js/page/article-plausible.js"}}&amp;frv=2cc591f046d95a75"></script>
 {{/if}}
 
 {{#if @custom.membership_api_base}}
-    <script src="{{asset "js/institution-push.js"}}"></script>
+    <script src="{{asset "js/institution-push.js"}}&amp;frv=c7c131e1f19d9dba"></script>
 {{/if}}
 
 {{/has}}

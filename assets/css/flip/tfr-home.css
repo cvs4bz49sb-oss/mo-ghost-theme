@@ -295,7 +295,7 @@ html.flip-2027 .faith-landing .lp-transparency .btn { background: var(--t-ink); 
    writes a letter into the cover box, then swaps in the title-page scan when
    the catalogue has one; only a real scan shows. */
 html.flip-2027 .tfrh-cont { display: none }
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027 .tfrh-cont:not([hidden]) { display: flex; align-items: center; gap: 14px; margin-top: 26px; padding: 14px 0; border-top: 1px solid rgba(237,229,210,.4); border-bottom: 1px solid rgba(237,229,210,.4); color: var(--t-linen); text-decoration: none }
   html.flip-2027 .tfrh-cont-cover { flex: none; width: 44px; font-size: 0 }
   html.flip-2027 .tfrh-cont-cover:not(:has(img)) { display: none }

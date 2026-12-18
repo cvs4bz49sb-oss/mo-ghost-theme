@@ -1,10 +1,10 @@
 {{!< default}}
 {{#contentFor "moHead"}}<title>{{meta_title}}</title>
-<link rel="stylesheet" href="{{asset "css/app-essays.css"}}&amp;frv=b2538e13262872a6">
+<link rel="stylesheet" href="{{asset "css/app-essays.css"}}&amp;frv=a9474243b7ca4a65">
 {{~#> flip/new}}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=EB+Garamond:wght@400;500&display=swap">
-<link rel="stylesheet" href="{{asset "css/flip/home.css"}}&amp;frv=8969d9e449f0d366">
-<link rel="stylesheet" href="{{asset "css/flip/home-dl.css"}}&amp;frv=b3920e62148de1b4">
+<link rel="stylesheet" href="{{asset "css/flip/home.css"}}&amp;frv=8095f2f8fdcd0928">
+<link rel="stylesheet" href="{{asset "css/flip/home-dl.css"}}&amp;frv=fdffb93eec63fe0f">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="/assets/css/flip/home-hero.css?v=0b1a871b5d5e019e">
 {{/flip/new}}
@@ -17,7 +17,7 @@
 {{!-- /og-card --}}
 {{/contentFor}}
 
-{{!-- PHONE AND TABLET HOMEPAGE (840px and below): the Essays tab of the app
+{{!-- PHONE AND TABLET HOMEPAGE (719px and below): the Essays tab of the app
      mockup (website/previews/pwa-install-mockup.html, essays() and digest()).
      A dark What's New box in the church-season colour with the two newest
      essays, the Mere O Digest signup for signed-out visitors, then Must Reads
@@ -554,7 +554,7 @@
      showing (the new one, for staff who chose Old), membership-body's scripts bind the first copy left, and the
      second prune.js drops the old copy (for New). Under On the old copy is never sent, so its scripts load here. --}}
 {{#> flip/new}}{{> "flip/home/join"}}{{> "flip/home/more"}}
-<script src="{{asset "js/flip/prune.js"}}"></script>
+<script src="{{asset "js/flip/prune.js"}}&amp;frv=cc2480fd6e276780"></script>
 {{/flip/new}}
 {{!-- Full membership page content at the bottom of the homepage —
      shares partials/membership-body.hbs with /membership/. Wrapped in
@@ -564,16 +564,16 @@
   {{> "membership-body"}}
 </div>{{/flip/old}}
 {{#> flip/new}}
-<script src="{{asset "js/flip/prune.js"}}"></script>
+<script src="{{asset "js/flip/prune.js"}}&amp;frv=cc2480fd6e276780"></script>
 {{#match @custom.flip_2027 "On"}}
-<script src="{{asset "js/page/membership-toggle.js"}}"></script>
-<script src="{{asset "js/lib/safe-redirect.js"}}"></script>
-<script src="{{asset "js/lifetime-checkout.js"}}"></script>
+<script src="{{asset "js/page/membership-toggle.js"}}&amp;frv=59da0532be8c62e8"></script>
+<script src="{{asset "js/lib/safe-redirect.js"}}&amp;frv=a15d3f96401e7fbd"></script>
+<script src="{{asset "js/lifetime-checkout.js"}}&amp;frv=4aa1b6bb610af3e1"></script>
 {{/match}}
 {{> "flip/home/player"}}
-<script src="{{asset "js/flip/home.js"}}" defer></script>
-<script src="{{asset "js/flip/church-season.js"}}" defer></script>
-<script src="{{asset "js/flip/home-dl.js"}}" defer></script>
+<script src="{{asset "js/flip/home.js"}}&amp;frv=bc1bb7003f2a7b1a" defer></script>
+<script src="{{asset "js/flip/church-season.js"}}&amp;frv=16dfa88796438fac" defer></script>
+<script src="{{asset "js/flip/home-dl.js"}}&amp;frv=4f0a91e6f0731432" defer></script>
 {{/flip/new}}
 
 {{!-- Populates the .pod-show-latest containers in the "Patient
@@ -581,7 +581,7 @@
      mo-podcast-feed worker. Only meaningful when @custom.podcast_feed_url
      is set (same condition that renders the section above). --}}
 {{#if @custom.podcast_feed_url}}
-<script src="{{asset "js/podcast-feed.js"}}"></script>
+<script src="{{asset "js/podcast-feed.js"}}&amp;frv=4f7e057cc72709db"></script>
 {{/if}}
 
-<script src="{{asset "js/page/mo-tfr-band.js"}}" defer></script>
+<script src="{{asset "js/page/mo-tfr-band.js"}}&amp;frv=225312e5195b1bec" defer></script>

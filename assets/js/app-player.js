@@ -1,7 +1,7 @@
 /*
  * The audio bar on phones and tablets: the mockup's icons, and the title
  * and time shown when the bar is tucked away. Marks each .mo-player as
- * .app-pb, which app-player.css styles (840px and below; the .app-only
+ * .app-pb, which app-player.css styles (719px and below; the .app-only
  * icons hide on desktop). Used by the essay player (article-audio.js) and
  * the Daily Liturgy mini player (dl-follow.js). Presentation only: every
  * control keeps its own handler.

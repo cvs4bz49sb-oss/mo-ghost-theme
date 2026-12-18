@@ -2,9 +2,9 @@
  * /membership/ on phones and tablets: partials/app-join.hbs, from the approved
  * mockup (website/previews/pwa-install-mockup.html, join()). The dark header
  * itself is the shared .app-hero in app-pages.css. Desktop is untouched: every
- * rule here sits under 840px, the tab bar's breakpoint.
+ * rule here sits under 720px, the tab bar's breakpoint.
  */
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   /* The desktop page (partials/membership-body.hbs, shared with the homepage
      and /about/) gives way to the mobile one. Scoped to this template's main,
      so the shared partial keeps its look everywhere else. Members keep the

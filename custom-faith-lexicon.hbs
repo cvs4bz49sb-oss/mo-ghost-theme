@@ -12,7 +12,7 @@
 {{/contentFor}}
 {{!-- /the-faith-received/lexicon/: the Lexicon, in this site's shell. The hero is the theme's; the body and its script (faith-lexicon.js)
      read the library worker's v1/lexicon files. Styles: css/faith-lexicon.css (scoped under main.tfr-lexicon). --}}
-<script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
+<script src="{{asset "js/page/faith-tfr-rail.js"}}&amp;frv=a965f81eca712f3e" defer></script>
 {{#if @member}}
 {{!-- 2027: the plate is #lx-hd, so faith-lexicon.js hides it on a term's page as it hides the old header. Both copies are
      marked data-flip-prune; flip/prune.js (below, before the tool's script) removes the one not showing. --}}
@@ -51,7 +51,7 @@
   <article class="lx-entry" id="lx-entry" hidden></article>
   {{#> tfr-method}}<p>Terms, senses and the pages that define them were gathered by machine from the library&rsquo;s texts. A quote is the sentence on that page where the term or one of its forms appears. Where none does, the first lines of the page are shown. English lines of some works are machine translations.</p>{{/tfr-method}}
 </div></main>
-{{#> flip/new}}<script src="{{asset "js/flip/prune.js"}}"></script>{{/flip/new}}
+{{#> flip/new}}<script src="{{asset "js/flip/prune.js"}}&amp;frv=cc2480fd6e276780"></script>{{/flip/new}}
 <script src="{{asset "js/faith-lexicon.js"}}&amp;frv=3dfddb7f649fe08d"></script>
 {{else}}
 {{> "faith-received/_research-gate" feature="tfr-lexicon" kicker="Lexicon" title="Lexicon" sub="Every term in the library, as its authors define it."}}
