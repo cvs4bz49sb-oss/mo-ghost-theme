@@ -250,10 +250,10 @@ html.flip-2027 .crc-page .crc-back { margin: 0 0 14px }
 @media (max-width: 760px) {
   html.flip-2027 .crc-page .crc-ep .crc-tt button { font-size: 19px }
 }
-/* The site's phone tab bar (partials/app-tabbar.hbs) is 53px plus the safe area at 719px and below. */
-@media (max-width: 719px) {
-  html.flip-2027 .crc-page .crc-np { bottom: calc(53px + env(safe-area-inset-bottom, 0px)) }
-  html.flip-2027.has-eoy-bar .crc-page .crc-np { bottom: calc(53px + env(safe-area-inset-bottom, 0px) + var(--eoy-bar-h, 0px)) }
+/* Above the tab bar (partials/app-tabbar.hbs), on phones and touch tablets; --app-tabbar-h is 0 wherever it is hidden. */
+@media (max-width: 719px), (pointer: coarse) {
+  html.flip-2027 .crc-page .crc-np { bottom: var(--app-tabbar-h, 0px) }
+  html.flip-2027.has-eoy-bar .crc-page .crc-np { bottom: calc(var(--app-tabbar-h, 0px) + var(--eoy-bar-h, 0px)) }
 }
 /* Nadya's name links to her contributor page, as on the live page. */
 html.flip-2027 .crc-page .crc-host .crc-word a { text-decoration: none }
