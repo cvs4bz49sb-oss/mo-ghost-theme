@@ -3,17 +3,17 @@
  * Shared pieces only: the dark photo header every tab opens on, its type, and the
  * show/hide switches. Each page's own layout lives in its own app-<page>.css.
  *
- * Phones and tablets only (840px and below, the tab bar's breakpoint). Desktop
+ * Phones and tablets only (719px and below, the tab bar's breakpoint). Desktop
  * never sees .app-only markup and keeps everything marked .app-desk-only.
  *
  * The header colour follows the church year: body.lc-<season> (liturgical-class.js)
  * sets --lc-rgb and --lc-accent-hero, so Advent reads navy, Lent purple, and with
  * the theme off it falls back to the house charcoal.
  */
-@media (min-width: 841px) {
+@media (min-width: 720px) {
   .app-only { display: none !important; }
 }
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   .app-desk-only { display: none !important; }
 
   /* Body text in Source Serif 4 (loaded for these widths in default.hbs), the mockup's face.

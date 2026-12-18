@@ -24,7 +24,7 @@
      shared sibling of the variants; manage-tier.js reveals it for the
      tiers that receive the print journal (paid + student). --}}
 
-{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-tail.css"}}&amp;frv=c2b163241e6c7e8e" />{{/flip/new}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=ce3d9247630bb4d2" /><link rel="stylesheet" href="{{asset "css/flip/pg-tail.css"}}&amp;frv=a7de2827f775182f" />{{/flip/new}}
 <main class="membership membership-support page-simple pg27">
 
   <div class="centered-main">
@@ -136,7 +136,7 @@
           </p>
         </div>
 
-        <script src="{{asset "js/page/manage-tier.js"}}"></script>
+        <script src="{{asset "js/page/manage-tier.js"}}&amp;frv=d7af4ae51c4de123"></script>
 
       {{else}}
         {{!-- Not signed in — keep the email-capture flow so people
@@ -171,12 +171,12 @@
     </div>
   </div>
 
-  <script src="{{asset "js/lib/safe-redirect.js"}}"></script>
-  <script src="{{asset "js/manage.js"}}"></script>
-  <script src="{{asset "js/dashboard-address.js"}}"></script>
+  <script src="{{asset "js/lib/safe-redirect.js"}}&amp;frv=a15d3f96401e7fbd"></script>
+  <script src="{{asset "js/manage.js"}}&amp;frv=5a21774c2683b75d"></script>
+  <script src="{{asset "js/dashboard-address.js"}}&amp;frv=a7a35f57f4206c1f"></script>
   {{!-- Powers the [data-lifetime-checkout] button in the upgrade row
        above. On /membership/ this rides in partials/membership-body.hbs;
        this page includes the partial on its own, so it has to load the
        handler on its own too. --}}
-  <script src="{{asset "js/lifetime-checkout.js"}}"></script>
+  <script src="{{asset "js/lifetime-checkout.js"}}&amp;frv=4aa1b6bb610af3e1"></script>
 </main>

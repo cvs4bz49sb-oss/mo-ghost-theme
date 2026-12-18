@@ -20,6 +20,8 @@
   "use strict";
 
   const DATA_BASE = "/assets/data/faith-received";
+  // onReaderPage()'s answer. Up here because initSectionActions(), below, asks before the function's own block is reached.
+  let isReaderPage = null;
 
   // ── 1. Search ─────────────────────────────────────────────────
   initSearch();
@@ -711,7 +713,6 @@
   // The Bookmark button is gated on the same question and for the same
   // reason: a bookmark names a work and a place in it, and the
   // generated document pages have neither a work id nor a corpus.
-  let isReaderPage = null;
 
   function onReaderPage() {
     if (isReaderPage === null) {

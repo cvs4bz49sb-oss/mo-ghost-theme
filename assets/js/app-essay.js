@@ -1,5 +1,5 @@
 /*
- * Essay page on phones and tablets (post.hbs, 840px and below): small
+ * Essay page on phones and tablets (post.hbs, 719px and below): small
  * changes that make what other scripts draw match the app mockup
  * (website/previews/pwa-install-mockup.html). Presentation only. Every
  * control keeps its own handler in article-audio.js, post-gate.js and
@@ -9,7 +9,7 @@
 (function () {
   "use strict";
 
-  const mq = window.matchMedia("(max-width: 840px)");
+  const mq = window.matchMedia("(max-width: 719px)");
   /* The account popup: placeholders in place of the visible labels. */
   const PLACEHOLDERS = { first: "First Name", last: "Last Name", email: "Email" };
   function tuneFields(root) {

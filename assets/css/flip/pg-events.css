@@ -89,7 +89,7 @@ html.flip-2027 .pg27 .events-register-form .digest-field:nth-of-type(3),
 html.flip-2027 .pg27 .events-register-form :is(.events-register-turnstile, .digest-status) { grid-column: 1 / -1 }
 html.flip-2027 .pg27 .events-register-form .digest-submit { justify-self: start }
 
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027 .pg27 .events-card-link { grid-template-columns: 136px minmax(0, 1fr); gap: 18px; align-items: start; padding: 22px 0 }
   html.flip-2027 .pg27 .events-card-media { padding: 3px; border-radius: 8px }
   html.flip-2027 .pg27 .events-card-media img { border-radius: 5px }

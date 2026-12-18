@@ -30,7 +30,7 @@
   const SKIP = 15;
   const SLIVER = 32; // matches screen.css .mo-player.is-open.is-collapsed
   const root = document.documentElement;
-  const mq = window.matchMedia("(max-width: 840px)");
+  const mq = window.matchMedia("(max-width: 719px)");
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ── Words ─────────────────────────────────────────────────────

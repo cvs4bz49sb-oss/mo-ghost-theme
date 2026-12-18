@@ -235,7 +235,7 @@ html.flip-2027 .fmb-jbar { display:none }
   html.flip-2027 .fmb-up { grid-template-columns:minmax(0, 1fr) }
   html.flip-2027 .fmb-covers { grid-template-columns:repeat(6, minmax(0, 1fr)) }
 }
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027 .fmb-jbar { display:flex; position:fixed; z-index:19; left:0; right:0; bottom:var(--app-tabbar-h, 0px); align-items:center; justify-content:space-between; gap:12px; padding:10px 20px; background:var(--ink); color:#EFE6D4; transform:translateY(160%); transition:transform .3s ease; font:400 15px/1.3 var(--ss) }
   html.flip-2027 .fmb-jbar.show { transform:none }
   html.flip-2027 .fmb-jbar b { display:block; font-weight:600; color:#fff }

@@ -9,7 +9,7 @@
 {{!-- The family identity the engine reads before it starts, and our
      masthead's height as --mo-head, so anything fixed can sit under it.
      Same two jobs as on the ported reader; must load first. --}}
-<script src="{{asset "js/page/faith-port-read-boot.js"}}&amp;frv=b21c9bfa1961da14"></script>
+<script src="{{asset "js/page/faith-port-read-boot.js"}}&amp;frv=f822b2df69c02768"></script>
 {{!-- Nothing in this port goes to Vercel Blob (owner 2026-09-10); any
      Blob address that arrives inside data is rebased onto the library
      worker at the fetch boundary. Before any module that can fetch. --}}
@@ -24,7 +24,7 @@
 <script src="{{asset "js/port/bible.in01.js"}}&amp;frv=ee6de72d22f48fe7"></script><link rel="stylesheet" href="{{asset "css/port/fr-reading-system.css"}}&amp;frv=74b92debb2557057"><link rel="stylesheet" href="{{asset "built/faith-ask-workspace.min.css"}}&amp;frv=6245ada781de78e0"><script defer src="{{asset "js/port/ask-store.js"}}&amp;frv=adef8dbf17b627ad"></script><script src="{{asset "js/page/faith-ask-config.js"}}&amp;frv=ccd1c7702c51c000"></script><script defer src="{{asset "js/port/ask-workspace.js"}}&amp;frv=4097cdacb6681705"></script><script src="{{asset "js/port/research-data.js"}}&amp;frv=7a8a8dc3e166283a"></script><script src="{{asset "js/port/research-notebook.js"}}&amp;frv=c5faba0179c5d5db"></script>
 {{!-- Our colour, loaded last so it wins; then the offsets that start
      this page under our masthead. Keep both last. --}}
-<link rel="stylesheet" href="{{asset "css/faith-port-reader-skin.css"}}&amp;frv=3a29abe96e9e253f">
+<link rel="stylesheet" href="{{asset "css/faith-port-reader-skin.css"}}&amp;frv=0bc5477d6d82622e">
 <link rel="stylesheet" href="{{asset "css/faith-port-surfaces.css"}}&amp;frv=7e958aba97002376">
 {{/contentFor}}
 
@@ -52,7 +52,7 @@
      and what did they say about it". The two link to each other. --}}
 <script src="{{asset "js/page/faith-port-surface-boot.js"}}&amp;frv=c6ea6e388eea3f2a" data-body-class="research-page"></script>
 <script src="{{asset "js/port/bible.in02.js"}}&amp;frv=d8b85f9e53267406"></script>
-<script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
+<script src="{{asset "js/page/faith-tfr-rail.js"}}&amp;frv=a965f81eca712f3e" defer></script>
 <script src="{{asset "js/port/scripture-tools.js"}}&amp;frv=2bc199fc13bb8f71"></script>
 <link rel="stylesheet" href="{{asset "css/port/verse-research.css"}}&amp;frv=0eb817045094dba0">
 <script src="{{asset "js/port/verse-research.js"}}&amp;frv=3dd7f67d56bd4bf9"></script>
@@ -65,4 +65,4 @@
 <script src="{{asset "js/port/bible.in04.js"}}&amp;frv=8d00fd258d7820ab"></script>
 {{!-- How the library reads the book, the chapter and each verse: cards, readings with
      their pages, passages read with it, commentaries; from v1/enrich on the library worker. --}}
-<link rel="stylesheet" href="{{asset "css/port/library-notes.css"}}"><script defer src="{{asset "js/page/faith-port-bible-notes.js"}}"></script>
+<link rel="stylesheet" href="{{asset "css/port/library-notes.css"}}&amp;frv=31ce1a079ef8a5e8"><script defer src="{{asset "js/page/faith-port-bible-notes.js"}}&amp;frv=af15ed9e5905a9f9"></script>

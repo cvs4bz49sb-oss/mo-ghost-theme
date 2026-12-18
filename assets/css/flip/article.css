@@ -85,8 +85,8 @@ html.flip-2027 body.post-template .ah-page .ah-sub .meta-author-sub { all: unset
 html.flip-2027 body.post-template .ah-page .ah-sub .meta-author-sub + .ah-date::before { content: " \00B7  " }
 html.flip-2027 body.post-template .ah-page .ah-read { white-space: nowrap }
 html.flip-2027 body.post-template .ah-page .ah-read::before { content: " \00B7  " }
-@media (min-width: 841px) { html.flip-2027 body.post-template .ah-page .ah-read { display: none } }
-@media (max-width: 840px) {
+@media (min-width: 720px) { html.flip-2027 body.post-template .ah-page .ah-read { display: none } }
+@media (max-width: 719px) {
   html.flip-2027 body.post-template .ah-page .ah-sub .meta-author-sub { display: block }
   html.flip-2027 body.post-template .ah-page .ah-sub .meta-author-sub + .ah-date::before { content: none }
 }
@@ -116,7 +116,7 @@ html.flip-2027 body.post-template .ah-page .ah-acts {
   display: flex; align-items: center; gap: 18px; box-sizing: border-box; max-width: 640px; margin: 26px auto 0; padding: 13px 0;
   border-top: 1px solid var(--ah-rule); border-bottom: 1px solid var(--ah-rule); color: var(--ah-mute)
 }
-@media (max-width: 840px) { html.flip-2027 body.post-template .ah-page .ah-acts { margin-left: 24px; margin-right: 24px } }
+@media (max-width: 719px) { html.flip-2027 body.post-template .ah-page .ah-acts { margin-left: 24px; margin-right: 24px } }
 html.flip-2027 body.post-template .ah-page .ah-acts .article-audio { display: flex; margin: 0 }
 html.flip-2027 body.post-template .ah-page .ah-act {
   position: relative; display: inline-flex; align-items: center; gap: 7px; width: auto; height: auto; min-height: 44px; margin: 0; padding: 0;
@@ -158,7 +158,7 @@ html.flip-2027[data-theme="dark"] body.post-template .site-header .brand-logo { 
 html.flip-2027[data-theme="dark"] body.post-template .site-header :is(.nav-dropdown-toggle, .sign-in, .sign-out, .nav-search) { color: #E6DDD0 }
 html.flip-2027[data-theme="dark"] body.post-template .site-header :is(.nav-dropdown-toggle, .sign-in, .sign-out, .nav-search):hover { color: #EE7D51 }
 html.flip-2027[data-theme="dark"] body.post-template .site-header .nav-toggle-bar { background: #E6DDD0 }
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027[data-theme="dark"] body.post-template { --ae-bg: #161210; --ae-text: #E6DDD0; --ae-muted: #A2958A; --ae-hair: rgba(241, 233, 221, .14); --ae-mat: #211C19; --ae-mat-line: rgba(241, 233, 221, .12) }
 }
 
@@ -168,7 +168,7 @@ html.flip-2027 body.post-template .article-body .article-content > p.ah-first::f
   float: left; margin: 0; padding: .06em .09em 0 0; color: inherit; font: 400 4.1em/.78 "IM Fell Great Primer", Georgia, serif
 }
 
-@media (min-width: 841px) {
+@media (min-width: 720px) {
   html.flip-2027 body.post-template .ah-page .ah { padding: 30px 0 92px }
   html.flip-2027 body.post-template .ah-page .ah-in { padding-left: 48px; padding-right: 48px }
   html.flip-2027 body.post-template .ah-page .ah-spires { width: 360px; right: 40px }
@@ -197,7 +197,7 @@ html.flip-2027 body.post-template .article-body .article-content > p.ah-first::f
    its edges dissolving into that copy, which fades into the dark band. Covers show whole and clear of the headline
    (Ian, Dec 9: "make it automatic for book reviews", "shift the image to the right", then "make the image bigger
    and blend it more subtly"). */
-@media (min-width: 841px) {
+@media (min-width: 720px) {
   html.flip-2027 body.post-template .ah-page .ah { display: flex; flex-direction: column; box-sizing: border-box; min-height: calc(100svh - 85px) }
   html.flip-2027 body.post-template .ah-page .ah::after { z-index: 3 }
   html.flip-2027 body.post-template .ah-page .ah-in { display: flex; flex-direction: column; flex: 1 0 auto; width: 100% }
@@ -241,7 +241,7 @@ html.flip-2027 body.post-template .article-body .article-content > p.ah-first::f
 /* Phones: the same full-width image and dense gradient as desktop (Ian, Dec 9: "I want the same full width dense
    gradient on mobile"). Photos fill the band, dark from the foot, the headline block low over the darkest part. Book
    reviews and #cover posts get the same (Ian, Dec 10: "Don't do the book thing on mobile. Just make it like the rest"). */
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) { display: flex; flex-direction: column }
   html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig)::after { z-index: 3 }
   html.flip-2027 body.post-template .ah-page .ah:has(.ah-fig) .ah-spires { z-index: 2 }
@@ -322,7 +322,7 @@ html.flip-2027 body .mo-player .mo-player-return { z-index: 2; border: 1px solid
 /* Follow-along line in the band's terra. */
 html.flip-2027 body.post-template .article-content.is-following-along [data-mo-follow]::after { background: var(--ah-terra, #C1593C) }
 html.flip-2027[data-theme="dark"] body.post-template .article-content.is-following-along [data-mo-follow]::after { background: #EE7D51 }
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027 body .mo-player.app-pb { border-radius: 12px 12px 0 0 }
   html.flip-2027 body .mo-player .mo-player-title { font-size: 17px; line-height: 1.2 }
   html.flip-2027 body .mo-player .mo-player-byline { margin-top: 4px; font-size: 10px }
@@ -339,11 +339,11 @@ html.flip-2027[data-theme="dark"] body.post-template .article-content.is-followi
 html.flip-2027 body.post-template .ah-page .ah-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; box-sizing: border-box; max-width: 640px; margin: 22px auto 0; padding: 4px 0 }
 html.flip-2027 body.post-template .ah-page .ah-buy[hidden] { display: none }
 html.flip-2027 body.post-template .ah-page .ah-buy:not([hidden]) + .ah-acts { margin-top: 0 }
-@media (max-width: 840px) { html.flip-2027 body.post-template .ah-page .ah-buy { margin-left: 24px; margin-right: 24px } }
+@media (max-width: 719px) { html.flip-2027 body.post-template .ah-page .ah-buy { margin-left: 24px; margin-right: 24px } }
 /* Phones: Share Essay on its own line under the action row, in its type, no rules of its own. Hidden on desktop,
    where the share rail sits beside the essay. */
 html.flip-2027 body.post-template .ah-page .ah-share { display: none }
-@media (max-width: 840px) { html.flip-2027 body.post-template .ah-page .ah-share { display: flex; box-sizing: border-box; margin: 0 24px; padding: 4px 0 } }
+@media (max-width: 719px) { html.flip-2027 body.post-template .ah-page .ah-share { display: flex; box-sizing: border-box; margin: 0 24px; padding: 4px 0 } }
 /* The Share Essay sheet: the share rail's circles, each with its name, one per row. */
 html.flip-2027 body.post-template .ah-share-sheet .ah-share-list { display: grid; gap: 4px }
 html.flip-2027 body.post-template .ah-share-sheet .ah-share-opt {

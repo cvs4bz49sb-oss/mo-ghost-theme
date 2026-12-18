@@ -28,7 +28,7 @@ html.flip-2027 .pg27 .eb-art .lib-ecover { box-shadow: 0 0 0 6px rgba(241, 233, 
 html.flip-2027 .pg27 .eb-art:has(.lib-ecover--sand)::before { background: #D9C6A7 }
 html.flip-2027 .pg27 .eb-art:has(.lib-ecover--cream)::before { background: #F1E0C9 }
 html.flip-2027 .pg27 .eb-art:has(.lib-ecover--dark)::before { background: #8A6A55 }
-@media (min-width: 841px) {
+@media (min-width: 720px) {
   html.flip-2027 .pg27 .eb-band-in { grid-template-columns: minmax(0, 1fr) auto; gap: 64px }
   html.flip-2027 .pg27 .eb-band { padding-bottom: clamp(176px, 19vw, 250px) }
   html.flip-2027 .pg27 .eb-art { justify-self: end; width: 240px; margin: 6px 48px 6px 6px }

@@ -456,9 +456,9 @@ html[data-theme="dark"] .dlr-verse-card {
   .dlr-page .dlm-hero { margin: 0 calc(50% - 50vw); }
 }
 
-/* Desktop: app-pages.css sets the shared header and the mockup's face for 840px
+/* Desktop: app-pages.css sets the shared header and the mockup's face for 719px
    and below only, so the same values are given here. The wide photo, not the tall one. */
-@media (min-width: 841px) {
+@media (min-width: 720px) {
   .dlr-page.dlr-page, .dlr-gate.dlr-gate { --font-body: "Source Serif 4", "Source Serif Pro", Georgia, serif; }
   .app-hero.dlm-hero {
     --app-photo: url("../images/daily-liturgy-advent-hero-1600.jpg");

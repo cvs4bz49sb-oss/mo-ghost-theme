@@ -1,6 +1,6 @@
 /*
  * Folding phones. Classes come from js/boot/duo-boot.js: duo-wide and duo-tall (open),
- * duo-cover and duo-slim (closed), duo-fold (half folded). Layouts are the site's own;
+ * duo-cover and duo-slim (closed), duo-fold (half folded). duo-side is a tablet held sideways. Layouts are the site's own;
  * these rules only fit the menus to a short screen and place a second page beside the first.
  */
 
@@ -31,7 +31,11 @@ html.duo-b { --mo-mast: 0px !important; --flip-head: 0px !important; }
 html.duo-open .duo-shell { display: block; }
 html.duo-open:not(.duo-two, .duo-whole) .duo-shell { inset: 50% 0 0; }
 html.duo-two .duo-shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+/* A tablet: the page keeps its full design (720px and up), the reference takes the rest. */
+html.duo-side.duo-two .duo-shell { grid-template-columns: minmax(720px, 3fr) minmax(0, 2fr); }
 html:is(.duo-two, .duo-whole), html:is(.duo-two, .duo-whole) body { overflow: hidden; }
+/* The page's own audio bar sits above the panes (z-index 1090); its sound shows in the panes' player bar instead. */
+html:is(.duo-two, .duo-whole) .mo-player { visibility: hidden; }
 .duo-first { display: none; opacity: 0; transition: opacity .22s ease-out; }
 .duo-first.is-in { opacity: 1; }
 html.duo-two .duo-first { display: block; min-height: 0; }

@@ -11,9 +11,9 @@
  * icons, the Mere O Digest end card, Read Next) shows only here.
  *
  * post.hbs links it after screen.min.css. Equal specificity wins here.
- * Desktop (841px and up) never sees any of it.
+ * Desktop (720px and up) never sees any of it.
  */
-@media (max-width: 840px) {
+@media (max-width: 719px) {
 
   /* Mockup tokens, light and dark (.screen and .screen.dark). */
   body.post-template {
@@ -696,8 +696,8 @@
   html[data-theme="dark"] body.post-template .article-content > p:first-of-type::first-letter { color: var(--ae-link); }
 }
 
-/* ---------- iPad and other tablets (.hw-ipad): a 640px column under the full-width header ---------- */
-@media (min-width: 641px) and (max-width: 840px) {
+/* ---------- Narrow windows, 641 to 719px (an iPad in Split View): a 640px column under the full-width header ---------- */
+@media (min-width: 641px) and (max-width: 719px) {
   body.post-template .article-feature-img {
     max-width: 640px;
     margin: -72px auto 0;

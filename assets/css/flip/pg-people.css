@@ -80,7 +80,7 @@ html.flip-2027 .pp-top .pp-role .meta-author-sub { margin: 0 0 16px; color: rgba
 html.flip-2027 .pp-top .pp-name { max-width: 18ch; margin: 0; font-size: clamp(44px, 5.2vw, 76px) }
 html.flip-2027 .pp-top .pp-bio { max-width: 56ch; margin-top: 20px; font-size: 18px; line-height: 1.6 }
 
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027 .pp-top .pp-hero-in { grid-template-columns: minmax(0, 1fr); gap: 24px }
   html.flip-2027 .pp-top .pp-face { width: 104px; height: 104px; padding: 4px }
   html.flip-2027 .pp-top .pp-ini { line-height: 104px }
@@ -113,7 +113,7 @@ html.flip-2027 .pp-list .pagination a { color: var(--pg-clay) }
 html.flip-2027 .pp-list .pagination a:hover { color: var(--pg-clay-dk) }
 html.flip-2027 .pp-list .pagination .pagination-current { color: var(--pg-ink); font: 400 15px/1.3 var(--pg-serif); font-style: normal; letter-spacing: 0 }
 
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027 .pp-list .week-grid { grid-template-columns: minmax(0, 1fr) }
   html.flip-2027 .pp-list .week-grid::before { display: none }
   html.flip-2027 .pp-list .entry { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; padding: 26px 0 }

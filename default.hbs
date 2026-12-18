@@ -105,9 +105,9 @@
     <script src="{{asset "js/page/faith-site-theme.js"}}&amp;frv=908938b20b808b3c"></script>
     <link rel="stylesheet" href="{{asset "css/faith-site-theme.css"}}&amp;frv=0f20fdb4cbab780f">
     {{!-- Mobile page treatments shared by every tab (dark photo header). Each page links its own app-<page>.css. --}}
-    <link rel="stylesheet" href="{{asset "css/app-pages.css"}}&amp;frv=ab45d073bd627763">
-    {{!-- Mobile header, menu, Home Screen strip and install sheet from the approved mockup (840px and below). --}}
-    <link rel="stylesheet" href="{{asset "css/app-chrome.css"}}&amp;frv=4217b9e5a273ff4a">
+    <link rel="stylesheet" href="{{asset "css/app-pages.css"}}&amp;frv=f65467d031922eb4">
+    {{!-- Mobile header, menu, Home Screen strip and install sheet from the approved mockup (719px and below). --}}
+    <link rel="stylesheet" href="{{asset "css/app-chrome.css"}}&amp;frv=121042e753ac9535">
     <meta name="theme-color" content="#1d1b18">
     {{> "duo"}}
     {{!-- Home Screen install: manifest for Android and desktop, Apple tags for iOS. --}}
@@ -123,9 +123,9 @@
     <link rel="dns-prefetch" href="https://plausible.io" />
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=IM+Fell+Great+Primer:ital@0;1&family=Source+Serif+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
     {{!-- Phones and tablets set body text in Source Serif 4, as the approved mobile mockup does (app-pages.css). The media query keeps desktop from loading it. --}}
-    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" media="(max-width: 840px)" />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" media="(max-width: 719px)" />
 
-    <link rel="stylesheet" type="text/css" href="{{asset "built/screen.min.css"}}&amp;frv=1a802133a1134a91" />
+    <link rel="stylesheet" type="text/css" href="{{asset "built/screen.min.css"}}&amp;frv=939eaa90d4eaefe3" />
     {{!-- The Faith Received, split out of screen.css so contributors can
          own it without write access to the shared stylesheet. Loaded
          AFTER screen.min.css so its rules keep the cascade position they
@@ -138,8 +138,8 @@
     {{!-- The January 1, 2027 redesign switch (STAFF-SWITCH.md in MOCA). boot.js sets the staff choice before paint. --}}
     {{#> flip/new}}
     <link rel="stylesheet" href="/assets/css/flip/base.css?v=bd5c8289960659d1">
-    <script src="{{asset "js/flip/head.js"}}" defer></script>
-    {{#match @custom.flip_2027 "Staff preview"}}<script src="{{asset "js/flip/boot.js"}}"></script>{{/match}}
+    <script src="{{asset "js/flip/head.js"}}&amp;frv=20a2ffa4b0098966" defer></script>
+    {{#match @custom.flip_2027 "Staff preview"}}<script src="{{asset "js/flip/boot.js"}}&amp;frv=b888af465e44a78c"></script>{{/match}}
     <script src="/assets/js/flip/theme-color.js?v=4829ca725d28b174"></script>
     {{/flip/new}}
 
@@ -335,6 +335,8 @@
     <link rel="icon" type="image/svg+xml" href="{{asset "images/mo-favicon.svg"}}" />
     <link rel="icon" type="image/png" sizes="48x48" href="{{asset "images/mo-favicon-48.png"}}" />
     <link rel="apple-touch-icon" href="{{asset "images/app/icon-180.png"}}" />
+    {{!-- Tablets: the full design fitted to a finger. Last, so its few rules win; a mouse never loads it. --}}
+    <link rel="stylesheet" href="{{asset "css/tablet.css"}}&amp;frv=aefffb2af16e1abe" media="(pointer: coarse) and (min-width: 720px)">
 </head>
 <body class="{{body_class}}"
       {{#if @custom.podcast_feed_url}}data-podcast-feed-url="{{@custom.podcast_feed_url}}"{{/if}}
@@ -463,10 +465,10 @@
     {{!-- Nav dropdowns loaded here (after header + mobile-nav are in
          the DOM but before {{{body}}} paints) to prevent the flat-nav
          items from visibly popping into grouped dropdowns. --}}
-    <script src="{{asset "js/nav-dropdowns.js"}}"></script>
+    <script src="{{asset "js/nav-dropdowns.js"}}&amp;frv=1a5c9e7ee0fa9e35"></script>
     {{!-- Before header-behaviors.js: that script binds close-on-tap to the
          drawer's links as it loads, and nav-mega.js rebuilds them. --}}
-    <script src="{{asset "js/nav-mega.js"}}"></script>
+    <script src="{{asset "js/nav-mega.js"}}&amp;frv=b4c503afbe7afc05"></script>
 
     {{!-- Header behaviors loaded here (after header + mobile-nav are
          in the DOM but before {{{body}}} paints). The syncOffset()
@@ -476,7 +478,7 @@
          (under the header) and then jumps down when the footer
          scripts execute — visible as the "everything shifts up then
          back down" pop-in. --}}
-    <script src="{{asset "js/boot/header-behaviors.js"}}&amp;frv=a9404138cecf90d3"></script>
+    <script src="{{asset "js/boot/header-behaviors.js"}}&amp;frv=d18deb8fbd47eb73"></script>
 
     {{> "app-install"}}
 
@@ -579,14 +581,14 @@
         <button type="button" data-flip-choice="old">Old</button>
         <button type="button" data-flip-choice="new">New</button>
     </div>
-    <script src="{{asset "js/flip/toggle.js"}}" defer></script>
+    <script src="{{asset "js/flip/toggle.js"}}&amp;frv=1908855f903e964f" defer></script>
     {{/match}}{{/flip/new}}
     {{> "year-end-bar"}}
     <script src="{{asset "built/site.min.js"}}&amp;frv=67123556e90e5b4e"></script>
-    <script src="{{asset "js/page/bookshop-affiliate.js"}}" defer></script>
-    <script src="{{asset "js/page/eoy-track-v2.js"}}"></script>
-    <script src="{{asset "js/page/eoy-bar-v3.js"}}"></script>
-    <script src="{{asset "js/page/eoy-meter-v2.js"}}"></script>
+    <script src="{{asset "js/page/bookshop-affiliate.js"}}&amp;frv=5e0ba78b0c21d868" defer></script>
+    <script src="{{asset "js/page/eoy-track-v2.js"}}&amp;frv=47e7753b1f918016"></script>
+    <script src="{{asset "js/page/eoy-bar-v3.js"}}&amp;frv=6cb3b9ffcb73cba1"></script>
+    <script src="{{asset "js/page/eoy-meter-v2.js"}}&amp;frv=9cdb753ce52bbf73"></script>
     {{ghost_foot}}
 </body>
 </html>

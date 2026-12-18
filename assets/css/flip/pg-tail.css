@@ -61,7 +61,7 @@ html.flip-2027 .pg27 :is(.sp-tile-essay-image, .sp-show-cover, .sp-essay-image, 
 html.flip-2027 .pg27 :is(.sp-tile-essay-image, .sp-show-cover, .sp-essay-image, .sp-match-image) img { border-radius: 3px }
 html.flip-2027 .pg27 .sp-show { background: transparent; border-color: var(--pg-line) }
 html.flip-2027 .pg27 .sp-year:hover .sp-year-bar { background: var(--pg-clay) }
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027 .pg27 .sp-title { font-size: clamp(38px, 10vw, 48px); margin-bottom: 18px }
 }
 
@@ -85,7 +85,7 @@ html.flip-2027 .pg27 :is(.contact-page-headline, .privacy-headline, .sponsorship
 }
 html.flip-2027 .pg27 :is(.contact-page-sub, .privacy-sub, .sponsorship-sub) { max-width: 40ch; margin: 0; color: rgba(243, 235, 224, .74); font: 400 20px/1.55 var(--pg-serif) }
 html.flip-2027 .pg27 :is(.contact-page-hero, .privacy-hero, .sponsorship-hero, .store-hero) .container { text-align: left }
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027 .pg27 :is(.contact-page-headline, .privacy-headline, .sponsorship-headline) { font-size: clamp(42px, 11vw, 56px); margin-bottom: 18px }
   html.flip-2027 .pg27 :is(.contact-page-sub, .privacy-sub, .sponsorship-sub) { font-size: 18px }
 }
@@ -106,7 +106,7 @@ html.flip-2027 .pg27 :is(.listen-hero, .pg-band, .org-hero)::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 html.flip-2027 .pg27 :is(.listen-hero, .pg-band, .org-hero) > * { position: relative; z-index: 1 }
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027 .pg27 :is(.listen-hero, .pg-band, .org-hero)::before { right: 14px; width: 150px; height: 118px }
 }
 
@@ -124,7 +124,7 @@ html.flip-2027 .pg27 .listen-show-t { font: 400 28px/1.1 var(--pg-fell) }
 html.flip-2027 .pg27 .listen-show-d { color: var(--pg-mute) }
 html.flip-2027 .pg27 :is(.listen-fallback, .listen-ep) { border-top-color: var(--pg-line) }
 html.flip-2027 .pg27 .listen-ep:hover .listen-play { background: var(--pg-clay); border-color: var(--pg-clay); color: #FFF8F0 }
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027 .pg27 .listen-hero { padding: 36px 0 100px }
   html.flip-2027 .pg27 .listen-hero .app-t { font-size: clamp(40px, 11vw, 52px) }
 }
@@ -167,7 +167,7 @@ html.flip-2027 .pg27 .error-numeral { margin: 0 0 22px; color: rgba(243, 235, 22
 html.flip-2027 .pg27 .error-title { max-width: 18ch; margin: 0 0 24px; color: var(--pg-band-ink); font: 400 clamp(44px, 5.6vw, 76px)/1.02 var(--pg-fell); letter-spacing: -.01em; text-wrap: balance }
 html.flip-2027 .pg27 .error-message { max-width: 44ch; color: rgba(243, 235, 224, .74); font: 400 20px/1.55 var(--pg-serif) }
 html.flip-2027 .pg27 .error-section .hero-ctas { justify-content: flex-start !important }
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027 .pg27 .error-section { padding: 48px 0 120px }
   html.flip-2027 .pg27 .error-title { font-size: clamp(38px, 10vw, 50px) }
   html.flip-2027 .pg27 .error-message { font-size: 18px }
@@ -196,7 +196,7 @@ html.flip-2027 .pg27.membership-support .page-hero-headline:not(.page-hero-headl
 html.flip-2027 .pg27.membership-support .page-hero-sub:not(.page-hero-sub--dark) { max-width: 44ch; color: rgba(243, 235, 224, .74); font: 400 19px/1.55 var(--pg-serif) }
 html.flip-2027 .pg27.membership-support .page-hero-sub a { color: var(--pg-band-ink) }
 html.flip-2027 .pg27.membership-support .page-hero .btn:not(.btn-solid):not(.btn-primary) { color: var(--pg-band-ink); background: transparent; box-shadow: inset 0 0 0 1px rgba(243, 235, 224, .45) }
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027 .pg27.membership-support .page-hero { padding: 44px 0 108px }
   html.flip-2027 .pg27.membership-support .page-hero::before { right: 14px; width: 150px; height: 118px }
   html.flip-2027 .pg27.membership-support .page-hero-headline:not(.page-hero-headline--dark) { font-size: clamp(40px, 10.5vw, 54px) }
@@ -247,7 +247,7 @@ html.flip-2027 .pg27 .org-hero .org-eyebrow span[aria-hidden] { display: none }
 html.flip-2027 .pg27 .org-hero .org-eyebrow { color: rgba(243, 235, 224, .6) }
 html.flip-2027 .pg27 .org-hero__title { color: var(--pg-band-ink); font-size: clamp(44px, 5.4vw, 68px); line-height: 1.04; letter-spacing: -.01em }
 html.flip-2027 .pg27 .org-hero__sub { color: rgba(243, 235, 224, .74) }
-@media (max-width: 840px) { html.flip-2027 .pg27 .org-hero { padding: 44px 0 108px } html.flip-2027 .pg27 .org-hero__title { font-size: clamp(38px, 10vw, 50px) } }
+@media (max-width: 719px) { html.flip-2027 .pg27 .org-hero { padding: 44px 0 108px } html.flip-2027 .pg27 .org-hero__title { font-size: clamp(38px, 10vw, 50px) } }
 
 /* ---- Year-end (/year-end/): pages.css does the band; the ways to give keep one clay button, the rest outlined. - */
 html.flip-2027 .pg27 .eoy-way-btn { background: transparent; color: var(--pg-ink); box-shadow: inset 0 0 0 1px rgba(45, 41, 39, .4) }

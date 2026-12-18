@@ -11,7 +11,7 @@
 {{!-- The family identity the engine reads before it starts, and our
      masthead's height as --mo-head, so anything fixed can sit under it.
      Same two jobs as on the ported reader; must load first. --}}
-<script src="{{asset "js/page/faith-port-read-boot.js"}}&amp;frv=b21c9bfa1961da14"></script>
+<script src="{{asset "js/page/faith-port-read-boot.js"}}&amp;frv=f822b2df69c02768"></script>
 {{!-- Nothing in this port goes to Vercel Blob (owner 2026-09-10); any
      Blob address that arrives inside data is rebased onto the library
      worker at the fetch boundary. Before any module that can fetch. --}}
@@ -24,10 +24,10 @@
 <link rel="stylesheet" href="{{asset "css/port/shelf-constellations.css"}}&amp;frv=4810b0739b0fa607"><script src="{{asset "js/port/shelf-constellations.js"}}&amp;frv=a77e61bfe2fa2bc2"></script>
 <script src="{{asset "js/port/research-tools.js"}}&amp;frv=cc06d56d5f953a58"></script>
 <script src="{{asset "js/port/scripture-tools.js"}}&amp;frv=2bc199fc13bb8f71"></script>
-<script src="{{asset "js/port/web.in01.js"}}&amp;frv=ee6de72d22f48fe7"></script><link rel="stylesheet" href="{{asset "css/port/fr-reading-system.css"}}&amp;frv=74b92debb2557057"><link rel="stylesheet" href="{{asset "built/faith-ask-workspace.min.css"}}&amp;frv=6245ada781de78e0">{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-ask.css"}}&amp;frv=5f291a9efaa20d2e">{{/flip/new}}<script defer src="{{asset "js/port/ask-store.js"}}&amp;frv=adef8dbf17b627ad"></script><script src="{{asset "js/page/faith-ask-config.js"}}&amp;frv=ccd1c7702c51c000"></script><script defer src="{{asset "js/port/ask-workspace.js"}}&amp;frv=4097cdacb6681705"></script><script src="{{asset "js/port/research-data.js"}}&amp;frv=7a8a8dc3e166283a"></script><script src="{{asset "js/port/research-notebook.js"}}&amp;frv=c5faba0179c5d5db"></script><script src="{{asset "js/port/pld-reading.js"}}&amp;frv=42310bb7ef661c18"></script><script src="{{asset "js/port/connection-evidence.js"}}&amp;frv=417b2f2e046ac288"></script><link rel="stylesheet" href="{{asset "css/port/connection-evidence.css"}}&amp;frv=62ef89e4148c2cda">
+<script src="{{asset "js/port/web.in01.js"}}&amp;frv=ee6de72d22f48fe7"></script><link rel="stylesheet" href="{{asset "css/port/fr-reading-system.css"}}&amp;frv=74b92debb2557057"><link rel="stylesheet" href="{{asset "built/faith-ask-workspace.min.css"}}&amp;frv=6245ada781de78e0">{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-ask.css"}}&amp;frv=0bd88e45efe779d0">{{/flip/new}}<script defer src="{{asset "js/port/ask-store.js"}}&amp;frv=adef8dbf17b627ad"></script><script src="{{asset "js/page/faith-ask-config.js"}}&amp;frv=ccd1c7702c51c000"></script><script defer src="{{asset "js/port/ask-workspace.js"}}&amp;frv=4097cdacb6681705"></script><script src="{{asset "js/port/research-data.js"}}&amp;frv=7a8a8dc3e166283a"></script><script src="{{asset "js/port/research-notebook.js"}}&amp;frv=c5faba0179c5d5db"></script><script src="{{asset "js/port/pld-reading.js"}}&amp;frv=832d4822a5c1c487"></script><script src="{{asset "js/port/connection-evidence.js"}}&amp;frv=417b2f2e046ac288"></script><link rel="stylesheet" href="{{asset "css/port/connection-evidence.css"}}&amp;frv=62ef89e4148c2cda">
 {{!-- Our colour, loaded last so it wins; then the offsets that start
      this page under our masthead. Keep both last. --}}
-<link rel="stylesheet" href="{{asset "css/faith-port-reader-skin.css"}}&amp;frv=3a29abe96e9e253f">
+<link rel="stylesheet" href="{{asset "css/faith-port-reader-skin.css"}}&amp;frv=0bc5477d6d82622e">
 <link rel="stylesheet" href="{{asset "css/faith-port-surfaces.css"}}&amp;frv=7e958aba97002376">
 {{/if}}
 {{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-tools.css"}}&amp;frv=e3774a5e7fd8aec2"><link rel="stylesheet" href="{{asset "css/flip/tfr-research.css"}}&amp;frv=fc0bb49521cb9146">{{/flip/new}}
@@ -66,7 +66,7 @@
 
      The rail sits outside the condition, one instance, so a signed-out
      reader still has the rest of the library. --}}
-<script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
+<script src="{{asset "js/page/faith-tfr-rail.js"}}&amp;frv=a965f81eca712f3e" defer></script>
 {{#if @member}}
 <script src="{{asset "js/page/faith-port-surface-boot.js"}}&amp;frv=c6ea6e388eea3f2a" data-body-class="web-page" data-view="browse"></script>
 <!-- THESIS: A citation atlas for finding relationships and reading their evidence.

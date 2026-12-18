@@ -71,23 +71,23 @@
             integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"
             crossorigin="anonymous"></script>
 
-    <script src="{{asset "js/page/digest-bootstrap.js"}}"></script>
-    <script src="{{asset "js/digest/tweaks-panel.js"}}"></script>
-    <script src="{{asset "js/digest/email-template-v2.js"}}"></script>
+    <script src="{{asset "js/page/digest-bootstrap.js"}}&amp;frv=3672a1c09c673a2a"></script>
+    <script src="{{asset "js/digest/tweaks-panel.js"}}&amp;frv=3f7b70814a6f67de"></script>
+    <script src="{{asset "js/digest/email-template-v2.js"}}&amp;frv=dc8c374a60f049a7"></script>
     {{!-- -v2 is a cache-buster. The CDN keys on path and ignores the ?v= that
           {{asset}} appends, so a redeployed file keeps serving stale bytes for
           about a week. Renaming is what ships a change; keep this in step with
           SOURCES in scripts/build-digest.mjs. --}}
-    <script src="{{asset "js/digest/content-editor-v2.js"}}"></script>
-    <script src="{{asset "js/digest/export-html.js"}}"></script>
-    <script src="{{asset "js/digest/kit-push.js"}}"></script>
-    <script src="{{asset "js/admin-auth.js"}}"></script>
+    <script src="{{asset "js/digest/content-editor-v2.js"}}&amp;frv=653a9af7c687f10b"></script>
+    <script src="{{asset "js/digest/export-html.js"}}&amp;frv=957d9c0557d1d49b"></script>
+    <script src="{{asset "js/digest/kit-push.js"}}&amp;frv=d9c6227a58d4f017"></script>
+    <script src="{{asset "js/admin-auth.js"}}&amp;frv=43dce3beba8a9f77"></script>
     {{!-- store-sync must sit between admin-auth.js and app.js: it needs
           window.MOAuth.fetch to exist, and app.js waits on
           window.MODigestStore.ready() before mounting. Builder state lives
           in D1 via mo-admin; localStorage is only a cache. --}}
-    <script src="{{asset "js/digest/store-sync.js"}}"></script>
-    <script src="{{asset "js/digest/app-v2.js"}}"></script>
+    <script src="{{asset "js/digest/store-sync.js"}}&amp;frv=515d5ad813337928"></script>
+    <script src="{{asset "js/digest/app-v2.js"}}&amp;frv=c0e84d19bd3c987e"></script>
 
   {{else}}
     {{> "admin-denied"}}
@@ -95,4 +95,4 @@
 
 </main>
 
-<script src="{{asset "js/admin-sidebar.js"}}"></script>
+<script src="{{asset "js/admin-sidebar.js"}}&amp;frv=68572970575acd6d"></script>

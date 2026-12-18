@@ -206,8 +206,8 @@ html.flip-2027 .hy-np .rate { font-size:13px; font-weight:600; border:1.5px soli
 @media (min-width: 641px) { html.flip-2027.flip-staff .hy-np .container { padding-right:max(28px, min(136px, calc(728px - 50vw))) } }
 @media (max-width: 640px) { html.flip-2027.flip-staff .hy-np .bar { padding-right:116px } }
 
-/* Phones: the Journal band shows below 840px too (the live page keeps it desktop only). */
-@media (max-width: 840px) {
+/* Phones: the Journal band shows below 720px too (the live page keeps it desktop only). */
+@media (max-width: 719px) {
   html.flip-2027 .journal-band.app-desk-only { display:block !important }
 }
 
@@ -231,7 +231,7 @@ html.flip-2027 .hy-np .rate { font-size:13px; font-weight:600; border:1.5px soli
   html.flip-2027 .hy-join-in { grid-template-columns:minmax(0, 1fr) }
   html.flip-2027 .hy-past { grid-template-columns:minmax(0, 1fr) }
 }
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027 .hy-np .container { padding-block:10px }
 }
 @media (max-width: 640px) {

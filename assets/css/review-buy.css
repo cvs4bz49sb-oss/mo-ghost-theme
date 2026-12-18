@@ -31,7 +31,7 @@ html[data-theme="dark"] .review-buy {
   text-underline-offset: 3px;
 }
 .review-buy-link::after { content: " \2197"; }
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   .review-buy { border-top: 0; padding-top: 0; }
 }
 @media (max-width: 640px) {

@@ -37,7 +37,7 @@
   }));
 
   /* Phones: the join bar shows once the hero has scrolled away and while the
-     plans are off screen. It is display:none above 840px. */
+     plans are off screen. It is display:none above 719px. */
   const bar = root.querySelector('[data-fmb-jbar]');
   const hero = root.querySelector('.fmb-top');
   const plans = root.querySelector('#plans');

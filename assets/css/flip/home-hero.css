@@ -1,5 +1,5 @@
 /* Homepage hero and phone What's new, 2027 design (flip). Markup: partials/flip/home/hero.hbs (desktop) and
-   partials/flip/home/whatsnew.hbs (840px and below). Approved by Ian Dec 8 (artifact 3pWoULpib7bAfS3W8g2u39): the live
+   partials/flip/home/whatsnew.hbs (719px and below). Approved by Ian Dec 8 (artifact 3pWoULpib7bAfS3W8g2u39): the live
    hero refined, one set of the badge spires drawn in terra, the same dark ground, grain and faint gradient as the new
    article header. The site header and desktop menu are untouched. Every rule is scoped under html.flip-2027
    (STAFF-SWITCH.md rule 2) and uses its own hh-/hw- class names, so screen.css's .hero and .ae-hero rules never reach it. */
@@ -66,13 +66,13 @@ html.flip-2027 .hh .hh-lat:hover .hh-t { color: #FFFFFF }
 html.flip-2027 .hh .hh-lat:focus-visible { outline: 2px solid var(--hh-orange); outline-offset: 6px }
 
 /* Short desktop screens: keep the whole hero inside one screen at 1536 by 864 and 1280 by 720. */
-@media (max-height: 880px) and (min-width: 841px) {
+@media (max-height: 880px) and (min-width: 720px) {
   html.flip-2027 .hh { padding-top: 56px }
   html.flip-2027 .hh .hh-mis { padding-top: 40px }
   html.flip-2027 .hh .hh-fr img { aspect-ratio: 16 / 8.4 }
   html.flip-2027 .hh .hh-lat { padding-bottom: 44px }
 }
-@media (max-height: 760px) and (min-width: 841px) {
+@media (max-height: 760px) and (min-width: 720px) {
   html.flip-2027 .hh { padding-top: 40px }
   html.flip-2027 .hh .hh-mis { padding-top: 26px }
   html.flip-2027 .hh .hh-hl { margin-top: 18px; font-size: 54px }
@@ -88,15 +88,15 @@ html.flip-2027 .hh .hh-lat:focus-visible { outline: 2px solid var(--hh-orange); 
 
 /* Desktop: the hero fills the screen to the fold, below the 85px site header (Ian, Dec 9). The promise sits in the
    middle of the left column with the spires at its foot, and the latest essay is centred on the right. */
-@media (min-width: 841px) {
+@media (min-width: 720px) {
   html.flip-2027 .hh { display: flex; flex-direction: column; box-sizing: border-box; min-height: calc(100svh - 85px) }
   html.flip-2027 .hh .hh-grid { flex: 1 0 auto; width: 100%; box-sizing: border-box }
   html.flip-2027 .hh .hh-kick { margin-top: auto }
   html.flip-2027 .hh .hh-lat { align-self: center }
 }
 
-/* Phone What's new (inside .ae, 840px and below). Same bleed as the live .ae-hero. */
-@media (max-width: 840px) {
+/* Phone What's new (inside .ae, 719px and below). Same bleed as the live .ae-hero. */
+@media (max-width: 719px) {
   html.flip-2027 .ae .hw { margin: 0 -20px; padding: 26px 20px 150px }
   html.flip-2027 .ae .hw > * { position: relative; z-index: 1 }
   html.flip-2027 .ae .hw .hw-lab { margin: 0 0 0 6px }
@@ -122,6 +122,6 @@ html.flip-2027 .hh .hh-lat:focus-visible { outline: 2px solid var(--hh-orange); 
   html.flip-2027 .ae .hw .hw-tags:has(.card-topic-tag:is([data-tag-slug^="spring-"], [data-tag-slug^="summer-"], [data-tag-slug^="fall-"], [data-tag-slug^="winter-"], [data-tag-slug^="issue-"])) .card-topic-tag[data-tag-slug="journal"] { margin-left: .55em }
   html.flip-2027 .ae .hw .hw-tags:has(.card-topic-tag:is([data-tag-slug^="spring-"], [data-tag-slug^="summer-"], [data-tag-slug^="fall-"], [data-tag-slug^="winter-"], [data-tag-slug^="issue-"])) .card-topic-tag[data-tag-slug="journal"]::before { content: none }
 }
-@media (min-width: 600px) and (max-width: 840px) {
+@media (min-width: 600px) and (max-width: 719px) {
   html.flip-2027 .ae .hw { margin: 0 -40px; padding: 28px 40px 150px }
 }
