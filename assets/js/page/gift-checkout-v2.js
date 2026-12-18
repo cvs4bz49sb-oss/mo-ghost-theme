@@ -28,7 +28,9 @@
   const form = document.querySelector("[data-gift-checkout]");
   if (!form) return;
 
-  const tierId = form.getAttribute("data-gift-tier");
+  // Read at submit: contributor-gift.js swaps in the contributor tier once mo-membership confirms one.
+  const tierId = () => form.getAttribute("data-gift-tier");
+  const contributorGift = () => form.hasAttribute("data-contributor-gift");
 
   // Paid-ad tracking (2026-11-30). An ad links here with ?utm_campaign= and
   // ?utm_content=. The tag is kept for this tab, counted at mo-admin
@@ -167,14 +169,15 @@
 
     const body = {
       identity: null,
-      metadata: { requestSrc: "year-end-gift" },
+      metadata: { requestSrc: contributorGift() ? "contributor-gift" : "year-end-gift" },
       type: "gift",
-      tierId,
+      tierId: tierId(),
       duration,
       deliveryMethod: delivery,
       cancelUrl: "",
     };
     const back = new URLSearchParams();
+    if (contributorGift()) back.set("contributor", "");
     if (eoySource) back.set("eoy", eoySource);
     if (adTag) {
       back.set("utm_campaign", adTag.c);

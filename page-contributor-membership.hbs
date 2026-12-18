@@ -21,12 +21,13 @@
     <div class="creator-grid">
       <div class="creator-intro">
         <h1 class="creator-title">Thank you for writing for Mere&nbsp;Orthodoxy</h1>
-        <p>As a contributor, you can redeem two things:</p>
+        <p>As a contributor, you can redeem three things:</p>
         <ul class="creator-list">
           <li>Annual membership for $75 a year instead of $100, for as long as you stay a member</li>
           <li>A gift link of your own, which gives anyone you send it to the same $75 a year</li>
+          <li>Gift memberships at your rate: a year for someone else for $75</li>
         </ul>
-        <p>Both are for annual membership only.</p>
+        <p>All three are for annual membership only.</p>
       </div>
 
       <div class="gather-panel creator-panel" data-contributor-card data-contributor-page aria-live="polite">
@@ -38,6 +39,13 @@
         <div data-contributor-redeemed hidden>
           <h2>Your membership</h2>
           <p data-contributor-rate></p>
+          <div data-contributor-own hidden>
+            <div class="contributor-link">
+              <label class="gather-title" for="contributor-own-link">Your 25% off link. It is for you alone and works once.</label>
+              <input id="contributor-own-link" data-contributor-own-link readonly>
+              <button type="button" data-contributor-copy="own-link">Copy</button>
+            </div>
+          </div>
           <a class="site-form-submit" data-contributor-join hidden>Join for $75 a year</a>
           <button type="button" class="site-form-submit" data-contributor-apply hidden>Use my contributor rate</button>
           {{#unless @member}}<p>Already a member? <a href="#/portal/signin" data-portal="signin">Sign in</a>, then open the link in your email again.</p>{{/unless}}
@@ -46,9 +54,14 @@
           <div class="contributor-link">
             <label class="gather-title" for="contributor-link">Your gift link</label>
             <input id="contributor-link" data-contributor-link readonly>
-            <button type="button" data-contributor-copy>Copy</button>
+            <button type="button" data-contributor-copy="link">Copy</button>
           </div>
           <p data-contributor-gifts hidden></p>
+          <div data-contributor-give hidden>
+            <h2>Give a membership at your rate</h2>
+            <p>Give someone a year with the print journal for $75 instead of $100.</p>
+            <a class="site-form-submit" href="/give/?contributor#gift-form">Give a year for $75</a>
+          </div>
         </div>
       </div>
     </div>
