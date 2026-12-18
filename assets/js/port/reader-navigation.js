@@ -235,9 +235,17 @@ function pageStart(folio,marks){
 // 1885, "(apart from the etymological meaning, which" | "in my opinion is not decisive here)". runsOn is the rule the stacked runs have
 // used since 11-11, now the one rule for both: the words before the turn do not close their sentence and the words after it begin in
 // lower case. Each lane is judged by its own words; a translation may close a sentence its source carries over.
+// (12-18) Never across scripts: a lane that ends in Greek does not run on into Latin, nor Latin into Greek (the Corpus iuris civilis sets a
+// Greek law and its Latin version side by side; the row marks in reader-core.js already refuse such a turn, and this rule serves the
+// stacked runs and the cross-page run continuation, which join by runsOn alone).
+function sameScript(a,b){
+ const sc=s=>{let g=0,l=0;for(const c of s){if(/[\u0370-\u03ff\u1f00-\u1fff]/.test(c))g++;else if(/[A-Za-z\u00c0-\u024f]/.test(c))l++;}return g+l<12?'':(g>l?'gr':'la');};
+ const A=sc(a.slice(-300)),B=sc(b.slice(0,300));
+ return !A||!B||A===B;
+}
 function runsOn(before,after){
  const a=String(before??'').trim(),b=String(after??'').trim();
- return a.length>11&&b.length>11&&!/[.!?…:;)\]"'’”»]\s*$/.test(a)&&/^[a-zà-öø-ÿ]/.test(b);
+ return a.length>11&&b.length>11&&!/[.!?…:;)\]"'’”»]\s*$/.test(a)&&/^[a-zà-öø-ÿ]/.test(b)&&sameScript(a,b);
 }
 // the two paragraphs at a turn inside one lane (a = the lane's cell before the turn, b = the cell that opens the page), when they are
 // plain running text and the lane reads on; otherwise null and the reader keeps the break. Never joined: verse (a paragraph of lines),
