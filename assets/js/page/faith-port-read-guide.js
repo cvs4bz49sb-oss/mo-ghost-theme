@@ -291,8 +291,8 @@
     // a page where nothing opens belongs to the chapter (or title) opened before it: [place, the page it opened on]
     const cont = (page) => { for (const k of keysOf(page)) if (g.cont && g.cont[k]) return g.cont[k]; return null; };
     const name = (w) => (g.works && g.works[w]) || w;
-    const link = (w, p, lv, sure) => `<a href="${there(w, p)}" target="_blank" rel="noopener">${esc(name(w))}, p. ${esc(p)}</a>`
-      + (lv === "t" ? ` <span class="wh-how">at the title</span>` : "") + (sure === false ? ` <span class="wh-how">place not verified</span>` : "");
+    const link = (w, p, lv, sure) => `<a href="${there(w, p)}" target="_blank" rel="noopener">${esc(name(w))}, p. ${esc(p)}</a>${
+      lv === "t" ? ` <span class="wh-how">at the title</span>` : ""}${sure === false ? ` <span class="wh-how">place not verified</span>` : ""}`;
     const row = (a, from) => {
       const e = g.places[a] || {};
       const links = [];
@@ -305,6 +305,9 @@
       const unsure = own && own[3] === false ? ` <span class="wh-how">place not verified</span>` : "";
       return `<li><span class="wh-canon-place">${esc(a)}${e.inc ? ` · <i>${esc(e.inc)}</i>` : ""}${from ? ` <span class="wh-how">continues from ${esc(where(from))}</span>` : ""}${unsure}</span>${links.map((l) => `<span class="wh-canon-link">${l}</span>`).join("")}</li>`;
     };
+    // the guide to the canon law (12-19, owner: the guide on both sites): its own page here (/canon-law), the guides' route on Mere
+    // Orthodoxy; this fold's code runs on both sites, and READ tells them apart
+    const GUIDE = `<p class="wrs-note wh-canon-guide"><a href="${READ.includes("/the-faith-received/") ? "/the-faith-received/guide/?s=canon-law" : "/canon-law"}">The Law of the Church</a>: a guide to the canon law, the Ordinary Gloss and the commentators.</p>`;
     const FIRST = 6;
     let shown = null, all = false;
     function draw(page) {
@@ -313,9 +316,9 @@
       let rows = at(page).map((a) => row(a)).filter(Boolean);
       const c = rows.length ? null : cont(page);
       if (c) rows = [row(c[0], c[1])].filter(Boolean);
-      if (!rows.length) { box.innerHTML = `<p class="wrs-note">No chapter of the canon law is placed on ${esc(where(page))}.</p>`; return; }
+      if (!rows.length) { box.innerHTML = `<p class="wrs-note">No chapter of the canon law is placed on ${esc(where(page))}.</p>${GUIDE}`; return; }
       const cut = all ? rows : rows.slice(0, FIRST);
-      box.innerHTML = `<ul class="wh-cited wh-canon">${cut.join("")}</ul>${cut.length < rows.length ? more(rows.length) : ""}`;
+      box.innerHTML = `<ul class="wh-cited wh-canon">${cut.join("")}</ul>${cut.length < rows.length ? more(rows.length) : ""}${GUIDE}`;
     }
     box.addEventListener("click", (e) => { if (e.target.closest(".wh-pall")) { all = true; const p = shown; shown = null; draw(p); } });
     d.addEventListener("toggle", () => { if (d.open) { shown = null; draw(page); } });

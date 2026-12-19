@@ -77,6 +77,7 @@
 .wh-canon .wh-canon-place i,.wh-canon .wh-canon-place .wh-how{font-weight:400}
 .wh-canon .wh-canon-link{display:block;font-size:14px;color:var(--fg);padding-left:10px}
 .wh-canon .wh-canon-link a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
+.wh-canon-guide a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
 .wh-also{margin:10px 0 0;font:14px/1.6 var(--body,var(--font-body,inherit));color:var(--muted)}
 .wh-also a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
 
