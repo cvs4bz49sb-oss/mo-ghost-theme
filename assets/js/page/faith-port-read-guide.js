@@ -87,7 +87,7 @@
     d.dataset.sec = id;
     if (id in kept ? kept[id] : open) d.open = true;
     // each page fold opens the work page on the tab that holds its whole-work list
-    const desk = id === "cited" || /^page-/.test(id) ? "" : id === "later-page" ? "citedby" : id === "in-index" || /^index-/.test(id) ? "index" : id;
+    const desk = id === "cited" || id === "canon" || /^page-/.test(id) ? "" : id === "later-page" ? "citedby" : id === "in-index" || /^index-/.test(id) ? "index" : id;
     d.innerHTML = `<summary><span class="wh-sum">${esc(title)}</span>${n == null ? "" : `<span class="wh-count">${Number(n).toLocaleString()}</span>`}</summary><div class="wrs-section-body">${body}${desk ? `<a class="wrs-link wh-desk" href="${esc(deskHref(desk))}">${desk === "citedby" && id === "later-page" ? "Every later citation of this work" : "Open on the work page"}</a>` : ""}</div>`;
     remember(d, id);
     return d;
@@ -277,6 +277,54 @@
     return { id: "cited", el: d, count: (p) => at(p).length, draw, reset() { shown = null; all = false; } };
   }
 
+  // THE LAW, THE GLOSS AND THE COMMENTATORS, the page in view (2026-12-18, owner: "connect our whole canonical corpus and the guide"):
+  // v1/canon/guide/<slug>.json (runs/canon_guide_1218), one file for each law text (Gratian, the Liber Extra, the Sext, the Clementines,
+  // the Extravagantes), each Ordinary Gloss volume and each commentator volume. For the page in view: the chapters (or titles) that stand
+  // on it, and for each, where the law, the Gloss and every commentator treat it. A place found at the chapter itself is plain; one
+  // found only at the title (or distinction, or causa) that holds it says "at the title"; a landing the check did not find on its page
+  // says "place not verified". The work in view is not listed for itself.
+  function canonFold(g) {
+    if (!g || !g.pages || !g.places) return null;
+    const d = fold("canon", "The law, the Gloss and the commentators", `<div class="nb-guide-canon"></div>`, true, 0);
+    const box = d.querySelector(".nb-guide-canon");
+    const at = (page) => { const seen = new Set(); return keysOf(page).flatMap((k) => g.pages[k] || []).filter((a) => !seen.has(a) && seen.add(a)); };
+    // a page where nothing opens belongs to the chapter (or title) opened before it: [place, the page it opened on]
+    const cont = (page) => { for (const k of keysOf(page)) if (g.cont && g.cont[k]) return g.cont[k]; return null; };
+    const name = (w) => (g.works && g.works[w]) || w;
+    const link = (w, p, lv, sure) => `<a href="${there(w, p)}" target="_blank" rel="noopener">${esc(name(w))}, p. ${esc(p)}</a>${
+      lv === "t" ? ` <span class="wh-how">at the title</span>` : ""}${sure === false ? ` <span class="wh-how">place not verified</span>` : ""}`;
+    const row = (a, from) => {
+      const e = g.places[a] || {};
+      const links = [];
+      if (e.law && e.law[0] !== slug) links.push(link(e.law[0], e.law[1], "c"));
+      if (e.gloss && e.gloss[0] !== slug) links.push(link(e.gloss[0], e.gloss[1], e.gloss[2], e.gloss[3]));
+      for (const c of e.comm || []) if (c[0] !== slug) links.push(link(c[0], c[1], c[2], c[3]));
+      if (!links.length) return "";
+      // this work's own place for the chapter not verified (a Gloss head whose label the checks could not confirm): said on the place
+      const own = [e.gloss, ...(e.comm || [])].find((x) => x && x[0] === slug);
+      const unsure = own && own[3] === false ? ` <span class="wh-how">place not verified</span>` : "";
+      return `<li><span class="wh-canon-place">${esc(a)}${e.inc ? ` · <i>${esc(e.inc)}</i>` : ""}${from ? ` <span class="wh-how">continues from ${esc(where(from))}</span>` : ""}${unsure}</span>${links.map((l) => `<span class="wh-canon-link">${l}</span>`).join("")}</li>`;
+    };
+    // the guide to the canon law (12-19, owner: the guide on both sites): its own page here (/canon-law), the guides' route on Mere
+    // Orthodoxy; this fold's code runs on both sites, and READ tells them apart
+    const GUIDE = `<p class="wrs-note wh-canon-guide"><a href="${READ.includes("/the-faith-received/") ? "/the-faith-received/guide/?s=canon-law" : "/canon-law"}">The Law of the Church</a>: a guide to the canon law, the Ordinary Gloss and the commentators.</p>`;
+    const FIRST = 6;
+    let shown = null, all = false;
+    function draw(page) {
+      if (!page || !d.open || !railOpen() || page === shown) return;
+      shown = page;
+      let rows = at(page).map((a) => row(a)).filter(Boolean);
+      const c = rows.length ? null : cont(page);
+      if (c) rows = [row(c[0], c[1])].filter(Boolean);
+      if (!rows.length) { box.innerHTML = `<p class="wrs-note">No chapter of the canon law is placed on ${esc(where(page))}.</p>${GUIDE}`; return; }
+      const cut = all ? rows : rows.slice(0, FIRST);
+      box.innerHTML = `<ul class="wh-cited wh-canon">${cut.join("")}</ul>${cut.length < rows.length ? more(rows.length) : ""}${GUIDE}`;
+    }
+    box.addEventListener("click", (e) => { if (e.target.closest(".wh-pall")) { all = true; const p = shown; shown = null; draw(p); } });
+    d.addEventListener("toggle", () => { if (d.open) { shown = null; draw(page); } });
+    return { id: "canon", el: d, count: (p) => at(p).length || (cont(p) ? 1 : 0), draw, reset() { shown = null; all = false; } };
+  }
+
   // LATER READERS, the page in view: the later pages in the library that cite it (v1/enrich/citedby, FRWorkHub.citedBy).
   function laterFold(data) {
     if (!data) return null;
@@ -349,7 +397,8 @@
   async function mount() {
     door();
     if (!HUB) return;
-    const [data, cites, later] = await Promise.all([HUB.guide(slug), getJSON(`${BASE}/v1/enrich/cites/${encodeURIComponent(slug)}.json`), HUB.citedBy ? HUB.citedBy(slug) : null]);
+    const [data, cites, later, canon] = await Promise.all([HUB.guide(slug), getJSON(`${BASE}/v1/enrich/cites/${encodeURIComponent(slug)}.json`), HUB.citedBy ? HUB.citedBy(slug) : null,
+      getJSON(`${BASE}/v1/canon/guide/${encodeURIComponent(slug)}.json`)]);
     const c = HUB.counts(data);
     const guide = document.createElement("div");
     guide.id = "nbWorkGuide";
@@ -357,7 +406,7 @@
     head = group("On this page");
     head.classList.add("wh-group-page");
     guide.appendChild(head);
-    for (const f of [...(FLIP ? kindFolds(data) : [indexFold(data)]), citedFold(cites), laterFold(later)]) {
+    for (const f of [canonFold(canon), ...(FLIP ? kindFolds(data) : [indexFold(data)]), citedFold(cites), laterFold(later)]) {
       if (!f) continue;
       pageFolds.push(f);
       guide.appendChild(f.el);
