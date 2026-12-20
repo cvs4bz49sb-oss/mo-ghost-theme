@@ -1,0 +1,27 @@
+/* The Daily Liturgy reader's light by the hour: js/page/dl-hours.js sets the --dlh-* values and the .dlh class.
+   The hero keeps its fade and photo and gains two layers between them, a tint over the photo and a dim. */
+.dlr-page.dlh {
+  background-image: var(--dlh-ambient);
+  background-repeat: no-repeat;
+}
+.dlr-page.dlh.dlh-clear { background-color: transparent; }
+html body:has(.dlr-page.dlh.dlh-clear) .site-footer { background: transparent; }
+.app-hero.dlm-hero.dlh {
+  background-image:
+    linear-gradient(to bottom, rgb(var(--app-rgb) / 0) 0%, rgb(var(--app-rgb) / 0.6) 30%, rgb(var(--app-rgb)) 54%),
+    var(--dlh-dim),
+    var(--dlh-wash),
+    var(--app-photo);
+  background-blend-mode: normal, normal, soft-light, normal;
+  background-repeat: no-repeat;
+  background-position: center top, center top, center top, var(--app-photo-pos);
+  background-size: 100% 100%, 100% 100%, 100% 100%, var(--app-photo-size, 100% auto);
+}
+@media (min-width: 720px) {
+  .app-hero.dlm-hero.dlh {
+    background-position: center top, center top, center top, center 6%;
+    background-size: 100% 100%, 100% 100%, 100% 100%, cover;
+  }
+}
+.dlm-hero.dlh .dlm-hero-play { background-color: var(--dlh-play); }
+html body .dlr-page.dlh .dlr-scripture { --dlr-glass: var(--dlh-glass); }

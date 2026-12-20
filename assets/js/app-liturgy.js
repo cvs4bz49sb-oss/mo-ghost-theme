@@ -51,19 +51,26 @@
     return null;
   }
 
+  // The hero's second line names the time of day (js/page/dl-hours.js), not the season the title already gives.
+  function partOr(season) {
+    return window.MODlHours ? window.MODlHours.part() : season;
+  }
+
   function warn(err) {
     if (window.console) window.console.warn("Daily Liturgy header:", err);
   }
 
   if (hero.hasAttribute("data-dlm-gate")) {
-    daysReady.then(() => {
-      const d = todayOrLatest();
+    const paintGate = () => {
+      const d = days && todayOrLatest();
       if (!d) return;
       $title.textContent = days[d].title;
-      $season.textContent = `${days[d].season} \u00b7 ${longDate(d)}`;
+      $season.textContent = `${partOr(days[d].season)} \u00b7 ${longDate(d)}`;
       $title.hidden = false;
       $season.hidden = false;
-    }).catch(warn);
+    };
+    daysReady.then(paintGate).catch(warn);
+    document.addEventListener("mo:dl-hours", paintGate);
     return;
   }
 
@@ -80,13 +87,14 @@
     $title.textContent = $srcTitle.textContent;
     const season = $srcSeason.textContent.trim();
     const d = page.getAttribute("data-dlr-date") || (days && todayOrLatest());
-    $season.textContent = d ? `${season} · ${longDate(d)}` : season;
+    $season.textContent = d ? `${partOr(season)} · ${longDate(d)}` : partOr(season);
   }
   const dayObserver = new MutationObserver(paintDay);
   dayObserver.observe($srcTitle, { childList: true, characterData: true, subtree: true });
   dayObserver.observe($srcSeason, { childList: true, characterData: true, subtree: true });
   paintDay();
   daysReady.then(paintDay).catch(warn);
+  document.addEventListener("mo:dl-hours", paintDay);
 
   // ── Scripture starts collapsed ────────────────────────────────
   // The reader saves "expand" or "collapse" only when someone presses one,
