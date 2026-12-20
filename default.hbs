@@ -320,10 +320,13 @@
          proxy instead of plausible.io directly.
 
          Custom events (e.g. "Article Read" on posts) fire via
-         window.plausible(...) on the 'load' event. See post.hbs. --}}
+         window.plausible(...) on the 'load' event. See post.hbs.
+         event-who tags every pageview reader, subscriber or member
+         (comped counts as member); the office town reads it. --}}
     <script defer
       data-domain="mereorthodoxy.com"
       data-api="{{@custom.admin_worker_url}}/pa/e"
+      event-who="{{#if @member}}{{#if @member.paid}}member{{else}}subscriber{{/if}}{{else}}reader{{/if}}"
       src="{{@custom.admin_worker_url}}/pa/js"></script>
 
     {{!-- Preload the logo image so the browser fetches it during
