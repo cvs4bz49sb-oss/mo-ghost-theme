@@ -241,7 +241,7 @@
     var shown = shownFolio();
     var n = shown ? shown.getAttribute("data-page") : pg ? String(pg.value || "").trim() : "";
     if (shown) { locBtn.textContent = "p. " + n; locBtn.hidden = false; }
-    locBtn.setAttribute("data-total", total ? " / " + total : "");   // the compact header shows both in one chip
+    locBtn.setAttribute("data-total", total ? ` / ${total}` : ""); // the compact header shows both in one chip
     q("[data-frm-page]").textContent = n && total ? n + " / " + total : n || total;
     q("[data-frm-prev]").disabled = n === "1";
     q("[data-frm-next]").disabled = !!n && n === total;
@@ -391,7 +391,7 @@
     return !!label;
   }
 
-  q("[data-frm-full]").addEventListener("click", function (e) {
+  q("[data-frm-full]").addEventListener("click", (e) => {
     const full = head.classList.toggle("frm-full");
     e.currentTarget.setAttribute("aria-expanded", String(full));
   });
