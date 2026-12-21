@@ -9,6 +9,15 @@
   var q=new URLSearchParams(location.search),ws=(window.frIS||function(x){return x;})(q.get("ws"))||(window.frIS||function(x){return x;})(q.get("w"));
   var V=window.__FR_VER?("?v="+window.__FR_VER):"";
   var j=function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();});};
+  /* Migne's Latin texts alone need pld-reading.js; loadPldCanon waits for this same promise */
+  window.FRLoadPld=function(){
+    if(window.FRPldReading)return Promise.resolve();
+    return window.__frPldP||(window.__frPldP=new Promise(function(ok,no){
+      var l=document.getElementById("fr-pld-reading"),s=document.createElement("script");
+      s.src=l.href;s.onload=function(){ok();};
+      s.onerror=function(){window.__frPldP=null;s.remove();no(new Error("pld-reading"));};
+      document.head.appendChild(s);}));};
+  if(ws&&/^pld-/.test(ws))window.FRLoadPld().catch(function(){});
   window.__frEarly={ws:ws,titles:j(B+"/v1/titles_en.json"+V)};
   var cm=ws&&ws.match(/^(pld|pg|po)-(\d+)$/);
   var eb=ws&&ws.match(/^eebo-(\d+)$/);   // canon family: never probe the per-work store

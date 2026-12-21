@@ -6031,9 +6031,10 @@ function wireSrcSel(options,cur){
   // or the two readers drift again.
 async function loadPldCanon(ws){
   const id=ws.slice(4);
+  const pldReady=(!window.FRPldReading&&window.FRLoadPld)?window.FRLoadPld().catch(()=>window.FRLoadPld()):null;   // its own script, for these works only
   const [xml,toc]=await Promise.all([
     ((window.__frEarly&&window.__frEarly.canon)?window.__frEarly.canon.catch(()=>fetch(BLOB+"/v1/tei/pld/"+id+".xml").then(r=>{if(!r.ok)throw new Error("canon "+r.status);return r.text();})):fetch(BLOB+"/v1/tei/pld/"+id+".xml").then(r=>{if(!r.ok)throw new Error("canon "+r.status);return r.text();})),
-    fetch(BLOB+"/v1/pldtoc/"+id+".json").then(r=>r.ok?r.json():{}).catch(()=>({}))]);
+    fetch(BLOB+"/v1/pldtoc/"+id+".json").then(r=>r.ok?r.json():{}).catch(()=>({})),pldReady]);
   let doc=new DOMParser().parseFromString(xml,"application/xml"),sourceView=null;
   if(doc.querySelector("parsererror"))throw new Error("canon parse");
   if(window.FRPldReading.hasSourceViews(ws)){
