@@ -2,7 +2,7 @@
    five landing pages (custom-ebook-*.hbs with partials/ebook-signup.hbs), the member libraries at /dashboard/ebooks/
    and /dashboard/journals/ (partials/ebooks-list.hbs, journals-list.hbs, journal-shelf.hbs) and the ebook readers
    (page-ebook-*-read.hbs, opted in with body.pg27-read). The landing band follows the Dallas page: title and dek on
-   the left, the cover framed whole on the right over a soft glow of itself; then the copy and the form on paper.
+   the left, the cover framed whole on the right with no glow behind it; then the copy and the form on paper.
    Covers are the typeset covers the library already draws (.lib-ecover), never cropped, set in a thin frame with
    rounded corners. Every rule is under html.flip-2027, so the public page and the old view are untouched. */
 
@@ -21,13 +21,7 @@ html.flip-2027 .pg27 .eb-band-in { display: grid; gap: 40px; align-items: center
 html.flip-2027 .pg27 .eb-band .hero-headline { max-width: 13ch }
 html.flip-2027 .pg27 .eb-band-cta { margin-top: 32px }
 html.flip-2027 .pg27 .eb-art { position: relative; justify-self: start; width: min(170px, 46vw); margin: 6px }
-html.flip-2027 .pg27 .eb-art::before {
-  content: ""; position: absolute; inset: -40px; z-index: -1; border-radius: 50%; background: #B45F3D; filter: blur(60px); opacity: .3; pointer-events: none;
-}
 html.flip-2027 .pg27 .eb-art .lib-ecover { box-shadow: 0 0 0 6px rgba(241, 233, 221, .08), 0 0 0 7px rgba(241, 233, 221, .2) }
-html.flip-2027 .pg27 .eb-art:has(.lib-ecover--sand)::before { background: #D9C6A7 }
-html.flip-2027 .pg27 .eb-art:has(.lib-ecover--cream)::before { background: #F1E0C9 }
-html.flip-2027 .pg27 .eb-art:has(.lib-ecover--dark)::before { background: #8A6A55 }
 @media (min-width: 841px) {
   html.flip-2027 .pg27 .eb-band-in { grid-template-columns: minmax(0, 1fr) auto; gap: 64px }
   html.flip-2027 .pg27 .eb-band { padding-bottom: clamp(176px, 19vw, 250px) }
@@ -210,7 +204,7 @@ html.flip-2027 body.pg27-read .rd-title-page::after {
 }
 html.flip-2027 body.pg27-read .rd-cover { grid-area: cover; margin: 72px 6px 168px }
 html.flip-2027 body.pg27-read .rd-cover .lib-ecover {
-  border-radius: 6px; box-shadow: 0 0 0 6px rgba(241, 233, 221, .08), 0 0 0 7px rgba(241, 233, 221, .2), 0 0 120px 10px rgba(180, 95, 61, .28);
+  border-radius: 6px; box-shadow: 0 0 0 6px rgba(241, 233, 221, .08), 0 0 0 7px rgba(241, 233, 221, .2);
 }
 html.flip-2027 body.pg27-read .rd-cover .lib-ecover--cream .lib-ecover-mast { color: #A94A30 }
 html.flip-2027 body.pg27-read .rd-title { grid-area: title; margin: 0 0 14px; color: #F3EBE0; font-size: clamp(44px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -.01em }
