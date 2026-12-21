@@ -1,7 +1,7 @@
 /* THE SCRIPTURE PAGE'S VIEW: DARK OR LIGHT, AND HOW THE WIDTH IS SPLIT (2026-10-19, owner: "Dark Mode" and "5 Configuration buttons").
 
    This file is linked in the <head>, before anything paints, because the site's CSP has no 'unsafe-inline' and an inline script
-   cannot do this job. It sets two attributes on <html> and nothing else:
+   cannot do this job. It sets these attributes on <html> and nothing else:
      data-sd-theme  "dark" or "light"
      data-sd-view   "50-50" | "40-60" | "60-40" | "scripture" | "panel"   (the Scripture page only; the Verse Desk has no columns)
 
@@ -13,6 +13,9 @@
 
    VIEW. fr_sd_layout. A value saved by the first version (25-75, 75-25) reads as 40-60 and 60-40 (MIGRATED), so no saved choice is a
    broken state. All five are offered from 900px up.
+
+   ARRIVAL (2026-12-21). data-sd-open="passage" when the address already names one (?ref=): the plate is then one row, so the chapter
+   stands on the first screen (css/flip/tfr-scripture.css). Set once, before paint; nothing moves while the page is open.
 
    Pure functions are exported for scripts/check-scripture-view.mjs; scripture-view.js (deferred) wires the buttons. */
 (function (root, factory) {
@@ -44,6 +47,7 @@
     const html = win.document.documentElement;
     html.setAttribute('data-sd-theme', resolveTheme(get(READER_THEME_KEY), systemDark(win), get(THEME_KEY)));
     html.setAttribute('data-sd-view', parseLayout(get(LAYOUT_KEY)));
+    if (new URLSearchParams(win.location.search).get('ref')) html.setAttribute('data-sd-open', 'passage');
   }
 
   return { READER_THEME_KEY, THEME_KEY, LAYOUT_KEY, LAYOUTS, parseLayout, resolveTheme, get, set, systemDark, boot };
