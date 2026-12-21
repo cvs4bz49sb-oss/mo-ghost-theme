@@ -24,11 +24,18 @@
   const RATES = {
     join: "$75 a year, 25% off, for as long as you stay a member.",
     apply: "You get 25% off annual membership every year. Press the button and it starts with your next renewal. Nothing is charged today.",
-    monthly: "You pay monthly now, and the contributor rate is for annual membership. Switch to annual first, then come back here.",
+    switch: "You pay monthly now. Switch to annual membership at $75 a year, 25% off. You pay today, less what's left of this month.",
+    hubspot: "Move your membership to $75 a year, 25% off. Your year starts today. We'll end your old billing and refund the unused part of your last payment.",
+    substack: "Move your membership here at $75 a year, 25% off. Your year starts today. Then end your Substack subscription so you aren't charged twice.",
+    signin: "You already have a membership. Sign in with the address our email came to.",
+    paid: "Paid. Your contributor rate is being set up.",
     active: "Your contributor rate is on: 25% off annual membership, every year.",
     covered: "Your membership is already free. If that ends, come back here to join for $75 a year.",
     other: "We need to set up the contributor rate on your membership by hand. Write to member@mereorthodoxy.com and we'll do it.",
   };
+
+  const paidYear = new URLSearchParams(location.search).get("contributor") === "year";
+  const YEAR = { switch: "Switch to $75 a year", hubspot: "Move to $75 a year", substack: "Move to $75 a year" };
 
   async function call(path, sent) {
     const init = sent && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(sent) };
@@ -40,10 +47,17 @@
   }
 
   function showRate(rate) {
-    part("rate").textContent = RATES[rate];
+    // Back from Stripe before the webhook has landed, the year is paid: say so rather than offer it again.
+    if (paidYear && rate !== "active") rate = "paid";
+    part("rate").textContent = RATES[rate] || RATES.other;
     part("join").hidden = rate !== "join";
     hide("own", rate !== "join");
     part("apply").hidden = rate !== "apply";
+    const year = part("year");
+    year.hidden = !YEAR[rate];
+    year.dataset.rate = rate;
+    if (YEAR[rate]) year.textContent = YEAR[rate];
+    delete year.dataset.armed;
     const ledger = !onPage && document.querySelector("[data-contributor-ledger]");
     if (ledger && rate === "active") ledger.textContent = "Contributor member";
   }
@@ -80,6 +94,26 @@
   }
 
   press("apply", "rate", async () => showRate((await call("rate", code ? { code } : {})).rate));
+  // Switching charges the card at once, so the first press only says so.
+  part("year").addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    if (button.textContent === YEAR.switch && !button.dataset.armed) {
+      button.dataset.armed = "1";
+      button.textContent = "Pay today and switch";
+      return;
+    }
+    button.disabled = true;
+    try {
+      const answer = await call("year", code ? { code } : {});
+      if (answer.url) return window.MOSafeRedirect.go(answer.url);
+      showRate(answer.rate);
+    } catch (err) {
+      part("rate").textContent = err instanceof TypeError ? RETRY : err.message;
+      delete button.dataset.armed;
+      if (YEAR[button.dataset.rate]) button.textContent = YEAR[button.dataset.rate];
+    }
+    button.disabled = false;
+  });
 
   card.querySelectorAll("[data-contributor-copy]").forEach((button) => button.addEventListener("click", async () => {
     const field = part(button.getAttribute("data-contributor-copy"));
