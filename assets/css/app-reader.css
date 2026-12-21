@@ -35,6 +35,16 @@
   html.frm-on .fr-sec-toggle,
   html.frm-on #reading .hanchor { display: none !important; }
 
+  /* ONE SCROLLER. #app is exactly one screen and #scroll moves inside it, but
+     the site still reserved room under the page for the year-end bar (body
+     padding) and the tab bar (.app-tabbar-space), so the page itself could
+     scroll by the height of both. A swipe that began on the header or a bar
+     pushed the whole reader up: text showed above the header, and the foot
+     of the screen stood blank once the bars had left. The text keeps that
+     room inside #scroll instead (#reading, below). */
+  html.frm-on body { padding-bottom: 0 !important; }
+  html.frm-on .app-tabbar-space { display: none !important; }
+
   /* ── Header (mockup .fr-head), inside the engine's toolbar ── */
   /* The toolbar box starts at the top of the screen and carries the site
      masthead's height as transparent padding, so the engine's measure of it
@@ -197,6 +207,8 @@
   /* The engine reads its body font from --fr-read-font; Sans and Legible set html[data-font] and keep theirs. */
   html.frm-on:not([data-font]) #app { --fr-read-font: var(--fserif); }
   html.frm-on:not(.no-app-tabbar) #app #scroll #reading { padding-bottom: calc(40px + var(--app-tabbar-h, 0px)); }
+  /* The last lines clear the year-end bar too, when it comes back over the end of a work. */
+  html.frm-on.has-eoy-bar:not(.has-mo-player):not(.frm-music-on) #app #scroll #reading { padding-bottom: calc(40px + var(--app-tabbar-h, 0px) + var(--eoy-bar-h, 0px)); }
   html.frm-on #reading section.folio::before {
     content: "p. " attr(data-page);
     display: inline-block;

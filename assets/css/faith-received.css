@@ -21032,3 +21032,33 @@ a[href^="/the-faith-received/commentaries/"] { display: none !important; }
   .tfr-dd-name { font-size: 16px; }
   .tfr-dd-note { display: none; }
 }
+
+/* ── Scrolling on phones (2026-12-21) ────────────────────────────── */
+@media (max-width: 719px) {
+  /* A sign-in panel holds the page still. The page scrolls on html here
+     (html and body both set overflow-x), so the lock on body alone did
+     nothing and the page moved behind the panel. */
+  html:has(.tfr-account-overlay:not([hidden])),
+  html:has(> body.feature-gate-modal-open) { overflow: hidden; }
+  .tfr-account-dialog { overscroll-behavior: contain; }
+  /* On a short phone Search's panel is taller than the screen: its close
+     button stood above the top edge with no way to reach it. */
+  .feature-gate-modal .feature-gate-modal-panel {
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+@media (max-width: 640px) {
+  /* All works: the A to Z row sticks under the 2027 rail, which is taller
+     than the 43px the row was placed by, on the page's own ground. The
+     shadow covers the row arrows, which reach 2px past the list. */
+  html.flip-2027 [data-room-shell] > [data-room-rail] {
+    top: calc(var(--flip-head, 64px) + var(--t-rail-stick, 57px));
+    margin-bottom: 12px;
+    background: var(--t-bg);
+    box-shadow: 4px 0 0 var(--t-bg);
+  }
+  html.flip-2027 [data-room-shell] > [data-room-rail] .faith-room-letters { margin-bottom: 0; }
+  html.flip-2027 [data-room-shell] > [data-room-list] { scroll-margin-top: calc(var(--flip-head, 64px) + var(--t-rail-stick, 57px) + 64px); }
+}
