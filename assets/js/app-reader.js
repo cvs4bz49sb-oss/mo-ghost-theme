@@ -186,7 +186,7 @@
         /* data-keep-href: faith-port-links.js otherwise rewrites the TFR home to All Works. */
         '<a class="frm-btn" href="/the-faith-received/" data-keep-href>' + I.chevL + "Library</a>" +
       "</div>" +
-      '<p class="frm-h1" role="heading" aria-level="1" data-frm-title></p>' +
+      '<p class="frm-h1" role="heading" aria-level="1"><button type="button" data-frm-full aria-expanded="false" title="Show the full title"><span data-frm-title></span>' + I.chev + "</button></p>" +
       '<p class="frm-meta"><a data-frm-author href="#"></a><span data-frm-orig></span>' +
         '<button type="button" class="frm-loc" data-frm-open="contents" data-frm-loc aria-label="Go to a place in this work"></button>' +
         '<span class="frm-saved" data-frm-saved hidden title="Your place in this work is kept on this device">' + I.tick + '<span class="frm-sr">Your place is saved</span></span></p>' +
@@ -241,6 +241,7 @@
     var shown = shownFolio();
     var n = shown ? shown.getAttribute("data-page") : pg ? String(pg.value || "").trim() : "";
     if (shown) { locBtn.textContent = "p. " + n; locBtn.hidden = false; }
+    locBtn.setAttribute("data-total", total ? " / " + total : "");   // the compact header shows both in one chip
     q("[data-frm-page]").textContent = n && total ? n + " / " + total : n || total;
     q("[data-frm-prev]").disabled = n === "1";
     q("[data-frm-next]").disabled = !!n && n === total;
@@ -378,10 +379,22 @@
     var facts = Array.prototype.map.call(document.querySelectorAll("[data-tt-facts] .fr-tt-fact"), text);
     var btn = q("[data-frm-ai]");
     var label = facts.filter(function (f) { return /translated from/i.test(f); })[0] || facts[0] || "";
-    if (label && /translat/i.test(label)) { btn.textContent = label; btn.hidden = false; }
+    if (label && /translat/i.test(label)) {
+      /* The compact header says "AI translated"; the whole label is kept for the full header and for screen readers. */
+      const from = document.createElement("span");
+      from.className = "frm-ai-from";
+      from.textContent = label.replace(/^.*?translated/i, "");
+      btn.replaceChildren(label.slice(0, label.length - from.textContent.length), from);
+      btn.setAttribute("aria-label", label);
+      btn.hidden = false;
+    }
     return !!label;
   }
 
+  q("[data-frm-full]").addEventListener("click", function (e) {
+    const full = head.classList.toggle("frm-full");
+    e.currentTarget.setAttribute("aria-expanded", String(full));
+  });
   q("[data-frm-prev]").addEventListener("click", function () { turn(-1); });
   q("[data-frm-next]").addEventListener("click", function () { turn(1); });
   q("[data-frm-search]").addEventListener("click", function () { press(tool("find")); });
