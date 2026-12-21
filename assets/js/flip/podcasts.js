@@ -16,6 +16,14 @@
   const PN = SHOW === "passages-nicaea";
   const PRE = MF ? "mf-" : PN ? "pn-" : "crc-";
   const BZ = root.dataset.podBz;
+  // One "Podcast Play" event per episode per page view: the show and episode a listener started.
+  const SHOW_NAME = MF ? "Mere Fidelity" : PN ? "Passages: Nicaea" : "Christians Reading Classics";
+  const told = new Set();
+  const tellPlay = (episode) => {
+    if (!episode || told.has(episode) || typeof window.plausible !== "function") return;
+    told.add(episode);
+    window.plausible("Podcast Play", { props: { show: SHOW_NAME, episode: String(episode).slice(0, 150) } });
+  };
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   root.classList.add(`${PRE}js`);
 
@@ -259,7 +267,7 @@
     const dock = $(".mf-dock"), dockT = dock.querySelector("b"), dockTime = dock.querySelector(".mf-dock-time");
     const mainPl = $(".mf-now .mf-pl");
     const RATES = [1, 1.25, 1.5, 2];
-    let cur = null, rate = 1;
+    let cur = null, curTitle = "", rate = 1;
     const go = () => { const p = audio.play(); if (p && p.catch) p.catch((err) => console.warn("Mere Fidelity audio:", err)); };
     // A source that failed to load leaves the element unpaused: count it as stopped, and reload it on the next press.
     const toggle = () => { if (audio.error) { audio.load(); go(); } else if (audio.paused) go(); else audio.pause(); };
@@ -279,7 +287,7 @@
       const {src} = btn.dataset;
       if (!src) return;
       if (cur === src) { toggle(); return; }
-      cur = src; audio.src = src; audio.playbackRate = rate; go();
+      cur = src; curTitle = btn.dataset.title || ""; audio.src = src; audio.playbackRate = rate; go();
       dockT.textContent = btn.dataset.title; dock.classList.add("mf-on");
     };
     root.addEventListener("click", (e) => {
@@ -296,6 +304,7 @@
     $(".mf-pl-s").addEventListener("click", (e) => { rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length]; audio.playbackRate = rate; e.currentTarget.textContent = `${rate}×`; });
     ["play", "pause", "ended", "error"].forEach((t) => audio.addEventListener(t, sync));
     audio.addEventListener("timeupdate", progress);
+    audio.addEventListener("playing", () => tellPlay(curTitle));
   }
 
   /* ---------------- Christians Reading Classics ---------------- */
@@ -528,6 +537,7 @@
     let heroIn = true;
     const showBar = () => { np.classList.toggle(`${PRE}show`, !heroIn && !!au.src && !au.error && (!au.paused || au.currentTime > 0)); np.setAttribute("aria-hidden", !np.classList.contains(`${PRE}show`)); np.inert = !np.classList.contains(`${PRE}show`); };
     ["play", "pause", "ended", "error"].forEach((t) => au.addEventListener(t, () => { sync(); showBar(); }));
+    au.addEventListener("playing", () => tellPlay(cur && cur.title));
     new IntersectionObserver((es) => { heroIn = es[0].isIntersecting; showBar(); }).observe(hero);
 
     // RSS: copy the feed address instead of opening raw XML.

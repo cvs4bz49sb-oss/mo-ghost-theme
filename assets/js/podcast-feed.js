@@ -629,6 +629,11 @@
             audio._playerEl = el;
             wireMediaSession(audio, el);
             audio.play();
+            // One "Podcast Play" event per episode per page view: the show and episode a listener started.
+            if (!audio._told && typeof window.plausible === "function") {
+              audio._told = true;
+              window.plausible("Podcast Play", { props: { show: el.getAttribute("data-pod-show") || "Mere Orthodoxy", episode: (el.getAttribute("data-pod-title") || "").slice(0, 150) } });
+            }
             activeAudio = audio;
             showPlayIcon(false);
           } else {
