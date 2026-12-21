@@ -239,7 +239,7 @@
     var pg = byId("pgJump");
     var total = text(byId("pgTotal")).replace(/^\/\s*/, "");
     var shown = shownFolio();
-    var n = shown ? shown.getAttribute("data-page") : pg ? String(pg.value || "").trim() : "";
+    var n = shown ? shownPageNo(shown) : pg ? String(pg.value || "").trim() : "";
     if (shown) { locBtn.textContent = "p. " + n; locBtn.hidden = false; }
     q("[data-frm-page]").textContent = n && total ? n + " / " + total : n || total;
     q("[data-frm-prev]").disabled = n === "1";
@@ -274,10 +274,43 @@
     for (var i = at; i < list.length; i++) if (hasText(list[i])) return list[i];
     return null;
   }
-  function textFolio(from, step) {
-    var list = Array.prototype.slice.call(folios());
-    for (var i = list.indexOf(from) + step; i >= 0 && i < list.length; i += step) if (hasText(list[i])) return list[i];
-    return null;
+  /* A PAGE THAT OPENS MID-SENTENCE. The engine joins a sentence cut by a
+     page turn into one paragraph and marks the turn with an inline
+     .pganchor inside the previous page's box (reader-core.js, as on The
+     Faith Received). That page's own box starts only after the paragraph,
+     so naming the page by its box called p. 300 "p. 299" while p. 300's
+     opening was on screen, and a turn to it skipped its first lines. The
+     page in view is the last visible page mark above the reading line, box
+     or inline mark (the engine's own scroll spy works the same way), and a
+     turn lands on a page's own mark. */
+  function inlineMark(p) {
+    const a = document.querySelector(`#reading .pganchor.an-en[data-page="${p}"]`) || document.querySelector(`#reading .pganchor[data-page="${p}"]`);
+    return a && a.offsetParent ? a : null;
+  }
+  function shownPageNo(f) {
+    const { top } = f.getBoundingClientRect();
+    const line = headBottom() + 20;
+    let n = f.getAttribute("data-page"), best = -Infinity;
+    f.querySelectorAll(".pganchor[data-page]").forEach((a) => {
+      if (!a.offsetParent) return;
+      const t = a.getBoundingClientRect().top;
+      if (t <= line && t > top && t > best) { best = t; n = a.getAttribute("data-page"); }
+    });
+    return n;
+  }
+  /* Every page on the screen's text, in reading order, and where it opens:
+     its inline mark when it opens mid-sentence, else its own box. A page
+     joined whole into the one before it has a mark and no text of its own,
+     and the arrows used to step over it. */
+  function pageMarks() {
+    const seen = new Map();
+    document.querySelectorAll("#reading section.folio[data-page], #reading .pganchor[data-page]").forEach((el) => {
+      const n = el.getAttribute("data-page");
+      if (seen.has(n)) return;
+      if (el.classList.contains("pganchor")) { const a = inlineMark(n); if (a) seen.set(n, a); }
+      else if (hasText(el)) seen.set(n, el);
+    });
+    return seen;
   }
   /* A page turned from the header keeps the header up: the engine hides its
      toolbar on any scroll down, and this one was asked for from the toolbar. */
@@ -287,11 +320,21 @@
     showBar();
     scroll.scrollTop += f.getBoundingClientRect().top - headBottom() - 14;
   }
-  function showBar() { document.documentElement.classList.remove("mh-hide", "mh-mini", "fr-bar-hidden"); }
+  /* Only when it is hidden: classList.remove writes the class attribute even
+     when nothing changes, and reveal() below watches that attribute and calls
+     this. After a page turn the two called each other without a break until
+     keepUntil ran out, and the page was frozen for three seconds. */
+  function showBar() {
+    const { classList } = document.documentElement;
+    const on = ["mh-hide", "mh-mini", "fr-bar-hidden"].filter((c) => classList.contains(c));
+    if (on.length) classList.remove(...on);
+  }
   function turn(step) {
     touched = true;
     var cur = shownFolio();
-    var to = cur && textFolio(cur, step);
+    const marks = pageMarks(), pages = Array.from(marks.keys());
+    const at = cur ? pages.indexOf(shownPageNo(cur)) : -1;
+    const to = at < 0 ? null : marks.get(pages[at + step]);
     if (to) bringUp(to); else press(byId(step > 0 ? "pNext" : "pPrev"));
   }
 
