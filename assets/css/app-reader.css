@@ -70,7 +70,7 @@
     color: var(--ffg);
     font-family: var(--fserif);
   }
-  .frm-head button, .frm-sheet button {
+  .frm-head button, .frm-sheet button, .frm-dock button {
     margin: 0;
     padding: 0;
     border: 0;
@@ -85,7 +85,7 @@
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  .frm-head svg, .frm-sheet svg { flex: none; }
+  .frm-head svg, .frm-sheet svg, .frm-dock svg { flex: none; }
   .frm-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .frm-head .frm-btn {
     display: inline-flex;
@@ -175,7 +175,7 @@
     margin: 4px -20px 0;
     border-top: 1px solid var(--fbor);
   }
-  .frm-head .frm-dock button {
+  .frm-dock button, .frm-head .frm-dock button {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -187,8 +187,37 @@
     text-align: center;
   }
   .frm-dock svg { width: 20px; height: 20px; }
-  .frm-head .frm-dock button[aria-pressed="true"] { color: var(--fhot); font-weight: 600; }
+  .frm-dock button[aria-pressed="true"] { color: var(--fhot); font-weight: 600; }
   .frm-head :focus-visible, .frm-sheet :focus-visible { outline: 2px solid var(--fhot); outline-offset: 2px; }
+
+  /* THE READING CONTROLS AT THE FOOT (phones; html.frm-foot, set by app-reader.js). They stand where the site's tab bar stood, and
+     below <body> --app-tabbar-h is their height, so the sheets, the music player, the year-end bar and the text's own bottom
+     padding stand on them with no rule of their own. The site menu and the engine's contents drawer bring the tab bar back. */
+  html.frm-foot { --frm-dock-h: calc(54px + env(safe-area-inset-bottom, 0px)); }
+  html.frm-foot:not(:has(.mobile-nav:not([hidden]), body.faith-toc-open)) body { --app-tabbar-h: var(--frm-dock-h); }
+  html.frm-foot:not(:has(.mobile-nav:not([hidden]), body.faith-toc-open)) .app-tabbar { display: none; }
+  html.frm-foot:has(.mobile-nav:not([hidden]), body.faith-toc-open) .frm-dock { display: none; }
+  html.frm-foot .frm-dock {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 985;
+    box-sizing: border-box;
+    height: var(--frm-dock-h);
+    margin: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--fside, #fff);
+    transition: transform var(--hdr-ms, 280ms) var(--hdr-ease, cubic-bezier(0.45, 0, 0.55, 1));
+  }
+  html.frm-foot .frm-dock button { min-height: 53px; }
+  html.frm-foot .frm-dock button[hidden] { display: none; }
+  html.frm-foot .frm-dock :focus-visible { outline: 2px solid var(--fhot); outline-offset: -2px; }
+  html.frm-foot:is(.mh-hide, .mh-mini, .fr-bar-hidden) .frm-dock { transform: translateY(101%); }
+  html.frm-foot .frm-dock:focus-within { transform: none; }
+  html.frm-foot .frm-head { padding-bottom: 8px; }
+  html.frm-foot #app #scroll #reading { padding-bottom: calc(40px + var(--app-tabbar-h, 0px)); }
+  /* The engine's note sheet stands on the screen's edge, under the bar: its last lines clear it. */
+  html.frm-foot .fnsheet { padding-bottom: calc(20px + var(--app-tabbar-h, 0px)) !important; }
+  @media (prefers-reduced-motion: reduce) { html.frm-foot .frm-dock { transition: none; } }
 
   /* ── The text (mockup .fr-text, .fr-pair, .fr-hd, .fr-chip) ── */
   /* fr-reading-system.css and the reader skin pin the phone gutters with !important. */
