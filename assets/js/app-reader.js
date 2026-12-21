@@ -239,7 +239,7 @@
     var pg = byId("pgJump");
     var total = text(byId("pgTotal")).replace(/^\/\s*/, "");
     var shown = shownFolio();
-    var n = shown ? shownPageNo(shown) : pg ? String(pg.value || "").trim() : "";
+    const n = shown ? shownPageNo(shown) : pg ? String(pg.value || "").trim() : "";
     if (shown) { locBtn.textContent = "p. " + n; locBtn.hidden = false; }
     q("[data-frm-page]").textContent = n && total ? n + " / " + total : n || total;
     q("[data-frm-prev]").disabled = n === "1";
