@@ -495,4 +495,5 @@ html[data-theme="dark"] .dlr-verse-card {
 html[data-theme="dark"] .dlr-ambient-k { color: #d9b49a; }
 
 /* Options: Light / Dark sits on its own line, apart from Devotional / Bible in 2 Years. */
-.dlr-page .dlr-theme-row { flex-basis: 100%; justify-content: flex-start; }
+.dlr-page .dlr-theme-row,
+.dlr-page .dlr-hours-row { flex-basis: 100%; flex-wrap: wrap; justify-content: flex-start; }

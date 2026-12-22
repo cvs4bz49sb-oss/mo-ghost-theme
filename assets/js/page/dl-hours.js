@@ -3,6 +3,7 @@
  * noon, evening from 5 PM, night from 9 PM. Midday is the reader exactly as designed; the others sit a few steps from
  * it. Each look is fully in at its hour and blends in over the hour before, so an open page drifts with the clock.
  * app-liturgy.js puts part() in the hero's second line in place of the season, which the title already names.
+ * Options can hold one look instead (localStorage "mo-dlr-hours"); the second line still names the real hour.
  * css/dl-hours.css draws the glow and the hero tint from the --dlh-* values set here.
  */
 (function () {
@@ -104,18 +105,50 @@
   window.MODlHours = { paint, part };
   if (document.documentElement.hasAttribute("data-dlh-manual")) return;
 
+  // Options: Auto / Morning / Midday / Evening / Night. The signed-out page has no row, so it always follows the clock.
+  const KEY = "mo-dlr-hours";
+  let held = null;
+  function hold(name) {
+    const start = STARTS.find((s) => s[1] === name);
+    held = start ? start[0] : null;
+    document.querySelectorAll("[data-dlr-hours]").forEach((b) => {
+      const on = b.getAttribute("data-dlr-hours") === (start ? name : "auto");
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+  }
+  function wireRow() {
+    const row = document.querySelector("[data-dlr-hours-row]");
+    if (!row) return;
+    let saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) { /* storage blocked: follow the clock */ }
+    hold(saved);
+    row.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-dlr-hours]");
+      if (!b) return;
+      const name = b.getAttribute("data-dlr-hours");
+      hold(name);
+      try { localStorage.setItem(KEY, name); } catch (err) { /* storage blocked: applies to this page only */ }
+      paint(document, held);
+    });
+  }
+
   let shown = part();
   function tick() {
     if (document.hidden) return;
-    paint();
+    paint(document, held);
     const now = part();
     if (now !== shown) {
       shown = now;
       document.dispatchEvent(new CustomEvent("mo:dl-hours"));
     }
   }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", tick);
-  else tick();
+  function start() {
+    wireRow();
+    tick();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
   window.addEventListener("load", tick);
   setInterval(tick, 60000);
   window.addEventListener("resize", tick);
