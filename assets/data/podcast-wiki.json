@@ -1,6 +1,6 @@
 {
   "christians-reading-classics": {
-    "updated": "2026-12-17T14:33:44.196Z",
+    "updated": "2026-12-23T15:07:53.036Z",
     "episodes": [
       {
         "id": 20272963,
@@ -1414,8 +1414,29 @@
     ]
   },
   "mere-fidelity": {
-    "updated": "2026-12-17T14:33:44.592Z",
+    "updated": "2026-12-23T15:07:53.671Z",
     "episodes": [
+      {
+        "id": 20316205,
+        "title": "Galahad and the Grail with Malcolm Guite",
+        "slug": "galahad-and-the-grail-with-malcolm-guite",
+        "pubDate": "2026-12-23T06:00:00.000-05:00",
+        "episode": 418,
+        "season": 3,
+        "duration": 3049,
+        "artwork": "https://storage.buzzsprout.com/mmspvdydeq41q7323myzvbh4zrgk",
+        "audioUrl": "https://www.buzzsprout.com/2612792/episodes/20316205-galahad-and-the-grail-with-malcolm-guite.mp3",
+        "description": "Who writes an epic poem in the 21st century? Malcolm Guite quit his job at Cambridge to do it. He joins Derek Rishmawy, Brad East and Alastair Roberts to talk about Galahad and the Grail, the first volume of Merlin's Isle: An Arthuriad, his four-volume ballad cycle and, with The Coming of Arthur, one of Mere Orthodoxy's Books of the Year for 2026. Mere Fidelity is a podcast of Mere Orthodoxy. If t",
+        "embedUrl": "https://www.buzzsprout.com/2612792/20316205?client_source=small_player&iframe=true",
+        "hasTranscript": true,
+        "transcriptUrl": "/transcript/mere-fidelity/galahad-and-the-grail-with-malcolm-guite/",
+        "guests": [
+          "Malcolm Guite"
+        ],
+        "topics": [
+          "Literature & Moral Imagination"
+        ]
+      },
       {
         "id": 20273213,
         "title": "How Do We Wait for Christ's Return?",
