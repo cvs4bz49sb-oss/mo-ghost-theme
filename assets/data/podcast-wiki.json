@@ -1,7 +1,29 @@
 {
   "christians-reading-classics": {
-    "updated": "2026-12-23T15:07:53.036Z",
+    "updated": "2026-12-24T15:02:44.344Z",
     "episodes": [
+      {
+        "id": 20319723,
+        "title": "G.K. Chesterton - The Everlasting Man with Timothy Larsen (Replay)",
+        "slug": "g-k-chesterton-the-everlasting-man-with-timothy-larsen-replay",
+        "pubDate": "2026-12-24T06:00:00.000-05:00",
+        "episode": "",
+        "season": "",
+        "duration": 2244,
+        "artwork": "https://storage.buzzsprout.com/c9ribf58kvxxip0tiabi1m5nww67",
+        "audioUrl": "https://www.buzzsprout.com/2612793/episodes/20319723-g-k-chesterton-the-everlasting-man-with-timothy-larsen-replay.mp3",
+        "description": "We're revisiting the conversation that opened Christians Reading Classics. Nadya Williams interviews Dr. Timothy Larsen on G.K. Chesterton's The Everlasting Man, exploring its enduring insights on humanity, Christ, and the joy of Christian apologetics. They discuss what makes a &quot;classic,&quot; Chesterton's playful paradoxes, his cultural context after WWI, and how to approach the book today. ",
+        "embedUrl": "https://www.buzzsprout.com/2612793/20319723?client_source=small_player&iframe=true",
+        "hasTranscript": true,
+        "transcriptUrl": "/transcript/christians-reading-classics/g-k-chesterton-the-everlasting-man-with-timothy-larsen-replay/",
+        "guests": [
+          "Timothy Larsen (Replay)"
+        ],
+        "topics": [
+          "British Literature",
+          "Theology & Faith"
+        ]
+      },
       {
         "id": 20272963,
         "title": "The Stories We Live By with Michael Keller",
@@ -1414,7 +1436,7 @@
     ]
   },
   "mere-fidelity": {
-    "updated": "2026-12-23T15:07:53.671Z",
+    "updated": "2026-12-24T15:02:44.760Z",
     "episodes": [
       {
         "id": 20316205,
