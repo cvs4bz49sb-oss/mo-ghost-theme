@@ -4,7 +4,7 @@
 // Same endpoints, payloads and checks as /admin/slide-ins/ (custom-admin-slide-ins.hbs,
 // assets/js/admin-slide-ins.js, admin-eoy-tracker-v3.js): GET /slide-ins/all, GET /slide-ins/stats,
 // POST /slide-ins, PUT and DELETE /slide-ins/<id>, POST /images/upload, GET /eoy/stats,
-// PUT /eoy/offline. Ghost's pages for "Hide on" come from the public sitemap.
+// POST /eoy/offline/entries, DELETE /eoy/offline/entries/<id>. Ghost's pages for "Hide on" come from the public sitemap.
 const M = window.MOOS, T = M.tools;
 const { h, put, icon, toast, chipset, fmt } = M;
 
@@ -371,19 +371,22 @@ function slideInsView() {
   }
   function eoyBody() {
     if (!eoy) return eoyErr ? h("div", { class: "card empty rise" }, h("h2", {}, "Couldn't load the year-end numbers"), h("button", { type: "button", class: "btn", onclick: loadEoy }, "Try again")) : h("div", { class: "skel" });
-    return yearEnd(eoy, { saveOffline, refresh: () => { eoy = null; paint(); loadEoy(); }, busy: eoyBusy });
+    return yearEnd(eoy, { addGift, removeGift, refresh: () => { eoy = null; paint(); loadEoy(); }, busy: eoyBusy });
   }
-  async function saveOffline(dollars, note, done) {
+  async function eoyWrite(path, opts, said, done) {
     eoyBusy = true;
     try {
-      const r = await T.api("/eoy/offline", { method: "PUT", body: { dollars, note } });
+      const r = await T.api(path, opts);
       eoy = { ...eoy, offline: r.offline, meter: r.meter };
-      toast("Saved. The meter shows it within a few minutes.");
+      toast(said);
       done("");
+      paint();
       loadEoy();
     } catch (e) { done(e.message || "Couldn't save"); }
     eoyBusy = false;
   }
+  const addGift = (dollars, note, done) => eoyWrite("/eoy/offline/entries", { method: "POST", body: { dollars, note } }, "Added. The meter shows it within a few minutes.", done);
+  const removeGift = (id, done) => eoyWrite(`/eoy/offline/entries/${encodeURIComponent(id)}`, { method: "DELETE" }, "Removed", done);
 
   const off = T.onChange(s => { if (s === "connected" && !items) load(); else paint(); });
   T.ready.then(() => { if (T.status() === "connected") load(); else paint(); });
@@ -424,20 +427,33 @@ function table(headRow, rows, cls = "") {
     h("div", { class: "si-tr si-th", role: "row" }, headRow.map(c => h("span", { role: "columnheader" }, c))),
     rows.map(r => h("div", { class: "si-tr", role: "row" }, r.map((c, i) => h("span", { role: i ? "cell" : "rowheader", "data-h": i ? headRow[i] : null }, c)))));
 }
-function yearEnd(data, { saveOffline, refresh, busy }) {
+function yearEnd(data, { addGift, removeGift, refresh, busy }) {
   const daily = data.daily || [], pays = payments(data), total = tally(pays, () => true), m = data.meter, off = data.offline || {};
   const out = [];
   if (m) {
     const k = m.goal_cents ? Math.min(1, m.raised_cents / m.goal_cents) : 0, kOn = m.goal_cents ? Math.min(1, m.online_cents / m.goal_cents) : 0;
-    const dollars = h("input", { type: "text", inputmode: "decimal", value: String(Math.round((off.cents || 0) / 100)), "aria-label": "Offline amount in dollars" });
-    const note = h("input", { type: "text", maxlength: 200, value: off.note || "", placeholder: "Added a $5,000 check from the Smith family", "aria-label": "Note" });
+    const dollars = h("input", { type: "text", inputmode: "decimal", value: "", placeholder: "5,000", "aria-label": "Gift amount in dollars" });
+    const note = h("input", { type: "text", maxlength: 200, value: "", placeholder: "Check from the Smith family", "aria-label": "Note" });
     const said = h("span", { class: "si-err" });
-    const btn = h("button", { type: "button", class: "btn solid", disabled: busy, onclick: () => {
-      const v = dollars.value.replace(/[$,\s]/g, "");
-      if (!v || !isFinite(+v) || +v < 0 || +v > 10000000) { said.textContent = "Enter a dollar amount from 0 to 10,000,000."; return; }
+    const btn = h("button", { type: "submit", class: "btn solid", disabled: busy }, "Add gift");
+    const form = h("form", { class: "form", onsubmit: ev => {
+      ev.preventDefault();
+      const v = dollars.value.replace(/[$,\s]/g, "").replace(/^\u2212/, "-");
+      if (!v || !isFinite(+v) || +v === 0 || Math.abs(+v) > 10000000) { said.textContent = "Enter a dollar amount. A minus takes one off."; return; }
       btn.disabled = true; said.textContent = "";
-      saveOffline(dollars.value, note.value, e => { said.textContent = e; btn.disabled = false; });
-    } }, "Save");
+      addGift(dollars.value, note.value, e => { said.textContent = e; btn.disabled = false; });
+    } }, h("span", { class: "si-dollar" }, "$", dollars), note, btn);
+    const gifts = [...(off.entries || [])].reverse();
+    const amt = c => (c < 0 ? "\u2212" : "") + usd(Math.abs(c));
+    const log = gifts.length ? h("ul", { class: "si-log" }, gifts.map(g => {
+      const x = h("button", { type: "button", class: "btn quiet", disabled: busy, "aria-label": `Remove ${amt(g.cents)}${g.note ? `, ${g.note}` : ""}`, onclick: () => {
+        if (!confirm(`Remove ${amt(g.cents)}${g.note ? ` (${g.note})` : ""} from the meter?`)) return;
+        x.disabled = true; said.textContent = "";
+        removeGift(g.id, e => { said.textContent = e; x.disabled = false; });
+      } }, "Remove");
+      return h("li", {}, h("span", { class: "si-amt" }, amt(g.cents)), h("span", { class: "si-note" }, g.note || ""),
+        h("span", { class: "lbl" }, `${central(g.at)}${g.by ? ` · ${g.by}` : ""}`), x);
+    })) : h("p", { class: "lbl" }, "No gifts added yet");
     out.push(h("section", { class: "card rise si-meter", style: "--i:1" },
       h("div", { class: "card-head" }, h("h2", {}, "The meter"), h("button", { type: "button", class: "btn quiet", onclick: refresh }, "Refresh")),
       h("div", { class: "si-raised" }, h("span", { class: "big" }, M.num(m.raised_cents / 100, M.money)), h("span", { class: "lbl" }, `of ${usd(m.goal_cents)} · ${pc(m.raised_cents, m.goal_cents)}`)),
@@ -445,8 +461,7 @@ function yearEnd(data, { saveOffline, refresh, busy }) {
       h("div", { class: "legend row-legend" }, h("span", {}, h("span", { class: "sw", style: "--sw: var(--accent)" }), `Online ${usd(m.online_cents)}`),
         h("span", {}, h("span", { class: "sw", style: "--sw: color-mix(in srgb, var(--accent) 40%, var(--card))" }), `Offline ${usd(m.offline_cents)}`)),
       h("div", { class: "si-offline" }, h("h3", {}, "Offline gifts"),
-        h("div", { class: "form" }, h("span", { class: "si-dollar" }, "$", dollars), note, btn), said,
-        h("p", { class: "lbl" }, off.updated_at ? `Last saved ${central(off.updated_at)} Central${off.by ? ` by ${off.by}` : ""}` : "Not saved yet"))));
+        form, said, log)));
   }
   out.push(h("section", { class: "card rise", style: "--i:2" }, h("h2", {}, "Raised online"),
     h("div", { class: "tiles si-kinds" }, h("div", { class: "tile" }, h("span", { class: "big md" }, usd(total.cents)), h("span", { class: "lbl" }, `${fmt(total.n)} payments`)),
@@ -617,6 +632,10 @@ document.body.append(h("style", {}, `
 .si-dollar { display: inline-flex; align-items: center; gap: 6px; font-size: 20px }
 .si-dollar input { width: 150px; font-size: 18px }
 .si-offline .form > input[type="text"] { flex: 1 1 240px }
+.si-log { list-style: none; margin: 8px 0 0; padding: 0; display: grid; font-variant-numeric: tabular-nums }
+.si-log li { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto auto; gap: 8px 20px; align-items: center; padding: 10px 0; border-top: 1px solid var(--rule) }
+.si-log .si-amt { font-weight: 600 }
+@media (max-width: 640px) { .si-log li { grid-template-columns: auto minmax(0, 1fr) auto } .si-log li .lbl { grid-column: 1 / 3; grid-row: 2 } }
 .si-kinds { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)) }
 .si-ffunnel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-bottom: 26px }
 .si-fstep { display: grid; gap: 8px; align-content: start }

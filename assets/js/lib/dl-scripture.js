@@ -6,7 +6,7 @@
  * parser. Passages come from the mo-bible worker (meta mo-bible-base).
  *
  *   window.MODailyScripture.fetchScripture(ref, translation, base?)
- *     -> Promise<{ html, fallback? }>
+ *     -> Promise<{ html, spans?, fallback? }> (spans: one per .bolls-scripture in html)
  *   .parseScriptureRef(ref), .TRANSLATION_CODES, .SPAN_GAP
  */
 (function () {
@@ -340,7 +340,7 @@
         if (loaded.length < spans.length) {
           html += "<p><em>Part of this passage could not be loaded.</em></p>";
         }
-        return { html };
+        return { html, spans: loaded.map((l) => l.span) };
       });
   }
 

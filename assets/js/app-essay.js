@@ -1,5 +1,5 @@
 /*
- * Essay page on phones and tablets (post.hbs, 840px and below): small
+ * Essay page on phones and tablets (post.hbs, 719px and below): small
  * changes that make what other scripts draw match the app mockup
  * (website/previews/pwa-install-mockup.html). Presentation only. Every
  * control keeps its own handler in article-audio.js, post-gate.js and
@@ -9,8 +9,8 @@
 (function () {
   "use strict";
 
-  const mq = window.matchMedia("(max-width: 840px)");
-  /* Gate card (post-gate.js): placeholders in place of the visible labels. */
+  const mq = window.matchMedia("(max-width: 719px)");
+  /* The account popup: placeholders in place of the visible labels. */
   const PLACEHOLDERS = { first: "First Name", last: "Last Name", email: "Email" };
   function tuneFields(root) {
     root.querySelectorAll("[data-signup-first], [data-signup-last], [data-signup-email]").forEach((input) => {
@@ -58,22 +58,12 @@
     }
   }
 
-  function scan(node) {
-    if (node.nodeType !== 1) return;
-    if (node.matches(".feature-gate-modal")) tuneModal(node);
-    if (node.matches(".post-gate-card")) tuneFields(node);
-    node.querySelectorAll(".post-gate-card").forEach(tuneFields);
-  }
-
   function start() {
-    document.querySelectorAll(".post-gate-card").forEach(scan);
-    const watch = (root) => new MutationObserver((records) => {
-      records.forEach((r) => r.addedNodes.forEach(scan));
-    }).observe(root, { childList: true });
-    watch(document.body);
-    const content = document.querySelector("[data-post-gate]");
-    if (content) watch(content);
-    mq.addEventListener("change", () => document.querySelectorAll(".post-gate-card").forEach(tuneFields));
+    new MutationObserver((records) => {
+      records.forEach((r) => r.addedNodes.forEach((node) => {
+        if (node.nodeType === 1 && node.matches(".feature-gate-modal")) tuneModal(node);
+      }));
+    }).observe(document.body, { childList: true });
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);

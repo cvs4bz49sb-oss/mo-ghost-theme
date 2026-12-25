@@ -24,10 +24,10 @@
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IM+Fell+Great+Primer:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   {{!-- Fetched alongside the stylesheets instead of after magazine.js
        runs, so the book is not kept waiting on them. --}}
-  <link rel="preload" as="script" href="{{asset "js/vendor/page-flip.browser.js"}}">
+  <link rel="preload" as="script" href="{{asset "js/vendor/page-flip.browser.js"}}&amp;frv=bbaca0bbef57a22b">
   <link rel="preload" as="image" href="{{asset "images/journal-issue-007-cover.jpg"}}">
-  <link rel="stylesheet" href="{{asset "css/reader-v2.css"}}">
-  <link rel="stylesheet" href="{{asset "css/magazine.css"}}">
+  <link rel="stylesheet" href="{{asset "css/reader-v2.css"}}&amp;frv=aac7d5a6a9663c6b">
+  <link rel="stylesheet" href="{{asset "css/magazine.css"}}&amp;frv=685023eb46d7fe82">
   <style>
     /* No table: the book sits on whatever the framing page puts behind
        it (Ian, 2026-11-11: "a transparent background and more simple
@@ -77,7 +77,7 @@
     </section>
     {{> "page-journal-issue-07-text"}}
   </main>
-  <script src="{{asset "js/magazine.js"}}" data-flip="{{asset "js/vendor/page-flip.browser.js"}}" data-emblem="{{asset "images/mere-o-fav-icon.png"}}"></script>
-  <script src="{{asset "js/magazine-embed.js"}}"></script>
+  <script src="{{asset "js/magazine.js"}}&amp;frv=08a0a73aa4b74180" data-flip="{{asset "js/vendor/page-flip.browser.js"}}" data-emblem="{{asset "images/mere-o-fav-icon.png"}}"></script>
+  <script src="{{asset "js/magazine-embed.js"}}&amp;frv=731f622c3dcc2918"></script>
 </body>
 </html>

@@ -50,7 +50,8 @@
     {{!-- connect-src is named-host, not wildcard. `https://*.workers.dev`
          would allow any attacker.workers.dev as a JWT exfiltration
          target (Codex audit 2026-05-11: "MOAuth.fetch sends member
-         JWTs to any URL"). The 12 hosts below are exactly the workers
+         JWTs to any URL"). www.buzzsprout.com is there for the podcast
+         transcripts js/duo.js reads, and no JWT goes to it. The 12 hosts below are exactly the workers
          that BACKEND-INVENTORY.md §6 lists as theme-callable. New
          worker → add it here AND to the MOAuth.fetch allowlist
          harvest in admin-auth.js.
@@ -64,7 +65,7 @@
          gone, any code path still reaching for Vercel fails loudly in
          the console instead of quietly depending on it. See the
          CATALOGUES note in assets/js/faith-corpora.js. --}}
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://challenges.cloudflare.com https://js.stripe.com https://plausible.io https://mo-admin.mo-podcast-feed.workers.dev https://mo-tfr-library.mo-podcast-feed.workers.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.buzzsprout.com https://js.stripe.com https://challenges.cloudflare.com https://embed.spotify.com https://open.spotify.com https://mereorthodoxy.com https://mo-test.ghost.io; connect-src 'self' https://mo-test.ghost.io https://mo-admin.mo-podcast-feed.workers.dev https://mo-audio.mo-podcast-feed.workers.dev https://mo-bible.mo-podcast-feed.workers.dev https://mo-ebook-access.mo-podcast-feed.workers.dev https://mo-email.mo-podcast-feed.workers.dev https://mo-errors.mo-podcast-feed.workers.dev https://mo-forms.mo-podcast-feed.workers.dev https://mo-gift.mo-podcast-feed.workers.dev https://mo-kit.mo-podcast-feed.workers.dev https://mo-kit-bridge.mo-podcast-feed.workers.dev https://mo-membership.mo-podcast-feed.workers.dev https://mo-pdf.mo-podcast-feed.workers.dev https://mo-podcast-feed.mo-podcast-feed.workers.dev https://mo-push.mo-podcast-feed.workers.dev https://mo-search.mo-podcast-feed.workers.dev https://mo-store.mo-podcast-feed.workers.dev https://mo-tfr-library.mo-podcast-feed.workers.dev https://mo-tfr-verse.mo-podcast-feed.workers.dev https://mo-tfr-ask-dev.mo-podcast-feed.workers.dev https://mo-tfr.mo-podcast-feed.workers.dev https://mo-tfr-events.mo-podcast-feed.workers.dev https://mo-tfr-plans.mo-podcast-feed.workers.dev https://mereorthodoxy.com https://www.mereorthodoxy.com https://api.stripe.com https://plausible.io https://challenges.cloudflare.com; form-action 'self' https://challenges.cloudflare.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://challenges.cloudflare.com https://js.stripe.com https://plausible.io https://mo-admin.mo-podcast-feed.workers.dev https://mo-tfr-library.mo-podcast-feed.workers.dev; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.buzzsprout.com https://js.stripe.com https://challenges.cloudflare.com https://embed.spotify.com https://open.spotify.com https://mereorthodoxy.com https://mo-test.ghost.io; connect-src 'self' https://www.buzzsprout.com https://mo-test.ghost.io https://mo-admin.mo-podcast-feed.workers.dev https://mo-audio.mo-podcast-feed.workers.dev https://mo-bible.mo-podcast-feed.workers.dev https://mo-ebook-access.mo-podcast-feed.workers.dev https://mo-email.mo-podcast-feed.workers.dev https://mo-errors.mo-podcast-feed.workers.dev https://mo-forms.mo-podcast-feed.workers.dev https://mo-gift.mo-podcast-feed.workers.dev https://mo-kit.mo-podcast-feed.workers.dev https://mo-kit-bridge.mo-podcast-feed.workers.dev https://mo-membership.mo-podcast-feed.workers.dev https://mo-pdf.mo-podcast-feed.workers.dev https://mo-podcast-feed.mo-podcast-feed.workers.dev https://mo-push.mo-podcast-feed.workers.dev https://mo-search.mo-podcast-feed.workers.dev https://mo-store.mo-podcast-feed.workers.dev https://mo-tfr-library.mo-podcast-feed.workers.dev https://mo-tfr-verse.mo-podcast-feed.workers.dev https://mo-tfr-ask-dev.mo-podcast-feed.workers.dev https://mo-tfr.mo-podcast-feed.workers.dev https://mo-tfr-events.mo-podcast-feed.workers.dev https://mo-tfr-plans.mo-podcast-feed.workers.dev https://mereorthodoxy.com https://www.mereorthodoxy.com https://api.stripe.com https://plausible.io https://challenges.cloudflare.com; form-action 'self' https://challenges.cloudflare.com; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     {{!-- Per-template document title + social meta.
@@ -104,10 +105,11 @@
     <script src="{{asset "js/page/faith-site-theme.js"}}&amp;frv=908938b20b808b3c"></script>
     <link rel="stylesheet" href="{{asset "css/faith-site-theme.css"}}&amp;frv=0f20fdb4cbab780f">
     {{!-- Mobile page treatments shared by every tab (dark photo header). Each page links its own app-<page>.css. --}}
-    <link rel="stylesheet" href="{{asset "css/app-pages.css"}}&amp;frv=ab45d073bd627763">
-    {{!-- Mobile header, menu, Home Screen strip and install sheet from the approved mockup (840px and below). --}}
-    <link rel="stylesheet" href="{{asset "css/app-chrome.css"}}&amp;frv=4217b9e5a273ff4a">
+    <link rel="stylesheet" href="{{asset "css/app-pages.css"}}&amp;frv=f65467d031922eb4">
+    {{!-- Mobile header, menu, Home Screen strip and install sheet from the approved mockup (719px and below). --}}
+    <link rel="stylesheet" href="{{asset "css/app-chrome.css"}}&amp;frv=121042e753ac9535">
     <meta name="theme-color" content="#1d1b18">
+    {{> "duo"}}
     {{!-- Home Screen install: manifest for Android and desktop, Apple tags for iOS. --}}
     <link rel="manifest" href="{{asset "manifest.json"}}">
     <meta name="mobile-web-app-capable" content="yes">
@@ -119,11 +121,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://js.stripe.com" />
     <link rel="dns-prefetch" href="https://plausible.io" />
-    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer:ital@0;1&family=Source+Serif+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=IM+Fell+Great+Primer:ital@0;1&family=Source+Serif+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
     {{!-- Phones and tablets set body text in Source Serif 4, as the approved mobile mockup does (app-pages.css). The media query keeps desktop from loading it. --}}
-    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" media="(max-width: 840px)" />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" media="(max-width: 719px)" />
 
-    <link rel="stylesheet" type="text/css" href="{{asset "built/screen.min.css"}}&amp;frv=c7a100dc28118cfb" />
+    <link rel="stylesheet" type="text/css" href="{{asset "built/screen.min.css"}}&amp;frv=bda0a0423e8f4aba" />
     {{!-- The Faith Received, split out of screen.css so contributors can
          own it without write access to the shared stylesheet. Loaded
          AFTER screen.min.css so its rules keep the cascade position they
@@ -136,8 +138,8 @@
     {{!-- The January 1, 2027 redesign switch (STAFF-SWITCH.md in MOCA). boot.js sets the staff choice before paint. --}}
     {{#> flip/new}}
     <link rel="stylesheet" href="/assets/css/flip/base.css?v=bd5c8289960659d1">
-    <script src="{{asset "js/flip/head.js"}}" defer></script>
-    {{#match @custom.flip_2027 "Staff preview"}}<script src="{{asset "js/flip/boot.js"}}"></script>{{/match}}
+    <script src="{{asset "js/flip/head.js"}}&amp;frv=20a2ffa4b0098966" defer></script>
+    {{#match @custom.flip_2027 "Staff preview"}}<script src="{{asset "js/flip/boot.js"}}&amp;frv=b888af465e44a78c"></script>{{/match}}
     <script src="/assets/js/flip/theme-color.js?v=4829ca725d28b174"></script>
     {{/flip/new}}
 
@@ -318,21 +320,26 @@
          proxy instead of plausible.io directly.
 
          Custom events (e.g. "Article Read" on posts) fire via
-         window.plausible(...) on the 'load' event. See post.hbs. --}}
+         window.plausible(...) on the 'load' event. See post.hbs.
+         event-who tags every pageview reader, subscriber or member
+         (comped counts as member); the office town reads it. --}}
     <script defer
       data-domain="mereorthodoxy.com"
       data-api="{{@custom.admin_worker_url}}/pa/e"
+      event-who="{{#if @member}}{{#if @member.paid}}member{{else}}subscriber{{/if}}{{else}}reader{{/if}}"
       src="{{@custom.admin_worker_url}}/pa/js"></script>
 
     {{!-- Preload the logo image so the browser fetches it during
          parsing, before the <img> is discovered in the body. Eliminates
          the visible pop-in when the header paints before the logo
          download completes. --}}
-    <link rel="preload" as="image" href="{{asset "images/mere-o-logo.png"}}" />
+    <link rel="preload" as="image" href="{{asset "images/mere-orthodoxy-logo.svg"}}" />
 
-    <link rel="icon" type="image/jpeg" href="{{asset "images/mere-o-fav-icon.jpg"}}" />
-    <link rel="shortcut icon" type="image/jpeg" href="{{asset "images/mere-o-fav-icon.jpg"}}" />
+    <link rel="icon" type="image/svg+xml" href="{{asset "images/mo-favicon.svg"}}" />
+    <link rel="icon" type="image/png" sizes="48x48" href="{{asset "images/mo-favicon-48.png"}}" />
     <link rel="apple-touch-icon" href="{{asset "images/app/icon-180.png"}}" />
+    {{!-- Tablets: the full design fitted to a finger. Last, so its few rules win; a mouse never loads it. --}}
+    <link rel="stylesheet" href="{{asset "css/tablet.css"}}&amp;frv=0bbc5b23c3f1b3c4" media="(pointer: coarse) and (min-width: 720px)">
 </head>
 <body class="{{body_class}}"
       {{#if @custom.podcast_feed_url}}data-podcast-feed-url="{{@custom.podcast_feed_url}}"{{/if}}
@@ -361,12 +368,12 @@
          Both jobs are now server-rendered in each template's moHead
          block, and the client-side map was actively overwriting the
          better server titles. --}}
-    <script src="{{asset "built/boot.min.js"}}&amp;frv=41943e4b14530bf9"></script>
+    <script src="{{asset "built/boot.min.js"}}&amp;frv=5b38ef159ae29bd0"></script>
 
     <header class="site-header" data-hm-section="header" data-keep-href>
         <div class="container header-inner">
             <a href="{{@site.url}}" class="brand" aria-label="Mere Orthodoxy home">
-                <img src="{{asset "images/mere-o-logo.png"}}" alt="Mere Orthodoxy" class="brand-logo" width="164" height="72" />
+                <img src="{{asset "images/mere-orthodoxy-logo.svg"}}" alt="Mere Orthodoxy" class="brand-logo" width="164" height="72" />
             </a>
             {{!-- Each item opens its panel in partials/nav-mega.hbs
                  (assets/js/nav-mega.js) and is also a link to its page (Ian,
@@ -461,10 +468,10 @@
     {{!-- Nav dropdowns loaded here (after header + mobile-nav are in
          the DOM but before {{{body}}} paints) to prevent the flat-nav
          items from visibly popping into grouped dropdowns. --}}
-    <script src="{{asset "js/nav-dropdowns.js"}}"></script>
+    <script src="{{asset "js/nav-dropdowns.js"}}&amp;frv=1a5c9e7ee0fa9e35"></script>
     {{!-- Before header-behaviors.js: that script binds close-on-tap to the
          drawer's links as it loads, and nav-mega.js rebuilds them. --}}
-    <script src="{{asset "js/nav-mega.js"}}"></script>
+    <script src="{{asset "js/nav-mega.js"}}&amp;frv=b4c503afbe7afc05"></script>
 
     {{!-- Header behaviors loaded here (after header + mobile-nav are
          in the DOM but before {{{body}}} paints). The syncOffset()
@@ -474,7 +481,7 @@
          (under the header) and then jumps down when the footer
          scripts execute — visible as the "everything shifts up then
          back down" pop-in. --}}
-    <script src="{{asset "js/boot/header-behaviors.js"}}&amp;frv=a9404138cecf90d3"></script>
+    <script src="{{asset "js/boot/header-behaviors.js"}}&amp;frv=d18deb8fbd47eb73"></script>
 
     {{> "app-install"}}
 
@@ -485,7 +492,7 @@
 
             <div class="site-footer-col site-footer-brand">
                 <a href="{{@site.url}}" class="site-footer-brand-link" aria-label="Mere Orthodoxy home">
-                    <img src="{{asset "images/mere-o-logo.png"}}" alt="" class="site-footer-logo" />
+                    <img src="{{asset "images/mere-orthodoxy-logo.svg"}}" alt="" class="site-footer-logo" />
                     <span class="site-footer-wordmark"><em>Mere Orthodoxy</em></span>
                 </a>
                 <p class="site-footer-tagline">Christian renewal for the common good.</p>
@@ -577,14 +584,14 @@
         <button type="button" data-flip-choice="old">Old</button>
         <button type="button" data-flip-choice="new">New</button>
     </div>
-    <script src="{{asset "js/flip/toggle.js"}}" defer></script>
+    <script src="{{asset "js/flip/toggle.js"}}&amp;frv=1908855f903e964f" defer></script>
     {{/match}}{{/flip/new}}
     {{> "year-end-bar"}}
-    <script src="{{asset "built/site.min.js"}}&amp;frv=67be3d93edf72bee"></script>
-    <script src="{{asset "js/page/bookshop-affiliate.js"}}" defer></script>
-    <script src="{{asset "js/page/eoy-track-v2.js"}}"></script>
-    <script src="{{asset "js/page/eoy-bar-v3.js"}}"></script>
-    <script src="{{asset "js/page/eoy-meter-v2.js"}}"></script>
+    <script src="{{asset "built/site.min.js"}}&amp;frv=e6449b869ef9eff0"></script>
+    <script src="{{asset "js/page/bookshop-affiliate.js"}}&amp;frv=5e0ba78b0c21d868" defer></script>
+    <script src="{{asset "js/page/eoy-track-v2.js"}}&amp;frv=47e7753b1f918016"></script>
+    <script src="{{asset "js/page/eoy-bar-v3.js"}}&amp;frv=6cb3b9ffcb73cba1"></script>
+    <script src="{{asset "js/page/eoy-meter-v2.js"}}&amp;frv=9cdb753ce52bbf73"></script>
     {{ghost_foot}}
 </body>
 </html>

@@ -3,6 +3,10 @@
 // copy. Data: meta/analytics-ads, -ads-days and -ads-img-N (moos_part_ads.py, from meta_ads.mjs every run).
 // Funnel by ad (2026-11-30): each tagged ad (utm_campaign + utm_content on its link) from Meta's spend and clicks through
 // the site's own counts: landings on the page, checkouts started and purchases (analytics-ads "funnel", from D1).
+// Sign-ups (2026-12-18): Kit's campaign:<utm_campaign> tags by day (funnel "signups"), joined to each ad by its
+// utm_campaign; when one campaign has several ads, they show on a campaign row that carries the campaign's spend and
+// clicks, and the total counts that spend once. Kit tags carry no ad, so when several Meta campaigns share one
+// utm_campaign, picking one of them credits its ads with all of that utm_campaign's sign-ups.
 // Registers as M.analyticsAds; parts/analytics.js lists the section and lends its card helpers as M.an.
 const M = window.MOOS;
 const { S, h, put, fmt, money, icon } = M;
@@ -58,6 +62,7 @@ const STYLE = `
 .ads .fun tr.total td { font-weight: 600 }
 @media (max-width: 760px) {
   .ads .fun thead { display: none }
+  .ads .fun td:empty { display: none }
   .ads .fun tr { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 16px; padding: 12px 0; border-top: 1px solid var(--rule) }
   .ads .fun td { border: 0; padding: 4px 0; text-align: left }
   .ads .fun td:first-child { grid-column: 1 / -1 }
@@ -299,7 +304,7 @@ function tagOf(cr) {
 }
 function funnelCard(A, D, X, range, pick) {
   const F = D.funnel;
-  const by = new Map(), get = k => by.get(k) || by.set(k, { k, label: "", sub: "", spend: 0, link: 0, land: 0, start: 0, buys: 0, cents: 0 }).get(k);
+  const by = new Map(), get = k => by.get(k) || by.set(k, { k, label: "", sub: "", spend: 0, link: 0, land: 0, start: 0, buys: 0, cents: 0, signups: 0, fresh: 0, active: 0 }).get(k);
   const inR = d => d >= range[0] && d <= range[1];
   const adTag = new Map();
   (D.ads || []).forEach((ad, i) => {
@@ -313,22 +318,44 @@ function funnelCard(A, D, X, range, pick) {
   const mine = new Set(adTag.values()), keep = k => pick == null || mine.has(k);
   for (const [d, c, a, e, n] of F?.daily || []) if (inR(d) && keep(`${c}|${a}`)) { const row = get(`${c}|${a}`); if (e === "land") row.land += n; else if (e === "start") row.start += n; }
   for (const [d, c, a, , cents] of F?.conv || []) if (inR(d) && keep(`${c}|${a}`)) { const row = get(`${c}|${a}`); row.buys += 1; row.cents += cents; }
-  const list = [...by.values()].filter(r => r.spend || r.link || r.land || r.start || r.buys)
+  // Kit tags carry the campaign only: one ad in the campaign takes its sign-ups, several share a campaign row
+  const byCamp = new Map();
+  for (const k of mine) { const c = k.split("|")[0]; (byCamp.get(c) || byCamp.set(c, []).get(c)).push(k); }
+  for (const [d, c, n, fresh, active] of F?.signups || []) {
+    const keys = byCamp.get(c);
+    if (!inR(d) || !keys) continue;
+    const row = get(keys.length === 1 ? keys[0] : `${c}|*`);
+    if (keys.length > 1 && !row.camp) {
+      row.camp = true; row.label = "All ads in this campaign"; row.sub = c;
+      for (const k of keys) { const ad = by.get(k); ad.shared = true; row.spend += ad.spend; row.link += ad.link; }
+    }
+    row.signups += n; row.fresh += fresh; row.active += active;
+  }
+  const list = [...by.values()].filter(r => r.spend || r.link || r.land || r.start || r.buys || r.signups)
     .sort((x, y) => x.k.localeCompare(y.k));
   if (!list.length) return F ? A.scard("s12", "Funnel by ad", A.none("No tagged ad ran or brought a visit in this period")) : null;
-  const t = list.reduce((s, r) => { for (const f of ["spend", "link", "land", "start", "buys", "cents"]) s[f] += r[f]; return s; },
-    { spend: 0, link: 0, land: 0, start: 0, buys: 0, cents: 0 });
+  const t = list.reduce((s, r) => { for (const f of ["spend", "link", "land", "start", "buys", "cents", "signups", "fresh", "active"]) if (!(r.camp && (f === "spend" || f === "link"))) s[f] += r[f]; return s; },
+    { spend: 0, link: 0, land: 0, start: 0, buys: 0, cents: 0, signups: 0, fresh: 0, active: 0 });
   const per = (a, b) => b ? cents(a / b) : "none";
+  // Columns a period has something in: sign-ups for list ads, the site's checkout counts for sales ads
+  const shop = t.land || t.start || t.buys, join = t.signups;
+  const cols = [["Spent", r => cents(r.spend)], ["Link clicks", r => fmt(r.link)],
+    ...(shop ? [["Landed", r => r.camp ? "" : fmt(r.land)], ["Checkouts started", r => r.camp ? "" : fmt(r.start)],
+      ["Purchases", r => r.camp ? "" : fmt(r.buys)], ["Revenue", r => r.camp ? "" : cents(r.cents / 100)],
+      ["Per purchase", r => r.camp || (r === t && join) ? "" : per(r.spend, r.buys)]] : []),
+    ...(join ? [["Sign-ups", r => r.shared ? "" : fmt(r.signups)], ["New to the list", r => r.shared ? "" : fmt(r.fresh)],
+      ["Still subscribed", r => r.shared ? "" : fmt(r.active)], ["Per new subscriber", r => r.shared || (r === t && shop) ? "" : per(r.spend, r.fresh)]] : [])];
   const row = (r, total) => h("tr", { class: total ? "total" : "" },
     h("td", {}, total ? h("span", {}, "All tagged ads") : [h("span", {}, r.label || r.k.replace("|", " · ")),
-      r.label ? h("span", { class: "sub" }, [r.sub, r.k.replace("|", " · ")].filter(Boolean).join(" · ")) : null]),
-    [["Spent", cents(r.spend)], ["Link clicks", fmt(r.link)], ["Landed", fmt(r.land)], ["Checkouts started", fmt(r.start)],
-      ["Purchases", fmt(r.buys)], ["Revenue", cents(r.cents / 100)], ["Per purchase", per(r.spend, r.buys)]]
-      .map(([l, v]) => h("td", { "data-l": l }, v)));
+      r.label ? h("span", { class: "sub" }, r.camp ? r.sub : [r.sub, r.k.replace("|", " · ")].filter(Boolean).join(" · ")) : null]),
+    cols.map(([l, f]) => h("td", { "data-l": l }, f(r))));
+  const note = ["Spent and link clicks are Meta's."];
+  if (shop) note.push("Landed, checkouts started and purchases are the site's own count by the tag on each ad's link.");
+  if (join) note.push("Sign-ups are Kit's count by the campaign tag on each ad's link.");
   return A.scard("s12", "Funnel by ad",
-    h("p", { class: "lbl camp-note" }, "Spent and link clicks are Meta's. Landed, checkouts started and purchases are the site's own count, by the tag on each ad's link."),
+    h("p", { class: "lbl camp-note" }, note.join(" ")),
     h("table", { class: "fun" },
-      h("thead", {}, h("tr", {}, ["Ad", "Spent", "Link clicks", "Landed", "Checkouts started", "Purchases", "Revenue", "Per purchase"].map(x => h("th", { scope: "col" }, x)))),
+      h("thead", {}, h("tr", {}, ["Ad", ...cols.map(c => c[0])].map(x => h("th", { scope: "col" }, x)))),
       h("tbody", {}, list.map(r => row(r)), list.length > 1 ? row(t, true) : null)));
 }
 

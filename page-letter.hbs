@@ -1,0 +1,94 @@
+{{!< default}}
+{{#contentFor "moHead"}}
+<title>A gift from a Mere Orthodoxy writer</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="A letter from a Mere Orthodoxy writer, with 25% off annual membership." />
+<meta property="og:title" content="A gift from a Mere Orthodoxy writer" />
+<meta property="og:description" content="A letter from a Mere Orthodoxy writer, with 25% off annual membership." />
+<meta name="twitter:title" content="A gift from a Mere Orthodoxy writer" />
+<meta name="twitter:description" content="A letter from a Mere Orthodoxy writer, with 25% off annual membership." />
+{{/contentFor}}
+{{!-- /letter/#<contributor slug>[/<letter id>] (2026-12-18). A contributor's gift link opens their standing letter
+     ("Dear friend,"); a letter they wrote to one person adds that name, their note and four places to start. Claim is
+     their gift link: 25% off annual membership. Bound to a Ghost Page by slug, so it needs no routes.yaml.
+     js/page/letter.js fills it from mo-membership GET /api/letter. Contract: website/moos/CONTRIBUTORS.md in MOCA. --}}
+<link rel="stylesheet" href="{{asset "css/letter.css"}}&amp;frv=10fd46999fa70de0" />
+
+<main class="lt" data-letter>
+  <section class="lt-dark" data-lt-sealed hidden>
+    <button class="lt-skip" type="button" data-lt-skip>Skip</button>
+    <div class="lt-env-wrap" data-lt-wrap>
+      <button class="lt-env" type="button" data-lt-open aria-label="Open the letter">
+        <span class="lt-flap" aria-hidden="true"></span>
+        <span class="lt-seal" aria-hidden="true"><img src="{{asset "images/flip/about/mo-badge.svg"}}" alt=""></span>
+        <span class="lt-tag" aria-hidden="true"><b>To</b><span data-lt-to-tag>You</span><b>From</b><span data-lt-from-tag></span></span>
+      </button>
+    </div>
+    <p class="lt-open" aria-hidden="true">Open the letter</p>
+  </section>
+
+  <section class="lt-dark" data-lt-letter hidden>
+    <div class="lt-glow" aria-hidden="true"></div>
+    <div class="lt-sheet lt-rise">
+      <div class="lt-paper">
+        <div class="lt-paper-in">
+          <div class="lt-mark" aria-hidden="true"><img src="{{asset "images/flip/about/mo-badge.svg"}}" alt=""></div>
+          <h1 class="lt-dear" data-lt-dear></h1>
+          <p class="lt-note" data-lt-note></p>
+          <div class="lt-sign"><span data-lt-from></span><span>Writer, Mere Orthodoxy</span></div>
+        </div>
+      </div>
+      <div class="lt-offer">
+        <span class="lt-eyebrow" data-lt-gift></span>
+        <div class="lt-price"><b>$75</b><span>a year for membership,<br>25% off</span></div>
+        <p>The print Journal, audio articles and all of The Faith Received.</p>
+        <a class="lt-claim" data-lt-claim>Claim your membership</a>
+      </div>
+    </div>
+    <button class="lt-more lt-rise2" type="button" data-lt-more><span data-lt-more-label></span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+  </section>
+
+  <div data-lt-list hidden>
+    <section class="lt-hero">
+      <div class="lt-hero-in">
+        <div class="lt-hero-text">
+          <span class="lt-eyebrow" data-lt-by></span>
+          <h1>Where to start</h1>
+          <p data-lt-list-note></p>
+        </div>
+        <div class="lt-card"><div class="lt-card-in">
+          <span class="lt-eyebrow" data-lt-gift></span>
+          <b>$75 a year</b>
+          <span>Membership for $75 a year, 25% off.</span>
+          <a class="lt-btn" data-lt-claim>Claim your membership</a>
+        </div></div>
+      </div>
+    </section>
+    <section class="lt-section" data-lt-start hidden>
+      <h2 data-lt-start-heading></h2>
+      <div class="lt-grid" data-lt-picks></div>
+    </section>
+    <section class="lt-section" data-lt-essays-section hidden>
+      <h2 data-lt-essays-heading></h2>
+      <div class="lt-grid" data-lt-essays></div>
+    </section>
+    <section class="lt-join">
+      <div class="lt-join-in">
+        <div class="lt-frame"><img src="{{asset "images/letter/journal-table.webp"}}" alt="Three issues of the Mere Orthodoxy Journal on a wooden table" loading="lazy"></div>
+        <div class="lt-join-text">
+          <h2>What membership brings</h2>
+          <p>The print Journal at your door, audio of our articles, every feature of The Faith Received, digital editions of past Journals and the member community.</p>
+          <a class="lt-btn" data-lt-claim>Join for $75 a year</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="lt-dark" data-lt-missing>
+    <p class="lt-message" data-lt-message aria-live="polite">Opening your letter&hellip;</p>
+  </section>
+</main>
+
+<script src="{{asset "js/letter-open.js"}}&amp;frv=d206f7769a1e64db" defer></script>
+<script src="{{asset "js/page/letter.js"}}&amp;frv=70edb3398b3ed6c6" defer></script>

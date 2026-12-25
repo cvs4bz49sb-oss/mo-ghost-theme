@@ -108,7 +108,10 @@
     // Mobile readers get fewer free paragraphs so the gate sits at a
     // comparable scroll depth on a phone vs a desktop. 640px matches
     // the rest of the theme's mobile breakpoint.
-    const maxParagraphs = (window.innerWidth || 1024) <= 640 ? 4 : 8;
+    // The left page of an open folding phone (js/duo.js) is the same page
+    // moved over, so it keeps the cut of the full screen.
+    const screenWidth = document.documentElement.classList.contains("duo-a") ? window.parent.innerWidth : window.innerWidth;
+    const maxParagraphs = (screenWidth || 1024) <= 640 ? 4 : 8;
     const kids = Array.prototype.slice.call(root.children);
     let pCount = 0;
     let cutIndex = -1;
@@ -120,11 +123,13 @@
     // hide behind and the cutoff UX feels abrupt.
     if (cutIndex < 0 || cutIndex >= kids.length - 1) return;
 
+    // Built before anything is cut: if the card fails, the essay stays whole.
+    const card = buildCard(tier);
     for (let j = kids.length - 1; j > cutIndex; j--) {
       kids[j].parentNode.removeChild(kids[j]);
     }
     kids[cutIndex].classList.add("is-gate-fade");
-    root.appendChild(buildCard(tier));
+    root.appendChild(card);
   }
 
   function buildCard(tier) {
@@ -162,25 +167,19 @@
       return wrap;
     }
 
-    // members (free) tier: inline Subscribe form.
-    wrap.appendChild(eyebrow("Keep Reading"));
-    wrap.appendChild(heading("Subscribe to keep reading."));
-    wrap.appendChild(body(
-      "Pick up where you left off, get access to the full archive, and never miss an essay again. Free."
-    ));
-    wrap.appendChild(buildSubscribeForm());
-
+    // members (free) tier: the signup box (partials/signup-card.hbs).
+    wrap.className = "mos";
+    const inner = signupInner("Subscribe to keep reading.", "Premier Christian thought straight to you.", buildSubscribeForm());
     const signinRow = document.createElement("p");
-    signinRow.className = "post-gate-signin";
-    signinRow.innerHTML = 'Already a subscriber? ';
+    signinRow.className = "mos-signin";
+    signinRow.appendChild(document.createTextNode("Already subscribed? "));
     const signinBtn = document.createElement("button");
     signinBtn.type = "button";
-    signinBtn.className = "post-gate-signin-link";
     signinBtn.setAttribute("data-portal", "signin");
     signinBtn.textContent = "Sign in";
     signinRow.appendChild(signinBtn);
-    signinRow.appendChild(document.createTextNode("."));
-    wrap.appendChild(signinRow);
+    inner.appendChild(signinRow);
+    wrap.appendChild(inner);
     return wrap;
   }
 
@@ -200,49 +199,67 @@
     // /members/api/send-magic-link/ and renders an inline success
     // state. No Portal modal.
     const form = document.createElement("div");
-    form.className = "post-gate-form";
+    form.className = "mos-form";
     form.setAttribute("data-inline-signup", "");
+    // An older cached boot script has no toggle to draw. The form then signs
+    // up for the weekly.
+    const toggle = window.MODigest ? window.MODigest.toggleHtml(idPrefix) : "";
+    form.setAttribute("data-newsletter", toggle ? "mere-o-daily" : "weekly-digest");
     form.setAttribute("data-source", o.source || "gate-modal");
     // On successful subscribe, swap the entire card (pitch copy +
     // form + Sign-in row) for the success state so the messaging
     // doesn't double up.
-    form.setAttribute("data-replace-on-success", o.replaceOnSuccess || ".post-gate-card");
+    form.setAttribute("data-replace-on-success", ".mos-in");
 
-    form.appendChild(field(`${idPrefix}-first`, "First Name", "text", "given-name", "data-signup-first"));
-    form.appendChild(field(`${idPrefix}-last`, "Last Name", "text", "family-name", "data-signup-last"));
+    form.appendChild(field(`${idPrefix}-first`, "First name", "text", "given-name", "data-signup-first"));
+    form.appendChild(field(`${idPrefix}-last`, "Last name", "text", "family-name", "data-signup-last"));
     form.appendChild(field(`${idPrefix}-email`, "Email", "email", "email", "data-signup-email"));
+    form.insertAdjacentHTML("beforeend", toggle);
 
     const submit = document.createElement("button");
     submit.type = "button";
-    submit.className = "btn btn-primary post-gate-submit";
+    submit.className = "mos-submit";
     submit.setAttribute("data-signup-submit", "");
     submit.textContent = "Subscribe";
     form.appendChild(submit);
 
     const status = document.createElement("p");
-    status.className = "post-gate-status";
+    status.className = "mos-status";
     status.setAttribute("data-signup-status", "");
+    status.setAttribute("role", "status");
     form.appendChild(status);
 
     return form;
   }
 
   function field(id, label, type, autocomplete, signupAttr) {
-    const wrap = document.createElement("div");
-    wrap.className = "post-gate-field";
-    const lbl = document.createElement("label");
-    lbl.setAttribute("for", id);
-    lbl.textContent = label;
+    const wrap = document.createElement("label");
+    wrap.className = type === "email" ? "mos-field mos-field--email" : "mos-field";
+    wrap.setAttribute("for", id);
+    wrap.appendChild(document.createTextNode(label));
     const input = document.createElement("input");
     input.id = id;
     input.type = type;
-    if (autocomplete) input.autocomplete = autocomplete;
-    input.placeholder = type === "email" ? "you@example.com" : label.split(" ")[0];
+    input.autocomplete = autocomplete;
     input.required = true;
-    if (signupAttr) input.setAttribute(signupAttr, "");
-    wrap.appendChild(lbl);
+    input.setAttribute(signupAttr, "");
     wrap.appendChild(input);
     return wrap;
+  }
+
+  // Headline, line and form, inside the box's frame.
+  function signupInner(title, text, form) {
+    const inner = document.createElement("div");
+    inner.className = "mos-in";
+    const copy = document.createElement("div");
+    copy.className = "mos-copy";
+    const h = document.createElement("h3");
+    h.textContent = title;
+    copy.appendChild(h);
+    copy.appendChild(body(text));
+    inner.appendChild(copy);
+    inner.appendChild(form);
+    return inner;
   }
 
   // Decode the token for display (name + tier). Signed but not
@@ -344,36 +361,19 @@
   }
 
   function renderGiftBanner(root, claims) {
-    /*
-     * Same component as the soft gate's card, not a lookalike.
-     *
-     * This used to reuse the homepage Digest CTA (.digest-cta), which
-     * carries no background of its own because on the homepage it
-     * sits on a tan section already. Dropped into a dark article page
-     * it read as a dark band rather than a signup card. Rendering the
-     * real .post-gate-card gets the tan panel, border, radius, type
-     * scale, field styling, and the dark-mode overrides for free, and
-     * leaves one card to maintain instead of two.
-     *
-     * .gift-banner stays on the element as the hook for the layout
-     * override and the success-state replacement target.
-     */
+    // The soft gate's signup box. .gift-banner only sets its place above the essay.
     const cta = document.createElement("aside");
-    cta.className = "gift-banner post-gate-card";
+    cta.className = "gift-banner mos";
     cta.setAttribute("role", "region");
     cta.setAttribute("aria-label", "Gifted article");
-
-    cta.appendChild(eyebrow("A gift for you"));
-    cta.appendChild(heading(`${claims.by} shared this essay with you.`));
-    cta.appendChild(body("Subscribe for free to read all of our essays."));
     // source:gift-link lands as a Kit tag on the new subscriber
     // (mo-kit mirrors Ghost labels to Kit tags). Pairs with the
     // "used:gift-link" tag the mo-kit worker sets on the gifter.
-    cta.appendChild(buildSubscribeForm({
-      idPrefix: "gift",
-      source: "gift-link",
-      replaceOnSuccess: ".gift-banner",
-    }));
+    cta.appendChild(signupInner(
+      `${claims.by} shared this essay with you.`,
+      "Subscribe for premier Christian thought straight to you.",
+      buildSubscribeForm({ idPrefix: "gift", source: "gift-link" })
+    ));
 
     root.insertBefore(cta, root.firstChild);
   }
@@ -386,9 +386,7 @@
   }
   function heading(text) {
     const h = document.createElement("h3");
-    const em = document.createElement("em");
-    em.textContent = text;
-    h.appendChild(em);
+    h.textContent = text;
     return h;
   }
   function body(text) {

@@ -178,6 +178,28 @@ test("labels exist for every work, document and topic used", () => {
     for (const s of a.topics || []) assert.ok(data.lab.topics[s], s);
   }
 });
+test("pieces added in MOOS join the lists, tagged and first; one the build has since taken in is left to the build", () => {
+  const extra = [
+    { ...art("n1", "Cyril and Chalcedon", "2026-12-14", "doc", { docs: ["cf-025-council-of-chalcedon-451"], topics: ["de-christo"], verses: ["john.1.2-3", "romans.8"], w: ["cyril"] }), lab: { docs: { "cf-025-council-of-chalcedon-451": "The Council of Chalcedon" }, works: {}, topics: { "de-christo": "Other label" } } },
+    { ...art("n2", "Older", "2019-06-01", "topic", { topics: ["de-christo"] }), lab: { docs: {}, works: {}, topics: {} } },
+    art("a1", "A copy of one already built in", "2026-01-01", "topic"),
+    { ...art("n3", "Elsewhere", "2026-01-01", "topic"), u: "https://example.org/x" },
+  ];
+  const before = JSON.stringify(fixture);
+  const N = MOArticles.create();
+  N.use(MOArticles.withAdded(fixture, extra));
+  assert.equal(JSON.stringify(fixture), before, "the built data is not changed");
+  assert.deepEqual(N.all().map((a) => a.id), ["n1", "a3", "a6", "a2", "a1", "n2", "a4", "a5"]);
+  assert.equal(N.article("a1").t, "Augustine and the Restless Heart");
+  assert.deepEqual(N.forTopic("de-christo").map((a) => a.id), ["n1", "n2", "a4"]);
+  assert.deepEqual(N.forDoc("cf-025-council-of-chalcedon-451").map((a) => a.id), ["n1"]);
+  assert.deepEqual(N.forVerse("john.1.3").map((a) => a.id), ["n1", "a3"]);
+  assert.deepEqual(N.forVerse("john.1.1").map((a) => a.id), ["a3"]);
+  assert.deepEqual(N.forVerse("romans.8").map((a) => a.id), ["n1", "a5", "a4"]);
+  assert.deepEqual(N.search("cyril").map((a) => a.id), ["n1"]);
+  assert.deepEqual(N.entities(N.article("n1")).map((e) => e.label).slice(0, 2), ["The Council of Chalcedon", "The Person and Work of Christ"]);
+  assert.equal(MOArticles.withAdded(fixture, undefined), fixture);
+});
 test("featured images: null or a valid path or URL, and most essays have one", () => {
   let n = 0;
   for (const a of data.articles) {
@@ -381,15 +403,19 @@ async function asyncTest() {
   const warns = [];
   const realFetch = globalThis.fetch, realWarn = console.warn;
   globalThis.window = { MO_ARTICLES_DV: "abc123" };
-  globalThis.fetch = (u) => { seen.push(u); return Promise.resolve({ ok: true, json: () => Promise.resolve({ imgBase: "https://x/", dv: "old", articles: [art("z", "Z", "2020-01-01", "work")], idx: {} }) }); };
+  const ADDED = "https://admin.test/tfr-resources/live";
+  globalThis.document = { body: { getAttribute: (n) => (n === "data-admin-worker-url" ? "https://admin.test/" : null) } };
+  globalThis.fetch = (u) => { seen.push(u); if (u === ADDED) return Promise.reject(new Error("down")); return Promise.resolve({ ok: true, json: () => Promise.resolve({ imgBase: "https://x/", dv: "old", articles: [art("z", "Z", "2020-01-01", "work")], idx: {} }) }); };
   console.warn = (...a) => warns.push(a.join(" "));
   try {
     const L = MOArticles.create();
     await L.load();
-    assert.deepEqual(seen, ["/assets/data/faith-received/mo-articles.json?v=abc123"]);
-    assert.equal(warns.length, 2, warns.join(" | "));
+    assert.deepEqual(seen, [ADDED, "/assets/data/faith-received/mo-articles.json?v=abc123"]);
+    assert.equal(warns.length, 3, warns.join(" | "));
+    assert.equal(await MOArticles.featured(), null, "the page uses featured.json when MOOS's picks do not load");
+    assert.deepEqual(L.all().map((a) => a.id), ["z"], "the built list stands when the added pieces do not load");
     console.log("ok   load() asks for the data under its own version, in v, and warns on a stale copy");
-  } finally { globalThis.fetch = realFetch; console.warn = realWarn; delete globalThis.window; }
+  } finally { globalThis.fetch = realFetch; console.warn = realWarn; delete globalThis.window; delete globalThis.document; }
 }
 
 // ── 3. the Resources page ──

@@ -20,7 +20,7 @@ html.flip-2027 .pg27 > section:not(.hero) { background: var(--pg-paper); backgro
 html.flip-2027 .pg27 :is(.hero, .event-hero) {
   position: relative; overflow: hidden; isolation: isolate;
   padding: clamp(56px, 7vw, 96px) 0 clamp(132px, 13vw, 176px);
-  background: linear-gradient(180deg, #392B24 0%, #251E1A 42%, #1A1613 100%); color: var(--pg-band-ink);
+  background: linear-gradient(180deg, var(--eb-top, #392B24) 0%, var(--eb-mid, #251E1A) 42%, var(--eb-foot, #1A1613) 100%); color: var(--pg-band-ink);
 }
 html.flip-2027 .pg27 :is(.hero, .event-hero)::before {
   content: ""; position: absolute; inset: auto 56px 0 auto; z-index: 0; width: 300px; height: 235px;
@@ -73,7 +73,7 @@ html.flip-2027 .pg27 :is(.digest-field, .site-form-field) textarea { min-height:
 html.flip-2027 .pg27 :is(.digest-field, .site-form-field) :is(input, select, textarea):focus { outline: none; border-color: var(--pg-clay); box-shadow: 0 1px 0 var(--pg-clay) }
 html.flip-2027 .pg27 :is(.digest-fineprint, .digest-status) { color: var(--pg-mute); font: 400 15px/1.45 var(--pg-serif) }
 
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027 .pg27 :is(.hero, .event-hero) { padding: 44px 0 108px }
   html.flip-2027 .pg27 :is(.hero, .event-hero)::before { right: 14px; width: 150px; height: 118px }
   html.flip-2027 .pg27 :is(.hero-headline, .event-title, .ebook-hero-headline) { font-size: clamp(42px, 11vw, 56px); margin-bottom: 18px }

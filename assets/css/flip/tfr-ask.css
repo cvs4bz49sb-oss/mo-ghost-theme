@@ -228,7 +228,7 @@ html.flip-2027 .fx-ask-side :focus-visible { outline: 2px solid var(--t-ink); ou
   html.flip-2027.fx-ask-in-page #fra-workspace.fra { grid-template-columns: minmax(var(--t-g), 1fr) 232px minmax(0, 860px) minmax(var(--t-g), 1fr); }
   html.flip-2027.fx-ask-in-page #fra-workspace.fra > .fx-ask-side { grid-column: 2 / 4; grid-row: 3; padding: 40px 0 0; }
 }
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027.fx-ask-in-page #fra-workspace.fra { --fx-ask-h: calc(100dvh - var(--flip-head, 64px) - var(--app-tabbar-h, 0px) - 16px); grid-template-columns: minmax(0, 1fr); }
   html.flip-2027.fx-ask-in-page #fra-workspace.fra > .fx-ask-plate { grid-column: 1; }
   html.flip-2027.fx-ask-in-page #fra-workspace.fra > .fra-main { grid-column: 1; border-right: 0; min-height: 480px; }

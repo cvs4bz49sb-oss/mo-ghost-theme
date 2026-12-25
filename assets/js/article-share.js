@@ -72,6 +72,21 @@
     for (let i = 0; i < boxes.length; i++) init(boxes[i]);
   }
 
+  // Share Essay (phones, flip article head): a sheet with the desktop
+  // rail's four choices. ready() fills its links like the rail's (it is a
+  // [data-share] box too); picking one closes the sheet.
+  document.addEventListener('click', (e) => {
+    const open = e.target.closest('[data-share-essay]');
+    if (open) {
+      const sheet = open.parentElement.querySelector('.ah-share-sheet');
+      if (sheet && !sheet.open) sheet.showModal();
+      return;
+    }
+    const sheet = e.target.closest('.ah-share-sheet');
+    if (!sheet) return;
+    if (e.target === sheet || e.target.closest('[data-share-close], [data-share-target], [data-ig-story]')) sheet.close();
+  });
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', ready);
   } else {

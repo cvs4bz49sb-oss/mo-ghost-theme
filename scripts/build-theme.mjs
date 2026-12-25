@@ -68,6 +68,8 @@ const BUNDLES = [
       // it. See assets/js/boot/tfr-tier.js.
       "assets/js/boot/tfr-tier.js",
       "assets/js/boot/app-shell.js",
+      // The digest signup toggle: post-gate.js needs it before site.min.js.
+      "assets/js/lib/mo-digest.js",
       "assets/js/vendor/purify.min.js",
     ],
   },
@@ -144,6 +146,7 @@ const BUNDLES = [
       "assets/js/article-pdf.js",
       "assets/js/article-gift.js",
       "assets/js/article-share.js",
+      "assets/js/article-story.js",
       "assets/js/article-verse.js",
     ],
   },
@@ -263,7 +266,17 @@ const hashOf = async (rel) => createHash("sha256").update(await fs.readFile(path
 for (const name of await fs.readdir(BUILT)) if (/\.(css|js)$/.test(name)) builtHash[`built/${name}`] = await hashOf(`built/${name}`);
 for (const name of await fs.readdir(path.join(REPO, "assets/css"))) if (/^app-.*\.css$/.test(name)) builtHash[`css/${name}`] = await hashOf(`css/${name}`);
 for (const name of await fs.readdir(path.join(REPO, "assets/css/flip"))) if (name.endsWith(".css")) builtHash[`css/flip/${name}`] = await hashOf(`css/flip/${name}`);
-const STAMP = /((?:href|src)="\{\{asset "((?:built|css)\/[^"]+)"\}\})(?:&amp;frv=[0-9a-f]+)?"/g;
+// Every other script and stylesheet a template links is stamped too: a changed js/ file left on an old copy can
+// disagree with the CSS beside it (the phone cutoff moved in both on Dec 18).
+const STAMP = /((?:href|src)="\{\{asset "((?:built|css|js)\/[^"]+\.(?:css|js))"\}\})(?:&amp;frv=[0-9a-f]+)?"/g;
+for (const dir of ["css", "js"]) {
+  for (const entry of await fs.readdir(path.join(REPO, "assets", dir), { recursive: true, withFileTypes: true })) {
+    if (!entry.isFile() || !/\.(css|js)$/.test(entry.name)) continue;
+    const rel = path.relative(path.join(REPO, "assets"), path.join(entry.parentPath || entry.path, entry.name)).split(path.sep).join("/");
+    builtHash[rel] ??= await hashOf(rel);
+  }
+}
+const RAW = /((?:href|src)="\/assets\/((?:built|css|js)\/[^"?]+\.(?:css|js)))\?v=[0-9a-f]{16}"/g;
 const templates = [];
 for (const dir of [REPO, path.join(REPO, "partials")]) {
   for (const entry of await fs.readdir(dir, { recursive: dir !== REPO, withFileTypes: true })) {
@@ -272,7 +285,10 @@ for (const dir of [REPO, path.join(REPO, "partials")]) {
 }
 for (const file of templates) {
   const src = await fs.readFile(file, "utf8");
-  const out = src.replace(STAMP, (all, head, name) => (builtHash[name] ? `${head}&amp;frv=${builtHash[name]}"` : all));
+  const out = src
+    .replace(STAMP, (all, head, name) => (builtHash[name] ? `${head}&amp;frv=${builtHash[name]}"` : all))
+    // Links written as a plain path (the flip/new partial blocks) carry the same hash in ?v=.
+    .replace(RAW, (all, head, name) => (builtHash[name] ? `${head}?v=${builtHash[name]}"` : all));
   if (out === src) continue;
   if (checkMode) {
     console.error(`STALE: ${path.relative(REPO, file)} links a built file without its current hash — run \`npm run build\` and commit.`);

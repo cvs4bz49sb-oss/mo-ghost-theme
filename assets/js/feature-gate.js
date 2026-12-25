@@ -145,8 +145,8 @@
     gift: {
       requires: "subscriber",
       eyebrow: "Free Subscriber",
-      title: "Subscribe to gift essays",
-      body: "Become a free subscriber and we'll email a magic link to verify your address. You'll come right back to this essay.",
+      title: "Subscribe to gift essays.",
+      body: "We’ll email you a link that brings you right back to this essay.",
     },
     /*
      * BETA MEASURE (2026-09-11, Ian). The Faith Received research
@@ -493,11 +493,34 @@
     bodyP.className = "feature-gate-modal-body";
     bodyP.textContent = feature.body;
 
-    panel.append(closeBtn, eyebrow, title, bodyP);
+    // A newsletter signup is the site's signup box (partials/signup-card.hbs).
+    // The Faith Received's free account and the members' pitch keep the panel.
+    const box = feature.requires === "subscriber" && !isAccountFeature(featureName);
+    let holder = panel;
+    if (box) {
+      panel.classList.add("feature-gate-modal-panel--box");
+      // The success state replaces the heading, so the dialog keeps its own name.
+      overlay.removeAttribute("aria-labelledby");
+      overlay.setAttribute("aria-label", feature.title);
+      const frame = document.createElement("div");
+      frame.className = "mos";
+      holder = document.createElement("div");
+      holder.className = "mos-in";
+      const copy = document.createElement("div");
+      copy.className = "mos-copy";
+      title.className = "";
+      bodyP.className = "";
+      copy.append(title, bodyP);
+      holder.append(copy);
+      frame.append(holder);
+      panel.append(closeBtn, frame);
+    } else {
+      panel.append(closeBtn, eyebrow, title, bodyP);
+    }
 
     const innerWrap = document.createElement("div");
     if (feature.requires === "subscriber") {
-      innerWrap.innerHTML = subscriberInner(featureName, feature);
+      innerWrap.innerHTML = subscriberInner(featureName);
       const form = innerWrap.querySelector("[data-inline-signup]");
       const link = opener && opener.closest && opener.closest("a[href]");
       if (form && link) {
@@ -511,7 +534,7 @@
     } else {
       innerWrap.innerHTML = memberInner(feature);
     }
-    while (innerWrap.firstChild) panel.appendChild(innerWrap.firstChild);
+    while (innerWrap.firstChild) holder.appendChild(innerWrap.firstChild);
 
     /* "Already a subscriber? Sign in" at the foot of every gate (Ian,
        2026-09-23). Only for someone signed out: a signed-in free reader
@@ -519,8 +542,8 @@
        Ghost's own sign-in (Portal) and closes this dialog. */
     if (STATUS === "anonymous") {
       const signin = document.createElement("p");
-      signin.className = "feature-gate-modal-signin";
-      signin.append(feature.requires === "member" ? "Already a member? " : "Already a subscriber? ");
+      signin.className = box ? "mos-signin" : "feature-gate-modal-signin";
+      signin.append(box ? "Already subscribed? " : feature.requires === "member" ? "Already a member? " : "Already a subscriber? ");
       const a = document.createElement("a");
       a.href = "#/portal/signin";
       // Portal binds data-portal triggers only at startup. A dynamic
@@ -532,7 +555,7 @@
       });
       a.textContent = "Sign in";
       signin.appendChild(a);
-      panel.appendChild(signin);
+      holder.appendChild(signin);
     }
 
     overlay.append(backdrop, panel);
@@ -555,23 +578,40 @@
     });
   }
 
-  function subscriberInner(featureName, feature) {
-    const account = featureName === "ask" || featureName.indexOf("tfr-") === 0;
-    const accountAttr = account ? " data-account-signup" : "";
-    const submitText = account ? "Create free account" : "Subscribe";
-    // Mirrors partials/digest-cta.hbs form structure so inline-signup.js
-    // picks it up unchanged.
+  function isAccountFeature(featureName) {
+    return featureName === "ask" || featureName.indexOf("tfr-") === 0;
+  }
+
+  function subscriberInner(featureName) {
+    if (!isAccountFeature(featureName)) return signupInner(featureName);
     return (
-      `<div class="feature-gate-modal-form digest-form" data-inline-signup${accountAttr} data-source="feature-gate:${escapeAttr(featureName)}">` +
+      `<div class="feature-gate-modal-form digest-form" data-inline-signup data-account-signup data-source="feature-gate:${escapeAttr(featureName)}">` +
         `<div class="digest-field"><label for="fg-first">First Name</label>` +
           `<input id="fg-first" type="text" autocomplete="given-name" placeholder="First" data-signup-first required /></div>` +
         `<div class="digest-field"><label for="fg-last">Last Name</label>` +
           `<input id="fg-last" type="text" autocomplete="family-name" placeholder="Last" data-signup-last required /></div>` +
         `<div class="digest-field"><label for="fg-email">Email</label>` +
           `<input id="fg-email" type="email" autocomplete="email" placeholder="you@example.com" data-signup-email required /></div>` +
-        `<button type="button" class="digest-submit" data-signup-submit>${submitText}</button>` +
+        `<button type="button" class="digest-submit" data-signup-submit>Create free account</button>` +
         `<p class="digest-fineprint">Free. Unsubscribe anytime.</p>` +
         `<p class="digest-status" data-signup-status role="status" aria-live="polite"></p>` +
+      `</div>`
+    );
+  }
+
+  // Same markup as partials/signup-card.hbs and signup-fields.hbs.
+  function signupInner(featureName) {
+    // An older cached boot script has no toggle to draw. The form then signs
+    // up for the weekly.
+    const toggle = window.MODigest ? window.MODigest.toggleHtml("fg") : "";
+    return (
+      `<div class="mos-form" data-inline-signup data-newsletter="${toggle ? "mere-o-daily" : "weekly-digest"}" data-source="feature-gate:${escapeAttr(featureName)}" data-replace-on-success=".mos-in">` +
+        `<label class="mos-field" for="fg-first">First name<input id="fg-first" type="text" autocomplete="given-name" data-signup-first required></label>` +
+        `<label class="mos-field" for="fg-last">Last name<input id="fg-last" type="text" autocomplete="family-name" data-signup-last required></label>` +
+        `<label class="mos-field mos-field--email" for="fg-email">Email<input id="fg-email" type="email" autocomplete="email" data-signup-email required></label>` +
+        `${toggle}` +
+        `<button type="button" class="mos-submit" data-signup-submit>Subscribe</button>` +
+        `<p class="mos-status" data-signup-status role="status"></p>` +
       `</div>`
     );
   }

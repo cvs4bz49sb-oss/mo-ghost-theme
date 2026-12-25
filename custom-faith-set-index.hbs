@@ -183,7 +183,7 @@
 {{/contentFor}}
 {{!-- /the-faith-received/set-index/: Index of the set, as The Faith Received has it (tools/prdl_reader_prototype/setindex.html), in this site's
      shell: the hero is the theme's, the body and its script (faith-set-index.js) the library's, reading the library worker. --}}
-<script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
+<script src="{{asset "js/page/faith-tfr-rail.js"}}&amp;frv=a965f81eca712f3e" defer></script>
 {{#if @member}}
 {{!-- 2027: the plate carries the title and the line under it (#title, #by), which faith-set-index.js rewrites for each set.
      Both copies are marked data-flip-prune; flip/prune.js (below, before the tool's script) removes the one not showing. --}}
@@ -229,7 +229,7 @@
 </div></main>
 <link rel="stylesheet" href="{{asset "css/port/work-hub.css"}}&amp;frv=0374a552e8452478"><script src="{{asset "js/port/page-window.js"}}&amp;frv=2023bacb69cf7ee4"></script>
 <link rel="stylesheet" href="{{asset "css/faith-tool-skin.css"}}&amp;frv=1043b5a28dd79041">
-{{#> flip/new}}<script src="{{asset "js/flip/prune.js"}}"></script>{{/flip/new}}
+{{#> flip/new}}<script src="{{asset "js/flip/prune.js"}}&amp;frv=cc2480fd6e276780"></script>{{/flip/new}}
 <script src="{{asset "js/faith-set-index.js"}}&amp;frv=1b73d07e42ac3fb5"></script>
 {{else}}
 {{> "faith-received/_research-gate" feature="tfr-set-index" kicker="Set indexes" title="Set indexes" sub="One index for a whole set of volumes."}}

@@ -1,5 +1,5 @@
 /*
- * Essays tab: the homepage on phones and tablets (840px and below).
+ * Essays tab: the homepage on phones and tablets (719px and below).
  * Matches essays() and digest() in website/previews/pwa-install-mockup.html.
  * The dark box is the shared .app-hero--flat from app-pages.css, so it takes
  * the church-season colour. Markup: the .ae block at the top of index.hbs.
@@ -9,7 +9,7 @@
  * This file loads in moHead, before screen.css, so a rule that has to beat a
  * screen.css rule of equal weight carries one extra class.
  */
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   .home-template .topics { display: none; }
 
   .ae {
@@ -136,64 +136,11 @@
     color: var(--color-dark);
   }
 
-  /* ---------- Weekly Digest (signed-out visitors) ---------- */
+  /* ---------- Mere O Digest (signed-out visitors) ---------- */
   .ae-digest {
     margin-top: 26px;
     padding-top: 16px;
     border-top: 1px solid var(--color-dark);
-  }
-  .ae .ae-dek {
-    margin: 6px 0 0;
-    font-size: 17px;
-    line-height: 1.5;
-  }
-  .ae-form {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-top: 14px;
-  }
-  .ae-form label { display: block; margin: 0; }
-  .ae-form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .ae .ae-field {
-    display: block;
-    width: 100%;
-    min-height: 44px;
-    margin: 0;
-    padding: 0 12px;
-    border: 1px solid var(--color-dark);
-    border-radius: 3px;
-    background: var(--color-white);
-    color: var(--color-dark);
-    font: 400 16px var(--font-body);
-  }
-  .ae .ae-submit {
-    width: 100%;
-    min-height: 44px;
-    margin-top: 4px;
-    padding: 0 18px;
-    font: 400 15px/1.2 var(--font-body);
-  }
-  .ae .ae-fine {
-    margin: 0;
-    text-align: center;
-    font-size: 14px;
-    color: var(--color-muted);
-  }
-  .ae .ae-status { margin: 0; font-size: 15px; color: var(--color-muted); }
-  .ae .ae-status:empty { display: none; }
-  .ae .ae-status.is-error { color: var(--color-alert-text); }
-  .ae-sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
   }
 
   /* ---------- Must reads, This week ---------- */

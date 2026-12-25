@@ -40,7 +40,7 @@
     reading: false, readerLoad: null, quote: "", confirmDelete: null, sending: false,
   };
 
-  const phone = () => window.matchMedia("(max-width: 840px)").matches;
+  const phone = () => window.matchMedia("(max-width: 719px)").matches;
   function el(tag, cls, text) {
     const node = document.createElement(tag);
     if (cls) node.className = cls;

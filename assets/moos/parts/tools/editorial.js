@@ -50,6 +50,7 @@ const changed = () => { for (const fn of [...B.subs]) fn(); };
 const str = v => v == null ? "" : String(v);
 // Only the fields the board uses, as plain strings, whatever the store holds
 const clean = r => ({ id: str(r.id), first_name: str(r.first_name), last_name: str(r.last_name), email: str(r.email).trim(), phone: str(r.phone),
+  country: str(r.country), state: str(r.state), city: str(r.city), church: str(r.church), occupation: str(r.occupation), essay_about: str(r.essay_about),
   bio: str(r.bio), ai_attested: Number(r.ai_attested) === 1 || r.ai_attested === true, essay_name: str(r.essay_name), headshot_name: str(r.headshot_name),
   has_essay: !!r.essay_key, has_headshot: !!r.headshot_key, status: ALL.includes(r.status) ? r.status : "submitted", notes: str(r.notes),
   assigned_to: str(r.assigned_to).trim().toLowerCase(), created_at: str(r.created_at), updated_at: str(r.updated_at), ...placeOf(r) });
@@ -83,6 +84,7 @@ function loadUsers() {
   }).catch(() => {}).finally(() => { B.usersLoading = null; changed(); });
 }
 const rowOf = id => B.rows?.find(r => r.id === id) || null;
+const fromOf = r => [r.city, r.state, r.country].filter(Boolean).join(", ");
 const nameOf = r => `${r.first_name} ${r.last_name}`.trim() || "No name";
 const userName = email => B.users?.find(u => u.email === email)?.name || email.split("@")[0];
 
@@ -320,6 +322,8 @@ function panel() {
       placeFields(r, (v, j) => setPlace(r, v, j)),
       r.email || r.phone ? h("div", { class: "ed-contact" }, mail(r.email), r.phone ? h("span", {}, r.phone) : null) : null,
       r.has_essay || r.ai_attested ? h("div", { class: "ed-ai" + (r.ai_attested ? " yes" : "") }, r.ai_attested ? icon("check") : icon("x"), r.ai_attested ? "AI policy attested" : "AI policy not attested") : null,
+      [["From", fromOf(r)], ["Church", r.church], ["Occupation", r.occupation], ["About the essay", r.essay_about]].map(([label, v]) =>
+        v ? h("section", { class: "ed-sec" }, h("h3", {}, label), h("p", { class: "ed-bio-full" }, v)) : null),
       r.bio ? h("section", { class: "ed-sec" }, h("h3", {}, "Bio"), h("p", { class: "ed-bio-full" }, r.bio)) : null,
       files.length ? h("section", { class: "ed-sec" }, h("h3", {}, "Files"),
         h("div", { class: "ed-files" }, files.map(([n, which]) => fileBtn(r, which, n)),
@@ -373,7 +377,8 @@ function inboxView() {
     return h("article", { class: "card ed-item rise", style: `--i:${Math.min(i + 1, 8)}`, "data-id": r.id },
       h("div", { class: "ed-item-main" },
         h("button", { type: "button", class: "plain ed-item-name", onclick: open }, h("h2", {}, nameOf(r))),
-        h("div", { class: "ed-meta" }, mail(r.email), r.created_at ? h("span", {}, day(r.created_at)) : null,
+        h("div", { class: "ed-meta" }, mail(r.email), fromOf(r) ? h("span", {}, fromOf(r)) : null, r.occupation ? h("span", {}, r.occupation) : null,
+          r.created_at ? h("span", {}, day(r.created_at)) : null,
           r.has_essay || r.ai_attested ? h("span", { class: "ed-ai" + (r.ai_attested ? " yes" : "") }, r.ai_attested ? icon("check") : icon("x"), r.ai_attested ? "AI policy attested" : "AI policy not attested") : null),
         r.has_essay ? h("div", { class: "ed-item-file" }, fileBtn(r, "essay", r.essay_name || "Essay")) : null,
         r.bio ? h("p", { class: "ed-bio" }, r.bio) : null),

@@ -327,15 +327,30 @@
     if (!el) return;
     el.innerHTML = "Loading&hellip;";
 
-    fetchScripture(ref, translation).then((result) => {
+    // Set like TFR Scripture: paragraphs, poetry lines, headings (lib/bible-format.js).
+    function show(result, note, shown) {
+      el.innerHTML = note + result.html;
+      const boxes = el.querySelectorAll(".bolls-scripture");
+      const spans = result.spans && boxes.length === result.spans.length ? result.spans : null;
+      if (spans) boxes.forEach((box) => { window.MOBibleFormat.wrapVerses(box); });
+      // The verse numbers and the line to the Chapter Desk (dl-study.js).
+      window.MODailyStudy.attach(el, boxes, spans, TRANSLATION_CODES[shown]);
+      if (!spans) return;
+      boxes.forEach((box, i) => {
+        window.MOBibleFormat.format(box, window.MOBibleFormat.libOf(spans[i].book), spans[i].chapter);
+      });
+    }
+
+    const asked = translation;
+    fetchScripture(ref, asked).then((result) => {
       if (result.fallback) {
-        return fetchScripture(ref, "ESV").then((csb) => {
-          el.innerHTML = result.html + csb.html;
+        return fetchScripture(ref, "ESV").then((esv) => {
+          show(esv, result.html, "ESV");
           const refEl = el.parentElement.querySelector(".dlr-scripture-ref");
           if (refEl) refEl.textContent = `${ref} (ESV)`;
         });
       }
-      el.innerHTML = result.html;
+      show(result, "", asked);
     });
   }
 

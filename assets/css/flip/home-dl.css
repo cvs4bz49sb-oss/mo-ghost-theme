@@ -2,7 +2,7 @@
    index.hbs. The look is the Daily Liturgy page's hero (assets/css/flip/daily-liturgy.css): the night sky, the
    pale logo, the copper dawn bands, the copper play button and the season-colored button. --sc, --scf and --scl
    are today's church season, set on .hdl by assets/js/flip/home-dl.js; violet is the default. The height matches
-   the live band (204px above 1024px, 342px at 1024px with the player, hidden at 840px and below by app-desk-only). */
+   the live band (204px above 1024px, 342px at 1024px with the player, hidden at 719px and below by app-desk-only). */
 html.flip-2027 .hdl { --sky:#232830; --pale:#ECE9E3; --copper:#9A6440; --copperL:#b8866a; --dawn:#e3c9a1;
   --gar:"EB Garamond", "Iowan Old Style", Georgia, serif; --sc:#4A3D5C; --scf:#ECE9E3; --scl:color-mix(in srgb, var(--sc) 50%, var(--pale));
   position:relative; isolation:isolate; background:color-mix(in srgb, var(--sky), #3b2b23 40%); color:var(--pale); font-family:var(--font-body) }

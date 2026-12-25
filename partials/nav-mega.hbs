@@ -30,7 +30,7 @@
             <li><a href="/tag/formation/" data-mm-set="formation">Formation</a></li>
             <li><a href="/tag/family/" data-mm-set="family">Family</a></li>
             <li><a href="/tag/technology/" data-mm-set="technology">Technology</a></li>
-            <li><a href="/tag/book-reviews/" data-mm-set="book-reviews">Book Reviews</a></li>
+            <li><a href="/tag/book-reviews/" data-mm-set="book-reviews">Books</a></li>
             <li class="mm-index-sep" role="presentation"></li>
             <li><a href="/ebooks/" data-mm-set="ebooks">Ebooks</a></li>
           </ul>
@@ -59,41 +59,14 @@
         <div data-mm-lead></div>
         {{else}}
         {{!-- Signed out: the lead essay heads the middle column and the
-             right column is the Weekly Digest sign-up (same inline signup
+             right column is the Mere O Digest sign-up (same inline signup
              as the homepage box). --}}
         <div>
           <div class="mm-set-head"><p class="mm-col-title" data-mm-set-title>Latest</p><a class="mm-more" data-mm-set-more href="/archive/">All essays</a></div>
           <div class="mm-lead-inline" data-mm-lead></div>
           <ul class="mm-rows" data-mm-rows></ul>
         </div>
-        {{!-- Same card as the homepage Weekly Digest box (index.hbs
-             .today-digest), sized for the column. --}}
-        <div>
-          <div class="today-digest mm-digest-card">
-            <div class="today-digest-copy">
-              <p class="eyebrow"><svg class="eyebrow-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>The Weekly Digest</p>
-              <p class="mm-digest-title">Premier thought every Thursday.</p>
-              <p>All of our recent essays and podcasts, delivered to you. Free.</p>
-            </div>
-            <div class="digest-form" data-inline-signup data-newsletter="weekly-digest" data-source="nav-weekly-digest">
-              <div class="digest-field">
-                <label for="nav-digest-first">First Name</label>
-                <input id="nav-digest-first" type="text" autocomplete="given-name" placeholder="First" data-signup-first required />
-              </div>
-              <div class="digest-field">
-                <label for="nav-digest-last">Last Name</label>
-                <input id="nav-digest-last" type="text" autocomplete="family-name" placeholder="Last" data-signup-last required />
-              </div>
-              <div class="digest-field mm-digest-email">
-                <label for="nav-digest-email">Email</label>
-                <input id="nav-digest-email" type="email" autocomplete="email" placeholder="you@example.com" data-signup-email required />
-              </div>
-              <button type="button" class="digest-submit" data-signup-submit>Subscribe</button>
-              <p class="digest-status" data-signup-status></p>
-            </div>
-            <p class="mm-signup-fine">Already subscribed? <button type="button" class="mm-link-btn" data-portal="signin">Sign in</button></p>
-          </div>
-        </div>
+        <div class="mm-signup-box">{{> "signup-card" id="nav-digest" source="nav-weekly-digest" signin=true}}</div>
         {{/if}}
       </div>
     </section>
@@ -124,29 +97,22 @@
                  Ghost drops that label for someone who is already a member,
                  so the landing turns it on through mo-kit /preferences
                  (claimOptin in inline-signup.js). --}}
-            <div class="today-digest mm-digest-card">
-              <div class="today-digest-copy">
-                <div class="mm-dl-framed mm-digest-logo-frame"><img class="mm-digest-logo" src="{{asset "images/daily-liturgy-logo.png"}}" alt="The Daily Liturgy" loading="lazy"></div>
-                <p class="mm-digest-title">Morning prayer read aloud.</p>
-                <p>Today's liturgy in your inbox each morning. Free.</p>
-              </div>
-              <div class="digest-form" data-inline-signup data-newsletter="daily-liturgy" data-source="nav-daily-liturgy" data-signup-redirect="/daily-liturgy/read/" data-signup-confirmation="Open it to read today's liturgy. After that, it arrives each morning.">
-                <div class="digest-field">
-                  <label for="nav-dl-first">First Name</label>
-                  <input id="nav-dl-first" type="text" autocomplete="given-name" placeholder="First" data-signup-first required />
+            <div class="mm-signup-box">
+              <section class="mos mos--liturgy" aria-labelledby="nav-dl-title">
+                <div class="mos-in">
+                  <div class="mos-copy">
+                    <img class="mos-logo" src="{{asset "images/daily-liturgy-logo.png"}}" alt="The Daily Liturgy" loading="lazy">
+                    <h3 id="nav-dl-title">Morning prayer read aloud.</h3>
+                    <p>Today’s liturgy in your inbox each morning.</p>
+                  </div>
+                  <div class="mos-form" data-inline-signup data-newsletter="daily-liturgy" data-source="nav-daily-liturgy" data-signup-redirect="/daily-liturgy/read/" data-signup-confirmation="Open it to read today's liturgy. After that, it arrives each morning." data-replace-on-success=".mos-in">
+                    {{> "signup-fields" id="nav-dl"}}
+                    <button type="button" class="mos-submit" data-signup-submit>Sign up</button>
+                    <p class="mos-status" data-signup-status role="status"></p>
+                  </div>
+                  <p class="mos-signin">Already subscribed? <button type="button" data-portal="signin">Sign in</button></p>
                 </div>
-                <div class="digest-field">
-                  <label for="nav-dl-last">Last Name</label>
-                  <input id="nav-dl-last" type="text" autocomplete="family-name" placeholder="Last" data-signup-last required />
-                </div>
-                <div class="digest-field mm-digest-email">
-                  <label for="nav-dl-email">Email</label>
-                  <input id="nav-dl-email" type="email" autocomplete="email" placeholder="you@example.com" data-signup-email required />
-                </div>
-                <button type="button" class="digest-submit" data-signup-submit>Sign up free</button>
-                <p class="digest-status" data-signup-status></p>
-              </div>
-              <p class="mm-signup-fine">Already subscribed? <button type="button" class="mm-link-btn" data-portal="signin">Sign in</button></p>
+              </section>
             </div>
           {{/if}}
         </div>
@@ -226,43 +192,51 @@
       </div>
     </section>
 
+    {{!-- The Faith Received (Ian, 2026-12-14, Option A of
+         website/previews/tfr-drawer-2026-12-14): search first, the doors
+         into TFR, a short starting shelf and the seal card. The seal is the
+         TFR logo file partials/flip/tfr-seal.hbs draws, linked directly
+         because the menu is live for everyone. The search goes to All
+         Works, which is open to everyone and fills its box from ?q= (the
+         full-text search needs an account). app-menu.hbs carries the same
+         links; change both together. --}}
     <section class="mm-panel" data-mm-panel="tfr" aria-label="The Faith Received">
       <div class="mm-grid mm-grid--tfr">
         <div>
-          <p class="mm-col-title">Creeds and confessions</p>
+          <form class="mm-find" action="/the-faith-received/all-works/" method="get" role="search">
+            <label class="visually-hidden" for="mm-tfr-q">Search The Faith Received</label>
+            <input id="mm-tfr-q" name="q" type="search" placeholder="Search an author or a title" autocomplete="off" maxlength="200">
+            <button class="btn btn-solid" type="submit">Search</button>
+            <input type="hidden" name="collection" value="all">
+          </form>
+          <ul class="mm-links mm-links--compact mm-tfr-doors">
+            <li><a href="/the-faith-received/curated/">Read</a></li>
+            <li><a href="/the-faith-received/authors/">Authors</a></li>
+            <li><a href="/the-faith-received/tradition/">Traditions</a></li>
+            <li><a href="/the-faith-received/scripture/">Scripture</a></li>
+            <li><a href="/the-faith-received/topics/">Topics</a></li>
+            <li><a href="/the-faith-received/ask/">Ask the Library</a></li>
+            <li><a href="/the-faith-received/today/">Today’s Reading</a></li>
+            <li><a href="/the-faith-received/resources/">Resources</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="mm-col-title">Begin reading</p>
           <ul class="mm-links mm-links--compact">
             <li><a href="/the-faith-received/read/?w=apostles-creed">The Apostles’ Creed</a></li>
             <li><a href="/the-faith-received/read/?w=nicene-creed">The Nicene Creed</a></li>
-            <li><a href="/the-faith-received/read/?w=lc-002-augsburg-confession-1530">The Augsburg Confession</a></li>
-            <li><a href="/the-faith-received/read/?w=rc-057-belgic-confession-1561">The Belgic Confession</a></li>
-            <li><a href="/the-faith-received/read/?w=rc-060-thirty-nine-articles-1562">The Thirty-nine Articles</a></li>
             <li><a href="/the-faith-received/read/?w=rc-061-heidelberg-catechism-1563">The Heidelberg Catechism</a></li>
-            <li><a href="/the-faith-received/read/?w=rc-105-canons-of-dort-1618">The Canons of Dort</a></li>
             <li><a href="/the-faith-received/read/?w=rc-111-westminster-confession-of-faith-1646">Westminster Confession of Faith</a></li>
-            <li><a href="/the-faith-received/read/?w=rc-115-westminster-shorter-catechism-1647">Westminster Shorter Catechism</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="mm-col-title">Classic works</p>
-          <ul class="mm-links mm-links--compact">
-            <li><a href="/the-faith-received/read/?w=didache">The Didache<span class="mm-note">The early church</span></a></li>
-            <li><a href="/the-faith-received/read/?w=pg-30">The Letter to Diognetus<span class="mm-note">The early church</span></a></li>
-            <li><a href="/the-faith-received/read/?w=pg-2847">Against Heresies<span class="mm-note">Irenaeus of Lyon</span></a></li>
-            <li><a href="/the-faith-received/read/?w=pg-2880&amp;p=95#b95-5">On the Incarnation<span class="mm-note">Athanasius</span></a></li>
             <li><a href="/the-faith-received/read/?w=pld-2722">Confessions<span class="mm-note">Augustine of Hippo</span></a></li>
-            <li><a href="/the-faith-received/read/?w=pld-3278">The Consolation of Philosophy<span class="mm-note">Boethius</span></a></li>
-            <li><a href="/the-faith-received/read/?w=aq-st-i-15">Summa theologiae<span class="mm-note">Thomas Aquinas</span></a></li>
-            <li><a href="/the-faith-received/read/?w=imitation-of-christ">The Imitation of Christ<span class="mm-note">Thomas à Kempis</span></a></li>
-            <li><a href="/the-faith-received/read/?w=calvin-institutes-of-the-christian-religion">Institutes of the Christian Religion<span class="mm-note">John Calvin</span></a></li>
-            <li><a href="/the-faith-received/read/?w=polanus-amandus-polanus-syntagma-theologiae-christianae-liber-i-de-the">Syntagma Theologiae Christianae<span class="mm-note">Amandus Polanus</span></a></li>
-            <li><a href="/the-faith-received/read/?w=edwards-resolutions">Resolutions<span class="mm-note">Jonathan Edwards</span></a></li>
+            <li><a href="/the-faith-received/read/?w=pg-2880&amp;p=95#b95-5">On the Incarnation<span class="mm-note">Athanasius</span></a></li>
           </ul>
+          <a class="mm-more mm-tfr-more" href="/the-faith-received/all-works/?collection=all" data-mm-drawer>Every work</a>
         </div>
         <div>
-          <div class="mm-feature mm-card">
-            <a href="/the-faith-received/" tabindex="-1" aria-hidden="true"><div class="mm-plate"><img src="{{asset "images/nav/confessions-plate.jpg"}}" alt="" loading="lazy"></div></a>
+          <div class="mm-feature mm-card mm-tfr-card">
+            <a class="mm-tfr-seal-link" href="/the-faith-received/" tabindex="-1" aria-hidden="true"><svg class="mm-tfr-seal" viewBox="0 0 560 560" width="560" height="560" focusable="false" aria-hidden="true"><use href="{{asset "images/flip/tfr/tfr-seal.svg"}}#tfr-seal"/></svg></a>
             <p class="mm-feature-title">A library of historical theology</p>
-            <p>19,318 works in Latin, Greek and English. The Fathers, the medieval doctors and the Reformers.</p>
+            <p><span data-landing-total>19,976</span> works in Latin, Greek and English.</p>
             <a class="btn" href="/the-faith-received/">Open the library</a>
           </div>
         </div>
@@ -296,14 +270,14 @@
           <div class="mm-feature mm-card" data-mm-res-card="books">
             <p class="mm-col-title">The Bookshelf</p>
             <div class="mm-books">
-              <a class="mm-book" href="https://bookshop.org/p/books/mere-christianity-c-s-lewis/56290254aded4bd1?affiliate=13748" target="_blank" rel="noopener"><div class="mm-plate"><img src="https://images-us.bookshop.org/ingram/9780060652920.jpg" alt="Mere Christianity" loading="lazy"></div></a>
-              <a class="mm-book" href="https://bookshop.org/p/books/orthodoxy-with-annotations-and-guided-reading-by-trevin-wax-g-k-chesterton/fe9b85f76231f71d?affiliate=13748" target="_blank" rel="noopener"><div class="mm-plate"><img src="https://images-us.bookshop.org/ingram/9781535995672.jpg" alt="Orthodoxy" loading="lazy"></div></a>
-              <a class="mm-book" href="https://bookshop.org/p/books/in-search-of-the-common-good-christian-fidelity-in-a-fractured-world-jake-meador/649ab65bf5ad9b04?affiliate=13748" target="_blank" rel="noopener"><div class="mm-plate"><img src="https://images-us.bookshop.org/ingram/9780830845545.jpg" alt="In Search of the Common Good" loading="lazy"></div></a>
-              <a class="mm-book" href="https://bookshop.org/p/books/church-matters-staying-human-together-in-a-dehumanizing-culture-jake-meador/80c05a988e2cff71?affiliate=13748" target="_blank" rel="noopener"><div class="mm-plate"><img src="https://images-us.bookshop.org/ingram/9781514019344.jpg" alt="Church Matters" loading="lazy"></div></a>
-              <a class="mm-book" href="https://bookshop.org/p/books/christians-reading-classics-an-introduction-to-greco-roman-classics-from-homer-to-boethius-nadya-williams/58edb25d034a27d8?affiliate=13748" target="_blank" rel="noopener"><div class="mm-plate"><img src="https://images-us.bookshop.org/ingram/9780310171072.jpg" alt="Christians Reading Classics" loading="lazy"></div></a>
-              <a class="mm-book" href="https://bookshop.org/p/books/the-literate-soul-what-four-thousand-years-of-reading-books-teaches-us-about-loving-god-nadya-williams/e1cb257a73e4ccff?affiliate=13748" target="_blank" rel="noopener"><div class="mm-plate"><img src="https://images-us.bookshop.org/ingram/9781587437076.jpg" alt="The Literate Soul" loading="lazy"></div></a>
-              <a class="mm-book" href="https://bookshop.org/p/books/walking-through-deconstruction-how-to-be-a-companion-in-a-crisis-of-faith-ian-harber/177b50026abf90c2?affiliate=13748" target="_blank" rel="noopener"><div class="mm-plate"><img src="https://images-us.bookshop.org/ingram/9781514008560.jpg" alt="Walking Through Deconstruction" loading="lazy"></div></a>
-              <a class="mm-book" href="https://bookshop.org/p/books/the-fire-of-glory-a-biblical-and-dogmatic-account-of-god-s-holiness-and-divine-judgment-derek-rishmawy/15ecedd718ac5cc4?affiliate=13748" target="_blank" rel="noopener"><div class="mm-plate"><img src="https://images-us.bookshop.org/ingram/9781514017647.jpg" alt="The Fire of Glory" loading="lazy"></div></a>
+              <a class="mm-book" href="https://www.amazon.com/dp/0060652926?tag=mereorthodo01-20" target="_blank" rel="sponsored noopener"><div class="mm-plate"><img src="https://images-us.bookshop.org/ingram/9780060652920.jpg" alt="Mere Christianity" loading="lazy"></div></a>
+              <a class="mm-book" href="https://www.amazon.com/dp/153599567X?tag=mereorthodo01-20" target="_blank" rel="sponsored noopener"><div class="mm-plate"><img src="https://images-us.bookshop.org/ingram/9781535995672.jpg" alt="Orthodoxy" loading="lazy"></div></a>
+              <a class="mm-book" href="https://www.amazon.com/dp/0830845542?tag=mereorthodo01-20" target="_blank" rel="sponsored noopener"><div class="mm-plate"><img src="https://images-us.bookshop.org/ingram/9780830845545.jpg" alt="In Search of the Common Good" loading="lazy"></div></a>
+              <a class="mm-book" href="https://www.amazon.com/dp/1514019345?tag=mereorthodo01-20" target="_blank" rel="sponsored noopener"><div class="mm-plate"><img src="https://images-us.bookshop.org/ingram/9781514019344.jpg" alt="Church Matters" loading="lazy"></div></a>
+              <a class="mm-book" href="https://www.amazon.com/dp/0310171075?tag=mereorthodo01-20" target="_blank" rel="sponsored noopener"><div class="mm-plate"><img src="https://images-us.bookshop.org/ingram/9780310171072.jpg" alt="Christians Reading Classics" loading="lazy"></div></a>
+              <a class="mm-book" href="https://www.amazon.com/dp/1587437074?tag=mereorthodo01-20" target="_blank" rel="sponsored noopener"><div class="mm-plate"><img src="https://images-us.bookshop.org/ingram/9781587437076.jpg" alt="The Literate Soul" loading="lazy"></div></a>
+              <a class="mm-book" href="https://www.amazon.com/dp/1514008564?tag=mereorthodo01-20" target="_blank" rel="sponsored noopener"><div class="mm-plate"><img src="https://images-us.bookshop.org/ingram/9781514008560.jpg" alt="Walking Through Deconstruction" loading="lazy"></div></a>
+              <a class="mm-book" href="https://www.amazon.com/dp/1514017644?tag=mereorthodo01-20" target="_blank" rel="sponsored noopener"><div class="mm-plate"><img src="https://images-us.bookshop.org/ingram/9781514017647.jpg" alt="The Fire of Glory" loading="lazy"></div></a>
             </div>
             <a class="mm-more" href="/books/">Browse the Bookshelf</a>
           </div>

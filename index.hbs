@@ -1,12 +1,12 @@
 {{!< default}}
 {{#contentFor "moHead"}}<title>{{meta_title}}</title>
-<link rel="stylesheet" href="{{asset "css/app-essays.css"}}&amp;frv=7fa0a88739c3889c">
+<link rel="stylesheet" href="{{asset "css/app-essays.css"}}&amp;frv=a9474243b7ca4a65">
 {{~#> flip/new}}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=EB+Garamond:wght@400;500&display=swap">
-<link rel="stylesheet" href="{{asset "css/flip/home.css"}}&amp;frv=8969d9e449f0d366">
-<link rel="stylesheet" href="{{asset "css/flip/home-dl.css"}}&amp;frv=b3920e62148de1b4">
+<link rel="stylesheet" href="{{asset "css/flip/home.css"}}&amp;frv=7170b197d62d50ac">
+<link rel="stylesheet" href="{{asset "css/flip/home-dl.css"}}&amp;frv=fdffb93eec63fe0f">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap">
-<link rel="stylesheet" href="/assets/css/flip/home-hero.css?v=0aa5999ce4509b67">
+<link rel="stylesheet" href="/assets/css/flip/home-hero.css?v=cfb9bf42c2d9462f">
 {{/flip/new}}
 {{!-- og-card: link preview card from MOCA website/tools/og-cards (build.mjs, wire.mjs) --}}
 <meta property="og:image" content="{{asset "images/og/mo/home.jpg"}}" />
@@ -17,10 +17,10 @@
 {{!-- /og-card --}}
 {{/contentFor}}
 
-{{!-- PHONE AND TABLET HOMEPAGE (840px and below): the Essays tab of the app
+{{!-- PHONE AND TABLET HOMEPAGE (719px and below): the Essays tab of the app
      mockup (website/previews/pwa-install-mockup.html, essays() and digest()).
      A dark What's New box in the church-season colour with the two newest
-     essays, the Weekly Digest signup for signed-out visitors, then Must Reads
+     essays, the Mere O Digest signup for signed-out visitors, then Must Reads
      and This Week as rows with small framed photos. Everything else on this
      page is .app-desk-only. Styles: assets/css/app-essays.css. --}}
 <div class="ae app-only" data-hm-section="app-essays">
@@ -47,21 +47,7 @@
     {{#> flip/new}}{{> "flip/home/whatsnew"}}{{/flip/new}}
 
     {{#unless @member}}
-    <section class="ae-digest" aria-labelledby="ae-digest-t">
-        <p class="ae-label">The Weekly Digest</p>
-        <h2 class="ae-sec" id="ae-digest-t">Premier thought every Thursday.</h2>
-        <p class="ae-dek">All of our recent essays and podcasts, delivered to you. Free.</p>
-        <div class="ae-form" data-inline-signup data-newsletter="weekly-digest" data-source="home-app">
-            <div class="ae-form-row">
-                <label><span class="ae-sr">First Name</span><input class="ae-field" type="text" autocomplete="given-name" placeholder="First" data-signup-first required></label>
-                <label><span class="ae-sr">Last Name</span><input class="ae-field" type="text" autocomplete="family-name" placeholder="Last" data-signup-last required></label>
-            </div>
-            <label><span class="ae-sr">Email</span><input class="ae-field" type="email" autocomplete="email" placeholder="you@example.com" data-signup-email required></label>
-            <button type="button" class="btn btn-solid ae-submit" data-signup-submit data-hm-goal="digest-signup">Subscribe</button>
-            <p class="ae-fine">Free. Delivered Thursday mornings.</p>
-            <p class="ae-status" data-signup-status></p>
-        </div>
-    </section>
+    <div class="ae-digest">{{> "signup-card" id="home-app-digest" source="home-app" goal="digest-signup"}}</div>
     {{/unless}}
 
     {{!-- Same list as the desktop Must Reads: posts marked featured in Ghost. --}}
@@ -76,6 +62,7 @@
                     <span class="ae-k card-topic--candidates" data-topic>{{#foreach tags visibility="public"}}<span class="card-topic-tag" data-tag-slug="{{slug}}">{{name}}</span>{{/foreach}}</span>
                     <span class="ae-rt">{{title}}</span>
                     <span class="ae-by">By <span class="byline-inline byline-inline--contributors" data-byline>{{#foreach tags}}<span class="byline-author byline-author--candidate" data-tag-slug="{{slug}}">{{name}}</span>{{/foreach}}</span><span class="byline-inline byline-inline--fallback">{{#primary_author}}{{name}}{{/primary_author}}</span></span>
+                    <span class="ae-meta">{{date format="MMM D"}} &middot; {{reading_time minute="1 min read" minutes="% min read"}}</span>
                 </span>
             </a>
             {{/foreach}}
@@ -209,34 +196,13 @@
                         {{/foreach}}
                     {{/get}}
 
-                    {{!-- Weekly Digest signup for signed-out visitors, under the
+                    {{!-- Mere O Digest signup for signed-out visitors, under the
                          feature so it fills the left column instead of taking a
-                         full-width band of its own (Ian, 2026-11-10). Same
-                         Ghost-native inline signup as partials/digest-cta.hbs. --}}
+                         full-width band of its own (Ian, 2026-11-10). The form
+                         is partials/signup-card.hbs. --}}
                     {{#unless @member}}
-                    <div class="today-digest" id="digest" data-hm-section="digest">
-                        <div class="today-digest-copy">
-                            <p class="eyebrow"><svg class="eyebrow-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>The Weekly Digest</p>
-                            <h3><em>Premier thought every Thursday.</em></h3>
-                            <p>All of our recent essays and podcasts, delivered to you. Free.</p>
-                        </div>
-                        <div class="digest-form" data-inline-signup data-newsletter="weekly-digest" data-source="home">
-                            <div class="digest-field">
-                                <label for="digest-first">First Name</label>
-                                <input id="digest-first" type="text" autocomplete="given-name" placeholder="First" data-signup-first required />
-                            </div>
-                            <div class="digest-field">
-                                <label for="digest-last">Last Name</label>
-                                <input id="digest-last" type="text" autocomplete="family-name" placeholder="Last" data-signup-last required />
-                            </div>
-                            <div class="digest-field">
-                                <label for="digest-email">Email</label>
-                                <input id="digest-email" type="email" autocomplete="email" placeholder="you@example.com" data-signup-email required />
-                            </div>
-                            <button type="button" class="digest-submit" data-signup-submit data-hm-goal="digest-signup">Subscribe</button>
-                            <p class="digest-fineprint">Free. Delivered Thursday mornings.</p>
-                            <p class="digest-status" data-signup-status></p>
-                        </div>
+                    <div class="today-signup" id="digest" data-hm-section="digest">
+                        {{> "signup-card" id="digest" source="home" goal="digest-signup"}}
                     </div>
                     {{/unless}}
                 </div>
@@ -294,7 +260,7 @@
     </div>
 </section>
 
-{{!-- WEEKLY DIGEST — state-aware.
+{{!-- MERE O DIGEST: state-aware.
      * paid / comped             → nothing (member already in)
      * free Subscriber           → simple Membership CTA scrolling to #join
      * signed-out visitor        → nothing here; the digest signup sits
@@ -588,7 +554,7 @@
      showing (the new one, for staff who chose Old), membership-body's scripts bind the first copy left, and the
      second prune.js drops the old copy (for New). Under On the old copy is never sent, so its scripts load here. --}}
 {{#> flip/new}}{{> "flip/home/join"}}{{> "flip/home/more"}}
-<script src="{{asset "js/flip/prune.js"}}"></script>
+<script src="{{asset "js/flip/prune.js"}}&amp;frv=cc2480fd6e276780"></script>
 {{/flip/new}}
 {{!-- Full membership page content at the bottom of the homepage —
      shares partials/membership-body.hbs with /membership/. Wrapped in
@@ -598,16 +564,16 @@
   {{> "membership-body"}}
 </div>{{/flip/old}}
 {{#> flip/new}}
-<script src="{{asset "js/flip/prune.js"}}"></script>
+<script src="{{asset "js/flip/prune.js"}}&amp;frv=cc2480fd6e276780"></script>
 {{#match @custom.flip_2027 "On"}}
-<script src="{{asset "js/page/membership-toggle.js"}}"></script>
-<script src="{{asset "js/lib/safe-redirect.js"}}"></script>
-<script src="{{asset "js/lifetime-checkout.js"}}"></script>
+<script src="{{asset "js/page/membership-toggle.js"}}&amp;frv=59da0532be8c62e8"></script>
+<script src="{{asset "js/lib/safe-redirect.js"}}&amp;frv=a15d3f96401e7fbd"></script>
+<script src="{{asset "js/lifetime-checkout.js"}}&amp;frv=4aa1b6bb610af3e1"></script>
 {{/match}}
 {{> "flip/home/player"}}
-<script src="{{asset "js/flip/home.js"}}" defer></script>
-<script src="{{asset "js/flip/church-season.js"}}" defer></script>
-<script src="{{asset "js/flip/home-dl.js"}}" defer></script>
+<script src="{{asset "js/flip/home.js"}}&amp;frv=bc1bb7003f2a7b1a" defer></script>
+<script src="{{asset "js/flip/church-season.js"}}&amp;frv=16dfa88796438fac" defer></script>
+<script src="{{asset "js/flip/home-dl.js"}}&amp;frv=4f0a91e6f0731432" defer></script>
 {{/flip/new}}
 
 {{!-- Populates the .pod-show-latest containers in the "Patient
@@ -615,7 +581,7 @@
      mo-podcast-feed worker. Only meaningful when @custom.podcast_feed_url
      is set (same condition that renders the section above). --}}
 {{#if @custom.podcast_feed_url}}
-<script src="{{asset "js/podcast-feed.js"}}"></script>
+<script src="{{asset "js/podcast-feed.js"}}&amp;frv=46b9613cfa8f79af"></script>
 {{/if}}
 
-<script src="{{asset "js/page/mo-tfr-band.js"}}" defer></script>
+<script src="{{asset "js/page/mo-tfr-band.js"}}&amp;frv=225312e5195b1bec" defer></script>

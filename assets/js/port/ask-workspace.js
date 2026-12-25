@@ -109,15 +109,22 @@
   const readerTitle=()=>readerPage()?(document.getElementById('wt')?.textContent||'').trim():'';
   const passagePrompt=(q,p)=>p&&p.text?q+'\n\nSelected passage from '+(p.cite||'the current book')+':\n'+p.text+'\nSource: '+(p.url||''):q;
   function syncPresentation(){
-    if(!panel)return;const docked=visible&&readerPage()&&dockMedia.matches&&!expandedReaderAsk;
+    if(!panel)return;
+    // IN PAGE (Dec 14): the 2027 Ask page (js/flip/tfr-ask.js) moves the panel into <main>. Then it is part of the page,
+    // not a dialog over it, and marking the other body children inert made <main> (holding the panel) and the site header
+    // unclickable: Ask froze the whole page. Only a panel that is still a direct child of <body> is modal.
+    const inPage=panel.parentElement!==document.body;
+    const docked=visible&&readerPage()&&dockMedia.matches&&!expandedReaderAsk,modal=!docked&&!inPage;
     document.documentElement.classList.toggle('fra-docked',docked);panel.classList.toggle('fra-docked',docked);
-    panel.setAttribute('role',docked?'complementary':'dialog');if(docked)panel.removeAttribute('aria-modal');else panel.setAttribute('aria-modal','true');
+    panel.setAttribute('role',modal?'dialog':inPage?'region':'complementary');if(modal)panel.setAttribute('aria-modal','true');else panel.removeAttribute('aria-modal');
     for(const [el,inert] of backgroundInert)el.inert=inert;backgroundInert.clear();
-    if(visible&&!docked)for(const el of document.body.children){if(!['fra-workspace','fra-notices','fra-announcer'].includes(el.id)&&el.tagName!=='SCRIPT'){backgroundInert.set(el,el.inert);el.inert=true;}}
+    if(visible&&modal)for(const el of document.body.children){if(!['fra-workspace','fra-notices','fra-announcer'].includes(el.id)&&el.tagName!=='SCRIPT'){backgroundInert.set(el,el.inert);el.inert=true;}}
     $('#fra-reader-bar').hidden=!readerPage();$('#fra-expand').hidden=!readerPage()||!dockMedia.matches;$('#fra-expand').textContent=docked?'Expand Ask':'Beside the book';
     window.dispatchEvent(new CustomEvent('fr-ask-visibility',{detail:{open:visible,docked}}));
   }
   dockMedia.addEventListener('change',syncPresentation);
+  // js/flip/tfr-ask.js moves the panel into the page and asks for this, so the dialog's inert marks come off (Dec 14).
+  window.addEventListener('fr-ask-relayout',syncPresentation);
   const pagePath = () => location.hostname === '127.0.0.1' || location.hostname === 'localhost' ? '.html' : '';
   function localURL(url) { const u = new URL(url, location.origin); if (pagePath() && /^\/(read|search|desk|pins|bible|fathers|topics|web|dtc)$/.test(u.pathname)) u.pathname += '.html'; return u.href; }
   async function loadCatalog() {

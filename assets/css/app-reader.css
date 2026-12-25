@@ -1,5 +1,5 @@
 /*
- * The Faith Received reader on phones and tablets (840px and below): the
+ * The Faith Received reader on phones and tablets (719px and below): the
  * reader screen of the approved app mockup (website/previews/
  * pwa-install-mockup.html, tfrReader, tfrPanel, tfrScan).
  * assets/js/app-reader.js builds the header, dock and sheets; this file
@@ -9,7 +9,7 @@
  */
 .frm-head, .frm-sheet { display: none; }
 
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.frm-on {
     --fbg: var(--bg, #f6f3f2);
     --fcard: var(--card, #fffdfa);

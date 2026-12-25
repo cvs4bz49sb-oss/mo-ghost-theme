@@ -168,7 +168,7 @@ html.flip-2027 .jx .jx-success-ph img { height:100%; aspect-ratio:auto; max-heig
   html.flip-2027 .jx > section.jx-grain, html.flip-2027 .jx > .jx-dip { position:sticky; top:min(var(--flip-head, 80px), calc(100svh - var(--bh, 0px))) }
 }
 /* short laptop screens: no section taller than the window */
-@media (max-height: 780px) and (min-width: 841px) {
+@media (max-height: 780px) and (min-width: 720px) {
   html.flip-2027 .jx .jx-stakes, html.flip-2027 .jx .jx-guide, html.flip-2027 .jx .jx-issue, html.flip-2027 .jx .jx-plan, html.flip-2027 .jx .jx-prev, html.flip-2027 .jx .jx-arch, html.flip-2027 .jx .jx-join { padding-block:34px }
   html.flip-2027 .jx .jx-window { width:min(100%,250px,34vh) }
 }
@@ -177,7 +177,7 @@ html.flip-2027 .jx .jx-success-ph img { height:100%; aspect-ratio:auto; max-heig
   html.flip-2027 .jx .jx-others { grid-template-columns:1fr 1fr }
   html.flip-2027 .jx .jx-toc { columns:2 }
 }
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027 .jx { --head:65px }
   html.flip-2027 .jx .jx-hero { align-items:flex-end }
   html.flip-2027 .jx .jx-hero-ph { left:0; bottom:44% }

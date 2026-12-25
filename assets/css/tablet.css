@@ -1,0 +1,46 @@
+/*
+ * Tablets: iPads and Android tablets, held either way, and an iPad window of any size.
+ *
+ * From 720px wide a tablet gets the site's full design (phones and narrow
+ * windows keep the app layout, 719px and below). This file only fits that
+ * design to a finger: controls that are too small or too close to tap.
+ * Each rule widens what a tap can hit without moving anything, except
+ * the Bookshelf's buy links, which get 10px more between their rows, and
+ * the phone's tab bar, which tablets keep along the bottom.
+ *
+ * Loaded on every page with media="(pointer: coarse) and (min-width: 720px)"
+ * (default.hbs), so a mouse never sees it.
+ */
+
+/* A finger lands about 44px across. Inline links grow their tap area with
+   padding (an inline box's padding does not move the lines); block links
+   take the padding back with a negative margin so nothing shifts. */
+
+/* Footer: link columns 17px apart. */
+.site-footer li a { padding-block: 8px; margin-block: -8px; }
+.footer-nav a { padding-block: 10px; margin-block: -10px; }
+
+/* Archive and tag page numbers. */
+.pagination :is(.pagination-num, .pagination-prev, .pagination-next, .pagination-first, .pagination-last) {
+  padding: 12px 8px; margin: -12px -8px;
+}
+
+/* A small "more" link that stands alone (inline, so its padding moves nothing). */
+.week-more-link { padding-block: 12px; }
+
+/* The Bookshelf's buy links sit 4px apart in a wrapping row. */
+html.flip-2027 .bs-lnk { row-gap: 14px; }
+
+/* Essay action row: the reading-theme button is 17px wide. Its left margin is auto (it sits at the row's end),
+   which takes up the left padding; the right is taken back by a negative margin. */
+html.flip-2027 body.post-template .ah-page .ah-acts .article-theme { padding-inline: 13px; margin-right: -13px; }
+/* The tab bar, as on phones, with each label beside its icon as iPad's own tab bars have it. Shown by screen.css. */
+.app-tabbar { grid-template-columns: repeat(5, minmax(0, 150px)); justify-content: center; }
+.app-tab { flex-direction: row; gap: 8px; padding: 0 6px; font-size: 15px; }
+.app-tab svg { width: 22px; height: 22px; flex: none; }
+/* The Faith Received reader brings its own bottom controls on a tablet (the engine's page and tools strip),
+   so the site's bar steps aside there, as it does on other pages with their own (app-shell.js). */
+html.frm-on { --app-tabbar-h: 0px; }
+html.frm-on :is(.app-tabbar, .app-tabbar-space) { display: none; }
+/* The library tools' sticky side column (Shared Questions) ends above the bar. */
+html .tfr-tool .side { max-height: calc(100vh - var(--fr-sticky-top, 0px) - 2rem - var(--app-tabbar-h, 0px)); }

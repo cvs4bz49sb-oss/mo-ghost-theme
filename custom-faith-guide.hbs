@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/assets/css/mo-articles-module.css?v=73804a2725d8602e" />
 {{#> flip/new}}{{> "flip/tfr-browse/head"}}
 <link rel="stylesheet" href="{{asset "css/flip/tfr-guide.css"}}&amp;frv=9b8029eb25949481">
-<script src="{{asset "js/flip/tfr-guide.js"}}" defer></script>{{/flip/new}}
+<script src="{{asset "js/flip/tfr-guide.js"}}&amp;frv=0f54ab5f6161e22a" defer></script>{{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/guide/ — one guide per shelf at ?s=<shelf>, and
      without ?s= the guides themselves with a century ruler over every
@@ -50,7 +50,7 @@
 </main>
 
 {{> "faith-received/_account-gate" description="Create a free account to read the guides." source="feature-gate:tfr-guides"}}
-<script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
+<script src="{{asset "js/page/faith-tfr-rail.js"}}&amp;frv=a965f81eca712f3e" defer></script>
 {{!-- The loader goes first: it fetches the guide while GSAP and d3 arrive, and runs the scenes once they have. --}}
 <script src="{{asset "js/faith-guide.js"}}&amp;frv=d7fcccf4e6d3bff0"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
@@ -58,8 +58,8 @@
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
 <script src="{{asset "js/faith-guide-skin.js"}}&amp;frv=9af0c4c7dc315cc0" defer></script>
 {{!-- From Mere Orthodoxy: the essays that relate to this page (mo-articles-placements.js; draws nothing when there are none). --}}
-<script src="{{asset "js/lib/mo-articles-dv.js"}}"></script>
-<script src="{{asset "js/lib/mo-articles.js"}}"></script>
+<script src="{{asset "js/lib/mo-articles-dv.js"}}&amp;frv=93515ac7299c3041"></script>
+<script src="{{asset "js/lib/mo-articles.js"}}&amp;frv=0bef534c3af1d97a"></script>
 <script src="/assets/js/lib/mo-articles-module.js?v=ad673df3043d17ec"></script>
 <script src="/assets/js/page/mo-articles-placements.js?v=b30b9032c0d6eba5"></script>
 {{!-- the word index panel (the search page's and the author rooms'): the Councils guide searches the text of its 57 tomes with it (2026-10-16) --}}

@@ -1,0 +1,61 @@
+{{!< default}}
+{{#contentFor "moHead"}}
+<title>Instagram | Mere Orthodoxy</title>
+<meta name="description" content="Each Mere Orthodoxy Instagram post links to the essay, episode or page behind it." />
+<meta property="og:title" content="Mere Orthodoxy on Instagram" />
+<meta property="og:description" content="Each Mere Orthodoxy Instagram post links to the essay, episode or page behind it." />
+<meta name="twitter:title" content="Mere Orthodoxy on Instagram" />
+<meta name="twitter:description" content="Each Mere Orthodoxy Instagram post links to the essay, episode or page behind it." />
+<meta name="robots" content="noindex, follow" />
+<link rel="stylesheet" href="{{asset "css/instagram.css"}}&amp;frv=a9c0d0723041e755" />
+{{/contentFor}}
+{{!-- /instagram/ — the link in the Instagram bio. A Ghost Page with the
+     slug "instagram" and this template (no routes.yaml change needed).
+
+     The page body is written by mo-admin (mo-workers
+     admin/lib/instagram-links.js) whenever a link is set in MOOS's
+     Instagram Links tool, never by hand: one HTML card holding .ig-grid, an
+     <a class="ig-item"> per Instagram post, newest first, each with data-at
+     (ISO time it goes live), data-kind, data-title, data-cta and the post's
+     image. Items not yet live when it was written carry `hidden`.
+
+     assets/js/page/instagram-feed.js shows each item once its time has
+     passed and lifts the newest live one into the featured card. Below it:
+     three rows of posts, the button list, ten more rows, then "Show more"
+     (ten rows at a time). Without JS the grid still works in one block
+     above the buttons; there is just no featured card. --}}
+
+<main class="ig-page">
+  <header class="ig-head">
+    <h1 class="ig-title">Mere&nbsp;Orthodoxy</h1>
+    <a class="ig-handle" href="https://www.instagram.com/mereorthodoxy/" rel="noopener">@mereorthodoxy</a>
+  </header>
+
+  <section class="ig-featured" data-ig-featured hidden aria-label="Latest post">
+    <a class="ig-featured-img" data-ig-f-link href="#"><img data-ig-f-img src="" alt="" width="1080" height="1350" fetchpriority="high" /></a>
+    <p class="ig-featured-kind" data-ig-f-kind></p>
+    <h2 class="ig-featured-title" data-ig-f-title></h2>
+    <a class="btn btn-solid ig-featured-cta" data-ig-f-cta href="#"></a>
+  </section>
+
+  <section class="ig-grid-wrap" aria-label="Earlier posts">
+    {{#post}}{{content}}{{/post}}
+  </section>
+
+  <nav class="ig-links" aria-label="More from Mere Orthodoxy">
+    {{#unless @member}}
+    <details class="ig-digest">
+      <summary class="btn">Subscribe for free</summary>
+      {{> "signup-card" id="ig-digest" source="instagram"}}
+    </details>
+    {{/unless}}
+    <a class="btn" href="/membership/">Become a Member</a>
+  </nav>
+
+  <section class="ig-grid-wrap" data-ig-rest hidden aria-label="More posts">
+    <div class="ig-grid" data-ig-rest-grid></div>
+    <button type="button" class="btn ig-more" data-ig-more hidden>Show more</button>
+  </section>
+</main>
+
+<script src="{{asset "js/page/instagram-feed.js"}}&amp;frv=9650d408f8abcbdc" defer></script>

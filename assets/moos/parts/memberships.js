@@ -258,7 +258,7 @@ function giftList(el, d, nav) {
     const givers = [...gifts.reduce((m, g) => m.set(g.giver, [...(m.get(g.giver) || []), g]), new Map())].sort((a, b) => b[1].length - a[1].length);
     put(box,
       h("div", { class: "tiles" }, tile("Gifts", fmt(gifts.length), `${fmt(gifts.filter(g => g.source === "bought").length)} bought`, 0),
-        canMoney() ? tile("Revenue", money(gifts.reduce((n, g) => n + (g.amount_usd || 0), 0)), "Bought gifts, from Stripe", 1) : null,
+    canMoney() ? tile("Revenue", money(gifts.reduce((n, g) => n + (g.amount_usd || 0), 0)), "Bought gifts, from Stripe", 1) : null,
         tile("Started", `${gifts.length ? Math.round(gifts.filter(g => g.delivered_at).length / gifts.length * 100) : 0}%`, "Recipients whose membership began", 2),
         tile("Paying after their gift ended", ended.length ? `${Math.round(ended.filter(g => g.recipient_status === "paid").length / ended.length * 100)}%` : "None ended yet", ended.length ? `${fmt(ended.filter(g => g.recipient_status === "paid").length)} of ${fmt(ended.length)}` : null, 3),
         tile("Givers", fmt(givers.length), `${fmt(givers.filter(([, gs]) => gs.length > 1).length)} gave more than one`, 4)),
@@ -315,21 +315,124 @@ const stuTests = {
 };
 const schoolKind = s => /seminar|theolog|divinity|bible/i.test(s || "") ? "Seminary" : /college|universit|institute/i.test(s || "") ? "College or university" : "Other";
 const stuName = s => [s.first_name, s.last_name].filter(Boolean).join(" ");
+// ---------------------------------------------------------------- student links and comps
+// The old /admin/members/students/ page's buttons, through mo-admin (lib/member-programs.js) to mo-membership's studentAdmin:
+// POST /students/link makes a short checkout link that works for 72 hours (copied, or emailed by the membership system with
+// its fixed text), POST /students/comp gives a free year, GET and POST /students/approved list and remove approvals. A
+// personal (non-school) address gets a link only once staff tick that they checked the person is a student; that approves
+// the address, and removing the approval stops its links, sent ones included. The server checks all of it again.
+const SCHOOL_RE = /@[^\s@]+\.(edu|ac\.[a-z]{2,3}|edu\.[a-z]{2,3})$/i;
+const PLAN = { digital: "Digital, $20 a year", print: "Print and digital, $50 a year" };
+const until = sec => new Date(sec * 1000).toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+async function copyText(text) { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } }
+const linkLine = (out, r) => {
+  const url = h("input", { type: "text", readonly: true, value: r.url, "aria-label": "Student link", onfocus: e => e.target.select() });
+  put(out, r.emailed ? h("p", { class: "ms-ok" }, `Emailed to ${r.email}. The link works until ${until(r.expires_at)}.`) : null,
+    h("div", { class: "ms-linkrow" }, url, h("button", { type: "button", class: "btn", onclick: async () => toast(await copyText(r.url) ? "Link copied" : "Couldn't copy. Select the link and copy it.") }, icon("copy"), "Copy")),
+    r.emailed ? null : h("p", { class: "lbl" }, `Works until ${until(r.expires_at)}.`));
+};
+const errLine = (out, e, r) => { put(out, h("p", { class: "ms-err", role: "alert" }, errText(e))); if (r?.url) linkLine(out.appendChild(h("div")), r); };
+async function makeLink(body, send, out, btns) {
+  btns.forEach(b => { b.disabled = true; });
+  put(out, h("p", { class: "lbl" }, send ? "Sending…" : "Making the link…"));
+  try {
+    const r = await T().api("/students/link", { method: "POST", body: { ...body, send_email: send } });
+    linkLine(out, r);
+    if (send) toast(`Link emailed to ${r.email}`);
+    else if (await copyText(r.url)) toast("Link copied");
+    if (r.staff_approved) delete MEM.approved;
+    return r;
+  } catch (e) { errLine(out, e, e?.data); }
+  finally { btns.forEach(b => { b.disabled = false; }); }
+}
+async function comp(body, out, btns, nav) {
+  if (!confirm(`Give ${body.email} a free year as a student (${PLAN[body.variant] ? PLAN[body.variant].split(",")[0].toLowerCase() : "digital"})? No payment is taken.`)) return;
+  btns.forEach(b => { b.disabled = true; });
+  try { await T().api("/students/comp", { method: "POST", body }); toast(`${body.email} has a free year`); nav.refresh(); }
+  catch (e) { errLine(out, e); btns.forEach(b => { b.disabled = false; }); }
+}
+function sendCard(nav) {
+  const f = MEM.form ??= { email: "", variant: "digital", first_name: "", last_name: "", school: "", grad_year: "", checked: false };
+  const out = h("div", { class: "ms-out", "aria-live": "polite" });
+  const input = (k, label, attrs = {}) => h("label", { class: "ms-field" }, h("span", { class: "lbl" }, label),
+    h("input", { type: "text", value: f[k], ...attrs, oninput: e => { f[k] = e.target.value; if (k === "email") { f.checked = false; box.checked = false; paintCheck(); } } }));
+  const box = h("input", { type: "checkbox", checked: f.checked, onchange: e => { f.checked = e.target.checked; } });
+  const check = h("label", { class: "toggle ms-check" }, box, "Not a school email. I've checked they're a student.");
+  const paintCheck = () => { check.hidden = !f.email.includes("@") || SCHOOL_RE.test(f.email.trim()); };
+  paintCheck();
+  const body = () => {
+    const email = f.email.trim().toLowerCase();
+    return { email, variant: f.variant, ...Object.fromEntries(["first_name", "last_name", "school"].map(k => [k, f[k].trim()]).filter(([, v]) => v)), ...(f.grad_year.trim() ? { grad_year: f.grad_year.trim() } : {}),
+      ...(!SCHOOL_RE.test(email) && f.checked ? { approve: true } : {}) };
+  };
+  const ready = () => {
+    const b = body();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email)) { put(out, h("p", { class: "ms-err", role: "alert" }, "Enter their email address.")); return null; }
+    if (b.grad_year && !/^\d{4}$/.test(b.grad_year)) { put(out, h("p", { class: "ms-err", role: "alert" }, "The graduation year is four digits.")); return null; }
+    return b;
+  };
+  // The tick vouches for one address: it clears once that address has its link
+  const send = async (b, mail) => { if (await makeLink(b, mail, out, btns)) { f.checked = false; box.checked = false; } };
+  const copyBtn = h("button", { type: "button", class: "btn solid", onclick: () => { const b = ready(); if (b) send(b, false); } }, icon("copy"), "Copy a link");
+  const mailBtn = h("button", { type: "button", class: "btn", onclick: () => { const b = ready(); if (b && confirm(`Email ${b.email} their link?`)) send(b, true); } }, "Email it to them");
+  const compBtn = h("button", { type: "button", class: "btn quiet", onclick: () => { const b = ready(); if (b) { delete b.approve; comp(b, out, btns, nav); } } }, "Give a free year");
+  const btns = [copyBtn, mailBtn, compBtn];
+  return h("section", { class: "card rise ms-send" }, h("h2", {}, "Send a student link"),
+    h("div", { class: "ms-fields" }, input("email", "Email", { inputmode: "email", autocomplete: "off", spellcheck: "false" }),
+      h("label", { class: "ms-field" }, h("span", { class: "lbl" }, "Plan"), h("select", { onchange: e => { f.variant = e.target.value; } },
+        Object.entries(PLAN).map(([v, l]) => h("option", { value: v, selected: f.variant === v }, l)))),
+      input("first_name", "First name"), input("last_name", "Last name"), input("school", "School"), input("grad_year", "Graduates", { inputmode: "numeric", maxlength: 4 })),
+    check, h("div", { class: "actions" }, ...btns), out);
+}
+function pendingCard(list, nav) {
+  if (!list.length) return null;
+  return h("section", { class: "card rise" }, h("h2", {}, `Not paid yet (${fmt(list.length)})`),
+    h("ul", { class: "ms-pending" }, list.map(s => {
+      const out = h("div", { class: "ms-out", "aria-live": "polite" });
+      const body = { email: s.email, variant: s.variant || "digital" };
+      const b1 = h("button", { type: "button", class: "btn", onclick: () => makeLink(body, false, out, bs) }, icon("copy"), "Copy link");
+      const b2 = h("button", { type: "button", class: "btn quiet", onclick: () => { if (confirm(`Email ${s.email} their link?`)) makeLink(body, true, out, bs); } }, "Email link");
+      const b3 = h("button", { type: "button", class: "btn quiet", onclick: () => comp({ ...body, first_name: s.first_name || "", last_name: s.last_name || "", school: s.school || "", ...(s.grad_year ? { grad_year: String(s.grad_year) } : {}) }, out, bs, nav) }, "Free year");
+      const bs = [b1, b2, b3];
+      return h("li", {}, h("div", { class: "ms-name" }, h("button", { type: "button", class: "plain", onclick: () => nav.go(s.id) }, stuName(s) || s.email),
+        h("span", { class: "lbl" }, [s.email, s.school, s.variant === "print" ? "Print" : "Digital", ago(s.started_at)].filter(Boolean).join(" · "))),
+        h("div", { class: "actions" }, ...bs), out);
+    })));
+}
+function approvedCard() {
+  const card = h("section", { class: "card rise" });
+  const paint = () => {
+    const a = MEM.approved;
+    if (!a) { put(card, h("h2", {}, "Approved personal addresses"), h("div", { class: "skel", style: "height: 40px" })); T().api("/students/approved").then(d => { MEM.approved = { list: d.approved || [] }; }, e => { MEM.approved = { error: errText(e) }; }).then(paint); return; }
+    if (a.error) return put(card, h("h2", {}, "Approved personal addresses"), h("p", { class: "ms-err" }, a.error), h("button", { type: "button", class: "btn", onclick: () => { delete MEM.approved; paint(); } }, "Try again"));
+    put(card, h("h2", {}, `Approved personal addresses (${fmt(a.list.length)})`),
+      a.list.length ? h("ul", { class: "ms-pending" }, a.list.map(x => h("li", {},
+        h("div", { class: "ms-name" }, h("span", {}, x.email), h("span", { class: "lbl" }, x.source === "secret" ? "On the STUDENT_APPROVED_EMAILS secret" : [x.by ? `Approved by ${x.by}` : "Approved", day(x.at)].filter(Boolean).join(" · "))),
+        x.source === "secret" ? null : h("div", { class: "actions" }, h("button", { type: "button", class: "btn quiet", onclick: async e => {
+          if (!confirm(`Remove ${x.email}? Links already sent to this address stop working.`)) return;
+          e.currentTarget.disabled = true;
+          try { await T().api("/students/approved/remove", { method: "POST", body: { email: x.email } }); toast(`${x.email} removed`); delete MEM.approved; paint(); }
+          catch (err) { toast(errText(err)); e.currentTarget.disabled = false; }
+        } }, "Remove"))))) : h("p", { class: "lbl" }, "None yet."));
+  };
+  paint();
+  return card;
+}
 function studentList(el, d, nav) {
   const box = h("div", { class: "ms-stack" });
   MEM.pick.students ??= "active"; MEM.pick.studentsBy ??= "people";
   const all = d.students;
+  const active = all.filter(s => s.status === "active"), ended = all.filter(stuTests.expired);
+  const kinds = ["Seminary", "College or university", "Other"].map(k => [k, active.filter(s => schoolKind(s.school) === k).length]);
+  const tiles = h("div", { class: "tiles" }, tile("Active students", fmt(active.length), kinds.filter(([, n]) => n).map(([k, n]) => `${fmt(n)} ${k.toLowerCase()}`).join(", "), 0),
+    tile("Not paid yet", fmt(all.filter(stuTests.pending).length), "Confirmed their school email, then stopped", 1),
+    tile("Ending in 30 days", fmt(all.filter(stuTests.ending).length), null, 2),
+    tile("Paying full price after", ended.length ? `${Math.round(ended.filter(s => s.ghost_status === "paid").length / ended.length * 100)}%` : "None ended yet", ended.length ? `${fmt(ended.filter(s => s.ghost_status === "paid").length)} of ${fmt(ended.length)} whose student membership ended` : null, 3),
+    canMoney() ? tile("Revenue", money(all.reduce((n, s) => n + (s.amount_usd || 0), 0)), "Latest payment each, from Stripe", 4) : null);
   const paint = () => {
     const list = all.filter(s => stuTests[MEM.pick.students](s) && match("students", s.email, stuName(s), s.school));
-    const active = all.filter(s => s.status === "active"), ended = all.filter(stuTests.expired);
     const schools = [...all.reduce((m, s) => { const k = (s.school || "No school given").trim(); const r = m.get(k) || { all: 0, active: 0, paying: 0 }; r.all++; if (s.status === "active") r.active++; if (s.ghost_status === "paid") r.paying++; return m.set(k, r); }, new Map())].sort((a, b) => b[1].all - a[1].all);
-    const kinds = ["Seminary", "College or university", "Other"].map(k => [k, active.filter(s => schoolKind(s.school) === k).length]);
     put(box,
-      h("div", { class: "tiles" }, tile("Active students", fmt(active.length), kinds.filter(([, n]) => n).map(([k, n]) => `${fmt(n)} ${k.toLowerCase()}`).join(", "), 0),
-        tile("Not paid yet", fmt(all.filter(stuTests.pending).length), "Confirmed their school email, then stopped", 1),
-        tile("Ending in 30 days", fmt(all.filter(stuTests.ending).length), null, 2),
-        tile("Paying full price after", ended.length ? `${Math.round(ended.filter(s => s.ghost_status === "paid").length / ended.length * 100)}%` : "None ended yet", ended.length ? `${fmt(ended.filter(s => s.ghost_status === "paid").length)} of ${fmt(ended.length)} whose student membership ended` : null, 3),
-        canMoney() ? tile("Revenue", money(all.reduce((n, s) => n + (s.amount_usd || 0), 0)), "Latest payment each, from Stripe", 4) : null),
       h("section", { class: "card rise" },
         h("div", { class: "ms-bar" }, M.chipset([["people", "Students"], ["schools", "By school"]], MEM.pick.studentsBy, v => { MEM.pick.studentsBy = v; paint(); }),
           MEM.pick.studentsBy === "people" ? M.chipset(STU_PICKS, MEM.pick.students, v => { MEM.pick.students = v; paint(); }) : null, search("students", "Search students and schools", paint)),
@@ -344,8 +447,19 @@ function studentList(el, d, nav) {
             h("span", {}, ago(s.last_site_visit))))) : h("p", { class: "lbl" }, "No students match."),
         sourceNote(d) ? h("p", { class: "lbl ms-note" }, sourceNote(d)) : null));
   };
-  put(el, head("Students", "Student memberships: a confirmed school email address and a yearly payment.", h("div", { class: "actions" }, T().chip(), h("button", { type: "button", class: "btn quiet", onclick: nav.refresh }, "Refresh"))), box);
+  put(el, head("Students", "Student memberships: a confirmed school email address and a yearly payment.", h("div", { class: "actions" }, T().chip(), h("button", { type: "button", class: "btn quiet", onclick: nav.refresh }, "Refresh"))),
+    tiles, h("div", { class: "ms-grid" }, sendCard(nav), pendingCard(all.filter(stuTests.pending), nav)), box, approvedCard());
   paint();
+}
+// A link to pay (or renew) for one student on file, or a free year
+function oneActions(s, nav) {
+  const out = h("div", { class: "ms-out", "aria-live": "polite" });
+  const body = { email: s.email, variant: s.variant || "digital" };
+  const bs = [];
+  bs.push(h("button", { type: "button", class: "btn solid", onclick: () => makeLink(body, false, out, bs) }, icon("copy"), "Copy a link"),
+    h("button", { type: "button", class: "btn", onclick: () => { if (confirm(`Email ${s.email} their link?`)) makeLink(body, true, out, bs); } }, "Email it to them"),
+    h("button", { type: "button", class: "btn quiet", onclick: () => comp({ ...body, first_name: s.first_name || "", last_name: s.last_name || "", school: s.school || "", ...(s.grad_year ? { grad_year: String(s.grad_year) } : {}) }, out, bs, nav) }, "Give a free year"));
+  return h("section", { class: "card rise" }, h("h2", {}, s.status === "pending" ? "Send their link" : "Renew"), h("div", { class: "actions" }, ...bs), out);
 }
 function studentOne(el, d, nav) {
   const s = d.student;
@@ -356,7 +470,8 @@ function studentOne(el, d, nav) {
       h("section", { class: "card rise" }, h("h2", {}, "Timeline"), timeline(d.timeline),
         h("p", { class: "lbl" }, "Only the latest school email confirmation is kept, so earlier ones don't show.")),
       h("section", { class: "card rise" }, h("h2", {}, "Membership"), M.facts([["Status", { pending: "Not paid yet", active: "Active", expired: "Ended", cancelled: "Cancelled" }[s.status] || s.status],
-        ["School", s.school || ""], ["Kind of school", s.school ? schoolKind(s.school) : ""], ["Ends", day(s.expires_at)], ["Now in Ghost", ghostLabel(s.ghost_status)]]))),
+        ["School", s.school || ""], ["Kind of school", s.school ? schoolKind(s.school) : ""], ["Ends", day(s.expires_at)], ["Now in Ghost", ghostLabel(s.ghost_status)]])),
+      s.status === "active" ? null : oneActions(s, nav)),
     sourceNote(d) ? h("p", { class: "lbl ms-note" }, sourceNote(d)) : null);
 }
 
@@ -412,6 +527,17 @@ document.head.append(h("style", { id: "ms-style" }, `
 .ms-timeline li:first-child { border-top: 0 }
 .ms-timeline .ms-talk { display: block }
 .ms-quote { margin: 0; white-space: pre-wrap }
+.ms-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; margin-bottom: 16px }
+.ms-field { display: grid; gap: 6px; min-width: 0 } .ms-field input, .ms-field select { width: 100% }
+.ms-check { margin-bottom: 16px } .ms-check[hidden] { display: none }
+.ms-out { display: grid; gap: 8px; margin-top: 14px } .ms-out:empty { display: none } .ms-out p { margin: 0 }
+.ms-linkrow { display: flex; gap: 10px } .ms-linkrow input { flex: 1 1 auto; min-width: 0 }
+.ms-err { color: var(--alert) } .ms-ok { color: var(--ink) }
+.ms-pending { display: grid; margin: 0; padding: 0; list-style: none }
+.ms-pending li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; align-items: center; padding: 14px 0; border-top: 1px solid var(--rule) }
+.ms-grid .ms-pending li { grid-template-columns: minmax(0, 1fr) }
+.ms-pending li:first-child { border-top: 0; padding-top: 0 } .ms-pending li > .ms-out { grid-column: 1 / -1; margin-top: 0 }
+.ms .actions .btn { display: inline-flex; align-items: center; gap: 7px } .ms .actions .btn svg { width: 15px; height: 15px }
 .ms-note { margin: 16px 0 0; font-size: 14px }
 @media (max-width: 1020px) { .ms-grid { grid-template-columns: minmax(0, 1fr) } }
 @media (max-width: 760px) {
@@ -424,5 +550,7 @@ document.head.append(h("style", { id: "ms-style" }, `
   .ms-table .trow:not(.th) > :not(:first-child)::before { content: attr(data-l); display: block; color: var(--muted); font-size: 12px }
   .ms-table .trow > :first-child { grid-column: 1 / -1; font-size: 16px }
   .ms-timeline li { grid-template-columns: 1fr; gap: 2px }
+  .ms-fields, .ms-pending li { grid-template-columns: minmax(0, 1fr) }
+  .ms-linkrow { flex-wrap: wrap } .ms-linkrow input { flex-basis: 100% }
 }
 `));

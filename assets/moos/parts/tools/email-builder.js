@@ -893,16 +893,19 @@ function replaceContent(next, { resetKit = false } = {}) {
 
 // ================================================================ server: load and save
 let liveOnce = null;
+async function pullAll() {
+  const [st, doc, vs] = await Promise.all([api("/digest/settings"), api("/digest/document"), api("/digest/versions?full=1&limit=25")]);
+  S.settings = st?.settings || {};
+  S.content = normalize(doc?.content || null);
+  S.kind = S.content.kind; if (S.kind === "normal") S.variant = "free";
+  S.saved = JSON.stringify(S.content);
+  S.savedAt = doc?.updatedAt ? new Date(doc.updatedAt.replace(" ", "T") + (/[zZ]|[+-]\d\d:?\d\d$/.test(doc.updatedAt) ? "" : "Z")) : null;
+  S.versions = shapeVersions(vs?.versions);
+}
 async function load() {
   S.phase = "loading"; S.error = ""; ui?.paintAll();
   try {
-    const [st, doc, vs] = await Promise.all([api("/digest/settings"), api("/digest/document"), api("/digest/versions?full=1&limit=25")]);
-    S.settings = st?.settings || {};
-    S.content = normalize(doc?.content || null);
-    S.kind = S.content.kind; if (S.kind === "normal") S.variant = "free";
-    S.saved = JSON.stringify(S.content);
-    S.savedAt = doc?.updatedAt ? new Date(doc.updatedAt.replace(" ", "T") + (/[zZ]|[+-]\d\d:?\d\d$/.test(doc.updatedAt) ? "" : "Z")) : null;
-    S.versions = shapeVersions(vs?.versions);
+    await pullAll();
     S.phase = "ready";
   } catch (e) { S.phase = "error"; S.error = errText(e); }
   ui?.paintAll();
@@ -971,29 +974,30 @@ function draftId(v = S.variant) {
   if (typeof have === "string" && have) return have;
   const fresh = newDraftId(); putSetting(draftKey(v), fresh, true); return fresh;
 }
-function resetDrafts(variant) {
-  for (const v of variant ? [variant] : ["free", "paid"]) putSetting(draftKey(v), newDraftId(), true);
+function resetDrafts(variant, idFor = newDraftId) {
+  for (const v of variant ? [variant] : ["free", "paid"]) putSetting(draftKey(v), idFor(v), true);
   if (!variant) putSetting("mo:kit:prefs", { ...(S.settings["mo:kit:prefs"] || {}), criteria: [] }, true);
   if (S.kit) { S.kit.link = null; S.kit.linkFor = null; S.kit.result = null; S.kit.error = null; if (!variant) S.kit.criteria = []; }
 }
 
 // The live parts: this week's Faith Received works and the year-end figure. Only those fields are written.
 async function live() {
-  if (!S.content) return;
-  const day = tfrDay(), t = S.content.tfrSpotlight || {};
+  if (S.content && await liveFields(S.content)) { ui?.paintOpen(); changed(); }
+}
+async function liveFields(c) {
+  const day = tfrDay(), t = c.tfrSpotlight || {};
   const jobs = [];
   if (!(t.day === day && (t.works || []).length)) jobs.push((S.tfr ? Promise.resolve(S.tfr) : api(`/assets/data/tfr-spotlight.json?v=${Date.now()}`, { worker: "site" }).then(d => (S.tfr = d)))
-    .then(d => { const works = tfrPick(d, day); if (works.length) { S.content.tfrSpotlight = { ...DEFAULT_CONTENT.tfrSpotlight, ...(S.content.tfrSpotlight || {}), works, day }; return true; } }).catch(() => false));
+    .then(d => { const works = tfrPick(d, day); if (works.length) { c.tfrSpotlight = { ...DEFAULT_CONTENT.tfrSpotlight, ...(c.tfrSpotlight || {}), works, day }; return true; } }).catch(() => false));
   jobs.push((S.eoy ? Promise.resolve(S.eoy) : api("/eoy/meter").then(m => (S.eoy = m))).then(m => {
     if (!m || !m.goal_cents) return false;
     S.eoyLive = true;
-    const cur = { ...DEFAULT_CONTENT.yearEnd, ...(S.content.yearEnd || {}) };
+    const cur = { ...DEFAULT_CONTENT.yearEnd, ...(c.yearEnd || {}) };
     if (cur.asOf === m.as_of && cur.raisedCents === m.raised_cents) return false;
-    S.content.yearEnd = { ...cur, raisedCents: m.raised_cents, goalCents: m.goal_cents, asOf: m.as_of };
+    c.yearEnd = { ...cur, raisedCents: m.raised_cents, goalCents: m.goal_cents, asOf: m.as_of };
     return true;
   }).catch(() => false));
-  const hit = await Promise.all(jobs);
-  if (hit.some(Boolean)) { ui?.paintOpen(); changed(); }
+  return (await Promise.all(jobs)).some(Boolean);
 }
 
 // ================================================================ pulls
@@ -1071,11 +1075,11 @@ async function pullWeek(btn) {
 }
 // The sponsorships and CTAs scheduled for this Digest's day, from the team's schedule as it is now. A place with
 // nothing scheduled, or with more than one, is left as it is, and the note says so.
-async function pullPlaces() {
+async function pullPlaces(c = S.content) {
   const lines = []; let soft = false;
   try { await refreshLibs(); }
   catch (e) { return { lines: [`The sponsorship and CTA schedule couldn't be read: ${errText(e)}. Those places are unchanged.`], bad: true, soft }; }
-  const c = S.content, { day, source, raw } = digestDay(c), when = fmtDay(day);
+  const { day, source, raw } = digestDay(c), when = fmtDay(day);
   lines.push(source === "date" ? `Sponsorships and CTAs for this Digest's date: ${when}.`
     : source === "unread" ? `"${raw}" isn't a date. Sponsorships and CTAs are for the next send day: ${when}.`
       : `This Digest has no date. Sponsorships and CTAs are for the next send day: ${when}.`);
@@ -1096,8 +1100,8 @@ async function pullPlaces() {
 }
 
 // ================================================================ readiness: what must be right before it goes out
-function checks() {
-  const c = S.content, out = [], paid = isMember(), on = k => c.sections?.[k] !== false;
+function checks(c = S.content, { paid = isMember(), size = S.size, subject = kitSubject(), podWarnings = S.podWarnings } = {}) {
+  const out = [], on = k => c.sections?.[k] !== false;
   if (!c) return out;
   const order = new Set(c.sectionOrder || DEFAULT_ORDER);
   const placeholder = u => { const s = String(u || "").trim(); return !s || s === "#" || /^#\w/.test(s); };
@@ -1121,7 +1125,7 @@ function checks() {
   }
   if (on("podcasts") && order.has("podcasts")) {
     (c.podcasts || []).slice(0, 2).forEach((p, i) => { if (placeholder(p.url || p.href)) add("err", "podcasts", `Podcast ${i + 1} has no link.`); });
-    S.podWarnings.forEach(w => add("warn", "podcasts", w));
+    podWarnings.forEach(w => add("warn", "podcasts", w));
   }
   if (c.sections?.yearEnd === true && order.has("yearEnd") && yearEndLive(c) && !S.eoyLive) add("warn", "yearEnd", `The year-end figure is from ${eoyAsOf(c.yearEnd?.asOf) || "an earlier day"}.`);
   if (on("tfrSpotlight") && order.has("tfrSpotlight") && !(c.tfrSpotlight?.works || []).length) add("warn", "tfrSpotlight", "No Faith Received works are loaded.");
@@ -1130,7 +1134,7 @@ function checks() {
     if (b.type === "button" && placeholder(b.url)) add("err", b.id, `"${b.text || "Button"}" has no link.`);
     if (b.type === "image" && !b.src) add("warn", b.id, "An image block has no image. It is left out of the email.");
   });
-  if (S.kind === "digest") {
+  if (c.kind === "digest") {
     const { day } = digestDay(c);
     for (const place of paid ? ["memberThanks"] : ["sponsorTop", "sponsorBottom", "membership"]) {
       const sec = place.startsWith("sponsor") ? place : "membership";
@@ -1142,10 +1146,10 @@ function checks() {
     }
   }
   const dash = /\u2014/;
-  if (dash.test(kitSubject())) add("warn", null, "The subject has an em dash.");
+  if (dash.test(subject)) add("warn", null, "The subject has an em dash.");
   if (dash.test(c.editorTitle || "") || dash.test(c.editorBody || "")) add("warn", "letter", "The letter has an em dash.");
   (c.customBlocks || []).forEach(b => { if (c.sections?.[b.id] !== false && dash.test([b.text, b.heading, b.body].join(" "))) add("warn", b.id, "A block has an em dash."); });
-  if (S.size > CLIP_KB) add("err", null, `${S.size} KB is over Gmail's ${CLIP_KB} KB clip limit.`);
+  if (size > CLIP_KB) add("err", null, `${size} KB is over Gmail's ${CLIP_KB} KB clip limit.`);
   return out;
 }
 
@@ -1164,11 +1168,11 @@ async function rebuild() {
   if (sendD?.isOpen) paintSend();
 }
 // The subject and preview text the Send panel would use; the hidden preview text is part of the HTML.
-function autoSubject() {
-  const c = S.content || {}, issue = c.issueNumber ? `The Weekly Digest · No. ${c.issueNumber}` : "", line = c.subjectLine || c.editorTitle || "";
-  return S.kind === "digest" ? [issue, line].filter(Boolean).join(" · ") : line || c.mastheadTitle || "";
+function autoSubject(c = S.content || {}) {
+  const issue = c.issueNumber ? `The Weekly Digest · No. ${c.issueNumber}` : "", line = c.subjectLine || c.editorTitle || "";
+  return c.kind === "digest" ? [issue, line].filter(Boolean).join(" · ") : line || c.mastheadTitle || "";
 }
-const autoPre = () => (S.content || {}).preheader || (S.content || {}).editorDek || "";
+const autoPre = (c = S.content || {}) => c.preheader || c.editorDek || "";
 function kitPre() { const k = S.kit; return k && k.preTouched ? k.preheader : autoPre(); }
 function kitSubject() { const k = S.kit; return k && k.subjectTouched ? k.subject : autoSubject(); }
 
@@ -1207,8 +1211,8 @@ for (const [k, v] of Object.entries(ICONS)) M.ICONS["eb-s-" + k] = v;
 const blockOf = key => (S.content.customBlocks || []).find(b => b.id === key);
 const labelOf = key => LABELS[key] || ({ button: "Button", image: "Image", text: "Text" })[blockOf(key)?.type || "text"];
 const iconOf = key => icon("eb-s-" + (ICONS[key] ? key : blockOf(key)?.type || "text"));
-function fullOrder() {
-  const c = S.content, ids = (c.customBlocks || []).map(b => b && b.id).filter(Boolean), fixed = DEFAULT_ORDER, known = new Set([...fixed, ...ids]);
+function fullOrder(c = S.content) {
+  const ids = (c.customBlocks || []).map(b => b && b.id).filter(Boolean), fixed = DEFAULT_ORDER, known = new Set([...fixed, ...ids]);
   const raw = Array.isArray(c.sectionOrder) && c.sectionOrder.length ? c.sectionOrder.filter(k => known.has(k)) : [...fixed];
   return [...new Set([...raw, ...[...fixed, ...ids].filter(k => !raw.includes(k))])];
 }
@@ -1874,40 +1878,52 @@ async function rehost(src) {
     return await upload(new File([bytes], "doc-picture." + m[1].split("/")[1].replace("jpeg", "jpg"), { type: m[1] }));
   } catch { return null; }
 }
-async function applyImport(r, label, extraNotes = []) {
-  const c = S.content, before = clone(c);
-  const parts = [...r.parts];
-  while (parts.length && parts[0].img) parts.shift(), r.images--, r.dropped = (r.dropped || 0) + 1;  // a picture before any text has no letter to follow
-  const letter = parts[0] && parts[0].text != null ? parts.shift().text : "";
-  if (!letter.trim() && !r.title && !parts.length) return false;
-  const added = [];
-  let lost = r.dropped || 0;
-  for (const part of parts) {
-    if (part.text != null) { added.push({ id: newBlockId(), type: "text", text: part.text, imported: true, flow: true }); continue; }
-    const src = await rehost(part.img);
-    if (src) added.push({ id: newBlockId(), type: "image", heading: "", src, body: "", url: "", linkText: "", alt: part.alt || "", imported: true, flow: true });
-    else lost++;
-  }
-  const ps = r.ps ? [{ id: newBlockId(), type: "text", text: r.ps, imported: true, flow: true }] : [];
-  // What an earlier import added goes; everything else stays
+// An imported letter into an email: its title and first text are the letter, a later text or picture is a block after
+// it, and the P.S. a block after the signature. What an earlier import added goes; everything else stays.
+function setLetter(c, { title, letter, more = [], ps = "" }) {
+  const block = x => ({ id: newBlockId(), ...(x.img ? { type: "image", heading: "", src: x.img, body: "", url: "", linkText: "", alt: x.alt || "" } : { type: "text", text: x.text }), imported: true, flow: true });
+  const added = more.map(block), after = ps ? [block({ text: ps })] : [];
   const old = new Set((c.customBlocks || []).filter(b => b && b.imported).map(b => b.id));
-  const order = fullOrder().filter(k => !old.has(k));
-  c.customBlocks = [...(c.customBlocks || []).filter(b => b && !old.has(b.id)), ...added, ...ps];
+  const order = fullOrder(c).filter(k => !old.has(k));
+  c.customBlocks = [...(c.customBlocks || []).filter(b => b && !old.has(b.id)), ...added, ...after];
   order.splice(order.indexOf("letter") + 1, 0, ...added.map(b => b.id));
-  order.splice(order.indexOf("signature") + 1, 0, ...ps.map(b => b.id));
+  order.splice(order.indexOf("signature") + 1, 0, ...after.map(b => b.id));
   c.sectionOrder = order;
-  c.editorTitle = r.title; c.editorBody = letter;
+  c.editorTitle = title; c.editorBody = letter;
+  c.sections = { ...(c.sections || {}), letter: true, ...Object.fromEntries([...added, ...after].map(b => [b.id, true])) };
+}
+function sign(c, key) {
+  const sig = SIGNATURES[key]; if (!sig) return null;
+  c.signatureKey = key; c.editorSignature = `${sig.name}, ${sig.title}`; c.sections = { ...(c.sections || {}), signature: true };
+  return sig;
+}
+// docToEmail()'s result with its letter apart and its pictures on the site: { letter, more, pictures, lost }, or null for an empty doc
+async function settleDoc(r) {
+  const parts = [...r.parts], more = [];
+  let lost = 0;
+  while (parts.length && parts[0].img) parts.shift(), lost++;  // a picture before any text has no letter to follow
+  const letter = parts[0] && parts[0].text != null ? parts.shift().text : "";
+  if (!letter.trim() && !r.title && !parts.length) return null;
+  for (const part of parts) {
+    if (part.text != null) { more.push({ text: part.text }); continue; }
+    const img = await rehost(part.img);
+    if (img) more.push({ img, alt: part.alt || "" }); else lost++;
+  }
+  return { letter, more, pictures: more.filter(x => x.img).length, lost };
+}
+async function applyImport(r, label, extraNotes = []) {
+  const c = S.content, before = clone(c), doc = await settleDoc(r);
+  if (!doc) return false;
+  setLetter(c, { title: r.title, letter: doc.letter, more: doc.more, ps: r.ps });
   if (r.subject) c.subjectLine = r.subject;
   if (r.preheader) c.preheader = r.preheader;
-  const sig = r.sig && SIGNATURES[r.sig];
-  if (sig) { c.signatureKey = r.sig; c.editorSignature = `${sig.name}, ${sig.title}`; }
-  c.sections = { ...(c.sections || {}), letter: true, ...(sig ? { signature: true } : {}), ...Object.fromEntries([...added, ...ps].map(b => [b.id, true])) };
+  const sig = sign(c, r.sig), { lost, pictures } = doc;
   if (S.kit) { if (r.subject) S.kit.subjectTouched = false; if (r.preheader) S.kit.preTouched = false; }
   S.open = null; S.essayOpen = null;
   ui?.paintAll(); changed(); schedulePreview(0);
   const lines = [`Imported ${label}.`,
     [sig ? `Signed by ${sig.name}.` : "", r.subject ? "Subject line set." : "", r.preheader ? "Preview text set." : "", r.ps ? "The P.S. is a text block after the signature." : ""].filter(Boolean).join(" "),
-    added.some(b => b.type === "image") ? `${added.filter(b => b.type === "image").length === 1 ? "The picture is an Image block" : "The pictures are Image blocks"} in its place.` : "",
+    pictures ? `${pictures === 1 ? "The picture is an Image block" : "The pictures are Image blocks"} in its place.` : "",
     lost ? `${lost === 1 ? "One picture" : `${lost} pictures`} couldn't come over. Add ${lost === 1 ? "it" : "them"} with an Image block.` : "",
     ...extraNotes];
   note(lost ? "warn" : "ok", lines, { label: "Undo", run: () => { replaceContent(before); toast("Import undone"); } });
@@ -2536,6 +2552,124 @@ M.emailKit = {
   PLACES, EYEBROWS, SEND_DAY, todayDay, sendDayOn, weekStart, addDays, fmtDay, fmtShort, fmtRun, runsOf, placeOf, covers, sendDaysIn, scheduledIn, itemTitle,
   libItems: key => libOf(key), refreshLibs, commitList, onLibs: fn => { libSubs.add(fn); return () => libSubs.delete(fn); },
   placeDoc, hydrate, pic, upload, ask, insertAt, grow, menuAt, linkOk, sponsorTitle, ctaTitle, newLibId, errText, eyebrowOf,
+};
+
+
+// ================================================================ shared with Review Desk, Digest (parts/review-digest.js)
+// That page gathers a week's letter, links, essays and episodes. The Digest itself is made, drawn, checked and sent here.
+async function loaded() {
+  if (S.phase === "loading") while (S.phase === "loading") await new Promise(r => setTimeout(r, 80));
+  else if (S.phase !== "ready") await load();
+  if (S.phase !== "ready") throw new Error(S.error || "The Email Builder didn't load.");
+}
+// The email as the server has it now: a colleague may have changed it since this page read it. Only edits still waiting
+// to save go first. live() also writes to S.content with the page closed, and saving that would put an old email back.
+async function reread() {
+  await loaded();
+  if (S.saveState !== "saved") await saveNow();
+  if (S.saveState === "error") throw new Error(S.saveError);
+  await pullAll();
+}
+// Buzzsprout's show notes to one summary: the paragraphs before the first appeal, without the fan mail line
+function notesSummary(html) {
+  const keep = [];
+  for (const b of docBlocks(html)) {
+    const t = runsMd(b.runs || [], { plainText: true }).replace(/\s+/g, " ").trim();
+    if (!t || (b.runs || []).some(r => /\/fan_mail\//.test(r.href || ""))) continue;
+    if (/^Ideas shape the world\b/i.test(t) || PROMO.some(rx => rx.test(t))) break;
+    keep.push(t);
+  }
+  return trimSummary(stripPromo(keep.join(" ")), PODCAST_MAX);
+}
+const longDate = day => dayDate(day).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+/**
+ * A week to a Digest: { send, issue, essays: [Ghost posts], podcasts: [{ label, episode }], title, subject, preheader,
+ * letter, more, ps, signature, sponsors: { sponsorTop, sponsorBottom }, each an ad or null for none, bottom: the linked
+ * picture that ends both versions, { image, alt, cta, href } }. The rest (the year-end box, which sections show, their
+ * order) is the last Digest's; the CTAs are the ones scheduled for the day. Returns { content, notes }.
+ */
+async function makeDigest(w) {
+  await loaded();
+  const last = [S.content, ...S.versions.map(v => v.content)].find(c => kindOf(c) === "digest");
+  const c = normalize(last || null);
+  Object.assign(c, { kind: "digest", customBlocks: [], issueNumber: w.issue ? String(w.issue) : "", dateStr: longDate(w.send), subjectLine: w.subject || "", preheader: w.preheader || "", editorDek: "",
+    essays: w.essays.map(p => shapeEssay(p, null)),
+    podcasts: w.podcasts.map(({ label, episode: e }) => ({ img: e.artwork || (last?.podcasts || []).find(p => p.label === label)?.img || "", label, episode: e.number ? `Episode ${e.number}` : "Episode", title: e.title, summary: notesSummary(e.description), cta: "Listen to the episode", url: e.url })) });
+  setLetter(c, w);
+  if (!sign(c, w.signature)) c.sections = { ...c.sections, signature: false };
+  const [placed] = await Promise.all([pullPlaces(c), liveFields(c)]);
+  for (const place of ["sponsorTop", "sponsorBottom"]) {
+    const ad = w.sponsors[place];
+    if (ad) c[place] = sponsorFields(ad);
+    c.sections = { ...c.sections, [place]: !!ad };
+  }
+  if (w.bottom?.image && w.bottom.href) {
+    const id = newBlockId();
+    c.sectionOrder = [...fullOrder(c), id];
+    c.customBlocks = [...c.customBlocks, { id, type: "image", heading: "", src: w.bottom.image, body: "", url: w.bottom.href, linkText: w.bottom.cta, alt: w.bottom.alt }];
+  }
+  const notes = placed.bad ? placed.lines : [], order = fullOrder(c);
+  for (const place of ["membership", "memberThanks"]) {
+    if (placed.bad || c.sections.membership === false || !order.includes("membership") || scheduledIn(S.settings, place, w.send).length) continue;
+    notes.push(`Nothing is scheduled for the ${PLACES[place].label.toLowerCase()} (${PLACES[place].who}). It still has ${dot(plain(c[place]?.headline) || "last week's")}`);
+  }
+  return { content: c, notes };
+}
+/** One version as it goes to Kit: { html, kb, over, checks }. */
+async function drawDigest(c, paid) {
+  const html = await buildHtml(c, { isMember: paid, ...S.style }, { preheader: autoPre(c) }), size = kb(html);
+  return { html, kb: size, over: size > CLIP_KB, checks: checks(c, { paid, size, subject: autoSubject(c), podWarnings: [] }) };
+}
+const holdsDay = day => kindOf(S.content) === "digest" && S.content.dateStr === longDate(day);
+// A week's Kit drafts: the Email Builder's while it has that Digest, else ids made from the day, so the week finds its own
+// broadcasts again and never makes a second pair.
+const weekDraft = (day, v) => `digest-${day}-${v}`;
+const digestDraft = (day, v) => (holdsDay(day) && S.settings[draftKey(v)]) || weekDraft(day, v);
+// A short key for what a Digest says. The year-end figure and the Faith Received picks change by themselves, and block ids
+// are new each time the letter is set, so none of those count.
+function digestKey(c) {
+  const { yearEnd, tfrSpotlight, layouts, ...all } = normalize(c), ids = (all.customBlocks || []).map(b => b.id);
+  const x = JSON.parse(ids.reduce((s, id, i) => s.replaceAll(JSON.stringify(id), `"block ${i}"`), JSON.stringify(all)));
+  x.sections = Object.fromEntries(Object.entries(x.sections || {}).filter(([k]) => !k.startsWith("b_")));
+  x.sectionOrder = fullOrder(x);
+  const text = JSON.stringify(x, (_, v) => v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v);
+  let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) { const n = text.charCodeAt(i); a = Math.imul(a ^ n, 2654435761); b = Math.imul(b ^ n, 1597334677); }
+  return (a >>> 0).toString(36) + (b >>> 0).toString(36);
+}
+/** Put a Digest in the Email Builder. The email there is saved to History first; another issue gets its own Kit drafts, with no audience picked. */
+async function openDigest(c) {
+  await reread();
+  const was = S.content, { day } = digestDay(c), same = holdsDay(day);
+  if (meaningful(was) && !S.versions.some(v => JSON.stringify(v.content) === JSON.stringify(was))) {
+    await api("/digest/versions", { method: "POST", body: { content: clone(was), label: null } });
+    S.versions = shapeVersions((await api("/digest/versions?full=1&limit=25")).versions);
+  }
+  if (!same) resetDrafts(null, v => weekDraft(day, v));
+  if (S.kit) { S.kit.subjectTouched = false; S.kit.preTouched = false; }
+  S.variant = "free"; S.podWarnings = []; S.note = null;
+  replaceContent(c);
+  await saveNow();
+  if (S.saveState === "error") throw new Error(S.saveError);
+}
+// Kit, for the Digest page's panel, which sends both versions. The Email Builder looks its own link up again after a change here.
+const kitPost = path => body => { if (S.kit) S.kit.linkFor = null; return kitApi(path, { method: "POST", body, timeout: 90000 }); };
+const digestSend = {
+  draft: async (day, v) => { await loaded(); return digestDraft(day, v); },
+  meta: refresh => kitApi(`/kit/meta${refresh ? "?refresh=1" : ""}`),
+  link: async id => (await kitApi(`/kit/broadcasts?draftId=${encodeURIComponent(id)}`))?.push || null,
+  all: async () => (await kitApi("/kit/broadcasts"))?.pushes || [],
+  push: kitPost("/kit/push"), test: kitPost("/kit/test"), unschedule: kitPost("/kit/unschedule"),
+  prefs: () => { const all = S.settings["mo:kit:prefs"] || {}; return { time: "08:00", zone: "America/Chicago", emailAddress: all.emailAddress || "", templateId: all.templateId || "", ...(S.settings["mo:kit:digest"] || {}) }; },
+  keepPrefs: p => putSetting("mo:kit:digest", p, true),
+  isoAt, splitIn, fmtWhen, kitUrl, ZONES,
+};
+M.digestKit = {
+  isDocLink, esc, md, paras, SIGNATURES, make: makeDigest, draw: drawDigest, open: openDigest, subject: autoSubject, errText, ask, drawer, key: digestKey, send: digestSend, CLIP_KB,
+  // What the Email Builder has for that day, as its key, or null when it holds another email
+  there: async day => { await reread(); return holdsDay(day) ? digestKey(S.content) : null; },
+  fetchDoc: url => api("/digest/gdoc", { method: "POST", body: { url } }),
+  readDoc: async html => { const r = docToEmail(docBlocks(html)), doc = await settleDoc(r); return doc && { ...doc, title: r.title, subject: r.subject, preheader: r.preheader, ps: r.ps, signature: r.sig }; },
 };
 
 function boot() {

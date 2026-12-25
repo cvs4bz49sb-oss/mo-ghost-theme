@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="{{asset "css/flip/tfr-core.css"}}&amp;frv=149525c72e38da31" />
 <link rel="stylesheet" href="{{asset "css/flip/tfr-scripture.css"}}&amp;frv=4f683cc3bb2ea74a" />
 <link rel="stylesheet" href="{{asset "css/flip/tfr-passage-desk.css"}}&amp;frv=b55533d9395b74b7" />
-<link rel="stylesheet" href="{{asset "css/flip/tfr-scripture-format.css"}}&amp;frv=f9d964a969f32948" />
+<link rel="stylesheet" href="{{asset "css/flip/tfr-scripture-format.css"}}&amp;frv=26f8eed4a7cfe9b0" />
 {{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/scripture/ — the Scripture reader, rebuilt (Ian, 2026-09-22). The whole chapter is typeset as the old
@@ -152,18 +152,18 @@
 <script src="{{asset "js/port/scripture-kinds.js"}}&amp;frv=45c55191e1820ff3"></script>
 <script src="{{asset "js/page/scripture-source-groups.js"}}&amp;frv=18b4ac140cb9a1ae"></script>
 {{!-- The verse rail (scripture-verse-rail.js, shared with The Faith Received): the Commentary picker, the Reception view and the citations by author, one module for the pane and the verse panel. --}}
-<link rel="stylesheet" href="{{asset "css/scripture-verse-rail.css"}}&amp;frv=7f863c6400ae81e3">
+<link rel="stylesheet" href="{{asset "css/scripture-verse-rail.css"}}&amp;frv=c9c90bce21c6bfef">
 <script src="{{asset "js/page/scripture-verse-rail.js"}}&amp;frv=38e207ab848b0e48"></script>
-<script src="{{asset "js/page/scripture-dev-core.js"}}&amp;frv=05872fea8982fbb2"></script>
+<script src="{{asset "js/page/scripture-dev-core.js"}}&amp;frv=cb11691ada7327b7"></script>
 <script src="{{asset "js/page/scripture-dev.js"}}&amp;frv=501b0830d57563c2"></script>
 {{!-- From Mere Orthodoxy: the essays that relate to this page (mo-articles-placements.js; draws nothing when there are none). --}}
-<script src="{{asset "js/lib/mo-articles-dv.js"}}"></script>
-<script src="{{asset "js/lib/mo-articles.js"}}"></script>
+<script src="{{asset "js/lib/mo-articles-dv.js"}}&amp;frv=93515ac7299c3041"></script>
+<script src="{{asset "js/lib/mo-articles.js"}}&amp;frv=0bef534c3af1d97a"></script>
 <script src="/assets/js/lib/mo-articles-module.js?v=ad673df3043d17ec"></script>
 <script src="/assets/js/page/mo-articles-placements.js?v=b30b9032c0d6eba5"></script>
 {{!-- The passage's reception history and the commentaries with their own note on the verse (faith-port-scripture-notes.js, from v1/enrich and the chapter files). --}}
-<link rel="stylesheet" href="{{asset "css/port/dev-notes.css"}}&amp;frv=4ef19546854d8edc"><script defer src="{{asset "js/page/faith-port-scripture-notes.js"}}&amp;frv=2726d8c984c92e18"></script>
-<script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
+<link rel="stylesheet" href="{{asset "css/port/dev-notes.css"}}&amp;frv=4ef19546854d8edc"><script defer src="{{asset "js/page/faith-port-scripture-notes.js"}}&amp;frv=037673b6228cc2b7"></script>
+<script src="{{asset "js/page/faith-tfr-rail.js"}}&amp;frv=a965f81eca712f3e" defer></script>
 {{!-- The use counter (2026-10-22): counts verses or topics opened and reports the count to Plausible. Nothing on the page changes. --}}
 <script src="{{asset "js/page/tfr-use-counter.js"}}&amp;frv=2d3e6840512c1692" defer></script>
 <script defer src="{{asset "js/page/scripture-view.js"}}&amp;frv=633c328d4b412260"></script>
@@ -179,7 +179,7 @@
 <script defer src="{{asset "js/app-scripture.js"}}&amp;frv=6fe5dd791935db35"></script>
 {{!-- 2027: one commentator picker over the pane's key commentaries (Ian, Dec 5). After the pane and the phone sheet, which it builds on. --}}
 {{#> flip/new}}<script defer src="{{asset "js/flip/tfr-scripture.js"}}&amp;frv=c54563d869d577ec"></script>{{/flip/new}}
-{{#> flip/new}}<script defer src="{{asset "js/flip/tfr-passage-desk.js"}}"></script><script defer src="{{asset "js/flip/tfr-scripture-bar.js"}}"></script><script defer src="{{asset "js/flip/tfr-scripture-format.js"}}"></script>{{/flip/new}}
+{{#> flip/new}}<script defer src="{{asset "js/flip/tfr-passage-desk.js"}}&amp;frv=aee0f5d8763ed2d0"></script><script defer src="{{asset "js/flip/tfr-scripture-bar.js"}}&amp;frv=caf926c3fd2778dc"></script><script defer src="{{asset "js/lib/bible-format.js"}}&amp;frv=f885d5dd03a62c81"></script><script defer src="{{asset "js/flip/tfr-scripture-format.js"}}&amp;frv=ec352b8e55b51662"></script>{{/flip/new}}
 {{!-- 2027: the note set clean, modernized and split as the Reader sets its text (Ian, Dec 5), with the Reader's own engines. --}}
 {{#> flip/new}}<script defer src="{{asset "js/faith-modernize.js"}}&amp;frv=1657975ba7101d25"></script><script defer src="{{asset "js/page/faith-port-read-paragraphs.js"}}&amp;frv=56a9a422b7ca2299"></script><script defer src="{{asset "js/flip/tfr-scripture-text.js"}}&amp;frv=2cd024e240d4f841"></script>{{/flip/new}}
 {{!-- The 2027 design's support band and beta strip, as _beta-band renders them. Only the new half: the old page never had the band. --}}

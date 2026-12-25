@@ -4,9 +4,9 @@
  * The dark header itself is the shared .app-hero (app-pages.css); this file
  * holds the search box, the Continue reading card and the rows under it.
  * Linked from custom-the-faith-received.hbs only. Desktop is untouched: every
- * rule sits inside the 840px query, and .app-only markup is hidden above it.
+ * rule sits inside the 719px query, and .app-only markup is hidden above it.
  */
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   /* The TFR rail stays on phones (Ian, 2026-11-30: "add the TFR navrail back
      to the top of the TFR mobile version"). It was hidden here on the theory
      that the tab bar replaced it, but the tab bar only reaches the four app

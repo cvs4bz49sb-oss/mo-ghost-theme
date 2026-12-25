@@ -113,19 +113,7 @@
 .boty-page .bt-thanks { max-width: 700px; margin: 0 auto; padding: clamp(56px, 7vw, 88px) var(--g) 0; text-align: center }
 .boty-page .bt-thanks p { margin: 22px 0 0; font-size: 18px; line-height: 1.65; color: #4a433f }
 .boty-page .bt-thanks .bt-pilcrow { color: var(--terra) }
-.boty-page .bt-digest { max-width: 800px; margin: clamp(48px, 6vw, 72px) auto 0; padding: clamp(32px, 5vw, 52px) clamp(20px, 6vw, 140px); background: var(--tan); border: 1px solid rgba(130,102,70,.22); border-radius: 14px; text-align: center }
-.boty-page .bt-digest-k { margin: 0; font: 600 12px/1.4 var(--ss); letter-spacing: .22em; text-transform: uppercase; color: var(--terra) }
-.boty-page .bt-digest h2 { margin: 10px 0 0; font: 400 clamp(34px, 4.4vw, 46px)/1.1 var(--fell) }
-.boty-page .bt-digest-d { margin: 12px 0 0; color: #4a433f }
-.boty-page .bt-digest-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 26px; text-align: left }
-.boty-page .bt-digest-form label span { display: block; margin-bottom: 6px; font: 600 11px/1 var(--ss); letter-spacing: .18em; text-transform: uppercase; color: var(--muted) }
-.boty-page .bt-digest-form input { width: 100%; padding: 15px 14px; font: 400 17px/1.2 var(--ss); color: var(--ink); background: #fff; border: 1px solid rgba(45,41,39,.22); border-radius: 6px }
-.boty-page .bt-digest-form .bt-wide { grid-column: 1 / -1 }
-.boty-page .bt-digest-form button { padding: 14px; font: 600 15px/1 var(--ss); color: var(--ink); background: transparent; border: 1px solid var(--ink); border-radius: 4px; cursor: pointer }
-.boty-page .bt-digest-form button:hover { background: var(--ink); color: var(--paper) }
-.boty-page .bt-digest-fine { margin: 0; text-align: center; font-size: 14px; color: var(--muted) }
-.boty-page .bt-digest-in { margin: 22px 0 0; font-size: 15px; color: var(--muted) }
-.boty-page .bt-digest-in a { color: var(--terra) }
+.boty-page .bt-digest { max-width: 800px; margin: clamp(48px, 6vw, 72px) auto 0 }
 @media (max-width: 1000px) {
 .boty-page .bt-boty-q { grid-template-columns: 1fr }
 .boty-page .bt-buy { grid-template-columns: 1fr 1fr }
@@ -153,9 +141,4 @@
 .boty-page .bt-bk-a { font-size: 16px }
 .boty-page .bt-q p { font-size: 17px }
 .boty-page .bt-intro p { font-size: 18.5px }
-.boty-page .bt-digest-form { grid-template-columns: 1fr }
 }
-.boty-page .bt-digest-status { grid-column: 1 / -1; margin: 0; text-align: center; font-size: 14px; color: var(--muted) }
-.boty-page .bt-digest-status:empty { display: none }
-.boty-page .bt-digest-status.is-error { color: #9c4126 }
-.boty-page .bt-digest-form input:focus-visible, .boty-page .bt-digest-form button:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px }

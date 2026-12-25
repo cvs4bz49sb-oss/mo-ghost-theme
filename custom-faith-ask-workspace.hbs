@@ -15,7 +15,7 @@
 {{#> flip/new}}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&display=swap">
 <link rel="stylesheet" href="{{asset "css/flip/tfr-core.css"}}&amp;frv=149525c72e38da31">
-<link rel="stylesheet" href="{{asset "css/flip/tfr-ask.css"}}&amp;frv=5f291a9efaa20d2e">
+<link rel="stylesheet" href="{{asset "css/flip/tfr-ask.css"}}&amp;frv=0bd88e45efe779d0">
 {{/flip/new}}
 {{/contentFor}}
 {{!-- /the-faith-received/ask/ — the Ask workspace.
@@ -71,7 +71,7 @@
      can call open() with no waiting and no polling. The isOpen() guard
      means a URL that ALSO carries ?ask= opens once, not twice. --}}
 
-<script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
+<script src="{{asset "js/page/faith-tfr-rail.js"}}&amp;frv=a965f81eca712f3e" defer></script>
 {{#if @member}}
 {{!-- 2027: the plate above the workspace, and the workspace beside the right-hand column (FLIP-PREP 3.9; Ian, Dec 5). --}}
 {{#> flip/new}}{{> "flip/tfr-ask-plate"}}{{/flip/new}}
@@ -90,21 +90,21 @@
 {{> "faith-received/_research-gate" feature="ask" kicker="Ask" title="Ask the Library" sub="Ask a question and read an answer that cites the pages it drew on."}}
 {{/if}}
 
-<script src="{{asset "js/faith-beta-gate.js"}}"></script>
+<script src="{{asset "js/faith-beta-gate.js"}}&amp;frv=cd9f89330e3668d2"></script>
 {{!-- A shared answer (?share=<id>), for anyone, signed in or not. --}}
-<script src="{{asset "js/faith-ask-share.js"}}"></script>
+<script src="{{asset "js/faith-ask-share.js"}}&amp;frv=633f96d58b1039a0"></script>
 {{#if @member}}
 {{!-- Diagrams. Loaded before the engine because the engine's
       updateAnswer calls window.MODiagrams the first time an answer
       paints. It fetches nothing until an answer actually contains a
       diagram, so the ordinary question pays nothing for it. --}}
-<script src="{{asset "js/lib/faith-diagrams.js"}}"></script>
+<script src="{{asset "js/lib/faith-diagrams.js"}}&amp;frv=c1c92c23ccb27864"></script>
 <script src="{{asset "js/port/ask-store.js"}}&amp;frv=adef8dbf17b627ad"></script>
 <script src="{{asset "js/port/ask-stream.js"}}&amp;frv=21c3739abc4d8f19"></script>
 <script src="{{asset "js/port/ask-jobs.js"}}&amp;frv=408f593670c4a344"></script>
-<script src="{{asset "js/page/faith-ask-config.js"}}&amp;frv=ccd1c7702c51c000"></script><script src="{{asset "js/port/ask-workspace.js"}}&amp;frv=67e0b6b13fd005ad"></script>
-<script src="{{asset "js/page/faith-ask-open.js"}}&amp;frv=babd9a79d9ab16f9"></script>
-{{#> flip/new}}<script defer src="{{asset "js/flip/tfr-ask.js"}}&amp;frv=16f519c4528532e1"></script>{{/flip/new}}
+<script src="{{asset "js/page/faith-ask-config.js"}}&amp;frv=ccd1c7702c51c000"></script><script src="{{asset "js/port/ask-workspace.js"}}&amp;frv=4097cdacb6681705"></script>
+<script src="{{asset "js/page/faith-ask-open.js"}}&amp;frv=77c3ef70e9666ad8"></script>
+{{#> flip/new}}<script defer src="{{asset "js/flip/tfr-ask.js"}}&amp;frv=d8e3e8a464e964f1"></script>{{/flip/new}}
 
 {{/if}}
 {{!-- The 2027 design's support band and beta strip, as _beta-band renders them. Only the new half: the old page never had the band. --}}

@@ -1,0 +1,27 @@
+{{!-- The Mere O Digest signup box, the one used everywhere on the site.
+     inline-signup.js sends it to Ghost and swaps in the success state.
+     Params: id (unique on the page), source (the source: label), goal
+     (optional heatmap goal), headline and line (optional: without a headline it
+     carries the house headline), signin (optional: adds the sign-in line).
+     post-gate.js and feature-gate.js draw the same markup by script.
+     Styles: "Signup box" in assets/built/screen.css. --}}
+<section class="mos" aria-labelledby="{{id}}-title">
+  <div class="mos-in">
+    <div class="mos-copy">
+      {{#if headline}}
+      <h3 id="{{id}}-title">{{headline}}</h3>
+      {{else}}
+      <p class="mos-name">The Mere O Digest</p>
+      <h3 id="{{id}}-title"><span class="mos-hl">Premier Christian thought</span> <br>straight to you.</h3>
+      {{/if}}
+      {{#if line}}<p>{{line}}</p>{{/if}}
+    </div>
+    <div class="mos-form" data-inline-signup data-newsletter="mere-o-daily" data-source="{{source}}" data-replace-on-success=".mos-in">
+      {{> "signup-fields" id=id}}
+      {{> "digest-toggle" id=id}}
+      <button type="button" class="mos-submit" data-signup-submit{{#if goal}} data-hm-goal="{{goal}}"{{/if}}>Subscribe</button>
+      <p class="mos-status" data-signup-status role="status"></p>
+    </div>
+    {{#if signin}}<p class="mos-signin">Already subscribed? <button type="button" data-portal="signin">Sign in</button></p>{{/if}}
+  </div>
+</section>

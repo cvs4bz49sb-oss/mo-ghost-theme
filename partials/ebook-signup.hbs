@@ -26,35 +26,26 @@
        data-worker-url="https://mo-ebook-access.mo-podcast-feed.workers.dev"
        data-member-email="{{#if @member}}{{@member.email}}{{/if}}">
 
-  <div class="ebook-landing-card" data-ebook-card>
+  <div data-ebook-card>
 
-    <div class="ebook-landing-form" data-ebook-signup data-inline-signup data-source="ebook-{{slug}}">
-      <p class="eyebrow">Free Subscriber Ebook</p>
-      <h2 class="ebook-landing-form-title">Read it free.</h2>
-      <p class="ebook-landing-form-sub">Tell us where to send your link. You'll get this Ebook plus our weekly newsletter.</p>
-
-      <div class="digest-form ebook-landing-form-fields">
-        <div class="digest-field">
-          <label for="ebook-{{slug}}-first">First Name</label>
-          <input id="ebook-{{slug}}-first" type="text" autocomplete="given-name" placeholder="First" data-signup-first />
+    <section class="mos" data-ebook-signup data-inline-signup data-newsletter="mere-o-daily" data-source="ebook-{{slug}}" aria-labelledby="ebook-{{slug}}-title">
+      <div class="mos-in">
+        <div class="mos-copy">
+          <h2 id="ebook-{{slug}}-title">Read it free.</h2>
+          <p>We’ll send your link, and the Mere O Digest after that.</p>
         </div>
-        <div class="digest-field">
-          <label for="ebook-{{slug}}-last">Last Name</label>
-          <input id="ebook-{{slug}}-last" type="text" autocomplete="family-name" placeholder="Last" data-signup-last />
+        <div class="mos-form">
+          {{> "signup-fields" id="ebook"}}
+          {{> "digest-toggle" id="ebook"}}
+          <button type="button" class="mos-submit" data-signup-submit>Send me the Ebook</button>
+          <p class="mos-status" data-signup-status role="status"></p>
         </div>
-        <div class="digest-field">
-          <label for="ebook-{{slug}}-email">Email</label>
-          <input id="ebook-{{slug}}-email" type="email" autocomplete="email" placeholder="you@example.com" data-signup-email required />
-        </div>
-        <button type="button" class="digest-submit" data-signup-submit>Send me the Ebook</button>
-        <p class="digest-fineprint">Free signup. Unsubscribe anytime.</p>
-        <p class="digest-status" data-signup-status></p>
       </div>
-    </div>
+    </section>
 
-    <div class="ebook-landing-open" data-ebook-open hidden>
+    <div class="ebook-landing-card ebook-landing-open" data-ebook-open hidden>
       <p class="eyebrow">You're in</p>
-      <h2 class="ebook-landing-form-title">Open <em>{{title}}</em>.</h2>
+      <h2 class="ebook-landing-form-title">Open {{title}}.</h2>
       <p class="ebook-landing-form-sub">Click below to start reading.</p>
       <a href="{{read_url}}" class="btn btn-solid btn-primary btn-lg ebook-landing-open-btn" data-ebook-open-btn target="_blank" rel="noopener">Open the Ebook &rarr;</a>
     </div>

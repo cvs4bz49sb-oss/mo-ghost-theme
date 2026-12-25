@@ -24,7 +24,7 @@
      shared sibling of the variants; manage-tier.js reveals it for the
      tiers that receive the print journal (paid + student). --}}
 
-{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-tail.css"}}&amp;frv=c2b163241e6c7e8e" />{{/flip/new}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=f8243df1ca60373d" /><link rel="stylesheet" href="{{asset "css/flip/pg-tail.css"}}&amp;frv=a61b216d4d359078" />{{/flip/new}}
 <main class="membership membership-support page-simple pg27">
 
   <div class="centered-main">
@@ -102,7 +102,7 @@
             <p class="eyebrow">Free Subscriber</p>
             <h1 class="page-hero-headline page-hero-headline--dark">You're subscribed.</h1>
             <p class="page-hero-sub page-hero-sub--dark">
-              You receive the Weekly Digest and can read every free essay. Upgrade to a full Membership any time to get the print journal, audio versions, the ebook library, bookmarks, church calendar site themes, and the Member Dashboard.
+              You receive the Mere O Digest and can read every free essay. Upgrade to a full Membership any time to get the print journal, audio versions, the ebook library, bookmarks, church calendar site themes, and the Member Dashboard.
             </p>
             <div class="button-row">
               <a href="/membership/" class="btn btn-primary btn-inline">Become a Member</a>
@@ -136,7 +136,7 @@
           </p>
         </div>
 
-        <script src="{{asset "js/page/manage-tier.js"}}"></script>
+        <script src="{{asset "js/page/manage-tier.js"}}&amp;frv=d7af4ae51c4de123"></script>
 
       {{else}}
         {{!-- Not signed in — keep the email-capture flow so people
@@ -171,12 +171,12 @@
     </div>
   </div>
 
-  <script src="{{asset "js/lib/safe-redirect.js"}}"></script>
-  <script src="{{asset "js/manage.js"}}"></script>
-  <script src="{{asset "js/dashboard-address.js"}}"></script>
+  <script src="{{asset "js/lib/safe-redirect.js"}}&amp;frv=a15d3f96401e7fbd"></script>
+  <script src="{{asset "js/manage.js"}}&amp;frv=5a21774c2683b75d"></script>
+  <script src="{{asset "js/dashboard-address.js"}}&amp;frv=a7a35f57f4206c1f"></script>
   {{!-- Powers the [data-lifetime-checkout] button in the upgrade row
        above. On /membership/ this rides in partials/membership-body.hbs;
        this page includes the partial on its own, so it has to load the
        handler on its own too. --}}
-  <script src="{{asset "js/lifetime-checkout.js"}}"></script>
+  <script src="{{asset "js/lifetime-checkout.js"}}&amp;frv=4aa1b6bb610af3e1"></script>
 </main>

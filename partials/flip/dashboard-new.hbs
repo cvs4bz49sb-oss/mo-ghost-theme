@@ -24,7 +24,7 @@
      data-liturgical-select (liturgical-calendar.js), data-dashboard-address
      (dashboard-address.js), data-journal-issue and data-journal-stage
      (site-settings.js), data-app-push and data-app-push-ask (app-push.js). --}}
-<main class="flip-new fd" data-fd data-flip-prune data-state="{{#match @member.status "free"}}free{{else match @member.status "comped"}}comped{{else match @member.status "gift"}}gift{{else}}annual{{/match}}" data-corpora-src="{{asset "js/faith-corpora.js"}}">
+<main class="flip-new fd" data-fd data-flip-prune data-state="{{#match @member.status "free"}}free{{else match @member.status "comped"}}comped{{else match @member.status "gift"}}gift{{else}}annual{{/match}}" data-corpora-src="{{asset "js/faith-corpora.js"}}&amp;frv=1ab82af9b90f5497">
   {{!-- The notifications ask: a direct child of main, as on the live
        page, so the sheet can stand in for the rest of the page. --}}
   {{> "app-push-ask"}}
@@ -269,6 +269,35 @@
         <a class="fd-btn" href="/give/">Give from $10</a>
       </section>
 
+      {{!-- Contributors only: contributor-card.js fills this and shows it. Before they redeem, only the offer and its
+           button; nothing applies until they press it. --}}
+      <section aria-labelledby="fd-ct-h" data-contributor-card hidden>
+        <h2 id="fd-ct-h">Contributor membership</h2>
+        <div data-contributor-offer hidden>
+          <p class="fd-d">Thank you for writing for Mere&nbsp;Orthodoxy. As a contributor, you get annual membership for $75 a year, 25% off. You also get a gift link that gives anyone the same rate. And you can give memberships for $75.</p>
+          <button class="fd-btn" type="button" data-contributor-redeem>Redeem my contributor membership</button>
+          <p class="fd-d" data-contributor-message hidden></p>
+        </div>
+        <div data-contributor-redeemed hidden>
+        <p class="fd-d" data-contributor-rate></p>
+        <div data-contributor-own hidden>
+          <p class="fd-d"><b>Your 25% off link.</b> It is for you alone and works once.</p>
+          <div class="fd-rf"><label class="fd-vh" for="fd-ct-o">Your 25% off link</label><input id="fd-ct-o" data-contributor-own-link readonly><button type="button" data-contributor-copy="own-link" aria-live="polite">Copy</button></div>
+        </div>
+        <a class="fd-btn" data-contributor-join hidden>Join for $75 a year</a>
+        <button class="fd-btn" type="button" data-contributor-apply hidden>Use my contributor rate</button>
+        <button class="fd-btn" type="button" data-contributor-year hidden></button>
+        <p class="fd-d"><b>Your gift link.</b> Anyone who opens it gets a letter from you and 25% off membership.</p>
+        <div class="fd-rf"><label class="fd-vh" for="fd-ct-l">Your gift link</label><input id="fd-ct-l" data-contributor-link readonly><button type="button" data-contributor-copy="link" aria-live="polite">Copy</button></div>
+        <p class="fd-d"><a class="fd-lk" href="/write-a-letter/">Write someone a letter</a> &nbsp; <a class="fd-lk" data-contributor-see target="_blank" rel="noopener">See what they see</a></p>
+        <p class="fd-d" data-contributor-gifts hidden></p>
+        <div data-contributor-give hidden>
+          <p class="fd-d"><b>Give a membership at your rate.</b> Pay for someone's year of membership at your rate.</p>
+          <a class="fd-btn" href="/give/?contributor#gift-form">Give a year for $75</a>
+        </div>
+        </div>
+      </section>
+
       <section data-s="annual monthly lifetime gift comped" aria-labelledby="fd-rf-h" data-mo-referral-widget hidden>
         <h2 id="fd-rf-h">Refer a friend</h2>
         <p class="fd-d" data-referral-blurb>When a friend becomes a paying member, you earn a reward and they get 20% off their first year.</p>
@@ -330,7 +359,7 @@
       <div>
         <div class="fd-lg" data-s="annual">
           <div>
-            <p class="fd-lg-h">Annual member</p>
+            <p class="fd-lg-h" data-contributor-ledger>Annual member</p>
             <p class="fd-lg-sub" data-fd-since hidden></p>
             <div class="fd-lg-act"><a class="fd-btn" href="#/portal/account">Manage billing</a><a class="fd-lg-link" href="/email-preferences/">Email preferences</a><a class="fd-lg-link" href="/manage/">More settings</a></div>
           </div>

@@ -18,7 +18,7 @@
           mo-trusted-hosts meta below once, as it loads.
        5. moos-app-body: assets/moos/web.js (the web adapter, piece C), then
           MOOS's markup, its core module and its parts.
-       6. The "Try MOOS" switch, on.
+       6. The admin/MOOS switch, reading "Go to admin".
      Both moos-app-* partials and everything in assets/moos/ are GENERATED
      by scripts/build-moos.mjs from the MOCA. Re-run it when MOOS changes.
 
@@ -62,21 +62,21 @@
   <link rel="icon" type="image/png" sizes="64x64" href="{{asset "images/moos-icon-64.png"}}" />
   <link rel="apple-touch-icon" href="{{asset "images/moos-touch-icon.png"}}" />
   {{#if @member}}
-  <script src="{{asset "js/moos-web-config.js"}}" data-admin="{{@custom.admin_worker_url}}" data-email="https://mo-email.mo-podcast-feed.workers.dev" data-podcast="{{#if @custom.podcast_feed_url}}{{@custom.podcast_feed_url}}{{else}}https://mo-podcast-feed.mo-podcast-feed.workers.dev{{/if}}"></script>
+  <script src="{{asset "js/moos-web-config.js"}}&amp;frv=6fd283b6dbae12cd" data-admin="{{@custom.admin_worker_url}}" data-email="https://mo-email.mo-podcast-feed.workers.dev" data-podcast="{{#if @custom.podcast_feed_url}}{{@custom.podcast_feed_url}}{{else}}https://mo-podcast-feed.mo-podcast-feed.workers.dev{{/if}}"></script>
   {{> "moos-app-head"}}
   {{else}}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer:ital@0;1&family=Source+Serif+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" type="text/css" href="{{asset "built/screen.min.css"}}&amp;frv=c7a100dc28118cfb" />
+  <link rel="stylesheet" type="text/css" href="{{asset "built/screen.min.css"}}&amp;frv=bda0a0423e8f4aba" />
   {{/if}}
 </head>
 <body class="moos-web"
       {{#if @member}}data-member-email="{{@member.email}}"{{/if}}
       {{#if @custom.admin_worker_url}}data-admin-worker-url="{{@custom.admin_worker_url}}"{{/if}}
       data-error-worker-url="{{#if @custom.error_worker_url}}{{@custom.error_worker_url}}{{else}}https://mo-errors.mo-podcast-feed.workers.dev{{/if}}">
-  <script src="{{asset "js/error-beacon.js"}}"></script>
-  <script src="{{asset "js/admin-auth.js"}}"></script>
+  <script src="{{asset "js/error-beacon.js"}}&amp;frv=83caf938d6776787"></script>
+  <script src="{{asset "js/admin-auth.js"}}&amp;frv=43dce3beba8a9f77"></script>
   {{#if @member}}
     {{> "moos-app-body"}}
     {{> "moos-switch" app=true}}

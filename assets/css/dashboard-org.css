@@ -113,7 +113,7 @@
 .dash-org-all:hover { color: var(--color-dark, #2d2927); text-decoration-color: var(--color-primary, #ee7d51); }
 
 /* Phones: one of the dashboard's 28px-spaced sections, 16px inside. */
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   .app-dash .dash-org { margin: 28px 0 0; padding: 16px 16px 4px; }
 }
 

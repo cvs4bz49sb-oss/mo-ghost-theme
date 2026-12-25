@@ -206,8 +206,8 @@ html.flip-2027 .hy-np .rate { font-size:13px; font-weight:600; border:1.5px soli
 @media (min-width: 641px) { html.flip-2027.flip-staff .hy-np .container { padding-right:max(28px, min(136px, calc(728px - 50vw))) } }
 @media (max-width: 640px) { html.flip-2027.flip-staff .hy-np .bar { padding-right:116px } }
 
-/* Phones: the Journal band shows below 840px too (the live page keeps it desktop only). */
-@media (max-width: 840px) {
+/* Phones: the Journal band shows below 720px too (the live page keeps it desktop only). */
+@media (max-width: 719px) {
   html.flip-2027 .journal-band.app-desk-only { display:block !important }
 }
 
@@ -231,7 +231,7 @@ html.flip-2027 .hy-np .rate { font-size:13px; font-weight:600; border:1.5px soli
   html.flip-2027 .hy-join-in { grid-template-columns:minmax(0, 1fr) }
   html.flip-2027 .hy-past { grid-template-columns:minmax(0, 1fr) }
 }
-@media (max-width: 840px) {
+@media (max-width: 719px) {
   html.flip-2027 .hy-np .container { padding-block:10px }
 }
 @media (max-width: 640px) {
@@ -268,12 +268,12 @@ html.flip-2027 .hy-np .rate { font-size:13px; font-weight:600; border:1.5px soli
 /* Journal band, "Window light" (Ian, Dec 9): partials/flip/home/journal.hbs. The studio photo fills the band behind a
    gradient dark from the left and from the foot; the copy sits left; the past issues follow on the dark ground. The
    tracker keeps screen.css's .journal-status styles (icons, hairlines, active colour). */
-html.flip-2027 .hj { position:relative; overflow:hidden; background:#1A1613; color:#F3EBE0; padding:0 0 clamp(64px, 6vw, 96px) }
+html.flip-2027 .hj { position:relative; overflow:hidden; background:var(--eb-foot, #1A1613); color:#F3EBE0; padding:0 0 clamp(64px, 6vw, 96px) }
 html.flip-2027 .hj-ph { position:absolute; inset:0 0 auto 0; height:min(760px, 100%) }
 html.flip-2027 .hj-ph img { display:block; width:100%; height:100%; object-fit:cover; object-position:62% 55% }
 html.flip-2027 .hj-ph::after { content:""; position:absolute; inset:0; background:
-  linear-gradient(90deg, rgba(26,22,19,.97) 0%, rgba(26,22,19,.92) 30%, rgba(26,22,19,.55) 55%, rgba(26,22,19,.15) 80%, rgba(26,22,19,.05) 100%),
-  linear-gradient(0deg, rgba(26,22,19,1) 0%, rgba(26,22,19,.6) 18%, rgba(26,22,19,0) 40%) }
+  linear-gradient(90deg, rgb(var(--eb-scrim, 26 22 19) / .97) 0%, rgb(var(--eb-scrim, 26 22 19) / .92) 30%, rgb(var(--eb-scrim, 26 22 19) / .55) 55%, rgb(var(--eb-scrim, 26 22 19) / .15) 80%, rgb(var(--eb-scrim, 26 22 19) / .05) 100%),
+  linear-gradient(0deg, rgb(var(--eb-scrim, 26 22 19) / 1) 0%, rgb(var(--eb-scrim, 26 22 19) / .6) 18%, rgb(var(--eb-scrim, 26 22 19) / 0) 40%) }
 html.flip-2027 .hj-in { position:relative; z-index:1 }
 html.flip-2027 .hj-copy { max-width:600px; min-height:560px; padding-top:clamp(88px, 8vw, 128px) }
 html.flip-2027 .hj-hl { margin:0; color:#F3EBE0; font:400 clamp(52px, 4.6vw, 66px)/1.03 "IM Fell Great Primer", Georgia, serif; font-style:normal; letter-spacing:-.005em; text-wrap:balance }

@@ -19,7 +19,7 @@
     window.__frmArrival = null;
   }
   try {
-    if (!window.matchMedia("(max-width: 840px)").matches) return;
+    if (!window.matchMedia("(max-width: 719px)").matches) return;
     if (!window.localStorage.getItem("fr_rdsz_m")) window.localStorage.setItem("fr_rdsz_m", "16");
   } catch (e) {
     /* Storage blocked: the reader keeps its own default. */

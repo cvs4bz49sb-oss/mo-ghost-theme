@@ -20,7 +20,7 @@
     {{#match slug "~^" "author-"}}
     {{!-- 2027 design (flip): the old header below is flip/old; the new one is partials/flip/person-head.hbs, styled
          by css/flip/pg-people.css. prune.js drops the copy that is not showing, so staff get one h1. --}}
-    {{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-people.css"}}&amp;frv=5a2ff949ff500843" />
+    {{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=f8243df1ca60373d" /><link rel="stylesheet" href="{{asset "css/flip/pg-people.css"}}&amp;frv=7c92f8b2e45f2d2a" />
     {{> "flip/person-head" photo=feature_image bio=description role=true}}{{/flip/new}}
     {{#> flip/old}}
     <header class="contributor-header tag-page-contributor flip-old" data-flip-prune>
@@ -42,9 +42,9 @@
         </div>
     </header>
     {{/flip/old}}
-    {{#> flip/new}}<script src="{{asset "js/flip/prune.js"}}"></script>{{/flip/new}}
+    {{#> flip/new}}<script src="{{asset "js/flip/prune.js"}}&amp;frv=cc2480fd6e276780"></script>{{/flip/new}}
     {{else}}
-    {{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-tail.css"}}&amp;frv=c2b163241e6c7e8e" />{{/flip/new}}
+    {{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=f8243df1ca60373d" /><link rel="stylesheet" href="{{asset "css/flip/pg-tail.css"}}&amp;frv=a61b216d4d359078" />{{/flip/new}}
     {{#> flip/old}}
     <header class="archive-header tag-page-archive flip-old">
         <div class="archive-header-inner">

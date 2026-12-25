@@ -6,6 +6,8 @@
          data-gift-tier and data-sale-ends, the field names, [data-gift-email-fields],
          [data-gift-buyer-email], [data-gift-date], [data-gift-error], [data-full]
          and [data-sale-only]. It posts Portal's gift request to Ghost.
+       assets/js/page/contributor-gift.js  /give/?contributor: [data-contributor-gift-note],
+         and the contributor tier and $75 price for a redeemed contributor.
        assets/js/page/give-hero.js  [data-give-headline], the ad headline swap
          (loaded again after prune.js so it finds this h1).
      The form keeps no required attributes, as live: the script checks it. --}}
@@ -15,7 +17,8 @@
     <h1 class="fmb-h1" id="give-title" data-give-headline>Give a year of <span class="fmb-hl">Mere&nbsp;Orthodoxy.</span></h1>
     <p class="fmb-lede">Every gift includes the quarterly print journal. Their first issue is the Winter issue, out in January.</p>
     <p class="fmb-price"><span class="fmb-price-k">One year</span><b data-full="$100">$80</b><s data-sale-only><span class="visually-hidden">was </span>$100</s></p>
-    <p class="fmb-small" data-sale-only>20% off through February 28</p>
+    <p class="fmb-small" data-sale-only>20% off through January 31</p>
+    <p class="fmb-small" data-contributor-gift-note hidden>Your contributor rate, 25% off</p>
     <div class="fmb-acts"><a class="fmb-btn solid" href="#gift-form" data-hm-goal="gift-checkout">Give a Membership</a></div>
     <p class="fmb-small fmb-mt14">Never renews. They are never asked for a card.</p>
   </div></div>
@@ -54,7 +57,7 @@
     <figure class="fmb-ph"><img src="{{asset "images/flip/membership/arm.webp"}}" width="1400" height="776" alt="A reader in an orange shirt carrying an issue of the journal under one arm" loading="lazy" /></figure>
     <div><h2 class="fmb-h2" id="fmb-h-how">How it arrives</h2>
       <ol class="fmb-steps">
-        <li><div><b>Pick a length and write a note.</b>Three months, six, or a year.</div></li>
+        <li><div><b>Pick a length and write a note.</b>Six months or a year.</div></li>
         <li><div><b>Choose the day.</b>We email it to them on that day. Christmas morning works. Or take a link and hand it over yourself.</div></li>
         <li><div><b>They claim it.</b>They add their name and a mailing address. Their membership starts that day, so a year given at Christmas runs to the next Christmas. A gift nobody claims expires after a year. You can then ask us for a refund.</div></li>
       </ol></div>
@@ -65,10 +68,9 @@
   <div class="container fmb-buy-in">
     <div class="fmb-buy-l"><h2 class="fmb-h2" id="gift-form-title">Choose a gift</h2>
       <figure class="fmb-ph"><img src="{{asset "images/flip/membership/winter.webp"}}" width="1400" height="934" alt="Three issues of the journal on a wooden tray among flocked Christmas trees" loading="lazy" /></figure></div>
-    <form class="fmb-form" method="post" data-gift-checkout data-gift-tier="6af751e9a28c1600017e7d61" data-sale-ends="2027-03-01T06:00:00Z" novalidate>
+    <form class="fmb-form" method="post" data-gift-checkout data-gift-tier="6af751e9a28c1600017e7d61" data-sale-ends="2027-02-01T06:00:00Z" novalidate>
       <fieldset><legend>How long</legend>
         <div class="fmb-opts">
-          <label class="fmb-opt-row"><input type="radio" name="duration" value="3" /><b>Three months</b><span class="pr"><span data-full="$30">$24</span><s data-sale-only><span class="visually-hidden">was </span>$30</s></span></label>
           <label class="fmb-opt-row"><input type="radio" name="duration" value="6" /><b>Six months</b><span class="pr"><span data-full="$60">$48</span><s data-sale-only><span class="visually-hidden">was </span>$60</s></span></label>
           <label class="fmb-opt-row"><input type="radio" name="duration" value="12" checked /><b>One year</b><span class="pr"><span data-full="$100">$80</span><s data-sale-only><span class="visually-hidden">was </span>$100</s></span></label>
         </div></fieldset>
@@ -90,6 +92,7 @@
       </div>
       <div>
         <noscript><p class="fmb-small">Checkout needs JavaScript. Email ian@mereorthodoxy.com and we will set up your gift by hand.</p></noscript>
+        <p class="fmb-small" data-contributor-gift-note hidden>A year at your contributor rate, $75.</p>
         <p class="fmb-err" role="alert" data-gift-error></p>
         <button type="submit" class="fmb-btn solid" data-hm-goal="gift-checkout-submit">Continue to payment</button>
         <p class="fmb-note">You pay through Stripe.</p>

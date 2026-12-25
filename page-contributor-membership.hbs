@@ -1,0 +1,100 @@
+{{!< default}}
+{{#contentFor "moHead"}}
+<title>Contributor Membership | Mere Orthodoxy</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="For writers at Mere Orthodoxy: 25% off annual membership, and a gift link to share." />
+<meta property="og:title" content="Contributor Membership" />
+<meta property="og:description" content="For writers at Mere Orthodoxy: 25% off annual membership, and a gift link to share." />
+<meta name="twitter:title" content="Contributor Membership" />
+<meta name="twitter:description" content="For writers at Mere Orthodoxy: 25% off annual membership, and a gift link to share." />
+{{/contentFor}}
+{{!-- /contributor-membership/#<code> (2026-12-15; a letter from Mere Orthodoxy since 2026-12-18). Where a contributor
+     redeems their membership. The private link in their email carries the code; MOOS Contributors has each one.
+     Nothing is applied to anyone before they press Redeem. Bound to a Ghost Page by slug, so it needs no routes.yaml.
+     contributor-card.js runs it and the dashboard card; letter-open.js the envelope. Contract:
+     website/moos/CONTRIBUTORS.md in MOCA. Design: the "Contributor gift" canvas. --}}
+<link rel="stylesheet" href="{{asset "css/letter.css"}}&amp;frv=10fd46999fa70de0" />
+<link rel="stylesheet" href="{{asset "css/contributor-membership.css"}}&amp;frv=99399ca90649b077" />
+
+<main class="lt contributor" data-contributor-card data-contributor-page>
+  <section class="lt-dark" data-contributor-status>
+    <p class="lt-message" data-contributor-status-text aria-live="polite">Opening your link&hellip;</p>
+  </section>
+
+  <section class="lt-dark" data-lt-sealed hidden>
+    <button class="lt-skip" type="button" data-lt-skip>Skip</button>
+    <div class="lt-env-wrap" data-lt-wrap>
+      <button class="lt-env" type="button" data-lt-open aria-label="Open the letter from Mere Orthodoxy">
+        <span class="lt-flap" aria-hidden="true"></span>
+        <span class="lt-seal" aria-hidden="true"><img src="{{asset "images/flip/about/mo-badge.svg"}}" alt=""></span>
+        <span class="lt-tag" aria-hidden="true"><b>To</b><span data-contributor-name></span><b>From</b><span>Mere Orthodoxy</span></span>
+      </button>
+    </div>
+    <p class="lt-open" aria-hidden="true">Open the letter</p>
+  </section>
+
+  <section class="lt-dark" data-lt-letter hidden>
+    <div class="lt-glow" aria-hidden="true"></div>
+    <div class="lt-sheet lt-rise">
+      <div class="lt-paper">
+        <div class="lt-paper-in">
+          <div class="lt-mark" aria-hidden="true"><img src="{{asset "images/flip/about/mo-badge.svg"}}" alt=""></div>
+          <h1 class="lt-dear" data-contributor-dear></h1>
+          <p class="lt-note">Mere Orthodoxy doesn't exist without its writers. We also believe that as someone who contributes to the Mere Orthodoxy project, you should benefit from it as well. Not only you, but everyone you know. Thanks for being a part of this.</p>
+          <div class="lt-sign"><span>Jake Meador</span><span>Editor-in-Chief, Mere Orthodoxy</span></div>
+        </div>
+      </div>
+      <div class="lt-offer">
+        <span class="lt-eyebrow">Our thanks to you</span>
+        <div class="lt-price lt-price--words"><b>25% off</b><span>for you and anyone<br>you send your link</span></div>
+        <ul>
+          <li>Membership for $75 a year, 25% off</li>
+          <li>A gift link that gives anyone the same rate</li>
+          <li>A year for someone else at $75</li>
+        </ul>
+        <button type="button" class="lt-claim" data-contributor-redeem>Redeem</button>
+        <p class="lt-message" data-contributor-message hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <div data-contributor-redeemed hidden>
+    <section class="lt-hero">
+      <div class="lt-hero-in"><div class="lt-hero-text"><h1>Thank you for writing for Mere Orthodoxy</h1></div></div>
+    </section>
+    <section class="ct-cards">
+      <div class="ct-card">
+        <h2>Your membership</h2>
+        <p data-contributor-rate></p>
+        <a class="lt-btn" data-contributor-join hidden>Join for $75 a year</a>
+        <button type="button" class="lt-btn" data-contributor-apply hidden>Use my contributor rate</button>
+        <button type="button" class="lt-btn" data-contributor-year hidden></button>
+        {{#unless @member}}<p class="ct-small">Already a member? <a href="#/portal/signin" data-portal="signin">Sign in</a>, then open the link in your email again.</p>{{/unless}}
+      </div>
+      <div class="ct-card">
+        <h2>Your gift link</h2>
+        <p>Anyone who opens it gets a letter from you and 25% off membership.</p>
+        <div class="contributor-link">
+          <label class="ct-vh" for="contributor-link">Your gift link</label>
+          <input id="contributor-link" data-contributor-link readonly>
+          <button type="button" data-contributor-copy="link">Copy</button>
+        </div>
+        <div class="ct-links"><a href="/write-a-letter/">Write someone a letter</a><a data-contributor-see target="_blank" rel="noopener">See what they see</a></div>
+        <p class="ct-small" data-contributor-gifts hidden></p>
+      </div>
+      <div class="ct-card">
+        <h2>Give a year for $75</h2>
+        <p>Pay for someone's year of membership at your rate.</p>
+        <a class="lt-btn lt-btn--line" href="/give/?contributor#gift-form" data-contributor-give hidden>Give a year</a>
+        {{#unless @member}}<a class="lt-btn lt-btn--line" href="#/portal/signin" data-portal="signin">Sign in to give a year</a>{{/unless}}
+      </div>
+    </section>
+    <section class="lt-section ct-essays" data-contributor-essays-section hidden>
+      <h2>The essays your letters show</h2>
+      <div class="lt-grid" data-contributor-essays></div>
+    </section>
+  </div>
+</main>
+
+<script src="{{asset "js/letter-open.js"}}&amp;frv=d206f7769a1e64db" defer></script>
+<script src="{{asset "js/contributor-card.js"}}&amp;frv=bb58d3dc268b1119" defer></script>

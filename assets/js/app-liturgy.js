@@ -1,15 +1,15 @@
 /*
- * Daily Liturgy reader, phone header (custom-daily-liturgy-reader.hbs, 840px
- * and below; app-liturgy.css).
+ * Daily Liturgy reader, the header (custom-daily-liturgy-reader.hbs;
+ * app-liturgy.css), every width.
  *
- * Members: daily-liturgy-reader.js renders the day into the desktop header
- * and drives the podcast card's <audio>. This copies the title and season up
+ * Members: daily-liturgy-reader.js renders the day into a hidden source
+ * and drives the hidden podcast card's <audio>. This copies the title and season up
  * into the dark header and gives that same <audio> a second set of controls,
  * so there is still one player, one lock-screen session and one engagement
  * ping. The card's own button is clicked rather than calling audio.play(),
  * because the card's handler is what records the listen.
  *
- * Phones open with the Scripture readings collapsed to their reference bars,
+ * The page opens with the Scripture readings collapsed to their reference bars,
  * unless the reader has chosen Expand in Options (the reader saves that).
  *
  * Signed-out visitors: the header names the day from day-titles.json, a small
@@ -51,19 +51,26 @@
     return null;
   }
 
+  // The hero's second line names the time of day (js/page/dl-hours.js), not the season the title already gives.
+  function partOr(season) {
+    return window.MODlHours ? window.MODlHours.part() : season;
+  }
+
   function warn(err) {
     if (window.console) window.console.warn("Daily Liturgy header:", err);
   }
 
   if (hero.hasAttribute("data-dlm-gate")) {
-    daysReady.then(() => {
-      const d = todayOrLatest();
+    const paintGate = () => {
+      const d = days && todayOrLatest();
       if (!d) return;
       $title.textContent = days[d].title;
-      $season.textContent = `${days[d].season} \u00b7 ${longDate(d)}`;
+      $season.textContent = `${partOr(days[d].season)} \u00b7 ${longDate(d)}`;
       $title.hidden = false;
       $season.hidden = false;
-    }).catch(warn);
+    };
+    daysReady.then(paintGate).catch(warn);
+    document.addEventListener("mo:dl-hours", paintGate);
     return;
   }
 
@@ -80,20 +87,21 @@
     $title.textContent = $srcTitle.textContent;
     const season = $srcSeason.textContent.trim();
     const d = page.getAttribute("data-dlr-date") || (days && todayOrLatest());
-    $season.textContent = d ? `${season} · ${longDate(d)}` : season;
+    $season.textContent = d ? `${partOr(season)} · ${longDate(d)}` : partOr(season);
   }
   const dayObserver = new MutationObserver(paintDay);
   dayObserver.observe($srcTitle, { childList: true, characterData: true, subtree: true });
   dayObserver.observe($srcSeason, { childList: true, characterData: true, subtree: true });
   paintDay();
   daysReady.then(paintDay).catch(warn);
+  document.addEventListener("mo:dl-hours", paintDay);
 
-  // ── Scripture collapsed on phones ─────────────────────────────
+  // ── Scripture starts collapsed ────────────────────────────────
   // The reader saves "expand" or "collapse" only when someone presses one,
   // so an empty value means no choice yet. Collapse without saving it.
   let scriptureChoice = null;
   try { scriptureChoice = localStorage.getItem("mo-liturgy-scripture"); } catch (e) { /* private mode */ }
-  if (!scriptureChoice && window.matchMedia("(max-width: 840px)").matches) {
+  if (!scriptureChoice) {
     page.querySelectorAll(".dlr-scripture").forEach((block) => {
       block.classList.add("is-collapsed");
       const ref = block.querySelector(".dlr-scripture-ref");

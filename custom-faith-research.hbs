@@ -125,7 +125,7 @@
     </div>
   </section>
   {{/flip/old}}
-<script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
+<script src="{{asset "js/page/faith-tfr-rail.js"}}&amp;frv=a965f81eca712f3e" defer></script>
 
   {{#unless @member}}
   {{#> flip/new}}
@@ -594,7 +594,7 @@
      where it is the only membership prompt there is. Those need a
      replacement written for a library rather than a deletion. --}}
 
-<script src="{{asset "js/page/membership-toggle.js"}}&amp;frv=2c4f9e088ba77ef3"></script>
+<script src="{{asset "js/page/membership-toggle.js"}}&amp;frv=59da0532be8c62e8"></script>
 <script src="{{asset "js/page/membership-cards.js"}}&amp;frv=0031a360f4bd09eb"></script>
 
 {{!-- Claims the TFR / TFR-Beta Kit tags for a signed-in member. Hides
@@ -630,9 +630,9 @@
      site.min.js (FRONTEND §6.18); the only bundle globals any of them
      touch are window.MOAuth and window.MOSafeHref, which ship in
      boot.min.js in <head> and are therefore already on the page. --}}
-<script src="{{asset "js/feature-gate.js"}}&amp;frv=cb25d6dd34b40889"></script>
+<script src="{{asset "js/feature-gate.js"}}&amp;frv=b2eb7f8562c58ebd"></script>
 <script src="{{asset "js/page/faith-ask.js"}}&amp;frv=73e38ea5011d7243"></script>
 <script src="{{asset "js/page/faith-power-search.js"}}&amp;frv=0f3f964f70238183"></script>
 <script src="{{asset "js/page/faith-research.js"}}&amp;frv=27b416695735a8fc"></script>
-{{#> flip/new}}<script defer src="{{asset "js/flip/tfr-research.js"}}"></script>{{/flip/new}}
+{{#> flip/new}}<script defer src="{{asset "js/flip/tfr-research.js"}}&amp;frv=f4f61805e3d947f4"></script>{{/flip/new}}
 {{/if}}

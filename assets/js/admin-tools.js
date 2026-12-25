@@ -91,6 +91,11 @@ const ADMIN_TOOLS = [
   { id: "engagement", label: "Engagement", group: "Marketing", pages: ["engagement"], routes: { admin: ["/engagement"] } },
   { id: "sponsors", label: "Sponsorships", group: "Marketing", pages: ["sponsors"], routes: { admin: ["/sponsors/"], membership: ["/api/admin/sponsorships"] } },
   { id: "podcasts", label: "Podcasts", group: "Marketing", pages: ["podcasts"], routes: {} },
+  // MOOS's Review Desk, podcasts only. mo-admin's handler refuses this grant on the Social, Digest and
+  // Daily desks, which share the /review prefix. No sidebar page: the desk is in MOOS.
+  { id: "review-podcasts", label: "Podcast Review", group: "Marketing", note: "The Podcasts desk in MOOS, including scheduling episodes on Buzzsprout. Needs MOOS too.", pages: [], routes: { admin: ["/review"] } },
+  // The Weekly Digest desk, the same way. The rest of its page rides the Email Builder, Sponsorships and Social Assets grants.
+  { id: "review-digest", label: "Digest Review", group: "Marketing", note: "The Weekly Digest desk in MOOS. Needs MOOS and Email Builder too, which schedules it in Kit.", pages: [], routes: { admin: ["/review"] } },
   { id: "events", label: "Events", group: "Marketing", pages: ["events"], routes: { membership: ["/api/admin/events"] } },
 
   // Projects

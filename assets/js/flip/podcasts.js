@@ -16,6 +16,14 @@
   const PN = SHOW === "passages-nicaea";
   const PRE = MF ? "mf-" : PN ? "pn-" : "crc-";
   const BZ = root.dataset.podBz;
+  // One "Podcast Play" event per episode per page view: the show and episode a listener started.
+  const SHOW_NAME = MF ? "Mere Fidelity" : PN ? "Passages: Nicaea" : "Christians Reading Classics";
+  const told = new Set();
+  const tellPlay = (episode) => {
+    if (!episode || told.has(episode) || typeof window.plausible !== "function") return;
+    told.add(episode);
+    window.plausible("Podcast Play", { props: { show: SHOW_NAME, episode: String(episode).slice(0, 150) } });
+  };
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   root.classList.add(`${PRE}js`);
 
@@ -52,7 +60,8 @@
     audio: e.audioUrl || "",
     season: Number(e.season) || 0,
     episode: Number(e.episode) || 0,
-    transcript: e.hasTranscript && e.hasTranscript !== "False" ? e.transcriptUrl || "" : "",
+    // The feed gives a path on its own host, which is where the transcript pages live.
+    transcript: e.hasTranscript && e.hasTranscript !== "False" && e.transcriptUrl ? new URL(e.transcriptUrl, FEED || window.location.href).href : "",
     desc: e.description || "",
     topics: Array.isArray(e.topics) ? e.topics : [],
     guests: Array.isArray(e.guests) ? e.guests : [],
@@ -122,7 +131,7 @@
     a.href = BZ + e.id; a.target = "_blank"; a.rel = "noopener";
     h.append(a);
     const v = make("p", "ep-v");
-    if (e.transcript) { const tr = make("a", "", "Transcript"); tr.href = e.transcript; v.append(tr); }
+    if (e.transcript) { const tr = make("a", "", "Transcript"); tr.href = e.transcript; tr.dataset.audio = e.audio; v.append(tr); }
     v.append(make("span", "", mins(e.dur)));
     main.append(h, v);
     li.append(date, main, mfPlay(e));
@@ -137,7 +146,7 @@
     f("mins").textContent = `· ${mins(n.dur)}`;
     f("title").href = BZ + n.id;
     f("title").textContent = n.title;
-    if (n.transcript) { f("transcript").href = n.transcript; f("transcript").hidden = false; }
+    if (n.transcript) { f("transcript").href = n.transcript; f("transcript").dataset.audio = n.audio; f("transcript").hidden = false; }
     f("desc").textContent = lede(n.desc, 3);
     f("clock").textContent = clock(n.dur);
     f("pl").dataset.src = n.audio;
@@ -258,7 +267,7 @@
     const dock = $(".mf-dock"), dockT = dock.querySelector("b"), dockTime = dock.querySelector(".mf-dock-time");
     const mainPl = $(".mf-now .mf-pl");
     const RATES = [1, 1.25, 1.5, 2];
-    let cur = null, rate = 1;
+    let cur = null, curTitle = "", rate = 1;
     const go = () => { const p = audio.play(); if (p && p.catch) p.catch((err) => console.warn("Mere Fidelity audio:", err)); };
     // A source that failed to load leaves the element unpaused: count it as stopped, and reload it on the next press.
     const toggle = () => { if (audio.error) { audio.load(); go(); } else if (audio.paused) go(); else audio.pause(); };
@@ -278,7 +287,7 @@
       const {src} = btn.dataset;
       if (!src) return;
       if (cur === src) { toggle(); return; }
-      cur = src; audio.src = src; audio.playbackRate = rate; go();
+      cur = src; curTitle = btn.dataset.title || ""; audio.src = src; audio.playbackRate = rate; go();
       dockT.textContent = btn.dataset.title; dock.classList.add("mf-on");
     };
     root.addEventListener("click", (e) => {
@@ -295,6 +304,7 @@
     $(".mf-pl-s").addEventListener("click", (e) => { rate = RATES[(RATES.indexOf(rate) + 1) % RATES.length]; audio.playbackRate = rate; e.currentTarget.textContent = `${rate}×`; });
     ["play", "pause", "ended", "error"].forEach((t) => audio.addEventListener(t, sync));
     audio.addEventListener("timeupdate", progress);
+    audio.addEventListener("playing", () => tellPlay(curTitle));
   }
 
   /* ---------------- Christians Reading Classics ---------------- */
@@ -304,7 +314,7 @@
     li.dataset.id = e.id;
     const tt = make("span", "tt"), a = make("a", "", e.title), dt = make("span", "dt", MEDIUM.format(e.date));
     a.href = BZ + e.id; a.rel = "noopener";
-    if (e.transcript) { const tr = make("a", "", "Transcript"); tr.href = e.transcript; dt.append(" · ", tr); }
+    if (e.transcript) { const tr = make("a", "", "Transcript"); tr.href = e.transcript; tr.dataset.audio = e.audio; dt.append(" · ", tr); }
     tt.append(a, dt);
     const ld = make("span", "ld"); ld.setAttribute("aria-hidden", "true");
     const b = make("button", "pl"); b.type = "button"; b.dataset.play = e.id; b.setAttribute("aria-label", `Play ${e.title}`); b.innerHTML = PLAY;
@@ -340,7 +350,7 @@
     const meta = (e) => {
       const m = f("meta");
       m.replaceChildren(`${(e.episode ? `Season ${e.season}, Episode ${e.episode} · ` : "") + MEDIUM.format(e.date)} · ${mins(e.dur)}`);
-      if (e.transcript) { const a = make("a", "", "Transcript"); a.href = e.transcript; m.append(" · ", a); }
+      if (e.transcript) { const a = make("a", "", "Transcript"); a.href = e.transcript; a.dataset.audio = e.audio; m.append(" · ", a); }
     };
     f("title").textContent = L.title;
     meta(L);
@@ -527,6 +537,7 @@
     let heroIn = true;
     const showBar = () => { np.classList.toggle(`${PRE}show`, !heroIn && !!au.src && !au.error && (!au.paused || au.currentTime > 0)); np.setAttribute("aria-hidden", !np.classList.contains(`${PRE}show`)); np.inert = !np.classList.contains(`${PRE}show`); };
     ["play", "pause", "ended", "error"].forEach((t) => au.addEventListener(t, () => { sync(); showBar(); }));
+    au.addEventListener("playing", () => tellPlay(cur && cur.title));
     new IntersectionObserver((es) => { heroIn = es[0].isIntersecting; showBar(); }).observe(hero);
 
     // RSS: copy the feed address instead of opening raw XML.

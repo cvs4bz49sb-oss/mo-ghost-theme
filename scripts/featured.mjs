@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /* global process, console, URL */
 /*
- * Edit the Featured tab's picks (assets/data/faith-received/featured.json), 2026-12-07.
+ * Edit the Featured tab's fallback picks (assets/data/faith-received/featured.json), 2026-12-07.
+ * The page shows the picks set in MOOS (Tools > TFR Resources, 2026-12-15) once there are any. This file shows until then, and when MOOS's list
+ * does not load.
  *
  *   node scripts/featured.mjs list
  *   node scripts/featured.mjs add <what>      a book id (pps-044), an article's or episode's mereorthodoxy.com address, or its id

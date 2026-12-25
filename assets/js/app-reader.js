@@ -1,5 +1,5 @@
 /*
- * The Faith Received reader on phones and tablets (840px and below): the
+ * The Faith Received reader on phones and tablets (719px and below): the
  * chrome of the approved app mockup (website/previews/pwa-install-mockup.html,
  * tfrReader, tfrPanel, tfrScan). Styles: assets/css/app-reader.css.
  *
@@ -21,7 +21,7 @@
   var app = document.getElementById("app");
   var scroll = document.getElementById("scroll");
   if (!app || !scroll || !window.matchMedia) return;
-  var mq = window.matchMedia("(max-width: 840px)");
+  var mq = window.matchMedia("(max-width: 719px)");
 
   var byId = function (id) { return document.getElementById(id); };
   /* The 2027 design (FLIP-PREP 3.7; Ian, Dec 5): Language takes Text's place

@@ -18,14 +18,15 @@
      /contact/: editorial guidelines + AI policy on the left,
      submission form pinned top-right. --}}
 
-{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=24284e6de340c6ba" /><link rel="stylesheet" href="{{asset "css/flip/pg-people.css"}}&amp;frv=5a2ff949ff500843" />{{/flip/new}}
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=f8243df1ca60373d" /><link rel="stylesheet" href="{{asset "css/flip/pg-people.css"}}&amp;frv=7c92f8b2e45f2d2a" />{{/flip/new}}
 <main class="contact-page submissions-page pg27">
 
   <section class="hero contact-page-hero">
     <div class="container">
       <p class="hero-kicker"><span class="dot"></span> Submissions</p>
       <h1 class="contact-page-headline">Write for <em><span class="highlight">Mere&nbsp;Orthodoxy</span>.</em></h1>
-      <p class="contact-page-sub">We love reading new voices. Tell us what you're working on and we'll get back to you.</p>
+      <p class="contact-page-sub" data-submissions-closed>Essay submissions are closed until January&nbsp;1.</p>
+      <p class="contact-page-sub" data-submissions-open hidden>We love reading new voices. Tell us what you're working on and we'll get back to you.</p>
     </div>
   </section>
 
@@ -93,7 +94,15 @@
         </div>
 
         <aside class="contact-page-right">
-          <div class="contact-form-panel">
+          {{!-- Closed until January 1, 2027: js/page/submissions-reopen.js swaps the two panels that day --}}
+          <div class="contact-form-panel" data-submissions-closed>
+            <p class="eyebrow">Submissions</p>
+            <h2 class="contact-panel-heading">Closed until January&nbsp;1.</h2>
+            <div class="contact-section">
+              <p>We are not taking new essays for the rest of the year. The form opens again here on January 1, 2027.</p>
+            </div>
+          </div>
+          <div class="contact-form-panel" data-submissions-open hidden>
             <p class="eyebrow">Submit an essay</p>
             <h2 class="contact-panel-heading"><em>Tell us about your piece.</em></h2>
             <form class="site-form" data-site-form="submissions" data-worker-url="{{@custom.forms_worker_url}}" enctype="multipart/form-data" novalidate>
@@ -114,6 +123,35 @@
               <div class="site-form-field">
                 <label for="sub-phone">Phone</label>
                 <input id="sub-phone" name="phone" type="tel" autocomplete="tel" required />
+              </div>
+              <div class="site-form-field">
+                <label for="sub-country">Where are you from?</label>
+                <select id="sub-country" name="country" autocomplete="country" required>
+                  <option value="">Choose a country</option>
+                  {{> "country-options"}}
+                </select>
+              </div>
+              {{!-- The state field is a list or a text box, by country: js/page/submission-place.js --}}
+              <div class="site-form-row">
+                <div class="site-form-field">
+                  <label for="sub-state" data-state-label>State</label>
+                  <select id="sub-state" name="state" autocomplete="address-level1" required disabled>
+                    <option value="">Choose a country first</option>
+                  </select>
+                  <input id="sub-region" name="state" type="text" autocomplete="address-level1" maxlength="100" required disabled hidden />
+                </div>
+                <div class="site-form-field">
+                  <label for="sub-city">City</label>
+                  <input id="sub-city" name="city" type="text" autocomplete="address-level2" maxlength="100" required />
+                </div>
+              </div>
+              <div class="site-form-field">
+                <label for="sub-church">Where do you attend church?</label>
+                <input id="sub-church" name="church" type="text" maxlength="200" required />
+              </div>
+              <div class="site-form-field">
+                <label for="sub-occupation">What is your occupation?</label>
+                <input id="sub-occupation" name="occupation" type="text" autocomplete="organization-title" maxlength="200" required />
               </div>
               <div class="site-form-field">
                 <label for="sub-about">What is your essay about?</label>
@@ -222,4 +260,6 @@
   ]
 }
 </script>
-<script src="{{asset "js/site-forms.js"}}"></script>
+<script src="{{asset "js/page/submissions-reopen.js"}}&amp;frv=f578d3294ccc7d9f"></script>
+<script src="{{asset "js/page/submission-place.js"}}&amp;frv=40abc1834e79a485"></script>
+<script src="{{asset "js/site-forms.js"}}&amp;frv=9f101914b3139022"></script>

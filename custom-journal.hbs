@@ -15,8 +15,8 @@
 {{#> flip/new}}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap">
-<link rel="stylesheet" href="{{asset "css/flip/journal.css"}}&amp;frv=6f8f00555a790354">
-<script src="{{asset "js/flip/journal.js"}}" defer></script>
+<link rel="stylesheet" href="{{asset "css/flip/journal.css"}}&amp;frv=e30cb4187a91f4b1">
+<script src="{{asset "js/flip/journal.js"}}&amp;frv=416c83de4837871f" defer></script>
 {{/flip/new}}
 {{/contentFor}}
 {{!-- /journal/ — public landing page for the print journal. Routed in
@@ -48,7 +48,7 @@
      membership scripts then bind the first Join left, and the second prune.js drops the old copy for
      New. Under On the old copy is never sent, so its scripts load at the foot. --}}
 {{#> flip/new}}{{> "flip/journal"}}
-<script src="{{asset "js/flip/prune.js"}}"></script>
+<script src="{{asset "js/flip/prune.js"}}&amp;frv=cc2480fd6e276780"></script>
 {{/flip/new}}
 {{#> flip/old}}
 <main class="journal-landing flip-old" data-flip-prune>
@@ -58,7 +58,7 @@
       <div class="journal-landing-hero-grid">
         <div class="journal-landing-hero-content">
           <p class="hero-kicker"><span class="dot"></span> The Journal</p>
-          <h1 class="hero-headline journal-landing-headline">Insights you can <span class="highlight">hold on to.</span></h1>
+          <h1 class="hero-headline journal-landing-headline">Read slowly.<br><span class="highlight">Think carefully.</span></h1>
           <p class="hero-sub">Essays and poetry on theology, culture, and the church. Members get each new issue in the mail.</p>
           <div class="hero-ctas">
             {{#match @member.status "paid"}}
@@ -217,18 +217,18 @@
     </section>
     {{> "membership-pricing"}}
   </div>
-  <script src="{{asset "js/page/membership-toggle.js"}}"></script>
-  <script src="{{asset "js/page/membership-cards.js"}}"></script>
-  <script src="{{asset "js/lib/safe-redirect.js"}}"></script>
-  <script src="{{asset "js/lifetime-checkout.js"}}"></script>
+  <script src="{{asset "js/page/membership-toggle.js"}}&amp;frv=59da0532be8c62e8"></script>
+  <script src="{{asset "js/page/membership-cards.js"}}&amp;frv=0031a360f4bd09eb"></script>
+  <script src="{{asset "js/lib/safe-redirect.js"}}&amp;frv=a15d3f96401e7fbd"></script>
+  <script src="{{asset "js/lifetime-checkout.js"}}&amp;frv=4aa1b6bb610af3e1"></script>
   {{/match}}{{/match}}{{/match}}
 
 </main>{{/flip/old}}
 {{#> flip/new}}
-<script src="{{asset "js/flip/prune.js"}}"></script>
+<script src="{{asset "js/flip/prune.js"}}&amp;frv=cc2480fd6e276780"></script>
 {{#match @custom.flip_2027 "On"}}
-<script src="{{asset "js/page/membership-toggle.js"}}"></script>
-<script src="{{asset "js/lib/safe-redirect.js"}}"></script>
-<script src="{{asset "js/lifetime-checkout.js"}}"></script>
+<script src="{{asset "js/page/membership-toggle.js"}}&amp;frv=59da0532be8c62e8"></script>
+<script src="{{asset "js/lib/safe-redirect.js"}}&amp;frv=a15d3f96401e7fbd"></script>
+<script src="{{asset "js/lifetime-checkout.js"}}&amp;frv=4aa1b6bb610af3e1"></script>
 {{/match}}
 {{/flip/new}}

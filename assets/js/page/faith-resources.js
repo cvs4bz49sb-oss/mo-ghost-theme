@@ -622,7 +622,8 @@
   }
 
   /* ── Featured (Ian, 2026-12-07; 2027 design only) ──────────────────────────────────────────────────────────────────
-     The tab a visitor lands on: hand-picked books, articles, podcast episodes and (later) videos from featured.json, in its order,
+     The tab a visitor lands on: hand-picked books, articles, podcast episodes and (later) videos, set in MOOS (Tools > TFR Resources) or, until then and
+     whenever MOOS's list does not load, from featured.json, in that order,
      grouped by type in the order each type first appears. Each kind is drawn by its own tab's card, so a pick looks as it does there. */
   function createFeaturedPanel(by) {
     if (!flip()) {
@@ -644,7 +645,7 @@
     function start() {
       $count.textContent = "Loading…";
       const path = "/assets/data/faith-received/featured.json";
-      const featured = fetch(window.moDataUrl ? window.moDataUrl(path) : path, { credentials: "omit" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const featured = MA.featured().then((items) => (items ? { items } : fetch(window.moDataUrl ? window.moDataUrl(path) : path, { credentials: "omit" }).then((r) => (r.ok ? r.json() : null)))).catch(() => null);
       Promise.all([featured, MA.load(), MA.podcasts ? MA.podcasts.load() : null, loadEditions()]).then(([f, a, p, ed]) => {
         if (!f || !Array.isArray(f.items)) {
           $count.innerHTML = 'Featured did not load. <button type="button" class="fr-res-link" data-retry>Try again</button>';

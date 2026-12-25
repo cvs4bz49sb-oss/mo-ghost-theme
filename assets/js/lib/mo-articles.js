@@ -32,6 +32,10 @@
  * and two- and three-word phrases found in two or more essays. Words in over 30% of the essays are listed, not indexed, and are left out of a
  * multi-word query rather than matching everything.
  *
+ * MOOS adds articles and episodes between builds (MOOS > Tools > TFR Resources). load() merges them in; withAdded(data, entries) is that merge.
+ *
+ *   MOArticles.featured()           Promise of the Featured tab's picks set in MOOS, [{type, id}] in page order, or null to use featured.json
+ *
  * Every lookup answers [] until the data is loaded. Lists come in the order the build set: about the subject first,
  * then newest. Articles are shared objects; do not change them.
  */
@@ -54,6 +58,53 @@
     ["retrieval", "Theological retrieval"],
     ["topic", "Doctrine and Scripture"],
   ];
+
+  /* What staff added from MOOS (mo-admin admin/lib/tfr-resources.js, 2026-12-15): { articles, podcasts }, in this file's shape, each entry
+     with the labels of its tags under lab. Merged into the built lists as they load, so a piece added there is on every TFR page at once.
+     featured is the Featured tab's picks set there, or null while the theme's featured.json still stands.
+     One fetch for all three. If it fails or takes over two seconds the built lists are used as they are. */
+  const ADDED_WAIT_MS = 2000;
+  let addedP = null;
+  function added() {
+    const base = typeof document === "undefined" ? "" : (document.body.getAttribute("data-admin-worker-url") || "").replace(/\/+$/, "");
+    if (!base) return Promise.resolve(null);
+    if (!addedP) {
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), ADDED_WAIT_MS);
+      addedP = fetch(`${base}/tfr-resources/live`, { credentials: "omit", signal: stop.signal })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => { console.warn("MOArticles: the pieces added in MOOS did not load."); return null; })
+        .then((d) => { clearTimeout(timer); return d; });
+    }
+    return addedP;
+  }
+  // The built data with the added entries in it. An entry the build has since taken in is the build's. In a page's own list (a verse, a
+  // topic) the added ones come first: each is about that subject, and nearly always the newest.
+  function withAdded(d, entries) {
+    const have = new Set(d.articles.map((a) => a.id));
+    const fresh = (entries || []).filter((a) => a && a.id && !have.has(a.id) && /^https:\/\/mereorthodoxy\.com\//.test(a.u));
+    if (!fresh.length) return d;
+    const lab = {};
+    for (const t of ["docs", "works", "topics"]) lab[t] = Object.assign({}, ...fresh.map((a) => (a.lab || {})[t]), (d.lab || {})[t]);
+    const idx = {};
+    for (const t of ["verse", "topic", "work", "author", "doc"]) idx[t] = { ...d.idx[t] };
+    const put = (table, keys, id) => new Set(keys).forEach((k) => { idx[table][k] = [id].concat(idx[table][k] || []); });
+    for (const a of fresh.slice().reverse()) {
+      put("topic", a.topics || [], a.id);
+      put("work", a.works || [], a.id);
+      put("author", a.authors || [], a.id);
+      put("doc", a.docs || [], a.id);
+      put("verse", (a.verses || []).flatMap((ref) => {
+        const m = /^([a-z0-9-]+\.\d+)(?:\.(\d+)(?:-(\d+))?)?$/.exec(ref);
+        if (!m) return [];
+        const out = [m[1]];
+        if (m[2]) for (let v = Number(m[2]); v <= Math.min(Number(m[3] || m[2]), Number(m[2]) + 175); v++) out.push(`${m[1]}.${v}`);
+        return out;
+      }), a.id);
+    }
+    const articles = d.articles.concat(fresh).sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : 0));
+    return { ...d, articles, lab, idx };
+  }
 
   // The tokenizer the full-text index is built with (scripts/prep-mo-articles-search.mjs requires this file) and the query is read with,
   // so a word is stemmed the same way on both sides. Possessives drop ('s, s'), plurals lose their s, and nothing else is stemmed.
@@ -107,13 +158,14 @@
   const W = { title: 10, keyword: 6, byline: 5, entity: 4, excerpt: 1 };
 
   // A loader over one dataset. The default is the articles; MOArticles.podcasts is the same machine over mo-podcasts.json. opts: dataPath,
-  // indexPath, dvKey and indexDvKey (the window globals the build's stamp file sets).
+  // indexPath, dvKey and indexDvKey (the window globals the build's stamp file sets), addedKey (its list in what MOOS added).
   function create(opts) {
     const o0 = opts || {};
     const dataPath = o0.dataPath || DATA_PATH;
     const indexPath = o0.indexPath || INDEX_PATH;
     const dvKey = o0.dvKey || "MO_ARTICLES_DV";
     const indexDvKey = o0.indexDvKey || "MO_ARTICLES_INDEX_DV";
+    const addedKey = o0.addedKey || "articles";
     let data = null;
     let byId = new Map();
     let pending = null;
@@ -169,6 +221,7 @@
         if (dv) url = `${path}?v=${dv}`;
         else if (SELF_V) url = `${path}?v=${SELF_V}`;
         else if (typeof window !== "undefined" && window.moDataUrl) url = window.moDataUrl(path);
+        const extra = added();
         pending = fetch(url, { credentials: "omit" })
           .then((r) => (r.ok ? r.json() : null))
           .then((d) => {
@@ -176,7 +229,7 @@
               if (d.imgBase && !d.articles.some((a) => a.i)) console.warn("MOArticles: the data names an image base but no article has one, so a stale copy was served.", url);
               if (dv && d.dv !== dv) console.warn("MOArticles: data version", d.dv, "is not the expected", dv, url);
             }
-            return d;
+            return d && d.articles && d.idx ? extra.then((x) => withAdded(d, x && x[addedKey])) : d;
           })
           .then(use)
           .catch(() => null)
@@ -498,6 +551,8 @@
 
   const api = create();
   // The podcast episodes that serve the library: the same API over mo-podcasts.json (built by scripts/build-mo-podcasts.mjs).
-  api.podcasts = create({ dataPath: "/assets/data/faith-received/mo-podcasts.json", indexPath: "/assets/data/faith-received/mo-podcasts-index.json", dvKey: "MO_PODCASTS_DV", indexDvKey: "MO_PODCASTS_INDEX_DV" });
+  api.podcasts = create({ dataPath: "/assets/data/faith-received/mo-podcasts.json", indexPath: "/assets/data/faith-received/mo-podcasts-index.json", dvKey: "MO_PODCASTS_DV", indexDvKey: "MO_PODCASTS_INDEX_DV", addedKey: "podcasts" });
+  api.withAdded = withAdded;
+  api.featured = () => added().then((x) => (x && Array.isArray(x.featured) ? x.featured : null));
   return api;
 }));

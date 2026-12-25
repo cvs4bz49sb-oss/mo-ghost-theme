@@ -199,7 +199,7 @@ html.mag-open, html.mag-open body { overflow: hidden; }
   .mp-fo { font-size: 3cqw; bottom: 4cqw; }
   /* Editor's letter: one full-width column on every page; the signature
    and a short bio sit at the foot of its last page. */
-.mp-ct.mp-letter .mp-pc { columns: auto; font-size: 2.2cqw; }
+.mp-ct.mp-letter .mp-pc { columns: auto; font-size: 3.7cqw; }
 .mp-letter-tail .mp-pc { display: flex; flex-direction: column; }
 .mp-letter-end { margin-top: auto; padding-top: 3cqw; break-inside: avoid; }
 .mp-pc .mp-letter-end .letter-sig { margin: 0 0 4.4cqw !important; font-family: var(--mag-display); font-style: italic; font-size: 2cqw; letter-spacing: 0.22em; text-transform: uppercase; text-align: left; color: var(--mag-accent-deep); }
@@ -223,4 +223,40 @@ html.mag-open, html.mag-open body { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mag-bar button, .mag-close { transition: none; }
+}
+
+/* ── Folding phones, open ──
+   The spread fills both halves and the spine lies on the hinge. Swipes
+   and page edges turn the pages, so the bar shrinks to Contents and
+   Close in the top margins; the rest of it comes back under keyboard
+   focus. One column: at this size the print setting is 9px. The second
+   query is the outer screen held sideways, the third one whole page on
+   the open screen held upright. */
+@media (pointer: coarse) and (min-width: 800px) and (max-width: 1000px) and (min-height: 540px) and (max-height: 780px),
+  (pointer: coarse) and (min-width: 560px) and (max-width: 620px) and (max-height: 420px),
+  (pointer: coarse) and (min-width: 640px) and (max-width: 720px) and (min-height: 700px) and (max-height: 960px) {
+  .mag { padding: 0; }
+  .mag-app { gap: 0; }
+  .mag-hint { display: none; }
+  .mag-bar { position: absolute; top: 2px; left: 2px; z-index: 2; flex-wrap: nowrap; }
+  .mag-bar:not(:focus-within) > :not([data-mag-toc]) { position: absolute; clip-path: inset(50%); }
+  .mag-bar button,
+  .mag-close { min-height: 44px; border-color: transparent; background: rgba(247, 244, 239, 0.88); color: var(--mag-ink); }
+  .mag-close { top: 2px; right: 2px; }
+  .mag-bar button:hover,
+  .mag-close:hover { color: var(--mag-ink); }
+  .mp-pc, .mp-ct .mp-pc, .mp-ct.mp-letter .mp-pc { columns: auto; font-size: 3.1cqw; line-height: 1.45; }
+}
+@media (pointer: coarse) and (min-width: 800px) and (max-width: 1000px) and (min-height: 540px) and (max-height: 780px),
+  (pointer: coarse) and (min-width: 560px) and (max-width: 620px) and (max-height: 420px) {
+  .mag-stage { width: min(100%, calc(100dvh * 1.54)); }
+}
+@media (pointer: coarse) and (min-width: 560px) and (max-width: 620px) and (max-height: 420px) {
+  .mp-pc, .mp-ct .mp-pc { top: 15.5cqw; }
+  .mp-op .mp-pc { padding-top: 8cqw; }
+  .mp-pc, .mp-ct .mp-pc, .mp-ct.mp-letter .mp-pc { font-size: 4.3cqw; }
+}
+@media (pointer: coarse) and (min-width: 640px) and (max-width: 720px) and (min-height: 700px) and (max-height: 960px) {
+  .mag-stage { width: min(100%, calc(100dvh * 0.77)); }
+  .mp-pc, .mp-ct .mp-pc, .mp-ct.mp-letter .mp-pc { font-size: 2.7cqw; }
 }

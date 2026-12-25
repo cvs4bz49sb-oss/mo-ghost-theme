@@ -8,7 +8,7 @@
   <section class="jx-hero jx-grain">
     <figure class="jx-hero-ph"><img src="{{asset "images/flip/journal/under-arm-hero.webp"}}" alt="A reader in an orange shirt carries an issue of the Mere Orthodoxy Journal under one arm"></figure>
     <div class="jx-w">
-      <h1 class="jx-d1">Insights you can <span class="jx-hl">hold on to.</span></h1>
+      <h1 class="jx-d1">Read slowly.<br><span class="jx-hl">Think carefully.</span></h1>
       <p class="jx-lede">Essays and poetry on theology, culture, and the church. Members get each new issue in the mail.</p>
       <div class="jx-ctas">{{#match @member.status "paid"}}<a class="jx-btn" href="/dashboard/journals/">Read past issues</a><a class="jx-btn jx-ghost" href="/give/" data-hm-goal="gift">Give a Membership</a>{{else}}{{#match @member.status "comped"}}<a class="jx-btn" href="/dashboard/journals/">Read past issues</a><a class="jx-btn jx-ghost" href="/give/" data-hm-goal="gift">Give a Membership</a>{{else}}{{#match @member.status "gift"}}<a class="jx-btn" href="/dashboard/journals/">Read past issues</a><a class="jx-btn jx-ghost" href="/give/" data-hm-goal="gift">Give a Membership</a>{{else}}<a class="jx-btn" href="#join" data-hm-goal="journal">Become a Member</a><a class="jx-btn jx-ghost" href="#current">See the new issue</a>{{/match}}{{/match}}{{/match}}</div>
     </div>

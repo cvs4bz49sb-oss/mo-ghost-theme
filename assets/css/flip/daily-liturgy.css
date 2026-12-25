@@ -238,7 +238,7 @@ html.flip-2027 .fdl .site-form-success em { font-style: normal }
 html.flip-2027 .fdl .site-form-success p:last-child { margin: 10px 0 0; font-size: 17px; line-height: 1.5 }
 html.flip-2027 .fdl .site-form-success:focus { outline: none }
 
-/* the dock rides above the phone tab bar, as in the mockup */
-@media (max-width: 840px) {
-html.flip-2027 .fdl .fdl-dock { bottom: calc(53px + env(safe-area-inset-bottom, 0px)) }
+/* the dock rides above the tab bar on phones and touch tablets, as in the mockup */
+@media (max-width: 719px), (pointer: coarse) {
+html.flip-2027 .fdl .fdl-dock { bottom: var(--app-tabbar-h, 0px) }
 }

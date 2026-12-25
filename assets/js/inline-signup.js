@@ -14,6 +14,7 @@
  *     <input data-signup-first>
  *     <input data-signup-last>
  *     <input data-signup-email required>
+ *     {{> "digest-toggle" id="…"}}  <!-- Mere O Digest forms only -->
  *     <button data-signup-submit>Subscribe</button>
  *     <p data-signup-status></p>    <!-- optional -->
  *   </div>
@@ -701,8 +702,8 @@
     const confirmation = root.getAttribute("data-signup-confirmation")
       || (root.hasAttribute("data-account-signup")
         ? "Open it to confirm your email and sign in to your free account."
-        : "Open it to finish subscribing and you'll land right back on this page.");
-    success.innerHTML = `<p class="eyebrow">Check your inbox</p><h4><em>Almost there.</em></h4><p>We sent a link to <strong>${escapeHtml(email)}</strong>. ${escapeHtml(confirmation)}</p>`;
+        : "Open it to finish subscribing and you’ll land right back on this page.");
+    success.innerHTML = `<p class="eyebrow">Check your inbox</p><h4>Almost there.</h4><p>We sent a link to <strong>${escapeHtml(email)}</strong>. ${escapeHtml(confirmation)}${dailyPending(newsletterOf(root)) ? ` ${DAILY_PENDING}` : ""}</p>`;
     // The form may declare a larger container to swap out (e.g. the
     // whole post-gate card with its pitch copy above the form) so the
     // success state fully replaces the surrounding messaging instead
@@ -733,18 +734,32 @@
     "church", "culture", "family", "formation",
     "technology", "theology", "book-reviews"
   ];
+  // The newsletter this form signs someone up for: the Mere O Digest toggle's
+  // choice (partials/digest-toggle.hbs), else the form's own data-newsletter.
+  function newsletterOf(root) {
+    const picked = root.querySelector("[data-signup-newsletter]:checked");
+    return picked ? picked.value : root.getAttribute("data-newsletter");
+  }
+
+  // Until the first daily goes out, someone who picked it hears when it starts.
+  function dailyPending(newsletter) {
+    return newsletter === "mere-o-daily" && window.MODigest?.dailyStarted() === false;
+  }
+  const DAILY_PENDING = "The daily starts January 1 and the weekly comes until then.";
+
   function buildContextLabels(root) {
     const out = [];
     // Form location, e.g. "home", "article-inline", "footer".
     const source = root.getAttribute("data-source");
     if (source) out.push(`source:${source}`);
-    // Explicit newsletter opt-in for this form, e.g.
-    // data-newsletter="weekly-digest" → "Newsletter:weekly-digest" label.
-    // This makes the weekly digest an explicit opt-in that's independent of
+    // Explicit newsletter opt-in for this form, e.g. "weekly-digest" →
+    // "Newsletter:weekly-digest" label. A Mere O Digest form sends the one
+    // its toggle is on, daily or weekly, never both (newsletterOf).
+    // This makes the digest an explicit opt-in that's independent of
     // the Daily Liturgy signup: mo-kit reads this label so a member who took
     // Daily Liturgy (held out of the digest by default) can still be on the
     // digest too, and neither signup auto-subscribes to the other.
-    const newsletter = root.getAttribute("data-newsletter");
+    const newsletter = newsletterOf(root);
     if (newsletter) out.push(`Newsletter:${newsletter}`);
     // Article topic(s): read the article's visible topic links if
     // present. Any tag outside TOPIC_TAGS is skipped to keep Ghost
@@ -804,8 +819,13 @@
   const OPTINS = {
     "weekly-digest": {
       pref: "digest",
-      ask: "Get the Weekly Digest by email each Thursday?",
-      done: "You're signed up. The Weekly Digest arrives each Thursday.",
+      ask: "Get the Mere O Digest by email each week?",
+      done: "You’re signed up. The Mere O Digest arrives each week.",
+    },
+    "mere-o-daily": {
+      pref: "daily",
+      ask: "Get the Mere O Digest by email each weekday?",
+      done: "You’re signed up. The Mere O Digest arrives each weekday.",
     },
     "daily-liturgy": {
       pref: "liturgy",
@@ -825,7 +845,7 @@
   }
 
   function withOptin(root, href) {
-    const newsletter = root.getAttribute("data-newsletter");
+    const newsletter = newsletterOf(root);
     if (!newsletter || !OPTINS[newsletter]) return href;
     try {
       const u = new URL(href);
@@ -928,14 +948,19 @@
       body: JSON.stringify({ [optin.pref]: true }),
     }).then((res) => {
       if (!res.ok) throw new Error(`preferences ${res.status}`);
-      optinBar(optin.done, []);
+      optinBar(dailyPending(newsletter) ? "You’re signed up. The daily starts January 1." : optin.done, []);
     });
 
     window.MOAuth.fetch(`${base}/preferences`)
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`preferences ${res.status}`))))
       .then((data) => {
+        // A mo-kit that does not know this newsletter yet cannot turn it on.
+        if (!data || !data.preferences || typeof data.preferences[optin.pref] !== "boolean") return null;
         // A brand-new member already carries the label from signup.
-        if (data && data.preferences && data.preferences[optin.pref] === true) return null;
+        // Someone who chose the daily may have the weekly only until it starts,
+        // so their choice of the weekly is still written down.
+        const mayEnd = newsletter === "weekly-digest" && data.preferences.daily;
+        if (data.preferences[optin.pref] && !mayEnd) return null;
         if (sameDevice) return turnOn();
         optinBar(optin.ask, [
           { label: "Yes", primary: true, onClick(bar) { bar.remove(); turnOn().catch(optinFailed); } },
@@ -945,6 +970,9 @@
       })
       .catch(optinFailed);
   }
+
+  // ebook-landing.js posts to its own worker but asks the same question.
+  window.MOSignup = { newsletterOf, withOptin };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", claimOptin);

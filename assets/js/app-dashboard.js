@@ -57,7 +57,7 @@
   }
 
   const devotional = document.querySelector("[data-app-devotional]");
-  if (devotional && window.matchMedia("(max-width: 840px)").matches) {
+  if (devotional && window.matchMedia("(max-width: 719px)").matches) {
     devotionalTitle()
       .then((title) => { if (title) devotional.textContent = title; })
       .catch((err) => { console.error("devotional title failed", err && err.message); });

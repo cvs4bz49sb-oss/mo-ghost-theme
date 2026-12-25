@@ -38,7 +38,7 @@
     </div>
   </header>
   {{/flip/new}}
-  <script src="{{asset "js/page/faith-tfr-rail.js"}}" defer></script>
+  <script src="{{asset "js/page/faith-tfr-rail.js"}}&amp;frv=a965f81eca712f3e" defer></script>
 
   <section class="bband faith-feature-body">
     <div class="container fr-res-wrap">
@@ -52,7 +52,7 @@
         </div>
 
         {{!-- Featured (Ian, 2026-12-07): the tab a visitor lands on in the 2027 design. Hand-picked books, articles, podcast episodes and
-             (later) videos from assets/data/faith-received/featured.json, edited with scripts/featured.mjs. 2027 design only. --}}
+             (later) videos, set in MOOS (Tools > TFR Resources). assets/data/faith-received/featured.json is the fallback. 2027 design only. --}}
         {{#> flip/new}}
         <div role="tabpanel" class="fr-res-panel flip-new" id="res-panel-featured" aria-labelledby="res-tab-featured" tabindex="0" data-k="featured" hidden>
           <h2 class="fr-res-sr">Featured</h2>
@@ -174,8 +174,8 @@
 </main>
 {{> "faith-received/_library-cta"}}
 
-<script src="{{asset "js/lib/mo-articles-dv.js"}}"></script>
-<script src="{{asset "js/lib/mo-podcasts-dv.js"}}"></script>
+<script src="{{asset "js/lib/mo-articles-dv.js"}}&amp;frv=93515ac7299c3041"></script>
+<script src="{{asset "js/lib/mo-podcasts-dv.js"}}&amp;frv=6a8f02021feba670"></script>
 <script src="{{asset "js/lib/mo-articles.js"}}&amp;frv=resources-podcasts-20261020"></script>
-<script src="{{asset "js/page/scripture-dev-core.js"}}&amp;frv=05872fea8982fbb2"></script>
-<script src="/assets/js/page/faith-resources.js?v=b4c153e638163191"></script>
+<script src="{{asset "js/page/scripture-dev-core.js"}}&amp;frv=cb11691ada7327b7"></script>
+<script src="/assets/js/page/faith-resources.js?v=926a3b97cbf53a1d"></script>
