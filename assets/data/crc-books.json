@@ -1,6 +1,30 @@
 {
  "books": [
   {
+   "id": "20272963",
+   "title": "The Stories We Live By",
+   "author": "Timothy Keller and Michael Keller",
+   "season": 2,
+   "date": "2026-12-17",
+   "cover": "images/flip/podcasts/covers/the-stories-we-live-by.webp",
+   "w": 240,
+   "h": 361,
+   "source": "Publisher cover, ISBN 9780310371298",
+   "amazon": "https://www.amazon.com/s?k=The%20Stories%20We%20Live%20By%20Timothy%20Keller%20and%20Michael%20Keller&i=stripbooks&tag=mereorthodo01-20"
+  },
+  {
+   "id": "20175279",
+   "title": "Tolkien and the Inklings",
+   "author": "Bradley J. Birzer",
+   "season": 2,
+   "date": "2026-12-10",
+   "cover": "images/flip/podcasts/covers/tolkien-and-the-inklings.webp",
+   "w": 240,
+   "h": 361,
+   "source": "Publisher cover, ISBN 9781641774659",
+   "amazon": "https://www.amazon.com/s?k=Tolkien%20and%20the%20Inklings%20Bradley%20J.%20Birzer&i=stripbooks&tag=mereorthodo01-20"
+  },
+  {
    "id": "20174965",
    "title": "The Adventures of Sherlock Holmes",
    "author": "Arthur Conan Doyle",
@@ -624,6 +648,11 @@
    "id": "19204005",
    "title": "Introducing: Christians Reading Classics",
    "reason": "Show trailer"
+  },
+  {
+   "id": "20319723",
+   "title": "G.K. Chesterton - The Everlasting Man with Timothy Larsen (Replay)",
+   "reason": "Replay"
   }
  ]
 }
