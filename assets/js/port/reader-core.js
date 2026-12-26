@@ -2820,7 +2820,14 @@ function build(){
       const brows=[...sec.querySelectorAll(".row")].filter(x=>!x.classList.contains("rhead")&&!x.classList.contains("rtoc")&&!x.classList.contains("rapp"));
       const firstRow=sec.querySelector(".row");   // if the page OPENS with a heading/TOC, it's a real division — never a continuation
       const head=brows[0];
-      if(_prevTail&&head&&firstRow===head){
+      // SCRIPTS AT THE PAGE TURN (12-18, Corpus iuris civilis): a page that ends in Latin never runs on into a page that opens in
+      // Greek, nor Greek into Latin. The Code and the Novels print a Greek law and its Latin version side by side, and the turn joined
+      // the Latin of one page to the Greek of the next (598 of 610 joined turns in the Novels). Judged on the source lane.
+      window.__frSameScript=window.__frSameScript||function(a,b){
+        const sc=s=>{let g=0,l=0;for(const c of s){if(/[\u0370-\u03ff\u1f00-\u1fff]/.test(c))g++;else if(/[A-Za-z\u00c0-\u024f]/.test(c))l++;}return g+l<12?"":(g>l?"gr":"la");};
+        const A=sc(String(a||"").slice(-300)),B=sc(String(b||"").slice(0,300));
+        return !A||!B||A===B;};
+      if(_prevTail&&head&&firstRow===head&&window.__frSameScript(_prevTail.txt,laneTxt(head))){
         const ht=laneTxt(head).trim();
         if(ht&&/\b(?:lib|cap|vers|ver|fol|tom|art|dist|sect|tit|num|col|pag|loc|seq)\.$/i.test(_prevTail.txt)&&/^[IVXLCDM0-9]/.test(ht)){head.classList.add("cont");_prevTail.row.classList.add("tail");}
         else if(ht&&/[a-zà-öø-ÿ0-9,;:—–-]$/.test(_prevTail.txt)&&(/^[a-zà-öø-ÿ(\["'«‘“]/.test(ht)||(/[a-zà-öø-ÿ0-9]$/.test(_prevTail.txt)&&/^[A-ZÀ-Þ][a-zà-öø-ÿ]/.test(ht)&&!/^(?:Cap|Lib|Quaest|Art|Sect|Disp|Tit|Pars|Prop)/.test(ht)))){
@@ -3488,7 +3495,16 @@ function build(){
       };
       const brows=[...sec.querySelectorAll(".row")].filter(x=>!x.classList.contains("rhead")&&!x.classList.contains("rtoc")&&!x.classList.contains("rapp"));
       const firstRow=sec.querySelector(".row"),head=brows[0];
-      if(_prevTail&&head&&firstRow===head){
+      const srcAt=(r,wantLast)=>{const n=r.querySelectorAll(".la");const x=n.length?n[wantLast?n.length-1:0]:null;return x?(x.textContent||""):"";};
+      // SCRIPTS AT THE PAGE TURN (12-18), as on the md path: a page that ends in Latin never runs on into a page that opens in
+      // Greek, nor Greek into Latin. The Code and the Novels print a Greek law and its Latin version side by side, and the turn joined
+      // the Latin of one page to the Greek of the next (598 of 610 joined turns in the Novels). Judged on the source lane.
+      window.__frSameScript=window.__frSameScript||function(a,b){
+        const sc=s=>{let g=0,l=0;for(const c of s){if(/[\u0370-\u03ff\u1f00-\u1fff]/.test(c))g++;else if(/[A-Za-z\u00c0-\u024f]/.test(c))l++;}return g+l<12?"":(g>l?"gr":"la");};
+        const A=sc(String(a||"").slice(-300)),B=sc(String(b||"").slice(0,300));
+        return !A||!B||A===B;};
+      const sameScript=!_prevTail||!head||window.__frSameScript(_prevTail.la||_prevTail.txt,srcAt(head,false)||teiLaneTxt(head,false));
+      if(_prevTail&&head&&firstRow===head&&sameScript){
         // ENGINEERED SEAMS FIRST (owner 2026-08-13): the corpus marks continuations with
         // part="F|M" — authoritative; the textual heuristic remains only as fallback for
         // works minted before the marks existed
@@ -3513,7 +3529,7 @@ function build(){
         }
       }
       const last=brows[brows.length-1];
-      if(last){const lt=teiLaneTxt(last,true).trim();if(lt)_prevTail={row:last,txt:lt};}
+      if(last){const lt=teiLaneTxt(last,true).trim();if(lt)_prevTail={row:last,txt:lt,la:srcAt(last,true)};}
     }
     enhanceScriptureContinuations(sec);
     const ab=appBank(notesLA,notesEN);if(ab)sec.appendChild(ab);
