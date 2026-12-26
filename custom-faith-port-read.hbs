@@ -1,4 +1,116 @@
 {{!< default}}
+{{!-- EVERY BLOCKING FILE OF THIS PAGE, asked for at once (2026-12-21). Measured on a phone at 70ms and 12 Mbit/s: the text was not
+     even requested until 3.9 seconds, because about sixty scripts came one after another (why: default.hbs, at moPreload).
+     A preload changes no order: each file still runs where its own tag stands. Add a blocking script or stylesheet to the page
+     and add it here too; forget, and it only costs that file's own round trip. What runs after the engine is marked low. --}}
+{{#contentFor "moPreload"}}
+<link rel="preload" as="script" href="{{asset "js/lib/entity-guard.js"}}&amp;frv=a55aacba2215517f">
+<link rel="preload" as="script" href="{{asset "js/lib/faith-catalogue.js"}}&amp;frv=2412666227b37e8b">
+<link rel="preload" as="script" href="{{asset "js/lib/tfr-method.js"}}&amp;frv=5ad5d37788d99bea">
+<link rel="preload" as="script" href="{{asset "js/lib/faith-public-slugs.js"}}&amp;frv=0844b8cac3d89cd6">
+<link rel="preload" as="script" href="{{asset "js/lib/faith-work-forwards.js"}}&amp;frv=89c3e3c862885cea">
+<link rel="preload" as="script" href="{{asset "js/page/faith-work-forward.js"}}&amp;frv=c8c7c20321e69cf4">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-research-overlay.js"}}&amp;frv=e90a3a3f7896dc99">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-chapters-overlay.js"}}&amp;frv=ea16f2c184c45d20">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-boot.js"}}&amp;frv=f822b2df69c02768">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-locus.js"}}&amp;frv=76636199501d23cc">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer:ital@0;1&family=Source+Serif+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Old+Standard+TT:ital,wght@0,400;0,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="preload" as="style" href="{{asset "css/port/prdl-system.css"}}&amp;frv=773f88d15ebcac8e">
+<link rel="preload" as="style" href="{{asset "css/port/read.in01.css"}}&amp;frv=70936311994edcfb">
+<link rel="preload" as="style" href="{{asset "css/port/work-research.css"}}&amp;frv=2752d3b8f4712425">
+<link rel="preload" as="style" href="/assets/css/mo-articles-module.css?v=73804a2725d8602e">
+<link rel="preload" as="script" href="{{asset "js/port/migne-navigation.js"}}&amp;frv=01eadc1811ddc5c9">
+<link rel="preload" as="script" href="{{asset "js/port/pg-parallel.js"}}&amp;frv=d701a0967244be8e">
+<link rel="preload" as="script" href="{{asset "js/port/pg-canon-heal.js"}}&amp;frv=dd65051eb0b9e920">
+<link rel="preload" as="script" href="{{asset "js/port/reader-notes.js"}}&amp;frv=9010f4b1ae245e92">
+<link rel="preload" as="script" href="{{asset "js/port/reader-navigation.js"}}&amp;frv=3a7802469ecc1868">
+<link rel="preload" as="script" href="{{asset "js/port/reader-source-outline.js"}}&amp;frv=e279535bb9854a04">
+<link rel="preload" as="script" href="{{asset "js/port/reader-contents.js"}}&amp;frv=fb5316f0da1efdfb">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-contents-overlay.js"}}&amp;frv=99e4a2cd33d12cd5">
+<link rel="preload" as="style" href="{{asset "css/port/reader-contents.css"}}&amp;frv=6e9f08c8b54e2be3">
+<link rel="preload" as="style" href="{{asset "css/port/work-hub.css"}}&amp;frv=0374a552e8452478">
+<link rel="preload" as="style" href="{{asset "css/port/work-research-sources.css"}}&amp;frv=756b652f362c6473">
+<link rel="preload" as="style" href="{{asset "css/port/desk-workflow.css"}}&amp;frv=d30e48aba012c5c2">
+<link rel="preload" as="style" href="{{asset "css/port/reader-margins.css"}}&amp;frv=5cf1197c21e510c4">
+<link rel="preload" as="style" href="{{asset "css/port/reader-footnotes.css"}}&amp;frv=02304c0eb21fc645">
+<link rel="preload" as="style" href="{{asset "css/port/reader-scripture-preview.css"}}&amp;frv=78f84b854c76833d">
+<link rel="preload" as="script" href="{{asset "js/port/read.in01.js"}}&amp;frv=642a00fc293a16d2">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-nosync.js"}}&amp;frv=89212fc42325800a">
+<link rel="preload" as="style" href="{{asset "css/port/fr-reading-system.css"}}&amp;frv=74b92debb2557057">
+<link rel="preload" as="style" href="{{asset "built/faith-ask-workspace.min.css"}}&amp;frv=6245ada781de78e0">
+<link rel="preload" as="script" href="{{asset "js/page/faith-ask-config.js"}}&amp;frv=ccd1c7702c51c000">
+<link rel="preload" as="script" href="{{asset "js/port/research-data.js"}}&amp;frv=7a8a8dc3e166283a">
+<link rel="preload" as="script" href="{{asset "js/port/research-notebook.js"}}&amp;frv=c5faba0179c5d5db">
+<link rel="preload" as="script" href="/assets/js/port/fr-noblob.js?v=nb1">
+<link rel="preload" as="style" href="{{asset "css/port/research-rail.css"}}&amp;frv=2c8bae22f8382bec">
+<link rel="preload" as="style" href="{{asset "css/faith-port-reader-skin.css"}}&amp;frv=0bc5477d6d82622e">
+<link rel="preload" as="style" href="{{asset "css/faith-port-reader-notes-skin.css"}}&amp;frv=f6673b110cb4c5a1">
+<link rel="preload" as="style" href="{{asset "css/app-reader.css"}}&amp;frv=fda09e1603496e11">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="preload" as="script" href="{{asset "js/page/faith-site-theme.js"}}&amp;frv=908938b20b808b3c">
+<link rel="preload" as="style" href="{{asset "css/faith-site-theme.css"}}&amp;frv=0f20fdb4cbab780f">
+<link rel="preload" as="style" href="{{asset "css/app-pages.css"}}&amp;frv=f65467d031922eb4">
+<link rel="preload" as="style" href="{{asset "css/app-chrome.css"}}&amp;frv=121042e753ac9535">
+<link rel="preload" as="script" href="{{asset "js/boot/duo-boot.js"}}&amp;frv=fbce57c7e2739af3">
+<link rel="preload" as="style" href="{{asset "css/duo.css"}}&amp;frv=87984e23d36696d1">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=IM+Fell+Great+Primer:ital@0;1&family=Source+Serif+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap">
+<link rel="preload" as="style" href="{{asset "built/screen.min.css"}}&amp;frv=bda0a0423e8f4aba">
+<link rel="preload" as="style" href="{{asset "built/faith-received.min.css"}}&amp;frv=0e69bacc280252c9">
+<link rel="preload" as="script" href="{{asset "built/boot.min.js"}}&amp;frv=7224f8a5d7499e9c">
+<link rel="preload" as="script" href="{{asset "js/nav-dropdowns.js"}}&amp;frv=1a5c9e7ee0fa9e35">
+<link rel="preload" as="script" href="{{asset "js/nav-mega.js"}}&amp;frv=b4c503afbe7afc05">
+<link rel="preload" as="script" href="{{asset "js/boot/header-behaviors.js"}}&amp;frv=d18deb8fbd47eb73">
+<link rel="preload" as="script" href="{{asset "js/port/read.in02.js"}}&amp;frv=cd32bb847ff1519b">
+<link rel="preload" as="script" href="{{asset "js/page/faith-tour.js"}}&amp;frv=79004790db89d9e6">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-early.js"}}&amp;frv=5daaea80e63f552b">
+<link rel="preload" as="script" href="{{asset "js/faith-denominations.js"}}&amp;frv=9f70ab61a7c19709">
+<link rel="preload" as="script" href="{{asset "js/page/faith-reader-folds.js"}}&amp;frv=7532f42f474bd8a1">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-title-head.js"}}&amp;frv=08f0f5af907183f2">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-headings.js"}}&amp;frv=0b400e22d0748c3e">
+<link rel="preload" as="script" href="{{asset "js/app-reader-early.js"}}&amp;frv=88b55ee4db06d0c5">
+<link rel="preload" as="script" href="{{asset "js/port/reader-core.js"}}&amp;frv=f252ff768d3b24d6">
+<link rel="preload" as="script" href="{{asset "js/port/reader-volumes.js"}}&amp;frv=a5127c116fcc6ff3" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-phone-head.js"}}&amp;frv=c7fc3ce532842606" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/lib/faith-work-bookmarks.js"}}&amp;frv=1b885cea4069885b" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/lib/faith-notebook-store.js"}}&amp;frv=587241ea81038bf2" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-tools.js"}}&amp;frv=b798a6b6a500b73b" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-research.js"}}&amp;frv=8fa11bf53e54312d" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-export.js"}}&amp;frv=143ca185c26fbb17" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/lib/mo-articles-dv.js"}}&amp;frv=93515ac7299c3041" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/lib/mo-articles.js"}}&amp;frv=0bef534c3af1d97a" fetchpriority="low">
+<link rel="preload" as="script" href="/assets/js/lib/mo-articles-module.js?v=ad673df3043d17ec" fetchpriority="low">
+<link rel="preload" as="script" href="/assets/js/page/mo-articles-placements.js?v=b30b9032c0d6eba5" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-find.js"}}&amp;frv=20f0e69e8899d894" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/faith-modernize.js"}}&amp;frv=1657975ba7101d25" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-modernize.js"}}&amp;frv=7ef04612c1fb5a8a" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/port/cgpt-link.js"}}&amp;frv=386401f14f087d18" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/faith-report-issue.js"}}&amp;frv=5d6b2233d7210a05" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-quote-card.js"}}&amp;frv=e3959c201a2e2930" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/faith-work-status.js"}}&amp;frv=7bc9982a9f0c0cbd" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-work-status.js"}}&amp;frv=7aaa4ac924c03896" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-aa-dock.js"}}&amp;frv=4095809a94686ad4" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-restart.js"}}&amp;frv=70491db7e44db933" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-toc-titles.js"}}&amp;frv=8733724b3faac9ea" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-chrome.js"}}&amp;frv=f09158e963514db7" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-paragraphs.js"}}&amp;frv=56a9a422b7ca2299" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-editorial.js"}}&amp;frv=493f407956a6c190" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-drawer.js"}}&amp;frv=df23b677143e59c8" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-passage-link.js"}}&amp;frv=125f8e4d2d336da1" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/faith-port-read-verse.js"}}&amp;frv=06c0cca563ab04f9" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "built/site.min.js"}}&amp;frv=e6449b869ef9eff0" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/eoy-track-v2.js"}}&amp;frv=47e7753b1f918016" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/eoy-bar-v3.js"}}&amp;frv=6cb3b9ffcb73cba1" fetchpriority="low">
+<link rel="preload" as="script" href="{{asset "js/page/eoy-meter-v2.js"}}&amp;frv=9cdb753ce52bbf73" fetchpriority="low">
+{{#> flip/new}}
+<link rel="preload" as="style" href="{{asset "css/flip/tfr-ask.css"}}&amp;frv=0bd88e45efe779d0">
+<link rel="preload" as="style" href="{{asset "css/flip/tfr-reader.css"}}&amp;frv=0a2eef6358e9cc28">
+<link rel="preload" as="style" href="{{asset "css/flip/tfr-system.css"}}&amp;frv=7f8089f669138644">
+<link rel="preload" as="style" href="/assets/css/flip/base.css?v=bd5c8289960659d1">
+<link rel="preload" as="script" href="/assets/js/flip/theme-color.js?v=4829ca725d28b174">
+{{/flip/new}}
+{{/contentFor}}
 {{#contentFor "moHead"}}
 <script defer src="{{asset "js/page/faith-port-downloads.js"}}&amp;frv=2b1f79b352c6db15"></script>
 <script defer src="{{asset "js/page/faith-port-links.js"}}&amp;frv=9c50bdcb009beceb"></script>
@@ -45,7 +157,8 @@
 <script src="{{asset "js/port/migne-navigation.js"}}&amp;frv=01eadc1811ddc5c9"></script>
 <script src="{{asset "js/port/pg-parallel.js"}}&amp;frv=d701a0967244be8e"></script>
 <script src="{{asset "js/port/pg-canon-heal.js"}}&amp;frv=dd65051eb0b9e920"></script>  {{!-- pages the canon files under the wrong work, Latin on plates of its own (owner tickets 2026-10-19); read by reader-core before it opens a PG canon --}}
-<script src="{{asset "js/port/pld-reading.js"}}&amp;frv=832d4822a5c1c487"></script>
+{{!-- Migne's Latin texts only (380KB of reviewed headings): read.in02.js loads it for a pld- work, from this address. --}}
+<link id="fr-pld-reading" rel="x-lazy-script" href="{{asset "js/port/pld-reading.js"}}&amp;frv=832d4822a5c1c487">
 <script src="{{asset "js/port/reader-notes.js"}}&amp;frv=9010f4b1ae245e92"></script>  {{!-- editors' notices (owner 2026-10-09) --}}
 <script src="{{asset "js/port/reader-navigation.js"}}&amp;frv=3a7802469ecc1868"></script>
 <script src="{{asset "js/port/reader-source-outline.js"}}&amp;frv=e279535bb9854a04"></script>
@@ -70,7 +183,7 @@
       their notebook there; our CSP refuses the gstatic imports, so today it only
       logs three CSP errors per load and mislabels the notebook "sync
       unavailable". This drops the config while the window between the two files
-      is still ours. --}}<script src="{{asset "js/page/faith-port-read-nosync.js"}}&amp;frv=89212fc42325800a"></script><link rel="stylesheet" href="{{asset "css/port/fr-reading-system.css"}}&amp;frv=74b92debb2557057"><link rel="stylesheet" href="{{asset "built/faith-ask-workspace.min.css"}}&amp;frv=6245ada781de78e0">{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-ask.css"}}&amp;frv=0bd88e45efe779d0">{{/flip/new}}<script defer src="{{asset "js/port/ask-store.js"}}&amp;frv=adef8dbf17b627ad"></script><script src="{{asset "js/page/faith-ask-config.js"}}&amp;frv=ccd1c7702c51c000"></script><script defer src="{{asset "js/port/ask-workspace.js"}}&amp;frv=4097cdacb6681705"></script><script src="{{asset "js/port/research-data.js"}}&amp;frv=7a8a8dc3e166283a"></script><script src="{{asset "js/port/research-notebook.js"}}&amp;frv=c5faba0179c5d5db"></script>{{!-- site-navigation.js removed: it injects his Library/Authors/Scripture/Topics/Explore bar, and Mere Orthodoxy's own nav does that job now. --}}<script src="/assets/js/port/fr-noblob.js?v=nb1"></script>
+      is still ours. --}}<script src="{{asset "js/page/faith-port-read-nosync.js"}}&amp;frv=89212fc42325800a"></script><link rel="stylesheet" href="{{asset "css/port/fr-reading-system.css"}}&amp;frv=74b92debb2557057"><link rel="stylesheet" href="{{asset "built/faith-ask-workspace.min.css"}}&amp;frv=6245ada781de78e0">{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-ask.css"}}&amp;frv=0bd88e45efe779d0">{{/flip/new}}<script defer src="{{asset "js/port/ask-store.js"}}&amp;frv=adef8dbf17b627ad"></script><script src="{{asset "js/page/faith-ask-config.js"}}&amp;frv=ccd1c7702c51c000"></script><script defer src="{{asset "js/port/ask-workspace.js"}}&amp;frv=4097cdacb6681705"></script><script src="{{asset "js/port/research-data.js"}}&amp;frv=7a8a8dc3e166283a"></script><script src="{{asset "js/port/research-notebook.js"}}&amp;frv=c5faba0179c5d5db"></script>{{!-- site-navigation.js removed: it injects his Library/Authors/Scripture/Topics/Explore bar, and Mere Orthodoxy's own nav does that job now. --}}<script src="/assets/js/port/fr-noblob.js?v=nb1"></script>{{!-- The work's own data, asked for as soon as its address is known and the fetch wrappers above are in place. --}}<script src="{{asset "js/port/read.in02.js"}}&amp;frv=cd32bb847ff1519b"></script>
 {{!-- The Research rail, page first (2026-10-20 rail critique): one Save control, the page's folds counted and open, one fold mark,
      the Search and Ask tabs started from the work's own index, w to open or close it. Before the skin, which keeps its say. --}}
 <link rel="stylesheet" href="{{asset "css/port/research-rail.css"}}&amp;frv=2c8bae22f8382bec">
@@ -101,7 +214,6 @@
      lives in assets/css/faith-port-reader-skin.css and must stay the last
      stylesheet, because it restores values two of his own sheets
      overwrite. --}}
-<script src="{{asset "js/port/read.in02.js"}}&amp;frv=cd18adc0ade7b81e"></script>
 {{!-- THE RAIL, ABOVE THE TOOLBAR. Ian, 2026-09-23: "remove this [the
      ‹ Library link] and put the Navrail above the toolbar. It also stays
      pinned to the top on scroll." In flow under the masthead:
@@ -304,7 +416,7 @@
 <script src="{{asset "js/page/faith-port-read-title-head.js"}}&amp;frv=08f0f5af907183f2"></script>
 <script src="{{asset "js/page/faith-port-read-headings.js"}}&amp;frv=0b400e22d0748c3e"></script>
 <script src="{{asset "js/app-reader-early.js"}}&amp;frv=88b55ee4db06d0c5"></script>{{!-- phones start at the mockup's 16px; must precede reader-core.js --}}
-<script src="{{asset "js/port/reader-core.js"}}&amp;frv=2c47183af91f4403"></script>
+<script src="{{asset "js/port/reader-core.js"}}&amp;frv=f252ff768d3b24d6"></script>
 {{!-- reader-volumes.js: a work held in several volumes (Poole's Synopsis, Gerhard's Loci) steps from volume to volume, and to its
      other forms (facsimile, born-digital text), from a row under the title and the ends of the text; v1/volume-sets.json. After
      reader-core.js: it reads the same data base (BLOB) and the work being read (DATA). --}}
