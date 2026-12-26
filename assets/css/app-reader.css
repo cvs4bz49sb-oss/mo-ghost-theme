@@ -35,6 +35,16 @@
   html.frm-on .fr-sec-toggle,
   html.frm-on #reading .hanchor { display: none !important; }
 
+  /* ONE SCROLLER. #app is exactly one screen and #scroll moves inside it, but
+     the site still reserved room under the page for the year-end bar (body
+     padding) and the tab bar (.app-tabbar-space), so the page itself could
+     scroll by the height of both. A swipe that began on the header or a bar
+     pushed the whole reader up: text showed above the header, and the foot
+     of the screen stood blank once the bars had left. The text keeps that
+     room inside #scroll instead (#reading, below). */
+  html.frm-on body { padding-bottom: 0 !important; }
+  html.frm-on .app-tabbar-space { display: none !important; }
+
   /* ── Header (mockup .fr-head), inside the engine's toolbar ── */
   /* The toolbar box starts at the top of the screen and carries the site
      masthead's height as transparent padding, so the engine's measure of it
@@ -189,6 +199,27 @@
   .frm-dock svg { width: 20px; height: 20px; }
   .frm-head .frm-dock button[aria-pressed="true"] { color: var(--fhot); font-weight: 600; }
   .frm-head :focus-visible, .frm-sheet :focus-visible { outline: 2px solid var(--fhot); outline-offset: 2px; }
+  /* TARGETS (2026-12-21, measured at 390 x 844). Four controls of the head were under 44px: the page chip 45 x 24, "AI translated
+     from ..." 36 tall, the pager's arrows 36 wide by 40, and Library 40 tall. Each grows by an ::after, so the head is not a pixel
+     taller and nothing in it moves. NO CONTROL'S OWN BOX IS EVER TAKEN BY ANOTHER'S TARGET: "AI translated" and the arrows grow
+     only into the air of their own row (2px above the button, and the 4px between the row and the dock), never up into the line
+     where the chip sits; the chip grows 10px up and down over the text of its paragraph, and where it wraps under the author's name
+     the name is raised above it and keeps its whole box; below it the row's controls come later in the head and stay on top. A
+     disabled arrow grows nothing. */
+  html.frm-on .frm-head .frm-btn,
+  html.frm-on .frm-head .frm-loc,
+  html.frm-on .frm-head .frm-ai,
+  html.frm-on .frm-head .frm-pager button { position: relative; }
+  html.frm-on .frm-head .frm-btn::after,
+  html.frm-on .frm-head .frm-loc::after,
+  html.frm-on .frm-head .frm-ai::after,
+  html.frm-on .frm-head .frm-pager button::after { content: ""; position: absolute; }
+  html.frm-on .frm-head .frm-btn::after { inset: -2px 0; }
+  html.frm-on .frm-head .frm-loc::after { inset: -10px 0; }
+  html.frm-on .frm-head .frm-ai::after { inset: -2px 0 -6px; }
+  html.frm-on .frm-head .frm-pager button::after { inset: 0 -4px -4px; }
+  html.frm-on .frm-head .frm-pager button:disabled::after { content: none; }
+  html.frm-on .frm-head .frm-meta a { position: relative; z-index: 1; }
 
   /* ── The text (mockup .fr-text, .fr-pair, .fr-hd, .fr-chip) ── */
   /* fr-reading-system.css and the reader skin pin the phone gutters with !important. */
@@ -197,6 +228,8 @@
   /* The engine reads its body font from --fr-read-font; Sans and Legible set html[data-font] and keep theirs. */
   html.frm-on:not([data-font]) #app { --fr-read-font: var(--fserif); }
   html.frm-on:not(.no-app-tabbar) #app #scroll #reading { padding-bottom: calc(40px + var(--app-tabbar-h, 0px)); }
+  /* The last lines clear the year-end bar too, when it comes back over the end of a work. */
+  html.frm-on.has-eoy-bar:not(.has-mo-player):not(.frm-music-on) #app #scroll #reading { padding-bottom: calc(40px + var(--app-tabbar-h, 0px) + var(--eoy-bar-h, 0px)); }
   html.frm-on #reading section.folio::before {
     content: "p. " attr(data-page);
     display: inline-block;
