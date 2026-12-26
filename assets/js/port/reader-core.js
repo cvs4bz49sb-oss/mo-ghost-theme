@@ -1525,6 +1525,8 @@ function rememberReaderChoice(page,title='',id=null){
   const serial=(window.__readerNavSerial||0)+1;window.__readerNavSerial=serial;
   window.__readerRestoreSerial=(window.__readerRestoreSerial||0)+1;window.__readerPendingPosition=null;window.__readerSuspendedPosition=null;window.__readerNavigationSuspended=false;
   window.__readerChoice={page,title,id,serial};window.__frTgt=page;window.__frUserScrolled=false;document.getElementById('app')?.classList.remove('prelanding');
+  if(_arrivalPage!=null&&String(page)!==_arrivalPage)_arrivalPage=null;   // the reader has chosen another place since
+  if(!id)followAddress();
   return serial;
 }
 function frReaderBlockReference(hash){
@@ -1719,6 +1721,8 @@ window.__frNavigateReaderAnchor=href=>{
 // Real reading movement wins over arrival targets and late hydration corrections.
 (function(){const cancel=e=>{const sc=document.getElementById('scroll');if(!sc?.contains(e.target))return;cancelReaderNavigation();};
   document.addEventListener('wheel',cancel,{capture:true,passive:true});document.addEventListener('touchmove',cancel,{capture:true,passive:true});
+  // dragging the scroll bar is reading movement too: the press lands on the scroller itself, right of its content
+  document.addEventListener('mousedown',e=>{const sc=document.getElementById('scroll');if(sc&&e.target===sc&&e.offsetX>=sc.clientWidth)cancel(e);},true);
   document.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(e.key)&&!e.target.closest('input,textarea,select,[contenteditable]'))cancel(e);},true);
 })();
 // Citation and research anchors may resolve to a merged Flow row spanning several pages. Start
@@ -4732,7 +4736,29 @@ function pgDenom(){const ns=(DATA&&DATA.pages||[]).map(x=>+x.n).filter(Number.is
   if(ns.length>1&&ns.every((v,i)=>i===0||v>=ns[i-1])&&ns[ns.length-1]!==ns.length)
     return {txt:String(ns[ns.length-1]),tip:(DATA.pages.length)+" pages, numbered to "+ns[ns.length-1]};
   return {txt:String(DATA&&DATA.pages?DATA.pages.length:0),tip:""};}
-function setFolio(pg){if(!pg||cur===pg.n)return;cur=pg.n;syncReaderHeader(pg.n);try{if(window.__relFollow)window.__relFollow(pg.n);}catch(e){}{const pj=$("#pgJump");if(pj){if(document.activeElement!==pj)pj.value=pg.n;pj.min=DATA.pages[0].n;pj.max=DATA.pages[DATA.pages.length-1].n;}const pt=$("#pgTotal");if(pt){const _pd=pgDenom();pt.textContent="/ "+_pd.txt+(DATA.__loadRest?"+":"");pt.title=DATA.__loadRest?"Loading the rest of the volume…":_pd.tip;}}
+// THE ADDRESS FOLLOWS THE READING (2026-12-25). Scrolling on, or choosing an entry in the contents, changed the page shown in
+// the header but not the address, so a reader who then copied the link sent people to the page they had arrived on, not the
+// one they were reading. The address now names the page under the header, as the page box already made it do. It is replaced,
+// not pushed, so Back still leaves the work, and it waits for the scrolling to settle. The parameters that named the arrival
+// (?p=, section, heading, at, hl) go with it: some of them would win over the page on a reload.
+let _addressTimer=0,_arrivalPage=frReaderBlockReference(location.hash)?.page||(location.hash.length>1?null:new URLSearchParams(location.search).get('p'));
+function followAddress(){
+  clearTimeout(_addressTimer);
+  _addressTimer=setTimeout(()=>{
+    if(cur==null||window.__readerNavigationSuspended)return;
+    // a rebuild (late shards, a change of source) or a page turn is still placing the text: ask again when it is done
+    if(!window.__readerBuilt||window.__readerPendingPosition||Date.now()<(window.__folioLock||0)){followAddress();return;}
+    // only the reader's own movement or choice counts, never the text settling by itself
+    const choice=window.__readerChoice;
+    if(choice?(choice.id||String(choice.page)!==String(cur)):!window.__frUserScrolled)return;
+    // a link whose page has not been reached yet (scrolled while the volume was loading) keeps that page for a reload
+    if(_arrivalPage!=null&&(DATA.__loadRest||DATA.pages.some(p=>String(p.n)===_arrivalPage)))return;
+    if(String(frReaderBlockReference(location.hash)?.page)===String(cur))return;
+    try{const url=new URL(location.href);['p','section','heading','at','hl'].forEach(k=>url.searchParams.delete(k));
+      url.hash='b'+String(cur)+'-0';history.replaceState(history.state,'',url);}catch(_){/* the address stays as it was */}
+  },600);
+}
+function setFolio(pg){if(!pg||cur===pg.n)return;cur=pg.n;if(String(cur)===_arrivalPage)_arrivalPage=null;followAddress();syncReaderHeader(pg.n);try{if(window.__relFollow)window.__relFollow(pg.n);}catch(e){}{const pj=$("#pgJump");if(pj){if(document.activeElement!==pj)pj.value=pg.n;pj.min=DATA.pages[0].n;pj.max=DATA.pages[DATA.pages.length-1].n;}const pt=$("#pgTotal");if(pt){const _pd=pgDenom();pt.textContent="/ "+_pd.txt+(DATA.__loadRest?"+":"");pt.title=DATA.__loadRest?"Loading the rest of the volume…":_pd.tip;}}
   {const pl=$("#phLoc");if(pl){let _sv=SECMAP&&SECMAP[pg.n];
     if(!_sv&&SECMAP){const _ks=Object.keys(SECMAP).map(Number).filter(n2=>n2<=pg.n);if(_ks.length)_sv=SECMAP[Math.max(..._ks)];}
     const t=_sv?String(_sv).slice(0,90):"";
