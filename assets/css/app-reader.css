@@ -190,6 +190,56 @@
   .frm-head .frm-dock button[aria-pressed="true"] { color: var(--fhot); font-weight: 600; }
   .frm-head :focus-visible, .frm-sheet :focus-visible { outline: 2px solid var(--fhot); outline-offset: 2px; }
 
+  /* THE COMPACT HEADER (phones, 2026-12-21). The header took 221 to 288px before the first line of text: Library, the title, the
+     author, the pager and the dock each had a row. Now: the title on one line, then author, page and the AI notice, then the dock
+     with the page arrows at its two ends. Tapping the title shows it whole, with the original title and year. No markup moves, so
+     the two-screen layouts (duo.css) keep their own header. */
+  .frm-head [data-frm-full] svg { display: none; }
+}
+@media (max-width: 719px) {
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head { padding: 4px 20px 0; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-head-in { position: relative; display: flex; flex-wrap: wrap; align-items: center; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-row,
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-pager,
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-dock { display: contents; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-btn { position: absolute; left: -14px; top: 0; z-index: 1; width: 44px; height: 44px; min-height: 0; justify-content: center; font-size: 0; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-btn svg { width: 20px; height: 20px; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-h1 { order: 1; flex: 1 0 100%; box-sizing: border-box; min-width: 0; margin: 0; padding-left: 30px; font-size: 18px; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head [data-frm-full] { display: flex; align-items: center; gap: 4px; width: 100%; min-height: 36px; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head [data-frm-full] svg { display: block; width: 16px; height: 16px; color: var(--fmut); transform: rotate(90deg); }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head.frm-full [data-frm-full] svg { transform: rotate(-90deg); }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head [data-frm-title] { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-meta { order: 2; flex: 1 1 calc(100% - 110px); display: flex; align-items: center; min-width: 0; min-height: 32px; box-sizing: border-box; padding-left: 30px; font-size: 13px; line-height: 1.3; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-meta a { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-meta a[hidden],
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head [data-frm-orig] { display: none; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-loc { flex: none; margin-left: 8px; min-height: 24px; white-space: nowrap; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-loc::after { content: attr(data-total); }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-loc[hidden] { display: none; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-saved { flex: none; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-page,
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-ai-from { display: none; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-ai { order: 3; flex: none; min-height: 32px; margin-left: 10px; white-space: nowrap; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-dock button,
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-pager button { flex: 1 1 40px; min-width: 0; min-height: 48px; border-radius: 0; border-top: 1px solid var(--border, var(--fbor)); }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-head-in::before { content: ""; order: 4; flex: 1 0 100%; height: 0; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-dock button { order: 6; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head [data-frm-prev] { order: 5; margin-left: -20px; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head [data-frm-next] { order: 7; margin-right: -20px; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-resume { order: 8; flex: 1 0 calc(100% + 40px); box-sizing: border-box; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head.frm-full [data-frm-title] { padding: 6px 0; white-space: normal; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head.frm-full .frm-meta { display: block; padding-bottom: 6px; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head.frm-full [data-frm-orig] { display: inline; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head.frm-full .frm-loc { margin: 4px 6px 0 0; }
+  /* The controls at the foot instead (html.frm-foot): the arrows close the title's line and the header is two lines. */
+  html.frm-on.frm-foot:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head { padding-bottom: 4px; }
+  html.frm-on.frm-foot:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-head-in::before { content: none; }
+  html.frm-on.frm-foot:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-h1 { flex: 1 1 calc(100% - 88px); }
+  html.frm-on.frm-foot:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-pager button { order: 1; flex: 0 0 40px; min-height: 36px; margin: 0; border: 0; }
+  html.frm-on.frm-foot:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head [data-frm-next] { margin-right: -8px; }
+}
+@media (max-width: 840px) {
+
   /* ── The text (mockup .fr-text, .fr-pair, .fr-hd, .fr-chip) ── */
   /* fr-reading-system.css and the reader skin pin the phone gutters with !important. */
   html.frm-on #app #scroll #reading { padding: 14px 20px 40px; padding-inline: 20px !important; line-height: 1.65; }
