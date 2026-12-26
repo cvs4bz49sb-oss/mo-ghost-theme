@@ -223,7 +223,20 @@
     .observe(bar, { childList: true });
   document.documentElement.classList.add("frm-on");
 
-  var q = function (sel) { return head.querySelector(sel); };
+  /* THE READING CONTROLS AT THE FOOT (Stiven, 2026-12-21). On a phone the dock takes the place of the site's tab bar while a work
+     is open, as tablet.css already hides that bar in the reader; the tabs come back with the site menu. It is moved out of the
+     header because the engine's toolbar slides away by a transform, and a fixed bar inside it would ride up with it.
+     Above 719px it stands in the header as before. */
+  const dock = head.querySelector(".frm-dock");
+  const placeDock = function () {
+    if (mq.matches) document.body.appendChild(dock);
+    else head.querySelector(".frm-head-in").insertBefore(dock, head.querySelector("[data-frm-resume]"));
+    document.documentElement.classList.toggle("frm-foot", mq.matches);
+  };
+  placeDock();
+  mq.addEventListener("change", placeDock);
+
+  var q = function (sel) { return head.querySelector(sel) || dock.querySelector(sel); };
 
   function paintHead() {
     var t = text(byId("h1"));
@@ -554,7 +567,7 @@
     sheetTop();
     wrap.hidden = false;
     document.documentElement.classList.add("frm-sheet-open");
-    head.querySelectorAll(".frm-dock [data-frm-open]").forEach(function (d) {
+    dock.querySelectorAll("[data-frm-open]").forEach(function (d) {
       d.setAttribute("aria-pressed", String(d.getAttribute("data-frm-open") === key));
     });
     var cur = panel.querySelector(".frm-toc .on");
@@ -568,17 +581,19 @@
     fxHome();
     openKey = null;
     document.documentElement.classList.remove("frm-sheet-open");
-    head.querySelectorAll(".frm-dock [data-frm-open]").forEach(function (d) { d.setAttribute("aria-pressed", "false"); });
+    dock.querySelectorAll("[data-frm-open]").forEach(function (d) { d.setAttribute("aria-pressed", "false"); });
     if (opener && opener.focus) opener.focus({ preventScroll: true });
     opener = null;
   }
 
-  head.addEventListener("click", function (e) {
+  const onOpen = function (e) {
     var t = e.target.closest("[data-frm-open]");
     if (!t) return;
     var key = t.getAttribute("data-frm-open");
     if (openKey === key) shut(); else open(key, t);
-  });
+  };
+  head.addEventListener("click", onOpen);
+  dock.addEventListener("click", function (e) { if (!head.contains(dock)) onOpen(e); });
 
   wrap.addEventListener("click", function (e) {
     if (e.target.closest(".frm-scrim") || e.target.closest("[data-frm-close]")) { shut(); return; }
