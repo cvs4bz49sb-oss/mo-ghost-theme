@@ -305,7 +305,7 @@
       // this work's own place for the chapter not verified (a Gloss head whose label the checks could not confirm): said on the place
       const own = [e.gloss, ...(e.comm || [])].find((x) => x && x[0] === slug);
       const unsure = own && own[3] === false ? ` <span class="wh-how">place not verified</span>` : "";
-      return `<li><span class="wh-canon-place">${esc(a)}${e.inc ? ` · <i>${esc(e.inc)}</i>` : ""}${from ? ` <span class="wh-how">continues from ${esc(where(from))}</span>` : ""}${unsure}</span>${links.map((l) => `<span class="wh-canon-link">${l}</span>`).join("")}</li>`;
+      return `<li><span class="wh-canon-place">${esc(a)}${e.inc ? ` · <span class="wh-how">${esc(e.inc)}</span>` : ""}${from ? ` <span class="wh-how">continues from ${esc(where(from))}</span>` : ""}${unsure}</span>${links.map((l) => `<span class="wh-canon-link">${l}</span>`).join("")}</li>`;
     };
     // the guide to the canon law (12-19, owner: the guide on both sites): its own page here (/canon-law), the guides' route on Mere
     // Orthodoxy; this fold's code runs on both sites, and READ tells them apart

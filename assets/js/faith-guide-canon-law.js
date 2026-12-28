@@ -20,7 +20,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const css = (n, el = ROOT) => getComputedStyle(el).getPropertyValue(n).trim();
   const esc = (s) => String(s).replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
-  const ital = (s) => s.replace(/_(.+?)_/g, '<i>$1</i>');
+  const ital = (s) => s.replace(/_(.+?)_/g, '<span class="cg-t">$1</span>');
   const fmt = (n) => Number(n).toLocaleString('en-US');
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -102,7 +102,7 @@
     stages.push(`<li class="cc"><span class="cd">1582</span><b class="cn">Corpus iuris canonici, Rome</b><span class="cx">Gregory XIII's correctores Romani printed the six collections with the Ordinary Gloss: the Editio Romana. The library holds all three of its volumes: I, the Decretum; II, the Decretals; III, the Sext, the Clementines and the Extravagantes.</span><span class="cbig"><b>${fmt(D.num.law)}</b>chapters in all</span><span style="font-size:0.86rem">Open the Gloss: ${ext(D.glossI, 1, 'vol. I')} · ${ext(D.glossII, 1, 'vol. II')} · ${ext(D.glossIII, 1, 'vol. III')}</span></li>`);
     cards.innerHTML = stages.join('');
     const lis = [...cards.children];
-    $('#cg-collNote').textContent = `The thicker the volume, the more chapters. Our text of the law is Friedberg's edition, Leipzig 1879 to 1881. Open any volume to read it.`;
+    $('#cg-collNote').textContent = `The thicker the volume, the more chapters. The text of the law is Friedberg's edition, Leipzig 1879 to 1881. Open any volume to read it.`;
     const PS = [0.04, 0.16, 0.28, 0.4, 0.52, 0.64, 0.78], YS = C.map((c) => c.y).concat(1582);
     function yearAt(p) { const kp = [0, ...PS], ky = [Y0, ...YS]; for (let i = 1; i < kp.length; i++) if (p <= kp[i]) return ky[i - 1] + (ky[i] - ky[i - 1]) * (p - kp[i - 1]) / (kp[i] - kp[i - 1]); return 1582; }
     function size() { const avail = Math.max(200, box.clientWidth - 24 - 12 * 5), tot = vols.reduce((s, v) => s + +v.dataset.w, 0), k = Math.min(1, avail / tot);
@@ -167,11 +167,11 @@
     const c = D.cite, dec = $('#cg-decode'), wit = $('#cg-witness');
     dec.innerHTML = [
       ['<span class="k1">X</span>', 'The Liber Extra', 'the Decretals of Gregory IX, 1234'],
-      ['<span class="k2">2.1</span>', `Book 2, title 1: <i>${esc(c.tla)}</i>`, esc(c.ten)],
-      ['<span class="k3">13</span>', `Chapter 13: <i>${esc(c.inc)}</i>`, `Innocent III to the prelates of France. ${esc(c.en)}`]]
+      ['<span class="k2">2.1</span>', `Book 2, title 1: <span class="cg-t">${esc(c.tla)}</span>`, esc(c.ten)],
+      ['<span class="k3">13</span>', `Chapter 13: <span class="cg-t">${esc(c.inc)}</span>`, `Innocent III to the prelates of France. ${esc(c.en)}`]]
       .map(([k, b, s]) => `<li>${k}<span><b style="font-weight:600">${b}</b><small>${s}</small></span></li>`).join('');
     wit.innerHTML = `${c.wit.map((w) => `<li><q>${esc(w.text)}</q> · ${esc(w.who)}, ${ext(w.slug, w.page, `page ${w.page}`)}<br><span class="small">${esc(w.dir)}</span></li>`).join('') 
-      }<li>The Gloss cites Gratian the same way. On the page above, <q>${esc(c.gr.text)}</q> is causa 14, question 6, the chapter that begins <i>${esc(c.gr.open)}</i>: ${esc(c.gr.addr)}.${c.gr.gloss && c.gr.gloss[0] ? ` The Ordinary Gloss on that chapter is in the library too, in volume I, ${ext(c.gr.gloss[0], c.gr.gloss[1], `page ${c.gr.gloss[1]}`)}.` : ''} <button type="button" id="cg-openGr">Open ${esc(c.gr.addr)}</button></li>`;
+      }<li>The Gloss cites Gratian the same way. On the page above, <q>${esc(c.gr.text)}</q> is causa 14, question 6, the chapter that begins <span class="cg-t">${esc(c.gr.open)}</span>: ${esc(c.gr.addr)}.${c.gr.gloss && c.gr.gloss[0] ? ` The Ordinary Gloss on that chapter is in the library too, in volume I, ${ext(c.gr.gloss[0], c.gr.gloss[1], `page ${c.gr.gloss[1]}`)}.` : ''} <button type="button" id="cg-openGr">Open ${esc(c.gr.addr)}</button></li>`;
     $('#cg-openGr').addEventListener('click', () => { $('#cg-ref').value = c.gr.addr; openRef(); $('#cg-s-open').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
     const parts = [...document.querySelectorAll('#cg-spec .part small')], decs = [...dec.children], med = $('#cg-medieval'), wits = [...wit.children], spec = $('#cg-spec');
     function render(p) {
@@ -213,7 +213,7 @@
   }
   function titleKey(k) { const m = k.match(/^((?:X|VI|Clem\.|Extrav\. comm\.) \d+\.\d+)\./) || k.match(/^(Extrav\. Jo\. XXII \d+)\./) || k.match(/^(C\.\d+ q\.\d+) c\./) || k.match(/^((?:De (?:cons|pen)\. )?D\.\d+) c\./); return m ? m[1] : null; }
   function describe(k) {
-    const tn = (t) => { const n = L.t[t]; return n ? `: <i>${esc(n[0])}</i>${n[1] ? ` (${esc(n[1])})` : ''}` : ''; };
+    const tn = (t) => { const n = L.t[t]; return n ? `: <span class="cg-t">${esc(n[0])}</span>${n[1] ? ` (${esc(n[1])})` : ''}` : ''; };
     let m;
     if ((m = k.match(/^(X|VI|Clem\.|Extrav\. comm\.) (\d+)\.(\d+)(?:\.(\d+|un\.))?$/))) return [COLLNAME[m[1]], `book ${m[2]}`, `title ${m[3]}${tn(`${m[1]} ${m[2]}.${m[3]}`)}`, m[4] ? (m[4] === 'un.' ? 'its only chapter' : `chapter ${m[4]}`) : ''];
     if ((m = k.match(/^Extrav\. Jo\. XXII (\d+)(?:\.(\d+|un\.))?$/))) return ['Extravagantes of John XXII', `title ${m[1]}${tn(`Extrav. Jo. XXII ${m[1]}`)}`, m[2] ? (m[2] === 'un.' ? 'its only chapter' : `chapter ${m[2]}`) : ''];
@@ -286,7 +286,7 @@
     const nGl = node('c', `<small>The Ordinary Gloss · at the chapter</small><b>Rome 1582, vol. II</b>, page ${Wd.gloss[1]}`, READ(Wd.gloss[0], Wd.gloss[1]));
     const nC = Wd.comm.map(([s, p, who, what]) => node('t', `<small>${esc(who)}</small><b>${esc(what)}</b>, page ${p}`, READ(s, p)));
     const hub = document.createElement('div'); hub.className = 'hub'; hub.innerHTML = `<b>${esc(Wd.addr)}</b><span>Novit</span>`; box.appendChild(hub);
-    const rlab = document.createElement('div'); rlab.className = 'ringlab'; rlab.innerHTML = `At the title ${esc(Wd.title)}, <i>${esc(Wd.tla)}</i>`; box.appendChild(rlab);
+    const rlab = document.createElement('div'); rlab.className = 'ringlab'; rlab.innerHTML = `At the title ${esc(Wd.title)}, <span class="cg-t">${esc(Wd.tla)}</span>`; box.appendChild(rlab);
     const seq = [nLaw, nGl, null, ...nC]; // the law, the Gloss, then the title, then the five commentaries
     let wires = [], ringEls = [], P = 1, wide = true;
     function layout() {

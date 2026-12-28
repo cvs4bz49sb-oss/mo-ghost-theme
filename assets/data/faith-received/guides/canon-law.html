@@ -29,7 +29,7 @@
 .tg-can .hero .facts b { display: block; font: 400 2.1rem/1 var(--display); color: var(--gilt); font-variant-numeric: lining-nums tabular-nums; }
 .tg-can .hero .facts span { font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--night-muted); }
 .tg-can .hero .scroll { margin: 14px 0 0; font-size: 0.82rem; color: var(--night-muted); letter-spacing: 0.06em; }
-.tg-can .hero .scroll i { display: inline-block; animation: can-nudge 1.8s ease-in-out infinite; font-style: normal; }
+.tg-can .hero .scroll span { display: inline-block; animation: can-nudge 1.8s ease-in-out infinite; font-style: normal; }
 @keyframes can-nudge { 50% { transform: translateY(4px); } }
 /* scenes */
 .tg-can .scene { position: relative; min-height: calc(100vh - var(--tg-pin, 0px) - var(--tg-pin, 0px)); display: grid; align-content: center; padding-block: 40px; }
@@ -196,7 +196,7 @@
 .tg-can .hub { position: absolute; width: 104px; height: 104px; margin: -52px 0 0 -52px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--gilt) 55%, transparent); background: var(--night); color: var(--night-ink); display: grid; place-content: center; text-align: center; box-shadow: 0 10px 26px rgba(0,0,0,0.22); }
 .tg-can .hub b { font: 1.3rem/1.1 var(--display); color: var(--gilt); } .tg-can .hub span { font: italic 1rem var(--display); }
 .tg-can .ringlab { position: absolute; font-size: 0.84rem; color: var(--muted); opacity: 0; white-space: nowrap; background: var(--card); border: 1px dashed var(--gilt); border-radius: 4px; padding: 4px 10px; }
-.tg-can .ringlab i { color: var(--ink); }
+.tg-can .ringlab span { color: var(--ink); }
 /* chapter six: the shelf */
 .tg-can .shelfhead .big { margin-top: 4px; }
 .tg-can .groups { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px 22px; margin-top: 18px; }
@@ -280,7 +280,7 @@
   .tg-can .cov th:first-child { width: 36%; } .tg-can .cov td a { font-size: 0.92rem; } .tg-can .cov .hide-s { display: none; } .tg-can .cov .l { display: none; } .tg-can .cov .s { display: inline; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tg-can .hero .scroll i { animation: none; } .tg-can .steps li, .tg-can .lrow, .tg-can .glab { transition: none; }
+  .tg-can .hero .scroll span { animation: none; } .tg-can .steps li, .tg-can .lrow, .tg-can .glab { transition: none; }
   .tg-can .vol, .tg-can .spine, .tg-can .set, .tg-can .band, .tg-can .track .pt, .tg-can .axis .mk { transition: none !important; }
   .tg-can .leaders path.new { animation: none; }
 }
@@ -309,11 +309,11 @@ main.tfr-guide-page [data-guide-root].tg-can.tfr-guide-skinned .hero .wrap { pad
 <section class="hero" aria-labelledby="cg-h1"><canvas id="cg-rain" aria-hidden="true"></canvas>
   <div class="wrap gut">
     <p class="kick"><a href="/the-faith-received/">The Faith Received</a> · <a href="/the-faith-received/guide/">Guides to the shelves</a></p>
-    <h1 id="cg-h1">The <em>Law</em> of the Church</h1>
+    <h1 id="cg-h1">The Law of the Church</h1>
     <p class="by"><b>Corpus iuris canonici</b> · the law, the Ordinary Gloss and the commentators</p>
     <p class="lede">The six collections of medieval canon law, from Gratian's Decretum to the Extravagantes, read beside the Ordinary Gloss of the Rome edition of 1582 and the commentators who taught them. Every chapter opens at its page, with the Gloss and the commentators beside it where the library holds them.</p>
     <ul class="facts" id="cg-facts"></ul>
-    <p class="scroll">Scroll to open the law <i>↓</i></p>
+    <p class="scroll">Scroll to begin <span aria-hidden="true">↓</span></p>
   </div>
 </section>
 
@@ -361,7 +361,7 @@ main.tfr-guide-page [data-guide-root].tg-can.tfr-guide-skinned .hero .wrap { pad
     <div class="medieval" id="cg-medieval">
       <p class="eyebrow" style="margin:0">The same chapter, as the medieval jurists cited it</p>
       <p class="mform"><span class="k1">Extra</span>, <span class="k2">de iudiciis</span>, <span class="k3">c. Novit</span></p>
-      <p class="small" style="margin:0">No numbers: the collection, the title by its name, the chapter by its first word. Our texts cite it so:</p>
+      <p class="small" style="margin:0">No numbers: the collection, the title by its name, the chapter by its first word. The library’s texts cite it this way:</p>
     </div>
     <ul class="witness" id="cg-witness"></ul>
   </div>
