@@ -305,6 +305,8 @@
 <script src="{{asset "js/page/faith-port-read-headings.js"}}&amp;frv=0b400e22d0748c3e"></script>
 {{!-- The language that is switched off is marked aria-hidden: on pages off the screen the display:none that hides it is not applied yet, so assistive technology read it anyway. Before reader-core.js, which draws the rows. --}}
 <script src="{{asset "js/faith-reader-hidden-lane.js"}}&amp;frv=a87d1846dcb9ef5c"></script>
+{{!-- "Load the whole book", on a work of 400 pages or more: the reader draws such a work a stretch at a time as it scrolls, and a program that reads aloud without scrolling came to an end at page 50. --}}
+<script src="{{asset "js/faith-reader-whole-book.js"}}&amp;frv=61bc06ab7ad847d4"></script>
 <script src="{{asset "js/app-reader-early.js"}}&amp;frv=88b55ee4db06d0c5"></script>{{!-- phones start at the mockup's 16px; must precede reader-core.js --}}
 <script src="{{asset "js/port/reader-core.js"}}&amp;frv=2c47183af91f4403"></script>
 {{!-- reader-volumes.js: a work held in several volumes (Poole's Synopsis, Gerhard's Loci) steps from volume to volume, and to its
