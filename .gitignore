@@ -32,3 +32,6 @@ assets/js/.wrangler/
 # from the corpus text. Tens of megabytes; belongs on the CDN, never
 # in the theme zip.
 data/scripture/
+
+# Written by Deploy Ghost Theme on each run, never committed.
+assets/data/deploy.json
