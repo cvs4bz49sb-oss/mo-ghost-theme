@@ -29,6 +29,29 @@
     return metas.get(slug);
   }
 
+  /* THE COUNCILS ARE CITED BY THE COLUMN (2026-12-26): Mansi's pages are filed by the number of the scan and his claims and citations name the
+   * printed column; meta.cols says which stands where. The table is the reader's own (reader_shell.html, with the explanation; a test,
+   * mansi-columns.test.cjs, holds the two together). A number with a leading zero is a page of the scan. */
+  function frColumnTable(T){
+    const seen=new Map();
+    // every page that bears the number, the one meant first
+    const places=n=>{const out=[];for(const [c,p,k,s,own] of T)if(n>=c&&n<c+k*s){const page=p+Math.floor((n-c)/s);if(!out.some(x=>x.page===page))out.push({page,own:!!own});}return out;};
+    // a column whose mark is wanting stands on the page of the nearest one below it
+    const below=n=>{let end=0,page=null;for(const [c,p,k,s,own] of T){const last=c+k*s-1;if(!own&&last<n&&last>end){end=last;page=p+k-1;}}return page;};
+    const columns=pg=>{const n=Number(pg);if(!seen.has(n)){const set=new Set();for(const [c,p,k,s,own] of T)if(!own&&n>=p&&n<p+k)for(let i=0;i<s;i++)set.add(c+(n-p)*s+i);seen.set(n,[...set].sort((a,b)=>a-b));}return seen.get(n);};
+    // "601", "col. 601", "cols. 601-602": the page of that column; "0317", "p. 317": that page of the scan
+    const page=v=>{const s=String(v??'').trim(),scan=/^(?:0+|p(?:age|p?\.)?\s*)0*(\d+)$/i.exec(s);if(scan)return Number(scan[1]);
+      const m=/^(?:cols?\.?\s*)?(\d+)(?:\s*[-\u2013]\s*\d+)?$/i.exec(s);if(!m)return null;
+      const at=places(Number(m[1]));return at.length?at[0].page:below(Number(m[1]));};
+    // the numbers the library's data can file a page under
+    const keys=pg=>{const n=Number(pg),c=columns(n).map(String);return !c.length||T.some(([,p,k,,own])=>own&&n>=p&&n<p+k)?[...c,String(n)]:c;};
+    const label=pg=>{const c=columns(pg);return !c.length?'p. '+Number(pg):c.length===1?'col. '+c[0]:'cols. '+(c[c.length-1]-c[0]===c.length-1?c[0]+'\u2013'+c[c.length-1]:c.join(', '));};
+    const last=()=>{let end=null,at=-1;for(const [c,p,k,s,own] of T)if(!own&&p+k-1>at){at=p+k-1;end=c+k*s-1;}return end;};
+    return {places,columns,page,keys,label,last};
+  }
+  const tables = new Map();
+  const tableOf = (slug, m) => { if (!m || !Array.isArray(m.cols) || !m.cols.length) return null; if (!tables.has(slug)) tables.set(slug, frColumnTable(m.cols)); return tables.get(slug); };
+
   // ── the TEI: page n → its blocks ({t, h}) ──────────────────────────────────────────────────────────────────────────
   const BLOCK = new Set(["p", "head", "item", "l", "label", "ab", "quote", "trailer", "byline", "dateline", "salute", "signed", "closer", "opener"]);
   const SKIP = new Set(["note", "fw", "teiHeader", "figDesc"]);
@@ -129,9 +152,12 @@
   const SRC = { la: "Latin", grc: "Greek", fr: "French", de: "German", nl: "Dutch" };
 
   async function fill(box, o) {
-    const slug = o.slug, n = num(o.page);
+    const slug = o.slug;
+    let n = num(o.page);
     if (!slug || !Number.isFinite(n)) return false;
-    const m = await meta(slug);
+    const m = await meta(slug), cols = tableOf(slug, m);
+    if (cols && cols.page(o.page) != null) n = cols.page(o.page);
+    const say = (k) => (cols ? cols.label(k) : `p. ${k}`);
     if (!m || !(m.has_tei || m.has_pages || m.shards || m.single)) return false;
     const srcName = SRC[m.src_lang] || "Latin";
     const both = !m.en_only;
@@ -166,7 +192,9 @@
         if (cols.some((c) => c && c.length)) rows.push({ k, cols });
       }
       if (token !== drawing) return;
-      spanEl.textContent = rows.length > 1 ? `pp. ${rows[0].k}–${rows[rows.length - 1].k}` : `p. ${n}`;
+      const span = cols && rows.length > 1 ? [cols.columns(rows[0].k), cols.columns(rows[rows.length - 1].k)] : null;
+      spanEl.textContent = span && span.every((c) => c.length) ? `cols. ${span[0][0]}–${span[1][span[1].length - 1]}`
+        : rows.length > 1 ? `pp. ${rows[0].k}–${rows[rows.length - 1].k}` : say(n);
       const col = (blocks, l, cited) => {
         const lang = l === "en" ? "en" : (m.src_lang || "la");
         const body = (blocks || []).map((b) => (b.h ? `<h5>${cited ? marked(b.t, o.hl) : esc(b.t)}</h5>` : `<p>${cited ? marked(b.t, o.hl) : esc(b.t)}</p>`)).join("");
@@ -175,7 +203,7 @@
       pagesEl.innerHTML = rows.map(({ k, cols }) => {
         const cited = k === n;
         const body = cols.length > 1 ? `<div class="pw-two">${col(cols[0], "en", cited)}${col(cols[1], "src", cited)}</div>` : col(cols[0], lanes[0], cited);
-        return `<section class="pw-page${cited ? " pw-cited" : ""}" data-n="${k}"><h4>p. ${k}${cited ? " <span>cited</span>" : ""}</h4>${body}</section>`;
+        return `<section class="pw-page${cited ? " pw-cited" : ""}" data-n="${k}"><h4>${say(k)}${cited ? " <span>cited</span>" : ""}</h4>${body}</section>`;
       }).join("");
       // the cited passage (or page) in view; after "Earlier page" the new first page, after "Later page" the new last
       const to = (el, pad) => { if (el) pagesEl.scrollTop += el.getBoundingClientRect().top - pagesEl.getBoundingClientRect().top - pad; };
@@ -196,5 +224,8 @@
     return true;
   }
 
-  root.FRPageWindow = { fill, teiPages };
+  // a page as the work is cited, for a caller's own heading
+  const say = (slug, page) => meta(slug).then((m) => { const t = tableOf(slug, m); return t && t.page(page) != null ? t.label(t.page(page)) : ""; });
+
+  root.FRPageWindow = { fill, teiPages, say, columnTable: frColumnTable };
 })(typeof window === "undefined" ? globalThis : window);

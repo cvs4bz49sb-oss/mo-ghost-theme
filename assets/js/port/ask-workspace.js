@@ -76,6 +76,9 @@
      match is by prefix: a short quote is still found whole. Re-apply when
      re-vendoring. The reader PATH is no longer patched here: it comes
      from CFG.readPath, which faith-ask-config.js sets. */
+  // the councils (Mansi) are cited by the printed column; a number with a leading zero is a page of the scan
+  const COUNCILS = /^mansi-sacrorum-conciliorum-collectio-(?!(?:27|28|29|30|31|32)$)/, scanPage = (slug,page) => /^mansi-/.test(String(slug||''))&&/^0+\d/.test(String(page??'').trim());
+  const pageName = (slug,page) => (COUNCILS.test(String(slug||''))&&!scanPage(slug,page)?'col. ':'p. ')+(scanPage(slug,page)?Number(page):page);
   const readURL = (slug,page,quote) => CFG.readPath+'?w='+encodeURIComponent(slug)+(quote?'&hl='+encodeURIComponent(String(quote).slice(0,300)):'')+(page == null || page === '' ? '' : '#b'+encodeURIComponent(String(page).split(/[–—,]|(?<=\d)-(?=\d)/)[0].trim())+'-0');
   function safeURL(value) { if(typeof value!=='string'||!value.trim())return ''; try { const u = new URL(value, location.origin); return ['http:','https:'].includes(u.protocol) ? u.href : ''; } catch (_) { return ''; } }
   let catalog = [], catalogBySlug = new Map(), catalogRevision = 0, catalogPromise, conversations = [], current = null, panel, port, worker, initPromise, renderTimer, draftTimer;
@@ -190,12 +193,12 @@
     return m ? m[1].replace(/\s+/g, ' ').trim() : '';
   }
 
-  function sourceHref(s){return safeURL(s.link)||(typeof s.slug==='string'&&s.slug.trim()?readURL(s.slug,s.page,s.quote):'');}
+  function sourceHref(s){return (scanPage(s.slug,s.page)?'':safeURL(s.link))||(typeof s.slug==='string'&&s.slug.trim()?readURL(s.slug,s.page,s.quote):'');}
   function sourceVisitURL(href,id=current){const u=new URL(href,location.origin);if(id&&u.origin===location.origin&&/^\/read(?:[/.]|$)/.test(u.pathname))u.searchParams.set('ask_chat',id);return localURL(u.href);}
   function sourceAttributes(href){return ' href="'+esc(sourceVisitURL(href))+'" target="_blank" rel="noopener noreferrer"';}
   function sourceCard(s){
     const href=sourceHref(s),tag=href?'a':'div';
-    const cite=s.cit||s.cite||(s.page!=null?'p. '+s.page:href?'Read passage':'Source location unavailable');
+    const cite=s.cit||s.cite||(s.page!=null?pageName(s.slug,s.page):href?'Read passage':'Source location unavailable');
     return '<div class="fra-source-row"><'+tag+(href?sourceAttributes(href)+' aria-label="Open source in a new tab: '+esc((s.author?s.author+' · ':'')+titleOf(s)+' · '+cite)+'"':'')+' class="fra-source"><span>'+(s.author?'<span class="fra-source-author">'+esc(s.author)+'</span>':'')+'<strong class="fra-source-name">'+esc(titleOf(s))+'</strong>'+(s.quote?'<q class="fra-source-quote">'+esc(s.quote)+'</q>':'')+'</span><small>'+esc(cite)+(href?' ↗':'')+'</small></'+tag+'>'+(href?'<button class="fra-source-preview" data-preview-source="'+esc(href)+'" data-preview-title="'+esc(titleOf(s))+'">Read here</button>':'')+'</div>';
   }
   // Ask interface patterns adapted to the existing engine. No simulated activity.
@@ -264,8 +267,9 @@ function checkHTML(t){
   const citePop={el:null,timer:0,hide:0,for:null,seq:0},pageFiles=new Map();
   function pageFile(url){if(!pageFiles.has(url))pageFiles.set(url,fetch(url).then(r=>r.ok?r.json():null).catch(()=>null));return pageFiles.get(url);}
   async function pageTexts(slug,page){
-    const n=parseInt(String(page).replace(/^0+(?=\d)/,''),10);if(!slug||!Number.isFinite(n))return null;
+    let n=parseInt(String(page).replace(/^0+(?=\d)/,''),10);if(!slug||!Number.isFinite(n))return null;
     const base=BASE+'/v1/works/'+encodeURIComponent(slug)+'/',meta=await pageFile(base+'meta.json');
+    if(meta&&Array.isArray(meta.cols)&&!scanPage(slug,page))n=(meta.cols||[]).reduce((at,[c,p,k,s])=>at!=null||n<c||n>=c+k*s?at:p+Math.floor((n-c)/s),null)??n;   // the page of the scan that holds the column
     const shard=meta&&(meta.shards||[]).find(x=>n>=+x.from&&n<=+x.to);if(!shard)return null;
     const data=await pageFile(base+shard.file),pg=data&&(data.pages||[]).find(x=>+x.n===n);
     return pg?{la:String(pg.la||''),en:String(pg.en||'')}:null;
@@ -406,7 +410,7 @@ function checkHTML(t){
       if(!s){const w=catalogBySlug.get(slug);if(!w)return hold('<span class="fra-unverified-cite" title="This reference was not supplied with the answer">Unverified reference</span>');const href=readURL(slug,page,quoteBefore(whole,at));return hold('<a class="fra-cite fra-cite-unsent"'+sourceAttributes(href)+' data-w="'+esc(slug)+'" data-p="'+esc(String(page))+'" title="Open in a new tab: '+esc((w.author?w.author+' · ':'')+(w.title||slug))+'. This page was not among the passages sent with the answer, so check it against the claim.">'+esc('p. '+page)+'</a>');}
       // MereO delta (see quoteBefore above): the words just quoted become ?hl=.
       const said = s.quote || quoteBefore(whole, at);
-      return hold('<a class="fra-cite"'+sourceAttributes(sourceHref({...s,quote:said}))+' data-w="'+esc(s.slug)+'" data-p="'+esc(String(s.page))+'" title="Open source in a new tab: '+esc((s.author?s.author+' · ':'')+titleOf(s))+'">'+esc(s.cit || s.cite || ('p. '+page))+'</a>');
+      return hold('<a class="fra-cite"'+sourceAttributes(sourceHref({...s,quote:said}))+' data-w="'+esc(s.slug)+'" data-p="'+esc(String(s.page))+'" title="Open source in a new tab: '+esc((s.author?s.author+' · ':'')+titleOf(s))+'">'+esc(s.cit || s.cite || pageName(s.slug,s.page??page))+'</a>');
     });
     // MereO delta (see quoteBefore above): ?hl= here too, so a bare [PL 32:659]
     // chip opens the column at the sentence the answer just quoted.

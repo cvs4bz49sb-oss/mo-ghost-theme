@@ -69,8 +69,10 @@
     const t = ($("h1") || {}).textContent || "";
     const a = ($("reader-author") || {}).textContent || "";
     const v = ($("reader-volume") || {}).textContent || "";
-    const page = ($("pgJump") || {}).value || "";
-    return { title: t.trim(), author: a.trim(), volume: v.trim(), page: page.trim() };
+    const box = (($("pgJump") || {}).value || "").trim();
+    // the councils' page box holds the printed column (FRColumns): here, the page it stands on, as the reader files its pages
+    const C = window.FRColumns, page = C && C.on() && box ? String(C.page(box) ?? box) : box;
+    return { title: t.trim(), author: a.trim(), volume: v.trim(), page };
   }
 
   // Migne's volumes are cited by column (corpus owner 2026-09-25: a reader was handed "PL 158, p. 489" and took PL 158
@@ -86,6 +88,12 @@
   // words'.
   function locator(volume, first, last) {
     if (!first) return "";
+    // a page of the councils holds two columns: from the first page's first column to the last page's last
+    const C = window.FRColumns;
+    if (C && C.on()) {
+      const from = C.columns(first), to = C.columns(last || first);
+      return from.length && to.length && from[0] !== to[to.length - 1] ? `cols. ${from[0]}–${to[to.length - 1]}` : C.label(first);
+    }
     const unit = unitOf(volume);
     if (!last || String(last) === String(first)) return `${unit} ${first}`;
     return `${unit === "col." ? "cols." : "pp."} ${first}–${last}`;
@@ -116,6 +124,7 @@
         // range below still applies
         const note = window.__frCite(page, url || "", lane === "orig" ? "orig" : "en", end);
         if (note && end === page) return note;
+        if (note && window.FRColumns && window.FRColumns.on()) return note.replace(window.FRColumns.label(page), locator(w.volume, page, end));
         if (note) return note.replace(/(\d):0*(\d+[A-Da-d]?)(?=,)/, (m, v, n) => (n === page ? `${v}:${page}–${end}` : m));
       } catch (e) { /* the older line stands */ }
     }
@@ -125,11 +134,11 @@
   // A link to the passage: the page it starts on, and its first paragraph
   // when one is known. Without a page, the page in view.
   function deepLink(page, rowId) {
-    const p = page || work().page;
+    const p = page || work().page, C = window.FRColumns;
     const u = new URL("/the-faith-received/read/", location.origin);
     u.searchParams.set("w", SLUG);
-    if (p) u.searchParams.set("p", p);
-    if (rowId) u.hash = rowId;
+    if (p) u.searchParams.set("p", C ? C.own(p) : p);
+    if (rowId) u.hash = C ? C.row(rowId) : rowId;
     return u.href;
   }
 

@@ -235,7 +235,7 @@
   const refName = (w) => (w && w.book === 'psalms' ? 'Psalm' : ((w && w.name) || String((w && w.book) || '').replace(/-/g, ' ')));
   // a page or a column: only Migne's volumes are numbered by the column (as the rest of the site says it)
   // (10-31) a reader page id in an EEBO book (100000*k+n, the k-th repeat of the printed number n) is labelled with the number
-  const pgOf = (slug, p) => `${/^(pld|pg)-/.test(String(slug || '')) ? 'col.' : 'p.'} ${/^eebo-/.test(String(slug || '')) && Number(p) >= 100000 ? Number(p) % 100000 : p}`;
+  const pgOf = (slug, p) => `${/^(?:pld-|pg-|mansi-sacrorum-conciliorum-collectio-(?!(?:27|28|29|30|31|32)$))/.test(String(slug || '')) ? 'col.' : 'p.'} ${/^eebo-/.test(String(slug || '')) && Number(p) >= 100000 ? Number(p) % 100000 : p}`;
 
   // ── the commentaries on this chapter ──────────────────────────────────────────────────────────────────────────────────────
   // The loaders (a work's pages, TEI, Migne columns, EEBO books) and the list of works a chapter has are in commentary-pages.js, so

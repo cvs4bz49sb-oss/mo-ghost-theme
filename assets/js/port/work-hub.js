@@ -40,6 +40,15 @@
   };
   function config(over) { Object.assign(cfg, over || {}); }
 
+  /* THE COUNCILS ARE CITED BY THE COLUMN (2026-12-26): Mansi's claims, notes and indexes name the printed column, his contents the page of
+   * the scan (meta.cols, FRColumns in the reader). A contents page is handed on with a leading zero, which says so; the unit is named
+   * by the work, as Migne's is. */
+  const MANSI = /^mansi-sacrorum-conciliorum-collectio-(?!(?:27|28|29|30|31|32)$)/;
+  const unitOf = (slug) => (/^(?:pld|pg)-/.test(String(slug || "")) || MANSI.test(String(slug || "")) ? "col." : "p.");
+  const placeOf = (slug, p) => `${/^0/.test(String(p)) ? "p." : unitOf(slug)} ${String(p).replace(/^0+(?=\d)/, "")}`;
+  let unit = "p.";      // of the work being drawn (render)
+  const tableOf = (cols) => { const make = root.frColumnTable || (root.FRPageWindow && root.FRPageWindow.columnTable); return cols && make ? make(cols) : null; };
+
   const getJSON = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const cache = new Map();
   // The guide and, when it has section notes, the work's own contents (the notes are keyed by contents entry).
@@ -56,8 +65,8 @@
         if (!(d && Array.isArray(d.index) && d.index.length) && all && Array.isArray(all.subjects) && all.subjects.length) d = Object.assign({}, d || {}, { index: all.subjects });
         if (all) d = Object.assign({}, d || {}, { full: all });
         if (!d) return null;
-        const meta = d.sections && Object.keys(d.sections).length ? await getJSON(`${base}/v1/works/${encodeURIComponent(slug)}/meta.json`) : null;
-        return Object.assign({}, d, { structure: (meta && meta.structure) || null });
+        const meta = (d.sections && Object.keys(d.sections).length) || MANSI.test(slug) ? await getJSON(`${base}/v1/works/${encodeURIComponent(slug)}/meta.json`) : null;
+        return Object.assign({}, d, { structure: (meta && meta.structure) || null, cols: (meta && meta.cols) || null, unit: MANSI.test(slug) ? "col." : "p." });
       })());
     }
     return cache.get(slug);
@@ -77,10 +86,10 @@
   }
 
   // A page reference: a button the host wires (the rail turns the page in place; the work page opens a preview).
-  const page = (p, text) => `<button type="button" class="wh-page" data-page="${esc(p)}"${text != null && String(text) === String(p) ? ` aria-label="Page ${esc(p)}"` : ""}>${esc(text || `p. ${p}`)}</button>`;
+  const page = (p, text) => `<button type="button" class="wh-page" data-page="${esc(p)}"${text != null && String(text) === String(p) ? ` aria-label="${unit === "col." ? "Column" : "Page"} ${esc(p)}"` : ""}>${esc(text || `${unit} ${p}`)}</button>`;
   const pagesOf = (refs, max) => {
     const ps = (refs || []).slice(0, max || 8);
-    return ps.length ? `<span class="wh-pp">${ps.length > 1 ? "pp." : "p."} ${ps.map((r) => page(r.p != null ? r.p : r, String(r.p != null ? r.p : r))).join(", ")}</span>` : "";
+    return ps.length ? `<span class="wh-pp">${unit === "col." ? (ps.length > 1 ? "cols." : "col.") : ps.length > 1 ? "pp." : "p."} ${ps.map((r) => page(r.p != null ? r.p : r, String(r.p != null ? r.p : r))).join(", ")}</span>` : "";
   };
 
   // A contents title without the printed Latin echo after " — " when that half is in capitals ("Objection XIII. —
@@ -95,7 +104,7 @@
   // The contents entry a page falls under ("p. 20 · Prefatory Address"), when the work's contents came with the guide.
   function where(d, p) {
     if (!Array.isArray(d.structure)) return "";
-    const n = Number(String(p).replace(/^0+(?=\d)/, ""));
+    const table = tableOf(d.cols), n = table ? table.page(p) : Number(String(p).replace(/^0+(?=\d)/, ""));
     let hit = null;
     for (const e of d.structure) {
       const q = e && Number(String(e.page).replace(/^0+(?=\d)/, ""));
@@ -110,7 +119,7 @@
     const facts = [a.genre, a.date, a.place].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("");
     const start = (d.start || []).map((s, i) => {
       const at = where(d, s.page);
-      return `<li><span class="wh-n">${i + 1}</span><div>${page(s.page, at ? `p. ${s.page} · ${at}` : `p. ${s.page}`)}<p>${esc(s.why)}</p></div></li>`;
+      return `<li><span class="wh-n">${i + 1}</span><div>${page(s.page, at ? `${unit} ${s.page} · ${at}` : `${unit} ${s.page}`)}<p>${esc(s.why)}</p></div></li>`;
     }).join("");
     const blurb = a.blurb || a.summary || "";
     const clamp = opt && opt.compact && blurb.length > 320;
@@ -142,7 +151,7 @@
       if (!note || !e || e.page == null) return;
       const depth = Number(e.depth) || 1;
       if (depth > 2) return;
-      out.push({ page: e.page, title: cleanTitle(e.title) || `p. ${e.page}`, depth, note });
+      out.push({ page: d.cols ? `0${Number(e.page)}` : e.page, title: cleanTitle(e.title) || `p. ${e.page}`, depth, note });
     });
     return out;
   }
@@ -192,7 +201,7 @@
     persons: (e) => `<span class="wh-ih">${esc(e.name)}</span>${pagesRow(e.pages)}`,
     scripture: (e) => `<a class="wh-ih" href="${esc(cfg.bibleHref(e.b, e.c))}">${esc(e.ref)}</a>${pagesRow(e.pages)}`,
     terms: (e) => `<span class="wh-ih">${esc(e.term)}</span>${pagesRow(e.pages)}`,
-    questions: (e) => `<span class="wh-ih">${esc(e.q)}</span><span class="wh-ipp">${page(e.page, `p. ${e.page}`)}</span>`,
+    questions: (e) => `<span class="wh-ih">${esc(e.q)}</span><span class="wh-ipp">${page(e.page, `${unit} ${e.page}`)}</span>`,
   };
   const ixRows = (k, list) => list.map((e) => `<li>${ROW[k](e)}</li>`).join("");
   function partHTML(k, list) {
@@ -203,6 +212,7 @@
   function index(d, opt) {
     if (!d.full) return subjects(d.index);
     const lists = Object.fromEntries(PARTS.map(([k]) => [k, partList(d, k)]));
+    lists.unit = unit;
     // ONE PART BY ITSELF (2026-10-21, owner: "Subject Index, Scripture Index, Topic Index (index explicit)"): the Research rail names
     // each index as a fold of its own; the tab strip and the note are the work page's
     if (opt && opt.part && lists[opt.part]) {
@@ -223,6 +233,7 @@
   function ixDraw(part, all) {
     const lists = IX.get(part.dataset.ix), k = part.dataset.part, list = lists && lists[k];
     if (!list || !list.length) return;
+    unit = lists.unit;
     const box = part.querySelector(".wh-filter input");
     const words = (box ? box.value : "").trim().toLowerCase().split(/\s+/).filter(Boolean);
     const hit = words.length ? list.filter((e) => { const s = keyOf(k, e); return words.every((w) => s.includes(w)); }) : list;
@@ -254,7 +265,7 @@
     return `<label class="wh-filter">Find a term <input type="search" placeholder="A term, in the work's language or English" autocomplete="off"></label><ul class="wh-index">${rows}</ul><p class="wh-none" hidden>No term matches.</p>`;
   }
   function questions(d) {
-    const rows = (d.questions || []).map((e) => `<li data-k="${esc(String(e.q).toLowerCase())}"><span class="wh-ih">${esc(e.q)}</span><span class="wh-ipp">${page(e.page, `p. ${e.page}`)}</span></li>`).join("");
+    const rows = (d.questions || []).map((e) => `<li data-k="${esc(String(e.q).toLowerCase())}"><span class="wh-ih">${esc(e.q)}</span><span class="wh-ipp">${page(e.page, `${unit} ${e.page}`)}</span></li>`).join("");
     return `<label class="wh-filter">Find a question <input type="search" placeholder="A word in the question" autocomplete="off"></label><ul class="wh-index">${rows}</ul><p class="wh-none" hidden>No question matches.</p>`;
   }
   const RENDER = { overview, argument, sections, index, quotes, terms, questions };
@@ -294,12 +305,12 @@
   // One citing page: who, which work, which page; on the work page a preview of that page opens under it.
   function citerRow(cat, r, opt) {
     const c = citerName(cat, r.w);
-    const where = `${c.author ? `${esc(c.author)}, ` : ""}<em>${esc(c.title)}</em>, p. ${esc(r.p)}`;
+    const where = `${c.author ? `${esc(c.author)}, ` : ""}<em>${esc(c.title)}</em>, ${esc(placeOf(r.w, r.p))}`;
     return `<li><a href="${esc(cfg.readerHref(r.w, r.p))}"${opt && opt.newTab ? ' target="_blank" rel="noopener"' : ""}>${where}</a>${r.k > 1 ? ` <span class="wh-k">${r.k}×</span>` : ""}${r.loc ? `<span class="wh-loc">${esc(r.loc)}</span>` : ""}${opt && opt.preview ? ` <button type="button" class="wh-page wh-pv" data-w="${esc(r.w)}" data-page="${esc(r.p)}">Preview</button>` : ""}</li>`;
   }
   // The work's cited pages, most cited first: one row a page; its later citations open in place (drawn when opened).
   function mountLater(host, d, cat, opt) {
-    const compact = opt && opt.compact;
+    const compact = opt && opt.compact, unit = (opt && opt.unit) || "p.";
     const groups = Object.entries(d.pages || {}).map(([p, rs]) => ({ p, rs, k: rs.map((r) => { const c = citerName(cat, r.w); return `${c.author} ${c.title}`; }).join(" | ").toLowerCase() }))
       .sort((a, b) => b.rs.length - a.rs.length || num(a.p) - num(b.p));
     const STEP = compact ? 6 : 30;
@@ -313,7 +324,7 @@
       const words = q.split(/\s+/).filter(Boolean);
       const hit = groups.filter((g) => words.every((w) => g.k.includes(w)));
       const cut = hit.slice(0, shown);
-      list.innerHTML = cut.map((g) => `<li data-p="${esc(g.p)}"><details${q && cut.length <= 3 ? " open" : ""}><summary><span class="wh-lp">p. ${esc(g.p)}</span><span class="wh-lc">${g.rs.length.toLocaleString()} later ${g.rs.length === 1 ? "citation" : "citations"}</span></summary><div class="wh-lbody"></div></details></li>`).join("");
+      list.innerHTML = cut.map((g) => `<li data-p="${esc(g.p)}"><details${q && cut.length <= 3 ? " open" : ""}><summary><span class="wh-lp">${unit} ${esc(g.p)}</span><span class="wh-lc">${g.rs.length.toLocaleString()} later ${g.rs.length === 1 ? "citation" : "citations"}</span></summary><div class="wh-lbody"></div></details></li>`).join("");
       none.hidden = hit.length > 0;
       more.hidden = cut.length >= hit.length;
       more.textContent = `Show more pages (${(hit.length - cut.length).toLocaleString()} more)`;
@@ -326,7 +337,7 @@
       const g = groups.find((x) => x.p === det.parentElement.dataset.p);
       const words = q.split(/\s+/).filter(Boolean);
       const rs = words.length ? g.rs.filter((r) => { const c = citerName(cat, r.w); const k = `${c.author} ${c.title}`.toLowerCase(); return words.every((w) => k.includes(w)); }) : g.rs;
-      body.innerHTML = `${compact ? "" : `<p class="wh-lopen"><button type="button" class="wh-page" data-page="${esc(g.p)}">Read p. ${esc(g.p)} of this work</button></p>`}
+      body.innerHTML = `${compact ? "" : `<p class="wh-lopen"><button type="button" class="wh-page" data-page="${esc(g.p)}">Read ${unit} ${esc(g.p)} of this work</button></p>`}
         <ul class="wh-citers">${rs.slice(0, 200).map((r) => citerRow(cat, r, { preview: !compact, newTab: compact })).join("")}</ul>${rs.length > 200 ? `<p class="wh-none">and ${(rs.length - 200).toLocaleString()} more.</p>` : ""}`;
     }
     list.addEventListener("toggle", (e) => { if (e.target.open) fill(e.target); }, true);
@@ -335,7 +346,7 @@
     if (box) box.addEventListener("input", () => { q = box.value.trim().toLowerCase(); shown = STEP; draw(); });
     draw();
   }
-  function render(id, d, opt) { return RENDER[id] ? RENDER[id](d, opt || {}) : ""; }
+  function render(id, d, opt) { unit = (d && d.unit) || "p."; return RENDER[id] ? RENDER[id](d, opt || {}) : ""; }
 
   // Filters and page buttons inside a rendered block; onPage(page) decides what a page reference does.
   function wire(host, onPage) {
@@ -347,7 +358,7 @@
         box.querySelectorAll(":scope > .wh-part").forEach((x) => {
           x.hidden = x.dataset.part !== part.dataset.part;
           const lists = !x.hidden && !x.childElementCount && IX.get(x.dataset.ix);
-          if (lists) x.innerHTML = partHTML(x.dataset.part, lists[x.dataset.part] || []);
+          if (lists) { unit = lists.unit; x.innerHTML = partHTML(x.dataset.part, lists[x.dataset.part] || []); }
         });
         return;
       }
@@ -395,14 +406,15 @@
     if (!root.FRPageWindow) { location.assign(cfg.readerHref(slug, page)); return; }
     box = document.createElement("div");
     box.className = "wh-pw peekwrap on";
-    box.innerHTML = `<div><div class="peekhead"><strong>p. ${esc(page)}</strong><a href="${esc(cfg.readerHref(slug, page))}">Open in the reader ↗</a><button type="button" data-close-preview>Close</button></div><div class="peekbody"><p class="pw-wait" role="status">Loading the page…</p></div></div>`;
+    box.innerHTML = `<div><div class="peekhead"><strong>${esc(placeOf(slug, page))}</strong><a href="${esc(cfg.readerHref(slug, page))}">Open in the reader ↗</a><button type="button" data-close-preview>Close</button></div><div class="peekbody"><p class="pw-wait" role="status">Loading the page…</p></div></div>`;
     row.appendChild(box);
+    if (/^0/.test(String(page)) && root.FRPageWindow.say) root.FRPageWindow.say(slug, page).then((s) => { if (s) box.querySelector(".peekhead strong").textContent = s; });
     btn.setAttribute("aria-expanded", "true");
     box.querySelector("[data-close-preview]").onclick = () => { box.remove(); btn.setAttribute("aria-expanded", "false"); btn.focus(); };
     // a quotation's own words are marked on its page
     const hl = (btn.closest("li") && btn.closest("li").querySelector("blockquote") || {}).textContent || "";
     root.FRPageWindow.fill(box.querySelector(".peekbody"), { slug, page, hl }).then((ok) => {
-      if (!ok) box.querySelector(".peekbody").innerHTML = `<p class="pw-wait"><a href="${esc(cfg.readerHref(slug, page))}">Open p. ${esc(page)} in the reader</a></p>`;
+      if (!ok) box.querySelector(".peekbody").innerHTML = `<p class="pw-wait"><a href="${esc(cfg.readerHref(slug, page))}">Open ${esc(placeOf(slug, page))} in the reader</a></p>`;
     });
   }
 
@@ -460,7 +472,7 @@
         mounted.add(id);
         const host = panel(id);
         host.innerHTML = `<h2 class="sect">${esc(label(id))}</h2><div class="wh-ref"><p class="pw-wait" role="status">Loading…</p></div>`;
-        Promise.all([citedBy(slug), names()]).then(([d, cat]) => { if (d) mountLater(host.querySelector(".wh-ref"), d, cat || {}); });
+        Promise.all([citedBy(slug), names()]).then(([d, cat]) => { if (d) mountLater(host.querySelector(".wh-ref"), d, cat || {}, { unit: MANSI.test(slug) ? "col." : "p." }); });
       }
       if ((id === "positions" || id === "names") && !mounted.has(id) && o.sources) {
         mounted.add(id);

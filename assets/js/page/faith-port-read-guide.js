@@ -50,8 +50,10 @@
     try { if (typeof window.locOf === "function") { const s = window.locOf(page); if (s) return String(s); } } catch (_) { /* the reader's own label is optional */ }
     return `p. ${page}`;
   }
-  // A Migne page is a spread of two columns; what is on it sits under either.
+  // A Migne page is a spread of two columns; what is on it sits under either. A page of the councils is filed by its scan and its data
+  // by the columns printed on it (FRColumns).
   const keysOf = (page) => {
+    if (window.FRColumns && window.FRColumns.on()) return window.FRColumns.keys(page);
     const n = Number(page);
     return Number.isFinite(n) && /^p[gl]d?-/.test(slug) ? [String(n), String(n + 1)] : [String(page)];
   };
@@ -269,7 +271,7 @@
       const paged = list.filter((c) => c.p), seen = new Set(), bare = list.filter((c) => !c.p && !seen.has(c.w) && seen.add(c.w));
       const cut = all ? paged : paged.slice(0, FIRST);
       box.innerHTML = `${paged.length ? `<ul class="wh-cited">${cut.map((c) =>
-        `<li><a href="${there(c.w, c.p)}" target="_blank" rel="noopener">${esc(named(c))}, p. ${esc(c.p)}</a>${c.how ? ` <span class="wh-how">${esc(c.how)}</span>` : ""}${c.loc ? `<span>${esc(c.loc)}</span>` : ""}</li>`).join("")}</ul>${cut.length < paged.length ? more(paged.length) : ""}` : ""}${bare.length
+        `<li><a href="${there(c.w, c.p)}" target="_blank" rel="noopener">${esc(named(c))}, ${/^(?:pld-|pg-|mansi-sacrorum-conciliorum-collectio-(?!(?:27|28|29|30|31|32)$))/.test(c.w) ? "col." : "p."} ${esc(c.p)}</a>${c.how ? ` <span class="wh-how">${esc(c.how)}</span>` : ""}${c.loc ? `<span>${esc(c.loc)}</span>` : ""}</li>`).join("")}</ul>${cut.length < paged.length ? more(paged.length) : ""}` : ""}${bare.length
         ? `<p class="wh-also">${paged.length ? "Also names" : "Names"} ${bare.map((c) => `<a href="${READ}${encodeURIComponent(c.w)}" target="_blank" rel="noopener">${esc(named(c))}</a>`).join(" · ")}</p>` : ""}`;
     }
     box.addEventListener("click", (e) => { if (e.target.closest(".wh-pall")) { all = true; const p = shown; shown = null; draw(p); } });

@@ -1458,7 +1458,7 @@ function renderTopics(){
           Object.keys(byW).slice(0,60).forEach(s=>{
             const w=wmap[s]||{};const d=el("div","topicwork");
             d.innerHTML=`<div class=tw1><a href="/the-faith-received/read/?w=${encodeURIComponent(s)}" class=twt>${esc((TITLES&&TITLES[s])||w.title||s)}</a><span class=twa>${esc(w.author||"")}</span></div>`+
-              `<ul class=twsecs>`+byW[s].slice(0,8).map(([p,t])=>`<li><a href="/the-faith-received/read/?w=${encodeURIComponent(s)}${p?"#b"+p+"-0":""}">${p?"p."+p+" — ":""}${esc(t)}</a></li>`).join("")+`</ul>`;
+              `<ul class=twsecs>`+byW[s].slice(0,8).map(([p,t])=>`<li><a href="/the-faith-received/read/?w=${encodeURIComponent(s)}${p?"#b"+(/^mansi-/.test(s)?"0":"")+p+"-0":""}">${p?"p."+p+" — ":""}${esc(t)}</a></li>`).join("")+`</ul>`;
             box.appendChild(d);
           });
         });

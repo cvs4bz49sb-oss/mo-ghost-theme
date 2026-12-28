@@ -13,6 +13,7 @@
     councils: IDX.councils.map((c) => [c.t, c.v, c.p, c.y]), site_councils: IDX.councils.filter((c) => c.pl && IDX.sites[c.pl]).map((c) => [c.y, c.pl]) };
   const LANDGEO = await load('land');
   const READ = (slug, p) => `${ROOT.dataset.base ?? 'https://mereorthodoxy.com'}/the-faith-received/read/?w=${encodeURIComponent(slug)}#b${p}-0`;
+  const SCAN = (slug, p) => READ(slug, `0${p}`); // the contents name the page of the scan; in a link a plain number is the printed column, a number with a leading zero the scan's page
   const ROM = (n) => { let s = ''; for (const [v, r] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]) while (n >= v) { s += r; n -= v; } return s; };
   const num = (v) => parseInt(v, 10);
   const tomeName = (v) => { const n = num(v), suf = v.replace(/^\d+/, ''); return suf === '-suppl' ? `Suppl. ${ROM(n)}` : suf === '-18' ? `${ROM(n)}–XVIII` : suf ? `${ROM(n)}.${suf.slice(1)}` : ROM(n); };
@@ -51,7 +52,7 @@
   const order = D.tomes.slice().sort((a, b) => (orig(a) ? 0 : 1) - (orig(b) ? 0 : 1) || num(a.v) - num(b.v) || a.v.localeCompare(b.v));
   const spines = order.map((t, i) => { const a = document.createElement(t.live ? 'a' : 'span'); a.className = `spine${orig(t) ? '' : ' paris'}`;
     a.style.height = `${150 + 150 * ((t.pages || maxP * 0.7) / maxP)}px`; a.style.background = `var(--leather-${(num(t.v) % 3) + 1})`;
-    if (t.live) { a.href = READ(t.slug, 1); a.target = '_blank'; a.rel = 'noopener'; }
+    if (t.live) { a.href = SCAN(t.slug, 1); a.target = '_blank'; a.rel = 'noopener'; }
     a.title = `${t.label}${t.pages ? `, ${t.pages} pages` : ''}`; a.setAttribute('aria-label', a.title);
     a.innerHTML = `<span class="t"><b>${tomeName(t.v)}</b>${t.y0 ? ` · ${t.y0}–${t.y1}` : ''}</span>`; shelf.appendChild(a); return a; });
   const nOrig = order.filter(orig).length;
@@ -187,6 +188,7 @@
   const D = IDX;
 
   const READ = (slug, p) => `${ROOT.dataset.base ?? 'https://mereorthodoxy.com'}/the-faith-received/read/?w=${encodeURIComponent(slug)}#b${p}-0`;
+  const SCAN = (slug, p) => READ(slug, `0${p}`); // the contents name the page of the scan; in a link a plain number is the printed column, a number with a leading zero the scan's page
   const ROM = (n) => { let s = ''; for (const [v, r] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']]) while (n >= v) { s += r; n -= v; } return s; };
   const num = (v) => parseInt(v, 10);
   const tomeName = (v) => { const n = num(v), suf = v.replace(/^\d+/, ''); return suf === '-suppl' ? `Suppl. ${ROM(n)}` : suf === '-18' ? `${ROM(n)}–XVIII` : suf ? `${ROM(n)}.${suf.slice(1)}` : ROM(n); };
@@ -225,7 +227,7 @@
     const spark = (k, a) => { const x = (y) => ((y - (k - 1) * 100 - 1) / 99 * 100).toFixed(2), g = D.ecumenical.filter((e) => CENT(e.y) === k);
       return `<svg class="spark" viewBox="0 0 100 18" preserveAspectRatio="none" aria-hidden="true">${a.map((c) => `<line x1="${x(c.y)}" x2="${x(c.y)}" y1="5" y2="15" vector-effect="non-scaling-stroke"/>`).join('')}${g.map((e) => `<line class="g" x1="${x(e.y)}" x2="${x(e.y)}" y1="1" y2="18" vector-effect="non-scaling-stroke"/>`).join('')}</svg>`; };
     clist.innerHTML = [...by.entries()].map(([k, a], i) => `<details class="century"${ql || i === 0 ? ' open' : ''}><summary><b>${k ? `${ORD(k)} century` : 'Undated'}</b><span>${a.length} council${a.length === 1 ? '' : 's'}</span>${k ? spark(k, a) : ''}<i aria-hidden="true">›</i></summary><ul class="clist">${
-       a.map((c) => `<li><span class="y">${c.ya ? '<small style="display:inline;color:var(--muted)">c.</small>' : ''}${c.y || ''}</span><span><a href="${READ(T[c.v].slug, c.p)}" target="_blank" rel="noopener">${mark(c.t)}</a><small>${ref(c)}${c.pl ? ` · ${title(c.pl)}` : ''}</small></span></li>`).join('')}</ul></details>`).join('');
+       a.map((c) => `<li><span class="y">${c.ya ? '<small style="display:inline;color:var(--muted)">c.</small>' : ''}${c.y || ''}</span><span><a href="${SCAN(T[c.v].slug, c.p)}" target="_blank" rel="noopener">${mark(c.t)}</a><small>${ref(c)}${c.pl ? ` · ${title(c.pl)}` : ''}</small></span></li>`).join('')}</ul></details>`).join('');
     return hits.length;
   }
   clist.addEventListener('toggle', (ev) => { const d = ev.target; if (G && d.open) G.from(d.querySelectorAll('.clist li:nth-child(-n+40)'), { opacity: 0, y: 8, duration: 0.35, stagger: 0.012, ease: 'power2.out', clearProps: 'opacity,transform' }); }, true);
@@ -251,7 +253,7 @@
     const m = q.match(/^(?:mansi\s*)?(\d{1,2})\s*(suppl\.?|s)?\s*[,:.]\s*(\d{1,4})\s*([A-Ea-e])?$/i);
     if (m) { const r = locate(+m[1], +m[3], m[2]); if (!r) { fout.textContent = `Tome ${ROM(+m[1])} is not in the collection.`; return; }
       const col = +m[3], L = m[4] ? m[4].toUpperCase() : '', left = col % 2 === 1, li = 'ABCDE'.indexOf(L);
-      fout.innerHTML = `<span class="cite">${citeSvg(col, left, li)}<p>Tome ${tomeName(r.t.v)}, column ${col}${L ? `, at ${L}` : ''}. Column ${col} is the ${left ? 'left' : 'right'}-hand column of its page${L ? `, and ${L} marks the ${['top', 'upper part', 'middle', 'lower part', 'foot'][li]} of it` : ''}. That is ${r.exact ? '' : 'about '}page ${r.page} of the scan. <a href="${READ(r.t.slug, r.page)}" target="_blank" rel="noopener">Open it</a></p></span>`;
+      fout.innerHTML = `<span class="cite">${citeSvg(col, left, li)}<p>Tome ${tomeName(r.t.v)}, column ${col}${L ? `, at ${L}` : ''}. Column ${col} is the ${left ? 'left' : 'right'}-hand column of its page${L ? `, and ${L} marks the ${['top', 'upper part', 'middle', 'lower part', 'foot'][li]} of it` : ''}. That is ${r.exact ? '' : 'about '}page ${r.page} of the scan. <a href="${SCAN(r.t.slug, r.page)}" target="_blank" rel="noopener">Open it</a></p></span>`;
       if (G) { G.from('#sh-cite-col', { scaleY: 0, transformOrigin: '50% 0%', duration: 0.7, ease: 'power3.out' }); if (li >= 0) G.from('#sh-cite-band', { y: -li * 24, opacity: 0, duration: 0.7, delay: 0.45, ease: 'power3.inOut' }); G.from('.cite p', { opacity: 0, x: -8, duration: 0.5, delay: 0.2 }); }
       return; }
     show('council'); const n = drawCouncils(q);
@@ -268,7 +270,7 @@
   const b64 = (o) => btoa(String.fromCharCode.apply(null, new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const wixPost = (b) => fetch(WORDS + b64({ ...b, authors: [MANSI] }), { signal: AbortSignal.timeout(90000) })
     .then((r) => r.json().then((j) => { if (!r.ok || j.error) throw Error(j.error || r.status); return j; }));
-  const colPage = (p) => { const s = p == null ? '' : String(p), m = /^\d+:0*(\d+)[A-Da-d]?$/.exec(s); return m ? m[1] : (/^\d+$/.test(s) ? s.replace(/^0+(?=\d)/, '') : s); };
+  const colPage = (p) => { const s = p == null ? '' : String(p), m = /^\d+:0*(\d+)[A-Da-d]?$/.exec(s); return m ? m[1] : s; }; // the word index names the column, or the page of the scan with its leading zero
   const bySlug = new Map(D.tomes.map((t) => [t.slug, t]));
   function textSearch(q) {
     if (!ftext) return;
@@ -288,10 +290,10 @@
   const shelf = document.getElementById('sh-shelf'), panel = document.getElementById('sh-tomepanel'), maxP = Math.max(...D.tomes.map((t) => t.pages || 0));
   const counts = {}; C.forEach((c) => { counts[c.v] = (counts[c.v] || 0) + 1; });
   function openTome(t, btn) { shelf.querySelectorAll('.spine').forEach((s) => s.setAttribute('aria-pressed', 'false')); if (btn) btn.setAttribute('aria-pressed', 'true');
-    const ol = (D.outlines[t.v] || []).map(([d, p, ti]) => `<li class="d${d}"><a href="${READ(t.slug, p)}" target="_blank" rel="noopener">${esc(ti)}</a></li>`).join('');
+    const ol = (D.outlines[t.v] || []).map(([d, p, ti]) => `<li class="d${d}"><a href="${SCAN(t.slug, p)}" target="_blank" rel="noopener">${esc(ti)}</a></li>`).join('');
     const RX = (y) => 4 + (y - 30) / 1875 * 292, a = RX(t.y0 || 30), b = Math.max(a + 2.5, RX(t.y1 || t.y0 || 30));
     const rib = `<svg class="ribbon2" viewBox="0 0 300 30" aria-label="Years ${t.y0}–${t.y1} on a line from AD 30 to 1905"><line x1="4" x2="296" y1="12" y2="12" stroke="var(--rule)" stroke-width="1"/>${[500, 1000, 1500].map((y) => `<line x1="${RX(y)}" x2="${RX(y)}" y1="9" y2="15" stroke="var(--rule)"/><text x="${RX(y)}" y="27" text-anchor="middle">${y}</text>`).join('')}<rect class="span" x="${a}" y="8" width="${b - a}" height="8" rx="1.5" fill="var(--rubric)"/><text x="${Math.min(280, Math.max(20, (a + b) / 2))}" y="5" text-anchor="middle" style="fill:var(--ink)">${t.y0 === t.y1 ? t.y0 : `${t.y0}–${t.y1}`}</text></svg>`;
-    panel.innerHTML = `<h3>Tome ${tomeName(t.v)}</h3><p class="meta">${(t.pages || 0).toLocaleString('en-US')} pages · ${counts[t.v] || 0} ${counts[t.v] === 1 ? 'council' : 'councils and synods'}</p>${t.y0 ? rib : ''}<ol>${ol || '<li>Contents are being prepared.</li>'}</ol>${t.live ? `<a class="open" href="${READ(t.slug, 1)}" target="_blank" rel="noopener">Open the tome</a>` : ''}`;
+    panel.innerHTML = `<h3>Tome ${tomeName(t.v)}</h3><p class="meta">${(t.pages || 0).toLocaleString('en-US')} pages · ${counts[t.v] || 0} ${counts[t.v] === 1 ? 'council' : 'councils and synods'}</p>${t.y0 ? rib : ''}<ol>${ol || '<li>Contents are being prepared.</li>'}</ol>${t.live ? `<a class="open" href="${SCAN(t.slug, 1)}" target="_blank" rel="noopener">Open the tome</a>` : ''}`;
     if (G && btn) { G.from(panel.children, { opacity: 0, y: 8, duration: 0.4, stagger: 0.05, ease: 'power2.out', clearProps: 'opacity,transform' }); G.from(panel.querySelector('.ribbon2 .span'), { attr: { width: 0 }, duration: 0.8, delay: 0.15, ease: 'power3.out' }); } }
   D.tomes.forEach((t) => { const b = document.createElement('button'); b.type = 'button'; b.className = `spine${t.live ? '' : ' off'}`; b.setAttribute('aria-pressed', 'false');
     b.style.height = `${130 + 120 * ((t.pages || maxP * 0.7) / maxP)}px`; b.style.background = `var(--leather-${(num(t.v) % 3) + 1})`; b.title = t.label;
@@ -310,7 +312,7 @@
     function tick(now) { grow = G ? clamp((now - t0) / 1400) : 1; ring = clamp((now - r0) / 800); draw(); raf = grow < 1 || ring < 1 ? requestAnimationFrame(tick) : null; }
     const run = () => { if (!raf) raf = requestAnimationFrame(tick); };
     function list(s) { sel = s; if (s && G) { r0 = performance.now(); ring = 0; run(); } else draw();
-      if (G && side.firstElementChild) G.from(side, { opacity: 0, x: 10, duration: 0.35, ease: 'power2.out', clearProps: 'opacity,transform' }); side.innerHTML = s ? `<h3>${esc(title(s.k))}</h3><p class="small">${s.a.length} council${s.a.length === 1 ? '' : 's'}</p><ul class="placelist">${s.a.map((c) => `<li><span class="y" style="color:var(--rubric);font-weight:600">${yr(c)}</span> <a href="${READ(T[c.v].slug, c.p)}" target="_blank" rel="noopener" style="color:var(--ink)">${esc(c.t)}</a> <span class="small">· ${ref(c)}</span></li>`).join('')}</ul>`
+      if (G && side.firstElementChild) G.from(side, { opacity: 0, x: 10, duration: 0.35, ease: 'power2.out', clearProps: 'opacity,transform' }); side.innerHTML = s ? `<h3>${esc(title(s.k))}</h3><p class="small">${s.a.length} council${s.a.length === 1 ? '' : 's'}</p><ul class="placelist">${s.a.map((c) => `<li><span class="y" style="color:var(--rubric);font-weight:600">${yr(c)}</span> <a href="${SCAN(T[c.v].slug, c.p)}" target="_blank" rel="noopener" style="color:var(--ink)">${esc(c.t)}</a> <span class="small">· ${ref(c)}</span></li>`).join('')}</ul>`
       : `<h3>Most councils</h3><ul class="placelist">${sites.slice(0, 24).map((x) => `<li><button class="chip" data-k="${x.k}">${esc(title(x.k))}</button> <span class="small">${x.a.length}</span></li>`).join('')}</ul>`;
       side.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => list(sites.find((x) => x.k === b.dataset.k)); }); }
     function setup() { W = box.clientWidth; H = box.clientHeight; const dpr = devicePixelRatio || 1; sc.width = W * dpr; sc.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -367,7 +369,7 @@
     cv.addEventListener('mouseleave', () => { hover = null; tip.hidden = true; draw(); });
     const tlpick = document.getElementById('sh-tlpick');
     cv.addEventListener('click', (ev) => { const b = cv.getBoundingClientRect(), h = pick(ev.clientX - b.left, ev.clientY - b.top); if (!h) return; hover = h; draw();
-      tlpick.innerHTML = `<span style="color:var(--rubric);font-weight:600">${yr(h.c)}</span> <a href="${READ(T[h.c.v].slug, h.c.p)}" target="_blank" rel="noopener">${esc(h.c.t)}</a><small>${ref(h.c)}</small>`;
+      tlpick.innerHTML = `<span style="color:var(--rubric);font-weight:600">${yr(h.c)}</span> <a href="${SCAN(T[h.c.v].slug, h.c.p)}" target="_blank" rel="noopener">${esc(h.c.t)}</a><small>${ref(h.c)}</small>`;
       if (G) G.from(tlpick, { opacity: 0, y: 6, duration: 0.3, ease: 'power2.out', clearProps: 'opacity,transform' }); });
     document.getElementById('sh-count').textContent = `${dots.length.toLocaleString('en-US')} dated councils`;
     size(); layout('drop'); let firstRO = true; new ResizeObserver(() => { if (firstRO) { firstRO = false; return; } size(); layout('snap'); }).observe(cv); }

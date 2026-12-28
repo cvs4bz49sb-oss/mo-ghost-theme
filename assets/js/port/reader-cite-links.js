@@ -33,6 +33,9 @@
     }).observe(reading, { childList: true, subtree: true });
   });
 
+  // The councils (Mansi) are cited by the column; a number with a leading zero there is a page of the scan.
+  const place = (w, p) => (/^mansi-sacrorum-conciliorum-collectio-(?!(?:27|28|29|30|31|32)$)/.test(w) && !/^0/.test(p) ? `col. ${p}` : `p. ${String(p).replace(/^0+(?=\d)/, "")}`);
+
   // The printed name in the page's text: the whole form first ("JOANN. FRANCISC. BUDDEUS"), then its surname ("BUDDEUS"), each
   // matched case- and accent-blind on word edges, once per citation, never inside a link already there.
   function needles(surface) {
@@ -59,7 +62,7 @@
           range.setStart(n, at); range.setEnd(n, at + target.length);
           const a = doc.createElement("a");
           a.className = "citelink"; a.href = href(link[2], link[3]); a.dataset.cl = String(i);
-          a.title = `${link[5]}, ${link[4]}${link[3] ? `, p. ${link[3]}` : ""}`;
+          a.title = `${link[5]}, ${link[4]}${link[3] ? `, ${place(link[2], link[3])}` : ""}`;
           try { range.surroundContents(a); } catch (_) { return false; }
           return true;
         }
@@ -71,10 +74,9 @@
   function mark(folio) {
     if (!data || folio.dataset.citeLinks) return;
     folio.dataset.citeLinks = "1";
-    const links = data.pages[String(Number(folio.dataset.page))] || data.pages[folio.dataset.page];
-    if (!links || !links.length) return;
-    links.forEach((link, i) => {
-      for (const needle of needles(link[0])) if (wrap(folio, needle, link, `${folio.dataset.page}:${i}`)) break;
+    const n = String(Number(folio.dataset.page)), C = root.FRColumns;
+    for (const key of C && C.on() ? C.keys(n) : [data.pages[n] ? n : folio.dataset.page]) (data.pages[key] || []).forEach((link, i) => {
+      for (const needle of needles(link[0])) if (wrap(folio, needle, link, `${key}:${i}`)) break;
     });
   }
 
@@ -87,13 +89,13 @@
   function close() { pop.hidden = true; pop.innerHTML = ""; }
   async function open(a) {
     const [pg, i] = a.dataset.cl.split(":");
-    const link = ((data && data.pages[String(Number(pg))]) || [])[Number(i)];
+    const link = ((data && (data.pages[pg] || data.pages[String(Number(pg))])) || [])[Number(i)];
     if (!link) return;
     const [surface, how, w, p, title, author] = link;
     pop.innerHTML = `<button type="button" class="cp-x" aria-label="Close">×</button>
-      <p class="cp-h">${esc(VERB[how] || "Cites")} ${esc(author)}</p><p class="cp-t">${esc(title)}${p ? `, p. ${esc(p)}` : ""}</p>
+      <p class="cp-h">${esc(VERB[how] || "Cites")} ${esc(author)}</p><p class="cp-t">${esc(title)}${p ? `, ${esc(place(w, p))}` : ""}</p>
       <p class="cp-as">As printed: <em>${esc(surface)}</em></p>
-      <a class="cp-open" href="${esc(href(w, p))}">${p ? `Open p. ${esc(p)} in the reader` : "Open the work in the reader"}</a>
+      <a class="cp-open" href="${esc(href(w, p))}">${p ? `Open ${esc(place(w, p))} in the reader` : "Open the work in the reader"}</a>
       <div class="cp-page">${p ? '<p class="cp-wait" role="status">Loading the page…</p>' : ""}</div>`;
     pop.hidden = false;
     const r = a.getBoundingClientRect();

@@ -758,7 +758,7 @@ function frResumePage(entry){
   // start on the cited page: the first mark at or after its folio (or its page-turn anchor inside the previous row)
   function startIndex(){
     if(refPage==null)return 0;
-    const start=Array.from(reading.querySelectorAll(".pganchor")).find(a=>String(a.dataset.page)===refPage)||reading.querySelector('.folio[data-page="'+CSS.escape(refPage)+'"]');
+    const at=window.FRColumns.landed(refPage),start=Array.from(reading.querySelectorAll(".pganchor")).find(a=>String(a.dataset.page)===at)||reading.querySelector('.folio[data-page="'+CSS.escape(at)+'"]');
     if(!start)return 0;
     const i=marks.findIndex(m=>start===m||(start.compareDocumentPosition(m)&(Node.DOCUMENT_POSITION_FOLLOWING|Node.DOCUMENT_POSITION_CONTAINED_BY)));
     return i>=0?i:0;}
@@ -1527,10 +1527,72 @@ function rememberReaderChoice(page,title='',id=null){
   window.__readerChoice={page,title,id,serial};window.__frTgt=page;window.__frUserScrolled=false;document.getElementById('app')?.classList.remove('prelanding');
   return serial;
 }
+// A PAGE ADDRESS WRITTEN WITH LEADING ZEROS: an Ask citation opened Vermigli's Defensio at its first page, not at p. 166, because the
+// link said #b0166-0 and no block has that id (the page is #b166-0; no work numbers its pages with leading zeros). The address is read
+// as the page it means. A Migne "vol:col" id (52:0183A) is not a plain number and stays as it is.
+function frPlainBlockId(id){return String(id||'').replace(/^b0+(\d+-\d+)$/,'b$1');}
 function frReaderBlockReference(hash){
-  let id;try{id=decodeURIComponent(String(hash||'').replace(/^#/,''));}catch(_){return null;}
+  let id;try{id=frPlainBlockId(decodeURIComponent(String(hash||'').replace(/^#/,'')));}catch(_){return null;}
   const match=/^b(.+)-(\d+)$/.exec(id);return match?{id,page:match[1],index:match[2]}:null;
 }
+/* THE COUNCILS ARE CITED BY THE COLUMN (2026-12-26). Mansi's pages are filed by the number of the scan, two printed columns to a page, and
+   its contents, its pictures and the text's own ids go by it; every claim, citation, note and index of the library names the printed
+   column. #b601-0 in volume 10 opened scan 601 (columns 1169 and 1170); column 601 stands on scan 317. meta.cols says which numbers
+   stand on which page: runs of [first number, first page, pages, numbers to a page, 1 where the library names the page of the scan
+   itself], in the order to be tried. With it a plain address (#b601-0, ?p=601) is a printed column. A number with a leading zero
+   (#b0317-0) or a row of a page (#b317-4) is a page of the scan: so the reader writes its own places, and a reader that knows no
+   columns opens them rightly too (frPlainBlockId). The same table stands in page-window.js (mansi-columns.test.cjs holds them together). */
+function frColumnTable(T){
+  const seen=new Map();
+  // every page that bears the number, the one meant first
+  const places=n=>{const out=[];for(const [c,p,k,s,own] of T)if(n>=c&&n<c+k*s){const page=p+Math.floor((n-c)/s);if(!out.some(x=>x.page===page))out.push({page,own:!!own});}return out;};
+  // a column whose mark is wanting stands on the page of the nearest one below it
+  const below=n=>{let end=0,page=null;for(const [c,p,k,s,own] of T){const last=c+k*s-1;if(!own&&last<n&&last>end){end=last;page=p+k-1;}}return page;};
+  const columns=pg=>{const n=Number(pg);if(!seen.has(n)){const set=new Set();for(const [c,p,k,s,own] of T)if(!own&&n>=p&&n<p+k)for(let i=0;i<s;i++)set.add(c+(n-p)*s+i);seen.set(n,[...set].sort((a,b)=>a-b));}return seen.get(n);};
+  // "601", "col. 601", "cols. 601-602": the page of that column; "0317", "p. 317": that page of the scan
+  const page=v=>{const s=String(v??'').trim(),scan=/^(?:0+|p(?:age|p?\.)?\s*)0*(\d+)$/i.exec(s);if(scan)return Number(scan[1]);
+    const m=/^(?:cols?\.?\s*)?(\d+)(?:\s*[-\u2013]\s*\d+)?$/i.exec(s);if(!m)return null;
+    const at=places(Number(m[1]));return at.length?at[0].page:below(Number(m[1]));};
+  // the numbers the library's data can file a page under
+  const keys=pg=>{const n=Number(pg),c=columns(n).map(String);return !c.length||T.some(([,p,k,,own])=>own&&n>=p&&n<p+k)?[...c,String(n)]:c;};
+  const label=pg=>{const c=columns(pg);return !c.length?'p. '+Number(pg):c.length===1?'col. '+c[0]:'cols. '+(c[c.length-1]-c[0]===c.length-1?c[0]+'\u2013'+c[c.length-1]:c.join(', '));};
+  const last=()=>{let end=null,at=-1;for(const [c,p,k,s,own] of T)if(!own&&p+k-1>at){at=p+k-1;end=c+k*s-1;}return end;};
+  return {places,columns,page,keys,label,last};
+}
+window.FRColumns=(()=>{
+  let T=null,slug='',arrived=null,asked=null;
+  const IS=window.frIS||(x=>x);
+  const plain=v=>/^[1-9]\d*$/.test(String(v??''));
+  const own=pg=>T&&plain(pg)?'0'+pg:String(pg);
+  const row=id=>T?String(id).replace(/^b([1-9]\d*-\d+)$/,'b0$1'):String(id);
+  const work=url=>IS(url.searchParams.get('w'))||IS(url.searchParams.get('ws'))||'';
+  const mine=url=>url.origin===location.origin&&work(url)===slug;
+  // an address of this work as the reader writes it: its own page numbers with a leading zero
+  function written(u){
+    if(!T||u==null)return u;
+    try{const url=new URL(u,location.href);if(!mine(url))return u;
+      if(url.hash.length>1)url.hash=row(url.hash.slice(1));if(plain(url.searchParams.get('p')))url.searchParams.set('p',own(url.searchParams.get('p')));return url.href;
+    }catch(_){return u;}}
+  // an address that comes from the library: a plain number is the printed column
+  function address(u){
+    if(!T)return u;
+    try{const url=new URL(u,location.href);if(!mine(url))return u;
+      const n=url.hash.length>1?(/^#b([1-9]\d*)-0$/.exec(url.hash)||[])[1]:url.searchParams.get('p'),page=n?T.page(n):null;
+      if(page!=null){asked={n:String(n),page:String(page)};url.searchParams.delete('p');url.hash='b0'+page+'-0';}
+      return written(url);
+    }catch(_){return u;}}
+  // the work's columns are known as soon as its meta.json is read (loadWork), before a page is chosen or drawn
+  function land(cols,of){
+    if(T||!Array.isArray(cols)||!cols.length)return;
+    T=frColumnTable(cols);slug=of;
+    for(const f of ['replaceState','pushState']){const write=history[f].bind(history);history[f]=(state,title,url)=>url==null?write(state,title):write(state,title,written(url));}
+    const to=address(location.href);arrived=asked;if(to!==location.href)history.replaceState(history.state,'',to);
+    const ref=frReaderBlockReference(location.hash);if(ref&&window.__frInitialReference)window.__frInitialReference=ref.page;}
+  return {on:()=>!!T,own,row,written,address,land,
+    landed:v=>T&&arrived&&arrived.n===String(v)?arrived.page:String(v),
+    page:v=>T?T.page(v):v,columns:pg=>T?T.columns(pg):[],keys:pg=>T?T.keys(pg):[String(pg)],label:pg=>T?T.label(pg):'p. '+pg,last:()=>T?T.last():null,
+    short:pg=>T?String(T.columns(pg)[0]??'p. '+pg):String(pg)};
+})();
 function captureReaderPosition(rebuild){
   if(window.__readerNavigationSuspended&&window.__readerSuspendedPosition)return {...window.__readerSuspendedPosition};
   if(window.__readerPendingPosition?.serial===(window.__readerNavSerial||0))return {...window.__readerPendingPosition};
@@ -1685,7 +1747,7 @@ window.__frRestoreReaderPosition=position=>{
 };
 window.__frNavigateReaderAnchor=href=>{
   try{
-    const target=new URL(href,location.href),here=new URL(location.href);
+    const target=new URL(window.FRColumns?.address(href)??href,location.href),here=new URL(location.href);
     if(target.origin!==here.origin)return false;
     const work=url=>(window.frIS||function(x){return x;})(url.searchParams.get('w'))||(window.frIS||function(x){return x;})(url.searchParams.get('ws'))||(/^\/read\/([^/]+?)(?:\.html)?$/.exec(url.pathname)||[])[1]||'';
     const currentWork=work(here)||window.__FR_SLUG__||DATA?.slug||'',targetWork=work(target);
@@ -1696,7 +1758,7 @@ window.__frNavigateReaderAnchor=href=>{
     if(!(samePage||/^\/read(?:\.html|\/[^/]+)?$/.test(target.pathname))||!targetWork||![currentWork,DATA?.slug].filter(Boolean).includes(targetWork))return false;
     // A citation can omit the current lane/view settings; an explicit change still needs navigation.
     for(const [key,value]of target.searchParams)if(!['w','ws','p','section','heading','at'].includes(key)&&here.searchParams.get(key)!==value)return false;
-    let id;try{id=decodeURIComponent(target.hash.slice(1));}catch(_){return false;}
+    let id;try{id=frPlainBlockId(decodeURIComponent(target.hash.slice(1)));}catch(_){return false;}
     const sourcePath=target.searchParams.get('section'),sourceKey=target.searchParams.get('heading')||'',at=String(target.searchParams.get('at')||'').slice(0,240);
     if(sourceKey&&!sourcePath)return false;
     const sourceRow=sourcePath?readerDisplayOutline().find(row=>row.navSourcePath===sourcePath&&(!sourceKey||row.navSourceKey===sourceKey)):null;
@@ -1846,7 +1908,7 @@ function readerDisplayOutline(){
 }
 function readerOutlineHref(row){
   const url=new URL(location.href);url.searchParams.delete('section');url.searchParams.delete('heading');
-  url.searchParams.set('p',String(row.page));url.hash='b'+String(row.page)+'-0';
+  {const page=window.FRColumns?.own(row.page)??String(row.page);url.searchParams.set('p',page);url.hash='b'+page+'-0';}
   if(row.navSourcePath){url.searchParams.set('section',row.navSourcePath);if(row.navSourceKey)url.searchParams.set('heading',row.navSourceKey);}
   return url.href;
 }
@@ -1868,11 +1930,12 @@ function frShelfVolumeHref(se){
 function seriesOf(v){const m=/^\s*(PL|PG|PO)(?:\s+Tome)?\s*(\d+)/i.exec(String(v||''));if(!m)return null;const k=m[1].toUpperCase();return {key:k,vol:m[2],...SERIES[k],label:SERIES[k].name+' ('+k+') '+m[2]};}
 // A PAGE'S PRINTED NUMBER (2026-10-25): a book whose paginations restart gives the k-th repeat of a number the id 100000*k+n
 // (loadEeboCanon); page_labels keeps the printed number, said here with its pagination. Other pages: "p. n" as before.
-function pageSay(n){const L=DATA&&DATA.page_labels&&DATA.page_labels[n];if(!L)return "p. "+n;
+function pageSay(n){if(window.FRColumns?.on())return window.FRColumns.label(n);const L=DATA&&DATA.page_labels&&DATA.page_labels[n];if(!L)return "p. "+n;
   const k=Number(L.k)||2,o=(k%10===1&&k%100!==11)?"st":(k%10===2&&k%100!==12)?"nd":(k%10===3&&k%100!==13)?"rd":"th";
   return "p. "+L.n+" ("+k+o+" pagination)";}
 function locOf(n){
-  if(typeof INDEX_PAGES!=='undefined'&&(INDEX_PAGES?.has(n)||INDEX_PAGES?.has(String(n))))return 'Index · '+(DATA?.has_pages?'p. ':'§ ')+n;
+  if(typeof INDEX_PAGES!=='undefined'&&(INDEX_PAGES?.has(n)||INDEX_PAGES?.has(String(n))))return 'Index · '+(window.FRColumns?.on()?window.FRColumns.label(n):(DATA?.has_pages?'p. ':'§ ')+n);
+  if(window.FRColumns?.on()&&/^\d+$/.test(String(n)))return window.FRColumns.label(n);
   if(n==='editorial')return 'Editorial notes';
   if(DATA?.pld_source_view?.combined&&DATA.pld_source_view.hasColumns===false)return 'Section '+n;
   if(DATA?.pld_source_view?.notes)return DATA.pld_source_view.columnNotes?'Editorial notes, col. '+n:'Notes, section '+n;
@@ -2696,7 +2759,7 @@ function build(){
     // researcher affordance: clicking the folio pill copies a full citation + deep link
     {const ff=fm.querySelector(".ff");ff.title="Click to copy the citation for this page";
      ff.onclick=()=>{const a=(Array.isArray(DATA.author)?DATA.author.join(", "):(DATA.author||"")),
-       url=location.origin+"/the-faith-received/read/?w="+encodeURIComponent(DATA.slug||"")+(DATA.pld_source_view?'&pldpart='+DATA.pld_source_view.id:'')+"#b"+pg.n+"-0",
+       url=location.origin+"/the-faith-received/read/?w="+encodeURIComponent(DATA.slug||"")+(DATA.pld_source_view?'&pldpart='+DATA.pld_source_view.id:'')+"#b"+(window.FRColumns?.own(pg.n)??pg.n)+"-0",
        // the academic note (read-tools.js __frCite, cite-core.js) once it has loaded; the older line until then
        cite=(window.__frCite&&window.__frCite(pg.n,url,"en"))||([a,[DATA.title,seriesOf(DATA.volume)?.label||DATA.volume].filter(Boolean).join(", "),locOf(pg.n)].filter(Boolean).join(", ")+" — "+url);
        if(DATA.page_labels&&DATA.page_labels[pg.n])cite=cite.split("p. "+pg.n).join(pageSay(pg.n));
@@ -4361,7 +4424,7 @@ function build(){
     [...(printed?INDEX_PAGES.entries():[])].forEach(([page,kind])=>{
       const row=el("div","nav-node nd1 ixnavrow");
       row.dataset.page=page;
-      row.innerHTML=`<span class="cv leaf">▾</span><span class="nn-t">${esc(named(page)||KIND_LABEL[kind]||"Index")}</span><span class="nn-p">p. ${esc(String(page))}</span>`;
+      row.innerHTML=`<span class="cv leaf">▾</span><span class="nn-t">${esc(named(page)||KIND_LABEL[kind]||"Index")}</span><span class="nn-p">${window.FRColumns.on()?esc(window.FRColumns.label(page)):"p. "+esc(String(page))}</span>`;
       row.onclick=()=>goNav(+page,row);
       box.appendChild(row);
       if(kind==="alphabetic"){
@@ -4395,7 +4458,7 @@ function build(){
         if(!made.isConnected)return;
         if(!d||!d.full){made.querySelector(".index-guidance").textContent="No index has been made for this work yet.";return;}
         made.innerHTML='<h3 class="index-h">Made from the text</h3>'+HUB.render("index",d,{first:"scripture"});
-        HUB.wire(made,(p,b)=>goNav(/^\d+$/.test(String(p))?+p:p,b));
+        HUB.wire(made,(p,b)=>{const at=window.FRColumns.page(p)??p;goNav(/^\d+$/.test(String(at))?+at:at,b);});
       }).catch(()=>{if(made.isConnected)made.querySelector(".index-guidance").textContent="The index could not be loaded.";});
     }
     nav.appendChild(box);
@@ -4454,7 +4517,7 @@ function build(){
       const views=rows.map((row,i)=>{
         const view=el('div','nav-node nd'+Math.min(depths[i],5));view.dataset.page=row.page;view.dataset.idx=i;view.title=row.title;view.style.paddingLeft=(.5+(Math.min(depths[i],6)-1)*.85)+'rem';view.style.setProperty('--nav-depth',Math.min(depths[i]-1,3));
         view.innerHTML=(children[i]?'<button type="button" class="cv" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>':'<span class="cv leaf" aria-hidden="true"></span>');
-        const link=el('a','nn-t nav-open'),url=new URL(location.href);url.searchParams.delete('section');url.searchParams.delete('heading');if(row.page!=='')url.searchParams.set('p',row.page);url.hash=row.anchor;link.href=url.href;link.textContent=row.title;view.appendChild(link);
+        const link=el('a','nn-t nav-open'),url=new URL(location.href);url.searchParams.delete('section');url.searchParams.delete('heading');if(row.page!=='')url.searchParams.set('p',window.FRColumns.own(row.page));url.hash=window.FRColumns.row(row.anchor);link.href=url.href;link.textContent=row.title;view.appendChild(link);
         link.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();if(row.element.closest('.frontmatter'))app.classList.add('show-fm');
           history.replaceState(history.state,'',url);window.__frRestoreReaderPosition({page:row.page,id:row.anchor,title:row.title,anchor:true,choice:true,offset:null});_navClickT=performance.now();
           window.FRReaderContents.highlight(nav,i);if(innerWidth<1500)app.classList.add('nosb');};
@@ -4651,10 +4714,10 @@ function syncReaderHeader(n){
    const room=frShelfVolumeHref(se);if(room){const a=document.createElement('a');a.href=room;a.textContent=se.label;a.title='All the works in '+se.key+' '+se.vol;volume.replaceChildren(a);}}
    else{volume.textContent=String(DATA.volume||"").replace(/\b(P[LG]|PO)\s*(\d+)/g,"$1 $2");volume.removeAttribute('title');}}
  place.textContent=locOf(n);place.dataset.page=String(n);place.setAttribute('aria-label','Go to a place in this work, currently '+locOf(n));
- const column=DATA.pld_source_view?.hasColumns!==false&&(!DATA.pld_source_view?.notes||DATA.pld_source_view?.columnNotes)&&/^P[LG]\s*\d/i.test(DATA.volume||""),unit=column?'column':DATA.has_pages?'page':'section';
+ const column=DATA.pld_source_view?.hasColumns!==false&&(!DATA.pld_source_view?.notes||DATA.pld_source_view?.columnNotes)&&/^P[LG]\s*\d/i.test(DATA.volume||"")||!!window.FRColumns?.on(),unit=column?'column':DATA.has_pages?'page':'section';
  $("#pgJump").setAttribute('aria-label',unit[0].toUpperCase()+unit.slice(1)+' number');$("#pgJump").title='Go to '+unit;
  $("#reader-jump-label").textContent='Go to '+unit;
- if(!$("#aaPop").classList.contains('on'))$("#reader-jump").value=String(n);
+ if(!$("#aaPop").classList.contains('on'))$("#reader-jump").value=window.FRColumns?.short(n)??String(n);
  // the arrows step a whole printed page (stepFolio: folio to folio), whatever unit the jump box takes (PG reading audit 2026-10-02)
  const step=column?'page':unit;
  $("#pPrev").setAttribute('aria-label','Previous '+step);$("#pNext").setAttribute('aria-label','Next '+step);
@@ -4723,7 +4786,8 @@ function syncEdition(n){
   row.hidden=false;
  });
 }
-function pgDenom(){const ns=(DATA&&DATA.pages||[]).map(x=>+x.n).filter(Number.isFinite);
+function pgDenom(){if(typeof window!=='undefined'&&window.FRColumns?.on()){const last=window.FRColumns.last();return {txt:String(last),tip:'Last printed column: '+last};}
+  const ns=(DATA&&DATA.pages||[]).map(x=>+x.n).filter(Number.isFinite);
   if(DATA?.pld_source_view?.notes){if(!DATA.pld_source_view.columnNotes)return {txt:String(DATA.pages.length),tip:'Notes sections'};const last=Math.max(...ns);return {txt:String(last),tip:'Last indexed note starting column: '+last};}
   // Migne names printed columns in the numerator. Repeated or out-of-order source
   // entries must not switch its denominator to a count of stored openings.
@@ -4732,7 +4796,7 @@ function pgDenom(){const ns=(DATA&&DATA.pages||[]).map(x=>+x.n).filter(Number.is
   if(ns.length>1&&ns.every((v,i)=>i===0||v>=ns[i-1])&&ns[ns.length-1]!==ns.length)
     return {txt:String(ns[ns.length-1]),tip:(DATA.pages.length)+" pages, numbered to "+ns[ns.length-1]};
   return {txt:String(DATA&&DATA.pages?DATA.pages.length:0),tip:""};}
-function setFolio(pg){if(!pg||cur===pg.n)return;cur=pg.n;syncReaderHeader(pg.n);try{if(window.__relFollow)window.__relFollow(pg.n);}catch(e){}{const pj=$("#pgJump");if(pj){if(document.activeElement!==pj)pj.value=pg.n;pj.min=DATA.pages[0].n;pj.max=DATA.pages[DATA.pages.length-1].n;}const pt=$("#pgTotal");if(pt){const _pd=pgDenom();pt.textContent="/ "+_pd.txt+(DATA.__loadRest?"+":"");pt.title=DATA.__loadRest?"Loading the rest of the volume…":_pd.tip;}}
+function setFolio(pg){if(!pg||cur===pg.n)return;cur=pg.n;syncReaderHeader(pg.n);try{if(window.__relFollow)window.__relFollow(pg.n);}catch(e){}{const pj=$("#pgJump");if(pj){if(document.activeElement!==pj)pj.value=window.FRColumns?.short(pg.n)??pg.n;pj.min=DATA.pages[0].n;pj.max=DATA.pages[DATA.pages.length-1].n;}const pt=$("#pgTotal");if(pt){const _pd=pgDenom();pt.textContent="/ "+_pd.txt+(DATA.__loadRest?"+":"");pt.title=DATA.__loadRest?"Loading the rest of the volume…":_pd.tip;}}
   {const pl=$("#phLoc");if(pl){let _sv=SECMAP&&SECMAP[pg.n];
     if(!_sv&&SECMAP){const _ks=Object.keys(SECMAP).map(Number).filter(n2=>n2<=pg.n);if(_ks.length)_sv=SECMAP[Math.max(..._ks)];}
     const t=_sv?String(_sv).slice(0,90):"";
@@ -5085,7 +5149,7 @@ if($("#contentsClose"))$("#contentsClose").onclick=()=>setContentsOpen(false,tru
     const jumpBox=document.createElement('form');jumpBox.className='reader-jump-form';
     jumpBox.innerHTML='<label id="reader-jump-label" for="reader-jump">Go to page</label><div><input id="reader-jump" type="text" autocomplete="off" aria-describedby="reader-jump-status"><button type="submit">Go</button></div><p id="reader-jump-status" role="status"></p>';
     pop.prepend(jumpBox);
-    jumpBox.onsubmit=e=>{e.preventDefault();const value=$('#reader-jump').value.trim(),opening=window.FRMigneNavigation?.openingKey(DATA,value)??value,pg=DATA?.pages.find(p=>String(p.n)===String(opening));if(pg){pop.classList.remove('on');delete pop.dataset.locJump;$('#reader-jump').blur();$('#aaBtn').setAttribute('aria-expanded','false');$('#reader-jump-status').textContent='';goReaderReference(pg);}else{$('#reader-jump-status').textContent='That reference is not available in this work.';}};
+    jumpBox.onsubmit=e=>{e.preventDefault();const value=$('#reader-jump').value.trim(),opening=window.FRMigneNavigation?.openingKey(DATA,value)??value,at=window.FRColumns.on()?window.FRColumns.page(value):null,pg=DATA?.pages.find(p=>String(p.n)===String(at??opening));if(pg){pop.classList.remove('on');delete pop.dataset.locJump;$('#reader-jump').blur();$('#aaBtn').setAttribute('aria-expanded','false');$('#reader-jump-status').textContent='';goReaderReference(pg);}else{$('#reader-jump-status').textContent='That reference is not available in this work.';}};
     /* MereO delta: the location button is a toggle now. It only ever ADDED `on`,
        and it stops the click reaching the document handler that would otherwise
        dismiss the menu, so once opened from here the panel could not be closed
@@ -5094,7 +5158,7 @@ if($("#contentsClose"))$("#contentsClose").onclick=()=>setContentsOpen(false,tru
        asked for: that press focuses the page field, and the one after it closes. */
     $('#reader-location').onclick=e=>{e.stopPropagation();
       if(pop.classList.contains('on')&&pop.dataset.locJump==='1'){pop.classList.remove('on');delete pop.dataset.locJump;$('#aaBtn').setAttribute('aria-expanded','false');$('#reader-location').focus({preventScroll:true});return;}
-      $('#reader-jump').value=String(cur??'');pop.classList.add('on');pop.dataset.locJump='1';$('#aaBtn').setAttribute('aria-expanded','true');$('#reader-jump').focus();$('#reader-jump').select();};
+      $('#reader-jump').value=cur==null?'':window.FRColumns.short(cur);pop.classList.add('on');pop.dataset.locJump='1';$('#aaBtn').setAttribute('aria-expanded','true');$('#reader-jump').focus();$('#reader-jump').select();};
     pop.insertBefore(row,pop.firstChild);
     row.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
       const tgt=$("#"+b.dataset.x);if(tgt)tgt.click();});
@@ -5110,7 +5174,7 @@ if($("#contentsClose"))$("#contentsClose").onclick=()=>setContentsOpen(false,tru
 // text-size + facsimile-zoom controls (persisted), like server.py's image slider
 // "Aa" settings popover open/close
 (function(){const b=$("#aaBtn"),p=$("#aaPop");if(!b||!p)return;
-  const set=on=>{if(on)$("#reader-jump").value=String(cur??'');if(!on)delete p.dataset.locJump;/* whoever opened it, this closed it */p.classList.toggle("on",on);b.setAttribute("aria-expanded",on?"true":"false");};
+  const set=on=>{if(on)$("#reader-jump").value=cur==null?'':window.FRColumns.short(cur);if(!on)delete p.dataset.locJump;/* whoever opened it, this closed it */p.classList.toggle("on",on);b.setAttribute("aria-expanded",on?"true":"false");};
   b.onclick=e=>{e.stopPropagation();set(!p.classList.contains("on"));};
   document.addEventListener("click",e=>{if(p.classList.contains("on")&&!p.contains(e.target)&&e.target!==b)set(false);});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&p.classList.contains("on")){set(false);b.focus();}});})();
@@ -5147,7 +5211,7 @@ if($("#contentsClose"))$("#contentsClose").onclick=()=>setContentsOpen(false,tru
   let pn=null,lastPg=null,relatedSerial=0,relatedController=null;
   const localRelatedPreview=()=>['localhost','127.0.0.1','::1','[::1]'].includes(location.hostname);
   const relatedSlug=()=>(window.frIS||function(x){return x;})(new URLSearchParams(location.search).get('w'))||DATA?.slug||'';
-  function liveRelatedReader(pg){const url=new URL('/the-faith-received/read/',location.origin);url.searchParams.set('w',relatedSlug());if(pg!=null){url.searchParams.set('p',String(pg));url.hash='b'+String(pg)+'-0';}return url.href;}
+  function liveRelatedReader(pg){const url=new URL('/the-faith-received/read/',location.origin);url.searchParams.set('w',relatedSlug());if(pg!=null){const at=window.FRColumns?.own(pg)??String(pg);url.searchParams.set('p',at);url.hash='b'+at+'-0';}return url.href;}
   function cancelRelated(){relatedSerial++;relatedController?.abort();relatedController=null;}
   async function relatedJSON(url,signal){const response=await fetch(url,{signal});if(!response.ok){const error=Error('Related service returned HTTP '+response.status);error.status=response.status;throw error;}let data;try{data=await response.json();}catch(_){throw Error('The related service returned an unreadable response.');}if(!data||typeof data!=='object'||Array.isArray(data)||data.error)throw Error('The related service could not return results.');return data;}
   function relatedState(kind,pg,error,retry){
@@ -5189,12 +5253,13 @@ if($("#contentsClose"))$("#contentsClose").onclick=()=>setContentsOpen(false,tru
     return _mineP;}
   function mineHtml(d,pg){
     if(!d||!d.units)return "";
-    const u=d.units.find(x=>x.pages&&x.pages.some(p=>String(p)===String(pg)));
+    const keys=window.FRColumns.keys(pg),here=p=>keys.includes(String(p));
+    const u=d.units.find(x=>x.pages&&x.pages.some(here));
     if(!u)return "";
-    const pos=(u.positions||[]).filter(x=>String(x.page)===String(pg)).slice(0,4);
-    const auth=(u.authorities||[]).filter(x=>String(x.page)===String(pg)).slice(0,6);
-    const defs=(u.definitions||[]).filter(x=>String(x.page)===String(pg)).slice(0,3);
-    const gi=(u.gists||[])[Math.max(0,(u.pages||[]).findIndex(p=>String(p)===String(pg)))]||"";
+    const pos=(u.positions||[]).filter(x=>here(x.page)).slice(0,4);
+    const auth=(u.authorities||[]).filter(x=>here(x.page)).slice(0,6);
+    const defs=(u.definitions||[]).filter(x=>here(x.page)).slice(0,3);
+    const gi=(u.gists||[])[Math.max(0,(u.pages||[]).findIndex(here))]||"";
     if(!pos.length&&!auth.length&&!defs.length&&!gi)return "";
     let h='<div class=rp-mined><div class=rpm-h>§ On this page <span class=rpm-u>'+esc(String(u.title).slice(0,60))+'</span></div>';
     if(gi)h+='<div class=rpm-gist>'+esc(String(gi).slice(0,200))+'</div>';
@@ -5230,7 +5295,7 @@ if($("#contentsClose"))$("#contentsClose").onclick=()=>setContentsOpen(false,tru
       if(mh&&current()&&String(lastPg)===String(pg)&&!b.querySelector(".rp-mined")){const w=document.createElement("div");w.innerHTML=mh;b.insertBefore(w.firstChild,b.firstChild);}});
     _mineIn();
     let d;
-    try{d=await relatedJSON('https://mo-tfr-ask-dev.mo-podcast-feed.workers.dev/v1/related?'+new URLSearchParams({s:relatedSlug(),p:String(pg)}),controller.signal);}catch(error){if(current()){relatedState('error',pg,error,()=>load(pg));_mineIn();}return;}finally{clearTimeout(timeout);if(relatedController===controller)relatedController=null;}
+    try{d=await relatedJSON('https://mo-tfr-ask-dev.mo-podcast-feed.workers.dev/v1/related?'+new URLSearchParams({s:relatedSlug(),p:window.FRColumns?.keys(pg)[0]??String(pg)}),controller.signal);}catch(error){if(current()){relatedState('error',pg,error,()=>load(pg));_mineIn();}return;}finally{clearTimeout(timeout);if(relatedController===controller)relatedController=null;}
     if(!current())return;
     if(!Array.isArray(d.works)||!Array.isArray(d.fathers)){relatedState('error',pg,null,()=>load(pg));_mineIn();return;}
     if(d.missing){relatedState('missing',pg,null,()=>load(pg));_mineIn();return;}
@@ -5247,7 +5312,7 @@ if($("#contentsClose"))$("#contentsClose").onclick=()=>setContentsOpen(false,tru
     // similarity above, citation below: the two kinds of connective tissue side by side
     const cts=await cites();
     if(!current())return;
-    const here=(cts&&cts[String(pg)])||[];
+    const here=(window.FRColumns?.keys(pg)??[String(pg)]).flatMap(k=>(cts&&cts[k])||[]);
     if(here.length){
       b.insertAdjacentHTML('beforeend','<div class=rp-sec>Cited on this page — documented reception</div><div class=rp-cites>'
         +here.map(c=>'<a class=rp-cite href="/?tq='+encodeURIComponent(c.a+" "+(c.m||"").replace(/[^A-Za-z0-9 .]/g," ").slice(0,60))+'" target=_blank title="'+esc(c.m||c.a)+'">'
@@ -5323,9 +5388,9 @@ if($("#contentsClose"))$("#contentsClose").onclick=()=>setContentsOpen(false,tru
   };
   // notebook/selpop hooks: pin the current page; run a parallels query for arbitrary text
   window.__frPinToggle=(page)=>{
-    page=String(page);let P=pins();const on=!isPinned(DATA.slug,page);
+    const at=String(page);page=window.FRColumns.own(page);let P=pins();const on=!isPinned(DATA.slug,page);
     if(on){const wb={};(window.__WORKS||[]).forEach(w=>wb[w.slug]=w);const m=wb[DATA.slug]||{};
-      let label="";try{label=(typeof locOf==="function"?locOf(page):"")||"";}catch(e){}
+      let label="";try{label=(typeof locOf==="function"?locOf(at):"")||"";}catch(e){}
       P.unshift({site:"fr",slug:DATA.slug,page,label:label.slice(0,90),title:m.title||DATA.title||DATA.slug,author:m.author||DATA.author||"",tradition:m.tradition||""});}
     else P=P.filter(x=>!((x.site||'fr')==='fr'&&x.slug===DATA.slug&&String(x.page)===page));
     setPins(P);return on;};
@@ -5750,14 +5815,14 @@ $("#pPrev").onclick=()=>stepFolio(-1);$("#pNext").onclick=()=>stepFolio(1);
      if(window.__jumpSettle)setTimeout(()=>window.__jumpSettle(nx.n),900);}
     else{try{volStep(d);}catch(_){}}};
  if(a)a.onclick=()=>stepScan(-1);if(b)b.onclick=()=>stepScan(1);}   // page-turn from the scan header (the only nav on a phone's full-screen scan)
-{const pj=$("#pgJump");if(pj){const go=e=>{const value=e.target.value.trim(),opening=window.FRMigneNavigation?.openingKey(DATA,value)??value,exact=DATA&&DATA.pages.find(x=>String(x.n)===String(opening)),p=/^\d+$/.test(value)?Number(value):null;
+{const pj=$("#pgJump");if(pj){const go=e=>{const value=e.target.value.trim(),opening=window.FRMigneNavigation?.openingKey(DATA,value)??value,at=window.FRColumns.on()?window.FRColumns.page(value):null,exact=DATA&&DATA.pages.find(x=>String(x.n)===String(at??opening)),p=at??(/^\d+$/.test(value)?Number(value):null);
    if(exact)goReaderReference(exact);   // exact printed label; a new choice replaces the arrival target
    else if(p&&DATA&&p>=1&&p<=(DATA.n_pages||0)){
      // folio lives in a shard that hasn't loaded yet (large works stream in chunks):
      // queue it as the settle target — the shard-complete rebuild jumps there (Leibniz UX 2026-07-18)
      rememberReaderChoice(p);
      if(DATA.__loadRest)DATA.__loadRest().catch(()=>{});}
-   else if(DATA)e.target.value=cur||"";};
+   else if(DATA)e.target.value=cur==null?"":window.FRColumns.short(cur);};
    pj.addEventListener("focus",e=>{try{e.target.select();}catch(_){}});   // click-then-type replaces the whole number
    pj.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();go(e);e.target.blur();}});
    pj.addEventListener("change",go);}}
@@ -8014,7 +8079,10 @@ const _canonOpenings=window.FRPgParallel.canonicalOpenings(doc),_printedColumns=
   let structure=struct;
   if(toc&&toc.length>1){
     const d0=Math.min(...toc.map(e=>e.lvl||0));
-    structure=toc.map(e=>({title:String(e.t).slice(0,140),page:(src==="la"&&e.c)?(e.c%2?e.c:e.c-1):e.c,depth:Math.min(Math.max((e.lvl||0)-d0+1,1),5)}));
+    /* 12-26: the parallel view keys its pages by the left-hand column, so a chapter that starts in the right-hand one (594) belongs to the
+       opening 593; without this the running head and the lit row stayed at the chapter before (4,442 rows in 492 works) */
+    const _pp=new Set(pages.map(Number)),_open=c=>(c&&!_pp.has(+c)&&_pp.has(c-1))?c-1:c;
+    structure=toc.map(e=>({title:String(e.t).slice(0,140),page:(src==="la"&&e.c)?(e.c%2?e.c:e.c-1):_open(e.c),depth:Math.min(Math.max((e.lvl||0)-d0+1,1),5)}));
   }
   const pv=[...doc.querySelectorAll("witness")].find(w=>w.getAttribute("xml:id")==="pageview");
   window.__PGPV_URL=pv?((pv.textContent.match(/https?:\/\/\S+/)||[])[0]||null):null;
@@ -8823,6 +8891,7 @@ async function loadWork(ws){
   // the <body>-top early-fetch already has these on the wire; fall back to a fresh jfetch on any miss
   const _early=(window.__frEarly&&window.__frEarly.ws===ws)?window.__frEarly:null;
   const meta=await (_early&&_early.meta?_early.meta.catch(()=>jfetch(base+"/meta.json"+V,2)):jfetch(base+"/meta.json"+V,2));
+  window.FRColumns.land(meta.cols,ws);   // a work cited by its printed columns: the address is read by them from here on
   // Source-verified edition labels are shared display metadata, not corpus rewrites.
   try{
     const label=window.__FR_EDITION_VOLUMES__?.[ws];if(label)meta.volume=label;
@@ -9005,7 +9074,7 @@ async function loadWork(ws){
   // Cold arrival and same-document source choices share one cancellable navigation owner.
   const arrive=()=>{
     if(window.__readerChoice||window.__frUserScrolled||window.__readerNavigationSuspended)return false;
-    const url=new URL(location.href);if(!url.hash&&window.__frInitialReference)url.searchParams.set('p',window.__frInitialReference);
+    const url=new URL(location.href);if(!url.hash&&window.__frInitialReference)url.searchParams.set('p',window.FRColumns.own(window.__frInitialReference));
     return window.__frNavigateReaderAnchor(url.href);
   };
   window.__frHashLand=()=>location.hash.length>1?arrive():false;

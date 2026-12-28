@@ -233,7 +233,7 @@ const range=s=>s.p1&&String(s.p1)!==String(s.p0)?`pp. ${s.p0}–${s.p1}`:`p. ${s
 const PVW=(cfg=>{
   const FAMILY=/^(?:pld|pg|po|eebo)-\d+$/,NONE=new Set(),OPEN=[];
   let seq=0,text=null;
-  const at=(w,p)=>`${/^(?:pld|pg)-/.test(w)?'col.':'p.'} ${p}`;
+  const at=(w,p)=>`${/^(?:pld-|pg-|mansi-sacrorum-conciliorum-collectio-(?!(?:27|28|29|30|31|32)$))/.test(w)?'col.':'p.'} ${p}`;
   const can=w=>!FAMILY.test(w)||!!cfg.text;
   const reader=()=>text||(text=window.FRCommentaryText?Promise.resolve(window.FRCommentaryText):new Promise(res=>{
     window.FR_COMMENTARY_PANE=false;const s=document.createElement('script');s.src=cfg.text;

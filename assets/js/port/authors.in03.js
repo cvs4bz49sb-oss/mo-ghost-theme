@@ -111,7 +111,7 @@ const eraOf=r=>{const author=AERAS?.[r.a],year=r.y||author?.y;if(year)return RX.
 const AFIX={"Westminster Divines (Ley, Gouge":"Westminster Divines"};
 const aName=a2=>AFIX[a2]||a2;
 // divines paginate in pages, the Patrologia in columns
-const pgl=w2=>(/^(pld|pg)-/.test(String(w2||""))?"col.":"p.");   // only Migne works are column-numbered
+const pgl=w2=>(/^(?:pld-|pg-|mansi-sacrorum-conciliorum-collectio-(?!(?:27|28|29|30|31|32)$))/.test(String(w2||""))?"col.":"p.");   // Migne's volumes and Mansi's councils are column-numbered
 // word-safe trim for the builder's hard [:80] title cuts ('…thirty-fifth, thirt')
 const tell=t2=>{t2=String(t2||"");if(t2.length<72)return t2;const c2=t2.slice(0,70),i2=c2.lastIndexOf(" ");return (i2>40?c2.slice(0,i2):c2)+"\u2026";};
 // every kind lookup reads the ONE rule (scripture-kinds.js, owner 2026-09-26: allusions on every surface); never the raw text
@@ -163,6 +163,7 @@ async function passageOf(slug,col){
     if(!np){
       np=XMLCACHE[slug]={};
       const meta=await J(`${BLOB}/v1/works/${slug}/meta.json`).catch(()=>null);
+      if(meta&&Array.isArray(meta.cols))np._at=window.FRPageWindow?.columnTable?.(meta.cols);   // the councils: the record names the printed column, the page files the scan
       if(meta&&meta.shards&&meta.shards.length)np._sh=meta.shards;
       else{
         const xml=await fetch(`${BLOB}/v1/works/${slug}/tei.en.xml`).then(r=>{if(!r.ok)throw 0;return r.text();}).catch(()=>null);
@@ -176,6 +177,7 @@ async function passageOf(slug,col){
         }
       }
     }
+    if(np._at)col=np._at.page(col)??col;
     if(np._sh){
       const sh=np._sh.find(s2=>col>=s2.from&&col<=s2.to);
       if(!sh)return null;
@@ -223,7 +225,7 @@ async function togglePassage(btn){
     try{const rx=new RegExp("\\b(?:[1-3]\\s*)?"+st+"[a-z]*\\.?\\s*"+ch+"\\s*[.:,\\s]\\s*"+(vv&&vv!=="0"?vv:"\\d+")+"\\b","gi");
       mark=t=>esc(t).replace(rx,m2=>`<mark class="hlref">${m2}</mark>`);}catch(_){}}
   box.innerHTML=paras&&paras.length
-    ?`<div class="pref">${pgl(btn.dataset.w)==="p."?"p.":"PL col."} ${btn.dataset.p}</div>`+paras.map(p=>`<p>${mark(p)}</p>`).join("")
+    ?`<div class="pref">${/^(pld|pg)-/.test(btn.dataset.w)?"PL col.":pgl(btn.dataset.w)} ${btn.dataset.p}</div>`+paras.map(p=>`<p>${mark(p)}</p>`).join("")
     :`<div class="pref"><a href="/the-faith-received/read/?w=${btn.dataset.w}#b${btn.dataset.p}-0" target="_blank" rel="noopener">reader →</a></div>`;
   host.appendChild(box);
   const fm=box.querySelector("mark.hlref");
@@ -255,7 +257,7 @@ document.addEventListener("click",async e=>{
     let pg=null;
     try{const m=await J(BLOB+`/v1/works/${w}/meta.json`);
       const hit=(m.structure||[]).find(x=>String(x.title||"").toLowerCase().includes(bk));
-      if(hit)pg=hit.page;}catch(_){}
+      if(hit)pg=(m.cols?'0':'')+hit.page;}catch(_){}
     window.open(readerHref(w,pg),"_blank","noopener");return;}
   const b=e.target.closest(".peekbtn");if(!b)return;
   e.preventDefault();
@@ -858,7 +860,8 @@ function sectionFoldsHTML(rows,render,w,o={}){
   const meta=metaOf(w);const pageOf=r=>RX.page(r.p);const sorted=rows.slice().sort((a,b)=>(pageOf(a)??0)-(pageOf(b)??0));
   let groups=null;
   if(meta&&Array.isArray(meta.structure)){const st=meta.structure.filter(e=>e&&Number.isFinite(+e.page)&&e.title).map(e=>({t:String(e.title).replace(/\s+/g,' ').trim().slice(0,90),p:+e.page,d:+e.depth||1})).sort((a,b)=>a.p-b.p||a.d-b.d);
-    if(st.length>1){const secOf=p=>{let hit=null;for(const e of st){if(e.p<=p)hit=e;else break;}return hit;};const g=new Map();sorted.forEach(r=>{const p=pageOf(r);const e=p==null?null:secOf(p);const k=e?e.p+'|'+e.t:'~';if(!g.has(k))g.set(k,{label:e?e.t:'Before the first section',rows:[]});g.get(k).rows.push(r);});if(g.size>1)groups=[...g.values()];}}
+    const cols=Array.isArray(meta.cols)&&window.FRPageWindow?.columnTable?.(meta.cols);   // the councils' contents name the scan, their statements the printed column
+    if(st.length>1){const secOf=q=>{const p=cols?cols.page(q):q;let hit=null;for(const e of st){if(e.p<=p)hit=e;else break;}return hit;};const g=new Map();sorted.forEach(r=>{const p=pageOf(r);const e=p==null?null:secOf(p);const k=e?e.p+'|'+e.t:'~';if(!g.has(k))g.set(k,{label:e?e.t:'Before the first section',rows:[]});g.get(k).rows.push(r);});if(g.size>1)groups=[...g.values()];}}
   if(!groups){const CH=25;groups=[];for(let i=0;i<sorted.length;i+=CH){const part=sorted.slice(i,i+CH),a=pageOf(part[0]),b=pageOf(part[part.length-1]);groups.push({label:(a!=null?pgl(w)+' '+a+(b!=null&&b!==a?'–'+b:''):'Statements '+(i+1)+'–'+(i+part.length)),rows:part});}}
   return `<div data-secbody="${esc(w)}">${groups.map((g,i)=>`<details class="cd-sec"${i===0?' open':''}><summary><span>${esc(g.label)}</span><small class="cd-n">${fmtR(g.rows.length)}</small></summary>${g.rows.map(render).join('')}</details>`).join('')}</div>`;}
 /* BY WORK, COLLAPSED (owner 2026-09-10 "make everything collapsed and organized by work"): statements of any
@@ -1462,7 +1465,7 @@ async function workPage(dnum,tab){
   (async()=>{try{
     const m2=await J(BLOB+`/v1/works/${slug}/meta.json`);
     if(m2&&m2.img_base){
-      $("#wcover").innerHTML=`<a href="${readerHref(slug,m2.title_page||1)}" title="Open at the title page">
+      $("#wcover").innerHTML=`<a href="${readerHref(slug,(m2.cols?'0':'')+(m2.title_page||1))}" title="Open at the title page">
         <img src="${m2.img_base}${m2.title_page||1}.webp" alt="${esc(T)} — title page" loading="lazy"
           style="float:right;width:132px;max-width:28vw;margin:-4.2rem 0 .8rem 1.1rem;border:1px solid var(--border2);border-radius:4px;box-shadow:0 8px 22px -12px rgba(0,0,0,.5)"></a>`;
     }}catch(_){}})();

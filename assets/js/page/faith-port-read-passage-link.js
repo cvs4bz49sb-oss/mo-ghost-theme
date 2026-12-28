@@ -41,7 +41,7 @@
     const u = new URL(window.location.href);
     u.searchParams.delete("hl");
     u.searchParams.set("hl", sel.text.slice(0, MAX));
-    u.hash = sel.row.id;
+    u.hash = window.FRColumns ? window.FRColumns.row(sel.row.id) : sel.row.id; // a page of the scan, where the councils are cited by column
     return u.href;
   }
 
@@ -67,12 +67,12 @@
       } catch (e) { /* the line below stands */ }
     }
     const C = window.MOFaithCite;
-    const unit = C ? C.unitOf(volume) : (/\((?:PL|PG)\)|^\s*P[LG]\s*\d/i.test(volume) ? "col." : "p.");
+    const unit = /\((?:PL|PG)\)|^\s*P[LG]\s*\d/i.test(volume) ? "col." : "p.";
     const parts = [
       who ? norm(who.textContent) : "",
       h1 ? norm(h1.textContent) : "",
       volume,
-      page ? `${unit} ${page}` : "",
+      page ? (C ? C.locator(volume, page) : `${unit} ${page}`) : "",
     ].filter(Boolean);
     return parts.join(", ");
   }
@@ -104,8 +104,10 @@
   // ── Arriving on a link ─────────────────────────────────────────────
   const params = new URLSearchParams(window.location.search);
   const want = norm(params.get("hl"));
-  const rowId = (window.location.hash || "").slice(1);
-  if (!want || !rowId || !(window.CSS && CSS.highlights && window.Highlight)) return;
+  const asked = (window.location.hash || "").slice(1).replace(/^b0+(\d+-\d+)$/, "b$1");
+  // a column of the councils stands on a page of the scan, which is known once the work has loaded (FRColumns)
+  const rowId = () => (window.FRColumns ? asked.replace(/^b(\d+)-0$/, (m, n) => `b${window.FRColumns.landed(n)}-0`) : asked);
+  if (!want || !asked || !(window.CSS && CSS.highlights && window.Highlight)) return;
 
   // The words may cross formatting (italics, footnote markers), so they
   // are looked for in the paragraph's text as one string, then mapped
@@ -143,7 +145,7 @@
   function mark() {
     if (done) return true;
     if (range && !range.collapsed && range.toString()) return true;
-    const row = document.getElementById(rowId);
+    const row = document.getElementById(rowId());
     range = row && rangeFor(row, want);
     if (!range) return false;
     CSS.highlights.set("fr-passage-link", new Highlight(range));
