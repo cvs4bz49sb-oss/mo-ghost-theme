@@ -270,10 +270,15 @@
   function conceptOf(query, index) {
     const fq = foldText(String(query || '').replace(/^\s*the\s+/i, ''));
     if (!fq || !index) return null;
-    let best = null, part = null;
+    /* (2026-12-27) A doctrine's own name calls up that doctrine; then the curators' choice for a name several share (index.primary, as
+       in api/_concepts.mjs); only then the doctrine found in more works. Before, the biggest won: Transubstantiation showed the card of
+       the Eucharist, Middle knowledge that of God's knowledge (117 of the 597 names). */
+    const first = (index.primary || {})[fq];
+    let best = null, part = null, rank = -1;
     for (const c of index.concepts || []) {
       const ts = [foldText(String(c.label).replace(/^\s*the\s+/i, '')), ...(c.triggers || []).map(t => t.replace(/^the /, ''))];
-      if (ts.includes(fq) && (!best || (c.works || 0) > (best.works || 0))) best = c;
+      const r = !ts.includes(fq) ? -1 : ts[0] === fq ? 2 : c.id === first ? 1 : 0;
+      if (r > rank || (r >= 0 && r === rank && (c.works || 0) > (best.works || 0))) { best = c; rank = r; }
       // one of the concept's own Latin or Greek words ('deificatio'): a line pointing to the concept, not the whole card
       else if (!best && (c.keys || []).includes(fq) && (!part || (c.works || 0) > (part.works || 0))) part = c;
     }
