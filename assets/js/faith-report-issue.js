@@ -15,6 +15,10 @@
  * /admin/tfr/ reads.
  */
 (function () {
+  // site.min.js carries this file to every page, and a few templates
+  // still load it themselves. Two live copies would open two dialogs.
+  if (window.MOReportIssue || !/^\/the-faith-received(\/|$)/.test(window.location.pathname)) return;
+
   const ENDPOINT = "https://mo-forms.mo-podcast-feed.workers.dev/tfr-issue";
   const TYPES = ["Translation", "Formatting", "Page Error", "Other"];
 

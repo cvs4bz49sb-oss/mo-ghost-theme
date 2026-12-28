@@ -90,6 +90,12 @@ const BUNDLES = [
       // would notice. It returns on its first test for any path outside
       // /the-faith-received/.
       "assets/js/faith-survey.js",
+      // The feedback form behind every [data-report-issue] button. The
+      // beta band puts that button at the foot of every Faith Received
+      // page, but only five templates loaded this file, so on the rest
+      // the button did nothing. It returns at once off TFR paths, and
+      // when a template has already loaded its own copy.
+      "assets/js/faith-report-issue.js",
       // The member bar on main-site pages: one tab, either "Migrate Your
       // Membership" (slide-up panel) or "Confirm Address For Journal".
       // Returns at once for TFR paths and anyone not paid/comped.
