@@ -1525,6 +1525,8 @@ function rememberReaderChoice(page,title='',id=null){
   const serial=(window.__readerNavSerial||0)+1;window.__readerNavSerial=serial;
   window.__readerRestoreSerial=(window.__readerRestoreSerial||0)+1;window.__readerPendingPosition=null;window.__readerSuspendedPosition=null;window.__readerNavigationSuspended=false;
   window.__readerChoice={page,title,id,serial};window.__frTgt=page;window.__frUserScrolled=false;document.getElementById('app')?.classList.remove('prelanding');
+  if(_arrivalPage!=null&&String(page)!==_arrivalPage)_arrivalPage=null;   // the reader has chosen another place since
+  if(!id)followAddress();
   return serial;
 }
 // A PAGE ADDRESS WRITTEN WITH LEADING ZEROS: an Ask citation opened Vermigli's Defensio at its first page, not at p. 166, because the
@@ -1781,6 +1783,8 @@ window.__frNavigateReaderAnchor=href=>{
 // Real reading movement wins over arrival targets and late hydration corrections.
 (function(){const cancel=e=>{const sc=document.getElementById('scroll');if(!sc?.contains(e.target))return;cancelReaderNavigation();};
   document.addEventListener('wheel',cancel,{capture:true,passive:true});document.addEventListener('touchmove',cancel,{capture:true,passive:true});
+  // dragging the scroll bar is reading movement too: the press lands on the scroller itself, right of its content
+  document.addEventListener('mousedown',e=>{const sc=document.getElementById('scroll');if(sc&&e.target===sc&&e.offsetX>=sc.clientWidth)cancel(e);},true);
   document.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(e.key)&&!e.target.closest('input,textarea,select,[contenteditable]'))cancel(e);},true);
 })();
 // Citation and research anchors may resolve to a merged Flow row spanning several pages. Start
@@ -2883,7 +2887,14 @@ function build(){
       const brows=[...sec.querySelectorAll(".row")].filter(x=>!x.classList.contains("rhead")&&!x.classList.contains("rtoc")&&!x.classList.contains("rapp"));
       const firstRow=sec.querySelector(".row");   // if the page OPENS with a heading/TOC, it's a real division — never a continuation
       const head=brows[0];
-      if(_prevTail&&head&&firstRow===head){
+      // SCRIPTS AT THE PAGE TURN (12-18, Corpus iuris civilis): a page that ends in Latin never runs on into a page that opens in
+      // Greek, nor Greek into Latin. The Code and the Novels print a Greek law and its Latin version side by side, and the turn joined
+      // the Latin of one page to the Greek of the next (598 of 610 joined turns in the Novels). Judged on the source lane.
+      window.__frSameScript=window.__frSameScript||function(a,b){
+        const sc=s=>{let g=0,l=0;for(const c of s){if(/[\u0370-\u03ff\u1f00-\u1fff]/.test(c))g++;else if(/[A-Za-z\u00c0-\u024f]/.test(c))l++;}return g+l<12?"":(g>l?"gr":"la");};
+        const A=sc(String(a||"").slice(-300)),B=sc(String(b||"").slice(0,300));
+        return !A||!B||A===B;};
+      if(_prevTail&&head&&firstRow===head&&window.__frSameScript(_prevTail.txt,laneTxt(head))){
         const ht=laneTxt(head).trim();
         if(ht&&/\b(?:lib|cap|vers|ver|fol|tom|art|dist|sect|tit|num|col|pag|loc|seq)\.$/i.test(_prevTail.txt)&&/^[IVXLCDM0-9]/.test(ht)){head.classList.add("cont");_prevTail.row.classList.add("tail");}
         else if(ht&&/[a-zà-öø-ÿ0-9,;:—–-]$/.test(_prevTail.txt)&&(/^[a-zà-öø-ÿ(\["'«‘“]/.test(ht)||(/[a-zà-öø-ÿ0-9]$/.test(_prevTail.txt)&&/^[A-ZÀ-Þ][a-zà-öø-ÿ]/.test(ht)&&!/^(?:Cap|Lib|Quaest|Art|Sect|Disp|Tit|Pars|Prop)/.test(ht)))){
@@ -3551,7 +3562,16 @@ function build(){
       };
       const brows=[...sec.querySelectorAll(".row")].filter(x=>!x.classList.contains("rhead")&&!x.classList.contains("rtoc")&&!x.classList.contains("rapp"));
       const firstRow=sec.querySelector(".row"),head=brows[0];
-      if(_prevTail&&head&&firstRow===head){
+      const srcAt=(r,wantLast)=>{const n=r.querySelectorAll(".la");const x=n.length?n[wantLast?n.length-1:0]:null;return x?(x.textContent||""):"";};
+      // SCRIPTS AT THE PAGE TURN (12-18), as on the md path: a page that ends in Latin never runs on into a page that opens in
+      // Greek, nor Greek into Latin. The Code and the Novels print a Greek law and its Latin version side by side, and the turn joined
+      // the Latin of one page to the Greek of the next (598 of 610 joined turns in the Novels). Judged on the source lane.
+      window.__frSameScript=window.__frSameScript||function(a,b){
+        const sc=s=>{let g=0,l=0;for(const c of s){if(/[\u0370-\u03ff\u1f00-\u1fff]/.test(c))g++;else if(/[A-Za-z\u00c0-\u024f]/.test(c))l++;}return g+l<12?"":(g>l?"gr":"la");};
+        const A=sc(String(a||"").slice(-300)),B=sc(String(b||"").slice(0,300));
+        return !A||!B||A===B;};
+      const sameScript=!_prevTail||!head||window.__frSameScript(_prevTail.la||_prevTail.txt,srcAt(head,false)||teiLaneTxt(head,false));
+      if(_prevTail&&head&&firstRow===head&&sameScript){
         // ENGINEERED SEAMS FIRST (owner 2026-08-13): the corpus marks continuations with
         // part="F|M" — authoritative; the textual heuristic remains only as fallback for
         // works minted before the marks existed
@@ -3576,7 +3596,7 @@ function build(){
         }
       }
       const last=brows[brows.length-1];
-      if(last){const lt=teiLaneTxt(last,true).trim();if(lt)_prevTail={row:last,txt:lt};}
+      if(last){const lt=teiLaneTxt(last,true).trim();if(lt)_prevTail={row:last,txt:lt,la:srcAt(last,true)};}
     }
     enhanceScriptureContinuations(sec);
     const ab=appBank(notesLA,notesEN);if(ab)sec.appendChild(ab);
@@ -4796,7 +4816,31 @@ function pgDenom(){if(typeof window!=='undefined'&&window.FRColumns?.on()){const
   if(ns.length>1&&ns.every((v,i)=>i===0||v>=ns[i-1])&&ns[ns.length-1]!==ns.length)
     return {txt:String(ns[ns.length-1]),tip:(DATA.pages.length)+" pages, numbered to "+ns[ns.length-1]};
   return {txt:String(DATA&&DATA.pages?DATA.pages.length:0),tip:""};}
-function setFolio(pg){if(!pg||cur===pg.n)return;cur=pg.n;syncReaderHeader(pg.n);try{if(window.__relFollow)window.__relFollow(pg.n);}catch(e){}{const pj=$("#pgJump");if(pj){if(document.activeElement!==pj)pj.value=window.FRColumns?.short(pg.n)??pg.n;pj.min=DATA.pages[0].n;pj.max=DATA.pages[DATA.pages.length-1].n;}const pt=$("#pgTotal");if(pt){const _pd=pgDenom();pt.textContent="/ "+_pd.txt+(DATA.__loadRest?"+":"");pt.title=DATA.__loadRest?"Loading the rest of the volume…":_pd.tip;}}
+// THE ADDRESS FOLLOWS THE READING (2026-12-25). Scrolling on, or choosing an entry in the contents, changed the page shown in
+// the header but not the address, so a reader who then copied the link sent people to the page they had arrived on, not the
+// one they were reading. The address now names the page under the header, as the page box already made it do. It is replaced,
+// not pushed, so Back still leaves the work, and it waits for the scrolling to settle. The parameters that named the arrival
+// (?p=, section, heading, at, hl) go with it: some of them would win over the page on a reload.
+let _addressTimer=0,_arrivalPage=frReaderBlockReference(location.hash)?.page||(location.hash.length>1?null:new URLSearchParams(location.search).get('p'));
+// a link into the councils names the printed column; the page it stands on is known once the work has loaded (FRColumns)
+function arrivalPage(){return window.FRColumns?window.FRColumns.landed(_arrivalPage):_arrivalPage;}
+function followAddress(){
+  clearTimeout(_addressTimer);
+  _addressTimer=setTimeout(()=>{
+    if(cur==null||window.__readerNavigationSuspended)return;
+    // a rebuild (late shards, a change of source) or a page turn is still placing the text: ask again when it is done
+    if(!window.__readerBuilt||window.__readerPendingPosition||Date.now()<(window.__folioLock||0)){followAddress();return;}
+    // only the reader's own movement or choice counts, never the text settling by itself
+    const choice=window.__readerChoice;
+    if(choice?(choice.id||String(choice.page)!==String(cur)):!window.__frUserScrolled)return;
+    // a link whose page has not been reached yet (scrolled while the volume was loading) keeps that page for a reload
+    if(_arrivalPage!=null&&(DATA.__loadRest||DATA.pages.some(p=>String(p.n)===arrivalPage())))return;
+    if(String(frReaderBlockReference(location.hash)?.page)===String(cur))return;
+    try{const url=new URL(location.href);['p','section','heading','at','hl'].forEach(k=>url.searchParams.delete(k));
+      url.hash='b'+String(cur)+'-0';history.replaceState(history.state,'',url);}catch(_){/* the address stays as it was */}
+  },600);
+}
+function setFolio(pg){if(!pg||cur===pg.n)return;cur=pg.n;if(_arrivalPage!=null&&String(cur)===arrivalPage())_arrivalPage=null;followAddress();syncReaderHeader(pg.n);try{if(window.__relFollow)window.__relFollow(pg.n);}catch(e){}{const pj=$("#pgJump");if(pj){if(document.activeElement!==pj)pj.value=window.FRColumns?.short(pg.n)??pg.n;pj.min=DATA.pages[0].n;pj.max=DATA.pages[DATA.pages.length-1].n;}const pt=$("#pgTotal");if(pt){const _pd=pgDenom();pt.textContent="/ "+_pd.txt+(DATA.__loadRest?"+":"");pt.title=DATA.__loadRest?"Loading the rest of the volume…":_pd.tip;}}
   {const pl=$("#phLoc");if(pl){let _sv=SECMAP&&SECMAP[pg.n];
     if(!_sv&&SECMAP){const _ks=Object.keys(SECMAP).map(Number).filter(n2=>n2<=pg.n);if(_ks.length)_sv=SECMAP[Math.max(..._ks)];}
     const t=_sv?String(_sv).slice(0,90):"";
@@ -6096,9 +6140,10 @@ function wireSrcSel(options,cur){
   // or the two readers drift again.
 async function loadPldCanon(ws){
   const id=ws.slice(4);
+  const pldReady=(!window.FRPldReading&&window.FRLoadPld)?window.FRLoadPld().catch(()=>window.FRLoadPld()):null;   // its own script, for these works only
   const [xml,toc]=await Promise.all([
     ((window.__frEarly&&window.__frEarly.canon)?window.__frEarly.canon.catch(()=>fetch(BLOB+"/v1/tei/pld/"+id+".xml").then(r=>{if(!r.ok)throw new Error("canon "+r.status);return r.text();})):fetch(BLOB+"/v1/tei/pld/"+id+".xml").then(r=>{if(!r.ok)throw new Error("canon "+r.status);return r.text();})),
-    fetch(BLOB+"/v1/pldtoc/"+id+".json").then(r=>r.ok?r.json():{}).catch(()=>({}))]);
+    fetch(BLOB+"/v1/pldtoc/"+id+".json").then(r=>r.ok?r.json():{}).catch(()=>({})),pldReady]);
   let doc=new DOMParser().parseFromString(xml,"application/xml"),sourceView=null;
   if(doc.querySelector("parsererror"))throw new Error("canon parse");
   if(window.FRPldReading.hasSourceViews(ws)){
