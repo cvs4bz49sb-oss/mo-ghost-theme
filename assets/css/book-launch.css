@@ -272,8 +272,8 @@
 .ls-praise{padding-block:96px}
 .ls-praise h2{font:600 clamp(36px,4.6vw,60px)/1 var(--ls-display);color:var(--ls-gilt);margin:16px 0 44px}
 .ls-praise__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.ls-blurb{margin:0;padding:26px 24px;border:1px dashed rgba(238,217,163,.45);display:grid;gap:14px;align-content:start;background:rgba(33,58,80,.55)}
-.ls-blurb blockquote{margin:0;font:italic 400 18px/1.6 var(--ls-body);color:#c9d5de}
+.ls-blurb{margin:0;padding:26px 24px;border:1px solid rgba(238,217,163,.45);display:grid;gap:14px;align-content:start;background:rgba(33,58,80,.55)}
+.ls-blurb blockquote{margin:0;font:400 18px/1.6 var(--ls-body);color:#c9d5de}
 .ls-blurb figcaption{font:700 11px/1.4 var(--ls-label);letter-spacing:.2em;text-transform:uppercase;color:var(--ls-clay)}
 .ls-blurb figcaption span{display:block;font:400 14.5px/1.4 var(--ls-body);letter-spacing:0;text-transform:none;color:#a9bccb;margin-top:4px}
 
