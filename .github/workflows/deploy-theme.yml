@@ -15,6 +15,8 @@ jobs:
   deploy:
     name: Deploy theme to Ghost
     runs-on: ubuntu-latest
+    env:
+      DEPLOY_STAMP: ${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - name: Check out source
         # Pinned by commit SHA, not tag — moving tags are a supply-chain
@@ -83,13 +85,33 @@ jobs:
           console.log(`Using the data-branch index (${counts}).`);
           JSEOF
 
+      - name: Stamp this deploy
+        # Ships inside the theme so the live site can say which deploy it is
+        # serving. scripts/confirm-deploy.mjs reads it back below.
+        run: printf '{"stamp":"%s"}\n' "$DEPLOY_STAMP" > assets/data/deploy.json
+
       - name: Deploy theme
+        # Ghost takes about 70 seconds to take this theme in, and its front
+        # end usually answers 503 before it is done although the theme lands
+        # (96 of 100 deploys to 2026-12-28). So an error here does not decide
+        # the run. "Confirm the theme is live" does.
+        id: upload
+        continue-on-error: true
         # Pinned by commit SHA, not tag — moving tags are a supply-chain
         # risk per Codex audit 2026-05-11. v1.6.6 = a0ee1147d156...
         uses: TryGhost/action-deploy-theme@a0ee1147d15641db25681e54549c4db9a53c2629  # v1.6.6
         with:
           api-url: ${{ secrets.GHOST_ADMIN_API_URL }}
           api-key: ${{ secrets.GHOST_ADMIN_API_KEY }}
+
+      - name: Confirm the theme is live
+        # The real pass or fail: red unless the live site serves this run's
+        # stamp within ten minutes, whatever the upload step reported.
+        env:
+          UPLOAD: ${{ steps.upload.outcome }}
+        run: |
+          echo "Upload step reported: $UPLOAD"
+          node scripts/confirm-deploy.mjs --stamp "$DEPLOY_STAMP"
 
       - name: Activate theme via Admin API
         # The deploy action uploads but does not activate, so the CDN
@@ -98,7 +120,7 @@ jobs:
         # which rotates the ?v= hash and busts Ghost Pro's CDN cache.
         run: |
           python3 - <<'PYEOF'
-          import base64, hashlib, hmac, json, time, urllib.request, os, sys
+          import base64, hashlib, hmac, json, time, urllib.error, urllib.request, os, sys
 
           key      = os.environ['GHOST_ADMIN_API_KEY']
           base_url = os.environ['GHOST_ADMIN_API_URL'].rstrip('/')
@@ -120,13 +142,28 @@ jobs:
               url, method='PUT',
               headers={'Authorization': f'Ghost {jwt}',
                        'Content-Type': 'application/json'})
-          try:
-              with urllib.request.urlopen(req) as resp:
-                  print(f'Activated — HTTP {resp.status}')
-          except urllib.error.HTTPError as e:
-              print(f'HTTP {e.code}: {e.read().decode()}', file=sys.stderr)
-              sys.exit(1)
+          # Activating twice is harmless, so a busy Ghost (5xx or a dropped
+          # connection) gets two more tries, all inside the five minutes the
+          # token lasts. A refusal (4xx) fails at once.
+          for attempt in range(1, 4):
+              try:
+                  with urllib.request.urlopen(req, timeout=75) as resp:
+                      print(f'Activated: HTTP {resp.status}')
+                  break
+              except urllib.error.HTTPError as e:
+                  print(f'Try {attempt}: HTTP {e.code}: {e.read().decode()}', file=sys.stderr)
+                  if e.code < 500:
+                      sys.exit(1)
+              except OSError as e:
+                  print(f'Try {attempt}: {e}', file=sys.stderr)
+              if attempt == 3:
+                  sys.exit(1)
+              time.sleep(20)
           PYEOF
         env:
           GHOST_ADMIN_API_URL: ${{ secrets.GHOST_ADMIN_API_URL }}
           GHOST_ADMIN_API_KEY: ${{ secrets.GHOST_ADMIN_API_KEY }}
+
+      - name: Confirm the theme is still live
+        # Ghost puts the previous theme back if a new one fails to load.
+        run: node scripts/confirm-deploy.mjs --stamp "$DEPLOY_STAMP" --seconds 120
