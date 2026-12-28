@@ -123,7 +123,7 @@ Two halves have to be in place:
    stored relative to those section boxes, so the overlay stays accurate
    when the homepage layout changes.
 2. **Worker (apply once).** The three `/heatmap/*` endpoints on mo-admin.
-   See `WORKER-PATCH-heatmap.md` for the schema, handlers, retention cron,
+   See `docs/theme-security/WORKER-PATCH-heatmap.md` in mo-workers for the schema, handlers, retention cron,
    and the framing headers to verify. Until it is deployed the admin page
    loads and says so.
 
