@@ -233,6 +233,8 @@ const STYLESHEETS = [
   { src: "assets/css/faith-ask-workspace.css", out: "faith-ask-workspace.min.css" },
   // Books of the Year: one page (custom-books-of-the-year.hbs) loads it.
   { src: "assets/css/books-of-the-year.css", out: "books-of-the-year.min.css" },
+  // The 2026 Eliot Awards: one post (post-eliot-awards-2026.hbs) loads it.
+  { src: "assets/css/eliot-awards.css", out: "eliot-awards.min.css" },
 ];
 
 

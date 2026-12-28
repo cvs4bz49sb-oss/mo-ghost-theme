@@ -1,0 +1,66 @@
+/* The 2026 Eliot Awards (post-eliot-awards-2026.hbs), from the approved design.
+   Every rule is scoped to .eliot-page. Built to built/eliot-awards.min.css. */
+.eliot-page { --ink: #2D2927; --paper: #F6F3F2; --cream: #F1E8D5; --sand: #CDBFB2; --muted: #6B625C; --terra: #C1593C; --ember: #EE7D51; --fell: "IM Fell Great Primer", Georgia, serif; --ss: "Source Serif 4", "Source Serif Pro", Georgia, serif; --g: clamp(20px, 4vw, 48px); display: block; background: var(--paper); color: var(--ink); font: 400 20px/1.65 var(--ss); overflow-x: clip }
+.eliot-page *, .eliot-page *::before, .eliot-page *::after { box-sizing: border-box }
+.eliot-page :is(h1, h2, h3, p) { margin: 0 }
+.eliot-page :is(h1, h2, h3) { font-family: var(--fell); font-weight: 400; letter-spacing: normal }
+.eliot-page a { color: inherit }
+.eliot-page img { display: block; height: auto }
+.eliot-page [id] { scroll-margin-top: 16px }
+.eliot-page a:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px }
+.eliot-page .ea-wrap { max-width: 1120px; margin: 0 auto }
+.eliot-page .ea-label { font: 600 13px/1.4 var(--ss); letter-spacing: .2em; text-transform: uppercase }
+
+.eliot-page .ea-hero { background: var(--ink); color: var(--sand); text-align: center; padding: clamp(56px, 7vw, 88px) var(--g) 0; overflow: hidden }
+.eliot-page .ea-hero .ea-label { font-size: 14px; color: var(--ember) }
+.eliot-page h1 { margin: 18px 0 0; font-style: italic; font-size: clamp(58px, 10vw, 136px); line-height: 1; letter-spacing: -.01em; color: var(--cream) }
+.eliot-page .ea-dek { margin: 24px auto 0; max-width: 620px; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5 }
+.eliot-page .ea-by { margin-top: 18px; font-size: 16px }
+.eliot-page .ea-rose { position: relative; margin: clamp(36px, 4vw, 52px) 0 0 50%; width: min(900px, 125vw); transform: translateX(-50%); aspect-ratio: 2.1 / 1; overflow: hidden }
+.eliot-page .ea-rose img { width: 100%; max-width: none }
+
+.eliot-page .ea-idx { max-width: calc(1120px + 2 * var(--g)); margin: 0 auto; padding: clamp(44px, 5vw, 64px) var(--g) 0 }
+.eliot-page .ea-idx .ea-label { margin-bottom: 18px; color: #A8472D }
+.eliot-page .ea-idx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 0 28px }
+.eliot-page .ea-idx-a { display: block; padding: 18px 0 20px; border-top: 2px solid var(--ink); text-decoration: none }
+.eliot-page .ea-idx-a span { display: block }
+.eliot-page .ea-idx-t { font: 400 25px/1.15 var(--fell) }
+.eliot-page .ea-idx-w { margin-top: 10px; font-size: 15.5px; font-weight: 600 }
+.eliot-page .ea-idx-o { font-size: 15px; font-style: italic; color: var(--muted) }
+.eliot-page .ea-idx-a:hover .ea-idx-t, .eliot-page .ea-hm-list a:hover .ea-hm-t { color: #A8472D }
+
+.eliot-page .ea-essay { max-width: calc(700px + 2 * var(--g)); margin: 0 auto; padding: clamp(48px, 6vw, 76px) var(--g); display: flex; flex-direction: column; gap: 23px }
+.eliot-page .ea-essay a, .eliot-page .ea-win-intro a, .eliot-page .ea-win-body a { text-decoration: underline 1px rgba(193, 89, 60, .55); text-underline-offset: 3px }
+.eliot-page .ea-winners p a { text-decoration-color: rgba(238, 125, 81, .8) }
+.eliot-page .ea-essay > p:first-child::first-letter { float: left; font: 400 106px/.8 var(--fell); margin: 5px 9px 0 0; color: var(--terra) }
+.eliot-page .ea-turn { margin-top: 26px; text-align: center; font: italic 400 clamp(32px, 3.6vw, 42px)/1.15 var(--fell) }
+
+.eliot-page .ea-winners { background: var(--ink); color: #F3ECE2; padding: clamp(60px, 7vw, 100px) var(--g) clamp(32px, 4vw, 52px); font-size: 19px }
+.eliot-page .ea-winners :is(h2, h3, .ea-win-w) { color: var(--cream) }
+.eliot-page .ea-win-head { display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center }
+.eliot-page .ea-win-head h2 { font-size: clamp(48px, 7vw, 88px); line-height: 1 }
+.eliot-page .ea-win-intro { max-width: 700px; margin: clamp(36px, 4vw, 52px) auto clamp(48px, 6vw, 76px); display: flex; flex-direction: column; gap: 22px }
+.eliot-page .ea-win { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 28px clamp(32px, 6vw, 88px); padding: clamp(44px, 5vw, 68px) 0; border-top: 1px solid rgba(243, 236, 226, .24) }
+.eliot-page .ea-win-meta { display: flex; flex-direction: column; align-items: flex-start }
+.eliot-page .ea-win h3 { font-size: clamp(38px, 4.4vw, 56px); line-height: 1.06; text-wrap: balance }
+.eliot-page .ea-win-w { margin-top: 18px; font-size: 20px; line-height: 1.4; font-weight: 600 }
+.eliot-page .ea-win-o { margin-top: 2px; font-size: 18px; font-style: italic; color: var(--sand) }
+.eliot-page .ea-win-d { margin-top: 18px; max-width: 430px; font-size: 17px; line-height: 1.5; color: var(--sand) }
+.eliot-page .ea-btn { display: inline-flex; align-items: center; min-height: 48px; margin-top: 26px; padding: 0 22px; border: 1px solid var(--ember); border-radius: 3px; font-size: 16px; font-weight: 600; color: var(--ember); text-decoration: none }
+.eliot-page .ea-btn:hover { background: var(--ember); color: var(--ink) }
+.eliot-page .ea-win-body { display: flex; flex-direction: column; gap: 20px }
+
+.eliot-page .ea-hm { max-width: calc(1120px + 2 * var(--g)); margin: 0 auto; padding: clamp(60px, 7vw, 100px) var(--g) clamp(48px, 6vw, 80px) }
+.eliot-page .ea-hm h2 { margin-bottom: clamp(32px, 4vw, 52px); text-align: center; font-size: clamp(46px, 6.4vw, 80px); line-height: 1 }
+.eliot-page .ea-hm-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 0 56px; align-items: start }
+.eliot-page .ea-hm-list li { margin: 0; border-top: 1px solid rgba(45, 41, 39, .18) }
+.eliot-page .ea-hm-list a { display: block; padding: 18px 0 20px; text-decoration: none }
+.eliot-page .ea-hm-list span { display: block }
+.eliot-page .ea-hm-t { font-size: 20px; line-height: 1.3; font-weight: 600 }
+.eliot-page .ea-hm-by { margin-top: 5px; font-size: 16.5px; line-height: 1.4; color: var(--muted) }
+
+.eliot-page .ea-past { background: #EFDFC8; padding: clamp(40px, 5vw, 60px) var(--g) }
+.eliot-page .ea-past .ea-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 28px }
+.eliot-page .ea-past .ea-label { color: #8E3B27 }
+.eliot-page .ea-past a { display: inline-flex; align-items: center; min-height: 48px; font: 400 30px/1.65 var(--fell); text-decoration: underline 1px rgba(193, 89, 60, .55); text-underline-offset: 5px }
+.eliot-page .ea-digest { max-width: 800px; margin: 0 auto; padding: clamp(48px, 6vw, 72px) var(--g) }
