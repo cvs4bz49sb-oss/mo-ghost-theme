@@ -35,3 +35,12 @@ data/scripture/
 
 # Written by Deploy Ghost Theme on each run, never committed.
 assets/data/deploy.json
+
+# Security notes live in mo-workers (private), docs/theme-security/.
+# This repository is public, so a copy left on disk must not come back.
+/audits/
+/WORKER_SECURITY_TODO.md
+/SECURITY_AUDIT_RESPONSE.md
+/BACKEND-INVENTORY.md
+/membership-build-spec.md
+/WORKER-PATCH-*.md
