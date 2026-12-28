@@ -75,6 +75,15 @@ html.flip-2027 .fx-scr-try span { color: rgba(237, 229, 210, .66); }
 html.flip-2027 .fx-scr-plate .fx-art { margin-bottom: 26px; }
 html.flip-2027 .fx-scr-plate .fx-art figcaption { margin-top: 30px; margin-bottom: 0; padding-right: 10%; }
 html.flip-2027[data-sd-theme="dark"] .fx-scr-plate { border-bottom: 1px solid #4A4033; }
+/* An address that names a passage (scripture-view-boot.js) opens on it: the plate keeps its title and the passage box, on one row.
+   The picture, the introduction and the examples are for a visit that has not chosen a passage. */
+html.flip-2027[data-sd-open="passage"] main.sd-reader .fx-scr-plate { padding-top: 0; }
+html.flip-2027[data-sd-open="passage"] main.sd-reader .fx-scr-plate > .fx-wrap { grid-template-columns: minmax(0, 1fr); padding-top: 18px; }
+html.flip-2027[data-sd-open="passage"] main.sd-reader .fx-scr-plate .fx-plate-body { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 32px; padding-bottom: 18px; }
+html.flip-2027[data-sd-open="passage"] main.sd-reader .fx-scr-plate .fx-crumb { flex: 1 0 100%; margin: 0; }
+html.flip-2027[data-sd-open="passage"] main.sd-reader .fx-scr-plate h1 { flex: none; margin: 0; padding: 0; font-size: clamp(34px, 3.4vw, 48px); line-height: 1.1; }
+html.flip-2027[data-sd-open="passage"] main.sd-reader .fx-scr-plate .fx-search { flex: 1 1 260px; max-width: 460px; margin: 0 0 0 auto; }
+html.flip-2027[data-sd-open="passage"] main.sd-reader .fx-scr-plate :is(.fx-art, .fx-lede, .fx-scr-try) { display: none; }
 
 /* ── The passage bar ────────────────────────────────────────────────── */
 html.flip-2027 .sd .sd-bar {
