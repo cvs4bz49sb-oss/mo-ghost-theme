@@ -36,9 +36,11 @@
       if(choice.title&&candidates.length>1){const exact=candidates.filter(i=>fold(items[i].title)===fold(choice.title)||fold(items[i].navFullTitle)===fold(choice.title));if(exact.length)candidates=exact;}
       if(candidates.length)return candidates[0];
     }
-    const wanted=text(choice.page??page);
-    if(choice.title){const named=items.findIndex(item=>text(item.page)===wanted&&(fold(item.title)===fold(choice.title)||fold(item.navFullTitle)===fold(choice.title)));if(named>=0)return named;}
+    let wanted=text(choice.page??page);
     const order=new Map();for(const entry of pages||[]){const key=text(entry&&typeof entry==='object'?entry.n??entry.page:entry);if(!order.has(key))order.set(key,order.size);}
+    // the right-hand column of an opening (494) is shown on the page keyed by the left-hand one (493), and its chapters are filed there
+    if(!order.has(wanted)&&/^\d+$/.test(wanted)&&text(page)===String(Number(wanted)-1)&&!items.some(item=>text(item.page)===wanted))wanted=text(page);
+    if(choice.title){const named=items.findIndex(item=>text(item.page)===wanted&&(fold(item.title)===fold(choice.title)||fold(item.navFullTitle)===fold(choice.title)));if(named>=0)return named;}
     const at=order.get(wanted);let best=-1,bestOrder=-1;
     for(let i=0;i<items.length;i++){
       const key=text(items[i].page),rank=order.get(key);

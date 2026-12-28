@@ -8014,7 +8014,10 @@ const _canonOpenings=window.FRPgParallel.canonicalOpenings(doc),_printedColumns=
   let structure=struct;
   if(toc&&toc.length>1){
     const d0=Math.min(...toc.map(e=>e.lvl||0));
-    structure=toc.map(e=>({title:String(e.t).slice(0,140),page:(src==="la"&&e.c)?(e.c%2?e.c:e.c-1):e.c,depth:Math.min(Math.max((e.lvl||0)-d0+1,1),5)}));
+    /* 12-26: the parallel view keys its pages by the left-hand column, so a chapter that starts in the right-hand one (594) belongs to the
+       opening 593; without this the running head and the lit row stayed at the chapter before (4,442 rows in 492 works) */
+    const _pp=new Set(pages.map(Number)),_open=c=>(c&&!_pp.has(+c)&&_pp.has(c-1))?c-1:c;
+    structure=toc.map(e=>({title:String(e.t).slice(0,140),page:(src==="la"&&e.c)?(e.c%2?e.c:e.c-1):_open(e.c),depth:Math.min(Math.max((e.lvl||0)-d0+1,1),5)}));
   }
   const pv=[...doc.querySelectorAll("witness")].find(w=>w.getAttribute("xml:id")==="pageview");
   window.__PGPV_URL=pv?((pv.textContent.match(/https?:\/\/\S+/)||[])[0]||null):null;
