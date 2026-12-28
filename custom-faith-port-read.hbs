@@ -29,7 +29,7 @@
 <link rel="preload" as="script" href="{{asset "js/port/reader-contents.js"}}&amp;frv=dface4c3fdb2728b">
 <link rel="preload" as="script" href="{{asset "js/page/faith-port-read-contents-overlay.js"}}&amp;frv=99e4a2cd33d12cd5">
 <link rel="preload" as="style" href="{{asset "css/port/reader-contents.css"}}&amp;frv=6e9f08c8b54e2be3">
-<link rel="preload" as="style" href="{{asset "css/port/work-hub.css"}}&amp;frv=0374a552e8452478">
+<link rel="preload" as="style" href="{{asset "css/port/work-hub.css"}}&amp;frv=c19bbf634ed684a1">
 <link rel="preload" as="style" href="{{asset "css/port/work-research-sources.css"}}&amp;frv=756b652f362c6473">
 <link rel="preload" as="style" href="{{asset "css/port/desk-workflow.css"}}&amp;frv=d30e48aba012c5c2">
 <link rel="preload" as="style" href="{{asset "css/port/reader-margins.css"}}&amp;frv=5cf1197c21e510c4">
@@ -46,7 +46,7 @@
 <link rel="preload" as="style" href="{{asset "css/port/research-rail.css"}}&amp;frv=2c8bae22f8382bec">
 <link rel="preload" as="style" href="{{asset "css/faith-port-reader-skin.css"}}&amp;frv=0bc5477d6d82622e">
 <link rel="preload" as="style" href="{{asset "css/faith-port-reader-notes-skin.css"}}&amp;frv=f6673b110cb4c5a1">
-<link rel="preload" as="style" href="{{asset "css/app-reader.css"}}&amp;frv=bdd2eaf15737831a">
+<link rel="preload" as="style" href="{{asset "css/app-reader.css"}}&amp;frv=8ec5ce354212596c">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap">
 <link rel="preload" as="script" href="{{asset "js/page/faith-site-theme.js"}}&amp;frv=908938b20b808b3c">
@@ -171,7 +171,7 @@
      and precede reader-core.js. --}}
 <script src="{{asset "js/page/faith-port-read-contents-overlay.js"}}&amp;frv=99e4a2cd33d12cd5"></script>
 <link rel="stylesheet" href="{{asset "css/port/reader-contents.css"}}&amp;frv=6e9f08c8b54e2be3">
-<link rel="stylesheet" href="{{asset "css/port/work-hub.css"}}&amp;frv=0374a552e8452478"><script defer src="{{asset "js/port/work-hub.js"}}&amp;frv=560c45ba7be03dd2"></script>
+<link rel="stylesheet" href="{{asset "css/port/work-hub.css"}}&amp;frv=c19bbf634ed684a1"><script defer src="{{asset "js/port/work-hub.js"}}&amp;frv=560c45ba7be03dd2"></script>
 {{!-- Citations you can follow (2026-10-20): the cited page beside the text, from v1/enrich/links on the library worker. --}}
 <script defer src="{{asset "js/port/page-window.js"}}&amp;frv=c6fbf64197c7d81b"></script><script defer src="{{asset "js/port/reader-cite-links.js"}}&amp;frv=3fe779b5ffc6d7a9"></script>
 <link rel="stylesheet" href="{{asset "css/port/work-research-sources.css"}}&amp;frv=756b652f362c6473">
@@ -192,7 +192,7 @@
 <link rel="stylesheet" href="{{asset "css/faith-port-reader-skin.css"}}&amp;frv=0bc5477d6d82622e">
 <link rel="stylesheet" href="{{asset "css/faith-port-reader-notes-skin.css"}}&amp;frv=f6673b110cb4c5a1">  {{!-- MereO skin over the notes toggle, margin folio and folded notes (deslop 2026-11-18): last, after the reader skin --}}
 {{!-- Phones and tablets: the reader screen of the approved app mockup (assets/js/app-reader.js builds it). Last, so it follows the reader's own sheets. --}}
-<link rel="stylesheet" href="{{asset "css/app-reader.css"}}&amp;frv=bdd2eaf15737831a">
+<link rel="stylesheet" href="{{asset "css/app-reader.css"}}&amp;frv=8ec5ce354212596c">
 {{!-- The 2027 design (FLIP-PREP 3.7), after every skin. tfr-system.css comes through the rail. --}}
 {{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/tfr-reader.css"}}&amp;frv=0a2eef6358e9cc28">{{/flip/new}}
 {{/contentFor}}
@@ -454,7 +454,7 @@
 {{!-- The Work tab's sections: the work page's own (work-hub.js), in its order and under its names, from v1/enrich on the
      library worker, and the citations on the page in view. A work without notes shows only the folds it has. --}}
 <script defer src="{{asset "js/port/research-rail.js"}}&amp;frv=439f99dbce5f0044"></script>
-<script defer src="{{asset "js/page/faith-port-read-guide.js"}}&amp;frv=f0cde659157c1af3"></script>
+<script defer src="{{asset "js/page/faith-port-read-guide.js"}}&amp;frv=ad8b1250d583174d"></script>
 {{!-- Find in this work belongs to read-tools.js: it builds #findbar and owns
      window._frSearch. This file adds only the door the port leaves unbound,
      Ctrl/⌘+Shift+F, and routes it there. It used to be a second find whose
@@ -514,7 +514,7 @@
 {{!-- Phones and tablets: the mockup's header, dock and sheets over the engine's own controls. --}}
 {{!-- Music while you read (Tools > Music, app-reader.js): the four licensed ambient tracks, versioned by Ghost. --}}
 <div hidden data-frm-music data-song1="{{asset "audio/dl-ambient-like-a-midnight-song.mp3"}}" data-song2="{{asset "audio/dl-ambient-on-a-knee.mp3"}}" data-song3="{{asset "audio/dl-ambient-beyond-dreams.mp3"}}" data-song4="{{asset "audio/dl-ambient-velvet-uniform.mp3"}}"></div>
-<script src="{{asset "js/app-reader.js"}}&amp;frv=cc9c6020e79acf63" defer></script>
+<script src="{{asset "js/app-reader.js"}}&amp;frv=31ef115c4e00db55" defer></script>
 {{!-- The 2027 toolbar: Language, Bookmark and the Tools dialog over the engine's own controls (assets/js/flip/tfr-reader.js). --}}
 {{#> flip/new}}{{> "flip/tfr-reader-tools"}}<script defer src="{{asset "js/flip/tfr-reader.js"}}&amp;frv=d27d36dd46ca2889"></script><script defer src="{{asset "js/flip/tfr-research-panel.js"}}&amp;frv=d1644ba8b86524b7"></script>{{/flip/new}}
 {{ghost_foot}}
