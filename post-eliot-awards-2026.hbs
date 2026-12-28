@@ -1,0 +1,25 @@
+{{!< default}}
+{{!-- The 2026 Eliot Awards. Ghost uses this file for the post whose slug is eliot-awards-2026,
+     drafts and previews included, so nothing has to be picked in Ghost. A changed slug drops
+     back to post.hbs. Styles: assets/css/eliot-awards.css. --}}
+{{#contentFor "moHead"}}<title>{{meta_title}}</title>
+<meta property="og:image" content="{{asset "images/eliot-awards-2026/link-preview.jpg"}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="{{asset "images/eliot-awards-2026/link-preview.jpg"}}" />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" type="text/css" href="{{asset "built/eliot-awards.min.css"}}&amp;frv=06443cd1d41852b0" />{{/contentFor}}
+
+{{#post}}
+<main class="eliot-page" data-hm-section="body">
+<article>
+  {{> "eliot-awards-2026"}}
+</article>
+{{#unless @member}}
+<div class="ea-digest" data-hm-section="inline-cta">
+  {{> "signup-card" id="eliot-digest" source="eliot-awards" goal="digest-cta" signin=true}}
+</div>
+{{/unless}}
+</main>
+{{/post}}
