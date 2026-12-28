@@ -71,6 +71,13 @@
 .wh-cited li{display:grid;gap:2px}
 .wh-cited li span{font-size:13px;color:var(--muted)}
 .wh-cited .wh-how{display:inline;font-size:13px;color:var(--muted);font-style:italic}
+/* the canon law guide (work-guide.js canonFold, 12-18): the chapter as a heading line, its places under it */
+.wh-canon li{gap:3px}
+.wh-canon .wh-canon-place{font-size:14px;font-weight:600;color:var(--fg)}
+.wh-canon .wh-canon-place i,.wh-canon .wh-canon-place .wh-how{font-weight:400}
+.wh-canon .wh-canon-link{display:block;font-size:14px;color:var(--fg);padding-left:10px}
+.wh-canon .wh-canon-link a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
+.wh-canon-guide a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
 .wh-also{margin:10px 0 0;font:14px/1.6 var(--body,var(--font-body,inherit));color:var(--muted)}
 .wh-also a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
 
