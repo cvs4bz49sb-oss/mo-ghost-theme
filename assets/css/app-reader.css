@@ -245,7 +245,8 @@
   html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-meta a[hidden],
   html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head [data-frm-orig] { display: none; }
   html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-loc { flex: none; margin-left: 8px; min-height: 24px; white-space: nowrap; }
-  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-loc::after { content: attr(data-total); }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-loc::after { content: attr(data-total); position: static; }
+  html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-loc::before { content: ""; position: absolute; inset: -4px 0; } /* its target, which the ::after above no longer carries */
   html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-loc[hidden] { display: none; }
   html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-saved { flex: none; }
   html.frm-on:not(.duo-cover, .duo-slim, .duo-tall, .duo-pane) #app .frm-head .frm-page,
