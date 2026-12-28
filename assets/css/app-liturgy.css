@@ -15,12 +15,12 @@
 .app-hero.dlm-hero {
   --app-rgb: 28 25 23;
   --app-glow: rgba(184, 134, 106, 0.3);
-  /* Christmas: Honthorst, The Adoration of the Shepherds (credit in images/flip/daily-liturgy/SOURCES.json).
+  /* Christmas: Rembrandt, The Angel Appearing to the Shepherds (credit in images/flip/daily-liturgy/SOURCES.json).
      Advent was daily-liturgy-advent-hero-m-900.jpg here and -1600.jpg at 720px and up, at -40px and 6%. */
-  --app-photo: url("../images/flip/daily-liturgy/reader/honthorst-adoration-shepherds.webp");
-  --app-photo-pos: 60% -80px;
-  --app-photo-size: 125% auto;
-  --app-fade: 0.6;
+  --app-photo: url("../images/flip/daily-liturgy/reader/rembrandt-angel-shepherds-phone.webp");
+  --app-photo-pos: center top;
+  --app-photo-size: 100% auto;
+  --app-fade: 0.15;
   padding-top: 150px;
   background-image:
     linear-gradient(to bottom, rgb(var(--app-rgb) / 0) 0%, rgb(var(--app-rgb) / var(--app-fade)) 30%, rgb(var(--app-rgb)) 54%),
@@ -461,14 +461,11 @@ html[data-theme="dark"] .dlr-verse-card {
 }
 
 /* Desktop: app-pages.css sets the shared header and the mockup's face for 719px
-   and below only, so the same values are given here. The picture fills the header. */
+   and below only, so the same values are given here. The wide crop, not the phone one. */
 @media (min-width: 720px) {
   .dlr-page.dlr-page, .dlr-gate.dlr-gate { --font-body: "Source Serif 4", "Source Serif Pro", Georgia, serif; }
   .app-hero.dlm-hero {
-    /* Mary's face stays about 120px down at every width; the fade starts lighter because the painting is dark. */
-    --app-photo-pos: center calc(120px - 34.6vw);
-    --app-photo-size: 100% auto;
-    --app-fade: 0.3;
+    --app-photo: url("../images/flip/daily-liturgy/reader/rembrandt-angel-shepherds-wide.webp");
     position: relative;
     overflow: hidden;
     padding-top: 300px;

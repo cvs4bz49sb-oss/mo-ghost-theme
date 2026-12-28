@@ -174,5 +174,21 @@
   "license": "Public domain",
   "commons": "File:Pieter Bruegel the Elder- The Harvesters - Google Art Project.jpg",
   "treatment": "whole, real color, webp at 1100px from the brand suite copy (communications/social/daily-liturgy-brand-suite/src/art)"
+ },
+ "reader/rembrandt-angel-shepherds-wide.webp": {
+  "reader_season": "Christmas",
+  "work": "Rembrandt, The Angel Appearing to the Shepherds, 1634. Etching. The Metropolitan Museum of Art",
+  "artist": "Rembrandt van Rijn",
+  "license": "Open Access (CC0)",
+  "source": "https://www.metmuseum.org/art/collection/search/370641",
+  "treatment": "cropped to the angel and the glory for 720px and up, real color, webp at 1920px"
+ },
+ "reader/rembrandt-angel-shepherds-phone.webp": {
+  "reader_season": "Christmas",
+  "work": "Rembrandt, The Angel Appearing to the Shepherds, 1634. Etching. The Metropolitan Museum of Art",
+  "artist": "Rembrandt van Rijn",
+  "license": "Open Access (CC0)",
+  "source": "https://www.metmuseum.org/art/collection/search/370641",
+  "treatment": "cropped to the angel for phones, real color, webp at 900px"
  }
 }
