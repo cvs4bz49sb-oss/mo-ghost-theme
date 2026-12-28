@@ -554,7 +554,7 @@
     const read = cfg.read || ((w, p) => `/read?w=${encodeURIComponent(w)}#b${encodeURIComponent(p)}-0`);
     let seq = 0;
     let text = null;
-    const at2 = (w, p) => `${/^(?:pld|pg)-/.test(w) ? 'col.' : 'p.'} ${p}`;
+    const at2 = (w, p) => `${/^(?:pld-|pg-|mansi-sacrorum-conciliorum-collectio-(?!(?:27|28|29|30|31|32)$))/.test(w) ? 'col.' : 'p.'} ${p}`;
     const can = (w) => !FAMILY.test(w) || !!cfg.text;
     const reader = () => text || (text = window.FRCommentaryText ? Promise.resolve(window.FRCommentaryText) : new Promise((res) => {
       window.FR_COMMENTARY_PANE = false;

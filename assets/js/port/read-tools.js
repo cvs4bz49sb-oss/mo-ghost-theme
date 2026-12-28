@@ -1006,8 +1006,10 @@ function __initReaderTools(){
   const laneOfRow=r=>{const s=getSelection&&getSelection(),a=s&&s.anchorNode,n=a&&(a.nodeType===1?a:a.parentElement),la=n&&n.closest&&n.closest(".la");
     return (la&&r&&(r===la||r.contains(la)))||(r&&r.classList&&r.classList.contains("la"))?"orig":"en";};
   // one page's citations — {note, short, bibliography, bibtex, ris, html, …} — or null until the formatter has loaded
-  const citeOf=(page,url,lane)=>{if(!CITE||page==null)return null;const core=CITE.core,prof=CITE.prof,rec=prof.record,k=String(page),pm=rec.page_map||{};
-    const printed=pm[k]??pm[String(Number(k))]??pm[k.padStart(4,"0")]??null,label=prof.labels?(prof.labels[k]||prof.labels[String(Number(k))]||""):"";
+  const citeOf=(page,url,lane)=>{if(!CITE||page==null)return null;const core=CITE.core,prof=CITE.prof,k=String(page),cols=window.FRColumns?.columns(page)||[];
+    // a page of the councils is cited by the columns printed on it (FRColumns)
+    const rec=cols.length?{...prof.record,locator:{...(prof.record.locator||{}),printed:"columns"}}:prof.record,pm=rec.page_map||{};
+    const printed=cols.length?cols[0]+(cols.length>1?"\u2013"+cols[cols.length-1]:""):pm[k]??pm[String(Number(k))]??pm[k.padStart(4,"0")]??null,label=prof.labels?(prof.labels[k]||prof.labels[String(Number(k))]||""):"";
     try{return core.citation(rec,{page:k,printed,part:core.partAt(prof.texts,k),lane,link:url||"",site:prof.site,label});}catch(e){return null;}};
   const plain=t=>String(t).replace(/\*([^*]+)\*/g,"$1");
   // a row's note, as plain text and as HTML (italic titles for a rich paste), editors' apparatus named as such
@@ -1398,7 +1400,7 @@ function __initReaderTools(){
     if(m&&window.__frPinToggle){const on=window.__frPinToggle(+m[1]);cpFlash(this,on?"Pinned \u2605":"Unpinned");}};
   if($("#spTr"))$("#spTr").onclick=()=>{if(popRow)editTr(popRow);hidePop();getSelection().removeAllRanges();};
   function cpFlash(btn,txt){const o=btn.textContent;btn.textContent=txt||"Copied ✓";setTimeout(()=>{btn.textContent=o;},1100);}
-  function rowAnchor(r){return location.origin+location.pathname+location.search+"#"+r.id;}
+  function rowAnchor(r){return location.origin+location.pathname+location.search+"#"+(window.FRColumns?.row(r.id)??r.id);}
   const cw=t=>navigator.clipboard&&navigator.clipboard.writeText(t);
   if($("#spCopy"))$("#spCopy").onclick=function(){const t=passageText();const cite=popRow?rowCite(popRow):WORK,n=popRow&&passageNote(popRow,passage?.first,passage?.last,rowAnchor(popRow));
     cw(t+"\n\n— "+(n?n.text:cite+(popRow?"\n"+rowAnchor(popRow):"")));cpFlash(this);};
@@ -1551,16 +1553,16 @@ function __initReaderTools(){
   function ensureWorkResearch(){
     if(!window.FRWorkResearch){($('#nbWorkAnalysis')||{}).textContent='Work analysis tools could not be loaded. Reload this page to try again.';return;}
     if(!workResearch){
-      workResearch=FRWorkResearch.mount($('#nbWorkAnalysis'),{only:['summaries','positions','answers','answered'],slug:WORK_SLUG,blob:BLOB,title:[$('#h1')?.textContent||DATA.title,DATA.volume].filter(Boolean).join(', '),author:AUTHOR,page:cur,location:locOf,
+      workResearch=FRWorkResearch.mount($('#nbWorkAnalysis'),{only:['summaries','positions','answers','answered'],slug:WORK_SLUG,blob:BLOB,title:[$('#h1')?.textContent||DATA.title,DATA.volume].filter(Boolean).join(', '),author:AUTHOR,page:cur,location:locOf,place:p=>locOf(window.FRColumns.page(p)??p),keys:p=>window.FRColumns.keys(p),
         about:()=>{closeNotebook(false);$('#rdAbout')?.click();},
-        read:page=>{if(!sideMedia.matches)closeNotebook();jump(String(page));},
+        read:page=>{if(!sideMedia.matches)closeNotebook();jump(String(window.FRColumns.page(page)??page));},
         ask:q=>{closeNotebook(false);window.FRAsk?.open({fresh:true,q:q||'',contextWork:WORK_SLUG,works:WORK_SLUG?[WORK_SLUG]:[]});},
         save:async(record,url,context={})=>{
           if(!window.FRResearchNotebook)throw Error('Research saving is unavailable.');
-          const cite=CITEWORK+(record.page?', '+locOf(record.page):''),source={slug:WORK_SLUG,page:String(record.page),url:new URL(url,location.origin).href,cite,title:DATA.title_en||DATA.title||WORK,author:AUTHOR};
+          const cite=CITEWORK+(record.page?', '+locOf(window.FRColumns.page(record.page)??record.page):''),source={slug:WORK_SLUG,page:String(record.page),url:new URL(url,location.origin).href,cite,title:DATA.title_en||DATA.title||WORK,author:AUTHOR};
           return FRResearchNotebook.save({id:'work-analysis:'+WORK_SLUG+':'+record.id,type:'note',researchRecord:true,slug:WORK_SLUG,page:record.page,text:'Extracted '+FRWorkResearch.recordNames[record.kind]+': '+record.text,cite,url:source.url,work:WORK,author:AUTHOR,label:'Work analysis',research:{kind:record.kind,sources:[source],authors:AUTHOR?[AUTHOR]:[],topics:context.statementTopics||[],sectionTopics:context.sectionTopics||[],verses:context.verses||[],citations:context.citations||[],analysis:{...record.raw,sectionMembership:record.sections||[record.unit],sectionTopics:record.sectionTopics||[]},provenance:'Published work analysis; not a verbatim quotation'}});
         }});
-      window.FRWorkResearchSources?.mount($('#nbWorkSources'),{only:['topics','sources','historical'],labels:{topics:'Topic index'},slug:WORK_SLUG,blob:BLOB,author:AUTHOR,confession:window.FRReaderNavigation?.isConfession(DATA),location:locOf,browseAnalysis:options=>workResearch.browse(options),read:page=>{if(!sideMedia.matches)closeNotebook();jump(String(page));}});
+      window.FRWorkResearchSources?.mount($('#nbWorkSources'),{only:['topics','sources','historical'],labels:{topics:'Topic index'},slug:WORK_SLUG,blob:BLOB,author:AUTHOR,confession:window.FRReaderNavigation?.isConfession(DATA),location:p=>locOf(window.FRColumns.page(p)??p),browseAnalysis:options=>workResearch.browse(options),read:page=>{if(!sideMedia.matches)closeNotebook();jump(String(window.FRColumns.page(page)??page));}});
       const place=$('#reader-location');if(place)new MutationObserver(()=>workResearch.setPage(cur)).observe(place,{childList:true,characterData:true,subtree:true});
     }
     workResearch.setPage(cur);workResearch.load();
@@ -1717,7 +1719,7 @@ function __initReaderTools(){
   function exOf(id){const r=nbEl(id),saved=lj('fr_highlight_passages_v1')[id],note=lj('fr_notes')[id]||lj('fr_tr')[id];return r?canonicalRowText(r):saved?.text||((note?.exact||'')+(note?.sfx||''));}
   function nbItem(id,opts){const b=el("article","nb-item");
     const f=nbEl(id),fol=f&&f.closest(".folio"),saved=lj('fr_highlight_passages_v1')[id]||lj('fr_notes')[id]||lj('fr_tr')[id]||{},row=String(id).slice(WSID.length+1),pg=fol?.dataset.page||saved.page||(row.match(/^b(.+)-\d+$/)||[])[1]||'';
-    const cite=saved.cite||(f?rowCite(f):CITEWORK+(pg?', '+locOf(pg):'')),text=opts.text||exOf(id),ctx={text,cite,slug:WORK_SLUG,page:pg,row,url:location.origin+location.pathname+location.search+'#'+row};
+    const cite=saved.cite||(f?rowCite(f):CITEWORK+(pg?', '+locOf(pg):'')),text=opts.text||exOf(id),ctx={text,cite,slug:WORK_SLUG,page:pg,row,url:location.origin+location.pathname+location.search+'#'+window.FRColumns.row(row)};
     b.innerHTML='<button class="nb-open" type="button">'+(opts.dot?`<span class="nb-dot" style="background:${opts.dot}"></span>`:"")+`<span class="nb-ex">${esc(text.slice(0,240)||'Open saved passage')}</span>`+(opts.mine?`<span class="nb-mine">${esc(opts.mine)}</span>`:'')+`<span class="nb-cite">${esc(cite)}</span></button><div class="nb-item-actions"><button type="button" data-saved-action="desk">Use in Desk</button><button type="button" data-saved-action="ask">Discuss</button><button type="button" data-saved-action="image">Make image</button></div>`;
     b.querySelector('.nb-open').onclick=()=>gotoRow(id);
     b.querySelectorAll('[data-saved-action]').forEach(button=>button.onclick=()=>{
@@ -1945,7 +1947,7 @@ function __initReaderTools(){
         // cross-site reading hub (PRDL browse "jump back in" — sister pattern, auth.js:146)
         window._frSyncReading=()=>{try{fb.setDoc(fb.doc(db,"users",u.uid,"reading","fr"),
           {corpus:"fr",site:"The Faith Received",title:DATA&&DATA.title||"",detail:DATA?locOf(cur):"",
-           url:location.origin+"/the-faith-received/read/"+(DATA&&WORK_SLUG)+"#b"+cur+"-0",ts:Date.now()}).catch(()=>{});}catch(e){}};
+           url:location.origin+"/the-faith-received/read/"+(DATA&&WORK_SLUG)+"#b"+window.FRColumns.own(cur)+"-0",ts:Date.now()}).catch(()=>{});}catch(e){}};
         window._frSyncReading();
         // OWNER on the deployed site: review marks write to the fr_events queue (Firestore rules
         // are the gate; this UI is cosmetic). pull_edits.py drains them into review_state.json.

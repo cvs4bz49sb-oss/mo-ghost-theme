@@ -15,7 +15,7 @@
     let slug=String(row.w||row.cw||''),page=row.p==null?null:String(row.p);
     if(!slug&&row.h){try{const u=new URL(row.h,'https://thefaithreceived.vercel.app');slug=(window.frIS||function(x){return x;})(u.searchParams.get('w'))||'';const m=u.hash.match(/^#b(.+)-\d+$/);if(m)page=decodeURIComponent(m[1]);}catch(_){}}
     const title=String(works[slug]||row.wt||row.ct||row.t||slug);
-    const layer=sourceContext(slug,page);return {slug,page,url:slug?readerURL(slug,page):safeURL(row.h),cite:[author,title,layer?.layer==='editorial-notes'?'Editorial notes':'',page!=null?(/^pld-/.test(slug)?'col. ':'p. ')+page:''].filter(Boolean).join(' · '),author,title,...layer?{sourceLayer:layer.layer}:{}};
+    const layer=sourceContext(slug,page);return {slug,page,url:slug?readerURL(slug,page):safeURL(row.h),cite:[author,title,layer?.layer==='editorial-notes'?'Editorial notes':'',page!=null?(/^(?:pld-|mansi-sacrorum-conciliorum-collectio-(?!(?:27|28|29|30|31|32)$))/.test(slug)?'col. ':'p. ')+page:''].filter(Boolean).join(' · '),author,title,...layer?{sourceLayer:layer.layer}:{}};
   }
   function chapterReference(raw,books){
     const parsed=root.FRResearchData?.parseReference(raw,books);if(parsed&&!parsed.verse)return {...parsed,label:((books||[]).find(b=>b.slug===parsed.book)?.book||parsed.book)+' '+parsed.ch};

@@ -25,6 +25,9 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // a page key as the reader and the concordance share it: '0238' and 238 are one page; '87:1089B' is itself
   const key = p => { const s = String(p == null ? '' : p).trim(); return /^\d+$/.test(s) ? String(Number(s)) : s; };
+  // the councils (Mansi): the index names a page by the column printed on it, the page files by its scan (meta.cols); a number with a
+  // leading zero is a page of the scan
+  const byColumn = cols => k => { const s = String(k).trim(), n = Number(s); if (!/^[1-9]\d*$/.test(s)) return key(k); const c = cols.find(([c0, , many, step]) => n >= c0 && n < c0 + many * step); return c ? String(c[1] + Math.floor((n - c[0]) / c[3])) : key(k); };
   const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
   const decode = s => s.replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (m, k) => k[0] === '#' ? String.fromCodePoint(k[1].toLowerCase() === 'x' ? parseInt(k.slice(2), 16) : Number(k.slice(1))) : (ENT[k] ?? m));
   // markup out; the page files' Markdown heading and emphasis marks (### DE IVSTITIA, **Caput I**) too
@@ -145,7 +148,7 @@
   }
   /** The text of these pages of a work: Map(the page key as given → text or ''). */
   async function lanes(slug, keys, { tei = false } = {}) {
-    const src = await (tei && !/^(pld|pg|po|eebo)-/.test(slug) ? teiSource(slug) : source(slug)), ks = keys.map(key), got = await src.get(ks);
+    const src = await (tei && !/^(pld|pg|po|eebo)-/.test(slug) ? teiSource(slug) : source(slug)), ks = keys.map(src.at || key), got = await src.get(ks);
     return new Map(keys.map((k, i) => [k, got.get(ks[i]) || { o: '', e: '' }]));
   }
   async function pages(slug, keys) {

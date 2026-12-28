@@ -131,8 +131,9 @@
     return "";
   };
   const stride = (slug) => (CANON.test(slug) ? 2 : 1);
-  // a page or a column: only Migne's volumes are numbered by the column (as the rest of the site says it)
-  const pgOf = (slug, p) => `${/^(pld|pg)-/.test(String(slug || "")) ? "col." : "p."} ${p}`;
+  // a page or a column: Migne's volumes and Mansi's councils are numbered by the column (as the rest of the site says it); a number with
+  // a leading zero is a page of Mansi's scan
+  const pgOf = (slug, p) => `${/^0/.test(String(p)) ? "p." : /^(?:pld-|pg-|mansi-sacrorum-conciliorum-collectio-(?!(?:27|28|29|30|31|32)$))/.test(String(slug || "")) ? "col." : "p."} ${String(p).replace(/^0+(?=\d)/, "")}`;
   const paragraphs = (t) => String(t || "").replace(/\[\^[^\]]*\]/g, "").split(/\n+/).map((s) => s.trim()).filter(Boolean);
   const decodeEnt = (s) => String(s || "")
     .replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16)))
@@ -218,6 +219,7 @@
         return { p: lines && lines.length ? { n, en: lines.join("\n"), la: "" } : null, last: d.last, src: "" };
       }
       const meta = await D.json(`${D.base}/v1/works/${slug}/meta.json`);
+      if (Array.isArray(meta.cols) && !/^0/.test(String(n))) n = (meta.cols||[]).reduce((at,[c,p,k,s])=>at!=null||n<c||n>=c+k*s?at:p+Math.floor((n-c)/s),null)??n; // Mansi: the row names the printed column, the page files the scan
       // the last page the work HAS (the shards run past n_pages where front matter is appended after the text; 10-25)
       const last = Math.max(meta.n_pages || 0, (meta.shards && meta.shards.length && meta.shards[meta.shards.length - 1].to) || 0) || undefined;
       const src = SRC_NAME[meta.src_lang] || "Latin";
@@ -986,7 +988,7 @@
     const citeRow = (g) => {
       const ps = g.pages.map((x) => x.p).filter((p, i, a) => a.indexOf(p) === i);
       const first = g.pages[0], kinds = KIND_ORDER.filter((k) => g.kinds[k]).map((k) => KIND[k]);
-      const pgs = ps.length === 1 ? pageLink(g.w, ps[0], g.t) : `<span class="vdb-pgs">${esc(/^(pld|pg)-/.test(g.w) ? "cols." : "pp.")} ${ps.slice(0, 4).map((p) => `<a class="vdb-pg" href="${esc(cfg.read(g.w, p))}" aria-label="${esc(`${g.t}, ${pgOf(g.w, p)}`)}">${esc(p)}</a>`).join(", ")}${ps.length > 4 ? ` <span class="vdb-more-n">+${ps.length - 4}</span>` : ""}</span>`;
+      const pgs = ps.length === 1 ? pageLink(g.w, ps[0], g.t) : `<span class="vdb-pgs">${esc(/^(?:pld-|pg-|mansi-sacrorum-conciliorum-collectio-(?!(?:27|28|29|30|31|32)$))/.test(g.w) ? "cols." : "pp.")} ${ps.slice(0, 4).map((p) => `<a class="vdb-pg" href="${esc(cfg.read(g.w, p))}" aria-label="${esc(`${g.t}, ${pgOf(g.w, p)}`)}">${esc(p)}</a>`).join(", ")}${ps.length > 4 ? ` <span class="vdb-more-n">+${ps.length - 4}</span>` : ""}</span>`;
       return row({ id: g.id, key: keyOf(g.id), who: properName(g.a) || g.t, when: whenOf(g.a, g.year), what: g.t, has: `${kinds.join(", ")}${first && first.g ? `${DOT}${first.g}` : ""}`,
         page: pgs, pv: pv(g.w, first && first.p, `${g.t}, ${first ? pgOf(g.w, first.p) : ""}`), nt: newTab(g.w, first && first.p, g.t), cls: "vdb-cite" });
     };

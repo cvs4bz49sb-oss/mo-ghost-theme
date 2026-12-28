@@ -49,7 +49,7 @@
     document.getElementById('tg-now').innerHTML = `The <em>${WORD[cur]}</em> century`;
     SH.forEach((s, i) => { const t = tiles.querySelector(`[data-k="${s.k}"]`), g = D[s.k].by[cur] || { n: 0, top: [] }, b = t.querySelector('.count b'), sp = t.querySelector('.count span'), ol = t.querySelector('ol');
       sp.textContent = `${g.n === 1 ? s.unit[0] : s.unit[1]} in the ${ORD(cur)} century`;
-      const html = g.top.length ? g.top.map(([y, n, slug, p]) => `<li><span class="y">${esc(y)}</span>${slug ? `<a href="${TG.read(slug, p)}" target="_blank" rel="noopener">${esc(n)}</a>` : `<span>${esc(n)}</span>`}</li>`).join('') : `<li style="display:block"><span class="empty">Nothing on this shelf from the ${ORD(cur)} century.</span></li>`;
+      const html = g.top.length ? g.top.map(([y, n, slug, p]) => `<li><span class="y">${esc(y)}</span>${slug ? `<a href="${TG.read(slug, p && /^mansi-/.test(slug) ? `0${p}` : p)}" target="_blank" rel="noopener">${esc(n)}</a>` : `<span>${esc(n)}</span>`}</li>`).join('') : `<li style="display:block"><span class="empty">Nothing on this shelf from the ${ORD(cur)} century.</span></li>`;
       const from = +b.dataset.n; b.dataset.n = g.n; t.style.opacity = g.n ? 1 : 0.62;
       if (G && !first) {
         G.to(ol, { opacity: 0, y: -6, duration: 0.15, delay: i * 0.04, onComplete() { ol.innerHTML = html; G.set(ol, { opacity: 1, y: 0 }); G.fromTo(ol.children, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.03, ease: 'power2.out' }); } });

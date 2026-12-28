@@ -156,10 +156,12 @@
     const p = await index();
     const qs = (p && p.questions) || [];
     if (!qs.length) { askBox.hidden = true; askBox.innerHTML = ""; return; }
-    const on = page != null ? qs.filter((q) => String(q.page) === String(page)) : [];
+    // the councils' data name the printed column, the page in view its scan (FRColumns)
+    const C = window.FRColumns, keys = page == null ? [] : C ? C.keys(page) : [String(page)], at = (p) => (C ? C.page(p) ?? p : p);
+    const on = qs.filter((q) => keys.includes(String(q.page)));
     const pick = (on.length ? on : qs).slice(0, 3);
     askBox.innerHTML = `<h3>${on.length ? `Asked on ${esc(where(page))}` : "Questions this work asks"}</h3><ul>${pick.map((q) =>
-      `<li><button type="button" class="nb-ask-q" data-q="${esc(q.q)}"><span>${esc(q.q)}</span><small>${esc(where(q.page))}</small></button></li>`).join("")}</ul>`;
+      `<li><button type="button" class="nb-ask-q" data-q="${esc(q.q)}"><span>${esc(q.q)}</span><small>${esc(where(at(q.page)))}</small></button></li>`).join("")}</ul>`;
     askBox.hidden = false;
   }
   if (askBox) askBox.addEventListener("click", (e) => {

@@ -450,7 +450,7 @@ function jumpArt(side,quiet){
 // the end of what is loaded or an aphorism's address asks for one (a chunk the pages in hand already cover is passed over). On the
 // Lutheran deck the base can be Calov (?alt=calov): the read file names his pages, which are read from the work itself, forty at a time.
 const isFam=sl=>/^(?:pg|pld|po|eebo)-\d+$/.test(String(sl||''));
-const atw=sl=>/^(?:pg|pld)-/.test(String(sl||''))?'col.':'p.';
+const atw=sl=>/^(?:pld-|pg-|mansi-sacrorum-conciliorum-collectio-(?!(?:27|28|29|30|31|32)$))/.test(String(sl||''))?'col.':'p.';
 const surnameOf=a=>String(a||'').split(/[/;,]/)[0].trim().split(/\s+/).pop()||'';
 const surname=sl=>surnameOf((D.texts.works[sl]||[])[0]);
 function baseOf(){

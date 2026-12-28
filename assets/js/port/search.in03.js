@@ -34,7 +34,9 @@ var VER='?d='+new Date().toISOString().slice(0,10);   // daily buster on mutable
 /* the reader's page for a key: a Migne key 'vol:col' + section letter (the word index and the Fathers' index: '20:0649B') is
    the reader's column 649 — it does not resolve the long form, and the work opened at its start */
 function readerPage(page){var s=page==null?'':String(page),m=/^\d+:0*(\d+)[A-Da-d]?$/.exec(s);return m?m[1]:(/^\d+$/.test(s)?s.replace(/^0+(?=\d)/,''):s);}
-function rdHref(slug,page){return FRSearch.readerURL(slug,page==null||page===''?page:readerPage(page));}
+/* the councils (Mansi): a number with a leading zero is a page of the scan and keeps its zero, a plain one is a printed column */
+function scanPage(slug,page){return /^mansi-/.test(String(slug))&&/^0+\d+$/.test(String(page));}
+function rdHref(slug,page){return FRSearch.readerURL(slug,page==null||page===''||scanPage(slug,page)?page:readerPage(page));}
 var qEl=document.getElementById('q'),res=document.getElementById('results'),ct=document.getElementById('count'),hint=document.getElementById('hint');
 var MODE='title',NAV=null,WLIST=null,WORKS_BY_SLUG=null,WORK_ALIASES={},IDX=null,seq=0,CATALOG_ERROR=false,RESULT_PAGE=0,RESTORE_PAGE=null,ORDER='shelf',
 /* Find a work: 50 works to a page (2026-10-10, owner: "work search only returns max 10 items"; it was 10, so "augustine" ran to
@@ -152,7 +154,7 @@ function loadHeadingsTier(){
   fetch(FRB+'/v1/headings.json'+VER).then(function(r){return r.json();}).then(function(j){
     var rows=(j&&j.h)||[];
     var add=rows.map(function(r2){var e=NAV&&NAV[r2[0]]||{};
-      return {d:r2[0],k:'div',t:r2[2],a:e.a||'',page:r2[1]};});
+      return {d:r2[0],k:'div',t:r2[2],a:e.a||'',page:/^mansi-/.test(r2[0])?'0'+r2[1]:r2[1]};});   // a heading's page is the scan's
     IDX=(IDX||[]).concat(add);_hFull=true;_hLoading=false;
     if(MODE==='title'){hint.textContent='Searches the titles, authors and chapter headings of '+(WLIST||[]).length.toLocaleString()+' works ('+rows.length.toLocaleString()+' headings), to find a book. To find where a word or an idea appears inside the books, use Search the texts.';RESTORE_PAGE=RESULT_PAGE;run();}
   }).catch(function(){_hLoading=false;});}
@@ -212,7 +214,7 @@ function renderTitle(q){
     if(nd)out+='<details class="matching-sections"><summary>Browse '+nd+' matching '+(nd===1?'section':'sections')+'</summary><div class="matched-section-list" data-doc="'+esc(d)+'"></div></details>';
     return '<section class="search-work-block" data-work="'+esc(d)+'">'+out+'</section>';
   }).join('');
-  res.querySelectorAll('.matched-section-list').forEach(function(host){var rows=byDoc[host.dataset.doc].divs;locationPager(host,rows.length,function(start,end,target){rows.slice(start,end).forEach(function(dv){var a=document.createElement('a');a.className='sr';a.href=rdHref(dv.d,dv.page);a.innerHTML='<div>'+esc(dv.t)+'</div><div class="sr-cite">Location '+esc(dv.page)+'</div>';target.appendChild(a);});},10);});organizePage();}REDRAW=paintTitle;paintTitle(RESULT_PAGE);
+  res.querySelectorAll('.matched-section-list').forEach(function(host){var rows=byDoc[host.dataset.doc].divs;locationPager(host,rows.length,function(start,end,target){rows.slice(start,end).forEach(function(dv){var a=document.createElement('a');a.className='sr';a.href=rdHref(dv.d,dv.page);a.innerHTML='<div>'+esc(dv.t)+'</div><div class="sr-cite">Location '+esc(String(dv.page).replace(/^0+(?=\d)/,''))+'</div>';target.appendChild(a);});},10);});organizePage();}REDRAW=paintTitle;paintTitle(RESULT_PAGE);
 }
 
 /* ---- Full text (Pagefind — Blob multi-bucket, same loader as the landing) ---- */
@@ -245,7 +247,7 @@ function setScope(){var s=FAC.set&&SETS&&SETS[FAC.set];if(!s)return null;var slu
 function wixOk(){return !!window.FRWordIndex&&!FAC.work&&!FAC.workQuery&&!FAC.collection&&!FAC.group&&wixAuthors()!==false&&(!FAC.set||!!setScope());}
 function wixScoped(o){var ws=setScope();if(ws)return Object.assign({},o,{post:function(b){return wixPost(Object.assign({},b,{works:ws.slugs}));},scope:{label:ws.label,by:'in '+ws.label}});var au=wixAuthors();if(!au)return o;var one=au.length===1;return Object.assign({},o,{post:function(b){return wixPost(Object.assign({},b,{authors:au}));},scope:{label:one?au[0]+'’s works':'the works of '+au.length+' authors matching “'+FAC.author+'”',by:one?'by '+au[0]:'by '+au.length+' authors matching “'+FAC.author+'”'}});}
 function wixHas(n){return fetch(FRB+'/v1/sql/manifest.json?v='+Math.floor(Date.now()/600000)).then(function(r){return r.json();}).then(function(m){return !!(m&&m.tables&&m.tables[n]);},function(){return false;});}
-function renderFull(q){if(FAC.set&&!SETS){ct.textContent='Loading the work’s volumes…';loadSets().then(function(){renderFull(q);});return;}var my=++seq;ct.textContent='Loading the text index…';res.innerHTML='';var wix=wixOk()?FRWordIndex.mount(document.getElementById('wordIndex'),wixScoped({query:q,post:wixPost,has:wixHas,readHref:function(slug,page,w){var pg=page==null||page===''?page:readerPage(page);var u=rdHref(slug,pg),i=u.indexOf('#'),hl=w?(u.indexOf('?')>=0?'&':'?')+'hl='+encodeURIComponent(w):'';return i<0?u+hl:u.slice(0,i)+hl+u.slice(i);},title:function(slug,row){return NAV&&NAV[slug]?docTitle(slug):esc(row.title||slug);},meta:function(row){return [row.author,row.volume,row.tradition].filter(Boolean).map(esc).join(' · ');}})):null;
+function renderFull(q){if(FAC.set&&!SETS){ct.textContent='Loading the work’s volumes…';loadSets().then(function(){renderFull(q);});return;}var my=++seq;ct.textContent='Loading the text index…';res.innerHTML='';var wix=wixOk()?FRWordIndex.mount(document.getElementById('wordIndex'),wixScoped({query:q,post:wixPost,has:wixHas,readHref:function(slug,page,w){var u=rdHref(slug,page),i=u.indexOf('#'),hl=w?(u.indexOf('?')>=0?'&':'?')+'hl='+encodeURIComponent(w):'';return i<0?u+hl:u.slice(0,i)+hl+u.slice(i);},title:function(slug,row){return NAV&&NAV[slug]?docTitle(slug):esc(row.title||slug);},meta:function(row){return [row.author,row.volume,row.tradition].filter(Boolean).map(esc).join(' · ');}})):null;
  /* one to three plain words: the exact panel IS the answer (every work, exact forms, by tradition, passages per work) — the full-text
     index below stems words ('generate' finds 'generation') and pages ten sections at a time, so it answers phrases and filtered searches only */
  if(wix){ct.textContent='';setPager(0,0,function(){});return;}
@@ -266,6 +268,7 @@ var _exc={};
 function excerpt(slug,page){var k=slug+'|'+page;
   if(k in _exc)return Promise.resolve(_exc[k]);
   return fetch(FRB+'/v1/works/'+slug+'/meta.json').then(function(r){return r.json();}).then(function(meta){
+    if(Array.isArray(meta.cols)){var n=Number(page);page=/^0/.test(String(page))?n:(meta.cols||[]).reduce((at,[c,p,k,s])=>at!=null||n<c||n>=c+k*s?at:p+Math.floor((n-c)/s),null)??n;}   // Mansi: the hit names the printed column, the page files the scan
     var f=meta.single?'work.json':(((meta.shards||[]).filter(function(s){return s.from<=page&&page<=s.to;})[0])||{}).file;
     if(!f)return (_exc[k]=null);
     return fetch(FRB+'/v1/works/'+slug+'/'+f).then(function(r){return r.json();}).then(function(d){
@@ -291,7 +294,7 @@ function ndjson(url,onLine){return fetch(url,{signal:AbortSignal.timeout(30000)}
 function ideaFirst(q){var host=document.getElementById('wordIndex');
  if(IDEA_AS_TYPED||!host||!window.FRWordIndex||!FRWordIndex.idea){IDEA_AS_TYPED=false;return Promise.resolve(null);}
  return FRWordIndex.idea(host,{query:q,asTyped:function(){IDEA_AS_TYPED=true;run();},
-  readHref:function(slug,page,w){var u=rdHref(slug,page==null||page===''?page:readerPage(page)),i=u.indexOf('#'),hl=w?(u.indexOf('?')>=0?'&':'?')+'hl='+encodeURIComponent(w):'';return i<0?u+hl:u.slice(0,i)+hl+u.slice(i);},
+  readHref:function(slug,page,w){var u=rdHref(slug,page),i=u.indexOf('#'),hl=w?(u.indexOf('?')>=0?'&':'?')+'hl='+encodeURIComponent(w):'';return i<0?u+hl:u.slice(0,i)+hl+u.slice(i);},
   title:function(slug,row){return NAV&&NAV[slug]?docTitle(slug):esc(row.title||slug);},
   meta:function(row){return [row.author,row.volume,row.tradition].filter(Boolean).map(esc).join(' · ');}}).catch(function(){return null;});}
 function renderMeaning(q){var my=++seq,pools=[],expanded=false,expanding=false,groups=[],eq=q,idea=null,state='',typed=IDEA_AS_TYPED;ct.textContent='Finding related passages…';res.innerHTML='';

@@ -896,8 +896,8 @@
   }
   const pageFromHref = (href) => {
     try {
-      const u = new URL(String(href), window.location.href);
-      const m = u.hash.match(/^#b(\d+)-/);
+      const u = new URL(window.FRColumns ? window.FRColumns.address(String(href)) : String(href), window.location.href);
+      const m = u.hash.match(/^#b0*(\d+)-/);
       return (m && m[1]) || u.searchParams.get("p") || "";
     } catch (_) { return ""; }
   };

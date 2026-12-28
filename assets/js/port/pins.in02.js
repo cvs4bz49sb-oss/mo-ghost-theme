@@ -50,6 +50,7 @@ async function excerpt(slug,page){
   const k=slug+"|"+page;if(k in _exc)return _exc[k];
   try{
     const meta=await fetch(BLOB+"/v1/works/"+slug+"/meta.json"+VER).then(r=>r.json());
+    const n=Number(page);page=Array.isArray(meta.cols)&&!/^0/.test(page)?(meta.cols||[]).reduce((at,[c,p,k,s])=>at!=null||n<c||n>=c+k*s?at:p+Math.floor((n-c)/s),null)??n:n;   // Mansi: a plain number is a printed column, one with a leading zero a page of the scan
     const f=meta.single?"work.json":((meta.shards||[]).find(s=>s.from<=page&&page<=s.to)||{}).file;
     if(!f)return _exc[k]=null;
     const d=await fetch(BLOB+"/v1/works/"+slug+"/"+f+VER).then(r=>r.json());
@@ -59,7 +60,7 @@ async function excerpt(slug,page){
   }catch(e){return _exc[k]=null;}}
 function hydrate(){[...document.querySelectorAll(".card[data-x]")].slice(0,24).forEach(a=>{
   const [s,p]=a.dataset.x.split("|");
-  excerpt(s,+p).then(tx=>{if(tx&&!a.querySelector(".x"))a.insertAdjacentHTML("beforeend",'<span class=x>'+esc(tx)+'…</span>');});});}
+  excerpt(s,p).then(tx=>{if(tx&&!a.querySelector(".x"))a.insertAdjacentHTML("beforeend",'<span class=x>'+esc(tx)+'…</span>');});});}
 // unified cross-corpus scheme: items may carry site fr|pld|po (absent = fr).
 // Every site opens in our reader (Stiven 2026-10-01: nothing on MereO touches Vercel): a source doc id maps onto our slug.
 const aqSlug=x=>'aq-'+String(x||'').split('.html')[0].toLowerCase().replace(/_/g,'-');

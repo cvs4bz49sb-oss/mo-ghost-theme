@@ -227,7 +227,7 @@
       Promise.resolve().then(t).then(res, rej).finally(() => { reading--; pump(); });
     }
   }
-  const pageText = (slug, p) => (/^(pld|pg)-/.test(slug) ? 'col.' : 'p.') + ' ' + esc(String(p).replace(/^0+(?=\d)/, ''));
+  const pageText = (slug, p) => (COLUMNS.test(slug) && !SCAN.test(slug + ' ' + p) ? 'col.' : 'p.') + ' ' + esc(String(p).replace(/^0+(?=\d)/, ''));
   // one page: its link, how many uses it holds (and any tags), its best passage, the original beside the English
   function passageHtml(href, label, b, count, extra) {
     const c = Number(count || (b && b.uses) || 0), tags = [c ? `${n(c)} ${c === 1 ? 'use' : 'uses'} on this page` : '', extra].filter(Boolean).join(' · ');
@@ -579,8 +579,8 @@
     }
     const list = v => (Array.isArray(v) ? v : String(v || '').replace(/^\[|\]$/g, '').split(',')).map(s => s.trim()).filter(Boolean);
     const times = (o, p) => `${n(o)} ${Number(o) === 1 ? 'time' : 'times'} · ${n(p)} ${Number(p) === 1 ? 'page' : 'pages'}`;
-    const unit = slug => (/^(pld|pg)-/.test(slug) ? 'col.' : 'p.');
-    const pageLabel = (slug, p) => unit(slug) + ' ' + esc(String(p).replace(/^0+(?=\d)/, ''));
+    const unit = (slug, p) => (COLUMNS.test(slug) && !SCAN.test(slug + ' ' + p) ? 'col.' : 'p.');
+    const pageLabel = (slug, p) => unit(slug, p) + ' ' + esc(String(p).replace(/^0+(?=\d)/, ''));
     const same = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
     // One entry per work; the volumes of one work (same title, same author) are one entry, its volumes in order as buttons.
     function grouped(rows) {
