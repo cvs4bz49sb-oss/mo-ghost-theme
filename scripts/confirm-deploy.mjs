@@ -28,10 +28,12 @@ if (!stamp || !(seconds > 0) || !(every > 0)) {
   process.exit(2);
 }
 
-// Theme assets are cached for a year by address, so every look needs an
-// address nobody has asked for before.
+// Theme assets are cached for a year by address, and the site's cache counts
+// ?v= as part of that address but ignored the ?look= this first used. So each
+// look needs a v nobody has used before; without one it gets the cached copy
+// from an earlier deploy (that failed two good deploys on 2026-12-28).
 async function look(n) {
-  const url = `${base}/assets/data/deploy.json?look=${encodeURIComponent(stamp)}-${Date.now()}-${n}`;
+  const url = `${base}/assets/data/deploy.json?v=${encodeURIComponent(stamp)}-${Date.now()}-${n}`;
   try {
     const res = await fetch(url, {
       signal: AbortSignal.timeout(20000),
