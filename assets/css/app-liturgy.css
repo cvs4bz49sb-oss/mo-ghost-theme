@@ -1,7 +1,7 @@
 /*
  * Daily Liturgy reader (custom-daily-liturgy-reader.hbs), one design at every
  * width. The approved mockup's Liturgy screen (website/previews/pwa-install-mockup.html,
- * liturgy()): the Advent candle fading into near-black with the day and its
+ * liturgy()): the season's picture fading into near-black with the day and its
  * episode, then the office as plain sections on the reader's own ground. Phones
  * and tablets first; desktop took the same design on Dec 17 2026 (Ian).
  *
@@ -15,11 +15,15 @@
 .app-hero.dlm-hero {
   --app-rgb: 28 25 23;
   --app-glow: rgba(184, 134, 106, 0.3);
-  --app-photo: url("../images/daily-liturgy-advent-hero-m-900.jpg");
-  --app-photo-pos: center -40px;
+  /* Christmas: Rembrandt, The Angel Appearing to the Shepherds (credit in images/flip/daily-liturgy/SOURCES.json).
+     Advent was daily-liturgy-advent-hero-m-900.jpg here and -1600.jpg at 720px and up, at -40px and 6%. */
+  --app-photo: url("../images/flip/daily-liturgy/reader/rembrandt-angel-shepherds-phone.webp");
+  --app-photo-pos: center top;
+  --app-photo-size: 100% auto;
+  --app-fade: 0.15;
   padding-top: 150px;
   background-image:
-    linear-gradient(to bottom, rgb(var(--app-rgb) / 0) 0%, rgb(var(--app-rgb) / 0.6) 30%, rgb(var(--app-rgb)) 54%),
+    linear-gradient(to bottom, rgb(var(--app-rgb) / 0) 0%, rgb(var(--app-rgb) / var(--app-fade)) 30%, rgb(var(--app-rgb)) 54%),
     var(--app-photo);
 }
 .app-hero.dlm-hero { text-align: left; }
@@ -457,19 +461,19 @@ html[data-theme="dark"] .dlr-verse-card {
 }
 
 /* Desktop: app-pages.css sets the shared header and the mockup's face for 719px
-   and below only, so the same values are given here. The wide photo, not the tall one. */
+   and below only, so the same values are given here. The wide crop, not the phone one. */
 @media (min-width: 720px) {
   .dlr-page.dlr-page, .dlr-gate.dlr-gate { --font-body: "Source Serif 4", "Source Serif Pro", Georgia, serif; }
   .app-hero.dlm-hero {
-    --app-photo: url("../images/daily-liturgy-advent-hero-1600.jpg");
+    --app-photo: url("../images/flip/daily-liturgy/reader/rembrandt-angel-shepherds-wide.webp");
     position: relative;
     overflow: hidden;
     padding-top: 300px;
     color: #fff;
     background-color: rgb(var(--app-rgb));
     background-repeat: no-repeat;
-    background-position: center top, center 6%;
-    background-size: 100% 100%, cover;
+    background-position: center top, var(--app-photo-pos);
+    background-size: 100% 100%, var(--app-photo-size);
   }
   .dlm-hero .app-hero-in { position: relative; max-width: 600px; margin: 0 auto; padding: 0 0 32px; }
   .dlm-hero .dlm-hero-logo { width: 190px; }
