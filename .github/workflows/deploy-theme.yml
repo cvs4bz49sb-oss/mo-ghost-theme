@@ -90,6 +90,20 @@ jobs:
         # serving. scripts/confirm-deploy.mjs reads it back below.
         run: printf '{"stamp":"%s"}\n' "$DEPLOY_STAMP" > assets/data/deploy.json
 
+      - name: Pack the theme
+        # Ghost serves most of what is in the theme to anyone with the
+        # address, so ship only what the site runs on. Before this step the
+        # whole repository went up, notes and scripts included. This names
+        # what goes in rather than what stays out, so a new notes folder is
+        # never published. A new theme folder (Ghost's locales/, say) has to
+        # be added here. robots.txt is the one the site answers with. Ghost
+        # takes the theme's name from the zip's name.
+        run: |
+          rm -f mere-orthodoxy.zip
+          zip -qr mere-orthodoxy.zip package.json robots.txt ./*.hbs assets partials -x '*.md' '*.DS_Store' '*.git*'
+          unzip -Z1 mere-orthodoxy.zip | grep -x assets/data/deploy.json
+          echo "Packed $(unzip -Z1 mere-orthodoxy.zip | grep -vc '/$') files."
+
       - name: Deploy theme
         # Ghost takes about 70 seconds to take this theme in, and its front
         # end usually answers 503 before it is done although the theme lands
@@ -103,6 +117,7 @@ jobs:
         with:
           api-url: ${{ secrets.GHOST_ADMIN_API_URL }}
           api-key: ${{ secrets.GHOST_ADMIN_API_KEY }}
+          file: mere-orthodoxy.zip
 
       - name: Confirm the theme is live
         # The real pass or fail: red unless the live site serves this run's
