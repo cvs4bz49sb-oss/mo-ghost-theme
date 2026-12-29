@@ -245,6 +245,9 @@
       Promise.resolve().then(t).then(res, rej).finally(() => { reading--; pump(); });
     }
   }
+  // Migne and the councils (Mansi) are cited by the printed column, Mansi's volumes 27 to 32 by the page. A Mansi number with a
+  // leading zero is a page of the scan. The same rule as work-hub.js and reader-cite-links.js.
+  const COLUMNS = /^(?:pld-|pg-|mansi-sacrorum-conciliorum-collectio-(?!(?:27|28|29|30|31|32)$))/, SCAN = /^mansi-\S+ 0/;
   const pageText = (slug, p) => (COLUMNS.test(slug) && !SCAN.test(slug + ' ' + p) ? 'col.' : 'p.') + ' ' + esc(String(p).replace(/^0+(?=\d)/, ''));
   // one page: its link, how many uses it holds (and any tags), its best passage, the original beside the English
   function passageHtml(href, label, b, count, extra) {
