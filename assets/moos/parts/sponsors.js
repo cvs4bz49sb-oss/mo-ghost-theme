@@ -21,6 +21,8 @@
 //   then Deals and Schedule link to the board on the site.
 // Bookings on the schedule are worked out here from the board's agreed and active deals that name a slot, the
 // same rule handleGetSponsorSchedule uses, so a move shows at once.
+// The ads themselves (Schedule's week and month panel): GET /sponsors/ads for the Digests already sent, and the
+//   mo:sponsorLibrary settings row, through the Email Builder, for what is scheduled. See adsPanel.
 // Corrections: sponsor-edits/<sponsor_id> in the MOOS store holds what Ian changed in the history (only the changed
 // keys, hidden rows, rows added by hand, and sponsors added by hand). The history is merged with them before
 // anything is worked out, and totals and by_month are counted again here the way moos_part_sponsors.py counts them,
@@ -1374,10 +1376,203 @@ function dealsView() {
   return { el, update() {}, leave() { B.subs.delete(paint); off(); dr.leave(); } };
 }
 
+// ---------------------------------------------------------------- the ads in one week or month, as readers see them
+// Schedule opens it on a slot (a booked or ran cell) or on every slot (the date at the top of a column). The Digest's ads
+// come from two places: the emails Kit sent (GET /sponsors/ads) and, for sends still to come, the ads Sponsorships & CTAs
+// schedules (mo:sponsorLibrary). Both are drawn by the Email Builder's own placeDoc, so they look as they do in the email.
+// An ad for another newsletter's slot is a library item too: its also list says where, [{ slot, from, to }]. The Digest
+// reads only slot and runs, so it never picks one up from there. MOOS holds no copy of a podcast read or a slide-in: those
+// slots show the deal's links.
+const AD_LIB = "mo:sponsorLibrary";
+const DIGEST_PLACE = { nl_top: "sponsorTop", nl_bottom: "sponsorBottom" };
+const LETTER_AD = new Set(["substack_ad", "daily_ad"]);
+const AD_KEYS = ["name", "label", "image", "headline", "body", "cta", "href"];
+const nameKey = s => str(s).toLowerCase().replace(/\(.*?\)/g, " ").replace(/[^a-z0-9]+/g, " ").trim() + " ";
+const sameName = (a, b) => { const x = nameKey(a), y = nameKey(b); return x !== " " && y !== " " && (x.startsWith(y) || y.startsWith(x)); };  // "Crossway" is "Crossway Books"
+const adKey = a => fold(str(a.headline)).replace(/[^a-z0-9]+/g, "") + "|" + str(a.href).trim();
+const dayList = days => { const t = [...new Set(days)].sort().map(d => asDate(d).toLocaleDateString("en-US", { month: "short", day: "numeric" })); return t.length > 1 ? `${t.slice(0, -1).join(", ")} and ${t.at(-1)}` : t[0] || ""; };
+const alsoIn = (it, slot, a, b) => (Array.isArray(it.also) ? it.also : []).find(x => x && x.slot === slot && isDay(x.from) && isDay(x.to) && x.from <= b && x.to >= a) || null;
+
+function adsPanel(openDeal) {
+  const K = () => M.emailKit;
+  const scrim = h("div", { class: "spo-scrim", onclick: () => close() });
+  const el = h("aside", { class: "spo-drawer spo-ads", role: "dialog", "aria-modal": "true", tabindex: "-1" });
+  const sentBy = new Map(), linksBy = new Map();  // what Kit sent, by period; a deal's links, by deal
+  let per = null, only = null, opener = null, shown = false, libs = null, sig = "", saving = false, offLibs = null, watch = [];
+  const picks = new Map();  // the ad chosen in a slot's menu, before it is saved
+
+  function open(p, slot, from) {
+    per = p; only = slot || null; opener = from || document.activeElement; shown = true; sig = ""; picks.clear();
+    el.setAttribute("aria-label", title());
+    if (!el.isConnected) document.body.append(scrim, el);
+    offLibs = offLibs || K()?.onLibs(() => paint()) || null;
+    paint(); el.scrollTop = 0;
+    requestAnimationFrame(() => { scrim.classList.add("on"); el.classList.add("on"); el.focus({ preventScroll: true }); });
+    fetchLibs(); fetchSent();
+  }
+  function close(keepFocus) {
+    if (!shown) return;
+    shown = false; el.classList.remove("on"); scrim.classList.remove("on");
+    offLibs?.(); offLibs = null; unwatch();
+    setTimeout(() => { if (!shown) { el.remove(); scrim.remove(); } }, calm ? 0 : 340);
+    if (!keepFocus && opener?.isConnected) opener.focus({ preventScroll: true });
+  }
+  const unwatch = () => { watch.forEach(o => o.disconnect()); watch = []; };
+  const title = () => cap(per.title);
+  async function fetchLibs() {
+    if (!K()) { libs = "error"; return paint(); }
+    if (libs !== "ready") libs = "loading";
+    try { await K().refreshLibs(); libs = "ready"; } catch { if (libs !== "ready") libs = "error"; }
+    paint();
+  }
+  // A send that has gone out doesn't change, but this week's may still go: what was read is kept until the view closes,
+  // except for the period with today in it
+  async function fetchSent() {
+    const p = per, key = p.a + p.b, today = localDay(), have = sentBy.get(key);
+    if (p.a > today || have?.loading || (have?.list && p.b < today)) return;
+    if (!have?.list) { sentBy.set(key, { loading: true }); paint(); }
+    try {
+      const r = await T.api(`/sponsors/ads?from=${p.a}&to=${p.b}`);
+      sentBy.set(key, { list: (Array.isArray(r?.sent) ? r.sent : []).filter(a => a && DIGEST_PLACE[a.slot] && isDay(a.date)) });
+    } catch { if (!have?.list) sentBy.set(key, { err: true }); }
+    paint();
+  }
+  async function fetchLinks(id) {
+    linksBy.set(id, []);
+    try { const r = await T.api(`/sponsors/sponsorships/${enc(id)}/assets`); linksBy.set(id, (Array.isArray(r?.assets) ? r.assets : []).filter(a => a && https(a.url)).map(a => ({ label: str(a.label).trim() || "Link", url: https(a.url) }))); }
+    catch { linksBy.delete(id); return; }
+    if (linksBy.get(id).length) paint();
+  }
+
+  // ---- what ran or is due in one slot: [{ ad, place, sent: [days], due: [days], deal }], plus the bookings with no ad
+  const library = () => K()?.libItems(AD_LIB) || [];
+  function gather(sl, book) {
+    const today = localDay(), deals = (book.get(sl.id) || []).filter(r => overlaps(r, per.a, per.b));
+    const ran = (H?.placements || []).filter(p => p.slot === sl.id && p.date >= per.a && p.date <= per.b);
+    const place = DIGEST_PLACE[sl.id], out = new Map(), had = sentBy.get(per.a + per.b);
+    const add = (ad, k, days) => { const key = adKey(ad), x = out.get(key) || { ad, place: place || "sponsorTop", sent: [], due: [] }; x[k].push(...days); out.set(key, x); };
+    if (place) {
+      const sent = (had?.list || []).filter(a => a.slot === sl.id), sentDays = new Set(sent.map(a => a.date));
+      sent.forEach(a => add(a, "sent", [a.date]));
+      // A send day that has passed is Kit's to say, once Kit has answered
+      for (const it of library()) {
+        if (K().placeOf(it, AD_LIB) !== place) continue;
+        const days = K().runsOf(it).flatMap(r => K().sendDaysIn(r)).filter(d => d >= per.a && d <= per.b && !sentDays.has(d) && (d >= today || !had?.list));
+        if (days.length) add(it, "due", days);
+      }
+    } else if (LETTER_AD.has(sl.id)) for (const it of library()) { const a = alsoIn(it, sl.id, per.a, per.b); if (a) out.set(it.id, { ad: it, place: "sponsorTop", sent: [], due: [], run: a }); }
+    const ads = [...out.values()];
+    for (const x of ads) x.deal = deals.find(r => sameName(x.ad.name, r.sponsor_name)) || (x.run && deals[0]) || null;
+    const bare = deals.filter(r => !ads.some(x => x.deal === r));
+    const lone = ran.filter(p => { const n = H.byId.get(p.sponsor_id)?.name; return !ads.some(x => sameName(x.ad.name, n)) && !bare.some(r => sameName(r.sponsor_name, n)); });
+    const past = [...new Set(lone.map(p => p.sponsor_id))].map(id => ({ sid: id, name: H.byId.get(id)?.name || "No name", days: lone.filter(p => p.sponsor_id === id).map(p => p.date) }));
+    return { sl, ads, bare, past, wait: !!(place && had?.loading) || ((place || LETTER_AD.has(sl.id)) && (libs === "loading" || libs === null)), lost: !!(place && had?.err && per.a <= today) };
+  }
+
+  // ---- drawing
+  function preview(ad, place) {
+    const frame = h("iframe", { class: "spo-adframe", title: `${str(ad.headline) || "Ad"}, as it looks in the email`, sandbox: "allow-same-origin", tabindex: "-1" });
+    const box = h("div", { class: "spo-adbox" }, frame), W = () => phone() ? 375 : 600;
+    const fit = () => {
+      const doc = frame.contentDocument; if (!doc?.body || !box.clientWidth) return;
+      const w = W(), k = Math.min(1, box.clientWidth / w);
+      frame.style.width = w + "px";
+      const tall = Math.ceil(doc.body.getBoundingClientRect().height);
+      if (!tall) return;
+      frame.style.height = tall + "px"; frame.style.transform = k < 1 ? `scale(${k})` : ""; frame.style.marginLeft = k < 1 ? "0" : `${Math.floor((box.clientWidth - w) / 2)}px`;
+      box.style.height = Math.ceil(tall * k) + "px";
+    };
+    frame.onload = () => {
+      const doc = frame.contentDocument; if (!doc || !frame.srcdoc) return;
+      doc.addEventListener("click", e => { e.preventDefault(); const u = https(ad.href); if (u && e.target.closest?.("a")) window.open(u, "_blank", "noopener,noreferrer"); });
+      doc.addEventListener("load", fit, true);
+      K().hydrate(doc); fit();
+    };
+    const o = new ResizeObserver(fit); o.observe(box); watch.push(o);
+    K().placeDoc(place, Object.fromEntries(AD_KEYS.map(k => [k, str(ad[k])]))).then(html => { frame.srcdoc = html; }).catch(() => box.replaceWith(h("div", { class: "lbl" }, "Couldn't draw this ad")));
+    return box;
+  }
+  const leave = fn => () => { close(true); fn(); };
+  function actions(deal, sid, tool) {
+    const s = sid || (deal && sponsorOfDeal(deal)?.id);
+    return h("div", { class: "spo-decide spo-adacts" },
+      deal ? h("button", { type: "button", class: "btn quiet", onclick: leave(() => openDeal(deal.id, opener)) }, "Open deal") : null,
+      s ? h("button", { type: "button", class: "btn quiet", onclick: leave(() => openSponsor(s)) }, "Sponsor profile") : null,
+      tool ? h("button", { type: "button", class: "btn quiet", onclick: leave(() => go("placements")) }, "Edit in Sponsorships & CTAs") : null);
+  }
+  const block = (sl, name, when, ...rest) => h("section", { class: "spo-ad" },
+    h("div", { class: "spo-adhead" }, h("h3", {}, slotName(sl.id)), h("div", { class: "spo-dmeta" }, h("span", {}, name), when.map(t => h("span", {}, t)))), rest);
+  function adBlock(sl, x) {
+    const when = [x.sent.length ? "Sent " + dayList(x.sent) : null, x.due.length ? "Scheduled for " + dayList(x.due) : null, x.run ? `${dayText(x.run.from)} to ${dayText(x.run.to)}` : null].filter(Boolean);
+    const missing = !x.sent.length && !https(x.ad.image);
+    return block(sl, x.deal?.sponsor_name || str(x.ad.name).split("|")[0].trim() || "No sponsor", when,
+      missing ? h("div", { class: "spo-adnote" }, "This ad has no picture yet.") : null,
+      preview(x.ad, x.place),
+      x.run ? h("div", { class: "lbl" }, "Drawn in the Weekly Digest's style. Substack sets its own type.") : null,
+      actions(x.deal, null, !x.run && x.due.length > 0),
+      x.run ? h("button", { type: "button", class: "plain spo-keep spo-adswap", disabled: saving, onclick: () => keep(sl, null) }, "Take this ad off") : null);
+  }
+  function bareBlock(sl, r, lost) {
+    if (!linksBy.has(r.id)) fetchLinks(r.id);
+    const links = linksBy.get(r.id) || [], when = r.start_date || r.end_date ? [`${dayText(r.start_date || r.end_date)} to ${dayText(r.end_date || r.start_date)}`] : [];
+    const say = lost ? "Couldn't read the ads that were sent." : DIGEST_PLACE[sl.id] && per.b < localDay() ? "No Digest carried this ad." : DIGEST_PLACE[sl.id] || LETTER_AD.has(sl.id) ? "No ad is scheduled yet." : "MOOS has no copy of this ad.";
+    return block(sl, r.sponsor_name || "No name", when,
+      h("div", { class: "spo-adnone" }, h("div", {}, say), r.placement ? h("p", { class: "lbl" }, r.placement) : null,
+        links.length ? h("div", { class: "spo-adlinks" }, links.map(a => h("a", { href: a.url, target: "_blank", rel: "noopener noreferrer" }, a.label))) : null),
+      LETTER_AD.has(sl.id) ? picker(sl, r) : null,
+      actions(r, null, !!DIGEST_PLACE[sl.id] && per.b >= localDay()));
+  }
+  // The sponsor's saved ads, newest first, for a slot Sponsorships & CTAs doesn't schedule
+  function picker(sl, r) {
+    const all = library(), mine = all.filter(a => sameName(a.name, r.sponsor_name)), list = (mine.length ? mine : all).slice().sort((a, b) => str(b.updatedAt).localeCompare(str(a.updatedAt)));
+    if (!list.length) return null;
+    const at = picks.get(sl.id), ad = list.find(a => a.id === at);
+    const sel = h("select", { "aria-label": "Saved ads", onchange: e => { picks.set(sl.id, e.target.value); paint(); } }, h("option", { value: "" }, "Choose a saved ad"), list.map(a => h("option", { value: a.id }, K().sponsorTitle(a))));
+    sel.value = ad ? ad.id : "";
+    return h("div", { class: "spo-adpick" }, sel, ad ? [preview(ad, "sponsorTop"), h("button", { type: "button", class: "btn solid", disabled: saving, onclick: () => keep(sl, ad.id, r) }, saving ? "Saving" : `Use for ${asDate(per.b).toLocaleDateString("en-US", { month: "long", year: "numeric" })}`)] : null);
+  }
+  // An ad is kept for the whole month, or as much of it as the deal covers. null takes the slot's ad off.
+  async function keep(sl, id, r) {
+    const [y, m] = per.b.split("-").map(Number), first = localDay(new Date(y, m - 1, 1, 12)), last = localDay(new Date(y, m, 0, 12)), a = per.a, b = per.b;
+    const from = r?.start_date > first ? r.start_date : first, to = r?.end_date && r.end_date < last ? r.end_date : last;
+    saving = true; sig = ""; paint();
+    try {
+      await K().commitList(AD_LIB, list => list.map(it => {
+        const hit = x => x && x.slot === sl.id && x.from <= (id ? to : b) && x.to >= (id ? from : a), left = (Array.isArray(it.also) ? it.also : []).filter(x => !hit(x));
+        if (it.id === id) left.push({ slot: sl.id, from, to });
+        const next = { ...it }; if (left.length) next.also = left; else delete next.also;
+        return next;
+      }));
+      picks.delete(sl.id); toast(id ? "Saved" : "Taken off");
+    } catch (e) { toast("Couldn't save: " + (e.message || "try again")); }
+    saving = false; sig = ""; paint();
+  }
+  function paint() {
+    if (!shown) return;
+    const book = bookings(), slots = catalog().flatMap(c => c.slots).filter(s => !only || s.id === only);
+    const found = slots.map(s => gather(s, book)), busy = found.some(g => g.wait);
+    // Drawn again only when something it shows has changed, so a frame isn't reloaded for nothing
+    const now = JSON.stringify([per.a, per.b, only, busy, saving, libs, [...picks], [...linksBy], found.map(g => [g.sl.id, g.ads.map(x => [adKey(x.ad), AD_KEYS.map(k => x.ad[k]), x.sent, x.due, x.run, x.deal?.id]), g.bare.map(r => [r.id, r.sponsor_name, r.start_date, r.end_date, r.placement]), g.past, g.lost])]);
+    if (now === sig) return;
+    sig = now; unwatch();
+    const top = el.scrollTop, blocks = found.flatMap(g => [...g.ads.map(x => adBlock(g.sl, x)), ...(g.wait ? [] : g.bare.map(r => bareBlock(g.sl, r, g.lost))),
+      ...(g.wait ? [] : g.past.map(p => block(g.sl, p.name, ["Ran " + dayList(p.days)], h("div", { class: "spo-adnone" }, g.lost ? "Couldn't read the ads that were sent." : "MOOS has no copy of this ad."), actions(null, p.sid))))]);
+    put(el, h("button", { type: "button", class: "x spo-x", "aria-label": "Close", onclick: () => close() }, icon("x")),
+      h("div", { class: "spo-dhead" }, h("h2", {}, title())),
+      libs === "error" ? h("div", { class: "spo-adnone" }, h("div", {}, "Couldn't load the scheduled ads."), h("button", { type: "button", class: "btn quiet", onclick: () => { libs = null; fetchLibs(); } }, "Try again")) : null,
+      blocks, busy ? h("div", { class: "skel spo-adskel" }) : null,
+      !blocks.length && !busy ? h("div", { class: "spo-adnone" }, "Nothing is booked.") : null);
+    el.scrollTop = top;
+  }
+  const onKey = e => { if (e.key === "Escape" && shown) { e.preventDefault(); close(); } };
+  addEventListener("keydown", onKey);
+  return { open, paint, leave() { close(true); removeEventListener("keydown", onKey); el.remove(); scrim.remove(); } };
+}
+
 // ---------------------------------------------------------------- Schedule: every slot over time
 let unit = "week", shift = 0;
 function scheduleView() {
-  const el = h("div", { class: "view spo" }), dr = panel(), mq = matchMedia("(max-width: 760px)");
+  const el = h("div", { class: "view spo" }), dr = panel(), ads = adsPanel((id, from) => dr.open(id, from)), mq = matchMedia("(max-width: 760px)");
   let seen = -1, moved = false;
   const onMq = () => paint();
   mq.addEventListener?.("change", onMq);
@@ -1404,11 +1599,12 @@ function scheduleView() {
   }
   const unitSwitch = () => h("div", { class: "spo-switch", role: "group", "aria-label": "Weeks or months" },
     [["week", "Weeks"], ["month", "Months"]].map(([v, l]) => h("button", { type: "button", "aria-pressed": String(unit === v), onclick: () => { if (unit !== v) { unit = v; shift = 0; moved = true; paint(); } } }, l)));
-  function seg(sg, per) {
+  function seg(sg, per, slot) {
     const a = per[sg.start], b = per[sg.start + sg.span - 1], span = sg.span > 1 ? `${a.title} to ${b.title}` : a.title;
     const style = `grid-column: ${sg.start + 1} / span ${sg.span}; --x:${sg.start}` + (sg.hue ? `; --c:${sg.hue}` : "");
-    if (sg.kind === "booked") return h("button", { type: "button", class: "spo-seg booked", style, title: `${sg.name}, ${span}`, "aria-label": `${sg.name}, booked, ${span}`, onclick: e => dr.open(sg.did, e.currentTarget) }, h("span", {}, sg.name));
-    if (sg.kind === "ran") return h("button", { type: "button", class: "spo-seg ran", style, title: `${sg.name}, ran ${span}`, "aria-label": `${sg.name}, ran, ${span}`, onclick: () => openSponsor(sg.sid) }, h("span", {}, sg.name));
+    // One bar per booking, and a button in it for each week or month, since each can carry a different ad
+    if (sg.kind === "booked" || sg.kind === "ran") return h("div", { class: `spo-seg ${sg.kind}`, style: style + `; --s:${sg.span}`, role: "group", "aria-label": `${sg.name}, ${span}` }, h("span", { "aria-hidden": "true" }, sg.name),
+      h("div", { class: "spo-hits" }, per.slice(sg.start, sg.start + sg.span).map(p => h("button", { type: "button", title: `${sg.name}, ${p.title}`, "aria-label": `${sg.name}, ${slotName(slot)}, ${sg.kind} ${p.title}: see the ad`, onclick: e => ads.open(p, slot, e.currentTarget) }))));
     if (sg.kind === "open") return h("span", { class: "spo-seg open", style, role: "img", "aria-label": `Open, ${span}` });
     if (sg.kind === "closed") return h("span", { class: "spo-seg closed", style, role: "img", "aria-label": `${sg.name}, ${span}` }, h("span", {}, sg.name));
     return h("span", { class: "spo-seg none", style, "aria-hidden": "true" });
@@ -1430,7 +1626,7 @@ function scheduleView() {
       h("div", { class: "spo-slot" }, h("span", {}, slotShort(sl.label)),
         filled ? h("span", { class: "lbl" }, `Site shows filled${sl.manual_until ? " to " + (isDay(sl.manual_until) ? dayText(sl.manual_until.slice(0, 10)) : sl.manual_until) : ""}`) : null,
         undated.length ? h("span", { class: "lbl" }, "No dates: " + undated.map(r => r.sponsor_name).join(", ")) : null),
-      h("div", { class: "spo-cells" }, segs.map(sg => seg(sg, per))));
+      h("div", { class: "spo-cells" }, segs.map(sg => seg(sg, per, sl.id))));
   }
   function paint() {
     seen = histV;
@@ -1460,17 +1656,17 @@ function scheduleView() {
     const cards = cat.map((c, ci) => h("section", { class: "card rise spo-scard", style: `--i:${ci + 6}` }, h("h2", {}, c.categoryLabel),
       h("div", { class: "spo-sched" + (moved ? " moved" : ""), style: `--n:${per.length}` },
         now >= 0 ? h("div", { class: "spo-band", style: `--x:${now}`, "aria-hidden": "true" }) : null,
-        h("div", { class: "spo-srow spo-shead", "aria-hidden": "true" }, h("div", { class: "spo-slot" }), h("div", { class: "spo-cells" }, per.map((p, i) => h("span", { class: i === now ? "now" : null }, p.label)))),
+        h("div", { class: "spo-srow spo-shead" }, h("div", { class: "spo-slot" }), h("div", { class: "spo-cells" }, per.map((p, i) => h("button", { type: "button", class: i === now ? "now" : null, title: `Ads, ${p.title}`, "aria-label": `Ads, ${p.title}`, onclick: e => ads.open(p, null, e.currentTarget) }, p.label)))),
         c.slots.map(sl => slotRow(sl, per, book, today)))));
     moved = false;
     put(el, head("Schedule", null, T.chip()), tiles, rangeBar, cards);
-    dr.paint();
+    dr.paint(); ads.paint();
   }
   B.subs.add(paint);
   const off = T.onChange(s => { if (s === "connected") load(); paint(); });
   T.ready.then(() => { if (T.status() === "connected") load(); paint(); });
   paint();
-  return { el, update() { if (seen !== histV) paint(); }, leave() { B.subs.delete(paint); off(); dr.leave(); mq.removeEventListener?.("change", onMq); } };
+  return { el, update() { if (seen !== histV) paint(); }, leave() { B.subs.delete(paint); off(); dr.leave(); ads.leave(); mq.removeEventListener?.("change", onMq); } };
 }
 
 // ---------------------------------------------------------------- Performance: revenue, clicks and the rate card
@@ -1763,16 +1959,19 @@ body.spo-dragging, body.spo-dragging * { cursor: grabbing !important; user-selec
 .spo-cells { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--cg); height: 34px; min-width: 0 }
 .spo-shead { min-height: 0 }
 .spo-shead .spo-cells { height: auto; font-size: 12px; color: var(--muted) }
-.spo-shead .spo-cells span { text-align: center; white-space: nowrap; overflow: hidden }
+.spo-shead .spo-cells button { min-width: 0; min-height: 32px; padding: 0; border: 0; border-radius: 5px; background: none; font: inherit; color: inherit; text-align: center; white-space: nowrap; overflow: hidden; cursor: pointer }
+.spo-shead .spo-cells button:hover { color: var(--accent); background: var(--tint) }
 .spo-shead .spo-cells .now { color: var(--accent) }
 .spo-band { position: absolute; z-index: -1; top: -8px; bottom: -6px; border-radius: 7px; background: var(--tint);
   --cw: calc((100% - var(--lw) - var(--lg) - (var(--n) - 1) * var(--cg)) / var(--n));
   left: calc(var(--lw) + var(--lg) + var(--x) * (var(--cw) + var(--cg)) - 2px); width: calc(var(--cw) + 4px) }
-.spo-seg { grid-row: 1; display: flex; align-items: center; min-width: 0; height: 100%; padding: 0 9px; border: 0; border-radius: 5px; font: inherit; font-size: 13px; text-align: left; color: var(--ink); transform-origin: left center }
+.spo-seg { grid-row: 1; position: relative; display: flex; align-items: center; min-width: 0; height: 100%; padding: 0 9px; border: 0; border-radius: 5px; font: inherit; font-size: 13px; text-align: left; color: var(--ink); transform-origin: left center }
 .spo-seg > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .spo-seg.booked { background: color-mix(in srgb, var(--c) 28%, var(--card)); box-shadow: inset 3px 0 0 var(--c); cursor: pointer }
 .spo-seg.ran { background: color-mix(in srgb, var(--c) 11%, var(--card)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 32%, transparent); color: var(--muted); cursor: pointer }
-.spo-seg.booked:hover, .spo-seg.ran:hover { filter: brightness(1.06); box-shadow: inset 3px 0 0 var(--c), 0 0 0 1px var(--c) }
+.spo-hits { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--s), minmax(0, 1fr)); gap: var(--cg) }
+.spo-hits button { min-width: 0; padding: 0; border: 0; border-radius: 5px; background: none; cursor: pointer }
+.spo-hits button:hover { background: color-mix(in srgb, var(--c) 22%, transparent); box-shadow: inset 0 0 0 1.5px var(--c) }
 .spo-seg.open { border: 1.5px dashed color-mix(in srgb, var(--cat-8) 60%, var(--rule-strong)); background: color-mix(in srgb, var(--cat-8) 5%, transparent) }
 .spo-seg.none { background: color-mix(in srgb, var(--ink) 3%, transparent) }
 .spo-seg.closed { background: color-mix(in srgb, var(--ink) 5%, transparent); color: var(--muted) }
@@ -1827,6 +2026,20 @@ body.spo-dragging, body.spo-dragging * { cursor: grabbing !important; user-selec
 .spo-keep { color: var(--muted); font-size: 15px } .spo-keep:hover { color: var(--alert) }
 .btn.spo-danger { border-color: var(--alert); color: var(--alert) }
 .btn.spo-danger:hover { background: var(--alert); color: var(--on-accent) }
+
+/* the ads in one week or month */
+.spo-ads { gap: 34px }
+.spo-ad { display: grid; gap: 14px; min-width: 0 }
+.spo-ad + .spo-ad { padding-top: 30px; border-top: 1px solid var(--rule) }
+.spo-adhead { display: grid; gap: 4px } .spo-adhead h3 { margin: 0; font-size: 18px; font-weight: 600 }
+.spo-adbox { position: relative; overflow: hidden; min-height: 120px; border: 1px solid var(--rule); border-radius: 6px; background: #fff }
+.spo-adframe { display: block; border: 0; transform-origin: 0 0; background: #fff }
+.spo-adnote { font-size: 15px; color: var(--alert) }
+.spo-adnone { display: grid; justify-items: start; gap: 10px; color: var(--muted); font-size: 16px } .spo-adnone p { margin: 0; white-space: pre-line; overflow-wrap: anywhere }
+.spo-adlinks { display: flex; flex-wrap: wrap; gap: 6px 18px } .spo-adlinks a { color: var(--accent) } .spo-adlinks a:hover { text-decoration: underline }
+.spo-adpick { display: grid; gap: 14px; justify-items: start } .spo-adpick .spo-adbox { width: 100% }
+.spo-adswap { justify-self: start }
+.spo-adskel { height: 360px; border-radius: 8px }
 
 /* corrections */
 .spo-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px }
@@ -1883,7 +2096,8 @@ body.spo-dragging, body.spo-dragging * { cursor: grabbing !important; user-selec
   .spo-sched { --lw: 0px; --lg: 0px; --cg: 2px; gap: 14px }
   .spo-srow { grid-template-columns: minmax(0, 1fr); row-gap: 6px }
   .spo-shead .spo-slot { display: none }
-  .spo-shead .spo-cells { font-size: 11px }
+  .spo-shead .spo-cells { font-size: 11px } .spo-shead .spo-cells button { min-height: 44px }
+  .spo-adacts .btn { flex: 1 1 auto } .spo-adswap { min-height: 44px }
   .spo-cells { height: 44px }
   .spo-seg { padding: 0 6px; font-size: 12px }
   .spo-band { top: -6px; bottom: -6px }
