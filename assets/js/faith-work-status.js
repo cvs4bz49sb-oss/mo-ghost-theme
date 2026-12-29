@@ -333,12 +333,16 @@
         + "a scan of the printed page exists, Scan in Tools shows it too.";
       // One object, so the review fetch inside draw() reads the fact as
       // it stands when it lands, language included if it came first.
+      // `from` names the source when a language alone would mislead (the Greek Fathers: "Migne's Latin"); `note` says why.
+      const source = escapeHtml(p.from || p.lang || "");
       const intro = {
         title: "AI Transparency",
-        fact: p.lang ? `AI translated from ${escapeHtml(p.lang)}` : "AI translation",
+        fact: source ? `AI translated from ${source}` : "AI translation",
         head: "This English was translated by a machine.",
-        body: aiBody(p.lang ? `the ${escapeHtml(p.lang)}` : "the original"),
-        big: p.lang ? `Translated from ${escapeHtml(p.lang)} by AI` : "Translated by AI",
+        body: (p.note ? `${escapeHtml(p.note)} ` : "")
+          + aiBody(p.from ? source : p.lang ? `the ${source}` : "the original"),
+        big: source ? `Translated from ${source} by AI` : "Translated by AI",
+        note: p.note || "",
         ai: true,
       };
       draw(intro);
@@ -434,7 +438,7 @@
       + `<span data-tt-facts hidden><span class="fr-tt-fact">${intro.fact}</span></span>`
       + `<p class="fx-mk-k">How this text was made</p>`
       + `<h2 class="fx-mk-t" data-mk-title>${intro.big || intro.head}</h2>`
-      + `<p class="fx-mk-s" data-mk-sub hidden></p>`
+      + `<p class="fx-mk-s" data-mk-sub${intro.note ? "" : " hidden"}>${escapeHtml(intro.note)}</p>`
       + `<dl class="fx-mk-f" data-mk-figs hidden></dl>`
       + `<div class="fx-mk-revs" data-tt-rows></div>`
       + `<div class="fx-mk-a">`
@@ -601,7 +605,8 @@
         const figs = mount.querySelector("[data-mk-figs]");
         const yes = w.review === "reviewed";
         sub.textContent = intro.ai
-          ? (yes ? "The translation committee has reviewed this work." : "The translation committee has not reviewed this work yet.")
+          ? (intro.note ? `${intro.note} ` : "")
+            + (yes ? "The translation committee has reviewed this work." : "The translation committee has not reviewed this work yet.")
           : state.note;
         sub.hidden = false;
         const fig = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
