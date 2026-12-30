@@ -34,6 +34,7 @@
 
             <div class="pref-row pref-row--group" role="group" aria-labelledby="pref-digest-t">
               <h2 class="pref-row-title" id="pref-digest-t">Mere O Digest</h2>
+              <p class="pref-row-desc">Choose daily or weekly.</p>
               {{!-- Hidden by email-preferences.js if mo-kit does not return `daily`. --}}
               <div class="pref-option" data-pref-option="daily">
                 <div class="pref-row-text">
@@ -50,8 +51,6 @@
                 <div class="pref-row-text">
                   <h3 class="pref-option-title">Weekly</h3>
                   <p class="pref-row-desc">A roundup of what was published this week.</p>
-                  {{!-- Shown when mo-kit says the weekly ends as the daily starts. --}}
-                  <p class="pref-row-desc" data-pref-weekly-ends hidden>This stops when the daily starts January 1. <button type="button" class="pref-keep" data-pref-keep-weekly>Keep the weekly</button></p>
                 </div>
                 <button type="button" class="pref-toggle" role="switch" aria-checked="false"
                         data-pref-toggle="digest" disabled>
@@ -141,7 +140,7 @@
           </p>
         </div>
 
-        <script src="{{asset "js/page/email-preferences.js"}}&amp;frv=9c83ae87784b8555"></script>
+        <script src="{{asset "js/page/email-preferences.js"}}&amp;frv=08d105512098aadb"></script>
 
       {{else}}
         <p class="eyebrow">Your Emails</p>

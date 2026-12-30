@@ -4,7 +4,7 @@
  * loaded in <head>, so it exists before this page script runs). Worker URL
  * comes from body[data-kit-worker-url], set in default.hbs.
  *
- * Flow: GET /preferences fills the switches; each click POSTs the one
+ * Flow: GET /preferences fills the switches; each click POSTs the
  * changed key and reconciles with the server's answer; unsubscribe-all is a
  * two-step confirm that either flips everything off (members) or ends with
  * the account removed (free subscribers), per the worker's `mode`.
@@ -39,9 +39,9 @@
     if (btn) btn.setAttribute('aria-checked', on ? 'true' : 'false');
   };
 
-  // Someone who chose only the daily gets the weekly until it starts. mo-kit
-  // says so with `digestUntilDaily`; without that field nothing shows.
-  const weeklyEnds = wrap.querySelector('[data-pref-weekly-ends]');
+  // The Digest comes daily or weekly, never both (Ian, 2026-12-30), so turning
+  // one on turns the other off in the same save.
+  const OTHER = { daily: 'digest', digest: 'daily' };
 
   const setEnabled = (enabled) => {
     Object.keys(toggles).forEach((key) => { toggles[key].disabled = !enabled; });
@@ -52,10 +52,6 @@
     Object.keys(toggles).forEach((key) => {
       if (typeof prefs[key] === 'boolean') setToggle(key, prefs[key]);
     });
-    if (weeklyEnds) {
-      weeklyEnds.hidden = !(prefs.digest && prefs.digestUntilDaily === true
-        && window.MODigest?.dailyStarted() === false);
-    }
   };
 
   const load = async () => {
@@ -83,14 +79,17 @@
     if (saving) return;
     saving = true;
     const was = toggles[key].getAttribute('aria-checked') === 'true';
+    const other = next && toggles[OTHER[key]] ? OTHER[key] : null;
+    const otherWas = !!other && toggles[other].getAttribute('aria-checked') === 'true';
     toggles[key].disabled = true; // only the active switch; `saving` guards the rest
     setToggle(key, next); // optimistic; reconciled or reverted below
+    if (other) setToggle(other, false);
     setStatus('Saving…');
     try {
       const res = await window.MOAuth.fetch(`${WORKER}/preferences`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ [key]: next }),
+        body: JSON.stringify({ [key]: next, ...(other && { [other]: false }) }),
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error || 'save');
@@ -99,6 +98,7 @@
         ? 'Saved. The daily starts January 1.' : 'Saved.');
     } catch (err) {
       setToggle(key, was);
+      if (other) setToggle(other, otherWas);
       setStatus(err && err.message && err.message !== 'save'
         ? err.message
         : 'Could not save that change. Please try again.', true);
@@ -113,12 +113,6 @@
       const on = toggles[key].getAttribute('aria-checked') === 'true';
       save(key, !on);
     });
-  });
-
-  wrap.querySelector('[data-pref-keep-weekly]')?.addEventListener('click', async () => {
-    await save('digest', true);
-    // The button goes once the weekly is kept; leave focus on its switch.
-    if (weeklyEnds.hidden) toggles.digest.focus();
   });
 
   // Unsubscribe from all — two-step confirm.
