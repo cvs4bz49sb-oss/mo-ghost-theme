@@ -21,7 +21,7 @@ const API = {
   hold: (id, hold) => T().api(`/review/items/${enc(id)}/hold`, { method: "POST", body: { hold }, timeout: SLOW }), // { item }
   populate: () => T().api("/review/daily/populate", { method: "POST", body: {}, timeout: SLOW }),                // { item, created, changed }
   preview: id => T().api(`/review/items/${enc(id)}/preview`, { method: "POST", body: {}, timeout: 60000 }),      // { subject, preview, html }
-  plan: days => T().api(`/review/daily/plan?days=${days}`),                                                      // { days: [{ date, id, sponsors, promo }] }, the weekdays to come; id is null until the day is made
+  plan: () => T().api("/review/daily/plan?days=130"),                                                              // { days: [{ date, id, sponsors, promo }] }, the weekdays to come; id is null until the day is made
   place: (days, set) => T().api("/review/daily/plan", { method: "POST", body: { days, set }, timeout: SLOW }),   // { failed: [{ date, message }] }; set: { sponsorTop, sponsorBottom, promo }, null takes one out
   kit: id => T().api(`/review/items/${enc(id)}/kit`, { timeout: SLOW }),                                         // { kit, item }; a held day is held again first
 };
@@ -118,7 +118,7 @@ const savedOf = kind => M.emailKit.libItems(kind.lib);
 // items: each day as the page shows it. base: as the server last gave it. unsaved: text that stays in its box because someone else changed the same field.
 // seen: what the server had for each text box when the box was drawn, or last saved from it. A box can sit behind base while someone types in it.
 // holds: goes up as a hold or release starts and as it ends, so an answer asked for before that is known to be old.
-const MEM = { screen: { kind: "list" }, list: null, listErr: null, missing: null, items: new Map(), base: new Map(), unsaved: new Map(), seen: new Map(), holds: 0, chain: Promise.resolve(), failed: 0, plan: null, planErr: null, span: 20, picked: new Set(), member: false, phone: innerWidth <= 760, resync: null };
+const MEM = { screen: { kind: "list" }, list: null, listErr: null, missing: null, items: new Map(), base: new Map(), unsaved: new Map(), seen: new Map(), holds: 0, chain: Promise.resolve(), failed: 0, plan: null, planErr: null, weeks: 3, picked: new Set(), member: false, phone: innerWidth <= 760, resync: null };
 const keep = item => {
   const x = { ...item, edits: { ...item.edits, ...foldAll(item.edits, MEM.unsaved.get(item.id) || {}) } };
   MEM.base.set(item.id, item); MEM.items.set(item.id, x); return x;
@@ -317,34 +317,51 @@ function view() {
       loadList().then(() => MEM.screen.kind === "list" && paint());
       return put(el, head("Daily"), h("div", { class: "skel", style: "height: 64px" }));
     }
-    const rows = [...MEM.list].sort((a, b) => b.send.localeCompare(a.send));
-    put(el, head("Daily", null, rows.some(x => !isOver(x)) && !MEM.missing ? null : h("button", { type: "button", class: "btn solid", disabled: !!W.busy, onclick: () => populate() }, W.busy ? "Making it" : "Make the next one")),
+    const rows = [...MEM.list].sort((a, b) => b.send.localeCompare(a.send)), next = rows.filter(x => !isOver(x)), past = rows.filter(isOver);
+    const cards = list => list.length ? h("div", { class: "rd-rows rise" }, list.map(x => { const [,, why] = stateOf(x); return h("div", { class: "rd-row" },
+      h("button", { type: "button", class: "rd-rbtn", "aria-label": `Open ${longDay(x.send)}`, onclick: () => go({ kind: "day", id: x.id }) }),
+      h("span", { class: "rd-show", style: "--c: var(--accent)" }, longDay(x.send)),
+      h("div", { class: "rd-rmain" }, h("span", { class: "rd-rtitle" }, x.essays[0] || "No essays"), h("span", { class: "rd-rmeta" }, why || [plural(x.essays.length, "essay", "essays"), x.status === "approved" ? "approved" : ""].filter(Boolean).join(", "))),
+      h("div", { class: "rd-rside" }, status(x))); })) : null;
+    // The planner sits above the days gone by: that list only grows, and anything under it is never seen
+    put(el, head("Daily", null, next.length && !MEM.missing ? null : h("button", { type: "button", class: "btn solid", disabled: !!W.busy, onclick: () => populate() }, W.busy ? "Making it" : "Make the next one")),
       MEM.missing ? warn(`The email for ${longDay(MEM.missing)} hasn’t been made. Nothing goes out that morning unless it is.`) : null,
-      rows.length ? h("div", { class: "rd-rows rise" }, rows.map(x => { const [,, why] = stateOf(x); return h("div", { class: "rd-row" },
-        h("button", { type: "button", class: "rd-rbtn", "aria-label": `Open ${longDay(x.send)}`, onclick: () => go({ kind: "day", id: x.id }) }),
-        h("span", { class: "rd-show", style: "--c: var(--accent)" }, longDay(x.send)),
-        h("div", { class: "rd-rmain" }, h("span", { class: "rd-rtitle" }, x.essays[0] || "No essays"), h("span", { class: "rd-rmeta" }, why || [plural(x.essays.length, "essay", "essays"), x.status === "approved" ? "approved" : ""].filter(Boolean).join(", "))),
-        h("div", { class: "rd-rside" }, status(x))); }))
-        : MEM.missing ? null : h("div", { class: "card empty rise" }, h("h2", {}, "No emails yet"), h("p", { class: "lbl" }, "Each weekday’s email appears here at 3 PM the day before.")),
-      planner ||= makePlanner());
+      cards(next), rows.length || MEM.missing ? null : h("div", { class: "card empty rise" }, h("h2", {}, "No emails yet"), h("p", { class: "lbl" }, "Each weekday’s email appears here at 3 PM the day before.")),
+      planner ||= makePlanner(), past.length ? h("h2", { class: "dy-past" }, "Past days") : null, cards(past));
   }
 
-  // Sponsors and CTAs for the days to come: tick one day or many, then add to them all or clear them
+  // Sponsors and CTAs for the days to come: pick the ad and the days (by date, by weekday or by ticking them), then add it to them all or take it out
   function makePlanner() {
     const box = h("section", { class: "card dy-plan rise", "aria-labelledby": "dy-plan-h" }), title = h("h2", { id: "dy-plan-h" }, "Sponsors and CTAs");
-    const table = h("div", { class: "dy-weeks" }), panel = h("div", { class: "dy-panel" }), more = h("div", { class: "dy-acts" });
+    const table = h("div", { class: "dy-weeks" }), what = h("div", { class: "dy-step" }), acts = h("div", { class: "dy-step" }), warns = h("div", { class: "dy-step" }), more = h("div", { class: "dy-acts" });
     const { picked } = MEM, days = () => MEM.plan || [];
-    const P = { spot: "sponsorTop", ad: null, dirty: false, busy: false, bad: [] };
+    const P = { spot: "sponsorTop", ad: null, dirty: false, open: false, busy: false, bad: [] }, D = { from: "", to: "", week: new Set([1, 2, 3, 4, 5]) };
     const chosen = () => days().filter(d => picked.has(d.date)), filled = () => chosen().filter(d => inSpot(d, P.spot));
     const count = n => plural(n, "day", "days");
     async function load() {
-      try { MEM.plan = (await API.plan(MEM.span)).days; MEM.planErr = null; }
+      try { MEM.plan = (await API.plan()).days; MEM.planErr = null; }
       catch (e) { MEM.planErr = errText(e); }
       for (const d of picked) if (!days().some(x => x.date === d)) picked.delete(d);
       if (alive) draw();
     }
     // What every ticked day has in this place, when they all have the same
     const same = () => { const all = chosen().map(d => JSON.stringify(inSpot(d, P.spot))); return all.length && all.every(x => x === all[0]) ? JSON.parse(all[0]) : null; };
+    // The days between two dates that fall on the weekdays ticked. One date alone is that day.
+    const between = () => {
+      const { from, to } = D, last = days().at(-1)?.date;
+      if (!from || !last) return;
+      picked.clear(); P.bad = [];
+      if (to && to < from) { toast("The last day is before the first"); return draw(); }
+      days().filter(d => d.date >= from && d.date <= (to || from) && D.week.has(new Date(`${d.date}T12:00:00Z`).getUTCDay())).forEach(d => picked.add(d.date));
+      if (to > last) toast(`Days are open through ${longDay(last)}`); else if (!picked.size && D.week.size) toast("No email goes out on those dates");
+      draw();
+    };
+    const date = (label, k) => h("label", {}, h("span", {}, label), h("input", { type: "date", onchange: e => { D[k] = e.target.value; between(); } }));
+    const dates = [date("First day", "from"), date("Last day", "to")];
+    const week = ["Mon", "Tue", "Wed", "Thu", "Fri"].map((name, i) => h("label", { class: "dy-wday" }, h("input", { type: "checkbox", checked: true, onchange: e => { e.target.checked ? D.week.add(i + 1) : D.week.delete(i + 1); between(); } }), name));
+    const when = h("div", { class: "dy-step" }, h("h3", {}, "Which days"), h("div", { class: "dy-when" }, dates, h("div", { class: "dy-wdays", role: "group", "aria-label": "Weekdays" }, week)), h("p", { class: "lbl" }, "You can also tick days in the schedule below."));
+    const panel = h("div", { class: "dy-panel" }, what, when, acts);
+    const clear = () => { D.from = D.to = ""; dates.forEach(x => { x.querySelector("input").value = ""; }); week.forEach((x, i) => { x.querySelector("input").checked = true; D.week.add(i + 1); }); P.dirty = false; P.open = false; pick(days(), false); };
     const pick = (list, on) => { list.forEach(d => on ? picked.add(d.date) : picked.delete(d.date)); P.bad = []; draw(); };
     const tick = (list, label) => { const n = list.filter(d => picked.has(d.date)).length, box1 = h("input", { type: "checkbox", checked: !!n && n === list.length, "aria-label": label, onchange: e => pick(list, e.target.checked) }); box1.indeterminate = n > 0 && n < list.length; return h("label", { class: "dy-check" }, box1); };
     const cell = (d, spot) => { const x = inSpot(d, spot), kind = SPOTS[spot]; return h("div", { class: `dy-cell${x ? "" : " none"}` }, h("span", { class: "dy-clabel" }, kind.label), x ? h("span", {}, kind.name(x)) : h("span", { "aria-label": "None" }, "–"), x && lacks(kind, x) ? h("span", { class: "dy-need" }, lacks(kind, x)) : null); };
@@ -353,31 +370,33 @@ function view() {
       const label = box.contains(document.activeElement) ? document.activeElement.getAttribute("aria-label") : null, weeks = new Map();
       for (const d of days()) { const w = M.emailKit.weekStart(d.date); weeks.set(w, [...(weeks.get(w) || []), d]); }
       const monthDay = d => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", month: "long", day: "numeric" });
-      put(table, h("div", { class: "dy-prow dy-phead" }, tick(days(), "Every day shown"), h("span", {}, "Day"), Object.values(SPOTS).map(s => h("span", {}, s.label))),
-        [...weeks].map(([w, list]) => h("div", { class: "dy-week", role: "group", "aria-label": `Week of ${monthDay(w)}` },
+      const shown = [...weeks].slice(0, MEM.weeks), inView = shown.flatMap(([, list]) => list), later = days().slice(inView.length);
+      put(table, h("div", { class: "dy-prow dy-phead" }, tick(inView, "Every day shown"), h("span", {}, "Day"), Object.values(SPOTS).map(s => h("span", {}, s.label))),
+        shown.map(([w, list]) => h("div", { class: "dy-week", role: "group", "aria-label": `Week of ${monthDay(w)}` },
           h("div", { class: "dy-prow dy-whead" }, tick(list, `Every day in the week of ${monthDay(w)}`), h("h3", {}, `Week of ${monthDay(w)}`)),
           list.map(d => h("div", { class: `dy-prow${picked.has(d.date) ? " on" : ""}` }, tick([d], longDay(d.date)),
             d.id ? h("button", { type: "button", class: "plain rd-link dy-day", "aria-label": `Open ${longDay(d.date)}`, onclick: () => go({ kind: "day", id: d.id }) }, longDay(d.date)) : h("span", { class: "dy-day" }, longDay(d.date)),
             Object.keys(SPOTS).map(s => cell(d, s)))))));
-      put(more, MEM.span < 130 ? btn("Show more weeks", () => { MEM.span = Math.min(130, MEM.span + 20); load(); }) : null);
-      put(box, title, MEM.planErr ? warn(`This may be out of date. ${MEM.planErr}`) : null, P.bad.map(f => warn(`${longDay(f.date)}: ${f.message}`)), panel, table, more);
+      const off = later.filter(d => picked.has(d.date)).length, set = later.filter(d => Object.keys(SPOTS).some(k => inSpot(d, k))).length;
+      put(more, later.length ? btn("Show more weeks", () => { MEM.weeks += 4; draw(); }) : null,
+        off || set ? h("span", { class: "lbl" }, ["After these weeks:", [off ? `${count(off)} picked` : "", set ? `${count(set)} with a sponsor or CTA` : ""].filter(Boolean).join(", ")].join(" ")) : null);
+      put(warns, MEM.planErr ? warn(`This may be out of date. ${MEM.planErr}`) : null, P.bad.map(f => warn(`${longDay(f.date)}: ${f.message}`)));
+      if (panel.parentNode !== box) put(box, title, warns, panel, table, more);  // once, so a date being typed keeps its place
       if (!P.dirty) P.ad = same();
       drawPanel();
       if (label && !box.contains(document.activeElement)) [...table.querySelectorAll("[aria-label]")].find(x => x.getAttribute("aria-label") === label)?.focus({ preventScroll: true });
     }
     function drawPanel() {
-      const n = chosen().length, kind = SPOTS[P.spot];
-      if (!n) return put(panel, h("p", { class: "lbl" }, P.dirty ? "Pick the days for it below." : "Pick a day, a week or several days to add or remove a sponsor or CTA."));
-      const have = filled().length, all = chosen();
+      const n = chosen().length, kind = SPOTS[P.spot], have = filled().length;
       const say = () => P.dirty && P.ad && have ? `${have === n ? n === 1 ? "This day already has" : "These days already have" : `${have} of these days already ${have === 1 ? "has" : "have"}`} a ${kind.one} here. Adding replaces it.` : "";
       const note = h("p", { class: "lbl" }, say());
-      put(panel, h("div", { class: "dy-ptop" }, h("h3", {}, n === 1 ? longDay(all[0].date) : `${count(n)} picked`), btn("Clear the picks", () => { P.dirty = false; pick(days(), false); }, { disabled: P.busy })),
-        M.chipset(Object.entries(SPOTS).map(([k, s]) => [k, s.label]), P.spot, k => { P.spot = k; P.dirty = false; P.ad = same(); drawPanel(); }),
+      put(what, M.chipset(Object.entries(SPOTS).map(([k, s]) => [k, s.label]), P.spot, k => { P.spot = k; P.dirty = false; P.open = false; P.ad = same(); drawPanel(); }),
         h("p", { class: "lbl" }, [kind.where, kind.who].filter(Boolean).join(". ") + "."),
-        editor(kind, P.ad, true, x => { P.ad = x; P.dirty = true; note.textContent = say(); }, () => drawPanel(), () => alive && el.contains(panel)),
-        note, h("div", { class: "dy-acts" },
-          h("button", { type: "button", class: "btn solid", disabled: P.busy, onclick: () => P.ad ? place(P.ad) : toast(`Pick or write a ${kind.one} first`) }, P.busy ? "Saving" : `Add to ${count(n)}`),
-          have ? btn(`Remove from ${count(have)}`, () => place(null, filled()), { disabled: P.busy }) : null));
+        editor({ ...kind, none: `Pick a ${kind.one}` }, P.ad, P.open, (x, fresh) => { P.ad = x; P.dirty = true; if (fresh !== undefined) P.open = fresh; note.textContent = say(); }, () => drawPanel(), () => alive && el.contains(panel), on => { P.open = on; drawPanel(); }));
+      put(acts, note, h("div", { class: "dy-acts" },
+        h("button", { type: "button", class: "btn solid", disabled: P.busy, onclick: () => !P.ad ? toast(`Pick or write a ${kind.one} first`) : !n ? toast("Pick the days first") : place(P.ad) }, P.busy ? "Saving" : n ? `Add to ${count(n)}` : "Add"),
+        have ? btn(`Remove from ${count(have)}`, () => place(null, filled()), { disabled: P.busy }) : null,
+        n ? btn("Clear the picks", clear, { disabled: P.busy }) : null));
     }
     async function place(ad, list = chosen()) {
       const kind = SPOTS[P.spot], spot = P.spot;
@@ -410,7 +429,7 @@ function view() {
       const v = e.target.value; if (v === "own") return;
       const x = saved.find(s => s.id === v);
       if (set(v === "none" ? null : v === "new" ? kind.blank() : kind.from(x), v === "new") !== false) redraw();
-    } }, opt("none", `No ${kind.one}`), now ? opt("own", known ? kind.saved(known) : kind.name(now)) : null, opt("new", `New ${kind.one}`),
+    } }, opt("none", kind.none || `No ${kind.one}`), now ? opt("own", known ? kind.saved(known) : kind.name(now)) : null, opt("new", `New ${kind.one}`),
       saved.length ? h("optgroup", { label: "Saved" }, [...saved].reverse().filter(s => s !== known).map(s => opt(s.id, kind.saved(s)))) : null);
     if (!now) return menu;
     const pic = h("span", { class: "dy-pic" }), showPic = () => put(pic, now.image ? M.emailKit.pic(now.image) : h("span", { class: "dg-noimg" }));
@@ -656,8 +675,9 @@ document.head.append(h("style", { id: "dy-style" }, `
 .dy-blurb { grid-column: 3; display: grid; gap: 10px; justify-items: start } .dy-blurb > label { width: 100% } .dy-blurb > p { margin: 0; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere }
 .dy-passage { margin: 6px 0 0; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere } .dy .dg-items li.off .dy-passage { opacity: .45 }
 .dy select { width: 100%; min-width: 0; min-height: 46px } .dy .dg-adrow p { margin: 0 } .dy .dg-ad h3 .lbl { font-weight: 400 } .dy-pic img, .dy-pic .dg-noimg { display: block; width: 64px; height: 48px; border-radius: 5px; object-fit: cover }
-.dy-plan { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); margin-top: 14px } .dy .dy-plan h2, .dy-plan h3 { margin: 0 } .dy-plan h3 { font-size: 17px; font-weight: 600 }
-.dy-panel { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); padding: 18px 20px; border: 1px solid var(--rule-strong); border-radius: 8px } .dy-panel p { margin: 0 } .dy-panel p:empty { display: none } .dy-ptop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px }
+.dy-plan { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) } .dy-past { margin: 14px 0 0 } .dy .dy-plan h2, .dy-plan h3 { margin: 0 } .dy-plan h3 { font-size: 17px; font-weight: 600 }
+.dy-panel { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); padding: 18px 20px; border: 1px solid var(--rule-strong); border-radius: 8px } .dy-panel p { margin: 0 } .dy-panel p:empty { display: none } .dy-step { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) } .dy-step:empty { display: none }
+.dy-when { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 20px } .dy-when > label { display: grid; gap: 6px } .dy-when input[type="date"] { min-height: 46px } .dy-wdays { display: flex; flex-wrap: wrap; gap: 0 18px } .dy-wday { display: flex; align-items: center; gap: 8px; min-height: 46px; cursor: pointer } .dy-wday input { width: 20px; height: 20px }
 .dy-weeks, .dy-week { display: grid } .dy-plan input[type="checkbox"] { accent-color: var(--accent) } .dy-prow { display: grid; grid-template-columns: 32px 200px repeat(3, minmax(0, 1fr)); gap: 16px; align-items: center; min-height: 52px; padding: 6px 0; border-top: 1px solid var(--rule) } .dy-prow .dy-check { margin: 0 0 0 -13px }
 .dy-phead { border-top: 0; color: var(--muted); font-size: 14px } .dy-whead { grid-template-columns: 32px minmax(0, 1fr) } .dy-prow.on { background: var(--tint) } .dy-day { text-align: left }
 .dy-cell { display: grid; gap: 2px; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere } .dy-cell.none { color: var(--muted) } .dy-clabel { display: none; color: var(--muted); font-size: 14px } .dy-need { color: var(--alert); font-size: 14px }
