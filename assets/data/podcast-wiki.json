@@ -1,6 +1,6 @@
 {
   "christians-reading-classics": {
-    "updated": "2026-12-24T15:02:44.344Z",
+    "updated": "2026-12-30T15:30:34.861Z",
     "episodes": [
       {
         "id": 20319723,
@@ -1436,8 +1436,25 @@
     ]
   },
   "mere-fidelity": {
-    "updated": "2026-12-24T15:02:44.760Z",
+    "updated": "2026-12-30T15:30:35.333Z",
     "episodes": [
+      {
+        "id": 20338013,
+        "title": "Dune and the Tragic Messiah",
+        "slug": "dune-and-the-tragic-messiah",
+        "pubDate": "2026-12-30T06:00:00.000-05:00",
+        "episode": 419,
+        "season": 3,
+        "duration": 3757,
+        "artwork": "https://storage.buzzsprout.com/mmspvdydeq41q7323myzvbh4zrgk",
+        "audioUrl": "https://www.buzzsprout.com/2612792/episodes/20338013-dune-and-the-tragic-messiah.mp3",
+        "description": "Derek Rishmawy and Brad East discuss Villeneuve's Dune trilogy after the release of Part III. This episode is sponsored by Baker Books. December's Book of the Month is The Table at the End of the World: Christ's Regard for Those in Despair by John Andrew Bryant. Get 30% off this title and every previous Book of the Month at bakerbookhouse.com/pages/merefidelity. Mere Fidelity is a podcast of Mere ",
+        "embedUrl": "https://www.buzzsprout.com/2612792/20338013?client_source=small_player&iframe=true",
+        "hasTranscript": true,
+        "transcriptUrl": "/transcript/mere-fidelity/dune-and-the-tragic-messiah/",
+        "guests": [],
+        "topics": []
+      },
       {
         "id": 20316205,
         "title": "Galahad and the Grail with Malcolm Guite",
