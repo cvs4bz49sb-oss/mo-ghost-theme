@@ -1,6 +1,6 @@
 // MOOS People: Contributors (2026-12-15). Who can have the contributor membership, who has it, and who each
 // contributor gifted one to. Contract: website/moos/CONTRIBUTORS.md. Also the Contributor and gift cards on a
-// person's profile. Data: mo-admin /contributors (admin/lib/contributors.js), staff only, in page memory only.
+// person's profile. Data: mo-admin /contributors (admin/lib/contributors.js), staff and MOOS admins only, in page memory only.
 // Uses the .ms- styles and the table shape from memberships.js.
 const M = window.MOOS;
 const { h, put, icon, toast, fmt, S } = M;
@@ -162,12 +162,12 @@ M.hooks.person.push(p => {
   ];
 });
 
-// ---------------------------------------------------------------- register, for staff only: mo-admin refuses everyone else
+// ---------------------------------------------------------------- register, for staff and MOOS admins only: mo-admin refuses everyone else
 const ICON = '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/><path d="M13 20h7"/>';
 async function isStaff() {
   if (!window.MOOS_WEB) return true;
   for (let i = 0; i < 3; i++) {
-    try { return (await T().api("/my-permissions"))?.isStaff === true; }
+    try { const me = await T().api("/my-permissions"); return me?.isStaff === true || me?.moosAdmin === true; }
     catch (e) { if (e.code === "forbidden" || e.code === "unauthorized") return false; await new Promise(res => setTimeout(res, 1500 * (i + 1))); }
   }
   return false;
