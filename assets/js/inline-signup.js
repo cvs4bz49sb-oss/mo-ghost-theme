@@ -816,15 +816,21 @@
   const OPTIN_PARAM = "mo_optin";
   const OPTIN_KEY = "mo-optin";
   const OPTIN_TTL = 3 * 24 * 60 * 60 * 1000;
+  // The Digest comes daily or weekly, never both (Ian, 2026-12-30), so choosing
+  // one on a form turns off the `other`. `swap` is the question when it is on.
   const OPTINS = {
     "weekly-digest": {
       pref: "digest",
+      other: "daily",
       ask: "Get the Mere O Digest by email each week?",
+      swap: "Get the Mere O Digest each week instead of each weekday?",
       done: "You’re signed up. The Mere O Digest arrives each week.",
     },
     "mere-o-daily": {
       pref: "daily",
+      other: "digest",
       ask: "Get the Mere O Digest by email each weekday?",
+      swap: "Get the Mere O Digest each weekday instead of each week?",
       done: "You’re signed up. The Mere O Digest arrives each weekday.",
     },
     "daily-liturgy": {
@@ -945,7 +951,7 @@
     const turnOn = () => window.MOAuth.fetch(`${base}/preferences`, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ [optin.pref]: true }),
+      body: JSON.stringify({ [optin.pref]: true, ...(optin.other && { [optin.other]: false }) }),
     }).then((res) => {
       if (!res.ok) throw new Error(`preferences ${res.status}`);
       optinBar(dailyPending(newsletter) ? "You’re signed up. The daily starts January 1." : optin.done, []);
@@ -956,13 +962,12 @@
       .then((data) => {
         // A mo-kit that does not know this newsletter yet cannot turn it on.
         if (!data || !data.preferences || typeof data.preferences[optin.pref] !== "boolean") return null;
-        // A brand-new member already carries the label from signup.
-        // Someone who chose the daily may have the weekly only until it starts,
-        // so their choice of the weekly is still written down.
-        const mayEnd = newsletter === "weekly-digest" && data.preferences.daily;
-        if (data.preferences[optin.pref] && !mayEnd) return null;
+        // A brand-new member already carries the label from signup. One who
+        // chose the daily also has the weekly until the daily starts.
+        const swap = !!optin.other && data.preferences[optin.other] === true;
+        if (data.preferences[optin.pref] && (!swap || dailyPending(newsletter))) return null;
         if (sameDevice) return turnOn();
-        optinBar(optin.ask, [
+        optinBar(swap ? optin.swap : optin.ask, [
           { label: "Yes", primary: true, onClick(bar) { bar.remove(); turnOn().catch(optinFailed); } },
           { label: "No thanks", onClick: (bar) => bar.remove() },
         ]);
