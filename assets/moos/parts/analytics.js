@@ -1,11 +1,11 @@
-// MOOS module: Analytics, in eleven sections: Web, Growth, Email, Podcasts, Social media, Ads, The Faith Received,
+// MOOS module: Analytics, in twelve sections: Web, Growth, Email, Mere O Daily, Podcasts, Social media, Ads, The Faith Received,
 // Daily Liturgy, Books and journal, Heatmap and Search. Built on the toolkit the core page exposes as window.MOOS. Data arrives nightly in
 // meta/analytics-web, -days, -growth, -email and -podcasts (moos_part_analytics.py), -social (moos_part_social.py) and in
 // meta/analytics-tfr, -liturgy, -heatmap, -heatmap-<page> and -actions (moos_part_site.py).
 const M = window.MOOS;
 const { S, h, svg, put, fmt, num, money, meter, chipset, columns, lineChart, ring, dateLabel, asDate, addView } = M;
 
-const SECTIONS = [["web", "Web"], ["growth", "Growth"], ["email", "Email"], ["podcasts", "Podcasts"], ["social", "Social media"], ["ads", "Ads"],
+const SECTIONS = [["web", "Web"], ["growth", "Growth"], ["email", "Email"], ["daily", "Mere O Daily"], ["podcasts", "Podcasts"], ["social", "Social media"], ["ads", "Ads"],
   ["tfr", "The Faith Received"], ["liturgy", "Daily Liturgy"], ["items", "Books and journal"], ["heatmap", "Heatmap"], ["search", "Search"]];
 const PERIODS = [["year", "This year"], ["quarter", "This quarter"], ["month", "This month"], ["mtd", "This month so far"], ["week", "This week"]];
 // Ian, Nov 25: Q1 to Q4 in place of "This quarter", as many as this year has begun (the sync's periods name them)
@@ -1124,10 +1124,12 @@ const GOAL_NAME = g => ({ article: "article link", "read-next": "Read Next", "me
 const search = (P, range) => M.analyticsSearch?.(P, range) || null;
 // Books and journal lives in parts/items.js (meta/analytics-items, moos_part_items.py)
 const items = (P, range) => M.analyticsItems?.(P, range) || null;
+// Mere O Daily lives in parts/mere-o-daily.js (meta/analytics-daily, written hourly by mo-admin)
+const daily = (P, range) => M.analyticsDaily?.(P, range) || null;
 // Ads lives in parts/ads.js
 const ads = (P, range) => M.analyticsAds?.(P, range) || null;
-M.an = { doc, figure, part, ranked, legend, scard, cardHead, none, bars, moreButton, C, inRange, tot, pctOf, short, before, covers, prevRows, prevSum, firstSeen, startOf, delta };
-const BUILD = { web, growth, email, podcasts, social, ads, tfr, liturgy, items, heatmap, search }, BUILD_KEYS = Object.keys(BUILD);
+M.an = { doc, figure, part, ranked, legend, scard, cardHead, none, bars, moreButton, C, inRange, tot, pctOf, short, before, covers, prevRows, prevSum, firstSeen, startOf, delta, table };
+const BUILD = { web, growth, email, daily, podcasts, social, ads, tfr, liturgy, items, heatmap, search }, BUILD_KEYS = Object.keys(BUILD);
 
 function analytics() {
   const el = h("div", { class: "view" });
