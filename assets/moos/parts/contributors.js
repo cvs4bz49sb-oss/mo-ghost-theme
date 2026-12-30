@@ -1,6 +1,6 @@
 // MOOS People: Contributors (2026-12-15). Who can have the contributor membership, who has it, and who each
 // contributor gifted one to. Contract: website/moos/CONTRIBUTORS.md. Also the Contributor and gift cards on a
-// person's profile. Data: mo-admin /contributors (admin/lib/contributors.js), staff and MOOS admins only, in page memory only.
+// person's profile. Data: mo-admin /contributors (admin/lib/contributors.js), Ghost staff and MOOS admins only, in page memory only.
 // Uses the .ms- styles and the table shape from memberships.js.
 const M = window.MOOS;
 const { h, put, icon, toast, fmt, S } = M;
