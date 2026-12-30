@@ -17,7 +17,7 @@
 // Money arrives as integer cents and shows in dollars. The header totals are the server's. Opening a creator reads it
 // again (GET /creators/:id), and every write answers with the creator, so the tier, the stats and the money in the
 // panel always come from the server; the list is read again after each write.
-// Staff and MOOS admins only. mo-admin refuses /creators to anyone else. A MOOS token on the desktop always belongs to Ghost staff;
+// Ghost staff and MOOS admins only. mo-admin refuses /creators to anyone else. A MOOS token on the desktop always belongs to Ghost staff;
 // on the web, where delegated admin users also sign in, the view is added only once GET /my-permissions says isStaff or moosAdmin (Admin in MOOS Access).
 // It sits in the Sponsors group, so it also needs the Sponsors permission.
 // Names, notes and emails are drawn as text (h() appends text nodes). Links open only when http(s), with
