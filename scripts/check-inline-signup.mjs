@@ -405,7 +405,8 @@ test("an existing subscriber's daily is turned on through preferences", async ()
   const before = landing({ ...link, preferences: { digest: true, daily: false }, MODigest: digestAt(BEFORE) });
   const after = landing({ ...link, preferences: { digest: true, daily: false }, MODigest: digestAt(AFTER) });
   await settle();
-  assert.deepEqual(JSON.parse(before.calls[1].init.body), { daily: true });
+  assert.deepEqual(JSON.parse(before.calls[1].init.body), { daily: true, digest: false });
+  assert.deepEqual(JSON.parse(after.calls[1].init.body), { daily: true, digest: false });
   assert.equal(before.appended[0].children[0].textContent, "You’re signed up. The daily starts January 4.");
   assert.equal(after.appended[0].children[0].textContent, "You’re signed up. The Mere O Digest arrives each weekday.");
 });
@@ -421,17 +422,32 @@ test("a mo-kit that does not return daily yet is never written to", async () => 
   assert.equal(page.appended.length, 0);
 });
 
-test("someone with the weekly only until the daily starts can choose to keep it", async () => {
+test("choosing the weekly turns the daily off", async () => {
   const link = { href: "https://mereorthodoxy.com/?mo_optin=weekly-digest.abc123def456", MODigest: digestAt(BEFORE) };
   const stored = { newsletter: "weekly-digest", nonce: "abc123def456", at: Date.now() };
   const here = landing({ ...link, stored, preferences: { digest: true, daily: true } });
   const elsewhere = landing({ ...link, preferences: { digest: true, daily: true } });
   await settle();
   assert.equal(here.calls.length, 2);
-  assert.deepEqual(JSON.parse(here.calls[1].init.body), { digest: true });
+  assert.deepEqual(JSON.parse(here.calls[1].init.body), { digest: true, daily: false });
   assert.equal(here.appended[0].children[0].textContent, "You’re signed up. The Mere O Digest arrives each week.");
   assert.equal(elsewhere.calls.length, 1);
-  assert.equal(elsewhere.appended[0].children[0].textContent, "Get the Mere O Digest by email each week?");
+  assert.equal(elsewhere.appended[0].children[0].textContent, "Get the Mere O Digest each week instead of each weekday?");
+});
+
+test("a reader on both who picks the daily keeps only the daily, once it has started", async () => {
+  const link = {
+    href: "https://mereorthodoxy.com/?mo_optin=mere-o-daily.abc123def456",
+    stored: { newsletter: "mere-o-daily", nonce: "abc123def456", at: Date.now() },
+  };
+  const both = { digest: true, daily: true };
+  const before = landing({ ...link, preferences: both, MODigest: digestAt(BEFORE) });
+  const after = landing({ ...link, preferences: both, MODigest: digestAt(AFTER) });
+  const settled = landing({ ...link, preferences: { digest: false, daily: true }, MODigest: digestAt(AFTER) });
+  await settle();
+  assert.equal(before.calls.length, 1, "a new daily signup keeps the weekly until the daily starts");
+  assert.deepEqual(JSON.parse(after.calls[1].init.body), { daily: true, digest: false });
+  assert.equal(settled.calls.length, 1);
 });
 
 test("an older cached boot script breaks neither the signup nor the gate", async () => {
