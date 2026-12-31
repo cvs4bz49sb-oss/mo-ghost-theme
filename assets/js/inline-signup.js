@@ -767,7 +767,7 @@
   function dailyPending(newsletter) {
     return newsletter === "mere-o-daily" && window.MODigest?.dailyStarted() === false;
   }
-  const DAILY_PENDING = "The daily starts January 1 and the weekly comes until then.";
+  const DAILY_PENDING = "The daily starts January 4 and the weekly comes until then.";
 
   function buildContextLabels(root) {
     const out = [];
@@ -978,7 +978,7 @@
       body: JSON.stringify({ [optin.pref]: true, ...(optin.other && { [optin.other]: false }) }),
     }).then((res) => {
       if (!res.ok) throw new Error(`preferences ${res.status}`);
-      optinBar(dailyPending(newsletter) ? "You’re signed up. The daily starts January 1." : optin.done, []);
+      optinBar(dailyPending(newsletter) ? "You’re signed up. The daily starts January 4." : optin.done, []);
     });
 
     window.MOAuth.fetch(`${base}/preferences`)

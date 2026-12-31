@@ -95,7 +95,7 @@
       if (!res.ok) throw new Error(body.error || 'save');
       applyState(body.preferences);
       setStatus(key === 'daily' && next && window.MODigest?.dailyStarted() === false
-        ? 'Saved. The daily starts January 1.' : 'Saved.');
+        ? 'Saved. The daily starts January 4.' : 'Saved.');
     } catch (err) {
       setToggle(key, was);
       if (other) setToggle(other, otherWas);
