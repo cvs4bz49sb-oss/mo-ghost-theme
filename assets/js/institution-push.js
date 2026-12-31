@@ -404,7 +404,7 @@
       const show_slug = epEl ? (epEl.getAttribute('data-show') || '') : '';
       const coverMap = {
         'mere-fidelity': '/assets/images/mere-fidelity.jpg',
-        'christians-reading-classics': '/assets/images/christians-reading-classics.jpg',
+        'christians-reading-classics': '/assets/images/crc-cover-2027.jpg',
         'passages-nicaea': '/assets/images/passages-nicaea.jpg',
       };
       const feature_image = coverMap[show_slug] ? (window.location.origin + coverMap[show_slug]) : '';

@@ -46,7 +46,7 @@ const HOSTED = {
   "mere-o-logo.png": SITE + "/assets/images/mere-o-logo.png",
   "mere-o-logo-white.png": SITE + "/assets/images/mere-o-logo-white.png",
   "mere-fidelity.jpg": SITE + "/assets/images/mere-fidelity.jpg",
-  "christians-reading-classics.jpg": SITE + "/assets/images/christians-reading-classics.jpg",
+  "christians-reading-classics.jpg": SITE + "/assets/images/crc-cover-2027.jpg",
 };
 const asset = f => HOSTED[f] || `assets/${f}`;
 const TFR_EMAIL_BG = SITE + "/assets/images/tfr/church-heart-of-the-andes-email.jpg?v=1";
@@ -513,7 +513,7 @@ const SAMPLE_ESSAYS = [
 ].map(([file, ym, kicker, title, byline, slug, summary]) => ({ img: `https://storage.ghost.io/c/7b/0b/7b0bd699-d78f-4472-8d29-233bd333f048/content/images/${ym}/${file}`, kicker, title, byline, href: `${SITE}/${slug}/`, summary }));
 const SAMPLE_PODCASTS = [
   { img: SITE + "/assets/images/mere-fidelity.jpg?v=1ee6737382", label: "Mere Fidelity", episode: "Episode 412", title: "On Paul and The Law", href: SITE + "/podcasts/mere-fidelity/", summary: "Was the Apostle Paul Torah-observant, not just before the Damascus road but throughout his apostleship to the nations?", cta: "Listen to the episode" },
-  { img: SITE + "/assets/images/christians-reading-classics.jpg?v=1ee6737382", label: "Christians Reading Classics", episode: "Episode 38", title: "Great American Sermons with John Wilsey and Daniel K. Williams", href: SITE + "/podcasts/christians-reading-classics/", summary: "What does it mean for a nation to read its own sermons? This America 250 conversation takes up four of them.", cta: "Listen to the episode" },
+  { img: SITE + "/assets/images/crc-cover-2027.jpg", label: "Christians Reading Classics", episode: "Episode 38", title: "Great American Sermons with John Wilsey and Daniel K. Williams", href: SITE + "/podcasts/christians-reading-classics/", summary: "What does it mean for a nation to read its own sermons? This America 250 conversation takes up four of them.", cta: "Listen to the episode" },
 ];
 const SAMPLE_LINKS = new Set(SAMPLE_ESSAYS.map(e => e.href));
 const DEFAULT_CONTENT = {

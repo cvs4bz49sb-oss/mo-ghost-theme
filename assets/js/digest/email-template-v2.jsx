@@ -117,7 +117,7 @@ const SAMPLE_PODCASTS = [
     cta: 'Listen to the episode',
   },
   {
-    img: 'https://mereorthodoxy.com/assets/images/christians-reading-classics.jpg?v=1ee6737382',
+    img: 'https://mereorthodoxy.com/assets/images/crc-cover-2027.jpg',
     label: 'Christians Reading Classics',
     episode: 'Episode 38',
     title: 'Great American Sermons with John Wilsey and Daniel K. Williams',
