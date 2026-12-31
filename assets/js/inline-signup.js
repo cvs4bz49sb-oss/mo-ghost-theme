@@ -99,6 +99,28 @@
       return [];
     }
   }
+
+  // Someone who came from Instagram may read an essay first and sign up there,
+  // so the visit is remembered for as long as the tab is open. The /instagram/
+  // page counts by itself: it is only the link in the Instagram bio.
+  const INSTAGRAM_KEY = "mo-from-instagram";
+  function arrivedFromInstagram() {
+    try {
+      const {location} = window;
+      if (/^\/instagram\/?$/.test(location.pathname)) return true;
+      if ((new URLSearchParams(location.search).get("utm_source") || "").toLowerCase() === "instagram") return true;
+      return /(^|\.)instagram\.com$/.test(new URL(document.referrer).hostname);
+    } catch (_) { return false; }
+  }
+  const instagramArrival = arrivedFromInstagram();
+  if (instagramArrival) {
+    try { window.sessionStorage.setItem(INSTAGRAM_KEY, "1"); } catch (_) { /* storage blocked: this page only */ }
+  }
+  function fromInstagram() {
+    if (instagramArrival) return true;
+    try { return window.sessionStorage.getItem(INSTAGRAM_KEY) === "1"; } catch (_) { return false; }
+  }
+
   const INTEGRITY_URL = "/members/api/integrity-token/";
 
   document.addEventListener("click", (e) => {
@@ -752,6 +774,8 @@
     // Form location, e.g. "home", "article-inline", "footer".
     const source = root.getAttribute("data-source");
     if (source) out.push(`source:${source}`);
+    // Beside the form's own label, not instead of it.
+    if (source !== "instagram" && fromInstagram()) out.push("source:instagram");
     // Explicit newsletter opt-in for this form, e.g. "weekly-digest" →
     // "Newsletter:weekly-digest" label. A Mere O Digest form sends the one
     // its toggle is on, daily or weekly, never both (newsletterOf).

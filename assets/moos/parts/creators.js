@@ -17,8 +17,8 @@
 // Money arrives as integer cents and shows in dollars. The header totals are the server's. Opening a creator reads it
 // again (GET /creators/:id), and every write answers with the creator, so the tier, the stats and the money in the
 // panel always come from the server; the list is read again after each write.
-// Staff only. mo-admin refuses /creators to anyone else. A MOOS token on the desktop always belongs to Ghost staff;
-// on the web, where delegated admin users also sign in, the view is added only once GET /my-permissions says isStaff.
+// Ghost staff and MOOS admins only. mo-admin refuses /creators to anyone else. A MOOS token on the desktop always belongs to Ghost staff;
+// on the web, where delegated admin users also sign in, the view is added only once GET /my-permissions says isStaff or moosAdmin (Admin in MOOS Access).
 // It sits in the Sponsors group, so it also needs the Sponsors permission.
 // Names, notes and emails are drawn as text (h() appends text nodes). Links open only when http(s), with
 // rel="noopener noreferrer". Applications are typed by the public: every field is text only, never markup. A row the
@@ -541,12 +541,12 @@ function view() {
 
 // ---------------------------------------------------------------- register
 const ICON = '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.7-3.2 2.8-5 5.5-5 1.4 0 2.6.5 3.6 1.4"/><path d="M15 13.5l5 3-5 3z"/><path d="M15 8.5h5M17.5 6v5"/>';
-// On the web a delegated admin user (not Ghost staff) can open MOOS; mo-admin refuses them /creators, so the view is
-// added only when /my-permissions says isStaff. If that can't be read the view stays out of the rail until a reload.
+// On the web a delegated admin user (not Ghost staff) can open MOOS; without Admin in MOOS Access mo-admin refuses them /creators, so the view is
+// added only when /my-permissions says isStaff or moosAdmin. If that can't be read the view stays out of the rail until a reload.
 async function staff() {
   if (!window.MOOS_WEB) return true;
   for (let i = 0; i < 3; i++) {
-    try { return (await T().api("/my-permissions"))?.isStaff === true; }
+    try { const me = await T().api("/my-permissions"); return me?.isStaff === true || me?.moosAdmin === true; }
     catch (e) { if (e.code === "forbidden" || e.code === "unauthorized") return false; await new Promise(res => setTimeout(res, 1500 * (i + 1))); }
   }
   return false;
