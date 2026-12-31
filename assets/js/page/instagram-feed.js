@@ -51,7 +51,7 @@
   const label = document.querySelector("[data-ig-grid-label]");
   if (label && live.length === 1) label.hidden = true;
 
-  // Three rows sit above the button list; the rest follow it, ten rows at a
+  // Three rows sit above the membership button; the rest follow it, ten rows at a
   // time behind "Show more".
   const ABOVE = 3 * 3;
   const STEP = 10 * 3;
