@@ -248,3 +248,87 @@
   height: 200px;
   border: 0;
 }
+
+/*
+ * Wide windows (1000px and up), 2027 design: a shorter band with the title,
+ * then the three shows side by side, each with its cover, links and latest
+ * episodes. The band's cover row is hidden here because every cover already
+ * stands at the head of its column. Phones, tablets and narrow windows keep
+ * the single column above.
+ */
+@media (min-width: 1000px) {
+  html.flip-2027 .pg27.listen-page {
+    /* The site header's width on a laptop, then wider with the window. */
+    --listen-w: min(max(1124px, 72vw), 1440px, 100% - 112px);
+    --listen-lift: clamp(72px, 7vw, 120px);
+  }
+  html.flip-2027 .pg27.listen-page .listen-hero {
+    padding: clamp(40px, 3.6vw, 80px) 0 calc(var(--listen-lift) + clamp(36px, 3vw, 64px));
+  }
+  /* The covers rise into the band, so the skyline stands on the third one. */
+  html.flip-2027 .pg27.listen-page .listen-hero::before {
+    right: calc((100% - var(--listen-w)) / 2 + 24px);
+    bottom: var(--listen-lift);
+    width: 220px;
+    height: 172px;
+  }
+  html.flip-2027 .pg27.listen-page .listen-hero .app-hero-in {
+    width: var(--listen-w);
+    max-width: none;
+    padding: 0;
+  }
+  html.flip-2027 .pg27.listen-page .listen-hero .app-t { font-size: clamp(60px, 5.2vw, 92px); }
+  html.flip-2027 .pg27.listen-page .listen-hero .app-s { max-width: calc(100% - 260px); font-size: clamp(18px, 1.4vw, 20px); }
+  html.flip-2027 .pg27.listen-page .listen-covers { display: none; }
+
+  html.flip-2027 .pg27.listen-page .listen-body {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 clamp(28px, 3.4vw, 60px);
+    width: var(--listen-w);
+    max-width: none;
+    margin-top: calc(var(--listen-lift) * -1);
+    padding: 0 0 clamp(72px, 7vw, 112px);
+  }
+  /* Rows are shared, so links and episodes line up across the three shows. */
+  html.flip-2027 .pg27.listen-page .listen-show {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  html.flip-2027 .pg27.listen-page .listen-show-head {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 22px;
+  }
+  html.flip-2027 .pg27.listen-page .listen-show-plate {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+  }
+  html.flip-2027 .pg27.listen-page .listen-show-plate img { border-radius: 4px; }
+  html.flip-2027 .pg27.listen-page .listen-show-t { font-size: clamp(25px, 2vw, 36px); }
+  /* The whole head, cover included, opens the show's page. */
+  html.flip-2027 .pg27.listen-page .listen-show-t a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  html.flip-2027 .pg27.listen-page .listen-show-d { margin-top: 8px; font-size: 17px; }
+  html.flip-2027 .pg27.listen-page .listen-links { margin: 8px 0 14px; }
+}
+/* Very wide: the skyline has room beside the covers, back at the band's foot. */
+@media (min-width: 2200px) {
+  html.flip-2027 .pg27.listen-page .listen-hero::before {
+    right: 56px;
+    bottom: 0;
+    width: 300px;
+    height: 235px;
+  }
+}
