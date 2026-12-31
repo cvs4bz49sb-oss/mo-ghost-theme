@@ -338,9 +338,9 @@ test("nobody else gets the source:instagram label", async () => {
 // ---------------------------------------------------------------------
 
 const digestSource = readFileSync(new URL("../assets/js/lib/mo-digest.js", import.meta.url), "utf8");
-const BEFORE = Date.parse("2027-01-01T05:59:59Z"); // a second before midnight Central
-const AFTER = Date.parse("2027-01-01T06:00:00Z");
-const PENDING = "The daily starts January 1 and the weekly comes until then.";
+const BEFORE = Date.parse("2027-01-04T05:59:59Z"); // a second before midnight Central
+const AFTER = Date.parse("2027-01-04T06:00:00Z");
+const PENDING = "The daily starts January 4 and the weekly comes until then.";
 
 function digestAt(now) {
   const window = {};
@@ -406,7 +406,7 @@ test("an existing subscriber's daily is turned on through preferences", async ()
   const after = landing({ ...link, preferences: { digest: true, daily: false }, MODigest: digestAt(AFTER) });
   await settle();
   assert.deepEqual(JSON.parse(before.calls[1].init.body), { daily: true });
-  assert.equal(before.appended[0].children[0].textContent, "You’re signed up. The daily starts January 1.");
+  assert.equal(before.appended[0].children[0].textContent, "You’re signed up. The daily starts January 4.");
   assert.equal(after.appended[0].children[0].textContent, "You’re signed up. The Mere O Digest arrives each weekday.");
 });
 

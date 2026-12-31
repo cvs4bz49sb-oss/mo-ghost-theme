@@ -79,7 +79,7 @@ function stateOf(x) {
     if (state === "scheduled" && !changed) return ["Not held", BAD, `Kit hasn’t taken the hold. ${emails} will still go out at ${at}.${said}`, true];
     return ["Not confirmed", BAD, `Kit hasn’t confirmed the hold. This email could still go out at ${at}.${said}`, true];
   }
-  if (state === "rehearsal") return ["Not scheduled", QUIET, "The Daily starts January 1."];
+  if (state === "rehearsal") return ["Not scheduled", QUIET, "The Daily starts January 4."];
   if (changed) return ["Not confirmed", BAD, state === "held" ? "Kit hasn’t confirmed the release. This email may not go out." : `Kit hasn’t confirmed the latest change. An email could still go out at ${at}.`, true];
   if (state === "held") return ["Still held", BAD, `Kit hasn’t released this email yet.${error?.code === "still_held" ? "" : said}`, true];
   if (state === "scheduled" && also) return [`Scheduled for ${at}`, BAD, `${emails} are set to go out at ${at}. Hold takes off ${also === 1 ? "both" : "all of them"}.`, true];
