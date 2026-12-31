@@ -74,9 +74,19 @@
     el.href = sanitize(url, fallback || "#");
   }
 
+  // Bookmarks and shared episodes save the address of their picture. Those
+  // saved before the 2027 Christians Reading Classics cover name the old file,
+  // and caches keep a file for a year, so point them at the new one.
+  function picture(url) {
+    return typeof url === "string"
+      ? url.replace(/\/assets\/images\/christians-reading-classics\.jpg(\?[^#]*)?$/, "/assets/images/crc-cover-2027.jpg")
+      : url;
+  }
+
   window.MOSafeHref = {
     isSafe,
     sanitize,
     set,
+    picture,
   };
 })();

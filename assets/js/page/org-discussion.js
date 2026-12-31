@@ -149,7 +149,7 @@
     plate.dataset.read = "";
     plate.setAttribute("aria-label", `${isPodcast ? "Listen to" : "Read"} ${d.piece.title || "this piece"} here`);
     if (d.piece.feature_image && window.MOSafeHref.isSafe(d.piece.feature_image)) {
-      plate.style.backgroundImage = `url(${JSON.stringify(d.piece.feature_image)})`;
+      plate.style.backgroundImage = `url(${JSON.stringify(window.MOSafeHref.picture(d.piece.feature_image))})`;
     } else {
       plate.textContent = "¶";
     }

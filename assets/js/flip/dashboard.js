@@ -412,7 +412,7 @@
     plate.setAttribute("aria-hidden", "true");
     if (safeImg(item.feature_image)) {
       const img = make("img");
-      img.src = item.feature_image;
+      img.src = window.MOSafeHref.picture(item.feature_image);
       img.alt = "";
       img.loading = "lazy";
       plate.appendChild(img);
@@ -591,7 +591,7 @@
     const src = entry.feature_image || entry.image;
     if (safeImg(src)) {
       const img = make("img");
-      img.src = src;
+      img.src = window.MOSafeHref.picture(src);
       img.alt = "";
       img.loading = "lazy";
       plate.appendChild(img);
