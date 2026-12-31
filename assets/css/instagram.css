@@ -5,13 +5,23 @@
 .ig-page {
   max-width: 520px;
   margin: 0 auto;
-  padding: 28px 16px 64px;
+  padding: 16px 16px 64px;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   display: grid;
   gap: 32px;
 }
-.ig-head { text-align: center; display: grid; gap: 6px; }
+/* The signup box sits between the header and the newest post. It is drawn
+   tighter here than elsewhere so that post still starts on the first screen
+   of a phone. .ig-page outranks the box's own rules in screen.css. */
+.ig-signup { margin: -16px 0 -12px; }
+.ig-page :is(#mos, .mos) :is(.mos-in, .inline-signup-success) { gap: 12px; padding: 16px; }
+.ig-page :is(#mos, .mos) h3 { font-size: 26px; }
+.ig-page :is(#mos, .mos) .mos-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 12px; }
+.ig-page :is(#mos, .mos) .mos-field { gap: 4px; }
+.ig-page :is(#mos, .mos) .mos-field input { height: 44px; }
+.ig-page :is(#mos, .mos) .mos-submit { min-height: 48px; }
+.ig-head { text-align: center; display: grid; gap: 0; }
 .ig-featured-kind {
   font-family: var(--font-body);
   font-size: 12px;
@@ -81,7 +91,5 @@
 .ig-links { display: grid; gap: 10px; }
 .ig-links .btn,
 .ig-grid-wrap .ig-more { display: flex; box-sizing: border-box; width: 100%; min-height: 48px; }
-.ig-digest > summary { list-style: none; cursor: pointer; }
-.ig-digest > summary::-webkit-details-marker { display: none; }
 .ig-more[hidden] { display: none; }
 .ig-grid-wrap[hidden] { display: none; }
