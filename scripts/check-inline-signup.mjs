@@ -287,6 +287,53 @@ test("signed out, unknown newsletters and expired nonces never write", async () 
 });
 
 // ---------------------------------------------------------------------
+// source:instagram: everyone who came from Instagram, whichever form they use
+// ---------------------------------------------------------------------
+
+async function sourcesAt(href, { referrer = "", form: name = "article", sessionStorage = storage() } = {}) {
+  const listeners = {};
+  let sent = null;
+  const attrs = { "data-source": name };
+  const fields = { "[data-signup-email]": { value: "reader@example.test", checkValidity: () => true } };
+  const root = { getAttribute: (k) => attrs[k] ?? null, hasAttribute: (k) => k in attrs, querySelector: (s) => fields[s] ?? null };
+  const button = { disabled: false, textContent: "Subscribe", closest: () => root };
+  vm.runInNewContext(source, {
+    window: { location: new URL(href), sessionStorage },
+    document: { referrer, addEventListener: (n, h) => { listeners[n] = h; }, querySelector: () => null, querySelectorAll: () => [] },
+    fetch: (url, init) => {
+      if (init?.method !== "POST") return Promise.resolve({ ok: true, text: () => Promise.resolve("t") });
+      sent = JSON.parse(init.body);
+      return new Promise(() => {});
+    },
+    URL, URLSearchParams, Promise, WeakMap, setTimeout, console,
+  });
+  listeners.click({ target: { closest: () => button }, preventDefault() {} });
+  await settle();
+  return sent.labels.filter((l) => l.startsWith("source:"));
+}
+
+test("a visitor from Instagram keeps the source:instagram label on every form", async () => {
+  const site = "https://mereorthodoxy.com";
+  const both = ["source:article", "source:instagram"];
+  assert.deepEqual(await sourcesAt(`${site}/instagram/`, { form: "instagram" }), ["source:instagram"]);
+  assert.deepEqual(await sourcesAt(`${site}/essay/?utm_source=instagram`), both);
+  assert.deepEqual(await sourcesAt(`${site}/essay/`, { referrer: "https://l.instagram.com/" }), both);
+  const sessionStorage = storage();
+  await sourcesAt(`${site}/instagram/`, { form: "instagram", sessionStorage });
+  assert.deepEqual(await sourcesAt(`${site}/essay/`, { referrer: `${site}/instagram/`, sessionStorage }), both);
+  const blocked = { getItem() { throw new Error("blocked"); }, setItem() { throw new Error("blocked"); } };
+  assert.deepEqual(await sourcesAt(`${site}/essay/?utm_source=instagram`, { sessionStorage: blocked }), both);
+});
+
+test("nobody else gets the source:instagram label", async () => {
+  const site = "https://mereorthodoxy.com";
+  for (const [href, referrer] of [
+    [`${site}/essay/`, ""], [`${site}/essay/?utm_source=facebook`, "https://www.facebook.com/"],
+    [`${site}/essay/`, "https://notinstagram.com/"], [`${site}/instagram-and-the-church/`, ""],
+  ]) assert.deepEqual(await sourcesAt(href, { referrer }), ["source:article"]);
+});
+
+// ---------------------------------------------------------------------
 // The Mere O Digest toggle: daily or weekly, never both
 // ---------------------------------------------------------------------
 
