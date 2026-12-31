@@ -11,10 +11,9 @@
   display: grid;
   gap: 32px;
 }
-/* The signup box sits between the header and the newest post. It is drawn
-   tighter here than elsewhere so that post still starts on the first screen
-   of a phone. .ig-page outranks the box's own rules in screen.css. */
-.ig-signup { margin: -16px 0 -12px; }
+/* The signup box sits between the featured post and the grid. It is drawn
+   tighter here than elsewhere so the grid isn't pushed far down a phone.
+   .ig-page outranks the box's own rules in screen.css. */
 .ig-page :is(#mos, .mos) :is(.mos-in, .inline-signup-success) { gap: 12px; padding: 16px; }
 .ig-page :is(#mos, .mos) h3 { font-size: 26px; }
 .ig-page :is(#mos, .mos) .mos-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 12px; }

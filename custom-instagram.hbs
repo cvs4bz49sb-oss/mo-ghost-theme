@@ -7,7 +7,7 @@
 <meta name="twitter:title" content="Mere Orthodoxy on Instagram" />
 <meta name="twitter:description" content="Each Mere Orthodoxy Instagram post links to the essay, episode or page behind it." />
 <meta name="robots" content="noindex, follow" />
-<link rel="stylesheet" href="{{asset "css/instagram.css"}}&amp;frv=9da20192b3b64bd5" />
+<link rel="stylesheet" href="{{asset "css/instagram.css"}}&amp;frv=1c3e4aa73b11f9fc" />
 {{/contentFor}}
 {{!-- /instagram/ — the link in the Instagram bio. A Ghost Page with the
      slug "instagram" and this template (no routes.yaml change needed).
@@ -21,7 +21,7 @@
 
      assets/js/page/instagram-feed.js shows each item once its time has
      passed and lifts the newest live one into the featured card. Below it:
-     three rows of posts, the membership button, ten more rows, then "Show
+     the signup box, three rows of posts, the membership button, ten more rows, then "Show
      more" (ten rows at a time). Without JS the grid still works in one block
      above the button; there is just no featured card.
 
@@ -34,18 +34,18 @@
     <a class="ig-handle" href="https://www.instagram.com/mereorthodoxy/" rel="noopener">@mereorthodoxy</a>
   </header>
 
-  {{#unless @member}}
-  <div class="ig-signup">
-    {{> "signup-card" id="ig-digest" source="instagram" headline="Get the Mere O Digest"}}
-  </div>
-  {{/unless}}
-
   <section class="ig-featured" data-ig-featured hidden aria-label="Latest post">
     <a class="ig-featured-img" data-ig-f-link href="#"><img data-ig-f-img src="" alt="" width="1080" height="1350" fetchpriority="high" /></a>
     <p class="ig-featured-kind" data-ig-f-kind></p>
     <h2 class="ig-featured-title" data-ig-f-title></h2>
     <a class="btn btn-solid ig-featured-cta" data-ig-f-cta href="#"></a>
   </section>
+
+  {{#unless @member}}
+  <div class="ig-signup">
+    {{> "signup-card" id="ig-digest" source="instagram" headline="Get the Mere O Digest"}}
+  </div>
+  {{/unless}}
 
   <section class="ig-grid-wrap" aria-label="Earlier posts">
     {{#post}}{{content}}{{/post}}
