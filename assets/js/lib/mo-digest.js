@@ -9,8 +9,8 @@
 (function () {
   "use strict";
 
-  // Midnight Central on January 1, 2027: the day of the first daily email.
-  const DAILY_START = Date.UTC(2027, 0, 1, 6);
+  // Midnight Central on January 4, 2027: the day of the first daily email.
+  const DAILY_START = Date.UTC(2027, 0, 4, 6);
 
   window.MODigest = {
     dailyStarted: () => Date.now() >= DAILY_START,
