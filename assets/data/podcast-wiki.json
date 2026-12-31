@@ -1,7 +1,28 @@
 {
   "christians-reading-classics": {
-    "updated": "2026-12-30T15:30:34.861Z",
+    "updated": "2026-12-31T15:40:09.057Z",
     "episodes": [
+      {
+        "id": 20346110,
+        "title": "Dorothy L. Sayers - Gaudy Night with Carolyn Weber (Replay)",
+        "slug": "dorothy-l-sayers-gaudy-night-with-carolyn-weber-replay",
+        "pubDate": "2026-12-31T06:00:00.000-05:00",
+        "episode": "",
+        "season": "",
+        "duration": 2826,
+        "artwork": "https://storage.buzzsprout.com/c9ribf58kvxxip0tiabi1m5nww67",
+        "audioUrl": "https://www.buzzsprout.com/2612793/episodes/20346110-dorothy-l-sayers-gaudy-night-with-carolyn-weber-replay.mp3",
+        "description": "We're revisiting Dorothy L. Sayers' Gaudy Night, the 1935 mystery that sends Harriet Vane back to Oxford for her college reunion and into a crime that may not be a murder. Nadya Williams and Carolyn Weber talk about what makes it a classic, Sayers as novelist, translator and apologist, why murder mysteries and theology belong together, and what the novel says about women, scholarship, marriage and",
+        "embedUrl": "https://www.buzzsprout.com/2612793/20346110?client_source=small_player&iframe=true",
+        "hasTranscript": true,
+        "transcriptUrl": "/transcript/christians-reading-classics/dorothy-l-sayers-gaudy-night-with-carolyn-weber-replay/",
+        "guests": [
+          "Carolyn Weber (Replay)"
+        ],
+        "topics": [
+          "British Literature"
+        ]
+      },
       {
         "id": 20319723,
         "title": "G.K. Chesterton - The Everlasting Man with Timothy Larsen (Replay)",
@@ -1436,7 +1457,7 @@
     ]
   },
   "mere-fidelity": {
-    "updated": "2026-12-30T15:30:35.333Z",
+    "updated": "2026-12-31T15:40:09.410Z",
     "episodes": [
       {
         "id": 20338013,
