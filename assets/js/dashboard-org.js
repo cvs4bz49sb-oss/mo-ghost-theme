@@ -46,7 +46,7 @@
     plate.className = "dash-org-plate";
     plate.setAttribute("aria-hidden", "true");
     if (item.feature_image && window.MOSafeHref.isSafe(item.feature_image)) {
-      plate.style.backgroundImage = `url(${JSON.stringify(item.feature_image)})`;
+      plate.style.backgroundImage = `url(${JSON.stringify(window.MOSafeHref.picture(item.feature_image))})`;
     } else {
       plate.classList.add("dash-org-plate--empty");
       plate.textContent = "¶";
