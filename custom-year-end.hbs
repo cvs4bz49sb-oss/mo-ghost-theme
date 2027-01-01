@@ -1,69 +1,210 @@
-{{!-- /year-end/ after the 2026 campaign: sends readers to the standing
-     donation form, exactly as /donate/ (custom-donate.hbs) does, so links
-     in old emails and posts still work. The campaign page itself is in git
-     at 909ba0a. Changed January 1, 2027. --}}
+{{!< default}}
+{{#contentFor "moHead"}}
+<script src="{{asset "js/page/year-end-forward.js"}}&amp;frv=0734226fd91f239c" data-ends="2027-01-11T06:00:00Z"></script>
+<title>Year-End Giving | Mere Orthodoxy</title>
+<meta name="description" content="Ideas shape the world. Help Mere Orthodoxy host the conversations that will shape the Church this century. Give online or become a Lifetime member." />
+<meta property="og:title" content="Ideas Shape the World" />
+<meta property="og:description" content="Ideas shape the world. Help Mere Orthodoxy host the conversations that will shape the Church this century." />
+<meta property="og:image" content="{{asset "images/year-end/share.jpg"}}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Issues of the Mere Orthodoxy journal on green gingham under pine boughs and red berries" />
+<meta name="twitter:title" content="Ideas Shape the World" />
+<meta name="twitter:description" content="Ideas shape the world. Help Mere Orthodoxy host the conversations that will shape the Church this century." />
+<meta name="twitter:image" content="{{asset "images/year-end/share.jpg"}}" />
+<meta name="twitter:image:alt" content="Issues of the Mere Orthodoxy journal on green gingham under pine boughs and red berries" />
+{{/contentFor}}
+{{!-- /year-end/ — the 2026 year-end giving page (custom-year-end.hbs,
+     2026-11-13). One place for every way to support Mere Orthodoxy
+     through January 10, 2027 Central: the goal and a progress meter, online giving,
+     Lifetime, gift memberships, regular membership, and stock, DAF and
+     check. Routed in routes.yaml; until that upload, a Ghost Page with
+     the slug "year-end" and this template selected serves it.
 
-<!DOCTYPE html>
-<html lang="{{@site.locale}}">
-<head>
-    <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex,follow" />
-    <title>Donate &middot; {{@site.title}}</title>
-    <meta http-equiv="refresh" content="0; url=https://secure.anedot.com/institute-for-christianity-and-common-life/donate" />
-    <link rel="canonical" href="https://secure.anedot.com/institute-for-christianity-and-common-life/donate" />
-    <link rel="stylesheet" type="text/css" href="{{asset "built/screen.css"}}&amp;frv=20d4739c7fee98e8" />
-    <style>
-        .donate-redirect {
-            min-height: 60vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 80px 24px;
-            gap: 18px;
-        }
-        .donate-redirect-eyebrow {
-            font-family: var(--font-body);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: var(--color-primary);
-            margin: 0;
-        }
-        .donate-redirect-headline {
-            font-family: var(--font-display);
-            font-style: italic;
-            font-size: 32px;
-            line-height: 1.2;
-            color: var(--color-dark);
-            margin: 0;
-        }
-        .donate-redirect-sub {
-            font-family: var(--font-body);
-            font-size: 15px;
-            color: var(--color-muted);
-            margin: 0;
-            max-width: 36ch;
-        }
-        .donate-redirect-link {
-            margin-top: 6px;
-        }
-    </style>
-</head>
-<body class="donate-template">
-    <main class="donate-redirect" role="status" aria-live="polite">
-        <p class="donate-redirect-eyebrow">Redirecting</p>
-        <h1 class="donate-redirect-headline">One moment.</h1>
-        <p class="donate-redirect-sub">Taking you to our secure donation form.</p>
-        <p class="donate-redirect-link">
-            <a href="https://secure.anedot.com/institute-for-christianity-and-common-life/donate" class="btn btn-solid btn-primary">Continue to the donation form</a>
-        </p>
-    </main>
-    <script src="{{asset "js/page/donate-redirect.js"}}&amp;frv=9ad3c5dd56bf0c74"></script>
-</body>
-</html>
+     The meter lives in partials/year-end-meter.hbs (shared with the
+     site-wide bottom bar); the weekly update happens there.
+
+     Member state: paid and comped readers already have a membership, so
+     the "Become a Member" card is hidden for them and the Lifetime card
+     points at the upgrade on /membership/.
+
+     From the end of January 10, js/page/year-end-forward.js sends readers
+     to the donation form, as /donate/ does (Ian, 2027-01-01). --}}
+
+{{#> flip/new}}<link rel="stylesheet" href="{{asset "css/flip/pages.css"}}&amp;frv=f8243df1ca60373d" /><link rel="stylesheet" href="{{asset "css/flip/pg-tail.css"}}&amp;frv=a61b216d4d359078" />{{/flip/new}}
+<main class="eoy pg27" data-eoy-page data-anedot-url="https://secure.anedot.com/institute-for-christianity-and-common-life/donate">
+
+  <section class="hero eoy-hero" aria-labelledby="eoy-title">
+    <div class="container">
+      <div class="eoy-hero-grid">
+        <div class="eoy-hero-content">
+          <h1 class="hero-headline eoy-headline" id="eoy-title"><span class="highlight">Ideas</span> shape the world.</h1>
+          <p class="hero-sub">Every movement and institution began as an idea worked out in conversation. Mere Orthodoxy hosts the conversations that will shape the Church and our culture for the rest of this century. Your year-end gift keeps them going.</p>
+
+          {{> "year-end-meter"}}
+
+          <div class="hero-ctas">
+            <a href="/donate/" class="btn btn-solid btn-primary btn-lg" data-hm-goal="eoy-give">Make a gift</a>
+            <a href="#ways" class="btn btn-lg">See every way to give</a>
+          </div>
+        </div>
+        <figure class="eoy-hero-image">
+          <img src="{{asset "images/year-end/hero.jpg"}}"
+               alt="Issue 011 of the journal on a wooden stool in striped window light"
+               width="1400" height="933" fetchpriority="high" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="eoy-year" aria-labelledby="eoy-year-title">
+    <div class="container">
+      <div class="eoy-year-grid">
+        <div class="eoy-year-intro">
+          <h2 class="section-heading eoy-year-heading" id="eoy-year-title">Why the Conversation Matters</h2>
+          <p>The Nicene Creed began as an argument. So did the Reformation. So did the sexual revolution. Every movement that has shaped the world began as an idea. Ideas have consequences for good or evil. Some last for centuries.</p>
+          <p>Ideas come from people. Every one of them rests on a belief about God. That holds even for people who would deny it. And ideas only come to life when they are shared. Conversation tests them and fills them out until people can build movements and institutions on them.</p>
+          <p>That is the work Mere Orthodoxy does. Through the essays, the print journal, our podcasts, and The Faith Received, we host the conversations that will shape the Church and our culture for the rest of this century.</p>
+          <blockquote class="eoy-year-note">We believe the world is best served by Christians whose theology is lived first, then shared in conversation, then brought to bear on the hardest questions of our day.</blockquote>
+          <p>Join us in shaping that conversation.</p>
+        </div>
+        <div class="eoy-year-side">
+          <h3 class="eoy-other-title">How we shape the conversation</h3>
+          <ul class="eoy-year-list">
+            <li>Essays and reviews on faith, family, technology, the church and public life.</li>
+            <li>The print journal arrives four times a year to read slowly and pass along.</li>
+            <li>On <a href="/podcasts/mere-fidelity/">Mere Fidelity</a> and <a href="/podcasts/christians-reading-classics/">Christians Reading Classics</a>, the argument happens out loud.</li>
+            <li><a href="/daily-liturgy/">The Daily Liturgy</a> starts the day with Scripture and prayer.</li>
+            <li>In <a href="/the-faith-received/">The Faith Received</a>, the Fathers and Reformers speak in their own words.</li>
+            <li><a href="/events/">Forums</a> where Members put their questions to the authors of new books.</li>
+          </ul>
+          <img class="eoy-year-photo" src="{{asset "images/year-end/year-reader.jpg"}}" alt="A reader in an orange shirt at a cafe table looking up from the open journal" width="1000" height="667" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="eoy-ways" id="ways" aria-labelledby="eoy-ways-title">
+    <div class="container">
+      <div class="section-intro">
+        <h2 class="section-heading" id="eoy-ways-title">Ways to Give</h2>
+      </div>
+      <ul class="eoy-ways-grid">
+        <li class="eoy-way">
+          <img class="eoy-way-photo" src="{{asset "images/year-end/way-give.jpg"}}" alt="A stack of journal issues on a wooden stool in a patch of sunlight" width="900" height="600" loading="lazy" />
+          <h3 class="eoy-way-title">Give online</h3>
+          <p class="eoy-way-body">Give once or every month. Gifts of $1,000, $2,500 or $5,000 do the most to keep these conversations going. Gifts of $250 and $500 matter too.</p>
+          <p class="eoy-way-note">Tax-deductible through the Institute for Christianity and Common Life.</p>
+          <a href="/donate/" class="btn eoy-way-btn" data-hm-goal="eoy-give">Make a gift</a>
+        </li>
+        <li class="eoy-way">
+          <img class="eoy-way-photo" src="{{asset "images/year-end/way-lifetime.jpg"}}" alt="A stack of journal issues on a wooden stool with their spines facing out" width="900" height="600" loading="lazy" />
+          <h3 class="eoy-way-title">Lifetime membership</h3>
+          <p class="eoy-way-price">$995 once</p>
+          <p class="eoy-way-body">Membership for life and two one-year gift memberships to pass along. $500 of it is tax-deductible and builds resources like The Faith Received for the whole Church.</p>
+          {{#match @member.status "paid"}}
+            <p class="eoy-way-alt">Already Lifetime? <a href="/give/lifetime/" data-hm-goal="eoy-lifetime-gift">Give one as a gift.</a></p>
+            <a href="/membership/#lifetime-upgrade" class="btn eoy-way-btn" data-hm-goal="eoy-lifetime">Upgrade to Lifetime</a>
+          {{else}}{{#match @member.status "comped"}}
+            <p class="eoy-way-alt">Already Lifetime? <a href="/give/lifetime/" data-hm-goal="eoy-lifetime-gift">Give one as a gift.</a></p>
+            <a href="/membership/#lifetime-upgrade" class="btn eoy-way-btn" data-hm-goal="eoy-lifetime">Upgrade to Lifetime</a>
+          {{else}}{{#match @member.status "gift"}}
+            <p class="eoy-way-alt">Already Lifetime? <a href="/give/lifetime/" data-hm-goal="eoy-lifetime-gift">Give one as a gift.</a></p>
+            <a href="/membership/#lifetime-upgrade" class="btn eoy-way-btn" data-hm-goal="eoy-lifetime">Upgrade to Lifetime</a>
+          {{else}}
+            <a href="/membership/" class="btn eoy-way-btn" data-hm-goal="eoy-lifetime">Choose Lifetime</a>
+          {{/match}}{{/match}}{{/match}}
+        </li>
+        <li class="eoy-way">
+          <img class="eoy-way-photo" src="{{asset "images/year-end/way-gift.jpg"}}" alt="Three issues of the journal on a round wooden tray among flocked evergreens" width="900" height="600" loading="lazy" />
+          <h3 class="eoy-way-title">Gift a Membership</h3>
+          <p class="eoy-way-price" data-sale-ends="2027-02-01T06:00:00Z"><span data-full="Starts at $10/month">Starts at $8/month</span> <s data-sale-only><span class="visually-hidden">was </span>$10</s></p>
+          <p class="eoy-way-body">Every gift membership includes the print journal. You choose the day it arrives, and your recipient adds a mailing address when they claim it.</p>
+          <a href="/give/" class="btn eoy-way-btn" data-hm-goal="eoy-gift">Gift a Membership</a>
+        </li>
+        {{#match @member.status "paid"}}{{else}}{{#match @member.status "comped"}}{{else}}{{#match @member.status "gift"}}{{else}}
+        <li class="eoy-way">
+          <img class="eoy-way-photo" src="{{asset "images/year-end/way-member.jpg"}}" alt="A reader in an orange shirt reading the journal at a cafe table with a coffee" width="900" height="600" loading="lazy" />
+          <h3 class="eoy-way-title">Membership</h3>
+          <p class="eoy-way-price">Starts at $8/month <s><span class="visually-hidden">was </span>$10</s></p>
+          <p class="eoy-way-body">20% off your first three months. Members get the print journal four times a year. They can also listen to every article and read every past issue online.</p>
+          <p class="eoy-way-alt">Prefer annual? <a href="#/portal/offers/6af76821a28c1600017e7e34" data-hm-goal="eoy-member-annual">$80 for your first year, usually $100.</a></p>
+          <a href="#/portal/offers/6af76821a28c1600017e7e36" class="btn eoy-way-btn" data-hm-goal="eoy-member">Become a Member</a>
+        </li>
+        {{/match}}{{/match}}{{/match}}
+      </ul>
+
+      <div class="eoy-other">
+        <div class="eoy-other-item">
+          <h3 class="eoy-other-title">Stock or a donor-advised fund</h3>
+          <p>You can give appreciated stock directly, or give from a donor-advised fund. <a href="/contact/">Write to us</a> and our publisher Mark Kremer will send you what you need.</p>
+          <p>For a donor-advised fund, recommend a grant to the Institute for Christianity and Common Life. The EIN is <span style="white-space: nowrap">99-0554140</span>.</p>
+        </div>
+        <div class="eoy-other-item">
+          <h3 class="eoy-other-title">By check</h3>
+          <p>Make it out to the Institute for Christianity and Common Life and mail it to:</p>
+          <address class="eoy-address">2040 South Street<br />Lincoln, NE 68502</address>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="eoy-thanks" aria-labelledby="eoy-thanks-title">
+    <div class="container">
+      <div class="eoy-thanks-inner">
+        <figure class="eoy-thanks-book">
+          <img src="{{asset "images/year-end/lord-is-my-light.jpg"}}"
+               alt="The Lord Is My Light: A Liturgy for Daily Prayer in blue cloth stamped in gold"
+               width="520" height="784" loading="lazy" />
+        </figure>
+        <div class="eoy-thanks-text">
+          <h2 class="section-heading" id="eoy-thanks-title">A Thank You Book</h2>
+          <p>We will send a thank-you book to everyone who gives $500 or more, starts a monthly gift of $50 or more, or becomes a Lifetime Member. The book is <cite>The Lord Is My Light: A Liturgy for Daily Prayer</cite>, compiled by Trevin Wax. It sets Scripture among confessions and prayers from believers across the centuries.</p>
+          <p class="eoy-thanks-follow">We report our progress in <a href="/#digest">the Mere O Digest</a> every Thursday.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{!-- The reader quotes and "What You're Supporting" from /membership/
+       (partials/membership-body.hbs and partials/membership-supporting.hbs),
+       wrapped in .membership so the same phone rules apply. Set roman here:
+       no italics on this page (Deslop D25). --}}
+  <div class="membership eoy-proof">
+    <section class="readers">
+      <div class="container">
+        <div class="section-intro">
+          <h2 class="section-heading">From Our Readers</h2>
+        </div>
+
+        <blockquote class="reader-feature">I'm very grateful for the work of Mere&nbsp;Orthodoxy. It has been a genuine companion on my spiritual journey.</blockquote>
+
+        <div class="readers-grid">
+          <blockquote class="reader-quote">
+            <p>Thank you for offering thoughtful, reasonable and decent commentary. It is a boon to my sanity at this stage of my life in this cultural moment.</p>
+          </blockquote>
+          <blockquote class="reader-quote reader-quote--long">
+            <p>I used to be a campus minister with a parachurch organization. In finding Mere&nbsp;Orthodoxy, it has felt like a little more balance in perspectives like I had when I worked for the ministry. Appreciate your work as it grows my faith.</p>
+          </blockquote>
+          <blockquote class="reader-quote">
+            <p>Mere&nbsp;Orthodoxy is (for me) a counterpoint to social media, a place of depth and critical thought.</p>
+          </blockquote>
+        </div>
+
+        <blockquote class="reader-feature reader-feature--coda">I love Mere&nbsp;Orthodoxy! One of the best protestant publications out there!</blockquote>
+      </div>
+    </section>
+
+    <section class="included">
+      <div class="container">
+        {{> "membership-supporting"}}
+        <div class="included-cta">
+          <a href="/donate/" class="btn btn-solid btn-dark btn-inline" data-hm-goal="eoy-give-supporting">Make a gift</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+<script src="{{asset "js/page/gift-checkout-v2.js"}}&amp;frv=4ddf5c42d4558dc3"></script>
+<script src="{{asset "js/page/eoy-page.js"}}&amp;frv=13285a64158164be"></script>

@@ -14,8 +14,13 @@
      2026-11-19: copy moved to Mark's year-end message ("Ideas shape the
      world."). The headline no longer has a [data-eoy-bar-tail] span, so
      eoy-bar.js's headline B swap does nothing and every reader sees this
-     text. The a/b assignment and tracking still run. --}}
-<aside class="eoy-bar" data-eoy-bar data-ends="2027-01-01T06:00:00Z" aria-label="Year-end giving" hidden>
+     text. The a/b assignment and tracking still run.
+
+     2027-01-01: back on the homepage only (default.hbs) through January 10
+     Central, while the last gifts come in. data-ends must match EOY_END in
+     mo-workers _shared/eoy-campaign.js, which is when the total stops
+     counting online gifts. --}}
+<aside class="eoy-bar" data-eoy-bar data-ends="2027-01-11T06:00:00Z" aria-label="Year-end giving" hidden>
   <img class="eoy-bar-photo" src="{{asset "images/year-end/bar-thumb-trees.jpg"}}" alt="" width="160" height="160" loading="lazy" />
   <div class="eoy-bar-text">
     <p class="eoy-bar-headline"><span class="highlight">Ideas</span> shape the world.</p>
