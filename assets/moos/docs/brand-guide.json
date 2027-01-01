@@ -1428,19 +1428,15 @@
      "items": [
       {
        "name": "Navy",
-       "hex": "#2e3142"
+       "hex": "#2d404f"
       },
       {
        "name": "Red",
-       "hex": "#d43c14"
-      },
-      {
-       "name": "Gold",
-       "hex": "#dbb426"
+       "hex": "#ed4e28"
       },
       {
        "name": "Cream",
-       "hex": "#f4e9cc"
+       "hex": "#f5e7cc"
       }
      ]
     }
@@ -4589,8 +4585,8 @@
     },
     {
      "name": "CRC navy",
-     "hex": "#2e404e",
-     "text": "With gold #ddb637, red #ed4e28"
+     "hex": "#2d404f",
+     "text": "With red #ed4e28, cream #f5e7cc"
     }
    ]
   },
