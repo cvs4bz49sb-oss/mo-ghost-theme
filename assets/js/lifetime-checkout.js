@@ -58,6 +58,12 @@
       // worker keeps only the four known values.
       const eoy = new URLSearchParams(window.location.search).get('eoy');
       if (eoy) payload.eoy = eoy;
+      // Ad or social post tag kept for the visit (page/ad-tag.js); the
+      // worker keeps only listed pairs.
+      try {
+        const tag = JSON.parse(sessionStorage.getItem('mo_ad_tag') || 'null');
+        if (tag && tag.c && tag.a) { payload.ad_campaign = tag.c; payload.ad_content = tag.a; }
+      } catch (_) { /* storage blocked: the sale goes uncredited */ }
       const isSignedIn = !!btn.dataset.memberEmail;
       // For anonymous visitors, prefill name if we have it; Stripe
       // collects email at checkout. For signed-in members we send a

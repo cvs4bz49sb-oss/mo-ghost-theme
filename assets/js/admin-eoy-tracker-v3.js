@@ -29,9 +29,9 @@
   // reader went straight to a checkout without opening /year-end/.
   const SOURCES = [
     ["bar", "Bottom bar"], ["menu", "Support menu"], ["dash", "Dashboard card"],
-    ["email", "Email"], ["page", "Other visits"], ["none", "Did not visit /year-end/"],
+    ["email", "Email"], ["social", "Social posts"], ["page", "Other visits"], ["none", "Did not visit /year-end/"],
   ];
-  const SHORT = { bar: "Bar", menu: "Menu", dash: "Dashboard", email: "Email", page: "Other", none: "No visit" };
+  const SHORT = { bar: "Bar", menu: "Menu", dash: "Dashboard", email: "Email", social: "Social", page: "Other", none: "No visit" };
   const LINKS = [
     ["eoy-nav", "Support (header link)"], ["eoy-menu", "Menu: Shape the conversation"],
     ["eoy-menu-why", "Menu: Why it matters"], ["eoy-menu-give", "Menu: Give online"],
@@ -236,9 +236,11 @@
       "Gifts are credited to the last place a reader came from before paying. \"Did not visit /year-end/\" is everything else in the campaign window, such as offer links in emails or a donation straight from Anedot.");
     const srcRows = SOURCES.map(([s, label]) => {
       const is = srcIs(s);
-      const reach = s === "none" ? null : sumDaily(daily, "page_reach", is);
-      const views = s === "none" ? null : sumDaily(daily, "page_view", is);
-      const clicks = s === "none" ? null : sumDaily(daily, "cta", is);
+      // Social posts link straight to the checkouts, so they have no /year-end/ visits.
+      const noPage = s === "none" || s === "social";
+      const reach = noPage ? null : sumDaily(daily, "page_reach", is);
+      const views = noPage ? null : sumDaily(daily, "page_view", is);
+      const clicks = noPage ? null : sumDaily(daily, "cta", is);
       const t = tally(pays, (p) => is(p.src));
       return { cells: [label, reach == null ? "·" : num(reach), views == null ? "·" : num(views),
         clicks == null ? "·" : num(clicks), num(t.n), money(t.cents), reach ? pct(t.n, reach) : "·"] };
