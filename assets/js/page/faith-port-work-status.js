@@ -194,6 +194,26 @@
     });
   }
 
+  /* THE GREEK FATHERS' OWN FILES SAY IT (Stiven, 2026-12-29, after a
+   * reader wrote that the translation did not match the Greek). Migne
+   * prints the Greek with a Latin translation beside it, and most of
+   * these works were put into English from that Latin. The letters on
+   * the page cannot show that: Athanasius's On the Incarnation is
+   * mostly Greek on the page, so the panel said "Translated from Greek"
+   * over an English made from the Latin. Each file's header states it.
+   * reader-core already holds the file, so nothing is fetched here. A
+   * header that does not say leaves the language out. */
+  function englishFrom(xml) {
+    const head = String(xml || "").split("</titleStmt>", 1)[0];
+    const m = /<resp>\s*English translated from (Migne['\u2019]s Latin|the Greek)/.exec(head);
+    if (!m) return "";
+    return m[1] === "the Greek" ? "Greek" : "Latin";
+  }
+  function pgEnglishFrom(id) {
+    const held = window.__pgFetchCache && window.__pgFetchCache[id];
+    return Promise.resolve(held && held.xml).then(englishFrom, () => "");
+  }
+
   // The reader's stamp, or null if it never comes.
   function lanesStamp(limitMs) {
     return new Promise((done) => {
@@ -296,6 +316,16 @@
         if (!c) prov = { kind: "unknown" }; // no file, no claim either way
         else if (c.edition && !c.machine) prov = { kind: "human", credit: "The English is the printed translation in the Patrologia Orientalis edition." };
         else if (c.lang) prov.lang = c.lang;
+      }
+      if (corpus === "pg" && prov.kind === "ai") {
+        prov.lang = await pgEnglishFrom(id);
+        // "Latin" alone would puzzle a reader with Greek on the page, so the panel says whose Latin, and one sentence more.
+        if (prov.lang === "Latin") {
+          prov.from = "Migne\u2019s Latin";
+          prov.note = "Where Migne prints both Greek and Latin, this English follows the Latin.";
+        }
+        go(prov);
+        return;
       }
       go(prov);
       if (corpus === "pld" && prov.kind === "ai") {
