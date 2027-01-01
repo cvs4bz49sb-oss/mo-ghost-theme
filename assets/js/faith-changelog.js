@@ -215,7 +215,7 @@
   listEl.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-vote]");
     if (!btn || btn.disabled) return;
-    const key = btn.dataset.key;
+    const {key} = btn.dataset;
     const [kind, id] = key.split(":");
     if (kind !== "report") return;
     const pressed = Number(btn.dataset.vote);

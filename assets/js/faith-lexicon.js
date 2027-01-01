@@ -175,7 +175,7 @@
 
   /* ── Filters in place: the alphabet tabs and the search ──────────────────────────────────────────────────────────── */
   function paintBar() {
-    const tab = S.tab;
+    const {tab} = S;
     const all = letters();
     $('#lx-bar').innerHTML = `<span class="lx-bg-top"><a href="${PATH}" data-home>Top</a></span>${SCRIPTS.filter(([k]) => tab === 'all' || tab === k).map(([k, , rx]) => all.filter((l) => rx.test(l))
       .map((l) => `<a href="#letter-${esc(encodeURIComponent(slug(l)))}" data-jump="${esc(l)}"${k === 'en' ? '' : ` lang="${k}"`} aria-label="${esc(letterName(l))}, ${plural(INDEX.letters[l], 'term', 'terms')}">${esc(letterName(l))}</a>`).join('')).filter(Boolean)
@@ -423,8 +423,8 @@
     const rows = [...li.querySelectorAll('.lx-src > li[data-w]')];
     await Promise.all(rows.map(async (row) => {
       const box = row.querySelector('.lx-qs');
-      const w = row.dataset.w;
-      const p = row.dataset.p;
+      const {w} = row.dataset;
+      const {p} = row.dataset;
       let res = null;
       try { res = await quoteOf(w, p, forms); } catch (_) { res = null; }
       if (!box.isConnected) return;

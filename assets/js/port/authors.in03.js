@@ -239,8 +239,8 @@ const readerHrefHl=(w,p,hl)=>{const u=readerHref(w,p);if(!hl)return u;const i=u.
 // FOLD DOORS (owner 2026-09-11 "make sure links go to the page they say"): a work fold's header link opens the reader AT THE
 // FIRST CITED PAGE of the rows it holds (with the row's words as ?hl=), never at the work's start; "open the work" only when no row has a page
 const foldOpen=(w,rows)=>{const r=(rows||[]).find(x=>x&&RX.page(x.p)!=null);const pg=r?RX.page(r.p):null;
-  if(pg==null)return `<a class="rx-text-link cd-read" href="${readerHref(w,null)}" onclick="event.stopPropagation()">Open work</a>`;
-  return `<a class="rx-text-link cd-read" href="${readerHrefHl(w,r.p,r.pageSummary||!r.q?'':String(r.q).replace(/\s+/g,' ').slice(0,120))}" onclick="event.stopPropagation()" title="Open the reader at the first cited page">open at ${pgl(w)} ${esc(String(pg))}</a>`;};
+  if(pg==null)return `<a class="rx-text-link cd-read" href="${readerHref(w,null)}">Open work</a>`;
+  return `<a class="rx-text-link cd-read" href="${readerHrefHl(w,r.p,r.pageSummary||!r.q?'':String(r.q).replace(/\s+/g,' ').slice(0,120))}" title="Open the reader at the first cited page">open at ${pgl(w)} ${esc(String(pg))}</a>`;};
 const previewBtn=(w,p,hl)=>w&&p!=null&&p!==""?`<button class="peekbtn" data-pk="${esc(w)}|${esc(p)}|${esc(hl||'')}" aria-label="Preview source passage" aria-expanded="false">Preview source</button>`:"";
 const readBtn=(w,p,hl)=>(w&&p!=null&&p!=="")?`<a class="readbtn" target="_blank" rel="noopener" href="${readerHrefHl(w,p,hl)}" title="Open in a new tab">Open</a><button class="peekbtn" data-pk="${esc(w)}|${p}|${esc(hl||'')}" aria-label="Preview source passage" aria-expanded="false" title="Read the passage here">Preview</button>`:"";   // owner 2026-09-02 "open inline, peeking, opening in a tab" (supersedes 08-31 never-inline)
 // PEEK: the passage slides open right under its row — the reader itself, embedded
@@ -2118,7 +2118,7 @@ async function comparePage(){
 function paneList(box,items,render,chunk=80){
   box.classList.add('rx-pane');box.innerHTML='';let n=0;
   const sent=document.createElement('div');sent.className='rx-pane-sentinel';sent.setAttribute('aria-hidden','true');box.appendChild(sent);
-  let io=null;const more=()=>{if(n>=items.length)return;const end=Math.min(items.length,n+chunk);sent.insertAdjacentHTML('beforebegin',items.slice(n,end).map(render).join(''));n=end;if(n>=items.length){io?.disconnect();sent.remove();}};
+  let io=null;const more=()=>{if(n>=items.length)return;if(!sent.parentNode){io?.disconnect();return;}const end=Math.min(items.length,n+chunk);sent.insertAdjacentHTML('beforebegin',items.slice(n,end).map(render).join(''));n=end;if(n>=items.length){io?.disconnect();sent.remove();}};
   more();if(n<items.length){io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))more();},{root:box,rootMargin:'320px 0px'});io.observe(sent);}
   return box;}
 /* ONE STATEMENT RENDERER (owner 2026-09-10 "merge"): every surface that shows a mined statement —

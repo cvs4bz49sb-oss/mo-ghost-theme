@@ -8,28 +8,28 @@
 (function () {
   'use strict';
   if (!document.documentElement.classList.contains('flip-2027')) return;
-  var q = document.getElementById('q');
+  const q = document.getElementById('q');
   if (!q) return;
 
-  var PH = {
+  const PH = {
     'Title, author, or chapter heading': ['A title, an author or a chapter heading', 'Title, author or chapter heading'],
     'A word, or a phrase in quotes': ['A word in any of its forms, or a “phrase in quotes”', 'A word, or a “phrase in quotes”'],
     'Describe the idea you want to find': ['Describe an idea, such as how faith unites us to Christ', 'Describe the idea you want to find'],
     'Enter a Bible reference, such as Romans 8': ['A chapter, verse or range, such as Romans 8:1–4', 'Romans 8, or Romans 8:1–4']
   };
-  var phone = window.matchMedia('(max-width: 560px)');
-  var source = q.getAttribute('placeholder') || '';
+  const phone = window.matchMedia('(max-width: 560px)');
+  let source = q.getAttribute('placeholder') || '';
 
   function paint() {
-    var words = PH[source];
+    const words = PH[source];
     if (!words) return;
-    var next = words[phone.matches ? 1 : 0];
+    const next = words[phone.matches ? 1 : 0];
     if (q.getAttribute('placeholder') !== next) q.setAttribute('placeholder', next);
   }
 
-  new MutationObserver(function () {
-    var now = q.getAttribute('placeholder') || '';
-    var ours = Object.keys(PH).some(function (k) { return PH[k].indexOf(now) !== -1; });
+  new MutationObserver(() => {
+    const now = q.getAttribute('placeholder') || '';
+    const ours = Object.keys(PH).some((k) => { return PH[k].indexOf(now) !== -1; });
     if (PH[now] || !ours) source = now;
     paint();
   }).observe(q, { attributes: true, attributeFilter: ['placeholder'] });
@@ -37,7 +37,7 @@
   paint();
 
   if (location.hash === '#power') {
-    var idea = document.querySelector('#passageMethod [data-passage="meaning"]');
+    const idea = document.querySelector('#passageMethod [data-passage="meaning"]');
     if (idea) idea.click();
   }
 })();

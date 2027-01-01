@@ -261,7 +261,7 @@
     const crumbs = (document.querySelector("main.research-room > .crumbs") || {}).textContent || "";
     const c = century();
     if (c && c <= 6) return "fathers";
-    if (/greek|eastern|byzantine|syriac|coptic|orthodox|oriental/i.test(trad + " " + crumbs)) return "east";
+    if (/greek|eastern|byzantine|syriac|coptic|orthodox|oriental/i.test(`${trad} ${crumbs}`)) return "east";
     if (!c) return "";
     if (c <= 15) return "medieval";
     if (c === 16) return "reformation";

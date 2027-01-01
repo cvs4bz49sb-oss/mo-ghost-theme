@@ -1304,7 +1304,7 @@
       const link = (href, label) => (href ? `<a class="vdb-tool" href="${esc(href)}">${esc(label)}</a>` : "");
       try {
         if (info.g) {
-          const g = info.g, first = opts.page != null ? String(opts.page) : String((g.pages[0] || {}).p);
+          const {g} = info, first = opts.page != null ? String(opts.page) : String((g.pages[0] || {}).p);
           say(`${g.pages.length === 1 ? "One page cites" : `${fmt(g.pages.length)} pages cite`} ${ref(v)}`);
           q.innerHTML = `<ul class="vdb-cps vdb-scps">${g.pages.map((x) => `<li${String(x.p) === first ? ' class="is-on"' : ""}><button type="button" class="vdb-spb" data-vdb-sp="${esc(x.p)}" aria-pressed="${String(x.p) === first}">${esc(pgOf(g.w, x.p))}</button><span class="vdb-k">${esc(KIND[x.how] || "cites")}</span>${x.g ? `<span class="vdb-gist">${esc(x.g)}</span>` : ""}</li>`).join("")}</ul>`;
           acts.innerHTML = outLinks(cfg.read(g.w, first), "vdb-tool");

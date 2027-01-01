@@ -9,7 +9,7 @@
 
   function build(D) {
     const sec = root.querySelector("#works");
-    const TG = window.TG;
+    const {TG} = window;
     const K = D.keyworks.works;
     const pin = window.ScrollTrigger && window.ScrollTrigger.getAll().find((t) => t.trigger === sec);
     if (pin) pin.kill(true);
@@ -20,8 +20,8 @@
     list.className = "tgk";
     list.innerHTML = K.map((w) => `<li><span class="tgk-y">${esc(String(w.y || w.d))}</span><canvas class="tgk-por" aria-hidden="true"></canvas><div>` +
       `<h3><a href="${TG.work(w.s)}">${esc(w.t)}</a></h3>` +
-      `<p class="tgk-m"><a class="t-link" href="${TG.author(w.af || w.a)}">${esc(w.a)}</a> &middot; ${esc(size(w))}</p>` +
-      (w.note ? `<p class="tgk-note">${esc(w.note)}</p>` : "") + "</div></li>").join("");
+      `<p class="tgk-m"><a class="t-link" href="${TG.author(w.af || w.a)}">${esc(w.a)}</a> &middot; ${esc(size(w))}</p>${ 
+      w.note ? `<p class="tgk-note">${esc(w.note)}</p>` : ""}</div></li>`).join("");
     sec.querySelector(".wrap").appendChild(list);
     sec.classList.add("tgk-on");
     list.querySelectorAll(".tgk-por").forEach((cv, i) => TG.portrait(cv, (D.portraits || {})[K[i].a], initials(K[i].a), false));

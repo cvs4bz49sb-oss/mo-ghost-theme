@@ -142,7 +142,13 @@
     close();
     open(verseAt(sup), sup.getBoundingClientRect(), true);
   });
-  window.addEventListener("resize", () => close());
+  // Phones fire resize as the address bar hides on scroll; only a change of width moves the text.
+  let width = window.innerWidth;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === width) return;
+    width = window.innerWidth;
+    close();
+  });
 
   // The verse under a mouse is tinted whole, however many lines it runs to.
   let hovered = [];

@@ -54,12 +54,12 @@
       return;
     }
     let p = q.get("p") || "";
-    const hash = window.location.hash;
+    const {hash} = window.location;
     // No locator at all: carry the old copy's last-read page across.
     if (!p && hash.length < 2) {
       try {
         const lr = JSON.parse(window.localStorage.getItem("fr_lastread") || "{}");
-        const to = F.get(old).to;
+        const {to} = F.get(old);
         if (lr && lr[old] && lr[old].page != null && !lr[old].top && !lr[to]) p = String(lr[old].page);
       } catch (_) { /* no storage: land at the top */ }
     }

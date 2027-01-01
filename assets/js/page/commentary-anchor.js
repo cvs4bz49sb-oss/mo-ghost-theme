@@ -850,7 +850,7 @@
       if (pick) {
         const above = pages[pick.q][1].slice(0, pick.k).map(verseHead).filter(Boolean);
         let below = null;
-        for (let q = pick.q; q < pages.length && !below; q += 1) for (const s of pages[q][1].slice(q === pick.q ? pick.k + 1 : 0)) { const h = verseHead(s); if (h) { below = h; break; } }
+        for (let {q} = pick; q < pages.length && !below; q += 1) for (const s of pages[q][1].slice(q === pick.q ? pick.k + 1 : 0)) { const h = verseHead(s); if (h) { below = h; break; } }
         own = pick.m;
         const before = pages[pick.q][1].slice(0, pick.k).some((s) => { const m = chapterHead(s, psalms); return m && m !== pick.m; });
         if (before || !below || above.every((h) => h.a > below.a)) { p0 = pick.q; i0 = pick.k; cut = true; }
@@ -1165,7 +1165,7 @@
             if (apparatusShare(en.length ? en : la) >= 0.8) continue; // a page of the editors' notes alone is no note on the verse
             // (on the section's last page, only above the next chapter's heading, or as above where none is read there)
             if (sec.endAt && p === sec.endAt.p) {
-              const ps = en.length ? en : la, i = sec.endAt.i;
+              const ps = en.length ? en : la, {i} = sec.endAt;
               if (i > 0 && i < ps.length) { if (noteIn(ps.slice(0, i))) return { p, v }; continue; }
               if (onNext(p)) continue;
             }

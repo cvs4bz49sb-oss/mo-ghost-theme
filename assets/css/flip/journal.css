@@ -91,7 +91,7 @@ html.flip-2027 .jx .jx-plan { background:var(--ink); padding-block:clamp(40px,4.
 html.flip-2027 .jx .jx-plan ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,2.8vw,48px); margin-top:clamp(28px,3vw,44px) }
 html.flip-2027 .jx .jx-plan .jx-fr { aspect-ratio:16/10 }
 html.flip-2027 .jx .jx-plan .jx-n { display:flex; align-items:baseline; gap:14px; margin-top:18px; padding-top:14px; border-top:2px solid var(--deep) }
-html.flip-2027 .jx .jx-plan .jx-n em { font:400 36px/1 var(--fell); font-style:normal; color:var(--terra) }
+html.flip-2027 .jx .jx-plan .jx-n span { font:400 36px/1 var(--fell); color:var(--terra) }
 html.flip-2027 .jx .jx-plan h3 { font:400 clamp(22px,1.8vw,28px)/1.1 var(--fell) }
 html.flip-2027 .jx .jx-plan li p { margin-top:8px; font-size:17px; line-height:1.6; color:#D3C9B9; max-width:26em }
 html.flip-2027 .jx .jx-plan .jx-ctas { justify-content:center; margin-top:clamp(28px,3vw,44px) }

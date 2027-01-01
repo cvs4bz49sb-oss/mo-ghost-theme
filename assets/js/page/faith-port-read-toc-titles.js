@@ -647,7 +647,7 @@
     e.node.classList.toggle("fr-toc-sub", !!e.sub);
     if (!e.shown) {
       // An English word from an earlier pass, now that only the Latin shows.
-      const nn = e.nn;
+      const {nn} = e;
       if (nn.dataset.frTocShown != null && nn.textContent === nn.dataset.frTocShown) {
         nn.textContent = nn.dataset.frTitleOriginal;
         delete nn.dataset.frTocShown;
@@ -678,7 +678,7 @@
     for (const e of list) e.sub = false;
     const books = list.filter(isBook);
     if (!books.length) return;
-    const depth = books[0].depth;
+    const {depth} = books[0];
     if (books.some((b) => b.depth !== depth)) return;
     // Only a flat outline: a book with its own children is already nested.
     const flat = list.filter((e) => e.depth === depth);

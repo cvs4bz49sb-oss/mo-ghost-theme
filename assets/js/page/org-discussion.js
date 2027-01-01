@@ -387,7 +387,8 @@
 
   function apply(data) {
     if (data.messages.length) {
-      state.messages = state.messages.concat(data.messages);
+      const have = new Set(state.messages.map((m) => m.id));
+      state.messages = state.messages.concat(data.messages.filter((m) => !have.has(m.id)));
       state.lastId = Math.max(state.lastId, ...data.messages.map((m) => m.id));
     }
     if (data.removed && data.removed.length) {

@@ -1,7 +1,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const paths=[__dirname+'/../assets/js/port/ask-workspace.js',process.env.FR_GHOST_ASK].filter(Boolean);
 for(const path of paths){
- const window={};window.parent=window;
+ const window={addEventListener(){},removeEventListener(){},dispatchEvent(){}};window.parent=window;
  const context=vm.createContext({window,FRChatStore:{},URL,matchMedia:()=>({matches:false,addEventListener(){}}),location:{origin:'https://thefaithreceived.vercel.app'},document:{readyState:'loading',addEventListener(){}}});
  vm.runInContext(fs.readFileSync(path,'utf8'),context);const api=window.FRAsk;
  test(path+': source groups preserve every passage and separate edition witnesses',()=>{

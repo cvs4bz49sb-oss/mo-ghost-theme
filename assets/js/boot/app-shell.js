@@ -224,7 +224,9 @@
   // mo-kit records it against a signed-in member.
   function reportOpen() {
     if (!standalone) return;
-    const today = new Date().toISOString().slice(0, 10);
+    // The reader's own day, not UTC's: an evening open in the Americas is still today.
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
     try {
       if (window.localStorage.getItem(OPENED_KEY) === today) return;
       window.localStorage.setItem(OPENED_KEY, today);
@@ -241,19 +243,21 @@
   // minutes is stale and only cleared.
   const OPEN_CACHE = "mo-push-open";
   const OPEN_KEY = "/__mo-push-open";
+  let leaving = false;
   function go(raw) {
     let u = null;
     try { u = new URL(raw, window.location.origin); } catch (e) { return; }
     if (u.origin !== window.location.origin) return;
     if (u.pathname + u.search === window.location.pathname + window.location.search) return;
+    leaving = true;
     // Same origin checked above, and only the path is used, so no scheme or
     // host can come through. MOSafeRedirect is for Stripe hosts only.
     // eslint-disable-next-line no-restricted-syntax
     window.location.replace(u.pathname + u.search + u.hash);
   }
   function followPushTap() {
-    if (!("caches" in window)) return;
-    window.caches.has(OPEN_CACHE)
+    if (!("caches" in window)) return Promise.resolve();
+    return window.caches.has(OPEN_CACHE)
       .then((has) => has && window.caches.open(OPEN_CACHE).then((c) => c.match(OPEN_KEY).then((r) => {
         if (!r) return null;
         return c.delete(OPEN_KEY).then(() => r.json());
@@ -268,7 +272,6 @@
     navigator.serviceWorker.startMessages();
   }
   followPushTap();
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) followPushTap(); });
 
   // The Home Screen app picks up the morning's essays (Ian, Dec 1). A phone
   // resumes the app on the page it left, with no pull-to-refresh, and a web
@@ -291,11 +294,16 @@
     return !!document.querySelector("dialog[open], [aria-modal='true']:not([hidden])");
   }
   function morningRefresh() {
-    if (!standalone || document.hidden) return;
+    // A tapped notification is already taking the reader to its page.
+    if (leaving || !standalone || document.hidden) return;
     if (loadedAt >= lastSixAm(Date.now()) || busy()) return;
     window.location.reload();
   }
-  document.addEventListener("visibilitychange", morningRefresh);
+  // The tapped notification's page is checked first, so a reload cannot
+  // swallow the target between reading it from the cache and opening it.
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) followPushTap().then(morningRefresh);
+  });
   // iOS can bring the app back from its page cache without a visibility change.
   window.addEventListener("pageshow", (e) => { if (e.persisted) morningRefresh(); });
 

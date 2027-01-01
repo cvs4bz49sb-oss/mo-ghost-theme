@@ -41,7 +41,7 @@
     try { history.replaceState(null, "", `#${id}`); } catch (e) { /* no history */ }
     // Keep the toggle in view: a reader deep in one essay who picks
     // another starts at its top, not partway down the page.
-    const top = bar.getBoundingClientRect().top;
+    const {top} = bar.getBoundingClientRect();
     if (top < 0) bar.scrollIntoView({ block: "start" });
   }
 
