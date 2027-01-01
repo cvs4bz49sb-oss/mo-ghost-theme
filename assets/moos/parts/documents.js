@@ -3,6 +3,8 @@
 // Content: docs/<slug>.json, a list of typed blocks drawn here as elements (text only, never HTML from the file). Images come
 // only from docs/img/. The PDFs (docs/<slug>.pdf) are made from the same JSON and this same drawing code by the print
 // generator; to change a document, edit its JSON and make its PDF again.
+// A change to docs/ alone must also change this file, or browsers keep the old copy (its ?v= is this file's hash).
+// Docs last changed: 2026-12-31, the 2027 Christians Reading Classics cover.
 // Add a document: write docs/<slug>.json and docs/<slug>.pdf, then add a row to DOCS.
 const M = window.MOOS;
 const { h, svg, put, icon, toast } = M;

@@ -916,7 +916,7 @@
     // Safe-URL filter then JSON-stringify into the CSS url() so a
     // value containing `");` can't break out of the CSS string.
     if (entry.feature_image && window.MOSafeHref.isSafe(entry.feature_image)) {
-      plateInner.style.backgroundImage = `url(${JSON.stringify(entry.feature_image)})`;
+      plateInner.style.backgroundImage = `url(${JSON.stringify(window.MOSafeHref.picture(entry.feature_image))})`;
     }
     plate.appendChild(plateInner);
     a.appendChild(plate);
@@ -993,7 +993,7 @@
     thumb.setAttribute("aria-hidden", "true");
     thumb.setAttribute("tabindex", "-1");
     if (opts.image && window.MOSafeHref.isSafe(opts.image)) {
-      thumb.style.backgroundImage = `url(${JSON.stringify(opts.image)})`;
+      thumb.style.backgroundImage = `url(${JSON.stringify(window.MOSafeHref.picture(opts.image))})`;
     }
     li.appendChild(thumb);
 

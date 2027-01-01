@@ -107,7 +107,7 @@
       // JSON.stringify quotes and escapes the URL. isSafe() vets the
       // scheme but not a `");` inside the path, which would otherwise
       // break out of the CSS string. Mirrors dashboard.js.
-      plate.style.backgroundImage = `url(${JSON.stringify(item.feature_image)})`;
+      plate.style.backgroundImage = `url(${JSON.stringify(window.MOSafeHref.picture(item.feature_image))})`;
     } else {
       plate.classList.add('dash-new-plate--empty');
       const mark = document.createElement('span');
