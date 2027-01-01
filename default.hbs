@@ -392,7 +392,7 @@
                 {{!-- A link as well as a trigger (Ian, 2026-11-11): a mouse click goes to TFR, hover opens the panel; on touch the first tap opens it. --}}
                 <a href="/the-faith-received/" class="nav-dropdown-toggle mm-trigger" data-mm-trigger="tfr" aria-expanded="false" aria-controls="mm">The Faith Received</a>
                 <a href="/books/" class="nav-dropdown-toggle mm-trigger" data-mm-trigger="resources" aria-expanded="false" aria-controls="mm">Resources</a>
-                {{!-- Also a link, to membership (Ian, 2027-01-01). Hover still opens the panel. --}}
+                {{!-- Also a link, to membership (Ian, 2027-01-01). Hover still opens the panel. js/boot/eoy-menu.js points it at /year-end/ through January 10. --}}
                 <a href="/membership/" class="nav-dropdown-toggle mm-trigger" data-mm-trigger="support" aria-expanded="false" aria-controls="mm">Support</a>
                 <a href="/about/" class="nav-dropdown-toggle mm-trigger" data-mm-trigger="about" aria-expanded="false" aria-controls="mm">About</a>
             </nav>
@@ -473,6 +473,8 @@
          the DOM but before {{{body}}} paints) to prevent the flat-nav
          items from visibly popping into grouped dropdowns. --}}
     <script src="{{asset "js/nav-dropdowns.js"}}&amp;frv=1a5c9e7ee0fa9e35"></script>
+    {{!-- Year-end Support menu through January 10. Before nav-mega.js, which reads the panels as it loads. --}}
+    <script src="{{asset "js/boot/eoy-menu.js"}}&amp;frv=a584144250f6fc8b" data-ends="2027-01-11T06:00:00Z"></script>
     {{!-- Before header-behaviors.js: that script binds close-on-tap to the
          drawer's links as it loads, and nav-mega.js rebuilds them. --}}
     <script src="{{asset "js/nav-mega.js"}}&amp;frv=b4c503afbe7afc05"></script>
