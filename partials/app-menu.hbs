@@ -102,25 +102,13 @@
     <details class="app-mg" name="app-menu">
         <summary class="app-mg-btn">Support</summary>
         <div class="app-mg-list">
-            <a class="app-mi" href="/year-end/?eoy=menu" data-hm-goal="eoy-menu"><span class="app-mi-t">Ideas shape the world.</span><span class="app-mi-d">Shape the conversation</span></a>
-            <a class="app-mi" href="/year-end/?eoy=menu#eoy-year-title" data-hm-goal="eoy-menu-why"><span class="app-mi-t">Why it matters</span></a>
-            <p class="app-mg-sub">Ways to give</p>
-            <a class="app-mi" href="https://secure.anedot.com/institute-for-christianity-and-common-life/donate?source_code=eoy-menu" data-hm-goal="eoy-menu-give"><span class="app-mi-t">Give online</span><span class="app-mi-d">Once or every month</span></a>
-            {{#match @member.status "free"}}
-            <a class="app-mi" href="/membership/?eoy=menu" data-hm-goal="eoy-menu-lifetime"><span class="app-mi-t">Lifetime membership</span><span class="app-mi-d">$995 once with two gift memberships to pass along</span></a>
-            {{else}}{{#if @member}}
-            <a class="app-mi" href="/membership/?eoy=menu#lifetime-upgrade" data-hm-goal="eoy-menu-lifetime"><span class="app-mi-t">Upgrade to Lifetime</span><span class="app-mi-d">$995 once with two gift memberships to pass along</span></a>
-            {{else}}
-            <a class="app-mi" href="/membership/?eoy=menu" data-hm-goal="eoy-menu-lifetime"><span class="app-mi-t">Lifetime membership</span><span class="app-mi-d">$995 once with two gift memberships to pass along</span></a>
-            {{/if}}{{/match}}
-            <a class="app-mi" href="/give/?eoy=menu" data-hm-goal="eoy-menu-gift"><span class="app-mi-t">Gift a membership</span><span class="app-mi-d">Starts at $8/month and includes the print journal</span></a>
-            {{#match @member.status "free"}}
-            <a class="app-mi" href="#/portal/offers/6af76821a28c1600017e7e36" data-hm-goal="eoy-menu-member"><span class="app-mi-t">Become a member</span><span class="app-mi-d">20% off your first three months</span></a>
-            {{else}}{{#unless @member}}
-            <a class="app-mi" href="#/portal/offers/6af76821a28c1600017e7e36" data-hm-goal="eoy-menu-member"><span class="app-mi-t">Become a member</span><span class="app-mi-d">20% off your first three months</span></a>
-            {{/unless}}{{/match}}
-            <a class="app-mi" href="/year-end/?eoy=menu#ways" data-hm-goal="eoy-menu-other"><span class="app-mi-t">Stock, donor-advised fund or check</span><span class="app-mi-d">Write to us and we&rsquo;ll send what you need</span></a>
-            <a class="app-mi" href="/year-end/?eoy=menu#ways" data-hm-goal="eoy-menu-ways"><span class="app-mi-t">See every way to give</span></a>
+            {{!-- The same links as the header menu's Support panel (partials/nav-mega.hbs), Donate first. --}}
+            <a class="app-mi" href="https://secure.anedot.com/institute-for-christianity-and-common-life/donate"><span class="app-mi-t">Donate</span><span class="app-mi-d">Tax-deductible through the Institute for Christianity and Common Life</span></a>
+            <p class="app-mg-sub">Join</p>
+            <a class="app-mi" href="/membership/"><span class="app-mi-t">Membership</span><span class="app-mi-d">For individual readers</span></a>
+            <a class="app-mi" href="/groups/"><span class="app-mi-t">Group memberships</span><span class="app-mi-d">For a staff, cohort or reading group</span></a>
+            <a class="app-mi" href="/student/"><span class="app-mi-t">Student discount</span><span class="app-mi-d">For undergraduate and graduate students</span></a>
+            <a class="app-mi" href="/institutions/"><span class="app-mi-t">Churches and institutions</span><span class="app-mi-d">Seats for your staff or congregation</span></a>
         </div>
     </details>
     <details class="app-mg" name="app-menu">
