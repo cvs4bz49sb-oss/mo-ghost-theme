@@ -72,8 +72,7 @@ html.flip-2027 .fx-scr-plate .fx-lede { max-width: 36em; margin-bottom: clamp(22
 html.flip-2027 .fx-scr-plate .fx-search { max-width: 720px; }
 html.flip-2027 .fx-scr-try { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; margin: 16px 0 0; font-size: 15px; color: var(--fx-pfg); }
 html.flip-2027 .fx-scr-try span { color: rgba(237, 229, 210, .66); }
-html.flip-2027 .fx-scr-plate .fx-art { margin-bottom: 26px; }
-html.flip-2027 .fx-scr-plate .fx-art figcaption { margin-top: 30px; margin-bottom: 0; padding-right: 10%; }
+html.flip-2027 .fx-scr-plate .fx-art { margin-bottom: 36px; }
 html.flip-2027[data-sd-theme="dark"] .fx-scr-plate { border-bottom: 1px solid #4A4033; }
 /* An address that names a passage (scripture-view-boot.js) opens on it: the plate keeps its title and the passage box, on one row.
    The picture, the introduction and the examples are for a visit that has not chosen a passage. */

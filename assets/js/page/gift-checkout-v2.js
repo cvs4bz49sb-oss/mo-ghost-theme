@@ -216,6 +216,12 @@
       const joined = list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}` : list[0];
       return fail(`Please add ${joined}.`, problems[0][0]);
     }
+    // A buyer who types their own address as the recipient gets the gift
+    // themselves and has to write in to move it (contact form, 2026-12-09).
+    const buyerEmail = (signedInEmail || customerEmail).toLowerCase();
+    if (delivery === "email" && buyerEmail && body.recipientEmail.toLowerCase() === buyerEmail) {
+      return fail("That is your own email address. Enter the email of the person receiving the gift, or choose a link you can pass on yourself.", "recipientEmail");
+    }
     if (customerEmail) body.customerEmail = customerEmail;
 
     submit.disabled = true;

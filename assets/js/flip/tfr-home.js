@@ -26,7 +26,7 @@
       if (!box) return;
       el.style.fontSize = '100px';
       const w = el.getBoundingClientRect().width;
-      if (w) el.style.fontSize = (100 * box / w * 0.995) + 'px';
+      if (w) el.style.fontSize = `${100 * box / w * 0.995}px`;
     });
     root.classList.add('tfrh-fitted');
   }
@@ -60,7 +60,7 @@
       g.appendChild(b);
       (r.names || []).forEach(([name, slug]) => {
         const a = document.createElement('a');
-        a.href = '/the-faith-received/author/?a=' + encodeURIComponent(slug);
+        a.href = `/the-faith-received/author/?a=${encodeURIComponent(slug)}`;
         a.textContent = name;
         g.appendChild(a);
       });
@@ -68,10 +68,10 @@
 
       const t = document.createElement('button');
       t.type = 'button';
-      t.setAttribute('aria-label', word + ' century, ' + fmt(r.works) + ' works');
+      t.setAttribute('aria-label', `${word} century, ${fmt(r.works)} works`);
       t.setAttribute('aria-pressed', 'false');
       const bar = document.createElement('i');
-      bar.style.height = Math.round(6 + 64 * Math.sqrt(r.works / max)) + 'px';
+      bar.style.height = `${Math.round(6 + 64 * Math.sqrt(r.works / max))}px`;
       const num = document.createElement('span');
       num.textContent = r.c;
       t.append(bar, num);
@@ -94,12 +94,12 @@
     const probe = C.drumOl.querySelector('[data-long] span');
     C.drum.style.fontSize = '100px';
     const w = probe.getBoundingClientRect().width, box = C.drum.parentElement.clientWidth;
-    if (w) C.drum.style.fontSize = (100 * box / w * 0.99) + 'px';
+    if (w) C.drum.style.fontSize = `${100 * box / w * 0.99}px`;
     lh = C.drum.getBoundingClientRect().height;
     offs = C.grps.map((g) => g.offsetLeft);
   }
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-  const mix = (a, b, t) => 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',') + ')';
+  const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',')})`;
   // The stage pins under the site menu (top: var(--flip-head)), so progress counts from there.
   const stuckAt = () => parseFloat(getComputedStyle(C.stage).top) || 0;
   function fromScroll() {
@@ -108,8 +108,8 @@
   }
   function paint(force) {
     const i = Math.min(C.n - 2, Math.floor(cur)), f = cur - i;
-    C.drumOl.style.transform = 'translate3d(0,' + (-cur * lh) + 'px,0)';
-    if (offs.length > 1) C.track.style.transform = 'translate3d(' + (-(offs[i] + (offs[i + 1] - offs[i]) * f)) + 'px,0,0)';
+    C.drumOl.style.transform = `translate3d(0,${-cur * lh}px,0)`;
+    if (offs.length > 1) C.track.style.transform = `translate3d(${-(offs[i] + (offs[i + 1] - offs[i]) * f)}px,0,0)`;
     const ea = ERAS[eraOf(C.rows[i].c)], eb = ERAS[eraOf(C.rows[i + 1].c)];
     sec.style.background = mix(hex(ea.ground), hex(eb.ground), f);
     const k = Math.round(cur);
@@ -119,9 +119,9 @@
     C.grps.forEach((g, j) => { g.style.opacity = j === k ? 1 : 0.3; });
     C.ticks.forEach((t, j) => { t.classList.toggle('on', j === k); t.setAttribute('aria-pressed', String(j === k)); });
     C.arts.forEach((a, j) => a.classList.toggle('on', j === e));
-    C.count.textContent = fmt(r.works) + ' works by ' + fmt(r.authors) + ' authors';
-    C.link.textContent = 'Browse the ' + ORD[r.c - 1].toLowerCase() + ' century';
-    C.link.href = '/the-faith-received/all-works/?collection=all&century=' + r.c;
+    C.count.textContent = `${fmt(r.works)} works by ${fmt(r.authors)} authors`;
+    C.link.textContent = `Browse the ${ORD[r.c - 1].toLowerCase()} century`;
+    C.link.href = `/the-faith-received/all-works/?collection=all&century=${r.c}`;
   }
   function tick() {
     const tgt = fromScroll(), d = tgt - cur;

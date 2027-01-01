@@ -40,7 +40,7 @@ html.flip-2027 body.post-template .ah-page .ah-acts .article-theme { padding-inl
 .app-tab svg { width: 22px; height: 22px; flex: none; }
 /* The Faith Received reader brings its own bottom controls on a tablet (the engine's page and tools strip),
    so the site's bar steps aside there, as it does on other pages with their own (app-shell.js). */
-html.frm-on { --app-tabbar-h: 0px; }
+html.frm-on, html.frm-on.is-app { --app-tabbar-h: 0px; }
 html.frm-on :is(.app-tabbar, .app-tabbar-space) { display: none; }
 /* The library tools' sticky side column (Shared Questions) ends above the bar. */
 html .tfr-tool .side { max-height: calc(100vh - var(--fr-sticky-top, 0px) - 2rem - var(--app-tabbar-h, 0px)); }

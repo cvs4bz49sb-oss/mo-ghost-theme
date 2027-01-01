@@ -11,6 +11,7 @@ const bad = [];
 for (const file of files) {
   for (const line of readFileSync(file, 'utf8').split('\n')) {
     for (const url of line.match(URL_RE) || []) {
+      if (url.replace(/^https?:\/\/(?:www\.)?bookshop\.org\//, '') === '') continue; // the bare origin, as a prefix to test links against
       if (/[?&](amp;)?affiliate=13748\b/.test(url) || url.includes('/shop/mereorthodoxy') || url.includes('/a/13748/')) continue;
       // A URL built in a template literal: the parameter sits after the interpolation, so check the line.
       if (url.includes('${') && /[?&]affiliate=13748\b/.test(line)) continue;

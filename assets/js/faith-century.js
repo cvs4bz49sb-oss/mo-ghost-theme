@@ -142,7 +142,6 @@
     "the council of constance, collected by heinrich finke": 15,
     "the council of constance, collected by hermann von der hardt": 15,
     "john jewel": 16,
-    "diego laínez": 16,
     "caspar peucer": 16,
     "benedict aretius": 16,
     "johannes altenstaig; johannes tytz": 16,

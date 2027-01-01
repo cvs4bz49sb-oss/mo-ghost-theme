@@ -23,7 +23,7 @@
     secs.forEach((d) => {
       const h = d.querySelector('h2[id]');
       const a = document.createElement('a');
-      a.href = '#' + h.id;
+      a.href = `#${h.id}`;
       a.textContent = SHORT[h.id] || h.textContent.trim();
       a.addEventListener('click', () => { d.open = true; });
       row.appendChild(a);
@@ -42,7 +42,7 @@
       const links = [...row.querySelectorAll('a')];
       const io = new IntersectionObserver((es) => es.forEach((e) => {
         if (!e.isIntersecting) return;
-        links.forEach((l) => l.toggleAttribute('aria-current', l.hash === '#' + e.target.id));
+        links.forEach((l) => l.toggleAttribute('aria-current', l.hash === `#${e.target.id}`));
       }), { rootMargin: '-30% 0px -60% 0px' });
       secs.forEach((d) => io.observe(d.querySelector('h2[id]')));
     }

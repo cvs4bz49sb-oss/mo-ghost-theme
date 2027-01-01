@@ -232,6 +232,10 @@
         name.id = `${sheet.id}-circle`;
         name.placeholder = "Tuesday men's group";
         name.maxLength = 80;
+        // The sheet is a form: Enter here would push the piece, not add the circle.
+        name.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); addCircle(name.value, save); }
+        });
         add.appendChild(name);
         const row = el('div', 'institution-push-row');
         const save = el('button', 'institution-push-secondary', 'Add circle');

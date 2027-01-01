@@ -134,6 +134,8 @@
         return m;
       })).get(f.file);
       return {
+        // Mansi: the concordance's column numbers read from the page of the scan that bears them
+        ...(Array.isArray(meta.cols) && meta.cols.length ? { at: byColumn(meta.cols) } : {}),
         async get(keys) {
           const need = files.length === 1 ? files : files.filter(f => keys.some(k => /^\d+$/.test(k) ? (+k >= f.from && +k <= f.to) : true));
           const maps = await Promise.all(need.map(load)), out = new Map();

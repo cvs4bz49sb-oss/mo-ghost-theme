@@ -15,19 +15,21 @@ Object.assign(M.ICONS, {
 
 // ---------------------------------------------------------------- mo-admin, REVIEW-DESK-SOCIAL.md routes (A)
 const enc = encodeURIComponent;
+// Anything that changes Buffer makes the calendar read Buffer's queue again, so a canceled or moved post never lingers there
+const changesBuffer = job => job.finally(() => { CAL.queue = null; CAL.queueErr = null; });
 const TYPES = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", mp4: "video/mp4", pdf: "application/pdf" };
 const API = {
   list: () => T().api("/review/items?kind=social"),                                                  // { items: [summary] }
   get: id => T().api(`/review/items/${enc(id)}`),                                                     // { item, revisions }
   save: (id, body) => T().api(`/review/items/${enc(id)}`, { method: "PUT", body }),                   // { item }
   // Long: the server calls Buffer once per channel in turn and records the ids at the end; hanging up cancels it mid-run
-  schedule: (id, postIds) => T().api(`/review/items/${enc(id)}/schedule`, { method: "POST", body: { post_ids: postIds }, timeout: 600000 }),  // { item, results }
-  unschedule: (id, post, ch) => T().api(`/review/items/${enc(id)}/schedule/${enc(post)}/${enc(ch)}`, { method: "DELETE", timeout: 60000 }),  // { item, buffer }
+  schedule: (id, postIds) => changesBuffer(T().api(`/review/items/${enc(id)}/schedule`, { method: "POST", body: { post_ids: postIds }, timeout: 600000 })),  // { item, results }
+  unschedule: (id, post, ch) => changesBuffer(T().api(`/review/items/${enc(id)}/schedule/${enc(post)}/${enc(ch)}`, { method: "DELETE", timeout: 60000 })),  // { item, buffer }
   // { text?, due_at?, now? } changes the post in Buffer, then the week's record
-  edit: (id, post, ch, body) => T().api(`/review/items/${enc(id)}/schedule/${enc(post)}/${enc(ch)}`, { method: "PATCH", body, timeout: 60000 }),  // { item, buffer }
+  edit: (id, post, ch, body) => changesBuffer(T().api(`/review/items/${enc(id)}/schedule/${enc(post)}/${enc(ch)}`, { method: "PATCH", body, timeout: 60000 })),  // { item, buffer }
   queue: (days = 14) => T().api(`/review/buffer/queue?days=${days}`, { timeout: 60000 }),                         // { days, complete, posts }
-  editBuffer: (bid, body) => T().api(`/review/buffer/posts/${enc(bid)}`, { method: "PATCH", body, timeout: 60000 }),  // { item, buffer, desk }
-  deleteBuffer: bid => T().api(`/review/buffer/posts/${enc(bid)}`, { method: "DELETE", timeout: 60000 }),            // { item, buffer, desk }
+  editBuffer: (bid, body) => changesBuffer(T().api(`/review/buffer/posts/${enc(bid)}`, { method: "PATCH", body, timeout: 60000 })),  // { item, buffer, desk }
+  deleteBuffer: bid => changesBuffer(T().api(`/review/buffer/posts/${enc(bid)}`, { method: "DELETE", timeout: 60000 })),            // { item, buffer, desk }
   generate: body => T().api("/review/social/generate", { method: "POST", body }),                    // { request }
   requests: () => T().api("/review/social/generate"),                                                // { requests }
   dropRequest: id => T().api(`/review/social/generate/${enc(id)}`, { method: "DELETE" }),             // { request }

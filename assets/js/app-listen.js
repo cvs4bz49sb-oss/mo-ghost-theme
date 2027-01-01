@@ -58,7 +58,7 @@
     return btn;
   }
 
-  fetch(FEED_URL + (FEED_URL.indexOf("?") > -1 ? "&" : "?") + "limit=" + PER_SHOW, { cache: "default" })
+  fetch(`${FEED_URL + (FEED_URL.indexOf("?") > -1 ? "&" : "?")}limit=${PER_SHOW}`, { cache: "default" })
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
       if (!data) return;

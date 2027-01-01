@@ -946,4 +946,4 @@ function initExplorer(){
 }
 
 boot().catch(e=>{
-  $("#index-count").textContent="The citation index could not load.";$("#author-index").innerHTML='<p class="index-note">Check your connection and try again.</p><button class="pbtn" onclick="location.reload()">Reload index</button>';$("#map-summary").textContent="Connection unavailable";});
+  $("#index-count").textContent="The citation index could not load.";$("#author-index").innerHTML='<p class="index-note">Check your connection and try again.</p><button class="pbtn" type="button">Reload index</button>';$("#author-index .pbtn").onclick=()=>location.reload();$("#map-summary").textContent="Connection unavailable";});

@@ -80,9 +80,9 @@
     <div class="jx-w">
       <h2 class="jx-d2">Your first issue in three steps.</h2>
       <ol>
-        <li><figure class="jx-fr"><img src="{{asset "images/flip/journal/reader-reading.webp"}}" alt="A reader in an orange shirt reads the journal at a wooden table beside a cup of coffee" class="jx-op58" loading="lazy"></figure><div class="jx-n"><em>1</em><h3>Become a Member.</h3></div><p>Annual or monthly.</p></li>
-        <li><figure class="jx-fr"><img src="{{asset "images/flip/journal/stack-stool.webp"}}" alt="A stack of journal issues on a wooden stool in window light" loading="lazy"></figure><div class="jx-n"><em>2</em><h3>Add your mailing address.</h3></div><p>Each new issue is mailed to Members.</p></li>
-        <li><figure class="jx-fr"><img src="{{asset "images/flip/journal/open-coffee.webp"}}" alt="An open issue of the journal beside a cup of coffee on a wooden table" loading="lazy"></figure><div class="jx-n"><em>3</em><h3>Start reading.</h3></div><p>Members can read every past issue online.</p></li>
+        <li><figure class="jx-fr"><img src="{{asset "images/flip/journal/reader-reading.webp"}}" alt="A reader in an orange shirt reads the journal at a wooden table beside a cup of coffee" class="jx-op58" loading="lazy"></figure><div class="jx-n"><span>1</span><h3>Become a Member.</h3></div><p>Annual or monthly.</p></li>
+        <li><figure class="jx-fr"><img src="{{asset "images/flip/journal/stack-stool.webp"}}" alt="A stack of journal issues on a wooden stool in window light" loading="lazy"></figure><div class="jx-n"><span>2</span><h3>Add your mailing address.</h3></div><p>Each new issue is mailed to Members.</p></li>
+        <li><figure class="jx-fr"><img src="{{asset "images/flip/journal/open-coffee.webp"}}" alt="An open issue of the journal beside a cup of coffee on a wooden table" loading="lazy"></figure><div class="jx-n"><span>3</span><h3>Start reading.</h3></div><p>Members can read every past issue online.</p></li>
       </ol>
       <div class="jx-ctas">{{#match @member.status "paid"}}<a class="jx-btn" href="/give/" data-hm-goal="gift">Give a Membership</a>{{else}}{{#match @member.status "comped"}}<a class="jx-btn" href="/give/" data-hm-goal="gift">Give a Membership</a>{{else}}{{#match @member.status "gift"}}<a class="jx-btn" href="/give/" data-hm-goal="gift">Give a Membership</a>{{else}}<a class="jx-btn" href="#join" data-hm-goal="journal">Become a Member</a>{{/match}}{{/match}}{{/match}}</div>
     </div>
@@ -146,7 +146,7 @@
         <div class="jx-planc"><h3>Lifetime</h3><p class="jx-price">$995</p><p class="jx-note">One-time. No renewal.</p><p class="jx-for">Everything in Member. Plus a copy of Trevin Wax&rsquo;s The Lord Is My Light and two annual memberships to give away.</p><div class="jx-ctas"><button type="button" class="jx-btn jx-ghost" data-hm-goal="join-lifetime" data-lifetime-checkout data-member-email="{{#if @member}}{{@member.email}}{{/if}}" data-member-name="{{#if @member}}{{@member.name}}{{/if}}"><span class="btn-label">Become a Lifetime Member</span><span class="btn-spinner" aria-hidden="true"></span></button></div><p class="btn-error" data-lifetime-error role="alert"></p></div>
       </div>
       <div class="jx-others">
-        <a href="/give/" data-hm-goal="gift"><b>Give a membership</b><span>From $10</span></a>
+        <a href="/give/" data-hm-goal="gift"><b>Give a membership</b><span>From $60</span></a>
         <a href="/groups/"><b>For a small team</b><span>$80 a seat</span></a>
         <a href="/institutions/"><b>For your whole organization</b><span>$2,500 a year</span></a>
         <a href="/student/"><b>For students</b><span>Student rate</span></a>

@@ -56,7 +56,12 @@ self.addEventListener("notificationclick", (event) => {
   event.waitUntil(Promise.all([
     pending.then(() => self.clients.matchAll({type: "window", includeUncontrolled: true})).then((windows) => {
       const same = windows.find((w) => w.url === url);
-      if (same) return same.focus();
+      if (same) {
+        // The page clears the waiting target (boot/app-shell.js), so it cannot
+        // pull the reader back here from the next page they open.
+        same.postMessage({type: "mo-push-open", url});
+        return same.focus();
+      }
       if (!windows.length) return self.clients.openWindow(url);
       const w = windows.find((x) => x.focused) || windows[0];
       w.postMessage({type: "mo-push-open", url});

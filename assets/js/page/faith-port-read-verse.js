@@ -224,7 +224,7 @@
     for (let i = 0; i < cs.length; i++) {
       let j = i;
       while (j + 1 < cs.length && /^\s+$/.test(t.slice(cs[j].b, cs[j + 1].a))) j++;
-      let a = cs[i].a, b = cs[j].b;
+      let {a} = cs[i], {b} = cs[j];
       const after = t.slice(b).match(/^\s+(?=[,.;:!?)])/);
       if (a === 0 || /^\s*$/.test(t.slice(0, a))) {
         a = 0;

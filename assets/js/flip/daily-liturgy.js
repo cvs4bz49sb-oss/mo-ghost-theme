@@ -96,8 +96,9 @@
 
   function fillYear() {
     $("[data-fdl-season-name]").textContent = S.season;
-    const wk = Math.floor((today - Y.cur.start) / 864e5 / 7) + 1;
-    const dayN = Math.floor((today - Y.cur.start) / 864e5) + 1;
+    const days = Math.round((today - Y.cur.start) / 864e5);
+    const wk = Math.floor(days / 7) + 1;
+    const dayN = days + 1;
     const label = S.day || (["Christmas", "Holy Week"].includes(Y.cur.name) ? `Day ${dayN}` : `Week ${wk}`);
     $("[data-fdl-yk]").innerHTML = `<b>${esc(label)}</b>`;
     const oneDay = Y.cur.end - Y.cur.start < 2 * 864e5;
@@ -116,8 +117,8 @@
     addEventListener("resize", tighten);
     // where today falls on the strip, in px from its left edge
     candleX = () => { const el = segEls[Y.segs.indexOf(Y.cur)]; return el.offsetLeft + (today - Y.cur.start) / (Y.cur.end - Y.cur.start) * el.offsetWidth; };
-    // The Advent note: the reader's Advent readings run Nov 30 to Dec 24, 2026 (advent-readings-2026.json).
-    $("[data-fdl-advent]").hidden = !(tIso >= "2026-11-29" && tIso <= "2026-12-24");
+    // The reader carries a Faith Received reading every day from Nov 29, 2026 to Nov 27, 2027 (tfr-readings/YYYY-MM.json).
+    $("[data-fdl-advent]").hidden = !(tIso >= "2026-11-29" && tIso <= "2027-11-27");
   }
   let candleX = null;
 
@@ -137,7 +138,7 @@
   function fillToday() {
     $("[data-fdl-k]").textContent = `Today · ${longDate(today)}`;
     const t = $("[data-fdl-t]"), op = $("[data-fdl-op]"), sun = $("[data-fdl-sun]");
-    const weeks = Math.floor((today - Y.cur.start) / 864e5 / 7) + 1;
+    const weeks = Math.floor(Math.round((today - Y.cur.start) / 864e5) / 7) + 1;
     t.textContent = dev && isToday ? titleOf(dev[0]) : S.day || (["Christmas", "Holy Week", "Pentecost"].includes(Y.cur.name) ? Y.cur.name : `Week ${weeks} of ${Y.cur.name}`);
     if (dev && dev[2]) {
       op.innerHTML = dev[2].split("\n").filter(Boolean).map((l) => `<span>${esc(curly(l))}</span>`).join("");

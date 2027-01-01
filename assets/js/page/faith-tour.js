@@ -666,7 +666,7 @@
   // again with the flag; the server still decides what Ask will answer.
   let lentStatus = false;
   function setTouring(on) {
-    const body = document.body;
+    const {body} = document;
     isSignedIn();
     if (on) {
       window.MOTour = { active: true };

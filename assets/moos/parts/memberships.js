@@ -409,10 +409,11 @@ function approvedCard() {
       a.list.length ? h("ul", { class: "ms-pending" }, a.list.map(x => h("li", {},
         h("div", { class: "ms-name" }, h("span", {}, x.email), h("span", { class: "lbl" }, x.source === "secret" ? "On the STUDENT_APPROVED_EMAILS secret" : [x.by ? `Approved by ${x.by}` : "Approved", day(x.at)].filter(Boolean).join(" · "))),
         x.source === "secret" ? null : h("div", { class: "actions" }, h("button", { type: "button", class: "btn quiet", onclick: async e => {
+          const btn = e.currentTarget;
           if (!confirm(`Remove ${x.email}? Links already sent to this address stop working.`)) return;
-          e.currentTarget.disabled = true;
+          btn.disabled = true;
           try { await T().api("/students/approved/remove", { method: "POST", body: { email: x.email } }); toast(`${x.email} removed`); delete MEM.approved; paint(); }
-          catch (err) { toast(errText(err)); e.currentTarget.disabled = false; }
+          catch (err) { toast(errText(err)); btn.disabled = false; }
         } }, "Remove"))))) : h("p", { class: "lbl" }, "None yet."));
   };
   paint();
